@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SGR 1.8.1 · Story Forge
+<!-- SGR 1.9.0 · Story Forge
 Uses night-freight for the fixed opening artwork and twilight palette.
 Uses the story bank for linked clues, clocks, characters, choices and fallout.
 Rebuild with tools/preview/build.py. See assets/workshop/story-forge for the exact source and pinned ancestors. -->
@@ -24,7 +24,7 @@ summary{cursor:pointer;padding:15px 0}details{border-top:1px solid #3d4a50;margi
 footer{padding-top:22px}#err{color:#ffa485}#err:empty{display:none}
 @media(max-width:770px){.columns{display:block}aside{padding:14px}article{padding:24px 3px}.hero{padding:19px 14px}.hero p{font-size:14px;max-width:245px}.fields{gap:9px}select{padding:8px;font-size:15px}}
 </style>
-<main><header>✦ &nbsp; Star Gate Runner <span>1.8.1 · Host tools</span></header>
+<main><header>✦ &nbsp; Star Gate Runner <span>1.9.0 · Host tools</span></header>
 <section class="hero"><h1>Story Forge</h1><p>Build a scene around a single decision. Keep the clues and consequences behind the screen.</p></section>
 <div class="columns"><aside><label>Story seed<input id="seed" value="quay-7" maxlength="100"></label>
 <p class="hint">Select a value to lock it. Random fields change with the seed. The small roll button changes one unlocked field.</p>
@@ -44,7 +44,7 @@ function bindForge(raw,compile){
  function render(){
    req={seed:el('seed').value.trim(),locks:{},reroll:counters};
    for(const k in options)if(el(k).value)req.locks[k]=el(k).value;
-   draft=JSON.parse(compile(JSON.stringify(req)));el('err').textContent=draft.error||'';
+   draft=JSON.parse(compile(JSON.stringify(req)));el('npc').textContent=draft.bridges?.npc?.kind==='roster'?'Save roster reference':'Save NPC request';el('err').textContent=draft.error||'';
    document.querySelector('article').hidden=!!draft.error;if(draft.error)return;
    for(const k in options){el('show-'+k).textContent=pretty(draft.fields[k]);el('show-'+k).disabled=!!req.locks[k]}
    const p=draft.preview;el('title').textContent=p.title;el('location').textContent=p.location;el('intro').textContent=p.opening;
@@ -100,7 +100,7 @@ a[c]=function(){if(a[b]===t){a[b]=d()}a[c]=function(){return this[b]}
 return a[b]}}function lazyFinal(a,b,c,d){var t=a
 a[b]=t
 a[c]=function(){if(a[b]===t){var s=d()
-if(a[b]!==t){A.f7(b)}a[b]=s}var r=a[b]
+if(a[b]!==t){A.f9(b)}a[b]=s}var r=a[b]
 a[c]=function(){return r}
 return r}}function makeConstList(a,b){if(b!=null)A.x(a,b)
 a.$flags=7
@@ -108,10 +108,10 @@ return a}function convertToFastObject(a){function t(){}t.prototype=a
 new t()
 return a}function convertAllToFastObject(a){for(var t=0;t<a.length;++t){convertToFastObject(a[t])}}var y=0
 function instanceTearOffGetter(a,b){var t=null
-return a?function(c){if(t===null)t=A.ca(b)
-return new t(c,this)}:function(){if(t===null)t=A.ca(b)
+return a?function(c){if(t===null)t=A.cc(b)
+return new t(c,this)}:function(){if(t===null)t=A.cc(b)
 return new t(this,null)}}function staticTearOffGetter(a){var t=null
-return function(){if(t===null)t=A.ca(a).prototype
+return function(){if(t===null)t=A.cc(a).prototype
 return t}}var x=0
 function tearOffParameters(a,b,c,d,e,f,g,h,i,j){if(typeof h=="number"){h+=x}return{co:a,iS:b,iI:c,rC:d,dV:e,cs:f,fs:g,fT:h,aI:i||0,nDA:j}}function installStaticTearOff(a,b,c,d,e,f,g,h){var t=tearOffParameters(a,true,false,c,d,e,f,g,h,false)
 var s=staticTearOffGetter(t)
@@ -130,180 +130,180 @@ return a}var hunkHelpers=function(){var t=function(a,b,c,d,e){return function(f,
 return{inherit:inherit,inheritMany:inheritMany,mixin:mixinEasy,mixinHard:mixinHard,installStaticTearOff:installStaticTearOff,installInstanceTearOff:installInstanceTearOff,_instance_0u:t(0,0,null,["$0"],0),_instance_1u:t(0,1,null,["$1"],0),_instance_2u:t(0,2,null,["$2"],0),_instance_0i:t(1,0,null,["$0"],0),_instance_1i:t(1,1,null,["$1"],0),_instance_2i:t(1,2,null,["$2"],0),_static_0:s(0,null,["$0"],0),_static_1:s(1,null,["$1"],0),_static_2:s(2,null,["$2"],0),makeConstList:makeConstList,lazy:lazy,lazyFinal:lazyFinal,updateHolder:updateHolder,convertToFastObject:convertToFastObject,updateTypes:updateTypes,setOrUpdateInterceptorsByTag:setOrUpdateInterceptorsByTag,setOrUpdateLeafTags:setOrUpdateLeafTags}}()
 function initializeDeferredHunk(a){x=v.types.length
 a(hunkHelpers,v,w,$)}var J={
-cg(a,b,c,d){return{i:a,p:b,e:c,x:d}},
-cd(a){var t,s,r,q,p,o="_$dart_js",n=a[v.dispatchPropertyName]
-if(n==null)if($.ce==null){A.eX()
+ci(a,b,c,d){return{i:a,p:b,e:c,x:d}},
+cf(a){var t,s,r,q,p,o="_$dart_js",n=a[v.dispatchPropertyName]
+if(n==null)if($.cg==null){A.eZ()
 n=a[v.dispatchPropertyName]}if(n!=null){t=n.p
 if(!1===t)return n.i
 if(!0===t)return a
 s=Object.getPrototypeOf(a)
 if(t===s)return n.i
-if(n.e===s)throw A.b(A.cF("Return interceptor for "+A.h(t(a,n))))}r=a.constructor
+if(n.e===s)throw A.b(A.cH("Return interceptor for "+A.i(t(a,n))))}r=a.constructor
 if(r==null)q=null
-else{p=$.bG
-if(p==null)p=$.bG=A.bT(o)
+else{p=$.bH
+if(p==null)p=$.bH=A.bV(o)
 q=r[p]}if(q!=null)return q
-q=A.f1(a)
+q=A.f3(a)
 if(q!=null)return q
-if(typeof a=="function")return B.E
+if(typeof a=="function")return B.H
 t=Object.getPrototypeOf(a)
-if(t==null)return B.o
-if(t===Object.prototype)return B.o
-if(typeof r=="function"){p=$.bG
-if(p==null)p=$.bG=A.bT(o)
-Object.defineProperty(r,p,{value:B.i,enumerable:false,writable:true,configurable:true})
-return B.i}return B.i},
-cv(a){if(a<256)switch(a){case 9:case 10:case 11:case 12:case 13:case 32:case 133:case 160:return!0
+if(t==null)return B.r
+if(t===Object.prototype)return B.r
+if(typeof r=="function"){p=$.bH
+if(p==null)p=$.bH=A.bV(o)
+Object.defineProperty(r,p,{value:B.k,enumerable:false,writable:true,configurable:true})
+return B.k}return B.k},
+cx(a){if(a<256)switch(a){case 9:case 10:case 11:case 12:case 13:case 32:case 133:case 160:return!0
 default:return!1}switch(a){case 5760:case 8192:case 8193:case 8194:case 8195:case 8196:case 8197:case 8198:case 8199:case 8200:case 8201:case 8202:case 8232:case 8233:case 8239:case 8287:case 12288:case 65279:return!0
 default:return!1}},
-dD(a,b){var t,s
+dF(a,b){var t,s
 for(t=a.length;b<t;){s=a.charCodeAt(b)
-if(s!==32&&s!==13&&!J.cv(s))break;++b}return b},
-dE(a,b){var t,s,r
+if(s!==32&&s!==13&&!J.cx(s))break;++b}return b},
+dG(a,b){var t,s,r
 for(t=a.length;b>0;b=s){s=b-1
-if(!(s<t))return A.i(a,s)
+if(!(s<t))return A.j(a,s)
 r=a.charCodeAt(s)
-if(r!==32&&r!==13&&!J.cv(r))break}return b},
-W(a){if(typeof a=="number"){if(Math.floor(a)==a)return J.af.prototype
-return J.aV.prototype}if(typeof a=="string")return J.a3.prototype
-if(a==null)return J.ag.prototype
-if(typeof a=="boolean")return J.aU.prototype
-if(Array.isArray(a))return J.r.prototype
-if(typeof a!="object"){if(typeof a=="function")return J.M.prototype
-if(typeof a=="symbol")return J.ak.prototype
-if(typeof a=="bigint")return J.ai.prototype
-return a}if(a instanceof A.m)return a
-return J.cd(a)},
-cc(a){if(typeof a=="string")return J.a3.prototype
+if(r!==32&&r!==13&&!J.cx(r))break}return b},
+X(a){if(typeof a=="number"){if(Math.floor(a)==a)return J.ag.prototype
+return J.aW.prototype}if(typeof a=="string")return J.a3.prototype
+if(a==null)return J.ah.prototype
+if(typeof a=="boolean")return J.aV.prototype
+if(Array.isArray(a))return J.t.prototype
+if(typeof a!="object"){if(typeof a=="function")return J.N.prototype
+if(typeof a=="symbol")return J.al.prototype
+if(typeof a=="bigint")return J.aj.prototype
+return a}if(a instanceof A.n)return a
+return J.cf(a)},
+ce(a){if(typeof a=="string")return J.a3.prototype
 if(a==null)return a
-if(Array.isArray(a))return J.r.prototype
-if(typeof a!="object"){if(typeof a=="function")return J.M.prototype
-if(typeof a=="symbol")return J.ak.prototype
-if(typeof a=="bigint")return J.ai.prototype
-return a}if(a instanceof A.m)return a
-return J.cd(a)},
-d3(a){if(a==null)return a
-if(Array.isArray(a))return J.r.prototype
-if(typeof a!="object"){if(typeof a=="function")return J.M.prototype
-if(typeof a=="symbol")return J.ak.prototype
-if(typeof a=="bigint")return J.ai.prototype
-return a}if(a instanceof A.m)return a
-return J.cd(a)},
-br(a,b){if(a==null)return b==null
+if(Array.isArray(a))return J.t.prototype
+if(typeof a!="object"){if(typeof a=="function")return J.N.prototype
+if(typeof a=="symbol")return J.al.prototype
+if(typeof a=="bigint")return J.aj.prototype
+return a}if(a instanceof A.n)return a
+return J.cf(a)},
+d5(a){if(a==null)return a
+if(Array.isArray(a))return J.t.prototype
+if(typeof a!="object"){if(typeof a=="function")return J.N.prototype
+if(typeof a=="symbol")return J.al.prototype
+if(typeof a=="bigint")return J.aj.prototype
+return a}if(a instanceof A.n)return a
+return J.cf(a)},
+bs(a,b){if(a==null)return b==null
 if(typeof a!="object")return b!=null&&a===b
-return J.W(a).G(a,b)},
-cj(a,b){if(typeof b==="number")if(Array.isArray(a)||typeof a=="string"||A.f_(a,a[v.dispatchPropertyName]))if(b>>>0===b&&b<a.length)return a[b]
-return J.cc(a).h(a,b)},
-c_(a){return J.W(a).gt(a)},
-dm(a){return J.d3(a).ga2(a)},
-dn(a){return J.d3(a).gn(a)},
-ck(a){return J.cc(a).gk(a)},
-dp(a){return J.W(a).gm(a)},
-ac(a){return J.W(a).i(a)},
-aS:function aS(){},
-aU:function aU(){},
-ag:function ag(){},
-aj:function aj(){},
-N:function N(){},
-ba:function ba(){},
-aw:function aw(){},
-M:function M(){},
-ai:function ai(){},
-ak:function ak(){},
-r:function r(a){this.$ti=a},
+return J.X(a).G(a,b)},
+cl(a,b){if(typeof b==="number")if(Array.isArray(a)||typeof a=="string"||A.f1(a,a[v.dispatchPropertyName]))if(b>>>0===b&&b<a.length)return a[b]
+return J.ce(a).h(a,b)},
+c1(a){return J.X(a).gu(a)},
+dp(a){return J.d5(a).ga3(a)},
+dq(a){return J.d5(a).gp(a)},
+cm(a){return J.ce(a).gk(a)},
+dr(a){return J.X(a).gn(a)},
+ad(a){return J.X(a).i(a)},
 aT:function aT(){},
-bt:function bt(a){this.$ti=a},
-a_:function a_(a,b,c){var _=this
+aV:function aV(){},
+ah:function ah(){},
+ak:function ak(){},
+O:function O(){},
+bb:function bb(){},
+ay:function ay(){},
+N:function N(){},
+aj:function aj(){},
+al:function al(){},
+t:function t(a){this.$ti=a},
+aU:function aU(){},
+bu:function bu(a){this.$ti=a},
+a0:function a0(a,b,c){var _=this
 _.a=a
 _.b=b
 _.c=0
 _.d=null
 _.$ti=c},
-ah:function ah(){},
-af:function af(){},
-aV:function aV(){},
-a3:function a3(){}},A={c1:function c1(){},
-cf(a){var t,s
-for(t=$.B.length,s=0;s<t;++s)if(a===$.B[s])return!0
+ai:function ai(){},
+ag:function ag(){},
+aW:function aW(){},
+a3:function a3(){}},A={c3:function c3(){},
+ch(a){var t,s
+for(t=$.C.length,s=0;s<t;++s)if(a===$.C[s])return!0
 return!1},
-ct(){return new A.bf("No element")},
-aY:function aY(a){this.a=a},
-ae:function ae(){},
-O:function O(){},
+cv(){return new A.bg("No element")},
+aZ:function aZ(a){this.a=a},
+af:function af(){},
+P:function P(){},
 a4:function a4(a,b,c){var _=this
 _.a=a
 _.b=b
 _.c=0
 _.d=null
 _.$ti=c},
-v:function v(){},
-d9(a){var t=A.d8(a)
+w:function w(){},
+db(a){var t=A.da(a)
 if(t!=null)return t
 return"minified:"+a},
-f_(a,b){var t
+f1(a,b){var t
 if(b!=null){t=b.x
 if(t!=null)return t}return u.p.b(a)},
-h(a){var t
+i(a){var t
 if(typeof a=="string")return a
 if(typeof a=="number"){if(a!==0)return""+a}else if(!0===a)return"true"
 else if(!1===a)return"false"
 else if(a==null)return"null"
-t=J.ac(a)
+t=J.ad(a)
 return t},
-bb(a){var t,s=$.cz
-if(s==null)s=$.cz=Symbol("identityHashCode")
+bc(a){var t,s=$.cB
+if(s==null)s=$.cB=Symbol("identityHashCode")
 t=a[s]
 if(t==null){t=Math.random()*0x3fffffff|0
 a[s]=t}return t},
-dJ(a,b){var t,s=/^\s*[+-]?((0x[a-f0-9]+)|(\d+)|([a-z0-9]+))\s*$/i.exec(a)
+dL(a,b){var t,s=/^\s*[+-]?((0x[a-f0-9]+)|(\d+)|([a-z0-9]+))\s*$/i.exec(a)
 if(s==null)return null
-if(3>=s.length)return A.i(s,3)
+if(3>=s.length)return A.j(s,3)
 t=s[3]
 if(t!=null)return parseInt(a,10)
 if(s[2]!=null)return parseInt(a,16)
 return null},
-bc(a){var t,s,r,q
-if(a instanceof A.m)return A.A(A.aJ(a),null)
-t=J.W(a)
-if(t===B.D||t===B.F||u.o.b(a)){s=B.j(a)
+bd(a){var t,s,r,q
+if(a instanceof A.n)return A.B(A.aK(a),null)
+t=J.X(a)
+if(t===B.G||t===B.I||u.o.b(a)){s=B.l(a)
 if(s!=="Object"&&s!=="")return s
 r=a.constructor
 if(typeof r=="function"){q=r.name
-if(typeof q=="string"&&q!=="Object"&&q!=="")return q}}return A.A(A.aJ(a),null)},
-dK(a){var t,s,r
-if(typeof a=="number"||A.c8(a))return J.ac(a)
+if(typeof q=="string"&&q!=="Object"&&q!=="")return q}}return A.B(A.aK(a),null)},
+dM(a){var t,s,r
+if(typeof a=="number"||A.ca(a))return J.ad(a)
 if(typeof a=="string")return JSON.stringify(a)
-if(a instanceof A.L)return a.i(0)
-t=$.dl()
-for(s=0;s<1;++s){r=t[s].ak(a)
-if(r!=null)return r}return"Instance of '"+A.bc(a)+"'"},
-t(a){var t
+if(a instanceof A.M)return a.i(0)
+t=$.dn()
+for(s=0;s<1;++s){r=t[s].al(a)
+if(r!=null)return r}return"Instance of '"+A.bd(a)+"'"},
+u(a){var t
 if(a<=65535)return String.fromCharCode(a)
 if(a<=1114111){t=a-65536
-return String.fromCharCode((B.c.P(t,10)|55296)>>>0,t&1023|56320)}throw A.b(A.bd(a,0,1114111,null,null))},
-i(a,b){if(a==null)J.ck(a)
-throw A.b(A.cb(a,b))},
-cb(a,b){var t,s="index"
-if(!A.c9(b))return new A.Q(!0,b,s,null)
-t=J.ck(a)
-if(b<0||b>=t)return A.cs(b,t,a,s)
-return A.dL(b,s)},
-b(a){return A.u(a,new Error())},
-u(a,b){var t
-if(a==null)a=new A.av()
+return String.fromCharCode((B.d.R(t,10)|55296)>>>0,t&1023|56320)}throw A.b(A.be(a,0,1114111,null,null))},
+j(a,b){if(a==null)J.cm(a)
+throw A.b(A.cd(a,b))},
+cd(a,b){var t,s="index"
+if(!A.cb(b))return new A.R(!0,b,s,null)
+t=J.cm(a)
+if(b<0||b>=t)return A.cu(b,t,a,s)
+return A.dN(b,s)},
+b(a){return A.v(a,new Error())},
+v(a,b){var t
+if(a==null)a=new A.ax()
 b.dartException=a
-t=A.f8
+t=A.fa
 if("defineProperty" in Object){Object.defineProperty(b,"message",{get:t})
 b.name=""}else b.toString=t
 return b},
-f8(){return J.ac(this.dartException)},
-bq(a,b){throw A.u(a,b==null?new Error():b)},
-d7(a,b,c){var t
+fa(){return J.ad(this.dartException)},
+br(a,b){throw A.v(a,b==null?new Error():b)},
+d9(a,b,c){var t
 if(b==null)b=0
 if(c==null)c=0
 t=Error()
-A.bq(A.en(a,b,c),t)},
-en(a,b,c){var t,s,r,q,p,o,n,m,l
+A.br(A.ep(a,b,c),t)},
+ep(a,b,c){var t,s,r,q,p,o,n,m,l
 if(typeof b=="string")t=b
 else{s="[]=;add;removeWhere;retainWhere;removeRange;setRange;setInt8;setInt16;setInt32;setUint8;setUint16;setUint32;setFloat32;setFloat64".split(";")
 r=s.length
@@ -316,10 +316,10 @@ m="a "
 if((n&4)!==0)l="constant "
 else if((n&2)!==0){l="unmodifiable "
 m="an "}else l=(n&1)!==0?"fixed-length ":""
-return new A.ax("'"+t+"': Cannot "+p+" "+m+l+o)},
-f6(a){throw A.b(A.a1(a))},
-K(a){var t,s,r,q,p,o
-a=A.f5(a.replace(String({}),"$receiver$"))
+return new A.az("'"+t+"': Cannot "+p+" "+m+l+o)},
+f8(a){throw A.b(A.S(a))},
+L(a){var t,s,r,q,p,o
+a=A.f7(a.replace(String({}),"$receiver$"))
 t=a.match(/\\\$[a-zA-Z]+\\\$/g)
 if(t==null)t=A.x([],u.s)
 s=t.indexOf("\\$arguments\\$")
@@ -327,54 +327,54 @@ r=t.indexOf("\\$argumentsExpr\\$")
 q=t.indexOf("\\$expr\\$")
 p=t.indexOf("\\$method\\$")
 o=t.indexOf("\\$receiver\\$")
-return new A.bE(a.replace(new RegExp("\\\\\\$arguments\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$argumentsExpr\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$expr\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$method\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$receiver\\\\\\$","g"),"((?:x|[^x])*)"),s,r,q,p,o)},
-bF(a){return function($expr$){var $argumentsExpr$="$arguments$"
+return new A.bF(a.replace(new RegExp("\\\\\\$arguments\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$argumentsExpr\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$expr\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$method\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$receiver\\\\\\$","g"),"((?:x|[^x])*)"),s,r,q,p,o)},
+bG(a){return function($expr$){var $argumentsExpr$="$arguments$"
 try{$expr$.$method$($argumentsExpr$)}catch(t){return t.message}}(a)},
-cE(a){return function($expr$){try{$expr$.$method$}catch(t){return t.message}}(a)},
-c2(a,b){var t=b==null,s=t?null:b.method
-return new A.aW(a,s,t?null:b.receiver)},
-ch(a){if(a==null)return new A.bB(a)
+cG(a){return function($expr$){try{$expr$.$method$}catch(t){return t.message}}(a)},
+c4(a,b){var t=b==null,s=t?null:b.method
+return new A.aX(a,s,t?null:b.receiver)},
+cj(a){if(a==null)return new A.bC(a)
 if(typeof a!=="object")return a
-if("dartException" in a)return A.Z(a,a.dartException)
-return A.eO(a)},
-Z(a,b){if(u.C.b(b))if(b.$thrownJsError==null)b.$thrownJsError=a
+if("dartException" in a)return A.a_(a,a.dartException)
+return A.eQ(a)},
+a_(a,b){if(u.C.b(b))if(b.$thrownJsError==null)b.$thrownJsError=a
 return b},
-eO(a){var t,s,r,q,p,o,n,m,l,k,j,i,h
+eQ(a){var t,s,r,q,p,o,n,m,l,k,j,i,h
 if(!("message" in a))return a
 t=a.message
 if("number" in a&&typeof a.number=="number"){s=a.number
 r=s&65535
-if((B.c.P(s,16)&8191)===10)switch(r){case 438:return A.Z(a,A.c2(A.h(t)+" (Error "+r+")",null))
-case 445:case 5007:A.h(t)
-return A.Z(a,new A.ar())}}if(a instanceof TypeError){q=$.db()
-p=$.dc()
-o=$.dd()
-n=$.de()
-m=$.dh()
-l=$.di()
-k=$.dg()
-$.df()
-j=$.dk()
-i=$.dj()
+if((B.d.R(s,16)&8191)===10)switch(r){case 438:return A.a_(a,A.c4(A.i(t)+" (Error "+r+")",null))
+case 445:case 5007:A.i(t)
+return A.a_(a,new A.at())}}if(a instanceof TypeError){q=$.dd()
+p=$.de()
+o=$.df()
+n=$.dg()
+m=$.dj()
+l=$.dk()
+k=$.di()
+$.dh()
+j=$.dm()
+i=$.dl()
 h=q.v(t)
-if(h!=null)return A.Z(a,A.c2(A.F(t),h))
+if(h!=null)return A.a_(a,A.c4(A.F(t),h))
 else{h=p.v(t)
 if(h!=null){h.method="call"
-return A.Z(a,A.c2(A.F(t),h))}else if(o.v(t)!=null||n.v(t)!=null||m.v(t)!=null||l.v(t)!=null||k.v(t)!=null||n.v(t)!=null||j.v(t)!=null||i.v(t)!=null){A.F(t)
-return A.Z(a,new A.ar())}}return A.Z(a,new A.bj(typeof t=="string"?t:""))}if(a instanceof RangeError){if(typeof t=="string"&&t.indexOf("call stack")!==-1)return new A.au()
+return A.a_(a,A.c4(A.F(t),h))}else if(o.v(t)!=null||n.v(t)!=null||m.v(t)!=null||l.v(t)!=null||k.v(t)!=null||n.v(t)!=null||j.v(t)!=null||i.v(t)!=null){A.F(t)
+return A.a_(a,new A.at())}}return A.a_(a,new A.bk(typeof t=="string"?t:""))}if(a instanceof RangeError){if(typeof t=="string"&&t.indexOf("call stack")!==-1)return new A.aw()
 t=function(b){try{return String(b)}catch(g){}return null}(a)
-return A.Z(a,new A.Q(!1,null,null,typeof t=="string"?t.replace(/^RangeError:\s*/,""):t))}if(typeof InternalError=="function"&&a instanceof InternalError)if(typeof t=="string"&&t==="too much recursion")return new A.au()
+return A.a_(a,new A.R(!1,null,null,typeof t=="string"?t.replace(/^RangeError:\s*/,""):t))}if(typeof InternalError=="function"&&a instanceof InternalError)if(typeof t=="string"&&t==="too much recursion")return new A.aw()
 return a},
-f4(a){if(a==null)return J.c_(a)
-if(typeof a=="object")return A.bb(a)
-return J.c_(a)},
-eS(a,b){var t,s,r,q=a.length
+f6(a){if(a==null)return J.c1(a)
+if(typeof a=="object")return A.bc(a)
+return J.c1(a)},
+eU(a,b){var t,s,r,q=a.length
 for(t=0;t<q;t=r){s=t+1
 r=s+1
-b.u(0,a[t],a[s])}return b},
-dw(a1){var t,s,r,q,p,o,n,m,l,k,j=a1.co,i=a1.iS,h=a1.iI,g=a1.nDA,f=a1.aI,e=a1.fs,d=a1.cs,c=e[0],b=d[0],a=j[c],a0=a1.fT
+b.l(0,a[t],a[s])}return b},
+dy(a1){var t,s,r,q,p,o,n,m,l,k,j=a1.co,i=a1.iS,h=a1.iI,g=a1.nDA,f=a1.aI,e=a1.fs,d=a1.cs,c=e[0],b=d[0],a=j[c],a0=a1.fT
 a0.toString
-t=i?Object.create(new A.bg().constructor.prototype):Object.create(new A.a0(null,null).constructor.prototype)
+t=i?Object.create(new A.bh().constructor.prototype):Object.create(new A.a1(null,null).constructor.prototype)
 t.$initialize=t.constructor
 s=i?function static_tear_off(){this.$initialize()}:function tear_off(a2,a3){this.$initialize(a2,a3)}
 t.constructor=s
@@ -382,24 +382,24 @@ s.prototype=t
 t.$_name=c
 t.$_target=a
 r=!i
-if(r)q=A.cq(c,a,h,g)
+if(r)q=A.cs(c,a,h,g)
 else{t.$static_name=c
-q=a}t.$S=A.ds(a0,i,h)
+q=a}t.$S=A.du(a0,i,h)
 t[b]=q
 for(p=q,o=1;o<e.length;++o){n=e[o]
 if(typeof n=="string"){m=j[n]
 l=n
 n=m}else l=""
 k=d[o]
-if(k!=null){if(r)n=A.cq(l,n,h,g)
+if(k!=null){if(r)n=A.cs(l,n,h,g)
 t[k]=n}if(o===f)p=n}t.$C=p
 t.$R=a1.rC
 t.$D=a1.dV
 return s},
-ds(a,b,c){if(typeof a=="number")return a
+du(a,b,c){if(typeof a=="number")return a
 if(typeof a=="string"){if(b)throw A.b("Cannot compute signature for static tearoff.")
-return function(d,e){return function(){return e(this,d)}}(a,A.dq)}throw A.b("Error in functionType of tearoff")},
-dt(a,b,c,d){var t=A.cp
+return function(d,e){return function(){return e(this,d)}}(a,A.ds)}throw A.b("Error in functionType of tearoff")},
+dv(a,b,c,d){var t=A.cr
 switch(b?-1:a){case 0:return function(e,f){return function(){return f(this)[e]()}}(c,t)
 case 1:return function(e,f){return function(g){return f(this)[e](g)}}(c,t)
 case 2:return function(e,f){return function(g,h){return f(this)[e](g,h)}}(c,t)
@@ -407,10 +407,10 @@ case 3:return function(e,f){return function(g,h,i){return f(this)[e](g,h,i)}}(c,
 case 4:return function(e,f){return function(g,h,i,j){return f(this)[e](g,h,i,j)}}(c,t)
 case 5:return function(e,f){return function(g,h,i,j,k){return f(this)[e](g,h,i,j,k)}}(c,t)
 default:return function(e,f){return function(){return e.apply(f(this),arguments)}}(d,t)}},
-cq(a,b,c,d){if(c)return A.dv(a,b,d)
-return A.dt(b.length,d,a,b)},
-du(a,b,c,d){var t=A.cp,s=A.dr
-switch(b?-1:a){case 0:throw A.b(new A.be("Intercepted function with no arguments."))
+cs(a,b,c,d){if(c)return A.dx(a,b,d)
+return A.dv(b.length,d,a,b)},
+dw(a,b,c,d){var t=A.cr,s=A.dt
+switch(b?-1:a){case 0:throw A.b(new A.bf("Intercepted function with no arguments."))
 case 1:return function(e,f,g){return function(){return f(this)[e](g(this))}}(c,s,t)
 case 2:return function(e,f,g){return function(h){return f(this)[e](g(this),h)}}(c,s,t)
 case 3:return function(e,f,g){return function(h,i){return f(this)[e](g(this),h,i)}}(c,s,t)
@@ -420,68 +420,68 @@ case 6:return function(e,f,g){return function(h,i,j,k,l){return f(this)[e](g(thi
 default:return function(e,f,g){return function(){var r=[g(this)]
 Array.prototype.push.apply(r,arguments)
 return e.apply(f(this),r)}}(d,s,t)}},
-dv(a,b,c){var t,s
-if($.cn==null)$.cn=A.cm("interceptor")
-if($.co==null)$.co=A.cm("receiver")
+dx(a,b,c){var t,s
+if($.cp==null)$.cp=A.co("interceptor")
+if($.cq==null)$.cq=A.co("receiver")
 t=b.length
-s=A.du(t,c,a,b)
+s=A.dw(t,c,a,b)
 return s},
-ca(a){return A.dw(a)},
-dq(a,b){return A.bM(v.typeUniverse,A.aJ(a.a),b)},
-cp(a){return a.a},
-dr(a){return a.b},
-cm(a){var t,s,r,q=new A.a0("receiver","interceptor"),p=Object.getOwnPropertyNames(q)
+cc(a){return A.dy(a)},
+ds(a,b){return A.bN(v.typeUniverse,A.aK(a.a),b)},
+cr(a){return a.a},
+dt(a){return a.b},
+co(a){var t,s,r,q=new A.a1("receiver","interceptor"),p=Object.getOwnPropertyNames(q)
 p.$flags=1
 t=p
 for(p=t.length,s=0;s<p;++s){r=t[s]
-if(q[r]===a)return r}throw A.b(A.cl("Field name "+a+" not found."))},
-bT(a){return v.getIsolateTag(a)},
-f1(a){var t,s,r,q,p,o=A.F($.d4.$1(a)),n=$.bP[o]
+if(q[r]===a)return r}throw A.b(A.cn("Field name "+a+" not found."))},
+bV(a){return v.getIsolateTag(a)},
+f3(a){var t,s,r,q,p,o=A.F($.d6.$1(a)),n=$.bQ[o]
 if(n!=null){Object.defineProperty(a,v.dispatchPropertyName,{value:n,enumerable:false,writable:true,configurable:true})
-return n.i}t=$.bX[o]
+return n.i}t=$.bZ[o]
 if(t!=null)return t
 s=v.interceptorsByTag[o]
-if(s==null){r=A.cV($.d1.$2(a,o))
-if(r!=null){n=$.bP[r]
+if(s==null){r=A.cX($.d3.$2(a,o))
+if(r!=null){n=$.bQ[r]
 if(n!=null){Object.defineProperty(a,v.dispatchPropertyName,{value:n,enumerable:false,writable:true,configurable:true})
-return n.i}t=$.bX[r]
+return n.i}t=$.bZ[r]
 if(t!=null)return t
 s=v.interceptorsByTag[r]
 o=r}}if(s==null)return null
 t=s.prototype
 q=o[0]
-if(q==="!"){n=A.bZ(t)
-$.bP[o]=n
+if(q==="!"){n=A.c0(t)
+$.bQ[o]=n
 Object.defineProperty(a,v.dispatchPropertyName,{value:n,enumerable:false,writable:true,configurable:true})
-return n.i}if(q==="~"){$.bX[o]=t
-return t}if(q==="-"){p=A.bZ(t)
+return n.i}if(q==="~"){$.bZ[o]=t
+return t}if(q==="-"){p=A.c0(t)
 Object.defineProperty(Object.getPrototypeOf(a),v.dispatchPropertyName,{value:p,enumerable:false,writable:true,configurable:true})
-return p.i}if(q==="+")return A.d5(a,t)
-if(q==="*")throw A.b(A.cF(o))
-if(v.leafTags[o]===true){p=A.bZ(t)
+return p.i}if(q==="+")return A.d7(a,t)
+if(q==="*")throw A.b(A.cH(o))
+if(v.leafTags[o]===true){p=A.c0(t)
 Object.defineProperty(Object.getPrototypeOf(a),v.dispatchPropertyName,{value:p,enumerable:false,writable:true,configurable:true})
-return p.i}else return A.d5(a,t)},
-d5(a,b){var t=Object.getPrototypeOf(a)
-Object.defineProperty(t,v.dispatchPropertyName,{value:J.cg(b,t,null,null),enumerable:false,writable:true,configurable:true})
+return p.i}else return A.d7(a,t)},
+d7(a,b){var t=Object.getPrototypeOf(a)
+Object.defineProperty(t,v.dispatchPropertyName,{value:J.ci(b,t,null,null),enumerable:false,writable:true,configurable:true})
 return b},
-bZ(a){return J.cg(a,!1,null,!!a.$iy)},
-f3(a,b,c){var t=b.prototype
-if(v.leafTags[a]===true)return A.bZ(t)
-else return J.cg(t,c,null,null)},
-eX(){if(!0===$.ce)return
-$.ce=!0
-A.eY()},
-eY(){var t,s,r,q,p,o,n,m
-$.bP=Object.create(null)
-$.bX=Object.create(null)
-A.eW()
+c0(a){return J.ci(a,!1,null,!!a.$iy)},
+f5(a,b,c){var t=b.prototype
+if(v.leafTags[a]===true)return A.c0(t)
+else return J.ci(t,c,null,null)},
+eZ(){if(!0===$.cg)return
+$.cg=!0
+A.f_()},
+f_(){var t,s,r,q,p,o,n,m
+$.bQ=Object.create(null)
+$.bZ=Object.create(null)
+A.eY()
 t=v.interceptorsByTag
 s=Object.getOwnPropertyNames(t)
 if(typeof window!="undefined"){window
 r=function(){}
 for(q=0;q<s.length;++q){p=s[q]
-o=$.d6.$1(p)
-if(o!=null){n=A.f3(p,t[p],o)
+o=$.d8.$1(p)
+if(o!=null){n=A.f5(p,t[p],o)
 if(n!=null){Object.defineProperty(o,v.dispatchPropertyName,{value:n,enumerable:false,writable:true,configurable:true})
 r.prototype=o}}}}for(q=0;q<s.length;++q){p=s[q]
 if(/^[A-Za-z_]/.test(p)){m=t[p]
@@ -490,70 +490,79 @@ t["~"+p]=m
 t["-"+p]=m
 t["+"+p]=m
 t["*"+p]=m}}},
-eW(){var t,s,r,q,p,o,n=B.p()
-n=A.aa(B.q,A.aa(B.r,A.aa(B.k,A.aa(B.k,A.aa(B.t,A.aa(B.u,A.aa(B.v(B.j),n)))))))
+eY(){var t,s,r,q,p,o,n=B.t()
+n=A.ab(B.u,A.ab(B.v,A.ab(B.m,A.ab(B.m,A.ab(B.w,A.ab(B.x,A.ab(B.y(B.l),n)))))))
 if(typeof dartNativeDispatchHooksTransformer!="undefined"){t=dartNativeDispatchHooksTransformer
 if(typeof t=="function")t=[t]
 if(Array.isArray(t))for(s=0;s<t.length;++s){r=t[s]
 if(typeof r=="function")n=r(n)||n}}q=n.getTag
 p=n.getUnknownTag
 o=n.prototypeForTag
-$.d4=new A.bU(q)
-$.d1=new A.bV(p)
-$.d6=new A.bW(o)},
-aa(a,b){return a(b)||b},
-eQ(a,b){var t=b.length,s=v.rttc[""+t+";"+a]
+$.d6=new A.bW(q)
+$.d3=new A.bX(p)
+$.d8=new A.bY(o)},
+ab(a,b){return a(b)||b},
+eS(a,b){var t=b.length,s=v.rttc[""+t+";"+a]
 if(s==null)return null
 if(t===0)return s
 if(t===s.length)return s.apply(null,b)
 return s(b)},
-dF(a,b,c,d,e,f){var t=b?"m":"",s=c?"":"i",r=d?"u":"",q=e?"s":"",p=function(g,h){try{return new RegExp(g,h)}catch(o){return o}}(a,t+s+r+q+f)
+dH(a,b,c,d,e,f){var t=b?"m":"",s=c?"":"i",r=d?"u":"",q=e?"s":"",p=function(g,h){try{return new RegExp(g,h)}catch(o){return o}}(a,t+s+r+q+f)
 if(p instanceof RegExp)return p
-throw A.b(A.c0("Illegal RegExp pattern ("+String(p)+")",a))},
-f5(a){if(/[[\]{}()*+?.\\^$|]/.test(a))return a.replace(/[[\]{}()*+?.\\^$|]/g,"\\$&")
+throw A.b(A.c2("Illegal RegExp pattern ("+String(p)+")",a))},
+f7(a){if(/[[\]{}()*+?.\\^$|]/.test(a))return a.replace(/[[\]{}()*+?.\\^$|]/g,"\\$&")
 return a},
-ad:function ad(){},
-p:function p(a,b,c){this.a=a
+ae:function ae(){},
+d:function d(a,b,c){this.a=a
 this.b=b
 this.$ti=c},
-ay:function ay(a,b){this.a=a
+aA:function aA(a,b){this.a=a
 this.$ti=b},
-bo:function bo(a,b,c){var _=this
+bp:function bp(a,b,c){var _=this
 _.a=a
 _.b=b
 _.c=0
 _.d=null
 _.$ti=c},
-at:function at(){},
-bE:function bE(a,b,c,d,e,f){var _=this
+av:function av(){},
+bF:function bF(a,b,c,d,e,f){var _=this
 _.a=a
 _.b=b
 _.c=c
 _.d=d
 _.e=e
 _.f=f},
-ar:function ar(){},
-aW:function aW(a,b,c){this.a=a
+at:function at(){},
+aX:function aX(a,b,c){this.a=a
 this.b=b
 this.c=c},
-bj:function bj(a){this.a=a},
-bB:function bB(a){this.a=a},
-L:function L(){},
-aM:function aM(){},
+bk:function bk(a){this.a=a},
+bC:function bC(a){this.a=a},
+M:function M(){},
+aN:function aN(){},
+bi:function bi(){},
 bh:function bh(){},
-bg:function bg(){},
-a0:function a0(a,b){this.a=a
+a1:function a1(a,b){this.a=a
 this.b=b},
-be:function be(a){this.a=a},
-I:function I(a){var _=this
+bf:function bf(a){this.a=a},
+J:function J(a){var _=this
 _.a=0
 _.f=_.e=_.d=_.c=_.b=null
 _.r=0
 _.$ti=a},
-bx:function bx(a,b){this.a=a
+bv:function bv(a){this.a=a},
+bz:function bz(a,b){this.a=a
 this.b=b
 this.c=null},
-R:function R(a,b){this.a=a
+T:function T(a,b){this.a=a
+this.$ti=b},
+b0:function b0(a,b,c,d){var _=this
+_.a=a
+_.b=b
+_.c=c
+_.d=null
+_.$ti=d},
+K:function K(a,b){this.a=a
 this.$ti=b},
 b_:function b_(a,b,c,d){var _=this
 _.a=a
@@ -561,289 +570,281 @@ _.b=b
 _.c=c
 _.d=null
 _.$ti=d},
-J:function J(a,b){this.a=a
-this.$ti=b},
-aZ:function aZ(a,b,c,d){var _=this
-_.a=a
-_.b=b
-_.c=c
-_.d=null
-_.$ti=d},
-bU:function bU(a){this.a=a},
-bV:function bV(a){this.a=a},
 bW:function bW(a){this.a=a},
-bs:function bs(a,b){var _=this
+bX:function bX(a){this.a=a},
+bY:function bY(a){this.a=a},
+bt:function bt(a,b){var _=this
 _.a=a
 _.b=b
 _.e=_.c=null},
 a6:function a6(){},
-ao:function ao(){},
-b0:function b0(){},
-a7:function a7(){},
-am:function am(){},
-an:function an(){},
+aq:function aq(){},
 b1:function b1(){},
+a7:function a7(){},
+ao:function ao(){},
+ap:function ap(){},
 b2:function b2(){},
 b3:function b3(){},
 b4:function b4(){},
 b5:function b5(){},
 b6:function b6(){},
 b7:function b7(){},
-ap:function ap(){},
 b8:function b8(){},
-az:function az(){},
-aA:function aA(){},
+ar:function ar(){},
+b9:function b9(){},
 aB:function aB(){},
 aC:function aC(){},
-c4(a,b){var t=b.c
-return t==null?b.c=A.aF(a,"cr",[b.x]):t},
-cC(a){var t=a.w
-if(t===6||t===7)return A.cC(a.x)
+aD:function aD(){},
+aE:function aE(){},
+c6(a,b){var t=b.c
+return t==null?b.c=A.aH(a,"ct",[b.x]):t},
+cE(a){var t=a.w
+if(t===6||t===7)return A.cE(a.x)
 return t===11||t===12},
-dO(a){return a.as},
-aI(a){return A.bL(v.typeUniverse,a,!1)},
-T(a0,a1,a2,a3){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a=a1.w
+dQ(a){return a.as},
+aJ(a){return A.bM(v.typeUniverse,a,!1)},
+V(a0,a1,a2,a3){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a=a1.w
 switch(a){case 5:case 1:case 2:case 3:case 4:return a1
 case 6:t=a1.x
-s=A.T(a0,t,a2,a3)
+s=A.V(a0,t,a2,a3)
 if(s===t)return a1
-return A.cN(a0,s,!0)
+return A.cP(a0,s,!0)
 case 7:t=a1.x
-s=A.T(a0,t,a2,a3)
+s=A.V(a0,t,a2,a3)
 if(s===t)return a1
-return A.cM(a0,s,!0)
+return A.cO(a0,s,!0)
 case 8:r=a1.y
-q=A.a9(a0,r,a2,a3)
+q=A.aa(a0,r,a2,a3)
 if(q===r)return a1
-return A.aF(a0,a1.x,q)
+return A.aH(a0,a1.x,q)
 case 9:p=a1.x
-o=A.T(a0,p,a2,a3)
+o=A.V(a0,p,a2,a3)
 n=a1.y
-m=A.a9(a0,n,a2,a3)
+m=A.aa(a0,n,a2,a3)
 if(o===p&&m===n)return a1
-return A.c5(a0,o,m)
+return A.c7(a0,o,m)
 case 10:l=a1.x
 k=a1.y
-j=A.a9(a0,k,a2,a3)
+j=A.aa(a0,k,a2,a3)
 if(j===k)return a1
-return A.cO(a0,l,j)
+return A.cQ(a0,l,j)
 case 11:i=a1.x
-h=A.T(a0,i,a2,a3)
+h=A.V(a0,i,a2,a3)
 g=a1.y
-f=A.eL(a0,g,a2,a3)
+f=A.eN(a0,g,a2,a3)
 if(h===i&&f===g)return a1
-return A.cL(a0,h,f)
+return A.cN(a0,h,f)
 case 12:e=a1.y
 a3+=e.length
-d=A.a9(a0,e,a2,a3)
+d=A.aa(a0,e,a2,a3)
 p=a1.x
-o=A.T(a0,p,a2,a3)
+o=A.V(a0,p,a2,a3)
 if(d===e&&o===p)return a1
-return A.c6(a0,o,d,!0)
+return A.c8(a0,o,d,!0)
 case 13:c=a1.x
 if(c<a3)return a1
 b=a2[c-a3]
 if(b==null)return a1
 return b
-default:throw A.b(A.aL("Attempted to substitute unexpected RTI kind "+a))}},
-a9(a,b,c,d){var t,s,r,q,p=b.length,o=A.bN(p)
+default:throw A.b(A.aM("Attempted to substitute unexpected RTI kind "+a))}},
+aa(a,b,c,d){var t,s,r,q,p=b.length,o=A.bO(p)
 for(t=!1,s=0;s<p;++s){r=b[s]
-q=A.T(a,r,c,d)
+q=A.V(a,r,c,d)
 if(q!==r)t=!0
 o[s]=q}return t?o:b},
-eM(a,b,c,d){var t,s,r,q,p,o,n=b.length,m=A.bN(n)
+eO(a,b,c,d){var t,s,r,q,p,o,n=b.length,m=A.bO(n)
 for(t=!1,s=0;s<n;s+=3){r=b[s]
 q=b[s+1]
 p=b[s+2]
-o=A.T(a,p,c,d)
+o=A.V(a,p,c,d)
 if(o!==p)t=!0
 m.splice(s,3,r,q,o)}return t?m:b},
-eL(a,b,c,d){var t,s=b.a,r=A.a9(a,s,c,d),q=b.b,p=A.a9(a,q,c,d),o=b.c,n=A.eM(a,o,c,d)
+eN(a,b,c,d){var t,s=b.a,r=A.aa(a,s,c,d),q=b.b,p=A.aa(a,q,c,d),o=b.c,n=A.eO(a,o,c,d)
 if(r===s&&p===q&&n===o)return b
-t=new A.bl()
+t=new A.bm()
 t.a=r
 t.b=p
 t.c=n
 return t},
 x(a,b){a[v.arrayRti]=b
 return a},
-d2(a){var t=a.$S
-if(t!=null){if(typeof t=="number")return A.eV(t)
+d4(a){var t=a.$S
+if(t!=null){if(typeof t=="number")return A.eX(t)
 return a.$S()}return null},
-eZ(a,b){var t
-if(A.cC(b))if(a instanceof A.L){t=A.d2(a)
-if(t!=null)return t}return A.aJ(a)},
-aJ(a){if(a instanceof A.m)return A.w(a)
-if(Array.isArray(a))return A.aH(a)
-return A.c7(J.W(a))},
-aH(a){var t=a[v.arrayRti],s=u.b
+f0(a,b){var t
+if(A.cE(b))if(a instanceof A.M){t=A.d4(a)
+if(t!=null)return t}return A.aK(a)},
+aK(a){if(a instanceof A.n)return A.r(a)
+if(Array.isArray(a))return A.a9(a)
+return A.c9(J.X(a))},
+a9(a){var t=a[v.arrayRti],s=u.b
 if(t==null)return s
 if(t.constructor!==s.constructor)return s
 return t},
-w(a){var t=a.$ti
-return t!=null?t:A.c7(a)},
-c7(a){var t=a.constructor,s=t.$ccache
+r(a){var t=a.$ti
+return t!=null?t:A.c9(a)},
+c9(a){var t=a.constructor,s=t.$ccache
 if(s!=null)return s
-return A.eu(a,t)},
-eu(a,b){var t=a instanceof A.L?Object.getPrototypeOf(Object.getPrototypeOf(a)).constructor:b,s=A.eb(v.typeUniverse,t.name)
+return A.ew(a,t)},
+ew(a,b){var t=a instanceof A.M?Object.getPrototypeOf(Object.getPrototypeOf(a)).constructor:b,s=A.ed(v.typeUniverse,t.name)
 b.$ccache=s
 return s},
-eV(a){var t,s=v.types,r=s[a]
-if(typeof r=="string"){t=A.bL(v.typeUniverse,r,!1)
+eX(a){var t,s=v.types,r=s[a]
+if(typeof r=="string"){t=A.bM(v.typeUniverse,r,!1)
 s[a]=t
 return t}return r},
-eU(a){return A.V(A.w(a))},
-eK(a){var t=a instanceof A.L?A.d2(a):null
+eW(a){return A.W(A.r(a))},
+eM(a){var t=a instanceof A.M?A.d4(a):null
 if(t!=null)return t
-if(u.R.b(a))return J.dp(a).a
-if(Array.isArray(a))return A.aH(a)
-return A.aJ(a)},
-V(a){var t=a.r
-return t==null?a.r=new A.bK(a):t},
-G(a){return A.V(A.bL(v.typeUniverse,a,!1))},
-et(a){var t=this
-t.b=A.eJ(t)
+if(u.R.b(a))return J.dr(a).a
+if(Array.isArray(a))return A.a9(a)
+return A.aK(a)},
+W(a){var t=a.r
+return t==null?a.r=new A.bL(a):t},
+H(a){return A.W(A.bM(v.typeUniverse,a,!1))},
+ev(a){var t=this
+t.b=A.eL(t)
 return t.b(a)},
-eJ(a){var t,s,r,q,p
-if(a===u.K)return A.eA
-if(A.X(a))return A.eE
+eL(a){var t,s,r,q,p
+if(a===u.K)return A.eC
+if(A.Y(a))return A.eG
 t=a.w
-if(t===6)return A.er
-if(t===1)return A.d_
-if(t===7)return A.ev
-s=A.eI(a)
+if(t===6)return A.et
+if(t===1)return A.d1
+if(t===7)return A.ex
+s=A.eK(a)
 if(s!=null)return s
 if(t===8){r=a.x
-if(a.y.every(A.X)){a.f="$i"+r
-if(r==="e")return A.ey
-if(a===u.m)return A.ex
-return A.eD}}else if(t===10){q=A.eQ(a.x,a.y)
-p=q==null?A.d_:q
-return p==null?A.cU(p):p}return A.ep},
-eI(a){if(a.w===8){if(a===u.S)return A.c9
-if(a===u.i||a===u.H)return A.ez
-if(a===u.N)return A.eC
-if(a===u.y)return A.c8}return null},
-es(a){var t=this,s=A.eo
-if(A.X(t))s=A.ek
-else if(t===u.K)s=A.cU
-else if(A.ab(t)){s=A.eq
-if(t===u.x)s=A.cS
-else if(t===u.v)s=A.cV
-else if(t===u.u)s=A.ee
-else if(t===u.n)s=A.cT
-else if(t===u.I)s=A.eg
-else if(t===u.A)s=A.ei}else if(t===u.S)s=A.bp
+if(a.y.every(A.Y)){a.f="$i"+r
+if(r==="f")return A.eA
+if(a===u.m)return A.ez
+return A.eF}}else if(t===10){q=A.eS(a.x,a.y)
+p=q==null?A.d1:q
+return p==null?A.cW(p):p}return A.er},
+eK(a){if(a.w===8){if(a===u.S)return A.cb
+if(a===u.i||a===u.H)return A.eB
+if(a===u.N)return A.eE
+if(a===u.y)return A.ca}return null},
+eu(a){var t=this,s=A.eq
+if(A.Y(t))s=A.em
+else if(t===u.K)s=A.cW
+else if(A.ac(t)){s=A.es
+if(t===u.x)s=A.cU
+else if(t===u.v)s=A.cX
+else if(t===u.u)s=A.eg
+else if(t===u.n)s=A.cV
+else if(t===u.I)s=A.ei
+else if(t===u.A)s=A.ek}else if(t===u.S)s=A.bq
 else if(t===u.N)s=A.F
-else if(t===u.y)s=A.ed
-else if(t===u.H)s=A.ej
-else if(t===u.i)s=A.ef
-else if(t===u.m)s=A.eh
+else if(t===u.y)s=A.ef
+else if(t===u.H)s=A.el
+else if(t===u.i)s=A.eh
+else if(t===u.m)s=A.ej
 t.a=s
 return t.a(a)},
-ep(a){var t=this
-if(a==null)return A.ab(t)
-return A.f0(v.typeUniverse,A.eZ(a,t),t)},
-er(a){if(a==null)return!0
+er(a){var t=this
+if(a==null)return A.ac(t)
+return A.f2(v.typeUniverse,A.f0(a,t),t)},
+et(a){if(a==null)return!0
 return this.x.b(a)},
-eD(a){var t,s=this
-if(a==null)return A.ab(s)
+eF(a){var t,s=this
+if(a==null)return A.ac(s)
 t=s.f
-if(a instanceof A.m)return!!a[t]
-return!!J.W(a)[t]},
-ey(a){var t,s=this
-if(a==null)return A.ab(s)
+if(a instanceof A.n)return!!a[t]
+return!!J.X(a)[t]},
+eA(a){var t,s=this
+if(a==null)return A.ac(s)
 if(typeof a!="object")return!1
 if(Array.isArray(a))return!0
 t=s.f
-if(a instanceof A.m)return!!a[t]
-return!!J.W(a)[t]},
-ex(a){var t=this
+if(a instanceof A.n)return!!a[t]
+return!!J.X(a)[t]},
+ez(a){var t=this
 if(a==null)return!1
-if(typeof a=="object"){if(a instanceof A.m)return!!a[t.f]
+if(typeof a=="object"){if(a instanceof A.n)return!!a[t.f]
 return!0}if(typeof a=="function")return!0
 return!1},
-cZ(a){if(typeof a=="object"){if(a instanceof A.m)return u.m.b(a)
+d0(a){if(typeof a=="object"){if(a instanceof A.n)return u.m.b(a)
 return!0}if(typeof a=="function")return!0
 return!1},
-eo(a){var t=this
-if(a==null){if(A.ab(t))return a}else if(t.b(a))return a
-throw A.u(A.cW(a,t),new Error())},
 eq(a){var t=this
+if(a==null){if(A.ac(t))return a}else if(t.b(a))return a
+throw A.v(A.cY(a,t),new Error())},
+es(a){var t=this
 if(a==null||t.b(a))return a
-throw A.u(A.cW(a,t),new Error())},
-cW(a,b){return new A.aD("TypeError: "+A.cH(a,A.A(b,null)))},
-cH(a,b){return A.aQ(a)+": type '"+A.A(A.eK(a),null)+"' is not a subtype of type '"+b+"'"},
-D(a,b){return new A.aD("TypeError: "+A.cH(a,b))},
-ev(a){var t=this
-return t.x.b(a)||A.c4(v.typeUniverse,t).b(a)},
-eA(a){return a!=null},
-cU(a){if(a!=null)return a
-throw A.u(A.D(a,"Object"),new Error())},
-eE(a){return!0},
-ek(a){return a},
-d_(a){return!1},
-c8(a){return!0===a||!1===a},
-ed(a){if(!0===a)return!0
+throw A.v(A.cY(a,t),new Error())},
+cY(a,b){return new A.aF("TypeError: "+A.cJ(a,A.B(b,null)))},
+cJ(a,b){return A.aR(a)+": type '"+A.B(A.eM(a),null)+"' is not a subtype of type '"+b+"'"},
+D(a,b){return new A.aF("TypeError: "+A.cJ(a,b))},
+ex(a){var t=this
+return t.x.b(a)||A.c6(v.typeUniverse,t).b(a)},
+eC(a){return a!=null},
+cW(a){if(a!=null)return a
+throw A.v(A.D(a,"Object"),new Error())},
+eG(a){return!0},
+em(a){return a},
+d1(a){return!1},
+ca(a){return!0===a||!1===a},
+ef(a){if(!0===a)return!0
 if(!1===a)return!1
-throw A.u(A.D(a,"bool"),new Error())},
-ee(a){if(!0===a)return!0
+throw A.v(A.D(a,"bool"),new Error())},
+eg(a){if(!0===a)return!0
 if(!1===a)return!1
 if(a==null)return a
-throw A.u(A.D(a,"bool?"),new Error())},
-ef(a){if(typeof a=="number")return a
-throw A.u(A.D(a,"double"),new Error())},
-eg(a){if(typeof a=="number")return a
+throw A.v(A.D(a,"bool?"),new Error())},
+eh(a){if(typeof a=="number")return a
+throw A.v(A.D(a,"double"),new Error())},
+ei(a){if(typeof a=="number")return a
 if(a==null)return a
-throw A.u(A.D(a,"double?"),new Error())},
-c9(a){return typeof a=="number"&&Math.floor(a)===a},
-bp(a){if(typeof a=="number"&&Math.floor(a)===a)return a
-throw A.u(A.D(a,"int"),new Error())},
-cS(a){if(typeof a=="number"&&Math.floor(a)===a)return a
+throw A.v(A.D(a,"double?"),new Error())},
+cb(a){return typeof a=="number"&&Math.floor(a)===a},
+bq(a){if(typeof a=="number"&&Math.floor(a)===a)return a
+throw A.v(A.D(a,"int"),new Error())},
+cU(a){if(typeof a=="number"&&Math.floor(a)===a)return a
 if(a==null)return a
-throw A.u(A.D(a,"int?"),new Error())},
-ez(a){return typeof a=="number"},
-ej(a){if(typeof a=="number")return a
-throw A.u(A.D(a,"num"),new Error())},
-cT(a){if(typeof a=="number")return a
+throw A.v(A.D(a,"int?"),new Error())},
+eB(a){return typeof a=="number"},
+el(a){if(typeof a=="number")return a
+throw A.v(A.D(a,"num"),new Error())},
+cV(a){if(typeof a=="number")return a
 if(a==null)return a
-throw A.u(A.D(a,"num?"),new Error())},
-eC(a){return typeof a=="string"},
+throw A.v(A.D(a,"num?"),new Error())},
+eE(a){return typeof a=="string"},
 F(a){if(typeof a=="string")return a
-throw A.u(A.D(a,"String"),new Error())},
-cV(a){if(typeof a=="string")return a
+throw A.v(A.D(a,"String"),new Error())},
+cX(a){if(typeof a=="string")return a
 if(a==null)return a
-throw A.u(A.D(a,"String?"),new Error())},
-eh(a){if(A.cZ(a))return a
-throw A.u(A.D(a,"JSObject"),new Error())},
-ei(a){if(a==null)return a
-if(A.cZ(a))return a
-throw A.u(A.D(a,"JSObject?"),new Error())},
-d0(a,b){var t,s,r
-for(t="",s="",r=0;r<a.length;++r,s=", ")t+=s+A.A(a[r],b)
+throw A.v(A.D(a,"String?"),new Error())},
+ej(a){if(A.d0(a))return a
+throw A.v(A.D(a,"JSObject"),new Error())},
+ek(a){if(a==null)return a
+if(A.d0(a))return a
+throw A.v(A.D(a,"JSObject?"),new Error())},
+d2(a,b){var t,s,r
+for(t="",s="",r=0;r<a.length;++r,s=", ")t+=s+A.B(a[r],b)
 return t},
-eH(a,b){var t,s,r,q,p,o,n=a.x,m=a.y
-if(""===n)return"("+A.d0(m,b)+")"
+eJ(a,b){var t,s,r,q,p,o,n=a.x,m=a.y
+if(""===n)return"("+A.d2(m,b)+")"
 t=m.length
 s=n.split(",")
 r=s.length-t
 for(q="(",p="",o=0;o<t;++o,p=", "){q+=p
 if(r===0)q+="{"
-q+=A.A(m[o],b)
+q+=A.B(m[o],b)
 if(r>=0)q+=" "+s[r];++r}return q+"})"},
-cX(a2,a3,a4){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=", ",a1=null
+cZ(a2,a3,a4){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=", ",a1=null
 if(a4!=null){t=a4.length
 if(a3==null)a3=A.x([],u.s)
 else a1=a3.length
 s=a3.length
-for(r=t;r>0;--r)B.a.q(a3,"T"+(s+r))
+for(r=t;r>0;--r)B.a.t(a3,"T"+(s+r))
 for(q=u.X,p="<",o="",r=0;r<t;++r,o=a0){n=a3.length
 m=n-1-r
-if(!(m>=0))return A.i(a3,m)
+if(!(m>=0))return A.j(a3,m)
 p=p+o+a3[m]
 l=a4[r]
 k=l.w
-if(!(k===2||k===3||k===4||k===5||l===q))p+=" extends "+A.A(l,a3)}p+=">"}else p=""
+if(!(k===2||k===3||k===4||k===5||l===q))p+=" extends "+A.B(l,a3)}p+=">"}else p=""
 q=a2.x
 j=a2.y
 i=j.a
@@ -852,131 +853,131 @@ g=j.b
 f=g.length
 e=j.c
 d=e.length
-c=A.A(q,a3)
-for(b="",a="",r=0;r<h;++r,a=a0)b+=a+A.A(i[r],a3)
+c=A.B(q,a3)
+for(b="",a="",r=0;r<h;++r,a=a0)b+=a+A.B(i[r],a3)
 if(f>0){b+=a+"["
-for(a="",r=0;r<f;++r,a=a0)b+=a+A.A(g[r],a3)
+for(a="",r=0;r<f;++r,a=a0)b+=a+A.B(g[r],a3)
 b+="]"}if(d>0){b+=a+"{"
 for(a="",r=0;r<d;r+=3,a=a0){b+=a
 if(e[r+1])b+="required "
-b+=A.A(e[r+2],a3)+" "+e[r]}b+="}"}if(a1!=null){a3.toString
+b+=A.B(e[r+2],a3)+" "+e[r]}b+="}"}if(a1!=null){a3.toString
 a3.length=a1}return p+"("+b+") => "+c},
-A(a,b){var t,s,r,q,p,o,n,m=a.w
+B(a,b){var t,s,r,q,p,o,n,m=a.w
 if(m===5)return"erased"
 if(m===2)return"dynamic"
 if(m===3)return"void"
 if(m===1)return"Never"
 if(m===4)return"any"
 if(m===6){t=a.x
-s=A.A(t,b)
+s=A.B(t,b)
 r=t.w
-return(r===11||r===12?"("+s+")":s)+"?"}if(m===7)return"FutureOr<"+A.A(a.x,b)+">"
-if(m===8){q=A.eN(a.x)
+return(r===11||r===12?"("+s+")":s)+"?"}if(m===7)return"FutureOr<"+A.B(a.x,b)+">"
+if(m===8){q=A.eP(a.x)
 p=a.y
-return p.length>0?q+("<"+A.d0(p,b)+">"):q}if(m===10)return A.eH(a,b)
-if(m===11)return A.cX(a,b,null)
-if(m===12)return A.cX(a.x,b,a.y)
+return p.length>0?q+("<"+A.d2(p,b)+">"):q}if(m===10)return A.eJ(a,b)
+if(m===11)return A.cZ(a,b,null)
+if(m===12)return A.cZ(a.x,b,a.y)
 if(m===13){o=a.x
 n=b.length
 o=n-1-o
-if(!(o>=0&&o<n))return A.i(b,o)
+if(!(o>=0&&o<n))return A.j(b,o)
 return b[o]}return"?"},
-eN(a){var t=A.d8(a)
+eP(a){var t=A.da(a)
 if(t!=null)return t
 return"minified:"+a},
-ec(a,b){var t=a.tR[b]
+ee(a,b){var t=a.tR[b]
 while(typeof t=="string")t=a.tR[t]
 return t},
-eb(a,b){var t,s,r,q,p,o=a.eT,n=o[b]
-if(n==null)return A.bL(a,b,!1)
+ed(a,b){var t,s,r,q,p,o=a.eT,n=o[b]
+if(n==null)return A.bM(a,b,!1)
 else if(typeof n=="number"){t=n
-s=A.aG(a,5,"#")
-r=A.bN(t)
+s=A.aI(a,5,"#")
+r=A.bO(t)
 for(q=0;q<t;++q)r[q]=s
-p=A.aF(a,b,r)
+p=A.aH(a,b,r)
 o[b]=p
 return p}else return n},
-e9(a,b){return A.cQ(a.tR,b)},
-e8(a,b){return A.cQ(a.eT,b)},
-bL(a,b,c){var t,s=a.eC,r=s.get(b)
+eb(a,b){return A.cS(a.tR,b)},
+ea(a,b){return A.cS(a.eT,b)},
+bM(a,b,c){var t,s=a.eC,r=s.get(b)
 if(r!=null)return r
-t=A.cP(a,null,b,!1)
+t=A.cR(a,null,b,!1)
 s.set(b,t)
 return t},
-bM(a,b,c){var t,s,r=b.z
+bN(a,b,c){var t,s,r=b.z
 if(r==null)r=b.z=new Map()
 t=r.get(c)
 if(t!=null)return t
-s=A.cP(a,b,c,!0)
+s=A.cR(a,b,c,!0)
 r.set(c,s)
 return s},
-ea(a,b,c){var t,s,r,q=b.Q
+ec(a,b,c){var t,s,r,q=b.Q
 if(q==null)q=b.Q=new Map()
 t=c.as
 s=q.get(t)
 if(s!=null)return s
-r=A.c5(a,b,c.w===9?c.y:[c])
+r=A.c7(a,b,c.w===9?c.y:[c])
 q.set(t,r)
 return r},
-cP(a,b,c,d){return A.e1(A.dW(a,b,c,d))},
-P(a,b){b.a=A.es
-b.b=A.et
+cR(a,b,c,d){return A.e3(A.dY(a,b,c,d))},
+Q(a,b){b.a=A.eu
+b.b=A.ev
 return b},
-aG(a,b,c){var t,s,r=a.eC.get(c)
+aI(a,b,c){var t,s,r=a.eC.get(c)
 if(r!=null)return r
 t=new A.E(null,null)
 t.w=b
 t.as=c
-s=A.P(a,t)
+s=A.Q(a,t)
 a.eC.set(c,s)
 return s},
-cN(a,b,c){var t,s=b.as+"?",r=a.eC.get(s)
+cP(a,b,c){var t,s=b.as+"?",r=a.eC.get(s)
 if(r!=null)return r
-t=A.e6(a,b,s,c)
+t=A.e8(a,b,s,c)
 a.eC.set(s,t)
 return t},
-e6(a,b,c,d){var t,s,r
+e8(a,b,c,d){var t,s,r
 if(d){t=b.w
 s=!0
-if(!A.X(b))if(!(b===u.P||b===u.T))if(t!==6)s=t===7&&A.ab(b.x)
+if(!A.Y(b))if(!(b===u.P||b===u.T))if(t!==6)s=t===7&&A.ac(b.x)
 if(s)return b
 else if(t===1)return u.P}r=new A.E(null,null)
 r.w=6
 r.x=b
 r.as=c
-return A.P(a,r)},
-cM(a,b,c){var t,s=b.as+"/",r=a.eC.get(s)
+return A.Q(a,r)},
+cO(a,b,c){var t,s=b.as+"/",r=a.eC.get(s)
 if(r!=null)return r
-t=A.e4(a,b,s,c)
+t=A.e6(a,b,s,c)
 a.eC.set(s,t)
 return t},
-e4(a,b,c,d){var t,s
+e6(a,b,c,d){var t,s
 if(d){t=b.w
-if(A.X(b)||b===u.K)return b
-else if(t===1)return A.aF(a,"cr",[b])
+if(A.Y(b)||b===u.K)return b
+else if(t===1)return A.aH(a,"ct",[b])
 else if(b===u.P||b===u.T)return u.O}s=new A.E(null,null)
 s.w=7
 s.x=b
 s.as=c
-return A.P(a,s)},
-e7(a,b){var t,s,r=""+b+"^",q=a.eC.get(r)
+return A.Q(a,s)},
+e9(a,b){var t,s,r=""+b+"^",q=a.eC.get(r)
 if(q!=null)return q
 t=new A.E(null,null)
 t.w=13
 t.x=b
 t.as=r
-s=A.P(a,t)
+s=A.Q(a,t)
 a.eC.set(r,s)
 return s},
-aE(a){var t,s,r,q=a.length
+aG(a){var t,s,r,q=a.length
 for(t="",s="",r=0;r<q;++r,s=",")t+=s+a[r].as
 return t},
-e3(a){var t,s,r,q,p,o=a.length
+e5(a){var t,s,r,q,p,o=a.length
 for(t="",s="",r=0;r<o;r+=3,s=","){q=a[r]
 p=a[r+1]?"!":":"
 t+=s+q+p+a[r+2].as}return t},
-aF(a,b,c){var t,s,r,q=b
-if(c.length>0)q+="<"+A.aE(c)+">"
+aH(a,b,c){var t,s,r,q=b
+if(c.length>0)q+="<"+A.aG(c)+">"
 t=a.eC.get(q)
 if(t!=null)return t
 s=new A.E(null,null)
@@ -985,13 +986,13 @@ s.x=b
 s.y=c
 if(c.length>0)s.c=c[0]
 s.as=q
-r=A.P(a,s)
+r=A.Q(a,s)
 a.eC.set(q,r)
 return r},
-c5(a,b,c){var t,s,r,q,p,o
+c7(a,b,c){var t,s,r,q,p,o
 if(b.w===9){t=b.x
 s=b.y.concat(c)}else{s=c
-t=b}r=t.as+(";<"+A.aE(s)+">")
+t=b}r=t.as+(";<"+A.aG(s)+">")
 q=a.eC.get(r)
 if(q!=null)return q
 p=new A.E(null,null)
@@ -999,23 +1000,23 @@ p.w=9
 p.x=t
 p.y=s
 p.as=r
-o=A.P(a,p)
+o=A.Q(a,p)
 a.eC.set(r,o)
 return o},
-cO(a,b,c){var t,s,r="+"+(b+"("+A.aE(c)+")"),q=a.eC.get(r)
+cQ(a,b,c){var t,s,r="+"+(b+"("+A.aG(c)+")"),q=a.eC.get(r)
 if(q!=null)return q
 t=new A.E(null,null)
 t.w=10
 t.x=b
 t.y=c
 t.as=r
-s=A.P(a,t)
+s=A.Q(a,t)
 a.eC.set(r,s)
 return s},
-cL(a,b,c){var t,s,r,q,p,o=b.as,n=c.a,m=n.length,l=c.b,k=l.length,j=c.c,i=j.length,h="("+A.aE(n)
+cN(a,b,c){var t,s,r,q,p,o=b.as,n=c.a,m=n.length,l=c.b,k=l.length,j=c.c,i=j.length,h="("+A.aG(n)
 if(k>0){t=m>0?",":""
-h+=t+"["+A.aE(l)+"]"}if(i>0){t=m>0?",":""
-h+=t+"{"+A.e3(j)+"}"}s=o+(h+")")
+h+=t+"["+A.aG(l)+"]"}if(i>0){t=m>0?",":""
+h+=t+"{"+A.e5(j)+"}"}s=o+(h+")")
 r=a.eC.get(s)
 if(r!=null)return r
 q=new A.E(null,null)
@@ -1023,72 +1024,72 @@ q.w=11
 q.x=b
 q.y=c
 q.as=s
-p=A.P(a,q)
+p=A.Q(a,q)
 a.eC.set(s,p)
 return p},
-c6(a,b,c,d){var t,s=b.as+("<"+A.aE(c)+">"),r=a.eC.get(s)
+c8(a,b,c,d){var t,s=b.as+("<"+A.aG(c)+">"),r=a.eC.get(s)
 if(r!=null)return r
-t=A.e5(a,b,c,s,d)
+t=A.e7(a,b,c,s,d)
 a.eC.set(s,t)
 return t},
-e5(a,b,c,d,e){var t,s,r,q,p,o,n,m
+e7(a,b,c,d,e){var t,s,r,q,p,o,n,m
 if(e){t=c.length
-s=A.bN(t)
+s=A.bO(t)
 for(r=0,q=0;q<t;++q){p=c[q]
-if(p.w===1){s[q]=p;++r}}if(r>0){o=A.T(a,b,s,0)
-n=A.a9(a,c,s,0)
-return A.c6(a,o,n,c!==n)}}m=new A.E(null,null)
+if(p.w===1){s[q]=p;++r}}if(r>0){o=A.V(a,b,s,0)
+n=A.aa(a,c,s,0)
+return A.c8(a,o,n,c!==n)}}m=new A.E(null,null)
 m.w=12
 m.x=b
 m.y=c
 m.as=d
-return A.P(a,m)},
-dW(a,b,c,d){return{u:a,e:b,r:c,s:[],p:0,n:d}},
-e1(a){var t,s,r,q,p,o,n,m=a.r,l=a.s
+return A.Q(a,m)},
+dY(a,b,c,d){return{u:a,e:b,r:c,s:[],p:0,n:d}},
+e3(a){var t,s,r,q,p,o,n,m=a.r,l=a.s
 for(t=m.length,s=0;s<t;){r=m.charCodeAt(s)
-if(r>=48&&r<=57)s=A.dY(s+1,r,m,l)
-else if((((r|32)>>>0)-97&65535)<26||r===95||r===36||r===124)s=A.cJ(a,s,m,l,!1)
-else if(r===46)s=A.cJ(a,s,m,l,!0)
+if(r>=48&&r<=57)s=A.e_(s+1,r,m,l)
+else if((((r|32)>>>0)-97&65535)<26||r===95||r===36||r===124)s=A.cL(a,s,m,l,!1)
+else if(r===46)s=A.cL(a,s,m,l,!0)
 else{++s
 switch(r){case 44:break
 case 58:l.push(!1)
 break
 case 33:l.push(!0)
 break
-case 59:l.push(A.S(a.u,a.e,l.pop()))
+case 59:l.push(A.U(a.u,a.e,l.pop()))
 break
-case 94:l.push(A.e7(a.u,l.pop()))
+case 94:l.push(A.e9(a.u,l.pop()))
 break
-case 35:l.push(A.aG(a.u,5,"#"))
+case 35:l.push(A.aI(a.u,5,"#"))
 break
-case 64:l.push(A.aG(a.u,2,"@"))
+case 64:l.push(A.aI(a.u,2,"@"))
 break
-case 126:l.push(A.aG(a.u,3,"~"))
+case 126:l.push(A.aI(a.u,3,"~"))
 break
 case 60:l.push(a.p)
 a.p=l.length
 break
-case 62:A.e_(a,l)
+case 62:A.e1(a,l)
 break
-case 38:A.dZ(a,l)
+case 38:A.e0(a,l)
 break
 case 63:q=a.u
-l.push(A.cN(q,A.S(q,a.e,l.pop()),a.n))
+l.push(A.cP(q,A.U(q,a.e,l.pop()),a.n))
 break
 case 47:q=a.u
-l.push(A.cM(q,A.S(q,a.e,l.pop()),a.n))
+l.push(A.cO(q,A.U(q,a.e,l.pop()),a.n))
 break
 case 40:l.push(-3)
 l.push(a.p)
 a.p=l.length
 break
-case 41:A.dX(a,l)
+case 41:A.dZ(a,l)
 break
 case 91:l.push(a.p)
 a.p=l.length
 break
 case 93:p=l.splice(a.p)
-A.cK(a.u,a.e,p)
+A.cM(a.u,a.e,p)
 a.p=l.pop()
 l.push(p)
 l.push(-1)
@@ -1097,7 +1098,7 @@ case 123:l.push(a.p)
 a.p=l.length
 break
 case 125:p=l.splice(a.p)
-A.e2(a.u,a.e,p)
+A.e4(a.u,a.e,p)
 a.p=l.pop()
 l.push(p)
 l.push(-2)
@@ -1110,13 +1111,13 @@ a.p=l.length
 s=o+1
 break
 default:throw"Bad character "+r}}}n=l.pop()
-return A.S(a.u,a.e,n)},
-dY(a,b,c,d){var t,s,r=b-48
+return A.U(a.u,a.e,n)},
+e_(a,b,c,d){var t,s,r=b-48
 for(t=c.length;a<t;++a){s=c.charCodeAt(a)
 if(!(s>=48&&s<=57))break
 r=r*10+(s-48)}d.push(r)
 return a},
-cJ(a,b,c,d,e){var t,s,r,q,p,o,n=b+1
+cL(a,b,c,d,e){var t,s,r,q,p,o,n=b+1
 for(t=c.length;n<t;++n){s=c.charCodeAt(n)
 if(s===46){if(e)break
 e=!0}else{if(!((((s|32)>>>0)-97&65535)<26||s===95||s===36||s===124))r=s>=48&&s<=57
@@ -1125,55 +1126,55 @@ if(!r)break}}q=c.substring(b,n)
 if(e){t=a.u
 p=a.e
 if(p.w===9)p=p.x
-o=A.ec(t,p.x)[q]
-if(o==null)A.bq('No "'+q+'" in "'+A.dO(p)+'"')
-d.push(A.bM(t,p,o))}else d.push(q)
+o=A.ee(t,p.x)[q]
+if(o==null)A.br('No "'+q+'" in "'+A.dQ(p)+'"')
+d.push(A.bN(t,p,o))}else d.push(q)
 return n},
-e_(a,b){var t,s=a.u,r=A.cI(a,b),q=b.pop()
-if(typeof q=="string")b.push(A.aF(s,q,r))
-else{t=A.S(s,a.e,q)
-switch(t.w){case 11:b.push(A.c6(s,t,r,a.n))
+e1(a,b){var t,s=a.u,r=A.cK(a,b),q=b.pop()
+if(typeof q=="string")b.push(A.aH(s,q,r))
+else{t=A.U(s,a.e,q)
+switch(t.w){case 11:b.push(A.c8(s,t,r,a.n))
 break
-default:b.push(A.c5(s,t,r))
+default:b.push(A.c7(s,t,r))
 break}}},
-dX(a,b){var t,s,r,q=a.u,p=b.pop(),o=null,n=null
+dZ(a,b){var t,s,r,q=a.u,p=b.pop(),o=null,n=null
 if(typeof p=="number")switch(p){case-1:o=b.pop()
 break
 case-2:n=b.pop()
 break
 default:b.push(p)
 break}else b.push(p)
-t=A.cI(a,b)
+t=A.cK(a,b)
 p=b.pop()
 switch(p){case-3:p=b.pop()
 if(o==null)o=q.sEA
 if(n==null)n=q.sEA
-s=A.S(q,a.e,p)
-r=new A.bl()
+s=A.U(q,a.e,p)
+r=new A.bm()
 r.a=t
 r.b=o
 r.c=n
-b.push(A.cL(q,s,r))
+b.push(A.cN(q,s,r))
 return
-case-4:b.push(A.cO(q,b.pop(),t))
+case-4:b.push(A.cQ(q,b.pop(),t))
 return
-default:throw A.b(A.aL("Unexpected state under `()`: "+A.h(p)))}},
-dZ(a,b){var t=b.pop()
-if(0===t){b.push(A.aG(a.u,1,"0&"))
-return}if(1===t){b.push(A.aG(a.u,4,"1&"))
-return}throw A.b(A.aL("Unexpected extended operation "+A.h(t)))},
-cI(a,b){var t=b.splice(a.p)
-A.cK(a.u,a.e,t)
+default:throw A.b(A.aM("Unexpected state under `()`: "+A.i(p)))}},
+e0(a,b){var t=b.pop()
+if(0===t){b.push(A.aI(a.u,1,"0&"))
+return}if(1===t){b.push(A.aI(a.u,4,"1&"))
+return}throw A.b(A.aM("Unexpected extended operation "+A.i(t)))},
+cK(a,b){var t=b.splice(a.p)
+A.cM(a.u,a.e,t)
 a.p=b.pop()
 return t},
-S(a,b,c){if(typeof c=="string")return A.aF(a,c,a.sEA)
+U(a,b,c){if(typeof c=="string")return A.aH(a,c,a.sEA)
 else if(typeof c=="number"){b.toString
-return A.e0(a,b,c)}else return c},
-cK(a,b,c){var t,s=c.length
-for(t=0;t<s;++t)c[t]=A.S(a,b,c[t])},
-e2(a,b,c){var t,s=c.length
-for(t=2;t<s;t+=3)c[t]=A.S(a,b,c[t])},
-e0(a,b,c){var t,s,r=b.w
+return A.e2(a,b,c)}else return c},
+cM(a,b,c){var t,s=c.length
+for(t=0;t<s;++t)c[t]=A.U(a,b,c[t])},
+e4(a,b,c){var t,s=c.length
+for(t=2;t<s;t+=3)c[t]=A.U(a,b,c[t])},
+e2(a,b,c){var t,s,r=b.w
 if(r===9){if(c===0)return b.x
 t=b.y
 s=t.length
@@ -1181,21 +1182,21 @@ if(c<=s)return t[c-1]
 c-=s
 b=b.x
 r=b.w}else if(c===0)return b
-if(r!==8)throw A.b(A.aL("Indexed base must be an interface type"))
+if(r!==8)throw A.b(A.aM("Indexed base must be an interface type"))
 t=b.y
 if(c<=t.length)return t[c-1]
-throw A.b(A.aL("Bad index "+c+" for "+b.i(0)))},
-f0(a,b,c){var t,s=b.d
+throw A.b(A.aM("Bad index "+c+" for "+b.i(0)))},
+f2(a,b,c){var t,s=b.d
 if(s==null)s=b.d=new Map()
 t=s.get(c)
 if(t==null){t=A.q(a,b,null,c,null)
 s.set(c,t)}return t},
 q(a,b,c,d,e){var t,s,r,q,p,o,n,m,l,k,j
 if(b===d)return!0
-if(A.X(d))return!0
+if(A.Y(d))return!0
 t=b.w
 if(t===4)return!0
-if(A.X(b))return!1
+if(A.Y(b))return!1
 if(b.w===1)return!0
 s=t===13
 if(s)if(A.q(a,c[b.x],c,d,e))return!0
@@ -1204,9 +1205,9 @@ q=u.P
 if(b===q||b===u.T){if(r===7)return A.q(a,b,c,d.x,e)
 return d===q||d===u.T||r===6}if(d===u.K){if(t===7)return A.q(a,b.x,c,d,e)
 return t!==6}if(t===7){if(!A.q(a,b.x,c,d,e))return!1
-return A.q(a,A.c4(a,b),c,d,e)}if(t===6)return A.q(a,q,c,d,e)&&A.q(a,b.x,c,d,e)
+return A.q(a,A.c6(a,b),c,d,e)}if(t===6)return A.q(a,q,c,d,e)&&A.q(a,b.x,c,d,e)
 if(r===7){if(A.q(a,b,c,d.x,e))return!0
-return A.q(a,b,c,A.c4(a,d),e)}if(r===6)return A.q(a,b,c,q,e)||A.q(a,b,c,d.x,e)
+return A.q(a,b,c,A.c6(a,d),e)}if(r===6)return A.q(a,b,c,q,e)||A.q(a,b,c,d.x,e)
 if(s)return!1
 q=t!==11
 if((!q||t===12)&&d===u.Z)return!0
@@ -1222,12 +1223,12 @@ c=c==null?o:o.concat(c)
 e=e==null?n:n.concat(e)
 for(l=0;l<m;++l){k=o[l]
 j=n[l]
-if(!A.q(a,k,c,j,e)||!A.q(a,j,e,k,c))return!1}return A.cY(a,b.x,c,d.x,e)}if(r===11){if(b===u.g)return!0
+if(!A.q(a,k,c,j,e)||!A.q(a,j,e,k,c))return!1}return A.d_(a,b.x,c,d.x,e)}if(r===11){if(b===u.g)return!0
 if(q)return!1
-return A.cY(a,b,c,d,e)}if(t===8){if(r!==8)return!1
-return A.ew(a,b,c,d,e)}if(p&&r===10)return A.eB(a,b,c,d,e)
+return A.d_(a,b,c,d,e)}if(t===8){if(r!==8)return!1
+return A.ey(a,b,c,d,e)}if(p&&r===10)return A.eD(a,b,c,d,e)
 return!1},
-cY(a2,a3,a4,a5,a6){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1
+d_(a2,a3,a4,a5,a6){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1
 if(!A.q(a2,a3.x,a4,a5.x,a6))return!1
 t=a3.y
 s=a5.y
@@ -1262,7 +1263,7 @@ h=g[c-1]
 if(!A.q(a2,f[b+2],a6,h,a4))return!1
 break}}while(c<e){if(g[c+1])return!1
 c+=3}return!0},
-ew(a,b,c,d,e){var t,s,r,q,p,o=b.x,n=d.x
+ey(a,b,c,d,e){var t,s,r,q,p,o=b.x,n=d.x
 while(o!==n){t=a.tR[o]
 if(t==null)return!1
 if(typeof t=="string"){o=t
@@ -1270,558 +1271,581 @@ continue}s=t[n]
 if(s==null)return!1
 r=s.length
 q=r>0?new Array(r):v.typeUniverse.sEA
-for(p=0;p<r;++p)q[p]=A.bM(a,b,s[p])
-return A.cR(a,q,null,c,d.y,e)}return A.cR(a,b.y,null,c,d.y,e)},
-cR(a,b,c,d,e,f){var t,s=b.length
+for(p=0;p<r;++p)q[p]=A.bN(a,b,s[p])
+return A.cT(a,q,null,c,d.y,e)}return A.cT(a,b.y,null,c,d.y,e)},
+cT(a,b,c,d,e,f){var t,s=b.length
 for(t=0;t<s;++t)if(!A.q(a,b[t],d,e[t],f))return!1
 return!0},
-eB(a,b,c,d,e){var t,s=b.y,r=d.y,q=s.length
+eD(a,b,c,d,e){var t,s=b.y,r=d.y,q=s.length
 if(q!==r.length)return!1
 if(b.x!==d.x)return!1
 for(t=0;t<q;++t)if(!A.q(a,s[t],c,r[t],e))return!1
 return!0},
-ab(a){var t=a.w,s=!0
-if(!(a===u.P||a===u.T))if(!A.X(a))if(t!==6)s=t===7&&A.ab(a.x)
+ac(a){var t=a.w,s=!0
+if(!(a===u.P||a===u.T))if(!A.Y(a))if(t!==6)s=t===7&&A.ac(a.x)
 return s},
-X(a){var t=a.w
+Y(a){var t=a.w
 return t===2||t===3||t===4||t===5||a===u.X},
-cQ(a,b){var t,s,r=Object.keys(b),q=r.length
+cS(a,b){var t,s,r=Object.keys(b),q=r.length
 for(t=0;t<q;++t){s=r[t]
 a[s]=b[s]}},
-bN(a){return a>0?new Array(a):v.typeUniverse.sEA},
+bO(a){return a>0?new Array(a):v.typeUniverse.sEA},
 E:function E(a,b){var _=this
 _.a=a
 _.b=b
 _.r=_.f=_.d=_.c=null
 _.w=0
 _.as=_.Q=_.z=_.y=_.x=null},
-bl:function bl(){this.c=this.b=this.a=null},
-bK:function bK(a){this.a=a},
-bk:function bk(){},
-aD:function aD(a){this.a=a},
-dG(a,b){return new A.I(a.j("@<0>").H(b).j("I<1,2>"))},
-o(a,b,c){return b.j("@<0>").H(c).j("cx<1,2>").a(A.eS(a,new A.I(b.j("@<0>").H(c).j("I<1,2>"))))},
-by(a,b){return new A.I(a.j("@<0>").H(b).j("I<1,2>"))},
-cy(a,b,c){var t=A.dG(b,c)
-a.B(0,new A.bz(t,b,c))
+bm:function bm(){this.c=this.b=this.a=null},
+bL:function bL(a){this.a=a},
+bl:function bl(){},
+aF:function aF(a){this.a=a},
+dI(a,b){return new A.J(a.j("@<0>").H(b).j("J<1,2>"))},
+p(a,b,c){return b.j("@<0>").H(c).j("cz<1,2>").a(A.eU(a,new A.J(b.j("@<0>").H(c).j("J<1,2>"))))},
+an(a,b){return new A.J(a.j("@<0>").H(b).j("J<1,2>"))},
+cA(a,b,c){var t=A.dI(b,c)
+a.B(0,new A.bA(t,b,c))
 return t},
-c3(a){var t,s
-if(A.cf(a))return"{...}"
+c5(a){var t,s
+if(A.ch(a))return"{...}"
 t=new A.a8("")
 try{s={}
-B.a.q($.B,a)
+B.a.t($.C,a)
 t.a+="{"
 s.a=!0
-a.B(0,new A.bA(s,t))
-t.a+="}"}finally{if(0>=$.B.length)return A.i($.B,-1)
-$.B.pop()}s=t.a
+a.B(0,new A.bB(s,t))
+t.a+="}"}finally{if(0>=$.C.length)return A.j($.C,-1)
+$.C.pop()}s=t.a
 return s.charCodeAt(0)==0?s:s},
-bz:function bz(a,b,c){this.a=a
+bA:function bA(a,b,c){this.a=a
 this.b=b
 this.c=c},
-l:function l(){},
-z:function z(){},
-bA:function bA(a,b){this.a=a
+m:function m(){},
+A:function A(){},
+bB:function bB(a,b){this.a=a
 this.b=b},
-eG(a,b){var t,s,r,q=null
-try{q=JSON.parse(a)}catch(s){t=A.ch(s)
-r=A.c0(String(t),null)
-throw A.b(r)}r=A.bO(q)
+eI(a,b){var t,s,r,q=null
+try{q=JSON.parse(a)}catch(s){t=A.cj(s)
+r=A.c2(String(t),null)
+throw A.b(r)}r=A.bP(q)
 return r},
-bO(a){var t
+bP(a){var t
 if(a==null)return null
 if(typeof a!="object")return a
-if(!Array.isArray(a))return new A.bm(a,Object.create(null))
-for(t=0;t<a.length;++t)a[t]=A.bO(a[t])
+if(!Array.isArray(a))return new A.bn(a,Object.create(null))
+for(t=0;t<a.length;++t)a[t]=A.bP(a[t])
 return a},
-cw(a,b,c){return new A.al(a,b)},
-em(a){return a.ao()},
-dU(a,b){return new A.bH(a,[],A.eP())},
-dV(a,b,c){var t,s=new A.a8(""),r=A.dU(s,b)
-r.J(a)
+cy(a,b,c){return new A.am(a,b)},
+eo(a){return a.ap()},
+dW(a,b){return new A.bI(a,[],A.eR())},
+dX(a,b,c){var t,s=new A.a8(""),r=A.dW(s,b)
+r.K(a)
 t=s.a
 return t.charCodeAt(0)==0?t:t},
-bm:function bm(a,b){this.a=a
+bn:function bn(a,b){this.a=a
 this.b=b
 this.c=null},
-bn:function bn(a){this.a=a},
-aN:function aN(){},
-aP:function aP(){},
-al:function al(a,b){this.a=a
+bo:function bo(a){this.a=a},
+aO:function aO(){},
+aQ:function aQ(){},
+am:function am(a,b){this.a=a
 this.b=b},
-aX:function aX(a,b){this.a=a
+aY:function aY(a,b){this.a=a
 this.b=b},
-bu:function bu(){},
-bw:function bw(a){this.b=a},
-bv:function bv(a){this.a=a},
-bI:function bI(){},
-bJ:function bJ(a,b){this.a=a
+bw:function bw(){},
+by:function by(a){this.b=a},
+bx:function bx(a){this.a=a},
+bJ:function bJ(){},
+bK:function bK(a,b){this.a=a
 this.b=b},
-bH:function bH(a,b,c){this.c=a
+bI:function bI(a,b,c){this.c=a
 this.a=b
 this.b=c},
-dH(a,b,c){var t,s
-if(a>4294967295)A.bq(A.bd(a,0,4294967295,"length",null))
-t=A.x(new Array(a),c.j("r<0>"))
+dJ(a,b,c){var t,s
+if(a>4294967295)A.br(A.be(a,0,4294967295,"length",null))
+t=A.x(new Array(a),c.j("t<0>"))
 t.$flags=1
 s=t
 return s},
-dI(a,b){var t,s,r=A.x([],b.j("r<0>"))
-for(t=a.length,s=0;s<t;++s)B.a.q(r,b.a(a[s]))
+dK(a,b){var t,s,r=A.x([],b.j("t<0>"))
+for(t=a.length,s=0;s<t;++s)B.a.t(r,b.a(a[s]))
 return r},
-dN(a){return new A.bs(a,A.dF(a,!1,!0,!1,!1,""))},
-cD(a,b,c){var t=J.dn(b)
-if(!t.l())return a
-if(c.length===0){do a+=A.h(t.gp())
-while(t.l())}else{a+=A.h(t.gp())
-while(t.l())a=a+c+A.h(t.gp())}return a},
-aQ(a){if(typeof a=="number"||A.c8(a)||a==null)return J.ac(a)
+dP(a){return new A.bt(a,A.dH(a,!1,!0,!1,!1,""))},
+cF(a,b,c){var t=J.dq(b)
+if(!t.m())return a
+if(c.length===0){do a+=A.i(t.gq())
+while(t.m())}else{a+=A.i(t.gq())
+while(t.m())a=a+c+A.i(t.gq())}return a},
+aR(a){if(typeof a=="number"||A.ca(a)||a==null)return J.ad(a)
 if(typeof a=="string")return JSON.stringify(a)
-return A.dK(a)},
-aL(a){return new A.aK(a)},
-cl(a){return new A.Q(!1,null,null,a)},
-dL(a,b){return new A.as(null,null,!0,a,b,"Value not in range")},
-bd(a,b,c,d,e){return new A.as(b,c,!0,a,d,"Invalid value")},
-dM(a,b,c){if(0>a||a>c)throw A.b(A.bd(a,0,c,"start",null))
-if(b!=null){if(a>b||b>c)throw A.b(A.bd(b,a,c,"end",null))
+return A.dM(a)},
+aM(a){return new A.aL(a)},
+cn(a){return new A.R(!1,null,null,a)},
+dN(a,b){return new A.au(null,null,!0,a,b,"Value not in range")},
+be(a,b,c,d,e){return new A.au(b,c,!0,a,d,"Invalid value")},
+dO(a,b,c){if(0>a||a>c)throw A.b(A.be(a,0,c,"start",null))
+if(b!=null){if(a>b||b>c)throw A.b(A.be(b,a,c,"end",null))
 return b}return c},
-cs(a,b,c,d){return new A.aR(b,!0,a,d,"Index out of range")},
-cG(a){return new A.ax(a)},
-cF(a){return new A.bi(a)},
-a1(a){return new A.aO(a)},
-c0(a,b){return new A.H(a,b)},
-dC(a,b,c){var t,s
-if(A.cf(a)){if(b==="("&&c===")")return"(...)"
+cu(a,b,c,d){return new A.aS(b,!0,a,d,"Index out of range")},
+cI(a){return new A.az(a)},
+cH(a){return new A.bj(a)},
+S(a){return new A.aP(a)},
+c2(a,b){return new A.I(a,b)},
+dE(a,b,c){var t,s
+if(A.ch(a)){if(b==="("&&c===")")return"(...)"
 return b+"..."+c}t=A.x([],u.s)
-B.a.q($.B,a)
-try{A.eF(a,t)}finally{if(0>=$.B.length)return A.i($.B,-1)
-$.B.pop()}s=A.cD(b,u.U.a(t),", ")+c
+B.a.t($.C,a)
+try{A.eH(a,t)}finally{if(0>=$.C.length)return A.j($.C,-1)
+$.C.pop()}s=A.cF(b,u.U.a(t),", ")+c
 return s.charCodeAt(0)==0?s:s},
-cu(a,b,c){var t,s
-if(A.cf(a))return b+"..."+c
+cw(a,b,c){var t,s
+if(A.ch(a))return b+"..."+c
 t=new A.a8(b)
-B.a.q($.B,a)
+B.a.t($.C,a)
 try{s=t
-s.a=A.cD(s.a,a,", ")}finally{if(0>=$.B.length)return A.i($.B,-1)
-$.B.pop()}t.a+=c
+s.a=A.cF(s.a,a,", ")}finally{if(0>=$.C.length)return A.j($.C,-1)
+$.C.pop()}t.a+=c
 s=t.a
 return s.charCodeAt(0)==0?s:s},
-eF(a,b){var t,s,r,q,p,o,n,m=a.gn(a),l=0,k=0
+eH(a,b){var t,s,r,q,p,o,n,m=a.gp(a),l=0,k=0
 for(;;){if(!(l<80||k<3))break
-if(!m.l())return
-t=A.h(m.gp())
-B.a.q(b,t)
-l+=t.length+2;++k}if(!m.l()){if(k<=5)return
-if(0>=b.length)return A.i(b,-1)
+if(!m.m())return
+t=A.i(m.gq())
+B.a.t(b,t)
+l+=t.length+2;++k}if(!m.m()){if(k<=5)return
+if(0>=b.length)return A.j(b,-1)
 s=b.pop()
-if(0>=b.length)return A.i(b,-1)
-r=b.pop()}else{q=m.gp();++k
-if(!m.l()){if(k<=4){B.a.q(b,A.h(q))
-return}s=A.h(q)
-if(0>=b.length)return A.i(b,-1)
+if(0>=b.length)return A.j(b,-1)
+r=b.pop()}else{q=m.gq();++k
+if(!m.m()){if(k<=4){B.a.t(b,A.i(q))
+return}s=A.i(q)
+if(0>=b.length)return A.j(b,-1)
 r=b.pop()
-l+=s.length+2}else{p=m.gp();++k
-for(;m.l();q=p,p=o){o=m.gp();++k
+l+=s.length+2}else{p=m.gq();++k
+for(;m.m();q=p,p=o){o=m.gq();++k
 if(k>100){for(;;){if(!(l>75&&k>3))break
-if(0>=b.length)return A.i(b,-1)
-l-=b.pop().length+2;--k}B.a.q(b,"...")
-return}}r=A.h(q)
-s=A.h(p)
+if(0>=b.length)return A.j(b,-1)
+l-=b.pop().length+2;--k}B.a.t(b,"...")
+return}}r=A.i(q)
+s=A.i(p)
 l+=s.length+r.length+4}}if(k>b.length+2){l+=5
 n="..."}else n=null
 for(;;){if(!(l>80&&b.length>3))break
-if(0>=b.length)return A.i(b,-1)
+if(0>=b.length)return A.j(b,-1)
 l-=b.pop().length+2
 if(n==null){l+=5
-n="..."}}if(n!=null)B.a.q(b,n)
-B.a.q(b,r)
-B.a.q(b,s)},
-k:function k(){},
-aK:function aK(a){this.a=a},
-av:function av(){},
-Q:function Q(a,b,c,d){var _=this
+n="..."}}if(n!=null)B.a.t(b,n)
+B.a.t(b,r)
+B.a.t(b,s)},
+l:function l(){},
+aL:function aL(a){this.a=a},
+ax:function ax(){},
+R:function R(a,b,c,d){var _=this
 _.a=a
 _.b=b
 _.c=c
 _.d=d},
-as:function as(a,b,c,d,e,f){var _=this
+au:function au(a,b,c,d,e,f){var _=this
 _.e=a
 _.f=b
 _.a=c
 _.b=d
 _.c=e
 _.d=f},
-aR:function aR(a,b,c,d,e){var _=this
+aS:function aS(a,b,c,d,e){var _=this
 _.f=a
 _.a=b
 _.b=c
 _.c=d
 _.d=e},
-ax:function ax(a){this.a=a},
-bi:function bi(a){this.a=a},
-bf:function bf(a){this.a=a},
-aO:function aO(a){this.a=a},
-b9:function b9(){},
-au:function au(){},
-H:function H(a,b){this.a=a
+az:function az(a){this.a=a},
+bj:function bj(a){this.a=a},
+bg:function bg(a){this.a=a},
+aP:function aP(a){this.a=a},
+ba:function ba(){},
+aw:function aw(){},
+I:function I(a,b){this.a=a
 this.b=b},
 c:function c(){},
 a5:function a5(a,b,c){this.a=a
 this.b=b
 this.$ti=c},
-aq:function aq(){},
-m:function m(){},
-bD:function bD(a){var _=this
+as:function as(){},
+n:function n(){},
+bE:function bE(a){var _=this
 _.a=a
 _.c=_.b=0
 _.d=-1},
 a8:function a8(a){this.a=a},
-cB(a,b){return(a&65535)*b+(((a>>>16)*b&65535)<<16>>>0)>>>0},
-cA(a,b){var t,s,r
-for(t=new A.bD(b);t.l();){s=t.d
-r=a^(s<65536?s:55296+B.c.P(s-65536,10))
+cD(a,b){return(a&65535)*b+(((a>>>16)*b&65535)<<16>>>0)>>>0},
+cC(a,b){var t,s,r
+for(t=new A.bE(b);t.m();){s=t.d
+r=a^(s<65536?s:55296+B.d.R(s-65536,10))
 a=(r&65535)*16777619+(((r>>>16)*16777619&65535)<<16>>>0)>>>0}return a},
-bC:function bC(a){this.a=a},
-f2(){var t,s=new A.bY(),r=B.f.R(B.e,null)
-if(typeof s=="function")A.bq(A.cl("Attempting to rewrap a JS function."))
-t=function(a,b){return function(c){return a(b,c,arguments.length)}}(A.el,s)
-t[$.ci()]=s
+bD:function bD(a){this.a=a},
+f4(){var t,s=new A.c_(),r=B.h.S(B.f,null)
+if(typeof s=="function")A.br(A.cn("Attempting to rewrap a JS function."))
+t=function(a,b){return function(c){return a(b,c,arguments.length)}}(A.en,s)
+t[$.ck()]=s
 v.G.bindForge(r,t)},
-bY:function bY(){},
-eR(a){var t,s,r,q=a.toLowerCase()
-for(t=u.N,t=A.o(["gate","gate perimeter|breach perimeter","port","customs|dock|gantry|quay|transit|spaceport|hangar|boarding","ruins","ruin|shrine|sanctuary|tomb","court","delegat|embassy|treaty|senate|council|diplomat","frontier","settlement|farm|reservoir|outpost|cistern","underworld","market|exchange|cantina|bazaar"],t,t),t=new A.J(t,A.w(t).j("J<1,2>")).gn(0);t.l();){s=t.d
-r=A.dN(s.b)
+c_:function c_(){},
+eT(a){var t,s,r,q=a.toLowerCase()
+for(t=u.N,t=A.p(["gate","gate perimeter|breach perimeter","choir","low choir|choir|service lift","till","sooted till|fuel annex|undercity stair","prison","aegis concord prison|intake gallery|transfer dock","vault","precursor vault|archive throat","cathedral","bleeding cathedral|frozen nave|kyber throat","cantina","mos eisley|cantina booth|docking bay 94","boardroom","charter desk|patent vault|boardroom","desk","faction desk|desk row|vertical city","forge","forge row|clan landing|sundari","temple","jedi temple|senate transit","clan","rancor rim|ichor pool","archive","temple archive|kwa ruin","front","field hospital|supply trench|outer rim fronts","foundry","droid foundry|foundry floor|scrap exchange","ice","ice shelf|perimeter trench|hoth","jungle","fungus field|landing scar|felucia","station","centerpoint|docking spine|gravity gallery","shrine","first temple|caretaker village|ahch-to","port","transfer concourse|customs|dock|gantry|quay|transit|spaceport|hangar|boarding","ruins","ruin|shrine|sanctuary|tomb","court","delegat|embassy|treaty|senate|council|diplomat","frontier","settlement|farm|reservoir|outpost|cistern","underworld","market|exchange|cantina|bazaar"],t,t),t=new A.K(t,A.r(t).j("K<1,2>")).gp(0);t.m();){s=t.d
+r=A.dP(s.b)
 if(r.b.test(q))return s.a}return null},
-eT(c8){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1=null,c2="location",c3="case",c4="turn",c5="local_time",c6="object",c7="complication"
-if(c8.gA().Y(0,new A.bQ()))throw A.b(B.x)
-t=c8.h(0,"seed")
-if(typeof t!="string"||B.b.a4(t).length===0||t.length>100)throw A.b(B.B)
-s=c8.h(0,"locks")
+eV(d7){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4=null,c5="location",c6="case",c7="locations",c8="day",c9="turn",d0="local_time",d1="object",d2="actor",d3="complication",d4="faction",d5="name",d6="actorClass"
+if(d7.gA().J(0,new A.bR()))throw A.b(B.A)
+t=d7.h(0,"seed")
+if(typeof t!="string"||B.c.V(t).length===0||t.length>100)throw A.b(B.E)
+s=d7.h(0,"locks")
 if(s==null){s=u.z
-s=A.by(s,s)}r=u.f
+s=A.an(s,s)}r=u.f
 q=u.N
 p=u.z
-o=A.cy(r.a(s),q,p)
-s=c8.h(0,"reroll")
-n=A.cy(r.a(s==null?A.by(p,p):s),q,p)
-for(s=new A.J(o,A.w(o).j("J<1,2>")).gn(0);s.l();){m=s.d
+o=A.cA(r.a(s),q,p)
+s=d7.h(0,"reroll")
+n=A.cA(r.a(s==null?A.an(p,p):s),q,p)
+for(s=new A.K(o,A.r(o).j("K<1,2>")).gp(0);s.m();){m=s.d
 r=m.a
-l=B.e.h(0,r)
-if((l==null?c1:B.a.Z(l,m.b))!==!0)throw A.b(A.c0("Invalid lock: "+r,c1))}for(s=new A.J(n,A.w(n).j("J<1,2>")).gn(0);s.l();){m=s.d
-if(B.e.E(m.a)){r=m.b
-r=!A.c9(r)||r<0||r>1e6}else r=!0
-if(r)throw A.b(B.A)}k=c8.h(0,c2)
+l=B.f.h(0,r)
+if((l==null?c4:B.a.a_(l,m.b))!==!0)throw A.b(A.c2("Invalid lock: "+r,c4))}for(s=new A.K(n,A.r(n).j("K<1,2>")).gp(0);s.m();){m=s.d
+if(B.f.C(m.a)){r=m.b
+r=!A.cb(r)||r<0||r>1e6}else r=!0
+if(r)throw A.b(B.D)}k=d7.h(0,c5)
 s=k==null
 r=!s
-if(r)l=typeof k!="string"||B.b.a4(k).length===0||k.length>180
+if(r)l=typeof k!="string"||B.c.V(k).length===0||k.length>180
 else l=!1
-if(l)throw A.b(B.z)
-j=s?c1:A.eR(A.F(k))
-l=j==null
-i=!l
-if(i&&o.E(c3)&&!J.br(o.h(0,c3),j))throw A.b(B.y)
-if(r&&l&&!o.E(c3))throw A.b(B.C)
-r=A.cA(2166136261,t)
-h=new A.bC(r)
-g=new A.bR(h,o,n)
-l=A.by(q,q)
-for(f=B.e.gA(),f=f.gn(f);f.l();){e=f.gp()
-l.u(0,e,e==="case"&&i?j:g.$1(e))}i=l.h(0,c3)
-i.toString
-f=B.ap.h(0,i)
+if(l)throw A.b(B.C)
+j=s?c4:A.eT(A.F(k))
+i=o.h(0,c6)
+l=i!=null
+h=l&&typeof k=="string"&&B.a.J(u.j.a(B.p.h(0,i).h(0,c7)),new A.bS(k))
+g=j==null
+f=!g
+if(f&&l&&!J.bs(i,j)&&!h)throw A.b(B.B)
+if(r&&g&&!o.C(c6))throw A.b(B.F)
+r=A.cC(2166136261,t)
+e=new A.bD(r)
+d=new A.bT(e,o,n)
+l=A.an(q,q)
+for(g=B.f.gA(),g=g.gp(g);g.m();){c=g.gq()
+l.l(0,c,c==="case"&&f&&!o.C(c6)?j:d.$1(c))}g=l.h(0,c6)
+g.toString
+f=B.p.h(0,g)
 f.toString
-d=new A.bS(f)
-if(s){s=u.h.a(d.$1("locations"))
-e=h.a3(c2,0,s.length-1)
-if(!(e>=0&&e<s.length))return A.i(s,e)
-c=s[e]}else c=k
+b=new A.bU(f)
+if(s){s=u.h.a(b.$1(c7))
+c=e.a4(c5,0,s.length-1)
+if(!(c>=0&&c<s.length))return A.j(s,c)
+a=s[c]}else a=k
 s=l.h(0,"pace")
 s.toString
-s=B.aw.h(0,s)
+s=B.cy.h(0,s)
 s.toString
-e=d.$1("details")
-b=l.h(0,"detail")
-b.toString
-a=J.cj(e,B.a.a_(B.m,b))
-b=l.h(0,"approach")
-b.toString
-a0=B.a.a_(B.h,b)
-a1=d.$1("actions")
-b=u.s
-a2=A.x([],b)
-e=u.t
-a3=A.x([],e)
-for(a4=0;a4<6;++a4){a5=B.c.U(a0+a4,6)
-if(!(a5<a1.length))return A.i(a1,a5)
-a6=a1[a5].split("|")
-B.a.q(a2,B.a.gS(a6))
-B.a.q(a3,A.o(["intent",B.h[a5],"attempt",B.a.gS(a6),"risk",B.a.gai(a6),"check",B.Y[a5]],q,p))}a7=u.K
-a8=A.o(["day",1,"turn",0,"local_time","12:00"],q,a7)
-a9="story-"+A.h(a8.h(0,c4))+"-"+B.c.aj(r,16)+"-"+i
-r=A.o(["generator","story-forge","version","1.8.1","request",c8,"source",A.x(["lib/core/story_forge.dart","lib/core/story_bank.dart"],b),"method","Select a linked case. Preserve explicit locks, rotate keyed fields, and separate proposals from visible options."],q,a7)
-i=A.by(q,p)
-i.u(0,c2,c)
-i.u(0,"day",a8.h(0,"day"))
-i.u(0,c4,a8.h(0,c4))
-i.u(0,"time",a8.h(0,c5))
-b=A.o(["title",f.h(0,"title"),"location",c,"opening",a+" "+A.h(f.h(0,"beat")),"objective",f.h(0,"goal"),"choices",a2,"custom_input",!0],q,p)
-b0=A.o(["anchor",c,"sensoryCue",a,"focus",f.h(0,c6),"access","Check the saved route and access before entry."],q,p)
-b1=u.X
-b2=A.o(["role",f.h(0,"actor"),"reason","They can identify "+A.h(f.h(0,c6))+".","motive",B.ao.h(0,l.h(0,"motive")),"voice",B.ax.h(0,l.h(0,"voice")),"sample",f.h(0,"line"),"limit","Use only firsthand observations. The underlying explanation remains unconfirmed."],q,b1)
-b3=A.o(["ask",f.h(0,"goal"),"stake",B.n.h(0,l.h(0,c7)),"opportunity",f.h(0,"reward"),"exit","Leave the obligation unaccepted. Only established clocks continue."],q,b1)
-b4=f.h(0,c6)
-b5=d.$1("truths")
-b6=A.o(["schema",1,"recipe",r,"id",a9,"status","proposal","seed",t,"fields",l,"basis",i,"preview",b,"private",A.o(["place",b0,"contact",b2,"mission",b3,"evidence",A.o(["lead",b4,"hypothesis",J.cj(b5,l.h(0,"interpretation")==="first"?0:1),"independentChecks",d.$1("tests"),"custody","Unclaimed. Record the actual holder if acquired."],q,b1),"pressure",A.o(["minutesPerStage",s,"proposedAuthority",f.h(0,"faction"),"stages",d.$1("stages")],q,b1),"resolution",a3,"aftermath",A.o(["success",f.h(0,"reward"),"partial","Verify one clue at the cost of a visible complication. "+A.h(B.n.h(0,l.h(0,c7))),"setback",f.h(0,"fallback"),"callback","On return, check who now controls "+A.h(f.h(0,c6))+" and who witnessed the choice."],q,b1),"art",A.o(["subject",A.h(c)+". "+a+" "+A.h(f.h(0,"beat")),"focus",f.h(0,c6),"visibility","Show only approved details. Keep the explanation hidden."],q,b1)],q,a7)],q,p)
-b7=a8.h(0,c5)
-b8=typeof b7=="string"?A.dJ(B.a.gS(b7.split(":")),c1):c1
-r=a8.h(0,"day")
-l=b8==null?12:b8
-i=a8.h(0,c4)
-b=[]
-b0=[]
-b9=0
-for(;!1;++b9){c0=b0[b9]
-c0.h(0,"name")
-b.push(c0.h(0,"name"))}b6.u(0,"bridges",A.o(["npc",A.o(["locationName",c,"day",r,"hour",l,"turn",i,"knownNames",b,"request",A.o(["locationId",c,"npcRequests",A.x([A.o(["reason","Identify "+A.h(f.h(0,c6))+" in the proposed "+A.h(f.h(0,"title"))+" encounter.","locks",A.o(["class",f.h(0,"actor"),"faction","NONE"],q,b1)],q,a7)],u.J)],q,p)],q,p),"world_updates",A.o(["register",A.x([A.o(["kind","operation","id",a9,"location",c,"interval",s,"faction",f.h(0,"faction"),"stages",d.$1("stages")],q,p)],e)],q,u.D)],q,u.a))
-return b6},
-bQ:function bQ(){},
-bR:function bR(a,b,c){this.a=a
+c=b.$1("details")
+a0=l.h(0,"detail")
+a0.toString
+a1=J.cl(c,B.a.a0(B.o,a0))
+a0=l.h(0,"approach")
+a0.toString
+a2=B.a.a0(B.i,a0)
+a3=b.$1("actions")
+a0=u.s
+a4=A.x([],a0)
+c=u.t
+a5=A.x([],c)
+for(a6=0;a6<6;++a6){a7=B.d.W(a2+a6,6)
+if(!(a7<a3.length))return A.j(a3,a7)
+a8=a3[a7].split("|")
+B.a.t(a4,B.a.gT(a8))
+B.a.t(a5,A.p(["intent",B.i[a7],"attempt",B.a.gT(a8),"risk",B.a.gaj(a8),"check",B.az[a7]],q,p))}a9=u.K
+b0=A.p(["day",1,"turn",0,"local_time","12:00"],q,a9)
+b1="story-"+A.i(b0.h(0,c9))+"-"+B.d.ak(r,16)+"-"+g
+r=A.p(["generator","story-forge","version","1.8.0","request",d7,"source",A.x(["lib/core/story_forge.dart","lib/core/story_bank.dart"],a0),"method","Select a linked case. Preserve explicit locks, rotate keyed fields, and separate proposals from visible options."],q,a9)
+a0=A.an(q,p)
+a0.l(0,c5,a)
+a0.l(0,c8,b0.h(0,c8))
+a0.l(0,c9,b0.h(0,c9))
+a0.l(0,"time",b0.h(0,d0))
+b2=A.p(["title",f.h(0,"title"),"location",a,"opening",a1+" "+A.i(f.h(0,"beat")),"objective",f.h(0,"goal"),"choices",a4,"custom_input",!0],q,p)
+b3=A.p(["anchor",a,"sensoryCue",a1,"focus",f.h(0,d1),"access","Check the saved route and access before entry."],q,p)
+b4=u.X
+b5=A.p(["role",f.h(0,d2),"reason","They can identify "+A.i(f.h(0,d1))+".","motive",B.cr.h(0,l.h(0,"motive")),"voice",B.cz.h(0,l.h(0,"voice")),"sample",f.h(0,"line"),"limit","Use only firsthand observations. The underlying explanation remains unconfirmed."],q,b4)
+b6=A.p(["ask",f.h(0,"goal"),"stake",B.q.h(0,l.h(0,d3)),"opportunity",f.h(0,"reward"),"exit","Leave the obligation unaccepted. Only established clocks continue."],q,b4)
+b7=f.h(0,d1)
+b8=b.$1("truths")
+b9=A.p(["schema",1,"recipe",r,"id",b1,"status","proposal","seed",t,"fields",l,"basis",a0,"preview",b2,"private",A.p(["place",b3,"contact",b5,"mission",b6,"evidence",A.p(["lead",b7,"hypothesis",J.cl(b8,l.h(0,"interpretation")==="first"?0:1),"independentChecks",b.$1("tests"),"custody","Unclaimed. Record the actual holder if acquired."],q,b4),"pressure",A.p(["minutesPerStage",s,"proposedAuthority",f.h(0,d4),"stages",b.$1("stages")],q,b4),"resolution",a5,"aftermath",A.p(["success",f.h(0,"reward"),"partial","Verify one clue at the cost of a visible complication. "+A.i(B.q.h(0,l.h(0,d3))),"setback",f.h(0,"fallback"),"callback","On return, check who now controls "+A.i(f.h(0,d1))+" and who witnessed the choice."],q,b4),"art",A.p(["subject",A.i(a)+". "+a1+" "+A.i(f.h(0,"beat")),"focus",f.h(0,d1),"visibility","Show only approved details. Keep the explanation hidden."],q,b4)],q,a9)],q,p)
+c0=b0.h(0,d0)
+c1=typeof c0=="string"?A.dL(B.a.gT(c0.split(":")),c4):c4
+r=A.an(q,p)
+r.l(0,"kind",B.j.C(g)?"roster":"generate")
+if(B.j.C(g))r.ac(0,A.p(["npc_id",B.j.h(0,g),"actor",f.h(0,d2),"instruction","Resolve by stable ID and verified aliases before any generation. Use the locked request only for missing details after checking the original sheet. Never duplicate or teleport this actor."],q,b4))
+r.l(0,"locationName",a)
+r.l(0,c8,b0.h(0,c8))
+r.l(0,"hour",c1==null?12:c1)
+r.l(0,c9,b0.h(0,c9))
+l=[]
+g=[]
+c2=0
+for(;!1;++c2){c3=g[c2]
+c3.h(0,d5)
+l.push(c3.h(0,d5))}r.l(0,"knownNames",l)
+l=A.i(f.h(0,d1))
+g=A.i(f.h(0,"title"))
+b4=A.an(q,b4)
+if(f.h(0,d6)!=null)b4.l(0,d5,f.h(0,d2))
+a0=f.h(0,d6)
+b4.l(0,"class",a0==null?f.h(0,d2):a0)
+a0=f.h(0,"actorFaction")
+b4.l(0,d4,a0==null?"NONE":a0)
+r.l(0,"request",A.p(["locationId",a,"npcRequests",A.x([A.p(["reason","Identify "+l+" in the proposed "+g+" encounter.","locks",b4],q,a9)],u.J)],q,p))
+b9.l(0,"bridges",A.p(["npc",r,"world_updates",A.p(["register",A.x([A.p(["kind","operation","id",b1,"location",a,"interval",s,"faction",f.h(0,d4),"stages",b.$1("stages")],q,p)],c)],q,u.D)],q,u.a))
+return b9},
+bR:function bR(){},
+bS:function bS(a){this.a=a},
+bT:function bT(a,b,c){this.a=a
 this.b=b
 this.c=c},
-bS:function bS(a){this.a=a},
-d8(a){return v.mangledGlobalNames[a]},
-f7(a){throw A.u(new A.aY("Field '"+a+"' has been assigned during initialization."),new Error())},
-el(a,b,c){u.Z.a(a)
-if(A.bp(c)>=1)return a.$1(b)
+bU:function bU(a){this.a=a},
+da(a){return v.mangledGlobalNames[a]},
+f9(a){throw A.v(new A.aZ("Field '"+a+"' has been assigned during initialization."),new Error())},
+en(a,b,c){u.Z.a(a)
+if(A.bq(c)>=1)return a.$1(b)
 return a.$0()}},B={}
 var w=[A,J,B]
 var $={}
-A.c1.prototype={}
-J.aS.prototype={
+A.c3.prototype={}
+J.aT.prototype={
 G(a,b){return a===b},
-gt(a){return A.bb(a)},
-i(a){return"Instance of '"+A.bc(a)+"'"},
-gm(a){return A.V(A.c7(this))}}
-J.aU.prototype={
+gu(a){return A.bc(a)},
+i(a){return"Instance of '"+A.bd(a)+"'"},
+gn(a){return A.W(A.c9(this))}}
+J.aV.prototype={
 i(a){return String(a)},
-gt(a){return a?519018:218159},
-gm(a){return A.V(u.y)},
-$if:1,
-$iU:1}
-J.ag.prototype={
+gu(a){return a?519018:218159},
+gn(a){return A.W(u.y)},
+$ih:1,
+$iG:1}
+J.ah.prototype={
 G(a,b){return null==b},
 i(a){return"null"},
-gt(a){return 0},
-$if:1}
-J.aj.prototype={$in:1}
+gu(a){return 0},
+$ih:1}
+J.ak.prototype={$io:1}
+J.O.prototype={
+gu(a){return 0},
+i(a){return String(a)}}
+J.bb.prototype={}
+J.ay.prototype={}
 J.N.prototype={
-gt(a){return 0},
-i(a){return String(a)}}
-J.ba.prototype={}
-J.aw.prototype={}
-J.M.prototype={
-i(a){var t=a[$.da()]
-if(t==null)t=a[$.ci()]
+i(a){var t=a[$.dc()]
+if(t==null)t=a[$.ck()]
 if(t==null)return this.a8(a)
-return"JavaScript function for "+J.ac(t)},
+return"JavaScript function for "+J.ad(t)},
 $ia2:1}
-J.ai.prototype={
-gt(a){return 0},
+J.aj.prototype={
+gu(a){return 0},
 i(a){return String(a)}}
-J.ak.prototype={
-gt(a){return 0},
+J.al.prototype={
+gu(a){return 0},
 i(a){return String(a)}}
-J.r.prototype={
-q(a,b){A.aH(a).c.a(b)
-a.$flags&1&&A.d7(a,29)
+J.t.prototype={
+t(a,b){A.a9(a).c.a(b)
+a.$flags&1&&A.d9(a,29)
 a.push(b)},
-gS(a){if(a.length>0)return a[0]
-throw A.b(A.ct())},
-gai(a){var t=a.length
+gT(a){if(a.length>0)return a[0]
+throw A.b(A.cv())},
+gaj(a){var t=a.length
 if(t>0)return a[t-1]
-throw A.b(A.ct())},
-a_(a,b){var t,s=a.length
-if(0>=s)return-1
-for(t=0;t<s;++t){if(!(t<a.length))return A.i(a,t)
-if(J.br(a[t],b))return t}return-1},
-Z(a,b){var t
-for(t=0;t<a.length;++t)if(J.br(a[t],b))return!0
-return!1},
-ga2(a){return a.length!==0},
-i(a){return A.cu(a,"[","]")},
-gn(a){return new J.a_(a,a.length,A.aH(a).j("a_<1>"))},
-gt(a){return A.bb(a)},
-gk(a){return a.length},
-h(a,b){A.bp(b)
-if(!(b>=0&&b<a.length))throw A.b(A.cb(a,b))
-return a[b]},
-u(a,b,c){var t
-A.aH(a).c.a(c)
-a.$flags&2&&A.d7(a)
+throw A.b(A.cv())},
+J(a,b){var t,s
+A.a9(a).j("G(1)").a(b)
 t=a.length
-if(b>=t)throw A.b(A.cb(a,b))
+for(s=0;s<t;++s){if(b.$1(a[s]))return!0
+if(a.length!==t)throw A.b(A.S(a))}return!1},
+a0(a,b){var t,s=a.length
+if(0>=s)return-1
+for(t=0;t<s;++t){if(!(t<a.length))return A.j(a,t)
+if(J.bs(a[t],b))return t}return-1},
+a_(a,b){var t
+for(t=0;t<a.length;++t)if(J.bs(a[t],b))return!0
+return!1},
+ga3(a){return a.length!==0},
+i(a){return A.cw(a,"[","]")},
+gp(a){return new J.a0(a,a.length,A.a9(a).j("a0<1>"))},
+gu(a){return A.bc(a)},
+gk(a){return a.length},
+h(a,b){A.bq(b)
+if(!(b>=0&&b<a.length))throw A.b(A.cd(a,b))
+return a[b]},
+l(a,b,c){var t
+A.a9(a).c.a(c)
+a.$flags&2&&A.d9(a)
+t=a.length
+if(b>=t)throw A.b(A.cd(a,b))
 a[b]=c},
 $ic:1,
-$ie:1}
-J.aT.prototype={
-ak(a){var t,s,r
+$if:1}
+J.aU.prototype={
+al(a){var t,s,r
 if(!Array.isArray(a))return null
 t=a.$flags|0
 if((t&4)!==0)s="const, "
 else if((t&2)!==0)s="unmodifiable, "
 else s=(t&1)!==0?"fixed, ":""
-r="Instance of '"+A.bc(a)+"'"
+r="Instance of '"+A.bd(a)+"'"
 if(s==="")return r
 return r+" ("+s+"length: "+a.length+")"}}
-J.bt.prototype={}
-J.a_.prototype={
-gp(){var t=this.d
+J.bu.prototype={}
+J.a0.prototype={
+gq(){var t=this.d
 return t==null?this.$ti.c.a(t):t},
-l(){var t,s=this,r=s.a,q=r.length
-if(s.b!==q){r=A.f6(r)
+m(){var t,s=this,r=s.a,q=r.length
+if(s.b!==q){r=A.f8(r)
 throw A.b(r)}t=s.c
 if(t>=q){s.d=null
 return!1}s.d=r[t]
 s.c=t+1
 return!0}}
-J.ah.prototype={
-af(a){var t,s
+J.ai.prototype={
+ag(a){var t,s
 if(a>=0){if(a<=2147483647)return a|0}else if(a>=-2147483648){t=a|0
 return a===t?t:t-1}s=Math.floor(a)
 if(isFinite(s))return s
-throw A.b(A.cG(""+a+".floor()"))},
-aj(a,b){var t,s,r,q,p
-if(b<2||b>36)throw A.b(A.bd(b,2,36,"radix",null))
+throw A.b(A.cI(""+a+".floor()"))},
+ak(a,b){var t,s,r,q,p
+if(b<2||b>36)throw A.b(A.be(b,2,36,"radix",null))
 t=a.toString(b)
 s=t.length
 r=s-1
-if(!(r>=0))return A.i(t,r)
+if(!(r>=0))return A.j(t,r)
 if(t.charCodeAt(r)!==41)return t
 q=/^([\da-z]+)(?:\.([\da-z]+))?\(e\+(\d+)\)$/.exec(t)
-if(q==null)A.bq(A.cG("Unexpected toString result: "+t))
+if(q==null)A.br(A.cI("Unexpected toString result: "+t))
 s=q.length
-if(1>=s)return A.i(q,1)
+if(1>=s)return A.j(q,1)
 t=q[1]
-if(3>=s)return A.i(q,3)
+if(3>=s)return A.j(q,3)
 p=+q[3]
 s=q[2]
 if(s!=null){t+=s
-p-=s.length}return t+B.b.a7("0",p)},
+p-=s.length}return t+B.c.a7("0",p)},
 i(a){if(a===0&&1/a<0)return"-0.0"
 else return""+a},
-gt(a){var t,s,r,q,p=a|0
+gu(a){var t,s,r,q,p=a|0
 if(a===p)return p&536870911
 t=Math.abs(a)
 s=Math.log(t)/0.6931471805599453|0
 r=Math.pow(2,s)
 q=t<1?t/r:r/t
 return((q*9007199254740992|0)+(q*3542243181176521|0))*599197+s*1259&536870911},
-U(a,b){var t=a%b
+W(a,b){var t=a%b
 if(t===0)return 0
 if(t>0)return t
 return t+b},
-P(a,b){var t
+R(a,b){var t
 if(a>0)t=this.ab(a,b)
 else{t=b>31?31:b
 t=a>>t>>>0}return t},
 ab(a,b){return b>31?0:a>>>b},
-gm(a){return A.V(u.H)},
-$ij:1,
-$iY:1}
-J.af.prototype={
-gm(a){return A.V(u.S)},
-$if:1,
+gn(a){return A.W(u.H)},
+$ik:1,
+$iZ:1}
+J.ag.prototype={
+gn(a){return A.W(u.S)},
+$ih:1,
 $ia:1}
-J.aV.prototype={
-gm(a){return A.V(u.i)},
-$if:1}
+J.aW.prototype={
+gn(a){return A.W(u.i)},
+$ih:1}
 J.a3.prototype={
-D(a,b,c){return a.substring(b,A.dM(b,c,a.length))},
-a4(a){var t,s,r,q=a.trim(),p=q.length
+E(a,b,c){return a.substring(b,A.dO(b,c,a.length))},
+V(a){var t,s,r,q=a.trim(),p=q.length
 if(p===0)return q
-if(0>=p)return A.i(q,0)
-if(q.charCodeAt(0)===133){t=J.dD(q,1)
+if(0>=p)return A.j(q,0)
+if(q.charCodeAt(0)===133){t=J.dF(q,1)
 if(t===p)return""}else t=0
 s=p-1
-if(!(s>=0))return A.i(q,s)
-r=q.charCodeAt(s)===133?J.dE(q,s):p
+if(!(s>=0))return A.j(q,s)
+r=q.charCodeAt(s)===133?J.dG(q,s):p
 if(t===0&&r===p)return q
 return q.substring(t,r)},
 a7(a,b){var t,s
 if(0>=b)return""
 if(b===1||a.length===0)return a
-if(b!==b>>>0)throw A.b(B.w)
+if(b!==b>>>0)throw A.b(B.z)
 for(t=a,s="";;){if((b&1)===1)s=t+s
 b=b>>>1
 if(b===0)break
 t+=t}return s},
 i(a){return a},
-gt(a){var t,s,r
+gu(a){var t,s,r
 for(t=a.length,s=0,r=0;r<t;++r){s=s+a.charCodeAt(r)&536870911
 s=s+((s&524287)<<10)&536870911
 s^=s>>6}s=s+((s&67108863)<<3)&536870911
 s^=s>>11
 return s+((s&16383)<<15)&536870911},
-gm(a){return A.V(u.N)},
+gn(a){return A.W(u.N)},
 gk(a){return a.length},
-$if:1,
-$id:1}
-A.aY.prototype={
+$ih:1,
+$ie:1}
+A.aZ.prototype={
 i(a){return"LateInitializationError: "+this.a}}
-A.ae.prototype={}
-A.O.prototype={
-gn(a){var t=this
-return new A.a4(t,t.gk(t),A.w(t).j("a4<O.E>"))},
-gC(a){return this.gk(this)===0},
-Y(a,b){var t,s,r=this
-A.w(r).j("U(O.E)").a(b)
+A.af.prototype={}
+A.P.prototype={
+gp(a){var t=this
+return new A.a4(t,t.gk(t),A.r(t).j("a4<P.E>"))},
+gD(a){return this.gk(this)===0},
+J(a,b){var t,s,r=this
+A.r(r).j("G(P.E)").a(b)
 t=r.gk(r)
 for(s=0;s<t;++s){if(b.$1(r.F(0,s)))return!0
-if(t!==r.gk(r))throw A.b(A.a1(r))}return!1}}
+if(t!==r.gk(r))throw A.b(A.S(r))}return!1}}
 A.a4.prototype={
-gp(){var t=this.d
+gq(){var t=this.d
 return t==null?this.$ti.c.a(t):t},
-l(){var t,s=this,r=s.a,q=J.cc(r),p=q.gk(r)
-if(s.b!==p)throw A.b(A.a1(r))
+m(){var t,s=this,r=s.a,q=J.ce(r),p=q.gk(r)
+if(s.b!==p)throw A.b(A.S(r))
 t=s.c
 if(t>=p){s.d=null
 return!1}s.d=q.F(r,t);++s.c
 return!0}}
-A.v.prototype={}
-A.ad.prototype={
-gC(a){return this.gk(this)===0},
-i(a){return A.c3(this)},
-$iC:1}
-A.p.prototype={
+A.w.prototype={}
+A.ae.prototype={
+gD(a){return this.gk(this)===0},
+i(a){return A.c5(this)},
+$iz:1}
+A.d.prototype={
 gk(a){return this.b.length},
-gW(){var t=this.$keys
+gY(){var t=this.$keys
 if(t==null){t=Object.keys(this.a)
 this.$keys=t}return t},
-E(a){if(typeof a!="string")return!1
+C(a){if(typeof a!="string")return!1
 if("__proto__"===a)return!1
 return this.a.hasOwnProperty(a)},
-h(a,b){if(!this.E(b))return null
+h(a,b){if(!this.C(b))return null
 return this.b[this.a[b]]},
 B(a,b){var t,s,r,q
 this.$ti.j("~(1,2)").a(b)
-t=this.gW()
+t=this.gY()
 s=this.b
 for(r=t.length,q=0;q<r;++q)b.$2(t[q],s[q])},
-gA(){return new A.ay(this.gW(),this.$ti.j("ay<1>"))}}
-A.ay.prototype={
+gA(){return new A.aA(this.gY(),this.$ti.j("aA<1>"))}}
+A.aA.prototype={
 gk(a){return this.a.length},
-gn(a){var t=this.a
-return new A.bo(t,t.length,this.$ti.j("bo<1>"))}}
-A.bo.prototype={
-gp(){var t=this.d
+gp(a){var t=this.a
+return new A.bp(t,t.length,this.$ti.j("bp<1>"))}}
+A.bp.prototype={
+gq(){var t=this.d
 return t==null?this.$ti.c.a(t):t},
-l(){var t=this,s=t.c
+m(){var t=this,s=t.c
 if(s>=t.b){t.d=null
 return!1}t.d=t.a[s]
 t.c=s+1
 return!0}}
-A.at.prototype={}
-A.bE.prototype={
+A.av.prototype={}
+A.bF.prototype={
 v(a){var t,s,r=this,q=new RegExp(r.a).exec(a)
 if(q==null)return null
 t=Object.create(null)
@@ -1836,49 +1860,50 @@ if(s!==-1)t.method=q[s+1]
 s=r.f
 if(s!==-1)t.receiver=q[s+1]
 return t}}
-A.ar.prototype={
+A.at.prototype={
 i(a){return"Null check operator used on a null value"}}
-A.aW.prototype={
+A.aX.prototype={
 i(a){var t,s=this,r="NoSuchMethodError: method not found: '",q=s.b
 if(q==null)return"NoSuchMethodError: "+s.a
 t=s.c
 if(t==null)return r+q+"' ("+s.a+")"
 return r+q+"' on '"+t+"' ("+s.a+")"}}
-A.bj.prototype={
+A.bk.prototype={
 i(a){var t=this.a
 return t.length===0?"Error":"Error: "+t}}
-A.bB.prototype={
+A.bC.prototype={
 i(a){return"Throw of null ('"+(this.a===null?"null":"undefined")+"' from JavaScript)"}}
-A.L.prototype={
+A.M.prototype={
 i(a){var t=this.constructor,s=t==null?null:t.name
-return"Closure '"+A.d9(s==null?"unknown":s)+"'"},
+return"Closure '"+A.db(s==null?"unknown":s)+"'"},
 $ia2:1,
-gan(){return this},
+gao(){return this},
 $C:"$1",
 $R:1,
 $D:null}
-A.aM.prototype={$C:"$2",$R:2}
-A.bh.prototype={}
-A.bg.prototype={
+A.aN.prototype={$C:"$2",$R:2}
+A.bi.prototype={}
+A.bh.prototype={
 i(a){var t=this.$static_name
 if(t==null)return"Closure of unknown static method"
-return"Closure '"+A.d9(t)+"'"}}
-A.a0.prototype={
+return"Closure '"+A.db(t)+"'"}}
+A.a1.prototype={
 G(a,b){if(b==null)return!1
 if(this===b)return!0
-if(!(b instanceof A.a0))return!1
+if(!(b instanceof A.a1))return!1
 return this.$_target===b.$_target&&this.a===b.a},
-gt(a){return(A.f4(this.a)^A.bb(this.$_target))>>>0},
-i(a){return"Closure '"+this.$_name+"' of "+("Instance of '"+A.bc(this.a)+"'")}}
-A.be.prototype={
+gu(a){return(A.f6(this.a)^A.bc(this.$_target))>>>0},
+i(a){return"Closure '"+this.$_name+"' of "+("Instance of '"+A.bd(this.a)+"'")}}
+A.bf.prototype={
 i(a){return"RuntimeError: "+this.a}}
-A.I.prototype={
+A.J.prototype={
 gk(a){return this.a},
-gC(a){return this.a===0},
-gA(){return new A.R(this,A.w(this).j("R<1>"))},
-E(a){var t=this.b
+gD(a){return this.a===0},
+gA(){return new A.T(this,A.r(this).j("T<1>"))},
+C(a){var t=this.b
 if(t==null)return!1
 return t[a]!=null},
+ac(a,b){A.r(this).j("z<1,2>").a(b).B(0,new A.bv(this))},
 h(a,b){var t,s,r,q,p=null
 if(typeof b=="string"){t=this.b
 if(t==null)return p
@@ -1888,241 +1913,245 @@ return r}else if(typeof b=="number"&&(b&0x3fffffff)===b){q=this.c
 if(q==null)return p
 s=q[b]
 r=s==null?p:s.b
-return r}else return this.ag(b)},
-ag(a){var t,s,r=this.d
+return r}else return this.ah(b)},
+ah(a){var t,s,r=this.d
 if(r==null)return null
 t=this.a9(r,a)
-s=this.a1(t,a)
+s=this.a2(t,a)
 if(s<0)return null
 return t[s].b},
-u(a,b,c){var t,s,r=this,q=A.w(r)
+l(a,b,c){var t,s,r=this,q=A.r(r)
 q.c.a(b)
 q.y[1].a(c)
 if(typeof b=="string"){t=r.b
-r.V(t==null?r.b=r.N():t,b,c)}else if(typeof b=="number"&&(b&0x3fffffff)===b){s=r.c
-r.V(s==null?r.c=r.N():s,b,c)}else r.ah(b,c)},
-ah(a,b){var t,s,r,q,p=this,o=A.w(p)
+r.X(t==null?r.b=r.O():t,b,c)}else if(typeof b=="number"&&(b&0x3fffffff)===b){s=r.c
+r.X(s==null?r.c=r.O():s,b,c)}else r.ai(b,c)},
+ai(a,b){var t,s,r,q,p=this,o=A.r(p)
 o.c.a(a)
 o.y[1].a(b)
 t=p.d
-if(t==null)t=p.d=p.N()
-s=p.a0(a)
+if(t==null)t=p.d=p.O()
+s=p.a1(a)
 r=t[s]
-if(r==null)t[s]=[p.O(a,b)]
-else{q=p.a1(r,a)
+if(r==null)t[s]=[p.P(a,b)]
+else{q=p.a2(r,a)
 if(q>=0)r[q].b=b
-else r.push(p.O(a,b))}},
+else r.push(p.P(a,b))}},
 B(a,b){var t,s,r=this
-A.w(r).j("~(1,2)").a(b)
+A.r(r).j("~(1,2)").a(b)
 t=r.e
 s=r.r
 while(t!=null){b.$2(t.a,t.b)
-if(s!==r.r)throw A.b(A.a1(r))
+if(s!==r.r)throw A.b(A.S(r))
 t=t.c}},
-V(a,b,c){var t,s=A.w(this)
+X(a,b,c){var t,s=A.r(this)
 s.c.a(b)
 s.y[1].a(c)
 t=a[b]
-if(t==null)a[b]=this.O(b,c)
+if(t==null)a[b]=this.P(b,c)
 else t.b=c},
-O(a,b){var t=this,s=A.w(t),r=new A.bx(s.c.a(a),s.y[1].a(b))
+P(a,b){var t=this,s=A.r(t),r=new A.bz(s.c.a(a),s.y[1].a(b))
 if(t.e==null)t.e=t.f=r
 else t.f=t.f.c=r;++t.a
 t.r=t.r+1&1073741823
 return r},
-a0(a){return J.c_(a)&1073741823},
-a9(a,b){return a[this.a0(b)]},
-a1(a,b){var t,s
+a1(a){return J.c1(a)&1073741823},
+a9(a,b){return a[this.a1(b)]},
+a2(a,b){var t,s
 if(a==null)return-1
 t=a.length
-for(s=0;s<t;++s)if(J.br(a[s].a,b))return s
+for(s=0;s<t;++s)if(J.bs(a[s].a,b))return s
 return-1},
-i(a){return A.c3(this)},
-N(){var t=Object.create(null)
+i(a){return A.c5(this)},
+O(){var t=Object.create(null)
 t["<non-identifier-key>"]=t
 delete t["<non-identifier-key>"]
 return t},
-$icx:1}
-A.bx.prototype={}
-A.R.prototype={
+$icz:1}
+A.bv.prototype={
+$2(a,b){var t=this.a,s=A.r(t)
+t.l(0,s.c.a(a),s.y[1].a(b))},
+$S(){return A.r(this.a).j("~(1,2)")}}
+A.bz.prototype={}
+A.T.prototype={
 gk(a){return this.a.a},
-gC(a){return this.a.a===0},
-gn(a){var t=this.a
-return new A.b_(t,t.r,t.e,this.$ti.j("b_<1>"))}}
-A.b_.prototype={
-gp(){return this.d},
-l(){var t,s=this,r=s.a
-if(s.b!==r.r)throw A.b(A.a1(r))
+gD(a){return this.a.a===0},
+gp(a){var t=this.a
+return new A.b0(t,t.r,t.e,this.$ti.j("b0<1>"))}}
+A.b0.prototype={
+gq(){return this.d},
+m(){var t,s=this,r=s.a
+if(s.b!==r.r)throw A.b(A.S(r))
 t=s.c
 if(t==null){s.d=null
 return!1}else{s.d=t.a
 s.c=t.c
 return!0}}}
-A.J.prototype={
+A.K.prototype={
 gk(a){return this.a.a},
-gn(a){var t=this.a
-return new A.aZ(t,t.r,t.e,this.$ti.j("aZ<1,2>"))}}
-A.aZ.prototype={
-gp(){var t=this.d
+gp(a){var t=this.a
+return new A.b_(t,t.r,t.e,this.$ti.j("b_<1,2>"))}}
+A.b_.prototype={
+gq(){var t=this.d
 t.toString
 return t},
-l(){var t,s=this,r=s.a
-if(s.b!==r.r)throw A.b(A.a1(r))
+m(){var t,s=this,r=s.a
+if(s.b!==r.r)throw A.b(A.S(r))
 t=s.c
 if(t==null){s.d=null
 return!1}else{s.d=new A.a5(t.a,t.b,s.$ti.j("a5<1,2>"))
 s.c=t.c
 return!0}}}
-A.bU.prototype={
+A.bW.prototype={
 $1(a){return this.a(a)},
 $S:0}
-A.bV.prototype={
+A.bX.prototype={
 $2(a,b){return this.a(a,b)},
 $S:3}
-A.bW.prototype={
+A.bY.prototype={
 $1(a){return this.a(A.F(a))},
 $S:4}
-A.bs.prototype={
+A.bt.prototype={
 i(a){return"RegExp/"+this.a+"/"+this.b.flags}}
 A.a6.prototype={
-gm(a){return B.aE},
-$if:1}
-A.ao.prototype={}
-A.b0.prototype={
-gm(a){return B.aF},
-$if:1}
+gn(a){return B.cH},
+$ih:1}
+A.aq.prototype={}
+A.b1.prototype={
+gn(a){return B.cI},
+$ih:1}
 A.a7.prototype={
 gk(a){return a.length},
 $iy:1}
-A.am.prototype={$ic:1,$ie:1}
-A.an.prototype={$ic:1,$ie:1}
-A.b1.prototype={
-gm(a){return B.aG},
-$if:1}
+A.ao.prototype={$ic:1,$if:1}
+A.ap.prototype={$ic:1,$if:1}
 A.b2.prototype={
-gm(a){return B.aH},
-$if:1}
+gn(a){return B.cJ},
+$ih:1}
 A.b3.prototype={
-gm(a){return B.aI},
-$if:1}
+gn(a){return B.cK},
+$ih:1}
 A.b4.prototype={
-gm(a){return B.aJ},
-$if:1}
+gn(a){return B.cL},
+$ih:1}
 A.b5.prototype={
-gm(a){return B.aK},
-$if:1}
+gn(a){return B.cM},
+$ih:1}
 A.b6.prototype={
-gm(a){return B.aL},
-$if:1}
+gn(a){return B.cN},
+$ih:1}
 A.b7.prototype={
-gm(a){return B.aM},
-$if:1}
-A.ap.prototype={
-gm(a){return B.aN},
-gk(a){return a.length},
-$if:1}
+gn(a){return B.cO},
+$ih:1}
 A.b8.prototype={
-gm(a){return B.aO},
+gn(a){return B.cP},
+$ih:1}
+A.ar.prototype={
+gn(a){return B.cQ},
 gk(a){return a.length},
-$if:1}
-A.az.prototype={}
-A.aA.prototype={}
+$ih:1}
+A.b9.prototype={
+gn(a){return B.cR},
+gk(a){return a.length},
+$ih:1}
 A.aB.prototype={}
 A.aC.prototype={}
-A.E.prototype={
-j(a){return A.bM(v.typeUniverse,this,a)},
-H(a){return A.ea(v.typeUniverse,this,a)}}
-A.bl.prototype={}
-A.bK.prototype={
-i(a){return A.A(this.a,null)}}
-A.bk.prototype={
-i(a){return this.a}}
 A.aD.prototype={}
-A.bz.prototype={
-$2(a,b){this.a.u(0,this.b.a(a),this.c.a(b))},
+A.aE.prototype={}
+A.E.prototype={
+j(a){return A.bN(v.typeUniverse,this,a)},
+H(a){return A.ec(v.typeUniverse,this,a)}}
+A.bm.prototype={}
+A.bL.prototype={
+i(a){return A.B(this.a,null)}}
+A.bl.prototype={
+i(a){return this.a}}
+A.aF.prototype={}
+A.bA.prototype={
+$2(a,b){this.a.l(0,this.b.a(a),this.c.a(b))},
 $S:5}
-A.l.prototype={
-gn(a){return new A.a4(a,a.length,A.aJ(a).j("a4<l.E>"))},
-F(a,b){if(!(b<a.length))return A.i(a,b)
+A.m.prototype={
+gp(a){return new A.a4(a,a.length,A.aK(a).j("a4<m.E>"))},
+F(a,b){if(!(b<a.length))return A.j(a,b)
 return a[b]},
-ga2(a){return a.length!==0},
-i(a){return A.cu(a,"[","]")}}
-A.z.prototype={
-B(a,b){var t,s,r,q=A.w(this)
-q.j("~(z.K,z.V)").a(b)
-for(t=this.gA(),t=t.gn(t),q=q.j("z.V");t.l();){s=t.gp()
+ga3(a){return a.length!==0},
+i(a){return A.cw(a,"[","]")}}
+A.A.prototype={
+B(a,b){var t,s,r,q=A.r(this)
+q.j("~(A.K,A.V)").a(b)
+for(t=this.gA(),t=t.gp(t),q=q.j("A.V");t.m();){s=t.gq()
 r=this.h(0,s)
 b.$2(s,r==null?q.a(r):r)}},
 gk(a){var t=this.gA()
 return t.gk(t)},
-gC(a){var t=this.gA()
-return t.gC(t)},
-i(a){return A.c3(this)},
-$iC:1}
-A.bA.prototype={
+gD(a){var t=this.gA()
+return t.gD(t)},
+i(a){return A.c5(this)},
+$iz:1}
+A.bB.prototype={
 $2(a,b){var t,s=this.a
 if(!s.a)this.b.a+=", "
 s.a=!1
 s=this.b
-t=A.h(a)
+t=A.i(a)
 s.a=(s.a+=t)+": "
-t=A.h(b)
+t=A.i(b)
 s.a+=t},
 $S:1}
-A.bm.prototype={
+A.bn.prototype={
 h(a,b){var t,s=this.b
 if(s==null)return this.c.h(0,b)
 else if(typeof b!="string")return null
 else{t=s[b]
 return typeof t=="undefined"?this.aa(b):t}},
 gk(a){return this.b==null?this.c.a:this.I().length},
-gC(a){return this.gk(0)===0},
+gD(a){return this.gk(0)===0},
 gA(){if(this.b==null){var t=this.c
-return new A.R(t,A.w(t).j("R<1>"))}return new A.bn(this)},
+return new A.T(t,A.r(t).j("T<1>"))}return new A.bo(this)},
 B(a,b){var t,s,r,q,p=this
 u.B.a(b)
 if(p.b==null)return p.c.B(0,b)
 t=p.I()
 for(s=0;s<t.length;++s){r=t[s]
 q=p.b[r]
-if(typeof q=="undefined"){q=A.bO(p.a[r])
+if(typeof q=="undefined"){q=A.bP(p.a[r])
 p.b[r]=q}b.$2(r,q)
-if(t!==p.c)throw A.b(A.a1(p))}},
+if(t!==p.c)throw A.b(A.S(p))}},
 I(){var t=u.Q.a(this.c)
 if(t==null)t=this.c=A.x(Object.keys(this.a),u.s)
 return t},
 aa(a){var t
 if(!Object.prototype.hasOwnProperty.call(this.a,a))return null
-t=A.bO(this.a[a])
+t=A.bP(this.a[a])
 return this.b[a]=t}}
-A.bn.prototype={
+A.bo.prototype={
 gk(a){return this.a.gk(0)},
 F(a,b){var t=this.a
 if(t.b==null)t=t.gA().F(0,b)
 else{t=t.I()
-if(!(b<t.length))return A.i(t,b)
+if(!(b<t.length))return A.j(t,b)
 t=t[b]}return t},
-gn(a){var t=this.a
+gp(a){var t=this.a
 if(t.b==null){t=t.gA()
-t=t.gn(t)}else{t=t.I()
-t=new J.a_(t,t.length,A.aH(t).j("a_<1>"))}return t}}
-A.aN.prototype={}
-A.aP.prototype={}
-A.al.prototype={
-i(a){var t=A.aQ(this.a)
+t=t.gp(t)}else{t=t.I()
+t=new J.a0(t,t.length,A.a9(t).j("a0<1>"))}return t}}
+A.aO.prototype={}
+A.aQ.prototype={}
+A.am.prototype={
+i(a){var t=A.aR(this.a)
 return(this.b!=null?"Converting object to an encodable object failed:":"Converting object did not return an encodable object:")+" "+t}}
-A.aX.prototype={
+A.aY.prototype={
 i(a){return"Cyclic error in JSON stringify"}}
-A.bu.prototype={
-ac(a,b){var t=A.eG(a,this.gad().a)
+A.bw.prototype={
+ad(a,b){var t=A.eI(a,this.gae().a)
 return t},
-R(a,b){var t=A.dV(a,this.gae().b,null)
+S(a,b){var t=A.dX(a,this.gaf().b,null)
 return t},
-gae(){return B.H},
-gad(){return B.G}}
-A.bw.prototype={}
-A.bv.prototype={}
-A.bI.prototype={
+gaf(){return B.K},
+gae(){return B.J}}
+A.by.prototype={}
+A.bx.prototype={}
+A.bJ.prototype={
 a6(a){var t,s,r,q,p,o,n=a.length
 for(t=this.c,s=0,r=0;r<n;++r){q=a.charCodeAt(r)
 if(q>92){if(q>=55296){p=q&64512
@@ -2131,74 +2160,74 @@ o=!(o<n&&(a.charCodeAt(o)&64512)===56320)}else o=!1
 if(!o)if(p===56320){p=r-1
 p=!(p>=0&&(a.charCodeAt(p)&64512)===55296)}else p=!1
 else p=!0
-if(p){if(r>s)t.a+=B.b.D(a,s,r)
+if(p){if(r>s)t.a+=B.c.E(a,s,r)
 s=r+1
-p=A.t(92)
+p=A.u(92)
 t.a+=p
-p=A.t(117)
+p=A.u(117)
 t.a+=p
-p=A.t(100)
+p=A.u(100)
 t.a+=p
 p=q>>>8&15
-p=A.t(p<10?48+p:87+p)
+p=A.u(p<10?48+p:87+p)
 t.a+=p
 p=q>>>4&15
-p=A.t(p<10?48+p:87+p)
+p=A.u(p<10?48+p:87+p)
 t.a+=p
 p=q&15
-p=A.t(p<10?48+p:87+p)
-t.a+=p}}continue}if(q<32){if(r>s)t.a+=B.b.D(a,s,r)
+p=A.u(p<10?48+p:87+p)
+t.a+=p}}continue}if(q<32){if(r>s)t.a+=B.c.E(a,s,r)
 s=r+1
-p=A.t(92)
+p=A.u(92)
 t.a+=p
-switch(q){case 8:p=A.t(98)
-t.a+=p
-break
-case 9:p=A.t(116)
+switch(q){case 8:p=A.u(98)
 t.a+=p
 break
-case 10:p=A.t(110)
+case 9:p=A.u(116)
 t.a+=p
 break
-case 12:p=A.t(102)
+case 10:p=A.u(110)
 t.a+=p
 break
-case 13:p=A.t(114)
+case 12:p=A.u(102)
 t.a+=p
 break
-default:p=A.t(117)
+case 13:p=A.u(114)
 t.a+=p
-p=A.t(48)
+break
+default:p=A.u(117)
+t.a+=p
+p=A.u(48)
 t.a=(t.a+=p)+p
 p=q>>>4&15
-p=A.t(p<10?48+p:87+p)
+p=A.u(p<10?48+p:87+p)
 t.a+=p
 p=q&15
-p=A.t(p<10?48+p:87+p)
+p=A.u(p<10?48+p:87+p)
 t.a+=p
-break}}else if(q===34||q===92){if(r>s)t.a+=B.b.D(a,s,r)
+break}}else if(q===34||q===92){if(r>s)t.a+=B.c.E(a,s,r)
 s=r+1
-p=A.t(92)
+p=A.u(92)
 t.a+=p
-p=A.t(q)
+p=A.u(q)
 t.a+=p}}if(s===0)t.a+=a
-else if(s<n)t.a+=B.b.D(a,s,n)},
-K(a){var t,s,r,q
+else if(s<n)t.a+=B.c.E(a,s,n)},
+L(a){var t,s,r,q
 for(t=this.a,s=t.length,r=0;r<s;++r){q=t[r]
-if(a==null?q==null:a===q)throw A.b(new A.aX(a,null))}B.a.q(t,a)},
-J(a){var t,s,r,q,p=this
+if(a==null?q==null:a===q)throw A.b(new A.aY(a,null))}B.a.t(t,a)},
+K(a){var t,s,r,q,p=this
 if(p.a5(a))return
-p.K(a)
+p.L(a)
 try{t=p.b.$1(a)
-if(!p.a5(t)){r=A.cw(a,null,p.gX())
+if(!p.a5(t)){r=A.cy(a,null,p.gZ())
 throw A.b(r)}r=p.a
-if(0>=r.length)return A.i(r,-1)
-r.pop()}catch(q){s=A.ch(q)
-r=A.cw(a,s,p.gX())
+if(0>=r.length)return A.j(r,-1)
+r.pop()}catch(q){s=A.cj(q)
+r=A.cy(a,s,p.gZ())
 throw A.b(r)}},
 a5(a){var t,s,r=this
 if(typeof a=="number"){if(!isFinite(a))return!1
-r.c.a+=B.l.i(a)
+r.c.a+=B.n.i(a)
 return!0}else if(a===!0){r.c.a+="true"
 return!0}else if(a===!1){r.c.a+="false"
 return!0}else if(a==null){r.c.a+="null"
@@ -2206,30 +2235,30 @@ return!0}else if(typeof a=="string"){t=r.c
 t.a+='"'
 r.a6(a)
 t.a+='"'
-return!0}else if(u.j.b(a)){r.K(a)
-r.al(a)
+return!0}else if(u.j.b(a)){r.L(a)
+r.am(a)
 t=r.a
-if(0>=t.length)return A.i(t,-1)
+if(0>=t.length)return A.j(t,-1)
 t.pop()
-return!0}else if(u.f.b(a)){r.K(a)
-s=r.am(a)
+return!0}else if(u.f.b(a)){r.L(a)
+s=r.an(a)
 t=r.a
-if(0>=t.length)return A.i(t,-1)
+if(0>=t.length)return A.j(t,-1)
 t.pop()
 return s}else return!1},
-al(a){var t,s=this.c
+am(a){var t,s=this.c
 s.a+="["
-if(J.dm(a)){if(0>=a.length)return A.i(a,0)
-this.J(a[0])
+if(J.dp(a)){if(0>=a.length)return A.j(a,0)
+this.K(a[0])
 for(t=1;t<a.length;++t){s.a+=","
-this.J(a[t])}}s.a+="]"},
-am(a){var t,s,r,q,p,o,n=this,m={}
-if(a.gC(a)){n.c.a+="{}"
+this.K(a[t])}}s.a+="]"},
+an(a){var t,s,r,q,p,o,n=this,m={}
+if(a.gD(a)){n.c.a+="{}"
 return!0}t=a.gk(a)*2
-s=A.dH(t,null,u.X)
+s=A.dJ(t,null,u.X)
 r=m.a=0
 m.b=!0
-a.B(0,new A.bJ(m,s))
+a.B(0,new A.bK(m,s))
 if(!m.b)return!1
 q=n.c
 q.a+="{"
@@ -2237,100 +2266,100 @@ for(p='"';r<t;r+=2,p=',"'){q.a+=p
 n.a6(A.F(s[r]))
 q.a+='":'
 o=r+1
-if(!(o<t))return A.i(s,o)
-n.J(s[o])}q.a+="}"
+if(!(o<t))return A.j(s,o)
+n.K(s[o])}q.a+="}"
 return!0}}
-A.bJ.prototype={
+A.bK.prototype={
 $2(a,b){var t,s
 if(typeof a!="string")this.a.b=!1
 t=this.b
 s=this.a
-B.a.u(t,s.a++,a)
-B.a.u(t,s.a++,b)},
+B.a.l(t,s.a++,a)
+B.a.l(t,s.a++,b)},
 $S:1}
-A.bH.prototype={
-gX(){var t=this.c.a
+A.bI.prototype={
+gZ(){var t=this.c.a
 return t.charCodeAt(0)==0?t:t}}
-A.k.prototype={}
-A.aK.prototype={
+A.l.prototype={}
+A.aL.prototype={
 i(a){var t=this.a
-if(t!=null)return"Assertion failed: "+A.aQ(t)
+if(t!=null)return"Assertion failed: "+A.aR(t)
 return"Assertion failed"}}
-A.av.prototype={}
-A.Q.prototype={
-gM(){return"Invalid argument"+(!this.a?"(s)":"")},
-gL(){return""},
-i(a){var t=this,s=t.c,r=s==null?"":" ("+s+")",q=t.d,p=q==null?"":": "+q,o=t.gM()+r+p
+A.ax.prototype={}
+A.R.prototype={
+gN(){return"Invalid argument"+(!this.a?"(s)":"")},
+gM(){return""},
+i(a){var t=this,s=t.c,r=s==null?"":" ("+s+")",q=t.d,p=q==null?"":": "+q,o=t.gN()+r+p
 if(!t.a)return o
-return o+t.gL()+": "+A.aQ(t.gT())},
-gT(){return this.b}}
-A.as.prototype={
-gT(){return A.cT(this.b)},
-gM(){return"RangeError"},
-gL(){var t,s=this.e,r=this.f
-if(s==null)t=r!=null?": Not less than or equal to "+A.h(r):""
-else if(r==null)t=": Not greater than or equal to "+A.h(s)
-else if(r>s)t=": Not in inclusive range "+A.h(s)+".."+A.h(r)
-else t=r<s?": Valid value range is empty":": Only valid value is "+A.h(s)
+return o+t.gM()+": "+A.aR(t.gU())},
+gU(){return this.b}}
+A.au.prototype={
+gU(){return A.cV(this.b)},
+gN(){return"RangeError"},
+gM(){var t,s=this.e,r=this.f
+if(s==null)t=r!=null?": Not less than or equal to "+A.i(r):""
+else if(r==null)t=": Not greater than or equal to "+A.i(s)
+else if(r>s)t=": Not in inclusive range "+A.i(s)+".."+A.i(r)
+else t=r<s?": Valid value range is empty":": Only valid value is "+A.i(s)
 return t}}
-A.aR.prototype={
-gT(){return A.bp(this.b)},
-gM(){return"RangeError"},
-gL(){if(A.bp(this.b)<0)return": index must not be negative"
+A.aS.prototype={
+gU(){return A.bq(this.b)},
+gN(){return"RangeError"},
+gM(){if(A.bq(this.b)<0)return": index must not be negative"
 var t=this.f
 if(t===0)return": no indices are valid"
 return": index should be less than "+t},
 gk(a){return this.f}}
-A.ax.prototype={
+A.az.prototype={
 i(a){return"Unsupported operation: "+this.a}}
-A.bi.prototype={
+A.bj.prototype={
 i(a){return"UnimplementedError: "+this.a}}
-A.bf.prototype={
+A.bg.prototype={
 i(a){return"Bad state: "+this.a}}
-A.aO.prototype={
+A.aP.prototype={
 i(a){var t=this.a
 if(t==null)return"Concurrent modification during iteration."
-return"Concurrent modification during iteration: "+A.aQ(t)+"."}}
-A.b9.prototype={
+return"Concurrent modification during iteration: "+A.aR(t)+"."}}
+A.ba.prototype={
 i(a){return"Out of Memory"},
-$ik:1}
-A.au.prototype={
+$il:1}
+A.aw.prototype={
 i(a){return"Stack Overflow"},
-$ik:1}
-A.H.prototype={
+$il:1}
+A.I.prototype={
 i(a){var t=this.a,s=""!==t?"FormatException: "+t:"FormatException",r=this.b
-if(typeof r=="string"){if(r.length>78)r=B.b.D(r,0,75)+"..."
+if(typeof r=="string"){if(r.length>78)r=B.c.E(r,0,75)+"..."
 return s+"\n"+r}else return s}}
 A.c.prototype={
-Y(a,b){var t
-A.w(this).j("U(c.E)").a(b)
-for(t=this.gn(this);t.l();)if(b.$1(t.gp()))return!0
+J(a,b){var t
+A.r(this).j("G(c.E)").a(b)
+for(t=this.gp(this);t.m();)if(b.$1(t.gq()))return!0
 return!1},
-gk(a){var t,s=this.gn(this)
-for(t=0;s.l();)++t
+gk(a){var t,s=this.gp(this)
+for(t=0;s.m();)++t
 return t},
-F(a,b){var t,s=this.gn(this)
-for(t=b;s.l();){if(t===0)return s.gp();--t}throw A.b(A.cs(b,b-t,this,"index"))},
-i(a){return A.dC(this,"(",")")}}
+F(a,b){var t,s=this.gp(this)
+for(t=b;s.m();){if(t===0)return s.gq();--t}throw A.b(A.cu(b,b-t,this,"index"))},
+i(a){return A.dE(this,"(",")")}}
 A.a5.prototype={
-i(a){return"MapEntry("+A.h(this.a)+": "+A.h(this.b)+")"}}
-A.aq.prototype={
-gt(a){return A.m.prototype.gt.call(this,0)},
+i(a){return"MapEntry("+A.i(this.a)+": "+A.i(this.b)+")"}}
+A.as.prototype={
+gu(a){return A.n.prototype.gu.call(this,0)},
 i(a){return"null"}}
-A.m.prototype={$im:1,
+A.n.prototype={$in:1,
 G(a,b){return this===b},
-gt(a){return A.bb(this)},
-i(a){return"Instance of '"+A.bc(this)+"'"},
-gm(a){return A.eU(this)},
+gu(a){return A.bc(this)},
+i(a){return"Instance of '"+A.bd(this)+"'"},
+gn(a){return A.eW(this)},
 toString(){return this.i(this)}}
-A.bD.prototype={
-gp(){return this.d},
-l(){var t,s,r,q=this,p=q.b=q.c,o=q.a,n=o.length
+A.bE.prototype={
+gq(){return this.d},
+m(){var t,s,r,q=this,p=q.b=q.c,o=q.a,n=o.length
 if(p===n){q.d=-1
-return!1}if(!(p<n))return A.i(o,p)
+return!1}if(!(p<n))return A.j(o,p)
 t=o.charCodeAt(p)
 s=p+1
-if((t&64512)===55296&&s<n){if(!(s<n))return A.i(o,s)
+if((t&64512)===55296&&s<n){if(!(s<n))return A.j(o,s)
 r=o.charCodeAt(s)
 if((r&64512)===56320){q.c=s+1
 q.d=65536+((t&1023)<<10)+(r&1023)
@@ -2341,91 +2370,94 @@ A.a8.prototype={
 gk(a){return this.a.length},
 i(a){var t=this.a
 return t.charCodeAt(0)==0?t:t},
-$idP:1}
-A.bC.prototype={
-a3(a,b,c){var t=A.cA(this.a,a)
-t=A.cB((t^t>>>16)>>>0,2146121005)
-t=A.cB((t^t>>>15)>>>0,2221713035)
-return b+B.l.af(((t^t>>>16)>>>0)/4294967296*(c-b+1))}}
-A.bY.prototype={
+$idR:1}
+A.bD.prototype={
+a4(a,b,c){var t=A.cC(this.a,a)
+t=A.cD((t^t>>>16)>>>0,2146121005)
+t=A.cD((t^t>>>15)>>>0,2221713035)
+return b+B.n.ag(((t^t>>>16)>>>0)/4294967296*(c-b+1))}}
+A.c_.prototype={
 $1(a){var t,s,r,q
 A.F(a)
-try{s=B.f.R(A.eT(u.a.a(B.f.ac(a,null))),null)
-return s}catch(r){t=A.ch(r)
+try{s=B.h.S(A.eV(u.a.a(B.h.ad(a,null))),null)
+return s}catch(r){t=A.cj(r)
 q=u.N
-s=B.f.R(A.o(["error",J.ac(t)],q,q),null)
+s=B.h.S(A.p(["error",J.ad(t)],q,q),null)
 return s}},
 $S:2}
-A.bQ.prototype={
-$1(a){A.F(a)
-return!B.a.Z(A.x(["seed","locks","location","reroll"],u.s),a)},
-$S:6}
 A.bR.prototype={
-$1(a){var t=B.e.h(0,a),s=t.length,r=this.a.a3("story/"+a,0,s-1),q=this.b.h(0,a)
-if(q==null){q=A.cS(this.c.h(0,a))
-s=t[B.c.U(r+(q==null?0:q),s)]}else s=q
+$1(a){A.F(a)
+return!B.a.a_(A.x(["seed","locks","location","reroll"],u.s),a)},
+$S:6}
+A.bS.prototype={
+$1(a){return A.F(a).toLowerCase()===B.c.V(this.a).toLowerCase()},
+$S:7}
+A.bT.prototype={
+$1(a){var t=B.f.h(0,a),s=t.length,r=this.a.a4("story/"+a,0,s-1),q=this.b.h(0,a)
+if(q==null){q=A.cU(this.c.h(0,a))
+s=t[B.d.W(r+(q==null?0:q),s)]}else s=q
 return A.F(s)},
 $S:2}
-A.bS.prototype={
-$1(a){return A.dI(u.j.a(this.a.h(0,a)),u.N)},
-$S:7};(function aliases(){var t=J.N.prototype
+A.bU.prototype={
+$1(a){return A.dK(u.j.a(this.a.h(0,a)),u.N)},
+$S:8};(function aliases(){var t=J.O.prototype
 t.a8=t.i})();(function installTearOffs(){var t=hunkHelpers._static_1
-t(A,"eP","em",0)})();(function inheritance(){var t=hunkHelpers.mixin,s=hunkHelpers.inherit,r=hunkHelpers.inheritMany
-s(A.m,null)
-r(A.m,[A.c1,J.aS,A.at,J.a_,A.k,A.c,A.a4,A.v,A.ad,A.bo,A.bE,A.bB,A.L,A.z,A.bx,A.b_,A.aZ,A.bs,A.E,A.bl,A.bK,A.l,A.aN,A.aP,A.bI,A.b9,A.au,A.H,A.a5,A.aq,A.bD,A.a8,A.bC])
-r(J.aS,[J.aU,J.ag,J.aj,J.ai,J.ak,J.ah,J.a3])
-r(J.aj,[J.N,J.r,A.a6,A.ao])
-r(J.N,[J.ba,J.aw,J.M])
-s(J.aT,A.at)
-s(J.bt,J.r)
-r(J.ah,[J.af,J.aV])
-r(A.k,[A.aY,A.av,A.aW,A.bj,A.be,A.bk,A.al,A.aK,A.Q,A.ax,A.bi,A.bf,A.aO])
-r(A.c,[A.ae,A.ay])
-r(A.ae,[A.O,A.R,A.J])
-s(A.p,A.ad)
-s(A.ar,A.av)
-r(A.L,[A.aM,A.bh,A.bU,A.bW,A.bY,A.bQ,A.bR,A.bS])
-r(A.bh,[A.bg,A.a0])
-r(A.z,[A.I,A.bm])
-r(A.aM,[A.bV,A.bz,A.bA,A.bJ])
-r(A.ao,[A.b0,A.a7])
-r(A.a7,[A.az,A.aB])
-s(A.aA,A.az)
-s(A.am,A.aA)
+t(A,"eR","eo",0)})();(function inheritance(){var t=hunkHelpers.mixin,s=hunkHelpers.inherit,r=hunkHelpers.inheritMany
+s(A.n,null)
+r(A.n,[A.c3,J.aT,A.av,J.a0,A.l,A.c,A.a4,A.w,A.ae,A.bp,A.bF,A.bC,A.M,A.A,A.bz,A.b0,A.b_,A.bt,A.E,A.bm,A.bL,A.m,A.aO,A.aQ,A.bJ,A.ba,A.aw,A.I,A.a5,A.as,A.bE,A.a8,A.bD])
+r(J.aT,[J.aV,J.ah,J.ak,J.aj,J.al,J.ai,J.a3])
+r(J.ak,[J.O,J.t,A.a6,A.aq])
+r(J.O,[J.bb,J.ay,J.N])
+s(J.aU,A.av)
+s(J.bu,J.t)
+r(J.ai,[J.ag,J.aW])
+r(A.l,[A.aZ,A.ax,A.aX,A.bk,A.bf,A.bl,A.am,A.aL,A.R,A.az,A.bj,A.bg,A.aP])
+r(A.c,[A.af,A.aA])
+r(A.af,[A.P,A.T,A.K])
+s(A.d,A.ae)
+s(A.at,A.ax)
+r(A.M,[A.aN,A.bi,A.bW,A.bY,A.c_,A.bR,A.bS,A.bT,A.bU])
+r(A.bi,[A.bh,A.a1])
+r(A.A,[A.J,A.bn])
+r(A.aN,[A.bv,A.bX,A.bA,A.bB,A.bK])
+r(A.aq,[A.b1,A.a7])
+r(A.a7,[A.aB,A.aD])
 s(A.aC,A.aB)
-s(A.an,A.aC)
-r(A.am,[A.b1,A.b2])
-r(A.an,[A.b3,A.b4,A.b5,A.b6,A.b7,A.ap,A.b8])
-s(A.aD,A.bk)
-s(A.bn,A.O)
-s(A.aX,A.al)
-s(A.bu,A.aN)
-r(A.aP,[A.bw,A.bv])
-s(A.bH,A.bI)
-r(A.Q,[A.as,A.aR])
-t(A.az,A.l)
-t(A.aA,A.v)
-t(A.aB,A.l)
-t(A.aC,A.v)})()
-var v={G:typeof self!="undefined"?self:globalThis,typeUniverse:{eC:new Map(),tR:{},eT:{},tPV:{},sEA:[]},mangledGlobalNames:{a:"int",j:"double",Y:"num",d:"String",U:"bool",aq:"Null",e:"List",m:"Object",C:"Map",n:"JSObject"},mangledNames:{},types:["@(@)","~(m?,m?)","d(d)","@(@,d)","@(d)","~(@,@)","U(d)","e<d>(d)"],interceptorsByTag:null,leafTags:null,arrayRti:Symbol("$ti")}
-A.e9(v.typeUniverse,JSON.parse('{"ba":"N","aw":"N","M":"N","fd":"a6","aU":{"U":[],"f":[]},"ag":{"f":[]},"aj":{"n":[]},"N":{"n":[]},"r":{"e":["1"],"n":[],"c":["1"]},"aT":{"at":[]},"bt":{"r":["1"],"e":["1"],"n":[],"c":["1"]},"ah":{"j":[],"Y":[]},"af":{"j":[],"a":[],"Y":[],"f":[]},"aV":{"j":[],"Y":[],"f":[]},"a3":{"d":[],"f":[]},"aY":{"k":[]},"ae":{"c":["1"]},"O":{"c":["1"]},"ad":{"C":["1","2"]},"p":{"ad":["1","2"],"C":["1","2"]},"ay":{"c":["1"],"c.E":"1"},"ar":{"k":[]},"aW":{"k":[]},"bj":{"k":[]},"L":{"a2":[]},"aM":{"a2":[]},"bh":{"a2":[]},"bg":{"a2":[]},"a0":{"a2":[]},"be":{"k":[]},"I":{"z":["1","2"],"cx":["1","2"],"C":["1","2"],"z.K":"1","z.V":"2"},"R":{"c":["1"],"c.E":"1"},"J":{"c":["a5<1,2>"],"c.E":"a5<1,2>"},"a6":{"n":[],"f":[]},"ao":{"n":[]},"b0":{"n":[],"f":[]},"a7":{"y":["1"],"n":[]},"am":{"l":["j"],"e":["j"],"y":["j"],"n":[],"c":["j"],"v":["j"]},"an":{"l":["a"],"e":["a"],"y":["a"],"n":[],"c":["a"],"v":["a"]},"b1":{"l":["j"],"e":["j"],"y":["j"],"n":[],"c":["j"],"v":["j"],"f":[],"l.E":"j"},"b2":{"l":["j"],"e":["j"],"y":["j"],"n":[],"c":["j"],"v":["j"],"f":[],"l.E":"j"},"b3":{"l":["a"],"e":["a"],"y":["a"],"n":[],"c":["a"],"v":["a"],"f":[],"l.E":"a"},"b4":{"l":["a"],"e":["a"],"y":["a"],"n":[],"c":["a"],"v":["a"],"f":[],"l.E":"a"},"b5":{"l":["a"],"e":["a"],"y":["a"],"n":[],"c":["a"],"v":["a"],"f":[],"l.E":"a"},"b6":{"l":["a"],"e":["a"],"y":["a"],"n":[],"c":["a"],"v":["a"],"f":[],"l.E":"a"},"b7":{"l":["a"],"e":["a"],"y":["a"],"n":[],"c":["a"],"v":["a"],"f":[],"l.E":"a"},"ap":{"l":["a"],"e":["a"],"y":["a"],"n":[],"c":["a"],"v":["a"],"f":[],"l.E":"a"},"b8":{"l":["a"],"e":["a"],"y":["a"],"n":[],"c":["a"],"v":["a"],"f":[],"l.E":"a"},"bk":{"k":[]},"aD":{"k":[]},"z":{"C":["1","2"]},"bm":{"z":["d","@"],"C":["d","@"],"z.K":"d","z.V":"@"},"bn":{"O":["d"],"c":["d"],"c.E":"d","O.E":"d"},"al":{"k":[]},"aX":{"k":[]},"j":{"Y":[]},"a":{"Y":[]},"e":{"c":["1"]},"aK":{"k":[]},"av":{"k":[]},"Q":{"k":[]},"as":{"k":[]},"aR":{"k":[]},"ax":{"k":[]},"bi":{"k":[]},"bf":{"k":[]},"aO":{"k":[]},"b9":{"k":[]},"au":{"k":[]},"a8":{"dP":[]},"dB":{"e":["a"],"c":["a"]},"dT":{"e":["a"],"c":["a"]},"dS":{"e":["a"],"c":["a"]},"dz":{"e":["a"],"c":["a"]},"dQ":{"e":["a"],"c":["a"]},"dA":{"e":["a"],"c":["a"]},"dR":{"e":["a"],"c":["a"]},"dx":{"e":["j"],"c":["j"]},"dy":{"e":["j"],"c":["j"]}}'))
-A.e8(v.typeUniverse,JSON.parse('{"ae":1,"a7":1,"aN":2,"aP":2}'))
-var u=(function rtii(){var t=A.aI
-return{M:t("p<d,m>"),w:t("p<d,d>"),C:t("k"),Z:t("a2"),U:t("c<@>"),J:t("r<C<d,m>>"),t:t("r<C<d,@>>"),s:t("r<d>"),b:t("r<@>"),T:t("ag"),m:t("n"),g:t("M"),p:t("y<@>"),D:t("e<C<d,@>>"),h:t("e<d>"),j:t("e<@>"),a:t("C<d,@>"),f:t("C<@,@>"),P:t("aq"),K:t("m"),L:t("fe"),N:t("d"),R:t("f"),o:t("aw"),y:t("U"),i:t("j"),z:t("@"),S:t("a"),O:t("cr<aq>?"),A:t("n?"),Q:t("e<@>?"),X:t("m?"),v:t("d?"),u:t("U?"),I:t("j?"),x:t("a?"),n:t("Y?"),H:t("Y"),B:t("~(d,@)")}})();(function constants(){var t=hunkHelpers.makeConstList
-B.D=J.aS.prototype
-B.a=J.r.prototype
-B.c=J.af.prototype
-B.l=J.ah.prototype
-B.b=J.a3.prototype
-B.E=J.M.prototype
-B.F=J.aj.prototype
-B.o=J.ba.prototype
-B.i=J.aw.prototype
-B.j=function getTagFallback(o) {
+s(A.ao,A.aC)
+s(A.aE,A.aD)
+s(A.ap,A.aE)
+r(A.ao,[A.b2,A.b3])
+r(A.ap,[A.b4,A.b5,A.b6,A.b7,A.b8,A.ar,A.b9])
+s(A.aF,A.bl)
+s(A.bo,A.P)
+s(A.aY,A.am)
+s(A.bw,A.aO)
+r(A.aQ,[A.by,A.bx])
+s(A.bI,A.bJ)
+r(A.R,[A.au,A.aS])
+t(A.aB,A.m)
+t(A.aC,A.w)
+t(A.aD,A.m)
+t(A.aE,A.w)})()
+var v={G:typeof self!="undefined"?self:globalThis,typeUniverse:{eC:new Map(),tR:{},eT:{},tPV:{},sEA:[]},mangledGlobalNames:{a:"int",k:"double",Z:"num",e:"String",G:"bool",as:"Null",f:"List",n:"Object",z:"Map",o:"JSObject"},mangledNames:{},types:["@(@)","~(n?,n?)","e(e)","@(@,e)","@(e)","~(@,@)","G(e)","G(@)","f<e>(e)"],interceptorsByTag:null,leafTags:null,arrayRti:Symbol("$ti")}
+A.eb(v.typeUniverse,JSON.parse('{"bb":"O","ay":"O","N":"O","ff":"a6","aV":{"G":[],"h":[]},"ah":{"h":[]},"ak":{"o":[]},"O":{"o":[]},"t":{"f":["1"],"o":[],"c":["1"]},"aU":{"av":[]},"bu":{"t":["1"],"f":["1"],"o":[],"c":["1"]},"ai":{"k":[],"Z":[]},"ag":{"k":[],"a":[],"Z":[],"h":[]},"aW":{"k":[],"Z":[],"h":[]},"a3":{"e":[],"h":[]},"aZ":{"l":[]},"af":{"c":["1"]},"P":{"c":["1"]},"ae":{"z":["1","2"]},"d":{"ae":["1","2"],"z":["1","2"]},"aA":{"c":["1"],"c.E":"1"},"at":{"l":[]},"aX":{"l":[]},"bk":{"l":[]},"M":{"a2":[]},"aN":{"a2":[]},"bi":{"a2":[]},"bh":{"a2":[]},"a1":{"a2":[]},"bf":{"l":[]},"J":{"A":["1","2"],"cz":["1","2"],"z":["1","2"],"A.K":"1","A.V":"2"},"T":{"c":["1"],"c.E":"1"},"K":{"c":["a5<1,2>"],"c.E":"a5<1,2>"},"a6":{"o":[],"h":[]},"aq":{"o":[]},"b1":{"o":[],"h":[]},"a7":{"y":["1"],"o":[]},"ao":{"m":["k"],"f":["k"],"y":["k"],"o":[],"c":["k"],"w":["k"]},"ap":{"m":["a"],"f":["a"],"y":["a"],"o":[],"c":["a"],"w":["a"]},"b2":{"m":["k"],"f":["k"],"y":["k"],"o":[],"c":["k"],"w":["k"],"h":[],"m.E":"k"},"b3":{"m":["k"],"f":["k"],"y":["k"],"o":[],"c":["k"],"w":["k"],"h":[],"m.E":"k"},"b4":{"m":["a"],"f":["a"],"y":["a"],"o":[],"c":["a"],"w":["a"],"h":[],"m.E":"a"},"b5":{"m":["a"],"f":["a"],"y":["a"],"o":[],"c":["a"],"w":["a"],"h":[],"m.E":"a"},"b6":{"m":["a"],"f":["a"],"y":["a"],"o":[],"c":["a"],"w":["a"],"h":[],"m.E":"a"},"b7":{"m":["a"],"f":["a"],"y":["a"],"o":[],"c":["a"],"w":["a"],"h":[],"m.E":"a"},"b8":{"m":["a"],"f":["a"],"y":["a"],"o":[],"c":["a"],"w":["a"],"h":[],"m.E":"a"},"ar":{"m":["a"],"f":["a"],"y":["a"],"o":[],"c":["a"],"w":["a"],"h":[],"m.E":"a"},"b9":{"m":["a"],"f":["a"],"y":["a"],"o":[],"c":["a"],"w":["a"],"h":[],"m.E":"a"},"bl":{"l":[]},"aF":{"l":[]},"A":{"z":["1","2"]},"bn":{"A":["e","@"],"z":["e","@"],"A.K":"e","A.V":"@"},"bo":{"P":["e"],"c":["e"],"c.E":"e","P.E":"e"},"am":{"l":[]},"aY":{"l":[]},"k":{"Z":[]},"a":{"Z":[]},"f":{"c":["1"]},"aL":{"l":[]},"ax":{"l":[]},"R":{"l":[]},"au":{"l":[]},"aS":{"l":[]},"az":{"l":[]},"bj":{"l":[]},"bg":{"l":[]},"aP":{"l":[]},"ba":{"l":[]},"aw":{"l":[]},"a8":{"dR":[]},"dD":{"f":["a"],"c":["a"]},"dV":{"f":["a"],"c":["a"]},"dU":{"f":["a"],"c":["a"]},"dB":{"f":["a"],"c":["a"]},"dS":{"f":["a"],"c":["a"]},"dC":{"f":["a"],"c":["a"]},"dT":{"f":["a"],"c":["a"]},"dz":{"f":["k"],"c":["k"]},"dA":{"f":["k"],"c":["k"]}}'))
+A.ea(v.typeUniverse,JSON.parse('{"af":1,"a7":1,"aO":2,"aQ":2}'))
+var u=(function rtii(){var t=A.aJ
+return{M:t("d<e,n>"),w:t("d<e,e>"),C:t("l"),Z:t("a2"),U:t("c<@>"),J:t("t<z<e,n>>"),t:t("t<z<e,@>>"),s:t("t<e>"),b:t("t<@>"),T:t("ah"),m:t("o"),g:t("N"),p:t("y<@>"),D:t("f<z<e,@>>"),h:t("f<e>"),j:t("f<@>"),a:t("z<e,@>"),f:t("z<@,@>"),P:t("as"),K:t("n"),L:t("fg"),N:t("e"),R:t("h"),o:t("ay"),y:t("G"),i:t("k"),z:t("@"),S:t("a"),O:t("ct<as>?"),A:t("o?"),Q:t("f<@>?"),X:t("n?"),v:t("e?"),u:t("G?"),I:t("k?"),x:t("a?"),n:t("Z?"),H:t("Z"),B:t("~(e,@)")}})();(function constants(){var t=hunkHelpers.makeConstList
+B.G=J.aT.prototype
+B.a=J.t.prototype
+B.d=J.ag.prototype
+B.n=J.ai.prototype
+B.c=J.a3.prototype
+B.H=J.N.prototype
+B.I=J.ak.prototype
+B.r=J.bb.prototype
+B.k=J.ay.prototype
+B.l=function getTagFallback(o) {
   var s = Object.prototype.toString.call(o);
   return s.substring(8, s.length - 1);
 }
-B.p=function() {
+B.t=function() {
   var toStringFunction = Object.prototype.toString;
   function getTag(o) {
     var s = toStringFunction.call(o);
@@ -2457,7 +2489,7 @@ B.p=function() {
     prototypeForTag: prototypeForTag,
     discriminator: discriminator };
 }
-B.v=function(getTagFallback) {
+B.y=function(getTagFallback) {
   return function(hooks) {
     if (typeof navigator != "object") return hooks;
     var userAgent = navigator.userAgent;
@@ -2472,11 +2504,11 @@ B.v=function(getTagFallback) {
     hooks.getTag = getTagFallback;
   };
 }
-B.q=function(hooks) {
+B.u=function(hooks) {
   if (typeof dartExperimentalFixupGetTag != "function") return hooks;
   hooks.getTag = dartExperimentalFixupGetTag(hooks.getTag);
 }
-B.u=function(hooks) {
+B.x=function(hooks) {
   if (typeof navigator != "object") return hooks;
   var userAgent = navigator.userAgent;
   if (typeof userAgent != "string") return hooks;
@@ -2495,7 +2527,7 @@ B.u=function(hooks) {
   }
   hooks.getTag = getTagFirefox;
 }
-B.t=function(hooks) {
+B.w=function(hooks) {
   if (typeof navigator != "object") return hooks;
   var userAgent = navigator.userAgent;
   if (typeof userAgent != "string") return hooks;
@@ -2526,7 +2558,7 @@ B.t=function(hooks) {
   hooks.getTag = getTagIE;
   hooks.prototypeForTag = prototypeForTagIE;
 }
-B.r=function(hooks) {
+B.v=function(hooks) {
   var getTag = hooks.getTag;
   var prototypeForTag = hooks.prototypeForTag;
   function getTagFixed(o) {
@@ -2544,120 +2576,249 @@ B.r=function(hooks) {
   hooks.getTag = getTagFixed;
   hooks.prototypeForTag = prototypeForTagFixed;
 }
-B.k=function(hooks) { return hooks; }
+B.m=function(hooks) { return hooks; }
 
-B.f=new A.bu()
-B.w=new A.b9()
-B.x=new A.H("Unknown story field",null)
-B.y=new A.H("Case incompatible with location",null)
-B.z=new A.H("Invalid location",null)
-B.A=new A.H("Invalid reroll",null)
-B.B=new A.H("Provide a short seed",null)
-B.C=new A.H("Select a compatible case for this unrecognized site",null)
-B.G=new A.bv(null)
-B.H=new A.bw(null)
-B.Y=t(["Sense or technical skill","Credibility and what the contact could know","Time, cover and witnesses","Resources and meaningful agreement","Risk, tools and reversibility","Deadline and line of sight"],u.s)
-B.m=t(["first","second","third"],u.s)
-B.h=t(["observation","dialogue","protection","exchange","intervention","patience"],u.s)
-B.aD={protect:0,repay:1,expose:2,escape:3}
-B.ao=new A.p(B.aD,["Keep a dependent out of the official account. Offer a private route to cooperate.","Settle a favor without naming the creditor. A small concession can open the conversation.","Get independent corroboration before speaking publicly. A second source matters more than money.","Leave before the next shift arrives. A safe exit is worth more than a promise."],u.w)
-B.aC={port:0,frontier:1,court:2,ruins:3,underworld:4,gate:5}
-B.d={title:0,locations:1,details:2,beat:3,object:4,actor:5,line:6,goal:7,tests:8,truths:9,faction:10,stages:11,fallback:12,reward:13,actions:14}
-B.I=t(["Nar Shaddaa \xb7 Passenger gantry","Corellia \xb7 Transfer concourse"],u.s)
-B.N=t(["A boarding chime repeats with one note missing.","A warm boarding slip curls against the grille.","A route lamp makes the wet floor look a mile deep."],u.s)
-B.Z=t(["Compare the gate punches under a raking light.","Ask each queue which hand carried the bag."],u.s)
-B.ag=t(["A witness borrowed a dead traveler\u2019s credentials to reach a hearing.","A transit clerk records one person twice to move an unnamed prisoner in the empty seat."],u.s)
-B.O=t(["The last boarding bell sounds.","The concourse doors close.","The shuttle leaves its clamp."],u.s)
-B.a1=t(["\ud83d\udd0e Compare the two punches before the ink dries.|The slip may tear at the second punch.","\ud83d\udcac Ask the courier to describe the second traveler without offering a name.|The courier wants a promise of anonymity.","\ud83d\udee1\ufe0f Get the bystanders clear of the boarding lane.|The queue will remember who intervened.","\ud83e\ude99 Offer to cover a missed fare in exchange for a fresh witness account.|Check available credits before offering a sum.","\u26a1 Call for a departure hold over the public channel.|Both travelers will hear the warning.","\ud83d\udc41\ufe0f Let boarding continue and watch who collects the unattended bag.|The shuttle may leave before anyone answers."],u.s)
-B.ar=new A.p(B.d,["The second boarding",B.I,B.N,"The departure board counts one passenger twice. On the second line, the destination has been replaced by a time of death.","the doubled boarding slip","Courier","I watched her board. I was holding her bag when the other one asked for it.","Learn why two travelers share one departure record.",B.Z,B.ag,"Transit control",B.O,"The lost luggage desk still has the bag and a claim ticket with two signatures.","A route into the records office through the baggage corridor.",B.a1],u.M)
-B.a6=t(["Tatooine \xb7 Vapor farm","Outer Rim \xb7 Reservoir steps"],u.s)
-B.U=t(["The air tastes of copper.","Children have tied cups to the fence with wire.","The pump knocks once every nine breaths."],u.s)
-B.aj=t(["Feel which return pipe warms first.","Compare the collar scratches with the clinic shift ledger."],u.s)
-B.L=t(["The clinic is cooling an unlicensed surgical unit during an emergency.","The relief crew is flushing a contaminated tank before the evening draw."],u.s)
-B.M=t(["The trough drops below its fill mark.","The last public tap sputters.","A guard chains the pump housing."],u.s)
-B.J=t(["\ud83d\udd0e Follow the warmth in the return pipe.|The pipe disappears beneath the clinic.","\ud83d\udcac Ask the mechanic which sound to listen for.|They need a quiet moment away from the crowd.","\ud83d\udee1\ufe0f Organize the waiting families around the remaining water.|A place in line becomes politically valuable.","\ud83e\udd1d Offer labor in exchange for a look inside the pump house.|Repairs could consume the next hour.","\u26a1 Try to slow the return valve one notch.|Watch for a change in the clinic before closing it further.","\ud83d\udc41\ufe0f Let the pump run while you time its uneven strokes.|The water level keeps dropping."],u.s)
-B.as=new A.p(B.d,["The price of rain",B.a6,B.U,"The last pump is running backwards. Clear water climbs out of the ration trough and vanishes under the clinic wall.","the brass valve collar","Mechanic","If you stop it, stay here long enough to hear what stops with it.","Trace the water before the ration line runs dry.",B.aj,B.L,"Water council",B.M,"A wet wheel track leads from the clinic to a second cistern.","Access to a maintenance tunnel under the settlement.",B.J],u.M)
-B.S=t(["Coruscant \xb7 Treaty gallery","Alderaan \xb7 Delegates\u2019 hall"],u.s)
-B.aa=t(["The translation headsets hum out of tune.","Someone has folded a black ribbon into a perfect square.","A glass of water trembles on the vacant desk."],u.s)
-B.am=t(["Compare the delay between the original feed and the translation.","Check which cable carries a pulse into the desk."],u.s)
-B.ah=t(["A concealed successor is exercising a lawful proxy under threat.","The chair is replaying a vote from an earlier motion."],u.s)
-B.a2=t(["The ushers start collecting headsets.","The tally is read aloud.","The chamber seals the transcript."],u.s)
-B.a_=t(["\ud83d\udd0e Watch the lamp through the next call for votes.|The tally moves closer to closure.","\ud83d\udcac Ask the translator to repeat the original words in private.|A rival interpreter notices the exchange.","\ud83d\udee1\ufe0f Move beside the translator before the ushers arrive.|A public association may expose a source.","\ud83e\udd1d Trade a future favor for a seat at the interpreter desk.|Record any bargain only if accepted.","\u26a1 Challenge the count in open session.|A challenge puts the speaker on the record.","\ud83d\udc41\ufe0f Watch which delegate avoids looking at the empty chair.|A reaction is a lead, never proof."],u.s)
-B.aq=new A.p(B.d,["A vote in mourning",B.S,B.aa,"A black ribbon marks the dead ambassador\u2019s chair. When the vote opens, its lamp lights first.","the voting lamp","Translator","Everyone heard a yes. I translated a question.","Determine who controls the vacant seat before the tally closes.",B.am,B.ah,"Council ushers",B.a2,"The junior interpreters keep handwritten corrections for their pay claims.","An introduction to the dissenting delegation.",B.a_],u.M)
-B.a3=t(["Dathomir \xb7 Sunken shrine","Forgotten moon \xb7 Broken sanctuary"],u.s)
-B.ak=t(["Pale ash hangs motionless in the doorway.","A red thread pulls tight between two broken stones.","The dust smells faintly of cloves."],u.s)
-B.W=t(["Trace vibrations through dust on the stone.","Compare the memorial thread with the bell frame knots."],u.s)
-B.ae=t(["A living caretaker below the shrine is signaling through a buried bronze conduit.","An old warning system responds to pressure on the burial steps."],u.s)
-B.a4=t(["Ash falls from the bell frame.","A stone door descends to shoulder height.","The main approach closes."],u.s)
-B.K=t(["\ud83d\udd0e Sprinkle loose ash across the stones to trace the vibration.|A footprint might be obscured.","\ud83d\udcac Ask the researcher to hum the missing note.|The answer may carry beyond the shrine.","\ud83d\udee1\ufe0f Mark a safe return path for anyone still inside.|The stonework continues moving.","\ud83e\udd1d Offer to leave the memorial intact in exchange for the old burial route.|Someone must be willing to accept the bargain.","\u26a1 Answer the bell with two taps on the floor.|Listen before applying more pressure.","\ud83d\udc41\ufe0f Stand clear and wait for the silence between notes.|The main approach may close."],u.s)
-B.av=new A.p(B.d,["Where the bell fell",B.a3,B.ak,"An empty bell frame rings from beneath the floor. A second note answers from inside a sealed memorial.","the thread around the memorial","Researcher","There used to be three notes. We buried the last person who could hear the third.","Locate the answering sound without destroying the memorial.",B.W,B.ae,"Sanctuary keepers",B.a4,"The echo exposes a narrow ventilation cut in the cliff face.","A chance to earn a keeper\u2019s invitation into the archive.",B.K],u.M)
-B.Q=t(["Nar Shaddaa \xb7 Night market","Corellia \xb7 Lower exchange"],u.s)
-B.a5=t(["A vendor turns the same cup over and over.","Blue light catches on a counter slick with rain.","The music cuts out whenever the till opens."],u.s)
-B.af=t(["Fit the torn edges against the new watermark.","Trace the second printer\u2019s feed beneath the aisle."],u.s)
-B.a8=t(["A syndicate split one debt into two claims without informing the debtor.","The second printer is issuing decoy claims to expose a collector who sells names."],u.s)
-B.X=t(["A runner marks the debtor\u2019s stall.","A shutter comes down over the second printer.","The collectors take the ledger away."],u.s)
-B.P=t(["\ud83d\udd0e Fit the scraps together under the counter light.|A runner may spot the reconstruction.","\ud83d\udcac Ask the merchant which signature buyers usually ignore.|They want a reason to risk their stall.","\ud83d\udee1\ufe0f Help the debtor find a witness before the shutters fall.|The collectors may notice the gathering.","\ud83e\ude99 Ask what it would cost to buy the disputed paper.|A price is not a purchase.","\u26a1 Call both stalls out in front of the crowd.|A public challenge could close both stalls.","\ud83d\udc41\ufe0f Follow the next runner instead of confronting the sellers.|The paper may be gone when you return."],u.s)
-B.at=new A.p(B.d,["A debt paid twice",B.Q,B.a5,"The broker tears up a debt voucher. Across the aisle, a second stall prints an identical claim in fresh red ink.","the red voucher","Merchant","Keep the pieces. They are worth more together than the signature.","Find out who keeps a paid debt alive.",B.af,B.a8,"Market collectors",B.X,"One torn corner bears the impression of a stamp from the previous page.","A chance to negotiate a debt release in front of witnesses.",B.P],u.M)
-B.a0=t(["Gate perimeter \xb7 Watch line"],u.s)
-B.ab=t(["A faint echo follows the scrape of a boot.","The air presses against the ears.","A brief patch of silence swallows every other sound."],u.s)
-B.a7=t(["Compare the gaps between repeats.","Use a fresh challenge phrase without disclosing a name."],u.s)
-B.R=t(["A delayed reflection overlaps the original call.","Someone on the perimeter is redirecting the emergency channel."],u.s)
-B.ad=t(["The watch calls for quiet.","The perimeter channel is restricted.","The watch shuts down the relay."],u.s)
-B.V=t(["\ud83d\udd0e Count the pauses between repeated words.|A pattern does not identify its source.","\ud83d\udcac Ask the voice to finish a new sentence.|An answer could disclose that someone is listening.","\ud83d\udee1\ufe0f Warn anyone in earshot to hold position.|The warning can be overheard.","\ud83e\udd1d Offer a simple exchange of verifiable details.|Avoid offering a name or a route.","\u26a1 Interrupt the pattern with a deliberate false start.|The caller may stop responding.","\ud83d\udc41\ufe0f Stay silent for one full repetition.|A real caller may have little time."],u.s)
-B.au=new A.p(B.d,["The borrowed echo",B.a0,B.ab,"A distress call breaks off mid-word. The same voice begins again, this time asking the listener to stay exactly where they are.","the repeating distress call","Technician","It pauses when we do. Give it a question we have never asked.","Test the distress call without committing to a crossing.",B.a7,B.R,"Perimeter watch",B.ad,"The spacing of the last three pauses can still be compared with the first call.","A possible lead on the timing of the transmission.",B.V],u.M)
-B.ap=new A.p(B.aC,[B.ar,B.as,B.aq,B.av,B.at,B.au],A.aI("p<d,C<d,m>>"))
-B.ay={immediate:0,tight:1,patient:2,slow:3}
-B.aw=new A.p(B.ay,[3,15,60,240],A.aI("p<d,a>"))
-B.aB={witness:0,custody:1,debt:2,publicity:3}
-B.n=new A.p(B.aB,["A witness can help but will be seen helping. Give them a chance to decline.","Moving the evidence could break its chain of custody. Make a record first.","A useful favor may create an obligation. State the price before an agreement.","Public proof could endanger a source. Offer a quieter way to verify it."],u.w)
-B.aA={terse:0,courteous:1,wry:2,guarded:3}
-B.ax=new A.p(B.aA,["Use short clauses and one concrete fact. Let silence carry the request.","Use a title, then ask permission before an uncomfortable question.","Make one dry observation about the situation. Drop the humor when danger becomes personal.","Answer the literal question. Volunteer one precise detail only after trust is earned."],u.w)
-B.az={case:0,pace:1,voice:2,motive:3,approach:4,interpretation:5,detail:6,complication:7}
-B.T=t(["port","frontier","court","ruins","underworld","gate"],u.s)
-B.ac=t(["immediate","tight","patient","slow"],u.s)
-B.al=t(["terse","courteous","wry","guarded"],u.s)
-B.ai=t(["protect","repay","expose","escape"],u.s)
-B.a9=t(["first","second"],u.s)
-B.an=t(["witness","custody","debt","publicity"],u.s)
-B.e=new A.p(B.az,[B.T,B.ac,B.al,B.ai,B.h,B.a9,B.m,B.an],A.aI("p<d,e<d>>"))
-B.aE=A.G("f9")
-B.aF=A.G("fa")
-B.aG=A.G("dx")
-B.aH=A.G("dy")
-B.aI=A.G("dz")
-B.aJ=A.G("dA")
-B.aK=A.G("dB")
-B.aL=A.G("dQ")
-B.aM=A.G("dR")
-B.aN=A.G("dS")
-B.aO=A.G("dT")})();(function staticFields(){$.bG=null
-$.B=A.x([],A.aI("r<m>"))
-$.cz=null
-$.co=null
-$.cn=null
-$.d4=null
-$.d1=null
+B.h=new A.bw()
+B.z=new A.ba()
+B.A=new A.I("Unknown story field",null)
+B.B=new A.I("Case incompatible with location",null)
+B.C=new A.I("Invalid location",null)
+B.D=new A.I("Invalid reroll",null)
+B.E=new A.I("Provide a short seed",null)
+B.F=new A.I("Select a compatible case for this unrecognized site",null)
+B.J=new A.bx(null)
+B.K=new A.by(null)
+B.az=t(["Sense or technical skill","Credibility and what the contact could know","Time, cover and witnesses","Resources and meaningful agreement","Risk, tools and reversibility","Deadline and line of sight"],u.s)
+B.o=t(["first","second","third"],u.s)
+B.i=t(["observation","dialogue","protection","exchange","intervention","patience"],u.s)
+B.cF={protect:0,repay:1,expose:2,escape:3}
+B.cr=new A.d(B.cF,["Keep a dependent out of the official account. Offer a private route to cooperate.","Settle a favor without naming the creditor. A small concession can open the conversation.","Get independent corroboration before speaking publicly. A second source matters more than money.","Leave before the next shift arrives. A safe exit is worth more than a promise."],u.w)
+B.cD={port:0,frontier:1,court:2,ruins:3,underworld:4,gate:5,choir:6,till:7,prison:8,vault:9,cathedral:10,cantina:11,desk:12,forge:13,temple:14,clan:15,boardroom:16,archive:17,front:18,foundry:19,ice:20,jungle:21,station:22,shrine:23}
+B.e={title:0,locations:1,details:2,beat:3,object:4,actor:5,line:6,goal:7,tests:8,truths:9,faction:10,stages:11,fallback:12,reward:13,actions:14}
+B.N=t(["Nar Shaddaa \xb7 Passenger gantry","Corellia \xb7 Transfer concourse"],u.s)
+B.ab=t(["A boarding chime repeats with one note missing.","A warm boarding slip curls against the grille.","A route lamp makes the wet floor look a mile deep."],u.s)
+B.aF=t(["Compare the gate punches under a raking light.","Ask each queue which hand carried the bag."],u.s)
+B.bH=t(["A witness borrowed a dead traveler\u2019s credentials to reach a hearing.","A transit clerk records one person twice to move an unnamed prisoner in the empty seat."],u.s)
+B.ac=t(["The last boarding bell sounds.","The concourse doors close.","The shuttle leaves its clamp."],u.s)
+B.aO=t(["\ud83d\udd0e Compare the two punches before the ink dries.|The slip may tear at the second punch.","\ud83d\udcac Ask the courier to describe the second traveler without offering a name.|The courier wants a promise of anonymity.","\ud83d\udee1\ufe0f Get the bystanders clear of the boarding lane.|The queue will remember who intervened.","\ud83e\ude99 Offer to cover a missed fare in exchange for a fresh witness account.|Check available credits before offering a sum.","\u26a1 Call for a departure hold over the public channel.|Both travelers will hear the warning.","\ud83d\udc41\ufe0f Let boarding continue and watch who collects the unattended bag.|The shuttle may leave before anyone answers."],u.s)
+B.ct=new A.d(B.e,["The second boarding",B.N,B.ab,"The departure board counts one passenger twice. On the second line, the destination has been replaced by a time of death.","the doubled boarding slip","Courier","I watched her board. I was holding her bag when the other one asked for it.","Learn why two travelers share one departure record.",B.aF,B.bH,"Transit control",B.ac,"The lost luggage desk still has the bag and a claim ticket with two signatures.","A route into the records office through the baggage corridor.",B.aO],u.M)
+B.bb=t(["Tatooine \xb7 Vapor farm","Outer Rim \xb7 Reservoir steps"],u.s)
+B.at=t(["The air tastes of copper.","Children have tied cups to the fence with wire.","The pump knocks once every nine breaths."],u.s)
+B.bR=t(["Feel which return pipe warms first.","Compare the collar scratches with the clinic shift ledger."],u.s)
+B.a5=t(["The clinic is cooling an unlicensed surgical unit during an emergency.","The relief crew is flushing a contaminated tank before the evening draw."],u.s)
+B.aa=t(["The trough drops below its fill mark.","The last public tap sputters.","A guard chains the pump housing."],u.s)
+B.P=t(["\ud83d\udd0e Follow the warmth in the return pipe.|The pipe disappears beneath the clinic.","\ud83d\udcac Ask the mechanic which sound to listen for.|They need a quiet moment away from the crowd.","\ud83d\udee1\ufe0f Organize the waiting families around the remaining water.|A place in line becomes politically valuable.","\ud83e\udd1d Offer labor in exchange for a look inside the pump house.|Repairs could consume the next hour.","\u26a1 Try to slow the return valve one notch.|Watch for a change in the clinic before closing it further.","\ud83d\udc41\ufe0f Let the pump run while you time its uneven strokes.|The water level keeps dropping."],u.s)
+B.cu=new A.d(B.e,["The price of rain",B.bb,B.at,"The last pump is running backwards. Clear water climbs out of the ration trough and vanishes under the clinic wall.","the brass valve collar","Mechanic","If you stop it, stay here long enough to hear what stops with it.","Trace the water before the ration line runs dry.",B.bR,B.a5,"Water council",B.aa,"A wet wheel track leads from the clinic to a second cistern.","Access to a maintenance tunnel under the settlement.",B.P],u.M)
+B.ak=t(["Coruscant \xb7 Treaty gallery","Alderaan \xb7 Delegates\u2019 hall"],u.s)
+B.bv=t(["The translation headsets hum out of tune.","Someone has folded a black ribbon into a perfect square.","A glass of water trembles on the vacant desk."],u.s)
+B.c_=t(["Compare the delay between the original feed and the translation.","Check which cable carries a pulse into the desk."],u.s)
+B.bI=t(["A concealed successor is exercising a lawful proxy under threat.","The chair is replaying a vote from an earlier motion."],u.s)
+B.aP=t(["The ushers start collecting headsets.","The tally is read aloud.","The chamber seals the transcript."],u.s)
+B.aG=t(["\ud83d\udd0e Watch the lamp through the next call for votes.|The tally moves closer to closure.","\ud83d\udcac Ask the translator to repeat the original words in private.|A rival interpreter notices the exchange.","\ud83d\udee1\ufe0f Move beside the translator before the ushers arrive.|A public association may expose a source.","\ud83e\udd1d Trade a future favor for a seat at the interpreter desk.|Record any bargain only if accepted.","\u26a1 Challenge the count in open session.|A challenge puts the speaker on the record.","\ud83d\udc41\ufe0f Watch which delegate avoids looking at the empty chair.|A reaction is a lead, never proof."],u.s)
+B.cs=new A.d(B.e,["A vote in mourning",B.ak,B.bv,"A black ribbon marks the dead ambassador\u2019s chair. When the vote opens, its lamp lights first.","the voting lamp","Translator","Everyone heard a yes. I translated a question.","Determine who controls the vacant seat before the tally closes.",B.c_,B.bI,"Council ushers",B.aP,"The junior interpreters keep handwritten corrections for their pay claims.","An introduction to the dissenting delegation.",B.aG],u.M)
+B.aW=t(["Dathomir \xb7 Sunken shrine","Forgotten moon \xb7 Broken sanctuary"],u.s)
+B.bU=t(["Pale ash hangs motionless in the doorway.","A red thread pulls tight between two broken stones.","The dust smells faintly of cloves."],u.s)
+B.ax=t(["Trace vibrations through dust on the stone.","Compare the memorial thread with the bell frame knots."],u.s)
+B.bC=t(["A living caretaker below the shrine is signaling through a buried bronze conduit.","An old warning system responds to pressure on the burial steps."],u.s)
+B.aX=t(["Ash falls from the bell frame.","A stone door descends to shoulder height.","The main approach closes."],u.s)
+B.T=t(["\ud83d\udd0e Sprinkle loose ash across the stones to trace the vibration.|A footprint might be obscured.","\ud83d\udcac Ask the researcher to hum the missing note.|The answer may carry beyond the shrine.","\ud83d\udee1\ufe0f Mark a safe return path for anyone still inside.|The stonework continues moving.","\ud83e\udd1d Offer to leave the memorial intact in exchange for the old burial route.|Someone must be willing to accept the bargain.","\u26a1 Answer the bell with two taps on the floor.|Listen before applying more pressure.","\ud83d\udc41\ufe0f Stand clear and wait for the silence between notes.|The main approach may close."],u.s)
+B.cx=new A.d(B.e,["Where the bell fell",B.aW,B.bU,"An empty bell frame rings from beneath the floor. A second note answers from inside a sealed memorial.","the thread around the memorial","Researcher","There used to be three notes. We buried the last person who could hear the third.","Locate the answering sound without destroying the memorial.",B.ax,B.bC,"Sanctuary keepers",B.aX,"The echo exposes a narrow ventilation cut in the cliff face.","A chance to earn a keeper\u2019s invitation into the archive.",B.T],u.M)
+B.ae=t(["Nar Shaddaa \xb7 Night market","Corellia \xb7 Lower exchange"],u.s)
+B.b4=t(["A vendor turns the same cup over and over.","Blue light catches on a counter slick with rain.","The music cuts out whenever the till opens."],u.s)
+B.bE=t(["Fit the torn edges against the new watermark.","Trace the second printer\u2019s feed beneath the aisle."],u.s)
+B.bj=t(["A syndicate split one debt into two claims without informing the debtor.","The second printer is issuing decoy claims to expose a collector who sells names."],u.s)
+B.ay=t(["A runner marks the debtor\u2019s stall.","A shutter comes down over the second printer.","The collectors take the ledger away."],u.s)
+B.ad=t(["\ud83d\udd0e Fit the scraps together under the counter light.|A runner may spot the reconstruction.","\ud83d\udcac Ask the merchant which signature buyers usually ignore.|They want a reason to risk their stall.","\ud83d\udee1\ufe0f Help the debtor find a witness before the shutters fall.|The collectors may notice the gathering.","\ud83e\ude99 Ask what it would cost to buy the disputed paper.|A price is not a purchase.","\u26a1 Call both stalls out in front of the crowd.|A public challenge could close both stalls.","\ud83d\udc41\ufe0f Follow the next runner instead of confronting the sellers.|The paper may be gone when you return."],u.s)
+B.cv=new A.d(B.e,["A debt paid twice",B.ae,B.b4,"The broker tears up a debt voucher. Across the aisle, a second stall prints an identical claim in fresh red ink.","the red voucher","Merchant","Keep the pieces. They are worth more together than the signature.","Find out who keeps a paid debt alive.",B.bE,B.bj,"Market collectors",B.ay,"One torn corner bears the impression of a stamp from the previous page.","A chance to negotiate a debt release in front of witnesses.",B.ad],u.M)
+B.aM=t(["Gate perimeter \xb7 Watch line"],u.s)
+B.bw=t(["A faint echo follows the scrape of a boot.","The air presses against the ears.","A brief patch of silence swallows every other sound."],u.s)
+B.bf=t(["Compare the gaps between repeats.","Use a fresh challenge phrase without disclosing a name."],u.s)
+B.ag=t(["A delayed reflection overlaps the original call.","Someone on the perimeter is redirecting the emergency channel."],u.s)
+B.bA=t(["The watch calls for quiet.","The perimeter channel is restricted.","The watch shuts down the relay."],u.s)
+B.aw=t(["\ud83d\udd0e Count the pauses between repeated words.|A pattern does not identify its source.","\ud83d\udcac Ask the voice to finish a new sentence.|An answer could disclose that someone is listening.","\ud83d\udee1\ufe0f Warn anyone in earshot to hold position.|The warning can be overheard.","\ud83e\udd1d Offer a simple exchange of verifiable details.|Avoid offering a name or a route.","\u26a1 Interrupt the pattern with a deliberate false start.|The caller may stop responding.","\ud83d\udc41\ufe0f Stay silent for one full repetition.|A real caller may have little time."],u.s)
+B.cw=new A.d(B.e,["The borrowed echo",B.aM,B.bw,"A distress call breaks off mid-word. The same voice begins again, this time asking the listener to stay exactly where they are.","the repeating distress call","Technician","It pauses when we do. Give it a question we have never asked.","Test the distress call without committing to a crossing.",B.bf,B.ag,"Perimeter watch",B.bA,"The spacing of the last three pauses can still be compared with the first call.","A possible lead on the timing of the transmission.",B.aw],u.M)
+B.b={title:0,locations:1,details:2,beat:3,object:4,actor:5,actorClass:6,actorFaction:7,line:8,goal:9,tests:10,truths:11,faction:12,stages:13,fallback:14,reward:15,actions:16}
+B.bq=t(["The Low Choir \xb7 Antechamber","Nar Shaddaa \xb7 Service lift"],u.s)
+B.aj=t(["Candle smoke bends toward a door with no draft behind it.","A warden chain rests across the threshold, warm at every link.","Three soft notes repeat from inside the wall, then stop."],u.s)
+B.ap=t(["Compare the knots in the keeper cord against Jora Venn\u2019s register.","Ask Sable Quinn which quest each recent guest had completed."],u.s)
+B.bn=t(["A rejected candidate memorized the sentence from a careless sponsor.","The house itself repeats fragments overheard through the service lift shaft."],u.s)
+B.bp=t(["The second note sounds from behind the door.","The warden chain tightens without a hand upon it.","A voice inside begins the sentence in your cadence."],u.s)
+B.aQ=t(["\ud83d\udd0e Study the cord knots before the chain is moved.|The antechamber may mark the scrutiny as a refusal.","\ud83d\udcac Ask Nim Tahl who last crossed the threshold alone.|Nim will require silence about the answer.","\ud83d\udee1\ufe0f Place yourself between the guests and the opening door.|Whatever listens will learn your voice first.","\ud83e\udd1d Offer Mira Kael a completed errand in exchange for the guest register.|The house may choose the errand.","\u26a1 Break the repetition by sounding the lift alarm.|Every member inside will know the house was disturbed.","\ud83d\udc41\ufe0f Wait through all three notes and watch who flinches.|The door may finish learning the sentence."],u.s)
+B.cm=new A.d(B.b,["The third repetition",B.bq,B.aj,"The antechamber door opens for a sentence no one has spoken aloud. Mira Kael insists the door-sentence is taught only after three completed quests.","the keeper cord of silence","Nim Tahl","Ritualist","FORB","Do not answer the third note. It is learning which of us will.","Learn who taught the door a sentence it should not know.",B.ap,B.bn,"Keepers of the Forbidden",B.bp,"Jora Venn will meet in the service lift and name the last three guests admitted.","An introduction to Mira Kael under the house\u2019s own terms.",B.aQ],u.M)
+B.aD=t(["The Sooted Till \xb7 Fuel annex","Nar Shaddaa \xb7 Undercity stair"],u.s)
+B.aZ=t(["Fresh boot prints cross soot that civic maps call ten years old.","A fuel line ticks as it cools behind the shuttered till.","Rainwater drips upward from a cracked condenser coil."],u.s)
+B.ah=t(["Trace the warm fuel line to its hidden junction.","Match the harness scorch pattern to the annex vents."],u.s)
+B.ar=t(["Kara \u201cGhost\u201d Korr staged a theft to draw guild rivals into the open.","A squatter crew tapped the annex to keep an unregistered clinic running."],u.s)
+B.b9=t(["The meter reaches its final hundred units.","Boots sound on the undercity stair.","The fuel line begins to hiss at the junction."],u.s)
+B.bQ=t(["\ud83d\udd0e Read the boot prints before the soot settles.|The trail may lead into a vent too narrow to follow.","\ud83d\udcac Ask Luna what part would be worth reopening this place.|She will want first claim on anything recovered.","\ud83d\udee1\ufe0f Seal the annex door against whoever is coming down the stair.|You may trap the evidence inside with you.","\ud83e\ude99 Offer the guild a cut of any salvage for the annex access log.|Check available credits before naming a share.","\u26a1 Vent the fuel line before the meter reaches zero.|The flare will announce you to the whole stair.","\ud83d\udc41\ufe0f Kill the lights and watch who returns for the harness.|The countdown will not wait with you."],u.s)
+B.cj=new A.d(B.b,["The condemned annex",B.aD,B.aZ,"The abandoned fuel-and-parts annex drew power three minutes ago. Its meter is counting down, not up.","the scorched salvager harness","Luna \u201cSpark\u201d Spears","Mechanic","VAGA","That harness was cut from the inside. Whoever wore it wanted out fast.","Find who reopened a condemned annex and what they removed.",B.ah,B.ar,"Vagabond Guild",B.b9,"Luna can pull the meter\u2019s last surge record from the till housing.","A guild-marked route through the undercity service cuts.",B.bQ],u.M)
+B.bW=t(["Aegis Concord Prison (Kaelor Moon) \xb7 Intake gallery","Kaelor \xb7 Transfer dock"],u.s)
+B.O=t(["A restraint cuff clicks shut on empty air, then opens.","Intake lights sweep a gallery with no prisoner in it.","A transfer manifest flutters though the dock doors are sealed."],u.s)
+B.bJ=t(["Compare the cuff wear against the intake gallery rail.","Ask the dock crew which shuttle clamp released first."],u.s)
+B.aA=t(["Brett Wex moved a black-site prisoner off the manifest before the judge could see the name.","A clerk forged the seal to sell a clean transfer slot to an outside buyer."],u.s)
+B.a1=t(["The intake record begins its automatic purge.","A transfer shuttle requests immediate departure clearance.","The gallery doors lock for a prisoner count."],u.s)
+B.bo=t(["\ud83d\udd0e Examine the cuff locks for fresh tool marks.|Handling them may contaminate the only physical record.","\ud83d\udcac Ask Riley which name she expected on the manifest.|She will ask what you are willing to put on record.","\ud83d\udee1\ufe0f Keep the gallery crew clear of the purging terminal.|Concord security may treat it as obstruction.","\ud83e\udd1d Offer Harlan Davis a sealed account in exchange for the original warrant.|The judge may demand the source as well.","\u26a1 Halt the shuttle at the transfer dock.|An innocent crew may be caught in a prison lockdown.","\ud83d\udc41\ufe0f Let the count proceed and watch which cell answers empty.|The purge may finish before the count does."],u.s)
+B.ci=new A.d(B.b,["The empty intake",B.bW,B.O,"Intake has processed a prisoner who never arrived. The record carries Harlan Davis\u2019s seal and a release time already past.","the unmarked restraint cuffs","Riley Malkova","Intelligence Officer","AEGI","Wex says the gallery was empty. The cuffs disagree, and cuffs do not improvise.","Learn whose transfer was erased between the dock and intake.",B.bJ,B.aA,"Aegis Concord",B.a1,"The dock clamp log still holds the shuttle\u2019s true departure mass.","A private audience with Riley Malkova beyond the intake gallery.",B.bo],u.M)
+B.bg=t(["Precursor Vault (Unknown) \xb7 Archive throat","Lehon (Rakata Prime) \xb7 Kwa ruin steps"],u.s)
+B.aV=t(["Stone ribs narrow overhead like a held breath.","Dust falls in a spiral against the still air.","A resonance key hums a note the ruin steps answer."],u.s)
+B.bN=t(["Sound the key at each rib and map where the echo changes.","Compare Sera\u2019s extraction sketch against the throat carvings."],u.s)
+B.c0=t(["The Remnant cut the key from a guardian\u2019s memory without Thal\u2019s consent.","The vault grew the key itself when Sera was taken through the sealed chamber."],u.s)
+B.a7=t(["The throat ribs begin to close, one by one.","The key\u2019s hum rises toward the ruin steps\u2019 answering note.","A sealed archive door starts to breathe dust."],u.s)
+B.a2=t(["\ud83d\udd0e Map the echo changes before the ribs close further.|The key may answer a rib you did not sound.","\ud83d\udcac Ask Sera what she heard inside the sealed chamber.|Recalling it may draw the vault\u2019s attention to her.","\ud83d\udee1\ufe0f Shield Sera from the falling dust and shifting stone.|The throat may read the gesture as a claim.","\ud83e\udd1d Offer Thal the key\u2019s return in exchange for one archive answer.|He may accept the key and choose the question.","\u26a1 Strike the key against the nearest rib to force the note.|The archive door may open onto the wrong chamber.","\ud83d\udc41\ufe0f Hold the key silent and listen for what hums without it.|The ribs will keep closing while you wait."],u.s)
+B.ck=new A.d(B.b,["The archive throat",B.bg,B.aV,"The archive throat has opened for a key that was never cut. Sera Veylan recognizes the hum from a chamber she was extracted from, sealed.","the vault resonance key","Thal Veyron","Ancient Guardian","PREC","Thou bearest a question shaped as a key. The vault shall decide whether it is also an answer.","Learn what the resonance key was made to open, and by whom.",B.bN,B.c0,"Precursor Remnant",B.a7,"Sera\u2019s extraction sketch marks a side passage the throat has not yet closed.","Passage to the vault\u2019s outer archive under Thal\u2019s witness.",B.a2],u.M)
+B.b8=t(["Bleeding Cathedral Site (Ilum or hidden Sith world) \xb7 Frozen nave","Ilum \xb7 Kyber throat"],u.s)
+B.Z=t(["Frost feathers across the nave floor in the shape of a gate.","Kyber in the walls dims whenever the mantle stirs.","A held note hangs in the cold, neither sung nor ended."],u.s)
+B.aq=t(["Read the frost pattern where the gate first touched the floor.","Ask Lirael which words are hers and which arrive already spoken."],u.s)
+B.aJ=t(["Noctis anchored the gate to the mantle\u2019s previous wearer, whose intent still carries through it.","The kyber throat itself is amplifying a dormant anchor buried under the nave."],u.s)
+B.aC=t(["The frost gate gains its second arch.","The mantle turns toward the kyber throat.","The held note resolves into a name not yet spoken."],u.s)
+B.a6=t(["\ud83d\udd0e Trace the frost arch before it completes.|The pattern may record the observer as part of the anchor.","\ud83d\udcac Ask Lirael to repeat only the words she chose herself.|The other voice may answer in her place.","\ud83d\udee1\ufe0f Put the nave pillars between Lirael and the mantle.|The gate may shift its center toward you.","\ud83e\udd1d Offer the Collective a witnessed withdrawal in exchange for the anchor rite.|Noctis may accept on terms you have not heard.","\u26a1 Shatter the frost arch at its keystone point.|A broken A-rank gate may discharge through the kyber.","\ud83d\udc41\ufe0f Let the manifestation finish and watch what it reaches for.|What answers may arrive before you can withdraw."],u.s)
+B.ch=new A.d(B.b,["The frozen nave",B.b8,B.Z,"An A-rank signature gate is manifesting through the frozen nave. At its center, a dark lord war mantle stands upright with no one wearing it.","the dark lord war mantle","Lirael Host","Beacon","PREC","He is not calling through it. He built it to call whether he is here or not.","Learn how Darth Noctis anchored the gate and what it answers to.",B.aq,B.aJ,"Sith Collective",B.aC,"The kyber throat keeps an echo of the anchor\u2019s first sounding.","A route beneath the nave that the gate cannot see.",B.a6],u.M)
+B.Q=t(["Mos Eisley \xb7 Cantina booth","Tatooine \xb7 Docking bay 94"],u.s)
+B.b0=t(["A booth drink sweats beside a seat no one will take.","Cartel enforcer knuckles rest on the table, still warm.","Docking bay dust tracks across the cantina floor in two sizes."],u.s)
+B.bM=t(["Compare the dust tracks against the docking bay 94 ramp.","Ask Nira Sol who left the booth before the drink was poured."],u.s)
+B.a0=t(["A cartel clerk doubled the debt to skim the second payment.","Hondo staged the second claim to draw Bane away from a real cargo."],u.s)
+B.ai=t(["Bane takes the seat facing the door.","Hondo\u2019s crew drifts toward docking bay 94.","The cantina band stops mid-song."],u.s)
+B.bK=t(["\ud83d\udd0e Study the knuckles for fresh scoring before they are claimed.|Touching cartel property draws every eye in the booth row.","\ud83d\udcac Ask Salla who profits if the collectors fight.|She will price the answer in future favors.","\ud83d\udee1\ufe0f Move Nira Sol and the nearby patrons clear of the booth.|Bane will note who cleared his line of fire.","\ud83e\ude99 Offer to buy out the smaller claim in exchange for its contract copy.|Check available credits before the cartel hears the offer.","\u26a1 Name the doubled debt aloud to the whole cantina.|Both collectors may decide you are the debtor.","\ud83d\udc41\ufe0f Let the collectors settle it and watch who leaves for the docking bay.|The real cargo may lift while you watch."],u.s)
+B.cd=new A.d(B.b,["The reserved booth",B.Q,B.b0,"The booth is reserved under a name buried last season. Cad Bane and Hondo Ohnaka have both come to collect the same debt from it.","the cartel enforcer knuckles","Salla Venn","Investigator","NONE","Two hunters, one booth, no debtor. Someone is selling the same chair twice, and I intend to know who.","Learn who sold the same cartel debt to two collectors.",B.bM,B.a0,"Hutt Cartel",B.ai,"Nira Sol saw the clerk who reserved the booth and will name the hour.","An introduction through Salla Venn to the cartel\u2019s debt ledger.",B.bK],u.M)
+B.an=t(["Nar Shaddaa \xb7 Faction desk row","Nar Shaddaa \xb7 Vertical city lift"],u.s)
+B.b2=t(["Stamp pads dry in rows beneath a flickering sign.","Lift cables hum through the floor plates.","Every clerk keeps one hand near a drawer."],u.s)
+B.be=t(["Compare the ledger entry against the lift manifest.","Ask Sylara \u201cSilk\u201d Veyne who fences unclaimed syndicate stores."],u.s)
+B.ao=t(["A clerk backdated the entry to cover goods already stolen from the desk.","The Crimson Syndicate issued the claim early to test which broker would notice."],u.s)
+B.aL=t(["A runner removes the duplicate chit from the tray.","The lift stops answering calls from the desk row.","Sylara closes her stall and takes the ledger page with her."],u.s)
+B.av=t(["\ud83d\udd0e Read the ledger entry before the page turns.|The clerk may mark your interest.","\ud83d\udcac Ask Vex Renn whose seal his buyers trust most.|He will want a name in return.","\ud83d\udee1\ufe0f Keep the quartermaster in sight until the shift changes.|The desk row dislikes witnesses.","\ud83e\ude99 Offer to buy the disputed claim outright.|Ownership may make you the target.","\u26a1 Challenge the collection stamp at the desk.|Both clerks could deny the record exists.","\ud83d\udc41\ufe0f Ride the lift and watch who avoids the desk floor.|The goods may move while you wait."],u.s)
+B.cg=new A.d(B.b,["Collected before it was filed",B.an,B.b2,"A quartermaster files a fresh requisition, but the syndicate master ledger already marks it collected under Vex Renn\u2019s seal.","the collected requisition chit","Vex Renn","Broker","CRIM","I sell information, not signatures. Someone is borrowing mine.","Find who collected the requisition before it existed.",B.be,B.ao,"Crimson Syndicate",B.aL,"The chit\u2019s carbon copy carries a lift number pressed into its edge.","An introduction to a broker who can open faction desks without a seal.",B.av],u.M)
+B.aI=t(["Mandalore \xb7 Sundari forge row","Mandalore \xb7 Clan landing field"],u.s)
+B.bX=t(["Hammers fall in uneven rhythm along the row.","Heat shimmers above cooling beskar plates.","Clan banners hang still in the forge draft."],u.s)
+B.aT=t(["Trace the forge marks beneath the clan sigil.","Ask Bo-Katan Kryze which landing crew delivered the helm."],u.s)
+B.S=t(["The helm was taken from a fallen warrior and quietly returned through Satine\u2019s household.","A smith added both marks to raise the price of a disputed inheritance."],u.s)
+B.bG=t(["A clan runner asks for the helm by name.","The forge master covers the workbench.","Two banners are raised over the landing field."],u.s)
+B.bi=t(["\ud83d\udd0e Study the marks inside the helm\u2019s lining.|Handling clan beskar draws attention.","\ud83d\udcac Ask Tor Vizsla what proof of provenance he accepts.|A wrong question becomes an insult.","\ud83d\udee1\ufe0f Stand with the smith until both claimants arrive.|Either clan may read it as allegiance.","\ud83e\udd1d Offer to carry the helm to a neutral forge master.|Custody makes you part of the dispute.","\u26a1 Name both seals aloud before the forge row.|Honor may answer faster than evidence.","\ud83d\udc41\ufe0f Watch who follows the helm toward the landing field.|The claimant may act before you return."],u.s)
+B.cc=new A.d(B.b,["The helm remembers its maker",B.aI,B.bX,"A beskar war helm arrives for repair bearing Tor Vizsla\u2019s clan mark, yet its inner lining carries Duchess Satine Kryze\u2019s household seal.","the beskar war helm","Tor Vizsla","Clan Warrior","MAND","Beskar does not lie. Men do, when they claim what they did not earn.","Learn whose hands the helm passed through before it reached the forge.",B.aT,B.S,"Mandalorian Clans",B.bG,"A repair rivet matches metal used only in Sundari household armor.","A clan escort through the landing field and a hearing before the forge masters.",B.bi],u.M)
+B.aN=t(["Coruscant \xb7 Jedi Temple steps","Coruscant \xb7 Senate transit hall"],u.s)
+B.c4=t(["Morning traffic moves below the Temple steps.","A guard\u2019s shadow crosses the stone at intervals.","Transit announcements echo through the hall."],u.s)
+B.bt=t(["Compare the roster seal with the transit hall arrival log.","Ask Obi-Wan Kenobi when the named Jedi last entered the Temple."],u.s)
+B.a4=t(["The Jedi was recalled in secret and the roster was never corrected.","Someone inserted the name to leave the post empty at a chosen hour."],u.s)
+B.L=t(["The dawn guard changes without the named Jedi.","A transit clerk seals the arrival log.","The pike rack is moved behind a closed door."],u.s)
+B.c1=t(["\ud83d\udd0e Examine the pike rack and roster together.|Temple guards will note your scrutiny.","\ud83d\udcac Ask Obi-Wan Kenobi who last saw the named Jedi.|The answer may be guarded.","\ud83d\udee1\ufe0f Remain at the unfilled post until the next rotation.|You may be mistaken for part of the watch.","\ud83e\udd1d Offer the transit clerk a discreet exchange of records.|Senate staff fear Temple inquiries.","\u26a1 Report the empty post to Mace Windu at once.|A formal inquiry may seal every record.","\ud83d\udc41\ufe0f Watch the transit hall at the next dawn change.|Another name may vanish from the roster."],u.s)
+B.c9=new A.d(B.b,["The guard who never reported",B.aN,B.c4,"The Temple guard rotation lists a Jedi for dawn duty, but the temple guard pike assigned to that post has not left its rack in three days.","the untouched temple guard pike","Mace Windu","Jedi Guardian","JEDI","A name on a roster is not a presence. Find where the record breaks.","Discover why the rotation names a Jedi who never reported.",B.bt,B.a4,"Jedi Order",B.L,"Dust on the pike grip preserves the outline of a gloved hand.","Permission to consult the Temple duty archive with an escort.",B.c1],u.M)
+B.bD=t(["Dathomir \xb7 Rancor rim","Dathomir \xb7 Ichor pool"],u.s)
+B.aY=t(["Mist clings to the rancor tracks at the rim.","Green light moves beneath the pool\u2019s surface.","Roots creak where no wind reaches."],u.s)
+B.bc=t(["Follow the ichor thread from the bowstring to the water.","Ask Rina Boone what she felt through the Force when she drew it."],u.s)
+B.c3=t(["Mother Talzin prepared the bow for a successor she has not named.","The pool\u2019s ichor reacted to Rina\u2019s intent, not to any clan rite."],u.s)
+B.aS=t(["Sisters gather along the rancor rim.","The pool brightens around Rina\u2019s reflection.","Mother Talzin\u2019s attendants close the path to the water."],u.s)
+B.a8=t(["\ud83d\udd0e Watch the ichor thread as the bow is lowered.|The sisters may read observation as challenge.","\ud83d\udcac Ask Talia Kael what sign the clan expects.|She may test your understanding first.","\ud83d\udee1\ufe0f Keep Rina Boone clear of the gathering sisters.|Protection can look like favoritism.","\ud83e\udd1d Offer a service to the clan in exchange for an audience.|The price may bind you to the rim.","\u26a1 Ask Mother Talzin to judge the sign now.|A public judgment cannot be withdrawn.","\ud83d\udc41\ufe0f Wait beside the pool until the light settles.|The bow may answer again without witnesses."],u.s)
+B.cp=new A.d(B.b,["A bow strung with green light",B.bD,B.aY,"Rina Boone draws an ichor war bow at the pool, and the string answers with a note Talia Kael says only Mother Talzin has ever drawn from it.","the ichor war bow","Talia Kael","Nightsister Witch","NIGH","The ichor remembers every hand. It does not choose lightly.","Learn why the bow answered Rina Boone at the pool.",B.bc,B.c3,"Nightsisters",B.aS,"A green strand remains caught on Rina\u2019s glove after the string fades.","Safe passage to the clan mother\u2019s fire under a sister\u2019s escort.",B.a8],u.M)
+B.bP=t(["Etti IV \xb7 Charter desk","Etti IV \xb7 Patent vault"],u.s)
+B.bz=t(["Polished stone reflects the charter desk lights.","A vault door cycles open on a timed chime.","Assistants carry sealed cases in matched pairs."],u.s)
+B.c6=t(["Compare the vault seal against the charter desk registry.","Ask Hal Ashford who delivered his copy to Redrock."],u.s)
+B.as=t(["A registrar sold a second validated copy to force a hostile acquisition.","Both firms inherited the claim from a dissolved subsidiary neither disclosed."],u.s)
+B.aK=t(["The vault timer shortens its cycle.","An executive armored suit is brought to the charter desk.","Both firms file injunctions before the hour ends."],u.s)
+B.b1=t(["\ud83d\udd0e Compare both charters seal by seal.|Corporate security records every inspection.","\ud83d\udcac Ask Elara Vrenn who handled her filing.|She may turn the question into a negotiation.","\ud83d\udee1\ufe0f Keep the charter copies together until the registrar arrives.|Either firm may accuse you of favoring the other.","\ud83e\ude99 Ask what settlement both owners would accept.|A price can become an admission.","\u26a1 Demand the vault open both ownership files.|The disclosure may trigger the injunctions.","\ud83d\udc41\ufe0f Watch which assistant leaves before the vault chime.|The registrar may vanish into the crowd."],u.s)
+B.ca=new A.d(B.b,["Two owners, one charter",B.bP,B.bz,"Elara Vrenn presents a patent charter bearing her seal, but the vault copy names Hal Ashford as owner and both documents validate.","the duplicated patent charter","Elara Vrenn","Corporate Executive","CORP","A charter with two owners is either a merger or a theft. I did not agree to a merger.","Determine how one patent came to carry two lawful owners.",B.c6,B.as,"Corporate Sector",B.aK,"The charter paper carries a vault watermark from a retired press.","Access to the patent vault reading room under executive escort.",B.b1],u.M)
+B.a3=t(["Lehon (Rakata Prime) \xb7 Kwa ruin steps","Yavin 4 \xb7 Temple archive"],u.s)
+B.aE=t(["Salt wind moves through broken Kwa stonework.","Archive lamps burn low over sealed shelves.","Dust hangs where the air should be still."],u.s)
+B.W=t(["Match the wheel\u2019s outer ring against the Yavin 4 archive rubbings.","Ask Torin Steele which symbols changed after the first reading."],u.s)
+B.bd=t(["The wheel is a lock that tests intent through the Force before revealing its pattern.","Solen Rell\u2019s many memories include a warning the Arcanum mistook for a key."],u.s)
+B.au=t(["A second ring unlocks without being touched.","Archive shelves seal row by row.","Solen Rell begins answering in overlapping voices."],u.s)
+B.b_=t(["\ud83d\udd0e Study the wheel without turning it.|The rings may respond to attention alone.","\ud83d\udcac Ask Solen Rell who locked the cipher.|Many answers may arrive at once.","\ud83d\udee1\ufe0f Keep the wheel covered while the shelves seal.|The Arcanum may demand custody.","\ud83e\udd1d Offer Torin Steele the Lehon rubbing for archive access.|The exchange may expose your source.","\u26a1 Read the outer ring aloud in reverse.|Whatever listens may answer.","\ud83d\udc41\ufe0f Wait for the wheel to turn on its own.|The archive may close around the delay."],u.s)
+B.co=new A.d(B.b,["The wheel turns backward",B.a3,B.aE,"A precursor cipher wheel recovered on Lehon turns against its gears whenever Torin Steele reads its outer ring aloud.","the precursor cipher wheel","Solen Rell","Memory Custodian","PREC","We remember the hand that locked it. We do not remember agreeing to open it.","Learn what the cipher wheel is keeping closed.",B.W,B.bd,"The Arcanum",B.au,"A rubbing shows one symbol reversed from every archive copy.","A guided route into the sealed archive stacks with Torin Steele.",B.b_],u.M)
+B.b7=t(["Outer Rim Fronts \xb7 Field hospital","Outer Rim Fronts \xb7 Supply trench"],u.s)
+B.U=t(["Bacta vapour hangs over the cots in a low, sweet haze.","A clone trooper cuirass leans by the door, its tally marks freshly painted.","The casualty board ticks as names are added in amber."],u.s)
+B.bh=t(["Compare the entry\u2019s timestamp with the trooper\u2019s duty log.","Check whether the cuirass tally marks match the recorded unit."],u.s)
+B.bk=t(["A records droid merged two troopers who share a number fragment.","Someone is clearing the trooper\u2019s identity for another use."],u.s)
+B.bm=t(["Ahsoka Tano asks for the board to be frozen.","The trench runner arrives to collect the list.","Command seals the hospital records."],u.s)
+B.br=t(["\ud83d\udd0e Read the entries added before and after the false one.|The board may update while it is watched.","\ud83d\udcac Ask the trooper where he was at the recorded time.|He may learn what the list says.","\ud83d\udee1\ufe0f Keep the trooper inside the hospital until it is settled.|His absence from the trench will be noticed.","\ud83e\udd1d Offer the medic help sorting the board for a look at its source feed.|The feed may be restricted for a reason.","\u26a1 Strike the entry from the board before the runner arrives.|Deleting it may erase the only proof.","\ud83d\udc41\ufe0f Watch who checks the board next.|The list may travel faster than the watch."],u.s)
+B.cq=new A.d(B.b,["The name still standing",B.b7,B.U,"The casualty list updates with a trooper\u2019s number, time, and cause of death. The trooper named is standing in the room, helmet under one arm, reading it over the medic\u2019s shoulder.","the casualty list","Captain Rex","Military Officer","REPU","Nobody tells him yet. First we find out who wrote him dead.","Trace the entry before the list reaches the supply trench.",B.bh,B.bk,"Galactic Republic",B.bm,"The order of names added around the false entry can still be reconstructed.","An introduction to the trench quartermaster who signs the lists.",B.br],u.M)
+B.bV=t(["Geonosis \xb7 Droid foundry floor","Raxus Prime \xb7 Scrap exchange"],u.s)
+B.c2=t(["The foundry floor rings with cooling metal and conveyor clatter.","A MagnaGuard electrostaff rests in a scrap lot, its tips still warm.","Dust from the exchange hangs in the light like ground rust."],u.s)
+B.b6=t(["Compare the trophy marks under magnification.","Pull the foundry count for the shift the staff appeared."],u.s)
+B.aB=t(["A corporate buyer ordered a replica good enough to fool a collector.","The foundry template was altered to divert weapons to the scrap market."],u.s)
+B.bs=t(["The exchange lot is moved to a private viewing.","A MagnaGuard patrol sweeps the foundry floor.","General Grievous claims both staffs as his property."],u.s)
+B.b3=t(["\ud83d\udd0e Examine the trophy mark for tool wear.|Handling the staff may trip its lot alarm.","\ud83d\udcac Ask the lot keeper who consigned the staff.|Questions raise the price of answers.","\ud83d\udee1\ufe0f Stand between the staff and the viewing crowd.|A collector\u2019s guard may take offence.","\ud83e\ude99 Bid a deposit for an hour alone with the lot.|The deposit marks the bidder in the ledger.","\u26a1 Trigger the staff\u2019s charge cycle to test its cells.|A live weapon draws every eye on the floor.","\ud83d\udc41\ufe0f Watch the foundry line for a second extra unit.|The shift may end before it repeats."],u.s)
+B.cf=new A.d(B.b,["The extra staff",B.bV,B.c2,"The foundry line produces one electrostaff beyond its order count, stamped with a trophy mark no Geonosian die should carry. An identical staff is already tagged for sale on Raxus Prime.","the uncounted electrostaff","Jace Briggs","Auditor","CORP","Grievous collects trophies. He does not usually let the foundry mint them.","Learn which staff came first without drawing the General\u2019s attention.",B.b6,B.aB,"Separatist Alliance",B.bs,"The scrap tag\u2019s lot number can still be traced through the exchange ledger.","A route into the exchange\u2019s private viewing floor.",B.b3],u.M)
+B.X=t(["Hoth \xb7 Perimeter trench","Hoth \xb7 Ice shelf relay"],u.s)
+B.aR=t(["Wind drives ice crystals sideways through the trench lights.","Gate anchor spikes stand in a row, frost feathering their heads.","The relay mast hums a note that changes with the cold."],u.s)
+B.a_=t(["Compare the frost patterns with the gate\u2019s last opening record.","Ask Vorn to name everything he carried, in order."],u.s)
+B.R=t(["Gate exposure clung to the spikes and is using his voice to anchor itself.","Vorn picked up a second passenger by choice and is hiding the bargain."],u.s)
+B.bS=t(["The second tone begins finishing Vorn\u2019s sentences.","The relay starts repeating his words to the trench.","The guild orders the spikes buried and Vorn held."],u.s)
+B.V=t(["\ud83d\udd0e Study the frost patterns before they melt.|Close study means standing within earshot.","\ud83d\udcac Ask Vorn what he carried through, item by item.|The other tone may answer first.","\ud83d\udee1\ufe0f Move Vorn away from the relay and the trench line.|He may not agree to be moved.","\ud83e\udd1d Offer Reid East a share of the salvage for his account of the crossing.|Guild salvage has its own claimants.","\u26a1 Drive a clean spike into the ice to break the pattern.|A fresh anchor may give it a better hold.","\ud83d\udc41\ufe0f Listen for which tone speaks first.|Waiting lets the relay keep repeating him."],u.s)
+B.cn=new A.d(B.b,["What he carried through",B.X,B.aR,"Vorn Frost returns from the ice shelf speaking in two tones at once, one his own and one a breath behind. The spikes he carried through the gate are warm, and the frost on them forms patterns like writing.","the warm anchor spikes","Reid East","Expedition Vanguard","RUNR","It is not who he serves. Ask what he brought back with him.","Separate Vorn from whatever crossed with him before the relay hears it.",B.a_,B.R,"Gate Runners",B.bS,"The order he carried the spikes in can still be checked against the trench log.","A guild introduction to the ice shelf relay keeper.",B.V],u.M)
+B.bO=t(["Felucia \xb7 Fungus field","Felucia \xb7 Republic landing scar"],u.s)
+B.bT=t(["Spore motes drift through shafts of green light.","A vault stalker carbine lies oiled and ready beside a cold camp.","The fungus caps pulse faintly, all in the same slow rhythm."],u.s)
+B.aU=t(["Record the signal from two points and compare the delay.","Check the carbine\u2019s owner against the landing scar manifest."],u.s)
+B.M=t(["Spore exposure is shaping random static into a voice each listener expects.","A real transmitter is buried in the field, timed to the fungus pulse."],u.s)
+B.b5=t(["Laric the Black sends scouts toward the signal.","The spore drift thickens over the landing scar.","Black Sun claims the field and clears it by force."],u.s)
+B.a9=t(["\ud83d\udd0e Triangulate the signal from the scar\u2019s edge.|Standing still invites the spores in.","\ud83d\udcac Ask Kara Nash what words she hears in it.|Her answer may shape what others hear.","\ud83d\udee1\ufe0f Mask the patrol and pull them upwind.|Masks mark the patrol as afraid of the field.","\ud83e\ude99 Offer Laric the recording before he commits his scouts.|He may take the recording and move anyway.","\u26a1 Fire a ranging shot over the signal\u2019s source.|The shot may answer something that was listening.","\ud83d\udc41\ufe0f Wait through one full spore pulse and listen again.|The signal may be timed to the waiting."],u.s)
+B.cb=new A.d(B.b,["The signal in the spores",B.bO,B.bT,"A distress signal repeats from the fungus field in a pattern too regular for a failing transmitter. Half the patrol hears words in it; the other half hears only sporesong.","the repeating signal","Kara Nash","Tracker","HUNT","Laric pays for certainty. Out here, certainty gets people killed.","Prove whether the signal is real before Black Sun moves on it.",B.aU,B.M,"Black Sun",B.b5,"The carbine\u2019s camp can still be searched for a transmitter log.","A scout\u2019s route through the fungus field that avoids the drift.",B.a9],u.M)
+B.c7=t(["Centerpoint Station \xb7 Docking spine","Centerpoint Station \xb7 Gravity gallery"],u.s)
+B.Y=t(["The docking spine groans as clamps cycle with no ship present.","In the gravity gallery, loose tools drift toward one wall.","A sector authority master key turns in its lock by itself, slowly."],u.s)
+B.bB=t(["Compare the alignment with the oldest route charts on file.","Ask Vira Cross what her instruments recorded at the first tilt."],u.s)
+B.bu=t(["Celestial systems are completing a course laid down before the station was found.","A researcher fed the construct a route and is letting it take the blame."],u.s)
+B.c8=t(["The spine clears a berth no ship has claimed.","Sector authority locks the gravity gallery.","The station begins drawing power for a full alignment."],u.s)
+B.ba=t(["\ud83d\udd0e Watch the key and time its turns against the tilt.|The gallery floor may not stay level.","\ud83d\udcac Ask Sandra Lewis what the station has done before.|Her answer may be logged by sector authority.","\ud83d\udee1\ufe0f Clear the docking spine before the clamps cycle again.|An empty spine may invite the arrival.","\ud83e\udd1d Offer Vira Cross the alignment data for her readings.|Her readings may be company property.","\u26a1 Pull the master key mid-turn to break the sequence.|The station may treat it as an instruction.","\ud83d\udc41\ufe0f Let the alignment finish one full cycle and record it.|A finished cycle may be hard to undo."],u.s)
+B.ce=new A.d(B.b,["The remembered route",B.c7,B.Y,"Centerpoint Station begins aligning its docking spine for an arrival that is not on any schedule. The gravity gallery tilts along a route older than the Corporate Sector\u2019s charts, as if the construct remembers a course.","the turning master key","Sandra Lewis","Mechanic","VAGA","I maintain this station. I did not teach it that route.","Learn where the station thinks it is going before it commits.",B.bB,B.bu,"Corporate Sector",B.c8,"The master key\u2019s turning pattern can still be timed against the tilt.","Access to the gallery\u2019s restricted observation deck.",B.ba],u.M)
+B.by=t(["Ahch-To \xb7 First Temple steps","Ahch-To \xb7 Caretaker village"],u.s)
+B.al=t(["Sea wind carries the smell of salt and wet stone up the steps.","A lastsignal tuning crown rests on a cloth, its bands humming faintly.","Caretakers sweep the village lane and pointedly do not look up."],u.s)
+B.bF=t(["Ask Zara Ven to describe the sound again without interpreting it.","Compare Lyra Jett\u2019s notes with the caretakers\u2019 account of the hour."],u.s)
+B.bY=t(["The Force nexus is replaying an old moment, and the crown is tuning it in.","Someone below the steps is shaping the vision toward a chosen meaning."],u.s)
+B.aH=t(["The tone returns, closer to words.","The caretakers close the village lane to visitors.","The crown\u2019s bands lock into a single sustained note."],u.s)
+B.am=t(["\ud83d\udd0e Note the sounds in sequence before naming them.|Writing may fix a meaning too early.","\ud83d\udcac Ask Zara Ven what the vision felt like, not what it said.|Her description may pull others into it.","\ud83d\udee1\ufe0f Keep the crown covered and the steps clear.|The caretakers may read it as disrespect.","\ud83e\udd1d Offer Lyra Jett a copy of the sequence for her records.|Records have a way of travelling.","\u26a1 Touch the crown to sharpen the tone.|A sharper tone may cut both ways.","\ud83d\udc41\ufe0f Sit with the sound until it fades on its own.|Fading may take the warning with it."],u.s)
+B.cl=new A.d(B.b,["The sound before meaning",B.by,B.al,"At the First Temple steps, a vision arrives as sound before meaning: a tone like a struck bell, then a texture of rain on cloth. Only afterward does it begin to resemble a warning.","the tuning crown","Zara Ven","Beacon","PREC","First it is a bell under water. Then it is rain. The meaning comes last, if it comes.","Hold the vision in its raw form long enough to read it truly.",B.bF,B.bY,"Precursor Remnant",B.aH,"The order of sounds can still be written down before meaning overwrites it.","An introduction to the caretaker who keeps the temple path.",B.am],u.M)
+B.p=new A.d(B.cD,[B.ct,B.cu,B.cs,B.cx,B.cv,B.cw,B.cm,B.cj,B.ci,B.ck,B.ch,B.cd,B.cg,B.cc,B.c9,B.cp,B.ca,B.co,B.cq,B.cf,B.cn,B.cb,B.ce,B.cl],A.aJ("d<e,z<e,n>>"))
+B.cG={choir:0,till:1,prison:2,vault:3,cathedral:4,cantina:5,desk:6,forge:7,temple:8,clan:9,boardroom:10,archive:11,front:12,foundry:13,ice:14,jungle:15,station:16,shrine:17}
+B.j=new A.d(B.cG,["FORB008","VAGA010","AEGI008","PREC003","PREC004","CIV002","CRIM001","MAND001","JEDI002","NIGH001","CORP002","PREC001","CLONE001","CORP005","RUNR004","HUNT002","VAGA012","ARC-ZV"],u.w)
+B.cA={immediate:0,tight:1,patient:2,slow:3}
+B.cy=new A.d(B.cA,[3,15,60,240],A.aJ("d<e,a>"))
+B.cE={witness:0,custody:1,debt:2,publicity:3}
+B.q=new A.d(B.cE,["A witness can help but will be seen helping. Give them a chance to decline.","Moving the evidence could break its chain of custody. Make a record first.","A useful favor may create an obligation. State the price before an agreement.","Public proof could endanger a source. Offer a quieter way to verify it."],u.w)
+B.cC={terse:0,courteous:1,wry:2,guarded:3}
+B.cz=new A.d(B.cC,["Use short clauses and one concrete fact. Let silence carry the request.","Use a title, then ask permission before an uncomfortable question.","Make one dry observation about the situation. Drop the humor when danger becomes personal.","Answer the literal question. Volunteer one precise detail only after trust is earned."],u.w)
+B.cB={case:0,pace:1,voice:2,motive:3,approach:4,interpretation:5,detail:6,complication:7}
+B.af=t(["port","frontier","court","ruins","underworld","gate","choir","till","prison","vault","cathedral","cantina","desk","forge","temple","clan","boardroom","archive","front","foundry","ice","jungle","station","shrine"],u.s)
+B.bx=t(["immediate","tight","patient","slow"],u.s)
+B.bZ=t(["terse","courteous","wry","guarded"],u.s)
+B.bL=t(["protect","repay","expose","escape"],u.s)
+B.bl=t(["first","second"],u.s)
+B.c5=t(["witness","custody","debt","publicity"],u.s)
+B.f=new A.d(B.cB,[B.af,B.bx,B.bZ,B.bL,B.i,B.bl,B.o,B.c5],A.aJ("d<e,f<e>>"))
+B.cH=A.H("fb")
+B.cI=A.H("fc")
+B.cJ=A.H("dz")
+B.cK=A.H("dA")
+B.cL=A.H("dB")
+B.cM=A.H("dC")
+B.cN=A.H("dD")
+B.cO=A.H("dS")
+B.cP=A.H("dT")
+B.cQ=A.H("dU")
+B.cR=A.H("dV")})();(function staticFields(){$.bH=null
+$.C=A.x([],A.aJ("t<n>"))
+$.cB=null
+$.cq=null
+$.cp=null
 $.d6=null
-$.bP=null
-$.bX=null
-$.ce=null})();(function lazyInitializers(){var t=hunkHelpers.lazyFinal
-t($,"fc","da",()=>A.bT("_$dart_dartClosure"))
-t($,"fb","ci",()=>A.bT("_$dart_dartClosure_dartJSInterop"))
-t($,"fp","dl",()=>A.x([new J.aT()],A.aI("r<at>")))
-t($,"ff","db",()=>A.K(A.bF({
+$.d3=null
+$.d8=null
+$.bQ=null
+$.bZ=null
+$.cg=null})();(function lazyInitializers(){var t=hunkHelpers.lazyFinal
+t($,"fe","dc",()=>A.bV("_$dart_dartClosure"))
+t($,"fd","ck",()=>A.bV("_$dart_dartClosure_dartJSInterop"))
+t($,"fr","dn",()=>A.x([new J.aU()],A.aJ("t<av>")))
+t($,"fh","dd",()=>A.L(A.bG({
 toString:function(){return"$receiver$"}})))
-t($,"fg","dc",()=>A.K(A.bF({$method$:null,
+t($,"fi","de",()=>A.L(A.bG({$method$:null,
 toString:function(){return"$receiver$"}})))
-t($,"fh","dd",()=>A.K(A.bF(null)))
-t($,"fi","de",()=>A.K(function(){var $argumentsExpr$="$arguments$"
+t($,"fj","df",()=>A.L(A.bG(null)))
+t($,"fk","dg",()=>A.L(function(){var $argumentsExpr$="$arguments$"
 try{null.$method$($argumentsExpr$)}catch(s){return s.message}}()))
-t($,"fl","dh",()=>A.K(A.bF(void 0)))
-t($,"fm","di",()=>A.K(function(){var $argumentsExpr$="$arguments$"
+t($,"fn","dj",()=>A.L(A.bG(void 0)))
+t($,"fo","dk",()=>A.L(function(){var $argumentsExpr$="$arguments$"
 try{(void 0).$method$($argumentsExpr$)}catch(s){return s.message}}()))
-t($,"fk","dg",()=>A.K(A.cE(null)))
-t($,"fj","df",()=>A.K(function(){try{null.$method$}catch(s){return s.message}}()))
-t($,"fo","dk",()=>A.K(A.cE(void 0)))
-t($,"fn","dj",()=>A.K(function(){try{(void 0).$method$}catch(s){return s.message}}()))})();(function nativeSupport(){!function(){var t=function(a){var n={}
+t($,"fm","di",()=>A.L(A.cG(null)))
+t($,"fl","dh",()=>A.L(function(){try{null.$method$}catch(s){return s.message}}()))
+t($,"fq","dm",()=>A.L(A.cG(void 0)))
+t($,"fp","dl",()=>A.L(function(){try{(void 0).$method$}catch(s){return s.message}}()))})();(function nativeSupport(){!function(){var t=function(a){var n={}
 n[a]=1
 return Object.keys(hunkHelpers.convertToFastObject(n))[0]}
 v.getIsolateTag=function(a){return t("___dart_"+a+v.isolateTag)}
@@ -2668,15 +2829,15 @@ for(var p=0;;p++){var o=t(q+"_"+p+"_")
 if(!(o in r)){r[o]=1
 v.isolateTag=o
 break}}v.dispatchPropertyName=v.getIsolateTag("dispatch_record")}()
-hunkHelpers.setOrUpdateInterceptorsByTag({ArrayBuffer:A.a6,SharedArrayBuffer:A.a6,ArrayBufferView:A.ao,DataView:A.b0,Float32Array:A.b1,Float64Array:A.b2,Int16Array:A.b3,Int32Array:A.b4,Int8Array:A.b5,Uint16Array:A.b6,Uint32Array:A.b7,Uint8ClampedArray:A.ap,CanvasPixelArray:A.ap,Uint8Array:A.b8})
+hunkHelpers.setOrUpdateInterceptorsByTag({ArrayBuffer:A.a6,SharedArrayBuffer:A.a6,ArrayBufferView:A.aq,DataView:A.b1,Float32Array:A.b2,Float64Array:A.b3,Int16Array:A.b4,Int32Array:A.b5,Int8Array:A.b6,Uint16Array:A.b7,Uint32Array:A.b8,Uint8ClampedArray:A.ar,CanvasPixelArray:A.ar,Uint8Array:A.b9})
 hunkHelpers.setOrUpdateLeafTags({ArrayBuffer:true,SharedArrayBuffer:true,ArrayBufferView:false,DataView:true,Float32Array:true,Float64Array:true,Int16Array:true,Int32Array:true,Int8Array:true,Uint16Array:true,Uint32Array:true,Uint8ClampedArray:true,CanvasPixelArray:true,Uint8Array:false})
 A.a7.$nativeSuperclassTag="ArrayBufferView"
-A.az.$nativeSuperclassTag="ArrayBufferView"
-A.aA.$nativeSuperclassTag="ArrayBufferView"
-A.am.$nativeSuperclassTag="ArrayBufferView"
 A.aB.$nativeSuperclassTag="ArrayBufferView"
 A.aC.$nativeSuperclassTag="ArrayBufferView"
-A.an.$nativeSuperclassTag="ArrayBufferView"})()
+A.ao.$nativeSuperclassTag="ArrayBufferView"
+A.aD.$nativeSuperclassTag="ArrayBufferView"
+A.aE.$nativeSuperclassTag="ArrayBufferView"
+A.ap.$nativeSuperclassTag="ArrayBufferView"})()
 Function.prototype.$1=function(a){return this(a)}
 Function.prototype.$2=function(a,b){return this(a,b)}
 Function.prototype.$0=function(){return this()}
@@ -2685,5 +2846,5 @@ convertToFastObject($);(function(a){if(typeof document==="undefined"){a(null)
 return}if(typeof document.currentScript!="undefined"){a(document.currentScript)
 return}var t=document.scripts
 function onLoad(b){for(var r=0;r<t.length;++r){t[r].removeEventListener("load",onLoad,false)}a(b.target)}for(var s=0;s<t.length;++s){t[s].addEventListener("load",onLoad,false)}})(function(a){v.currentScript=a
-var t=A.f2
+var t=A.f4
 if(typeof dartMainRunner==="function"){dartMainRunner(t,[])}else{t([])}})})()</script></html>

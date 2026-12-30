@@ -4,7 +4,7 @@ import hashlib
 import json
 import os
 from campaign_save import require
-from faction_gear import SIGNATURES
+from faction_gear import CATALOG, SIGNATURES
 
 STATS = ('strength','agility','endurance','reflexes','intelligence','perception',
          'willpower','charisma','engineering','force_sensitivity','force_control','combat_aptitude')
@@ -26,6 +26,11 @@ GEAR = {
     'Encrypted datapad':('utility','engineering',3)
 }
 GEAR.update({item: (slot, effect, value) for item, slot, effect, value in SIGNATURES.values()})
+
+
+GEAR.update({name: (slot, effect, bonus)
+             for items in CATALOG.values()
+             for name, slot, effect, bonus, _price, _minimum in items})
 
 
 def _load_registry():

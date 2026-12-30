@@ -7,6 +7,7 @@ from pathlib import Path
 from campaign_save import load, locked, encode, read, require, RECORDS, SNAPSHOT
 from world_sim import public_reports
 from progression import summary
+from flight import ship_view
 from factions import public as faction_summary
 from ui_edit import load as load_ui
 
@@ -35,7 +36,7 @@ def resume(root):
         'location':scene['loc'], 'chapter':scene.get('chapter'),
         'character':{k:pc.get(k) for k in ('name','vitality','max_vitality','force','max_force','credits','alive')},
         'prose':prose,'objective':scene.get('objective') or scene.get('chapter') or scene['loc'],
-        'progression':summary(data),'factions':faction_summary(data),
+        'ship':ship_view(data),'progression':summary(data),'factions':faction_summary(data),
         'reports':public_reports(data.get('world_sim',{})),
         'choices':suggestions[:6],'custom_input':ui.get('layout',{}).get('actions',{}).get('custom_input',True),
         'ui_revision':ui.get('revision'),'edit_pending':ui.get('pending') is not None,
@@ -56,7 +57,7 @@ def export(root, target):
         require(not (root/'ui').is_symlink() and not (root/'appearance').is_symlink(),'Linked save directory')
         keep={SNAPSHOT:encode(snap),'pending_save_flush.json':encode([])}
         records=snap['records']
-        for key in (*RECORDS,'appearance','world_sim','social','progression','factions'):
+        for key in (*RECORDS,'appearance','world_sim','social','progression','factions','flight'):
             if key in records:
                 keep[key+'.json']=encode(records[key])
         for name in ('campaign_previous.json','ui/ui_state.json'):
@@ -101,5 +102,10 @@ if __name__=='__main__':
     p.add_argument('--output',type=Path)
     a=p.parse_args()
     if a.command=='export' and not a.output:p.error('Specify --output outside the campaign')
-    print(encode(resume(a.save) if a.command=='resume' else export(a.save,a.output)).decode())
+    if a.command=='resume':
+        result=resume(a.save)
+    else:
+        from portable import package
+        result=package(a.save,a.output)
+    print(encode(result).decode())
 

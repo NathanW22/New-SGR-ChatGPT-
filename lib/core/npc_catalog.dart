@@ -802,3 +802,36 @@ const surnames = [
   "Rellis",
   "Tovan",
 ];
+
+// Faction kits: origin + a pool of five registered item names (gear
+// registry generics, tier E-C and never named canon, or hardcoded GEAR).
+// The compiler draws three per non-former member. Desk signature and
+// catalog items are deliberately excluded: those stay quartermaster
+// rewards, not issue gear. PREC constructs skip inventory entirely, so
+// their pool only matters if a corporeal Remnant is ever compiled.
+const factionKits = <String, (String, String)>{
+  'JEDI': ('Temple issue', 'Jedi Field Tunic|Jedi Pathfinder Cloak|Jedi Traveler Staff|Alderaanian Diplomat Robe|Secure communicator'),
+  'SITH': ('Collective issue', 'Sith Acolyte Shank|Sith Cultist Robe|Sith War Mask|Sith Blaster Pistol|Massassi War Sword'),
+  'RUNR': ('Guild issue', 'Engineering toolkit|Utility Belt|Dust Goggles|Armorweave Vest|Surplus Scout Rifle'),
+  'HUNT': ('Pack issue', 'Bounty Hunter Chest Rig|Bounty Hunter Helmet|Trandoshan Scale Vest|Vibro-Spear|Tusken Slugthrower Rifle'),
+  'AEGI': ('Concord issue', 'Riot Buckler|Riot Baton|Riot Shield|Stun Baton|Durasteel Chest Plate'),
+  'ARCA': ('Archive issue', 'Echani Fiber Armor|Echani Pistol|Vibro-Rapier|Jawa Robe|Light Blaster Pistol (Generic)'),
+  'CRIM': ('Syndicate issue', 'Q2 Holdout Blaster|Vibro-Shiv|Armorweave Jacket|Bothan Blaster Pistol|ELG-3A Blaster Pistol'),
+  'PREC': ('Remnant issue', 'Phrik Knife|Vibro-Bo Staff|Scout Fatigues|Jawa Bandolier|Vibro-Naginata'),
+  'REPU': ('Republic issue', 'Clone Chest Plate Phase II|Clone Trooper Helmet Phase II|DC-15S Blaster Carbine|DC-17 Hand Blaster|Republic Officer Armor'),
+  'SEPA': ('Alliance issue', 'Electro-Prod|Energy Shield Generator|Plastoid Chestplate|Military Blaster Pistol|Vibro-Glaive'),
+  'MAND': ('Clan issue', 'Mandalorian Combat Knife|Mandalorian Helmet (Durasteel)|Mandalorian Gun Belt|Grapple Launcher|Wrist Blaster'),
+  'HUTT': ('Cartel issue', 'Cartel Knuckle Dusters|Cartel Leather Duster|Hutt Enforcer Pistol|Gamorrean Guard Armor|Shock Whip'),
+  'BLAC': ('Sun issue', 'Vibro-Dagger|Vibro-Sai|Relby-K23 Blaster Pistol|Vibro-Nunchaku|Concealed blaster'),
+  'CORP': ('Corporate issue', 'Czerka Security Armor|Aratech Pistol|BlasTech Pistol|Czerka 320 Blaster Pistol|Durasteel Gauntlets'),
+  'NIGH': ('Clan supplies', 'Nightsister Hunting Bow|Nightsister Ritual Dagger|Nightsister Shroud|Braided Shockwhip|Vibro-Kama'),
+  'VAGA': ('Vagabond issue', 'Spacer Jacket|Pilot Jumpsuit|Cargo Pants|Armored Dust Boots|Repair kit'),
+  'REDR': ('Consortium issue', 'Durasteel Helmet|Durasteel Leg Plates|DH-17 Blaster Pistol|Stun Pistol|Imperial Crew Jacket'),
+  'NOCT': ('Veil issue', 'Vibro-Tonfa|Vibro-Knucklers|Echani Vibroblade|Reinforced Work Gloves|Armored civilian clothing'),
+  'FORB': ('House issue', 'Vibro-Scythe|Tusken Chest Wraps|Vibro-Cutlass|Tusken Robe|Vibro-Trident'),
+  'MERG': ('Charter issue', 'Work Tunic|Padded Work Vest|Czerka Adventurer Pistol|Sporting Blaster Pistol|Insulated Coveralls'),
+  'EXIL': ('Haven issue', 'Scrap Helmet|Scrap Pauldrons|Scrap Pike|Rebel Scavenged Blaster|Rebel Field Poncho'),
+  'SHBR': ('Broker issue', 'Holdout (Sleeve)|Stealth Cloak|Fingerless Gloves|Encrypted datapad|Blaster pistol'),
+  'WAYF': ('Exchange issue', 'Rebel Flight Helmet|Rebel Hoth Helmet|Thermal Scarf|Hooded Poncho|Flight jacket'),
+  'SHCO': ('Shadow issue', 'Zabrak Battle Armor|Zabrak Blaster Pistol|Zabrak Vibroblade|Vibro-Falchion|Vibro-Sabre'),
+};

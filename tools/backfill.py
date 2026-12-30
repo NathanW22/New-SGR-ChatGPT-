@@ -93,6 +93,10 @@ def migrate(snapshot):
         from factions import seed as seed_factions
         r['factions']=seed_factions(r)
         changes.append('Initialized verified faction balances. No retroactive payouts or assumed allegiances.')
+    if 'flight' not in r:
+        from flight import seed as seed_flight
+        r['flight']=seed_flight(r)
+        changes.append('Initialized flight records from owned assets. No berth, hires or journeys inferred.')
     if not changes:
         return snapshot, []
     verify_preserved(snapshot['records'], r)

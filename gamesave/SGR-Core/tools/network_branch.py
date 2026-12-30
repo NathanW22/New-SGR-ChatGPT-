@@ -27,7 +27,8 @@ def branch(source, output):
         require(not r['context_pack'].get('pending_action') and not r['gate_run'].get('active')
                 and not json.loads((root/'ui/ui_state.json').read_text()).get('pending'), 'Resolve pending actions first')
         people = r['npcs']['records']
-        generated = json.loads(subprocess.check_output(['dart',str(Path(__file__).with_name('contact_network.dart'))]))
+        from local_host import command
+        generated = json.loads(subprocess.check_output(command('contact_network')))
         ids = {p['id'] for p in people}
         names = {str(p.get(k)).casefold() for p in people for k in ('name','public_name')}
         for p in generated:

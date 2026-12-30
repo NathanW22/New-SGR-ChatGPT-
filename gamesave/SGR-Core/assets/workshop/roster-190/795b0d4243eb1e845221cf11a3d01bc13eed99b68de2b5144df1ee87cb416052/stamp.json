@@ -1,0 +1,34 @@
+{
+  "inputs": [],
+  "output": {
+    "path": "output/seed.json",
+    "sha256": "adefe4409fe76d2cbb7442c0b654782341a046d7c22f594f6924e0dd17479d2c",
+    "size": 80298
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/integration-190.md",
+    "sha256": "ab71e65e15d4ae302ab5cd7d17f84c400a88068e5b197f73ff7f7e4814aad419",
+    "size": 1436
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Archive the supplied JSON from the reviewed roster revision.",
+    "name": "roster-190",
+    "provenance": "imported",
+    "roles": {
+      "data": "Expanded roster and stable character IDs."
+    },
+    "settings": {
+      "commit": "b00e48442c7c668a754d67903b9a28a8519a73f8"
+    },
+    "tool": "Reviewed SGR roster PRs 2 and 5",
+    "uses": [
+      {
+        "how": "Retain the earlier roster lineage.",
+        "role": "data",
+        "skill": "arc-roster-154@9ad6ad00bdfdd1971e9ae0b49f76a4256ba4f4ef0ea928978c00c172792a9ea6"
+      }
+    ]
+  }
+}

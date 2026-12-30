@@ -246,5 +246,793 @@ const cases = {
       '⚡ Interrupt the pattern with a deliberate false start.|The caller may stop responding.',
       '👁️ Stay silent for one full repetition.|A real caller may have little time.'
     ]
+  },
+  'choir': {
+    'title': 'The third repetition',
+    'locations': [
+      'The Low Choir · Antechamber',
+      'Nar Shaddaa · Service lift'
+    ],
+    'details': [
+      'Candle smoke bends toward a door with no draft behind it.',
+      'A warden chain rests across the threshold, warm at every link.',
+      'Three soft notes repeat from inside the wall, then stop.'
+    ],
+    'beat':
+        'The antechamber door opens for a sentence no one has spoken aloud. Mira Kael insists the door-sentence is taught only after three completed quests.',
+    'object': 'the keeper cord of silence',
+    'actor': 'Nim Tahl',
+    'actorClass': 'Ritualist',
+    'actorFaction': 'FORB',
+    'line': 'Do not answer the third note. It is learning which of us will.',
+    'goal': 'Learn who taught the door a sentence it should not know.',
+    'tests': [
+      'Compare the knots in the keeper cord against Jora Venn’s register.',
+      'Ask Sable Quinn which quest each recent guest had completed.'
+    ],
+    'truths': [
+      'A rejected candidate memorized the sentence from a careless sponsor.',
+      'The house itself repeats fragments overheard through the service lift shaft.'
+    ],
+    'faction': 'Keepers of the Forbidden',
+    'stages': [
+      'The second note sounds from behind the door.',
+      'The warden chain tightens without a hand upon it.',
+      'A voice inside begins the sentence in your cadence.'
+    ],
+    'fallback':
+        'Jora Venn will meet in the service lift and name the last three guests admitted.',
+    'reward': 'An introduction to Mira Kael under the house’s own terms.',
+    'actions': [
+      '🔎 Study the cord knots before the chain is moved.|The antechamber may mark the scrutiny as a refusal.',
+      '💬 Ask Nim Tahl who last crossed the threshold alone.|Nim will require silence about the answer.',
+      '🛡️ Place yourself between the guests and the opening door.|Whatever listens will learn your voice first.',
+      '🤝 Offer Mira Kael a completed errand in exchange for the guest register.|The house may choose the errand.',
+      '⚡ Break the repetition by sounding the lift alarm.|Every member inside will know the house was disturbed.',
+      '👁️ Wait through all three notes and watch who flinches.|The door may finish learning the sentence.'
+    ]
+  },
+  'till': {
+    'title': 'The condemned annex',
+    'locations': [
+      'The Sooted Till · Fuel annex',
+      'Nar Shaddaa · Undercity stair'
+    ],
+    'details': [
+      'Fresh boot prints cross soot that civic maps call ten years old.',
+      'A fuel line ticks as it cools behind the shuttered till.',
+      'Rainwater drips upward from a cracked condenser coil.'
+    ],
+    'beat':
+        'The abandoned fuel-and-parts annex drew power three minutes ago. Its meter is counting down, not up.',
+    'object': 'the scorched salvager harness',
+    'actor': 'Luna “Spark” Spears',
+    'actorClass': 'Mechanic',
+    'actorFaction': 'VAGA',
+    'line':
+        'That harness was cut from the inside. Whoever wore it wanted out fast.',
+    'goal': 'Find who reopened a condemned annex and what they removed.',
+    'tests': [
+      'Trace the warm fuel line to its hidden junction.',
+      'Match the harness scorch pattern to the annex vents.'
+    ],
+    'truths': [
+      'Kara “Ghost” Korr staged a theft to draw guild rivals into the open.',
+      'A squatter crew tapped the annex to keep an unregistered clinic running.'
+    ],
+    'faction': 'Vagabond Guild',
+    'stages': [
+      'The meter reaches its final hundred units.',
+      'Boots sound on the undercity stair.',
+      'The fuel line begins to hiss at the junction.'
+    ],
+    'fallback':
+        'Luna can pull the meter’s last surge record from the till housing.',
+    'reward': 'A guild-marked route through the undercity service cuts.',
+    'actions': [
+      '🔎 Read the boot prints before the soot settles.|The trail may lead into a vent too narrow to follow.',
+      '💬 Ask Luna what part would be worth reopening this place.|She will want first claim on anything recovered.',
+      '🛡️ Seal the annex door against whoever is coming down the stair.|You may trap the evidence inside with you.',
+      '🪙 Offer the guild a cut of any salvage for the annex access log.|Check available credits before naming a share.',
+      '⚡ Vent the fuel line before the meter reaches zero.|The flare will announce you to the whole stair.',
+      '👁️ Kill the lights and watch who returns for the harness.|The countdown will not wait with you.'
+    ]
+  },
+  'prison': {
+    'title': 'The empty intake',
+    'locations': [
+      'Aegis Concord Prison (Kaelor Moon) · Intake gallery',
+      'Kaelor · Transfer dock'
+    ],
+    'details': [
+      'A restraint cuff clicks shut on empty air, then opens.',
+      'Intake lights sweep a gallery with no prisoner in it.',
+      'A transfer manifest flutters though the dock doors are sealed.'
+    ],
+    'beat':
+        'Intake has processed a prisoner who never arrived. The record carries Harlan Davis’s seal and a release time already past.',
+    'object': 'the unmarked restraint cuffs',
+    'actor': 'Riley Malkova',
+    'actorClass': 'Intelligence Officer',
+    'actorFaction': 'AEGI',
+    'line':
+        'Wex says the gallery was empty. The cuffs disagree, and cuffs do not improvise.',
+    'goal': 'Learn whose transfer was erased between the dock and intake.',
+    'tests': [
+      'Compare the cuff wear against the intake gallery rail.',
+      'Ask the dock crew which shuttle clamp released first.'
+    ],
+    'truths': [
+      'Brett Wex moved a black-site prisoner off the manifest before the judge could see the name.',
+      'A clerk forged the seal to sell a clean transfer slot to an outside buyer.'
+    ],
+    'faction': 'Aegis Concord',
+    'stages': [
+      'The intake record begins its automatic purge.',
+      'A transfer shuttle requests immediate departure clearance.',
+      'The gallery doors lock for a prisoner count.'
+    ],
+    'fallback':
+        'The dock clamp log still holds the shuttle’s true departure mass.',
+    'reward': 'A private audience with Riley Malkova beyond the intake gallery.',
+    'actions': [
+      '🔎 Examine the cuff locks for fresh tool marks.|Handling them may contaminate the only physical record.',
+      '💬 Ask Riley which name she expected on the manifest.|She will ask what you are willing to put on record.',
+      '🛡️ Keep the gallery crew clear of the purging terminal.|Concord security may treat it as obstruction.',
+      '🤝 Offer Harlan Davis a sealed account in exchange for the original warrant.|The judge may demand the source as well.',
+      '⚡ Halt the shuttle at the transfer dock.|An innocent crew may be caught in a prison lockdown.',
+      '👁️ Let the count proceed and watch which cell answers empty.|The purge may finish before the count does.'
+    ]
+  },
+  'vault': {
+    'title': 'The archive throat',
+    'locations': [
+      'Precursor Vault (Unknown) · Archive throat',
+      'Lehon (Rakata Prime) · Kwa ruin steps'
+    ],
+    'details': [
+      'Stone ribs narrow overhead like a held breath.',
+      'Dust falls in a spiral against the still air.',
+      'A resonance key hums a note the ruin steps answer.'
+    ],
+    'beat':
+        'The archive throat has opened for a key that was never cut. Sera Veylan recognizes the hum from a chamber she was extracted from, sealed.',
+    'object': 'the vault resonance key',
+    'actor': 'Thal Veyron',
+    'actorClass': 'Ancient Guardian',
+    'actorFaction': 'PREC',
+    'line':
+        'Thou bearest a question shaped as a key. The vault shall decide whether it is also an answer.',
+    'goal': 'Learn what the resonance key was made to open, and by whom.',
+    'tests': [
+      'Sound the key at each rib and map where the echo changes.',
+      'Compare Sera’s extraction sketch against the throat carvings.'
+    ],
+    'truths': [
+      'The Remnant cut the key from a guardian’s memory without Thal’s consent.',
+      'The vault grew the key itself when Sera was taken through the sealed chamber.'
+    ],
+    'faction': 'Precursor Remnant',
+    'stages': [
+      'The throat ribs begin to close, one by one.',
+      'The key’s hum rises toward the ruin steps’ answering note.',
+      'A sealed archive door starts to breathe dust.'
+    ],
+    'fallback':
+        'Sera’s extraction sketch marks a side passage the throat has not yet closed.',
+    'reward': 'Passage to the vault’s outer archive under Thal’s witness.',
+    'actions': [
+      '🔎 Map the echo changes before the ribs close further.|The key may answer a rib you did not sound.',
+      '💬 Ask Sera what she heard inside the sealed chamber.|Recalling it may draw the vault’s attention to her.',
+      '🛡️ Shield Sera from the falling dust and shifting stone.|The throat may read the gesture as a claim.',
+      '🤝 Offer Thal the key’s return in exchange for one archive answer.|He may accept the key and choose the question.',
+      '⚡ Strike the key against the nearest rib to force the note.|The archive door may open onto the wrong chamber.',
+      '👁️ Hold the key silent and listen for what hums without it.|The ribs will keep closing while you wait.'
+    ]
+  },
+  'cathedral': {
+    'title': 'The frozen nave',
+    'locations': [
+      'Bleeding Cathedral Site (Ilum or hidden Sith world) · Frozen nave',
+      'Ilum · Kyber throat'
+    ],
+    'details': [
+      'Frost feathers across the nave floor in the shape of a gate.',
+      'Kyber in the walls dims whenever the mantle stirs.',
+      'A held note hangs in the cold, neither sung nor ended.'
+    ],
+    'beat':
+        'An A-rank signature gate is manifesting through the frozen nave. At its center, a dark lord war mantle stands upright with no one wearing it.',
+    'object': 'the dark lord war mantle',
+    'actor': 'Lirael Host',
+    'actorClass': 'Beacon',
+    'actorFaction': 'PREC',
+    'line':
+        'He is not calling through it. He built it to call whether he is here or not.',
+    'goal': 'Learn how Darth Noctis anchored the gate and what it answers to.',
+    'tests': [
+      'Read the frost pattern where the gate first touched the floor.',
+      'Ask Lirael which words are hers and which arrive already spoken.'
+    ],
+    'truths': [
+      'Noctis anchored the gate to the mantle’s previous wearer, whose intent still carries through it.',
+      'The kyber throat itself is amplifying a dormant anchor buried under the nave.'
+    ],
+    'faction': 'Sith Collective',
+    'stages': [
+      'The frost gate gains its second arch.',
+      'The mantle turns toward the kyber throat.',
+      'The held note resolves into a name not yet spoken.'
+    ],
+    'fallback':
+        'The kyber throat keeps an echo of the anchor’s first sounding.',
+    'reward': 'A route beneath the nave that the gate cannot see.',
+    'actions': [
+      '🔎 Trace the frost arch before it completes.|The pattern may record the observer as part of the anchor.',
+      '💬 Ask Lirael to repeat only the words she chose herself.|The other voice may answer in her place.',
+      '🛡️ Put the nave pillars between Lirael and the mantle.|The gate may shift its center toward you.',
+      '🤝 Offer the Collective a witnessed withdrawal in exchange for the anchor rite.|Noctis may accept on terms you have not heard.',
+      '⚡ Shatter the frost arch at its keystone point.|A broken A-rank gate may discharge through the kyber.',
+      '👁️ Let the manifestation finish and watch what it reaches for.|What answers may arrive before you can withdraw.'
+    ]
+  },
+  'cantina': {
+    'title': 'The reserved booth',
+    'locations': [
+      'Mos Eisley · Cantina booth',
+      'Tatooine · Docking bay 94'
+    ],
+    'details': [
+      'A booth drink sweats beside a seat no one will take.',
+      'Cartel enforcer knuckles rest on the table, still warm.',
+      'Docking bay dust tracks across the cantina floor in two sizes.'
+    ],
+    'beat':
+        'The booth is reserved under a name buried last season. Cad Bane and Hondo Ohnaka have both come to collect the same debt from it.',
+    'object': 'the cartel enforcer knuckles',
+    'actor': 'Salla Venn',
+    'actorClass': 'Investigator',
+    'actorFaction': 'NONE',
+    'line':
+        'Two hunters, one booth, no debtor. Someone is selling the same chair twice, and I intend to know who.',
+    'goal': 'Learn who sold the same cartel debt to two collectors.',
+    'tests': [
+      'Compare the dust tracks against the docking bay 94 ramp.',
+      'Ask Nira Sol who left the booth before the drink was poured.'
+    ],
+    'truths': [
+      'A cartel clerk doubled the debt to skim the second payment.',
+      'Hondo staged the second claim to draw Bane away from a real cargo.'
+    ],
+    'faction': 'Hutt Cartel',
+    'stages': [
+      'Bane takes the seat facing the door.',
+      'Hondo’s crew drifts toward docking bay 94.',
+      'The cantina band stops mid-song.'
+    ],
+    'fallback':
+        'Nira Sol saw the clerk who reserved the booth and will name the hour.',
+    'reward': 'An introduction through Salla Venn to the cartel’s debt ledger.',
+    'actions': [
+      '🔎 Study the knuckles for fresh scoring before they are claimed.|Touching cartel property draws every eye in the booth row.',
+      '💬 Ask Salla who profits if the collectors fight.|She will price the answer in future favors.',
+      '🛡️ Move Nira Sol and the nearby patrons clear of the booth.|Bane will note who cleared his line of fire.',
+      '🪙 Offer to buy out the smaller claim in exchange for its contract copy.|Check available credits before the cartel hears the offer.',
+      '⚡ Name the doubled debt aloud to the whole cantina.|Both collectors may decide you are the debtor.',
+      '👁️ Let the collectors settle it and watch who leaves for the docking bay.|The real cargo may lift while you watch.'
+    ]
+  },
+  'desk': {
+    'title': 'Collected before it was filed',
+    'locations': ['Nar Shaddaa · Faction desk row', 'Nar Shaddaa · Vertical city lift'],
+    'details': [
+      'Stamp pads dry in rows beneath a flickering sign.',
+      'Lift cables hum through the floor plates.',
+      'Every clerk keeps one hand near a drawer.'
+    ],
+    'beat':
+        'A quartermaster files a fresh requisition, but the syndicate master ledger already marks it collected under Vex Renn’s seal.',
+    'object': 'the collected requisition chit',
+    'actor': 'Vex Renn',
+    'actorClass': 'Broker',
+    'actorFaction': 'CRIM',
+    'line': 'I sell information, not signatures. Someone is borrowing mine.',
+    'goal': 'Find who collected the requisition before it existed.',
+    'tests': [
+      'Compare the ledger entry against the lift manifest.',
+      'Ask Sylara “Silk” Veyne who fences unclaimed syndicate stores.'
+    ],
+    'truths': [
+      'A clerk backdated the entry to cover goods already stolen from the desk.',
+      'The Crimson Syndicate issued the claim early to test which broker would notice.'
+    ],
+    'faction': 'Crimson Syndicate',
+    'stages': [
+      'A runner removes the duplicate chit from the tray.',
+      'The lift stops answering calls from the desk row.',
+      'Sylara closes her stall and takes the ledger page with her.'
+    ],
+    'fallback': 'The chit’s carbon copy carries a lift number pressed into its edge.',
+    'reward': 'An introduction to a broker who can open faction desks without a seal.',
+    'actions': [
+      '🔎 Read the ledger entry before the page turns.|The clerk may mark your interest.',
+      '💬 Ask Vex Renn whose seal his buyers trust most.|He will want a name in return.',
+      '🛡️ Keep the quartermaster in sight until the shift changes.|The desk row dislikes witnesses.',
+      '🪙 Offer to buy the disputed claim outright.|Ownership may make you the target.',
+      '⚡ Challenge the collection stamp at the desk.|Both clerks could deny the record exists.',
+      '👁️ Ride the lift and watch who avoids the desk floor.|The goods may move while you wait.'
+    ]
+  },
+  'forge': {
+    'title': 'The helm remembers its maker',
+    'locations': ['Mandalore · Sundari forge row', 'Mandalore · Clan landing field'],
+    'details': [
+      'Hammers fall in uneven rhythm along the row.',
+      'Heat shimmers above cooling beskar plates.',
+      'Clan banners hang still in the forge draft.'
+    ],
+    'beat':
+        'A beskar war helm arrives for repair bearing Tor Vizsla’s clan mark, yet its inner lining carries Duchess Satine Kryze’s household seal.',
+    'object': 'the beskar war helm',
+    'actor': 'Tor Vizsla',
+    'actorClass': 'Clan Warrior',
+    'actorFaction': 'MAND',
+    'line': 'Beskar does not lie. Men do, when they claim what they did not earn.',
+    'goal': 'Learn whose hands the helm passed through before it reached the forge.',
+    'tests': [
+      'Trace the forge marks beneath the clan sigil.',
+      'Ask Bo-Katan Kryze which landing crew delivered the helm.'
+    ],
+    'truths': [
+      'The helm was taken from a fallen warrior and quietly returned through Satine’s household.',
+      'A smith added both marks to raise the price of a disputed inheritance.'
+    ],
+    'faction': 'Mandalorian Clans',
+    'stages': [
+      'A clan runner asks for the helm by name.',
+      'The forge master covers the workbench.',
+      'Two banners are raised over the landing field.'
+    ],
+    'fallback': 'A repair rivet matches metal used only in Sundari household armor.',
+    'reward': 'A clan escort through the landing field and a hearing before the forge masters.',
+    'actions': [
+      '🔎 Study the marks inside the helm’s lining.|Handling clan beskar draws attention.',
+      '💬 Ask Tor Vizsla what proof of provenance he accepts.|A wrong question becomes an insult.',
+      '🛡️ Stand with the smith until both claimants arrive.|Either clan may read it as allegiance.',
+      '🤝 Offer to carry the helm to a neutral forge master.|Custody makes you part of the dispute.',
+      '⚡ Name both seals aloud before the forge row.|Honor may answer faster than evidence.',
+      '👁️ Watch who follows the helm toward the landing field.|The claimant may act before you return.'
+    ]
+  },
+  'temple': {
+    'title': 'The guard who never reported',
+    'locations': ['Coruscant · Jedi Temple steps', 'Coruscant · Senate transit hall'],
+    'details': [
+      'Morning traffic moves below the Temple steps.',
+      'A guard’s shadow crosses the stone at intervals.',
+      'Transit announcements echo through the hall.'
+    ],
+    'beat':
+        'The Temple guard rotation lists a Jedi for dawn duty, but the temple guard pike assigned to that post has not left its rack in three days.',
+    'object': 'the untouched temple guard pike',
+    'actor': 'Mace Windu',
+    'actorClass': 'Jedi Guardian',
+    'actorFaction': 'JEDI',
+    'line': 'A name on a roster is not a presence. Find where the record breaks.',
+    'goal': 'Discover why the rotation names a Jedi who never reported.',
+    'tests': [
+      'Compare the roster seal with the transit hall arrival log.',
+      'Ask Obi-Wan Kenobi when the named Jedi last entered the Temple.'
+    ],
+    'truths': [
+      'The Jedi was recalled in secret and the roster was never corrected.',
+      'Someone inserted the name to leave the post empty at a chosen hour.'
+    ],
+    'faction': 'Jedi Order',
+    'stages': [
+      'The dawn guard changes without the named Jedi.',
+      'A transit clerk seals the arrival log.',
+      'The pike rack is moved behind a closed door.'
+    ],
+    'fallback': 'Dust on the pike grip preserves the outline of a gloved hand.',
+    'reward': 'Permission to consult the Temple duty archive with an escort.',
+    'actions': [
+      '🔎 Examine the pike rack and roster together.|Temple guards will note your scrutiny.',
+      '💬 Ask Obi-Wan Kenobi who last saw the named Jedi.|The answer may be guarded.',
+      '🛡️ Remain at the unfilled post until the next rotation.|You may be mistaken for part of the watch.',
+      '🤝 Offer the transit clerk a discreet exchange of records.|Senate staff fear Temple inquiries.',
+      '⚡ Report the empty post to Mace Windu at once.|A formal inquiry may seal every record.',
+      '👁️ Watch the transit hall at the next dawn change.|Another name may vanish from the roster.'
+    ]
+  },
+  'clan': {
+    'title': 'A bow strung with green light',
+    'locations': ['Dathomir · Rancor rim', 'Dathomir · Ichor pool'],
+    'details': [
+      'Mist clings to the rancor tracks at the rim.',
+      'Green light moves beneath the pool’s surface.',
+      'Roots creak where no wind reaches.'
+    ],
+    'beat':
+        'Rina Boone draws an ichor war bow at the pool, and the string answers with a note Talia Kael says only Mother Talzin has ever drawn from it.',
+    'object': 'the ichor war bow',
+    'actor': 'Talia Kael',
+    'actorClass': 'Nightsister Witch',
+    'actorFaction': 'NIGH',
+    'line': 'The ichor remembers every hand. It does not choose lightly.',
+    'goal': 'Learn why the bow answered Rina Boone at the pool.',
+    'tests': [
+      'Follow the ichor thread from the bowstring to the water.',
+      'Ask Rina Boone what she felt through the Force when she drew it.'
+    ],
+    'truths': [
+      'Mother Talzin prepared the bow for a successor she has not named.',
+      'The pool’s ichor reacted to Rina’s intent, not to any clan rite.'
+    ],
+    'faction': 'Nightsisters',
+    'stages': [
+      'Sisters gather along the rancor rim.',
+      'The pool brightens around Rina’s reflection.',
+      'Mother Talzin’s attendants close the path to the water.'
+    ],
+    'fallback': 'A green strand remains caught on Rina’s glove after the string fades.',
+    'reward': 'Safe passage to the clan mother’s fire under a sister’s escort.',
+    'actions': [
+      '🔎 Watch the ichor thread as the bow is lowered.|The sisters may read observation as challenge.',
+      '💬 Ask Talia Kael what sign the clan expects.|She may test your understanding first.',
+      '🛡️ Keep Rina Boone clear of the gathering sisters.|Protection can look like favoritism.',
+      '🤝 Offer a service to the clan in exchange for an audience.|The price may bind you to the rim.',
+      '⚡ Ask Mother Talzin to judge the sign now.|A public judgment cannot be withdrawn.',
+      '👁️ Wait beside the pool until the light settles.|The bow may answer again without witnesses.'
+    ]
+  },
+  'boardroom': {
+    'title': 'Two owners, one charter',
+    'locations': ['Etti IV · Charter desk', 'Etti IV · Patent vault'],
+    'details': [
+      'Polished stone reflects the charter desk lights.',
+      'A vault door cycles open on a timed chime.',
+      'Assistants carry sealed cases in matched pairs.'
+    ],
+    'beat':
+        'Elara Vrenn presents a patent charter bearing her seal, but the vault copy names Hal Ashford as owner and both documents validate.',
+    'object': 'the duplicated patent charter',
+    'actor': 'Elara Vrenn',
+    'actorClass': 'Corporate Executive',
+    'actorFaction': 'CORP',
+    'line': 'A charter with two owners is either a merger or a theft. I did not agree to a merger.',
+    'goal': 'Determine how one patent came to carry two lawful owners.',
+    'tests': [
+      'Compare the vault seal against the charter desk registry.',
+      'Ask Hal Ashford who delivered his copy to Redrock.'
+    ],
+    'truths': [
+      'A registrar sold a second validated copy to force a hostile acquisition.',
+      'Both firms inherited the claim from a dissolved subsidiary neither disclosed.'
+    ],
+    'faction': 'Corporate Sector',
+    'stages': [
+      'The vault timer shortens its cycle.',
+      'An executive armored suit is brought to the charter desk.',
+      'Both firms file injunctions before the hour ends.'
+    ],
+    'fallback': 'The charter paper carries a vault watermark from a retired press.',
+    'reward': 'Access to the patent vault reading room under executive escort.',
+    'actions': [
+      '🔎 Compare both charters seal by seal.|Corporate security records every inspection.',
+      '💬 Ask Elara Vrenn who handled her filing.|She may turn the question into a negotiation.',
+      '🛡️ Keep the charter copies together until the registrar arrives.|Either firm may accuse you of favoring the other.',
+      '🪙 Ask what settlement both owners would accept.|A price can become an admission.',
+      '⚡ Demand the vault open both ownership files.|The disclosure may trigger the injunctions.',
+      '👁️ Watch which assistant leaves before the vault chime.|The registrar may vanish into the crowd.'
+    ]
+  },
+  'archive': {
+    'title': 'The wheel turns backward',
+    'locations': ['Lehon (Rakata Prime) · Kwa ruin steps', 'Yavin 4 · Temple archive'],
+    'details': [
+      'Salt wind moves through broken Kwa stonework.',
+      'Archive lamps burn low over sealed shelves.',
+      'Dust hangs where the air should be still.'
+    ],
+    'beat':
+        'A precursor cipher wheel recovered on Lehon turns against its gears whenever Torin Steele reads its outer ring aloud.',
+    'object': 'the precursor cipher wheel',
+    'actor': 'Solen Rell',
+    'actorClass': 'Memory Custodian',
+    'actorFaction': 'PREC',
+    'line': 'We remember the hand that locked it. We do not remember agreeing to open it.',
+    'goal': 'Learn what the cipher wheel is keeping closed.',
+    'tests': [
+      'Match the wheel’s outer ring against the Yavin 4 archive rubbings.',
+      'Ask Torin Steele which symbols changed after the first reading.'
+    ],
+    'truths': [
+      'The wheel is a lock that tests intent through the Force before revealing its pattern.',
+      'Solen Rell’s many memories include a warning the Arcanum mistook for a key.'
+    ],
+    'faction': 'The Arcanum',
+    'stages': [
+      'A second ring unlocks without being touched.',
+      'Archive shelves seal row by row.',
+      'Solen Rell begins answering in overlapping voices.'
+    ],
+    'fallback': 'A rubbing shows one symbol reversed from every archive copy.',
+    'reward': 'A guided route into the sealed archive stacks with Torin Steele.',
+    'actions': [
+      '🔎 Study the wheel without turning it.|The rings may respond to attention alone.',
+      '💬 Ask Solen Rell who locked the cipher.|Many answers may arrive at once.',
+      '🛡️ Keep the wheel covered while the shelves seal.|The Arcanum may demand custody.',
+      '🤝 Offer Torin Steele the Lehon rubbing for archive access.|The exchange may expose your source.',
+      '⚡ Read the outer ring aloud in reverse.|Whatever listens may answer.',
+      '👁️ Wait for the wheel to turn on its own.|The archive may close around the delay.'
+    ]
+  },
+  'front': {
+    'title': 'The name still standing',
+    'locations': [
+      'Outer Rim Fronts · Field hospital',
+      'Outer Rim Fronts · Supply trench'
+    ],
+    'details': [
+      'Bacta vapour hangs over the cots in a low, sweet haze.',
+      'A clone trooper cuirass leans by the door, its tally marks freshly painted.',
+      'The casualty board ticks as names are added in amber.'
+    ],
+    'beat':
+        'The casualty list updates with a trooper’s number, time, and cause of death. The trooper named is standing in the room, helmet under one arm, reading it over the medic’s shoulder.',
+    'object': 'the casualty list',
+    'actor': 'Captain Rex',
+    'actorClass': 'Military Officer',
+    'actorFaction': 'REPU',
+    'line': 'Nobody tells him yet. First we find out who wrote him dead.',
+    'goal': 'Trace the entry before the list reaches the supply trench.',
+    'tests': [
+      'Compare the entry’s timestamp with the trooper’s duty log.',
+      'Check whether the cuirass tally marks match the recorded unit.'
+    ],
+    'truths': [
+      'A records droid merged two troopers who share a number fragment.',
+      'Someone is clearing the trooper’s identity for another use.'
+    ],
+    'faction': 'Galactic Republic',
+    'stages': [
+      'Ahsoka Tano asks for the board to be frozen.',
+      'The trench runner arrives to collect the list.',
+      'Command seals the hospital records.'
+    ],
+    'fallback':
+        'The order of names added around the false entry can still be reconstructed.',
+    'reward': 'An introduction to the trench quartermaster who signs the lists.',
+    'actions': [
+      '🔎 Read the entries added before and after the false one.|The board may update while it is watched.',
+      '💬 Ask the trooper where he was at the recorded time.|He may learn what the list says.',
+      '🛡️ Keep the trooper inside the hospital until it is settled.|His absence from the trench will be noticed.',
+      '🤝 Offer the medic help sorting the board for a look at its source feed.|The feed may be restricted for a reason.',
+      '⚡ Strike the entry from the board before the runner arrives.|Deleting it may erase the only proof.',
+      '👁️ Watch who checks the board next.|The list may travel faster than the watch.'
+    ]
+  },
+  'foundry': {
+    'title': 'The extra staff',
+    'locations': [
+      'Geonosis · Droid foundry floor',
+      'Raxus Prime · Scrap exchange'
+    ],
+    'details': [
+      'The foundry floor rings with cooling metal and conveyor clatter.',
+      'A MagnaGuard electrostaff rests in a scrap lot, its tips still warm.',
+      'Dust from the exchange hangs in the light like ground rust.'
+    ],
+    'beat':
+        'The foundry line produces one electrostaff beyond its order count, stamped with a trophy mark no Geonosian die should carry. An identical staff is already tagged for sale on Raxus Prime.',
+    'object': 'the uncounted electrostaff',
+    'actor': 'Jace Briggs',
+    'actorClass': 'Auditor',
+    'actorFaction': 'CORP',
+    'line': 'Grievous collects trophies. He does not usually let the foundry mint them.',
+    'goal': 'Learn which staff came first without drawing the General’s attention.',
+    'tests': [
+      'Compare the trophy marks under magnification.',
+      'Pull the foundry count for the shift the staff appeared.'
+    ],
+    'truths': [
+      'A corporate buyer ordered a replica good enough to fool a collector.',
+      'The foundry template was altered to divert weapons to the scrap market.'
+    ],
+    'faction': 'Separatist Alliance',
+    'stages': [
+      'The exchange lot is moved to a private viewing.',
+      'A MagnaGuard patrol sweeps the foundry floor.',
+      'General Grievous claims both staffs as his property.'
+    ],
+    'fallback':
+        'The scrap tag’s lot number can still be traced through the exchange ledger.',
+    'reward': 'A route into the exchange’s private viewing floor.',
+    'actions': [
+      '🔎 Examine the trophy mark for tool wear.|Handling the staff may trip its lot alarm.',
+      '💬 Ask the lot keeper who consigned the staff.|Questions raise the price of answers.',
+      '🛡️ Stand between the staff and the viewing crowd.|A collector’s guard may take offence.',
+      '🪙 Bid a deposit for an hour alone with the lot.|The deposit marks the bidder in the ledger.',
+      '⚡ Trigger the staff’s charge cycle to test its cells.|A live weapon draws every eye on the floor.',
+      '👁️ Watch the foundry line for a second extra unit.|The shift may end before it repeats.'
+    ]
+  },
+  'ice': {
+    'title': 'What he carried through',
+    'locations': ['Hoth · Perimeter trench', 'Hoth · Ice shelf relay'],
+    'details': [
+      'Wind drives ice crystals sideways through the trench lights.',
+      'Gate anchor spikes stand in a row, frost feathering their heads.',
+      'The relay mast hums a note that changes with the cold.'
+    ],
+    'beat':
+        'Vorn Frost returns from the ice shelf speaking in two tones at once, one his own and one a breath behind. The spikes he carried through the gate are warm, and the frost on them forms patterns like writing.',
+    'object': 'the warm anchor spikes',
+    'actor': 'Reid East',
+    'actorClass': 'Expedition Vanguard',
+    'actorFaction': 'RUNR',
+    'line': 'It is not who he serves. Ask what he brought back with him.',
+    'goal': 'Separate Vorn from whatever crossed with him before the relay hears it.',
+    'tests': [
+      'Compare the frost patterns with the gate’s last opening record.',
+      'Ask Vorn to name everything he carried, in order.'
+    ],
+    'truths': [
+      'Gate exposure clung to the spikes and is using his voice to anchor itself.',
+      'Vorn picked up a second passenger by choice and is hiding the bargain.'
+    ],
+    'faction': 'Gate Runners',
+    'stages': [
+      'The second tone begins finishing Vorn’s sentences.',
+      'The relay starts repeating his words to the trench.',
+      'The guild orders the spikes buried and Vorn held.'
+    ],
+    'fallback':
+        'The order he carried the spikes in can still be checked against the trench log.',
+    'reward': 'A guild introduction to the ice shelf relay keeper.',
+    'actions': [
+      '🔎 Study the frost patterns before they melt.|Close study means standing within earshot.',
+      '💬 Ask Vorn what he carried through, item by item.|The other tone may answer first.',
+      '🛡️ Move Vorn away from the relay and the trench line.|He may not agree to be moved.',
+      '🤝 Offer Reid East a share of the salvage for his account of the crossing.|Guild salvage has its own claimants.',
+      '⚡ Drive a clean spike into the ice to break the pattern.|A fresh anchor may give it a better hold.',
+      '👁️ Listen for which tone speaks first.|Waiting lets the relay keep repeating him.'
+    ]
+  },
+  'jungle': {
+    'title': 'The signal in the spores',
+    'locations': [
+      'Felucia · Fungus field',
+      'Felucia · Republic landing scar'
+    ],
+    'details': [
+      'Spore motes drift through shafts of green light.',
+      'A vault stalker carbine lies oiled and ready beside a cold camp.',
+      'The fungus caps pulse faintly, all in the same slow rhythm.'
+    ],
+    'beat':
+        'A distress signal repeats from the fungus field in a pattern too regular for a failing transmitter. Half the patrol hears words in it; the other half hears only sporesong.',
+    'object': 'the repeating signal',
+    'actor': 'Kara Nash',
+    'actorClass': 'Tracker',
+    'actorFaction': 'HUNT',
+    'line': 'Laric pays for certainty. Out here, certainty gets people killed.',
+    'goal': 'Prove whether the signal is real before Black Sun moves on it.',
+    'tests': [
+      'Record the signal from two points and compare the delay.',
+      'Check the carbine’s owner against the landing scar manifest.'
+    ],
+    'truths': [
+      'Spore exposure is shaping random static into a voice each listener expects.',
+      'A real transmitter is buried in the field, timed to the fungus pulse.'
+    ],
+    'faction': 'Black Sun',
+    'stages': [
+      'Laric the Black sends scouts toward the signal.',
+      'The spore drift thickens over the landing scar.',
+      'Black Sun claims the field and clears it by force.'
+    ],
+    'fallback':
+        'The carbine’s camp can still be searched for a transmitter log.',
+    'reward': 'A scout’s route through the fungus field that avoids the drift.',
+    'actions': [
+      '🔎 Triangulate the signal from the scar’s edge.|Standing still invites the spores in.',
+      '💬 Ask Kara Nash what words she hears in it.|Her answer may shape what others hear.',
+      '🛡️ Mask the patrol and pull them upwind.|Masks mark the patrol as afraid of the field.',
+      '🪙 Offer Laric the recording before he commits his scouts.|He may take the recording and move anyway.',
+      '⚡ Fire a ranging shot over the signal’s source.|The shot may answer something that was listening.',
+      '👁️ Wait through one full spore pulse and listen again.|The signal may be timed to the waiting.'
+    ]
+  },
+  'station': {
+    'title': 'The remembered route',
+    'locations': [
+      'Centerpoint Station · Docking spine',
+      'Centerpoint Station · Gravity gallery'
+    ],
+    'details': [
+      'The docking spine groans as clamps cycle with no ship present.',
+      'In the gravity gallery, loose tools drift toward one wall.',
+      'A sector authority master key turns in its lock by itself, slowly.'
+    ],
+    'beat':
+        'Centerpoint Station begins aligning its docking spine for an arrival that is not on any schedule. The gravity gallery tilts along a route older than the Corporate Sector’s charts, as if the construct remembers a course.',
+    'object': 'the turning master key',
+    'actor': 'Sandra Lewis',
+    'actorClass': 'Mechanic',
+    'actorFaction': 'VAGA',
+    'line': 'I maintain this station. I did not teach it that route.',
+    'goal': 'Learn where the station thinks it is going before it commits.',
+    'tests': [
+      'Compare the alignment with the oldest route charts on file.',
+      'Ask Vira Cross what her instruments recorded at the first tilt.'
+    ],
+    'truths': [
+      'Celestial systems are completing a course laid down before the station was found.',
+      'A researcher fed the construct a route and is letting it take the blame.'
+    ],
+    'faction': 'Corporate Sector',
+    'stages': [
+      'The spine clears a berth no ship has claimed.',
+      'Sector authority locks the gravity gallery.',
+      'The station begins drawing power for a full alignment.'
+    ],
+    'fallback':
+        'The master key’s turning pattern can still be timed against the tilt.',
+    'reward': 'Access to the gallery’s restricted observation deck.',
+    'actions': [
+      '🔎 Watch the key and time its turns against the tilt.|The gallery floor may not stay level.',
+      '💬 Ask Sandra Lewis what the station has done before.|Her answer may be logged by sector authority.',
+      '🛡️ Clear the docking spine before the clamps cycle again.|An empty spine may invite the arrival.',
+      '🤝 Offer Vira Cross the alignment data for her readings.|Her readings may be company property.',
+      '⚡ Pull the master key mid-turn to break the sequence.|The station may treat it as an instruction.',
+      '👁️ Let the alignment finish one full cycle and record it.|A finished cycle may be hard to undo.'
+    ]
+  },
+  'shrine': {
+    'title': 'The sound before meaning',
+    'locations': [
+      'Ahch-To · First Temple steps',
+      'Ahch-To · Caretaker village'
+    ],
+    'details': [
+      'Sea wind carries the smell of salt and wet stone up the steps.',
+      'A lastsignal tuning crown rests on a cloth, its bands humming faintly.',
+      'Caretakers sweep the village lane and pointedly do not look up.'
+    ],
+    'beat':
+        'At the First Temple steps, a vision arrives as sound before meaning: a tone like a struck bell, then a texture of rain on cloth. Only afterward does it begin to resemble a warning.',
+    'object': 'the tuning crown',
+    'actor': 'Zara Ven',
+    'actorClass': 'Beacon',
+    'actorFaction': 'PREC',
+    'line': 'First it is a bell under water. Then it is rain. The meaning comes last, if it comes.',
+    'goal': 'Hold the vision in its raw form long enough to read it truly.',
+    'tests': [
+      'Ask Zara Ven to describe the sound again without interpreting it.',
+      'Compare Lyra Jett’s notes with the caretakers’ account of the hour.'
+    ],
+    'truths': [
+      'The Force nexus is replaying an old moment, and the crown is tuning it in.',
+      'Someone below the steps is shaping the vision toward a chosen meaning.'
+    ],
+    'faction': 'Precursor Remnant',
+    'stages': [
+      'The tone returns, closer to words.',
+      'The caretakers close the village lane to visitors.',
+      'The crown’s bands lock into a single sustained note.'
+    ],
+    'fallback':
+        'The order of sounds can still be written down before meaning overwrites it.',
+    'reward': 'An introduction to the caretaker who keeps the temple path.',
+    'actions': [
+      '🔎 Note the sounds in sequence before naming them.|Writing may fix a meaning too early.',
+      '💬 Ask Zara Ven what the vision felt like, not what it said.|Her description may pull others into it.',
+      '🛡️ Keep the crown covered and the steps clear.|The caretakers may read it as disrespect.',
+      '🤝 Offer Lyra Jett a copy of the sequence for her records.|Records have a way of travelling.',
+      '⚡ Touch the crown to sharpen the tone.|A sharper tone may cut both ways.',
+      '👁️ Sit with the sound until it fades on its own.|Fading may take the warning with it.'
+    ]
   }
 };

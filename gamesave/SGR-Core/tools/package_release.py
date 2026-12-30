@@ -7,9 +7,9 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from update_game import VERSION, MANIFEST, digest, release, require
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_FILES = {"analysis_options.yaml","AGENTS.md","README.md","UPDATE-GAME.md","pubspec.yaml","pubspec.lock",
+ROOT_FILES = {"ROADMAP.md","PULL_REQUEST_TEMPLATE.md","analysis_options.yaml","AGENTS.md","README.md","UPDATE-GAME.md","pubspec.yaml","pubspec.lock",
               ".metadata",".gitignore","SGR-Gate-Dispatch.html"}
-DIRS = {".agents","android","windows","tools","test","lib","assets","examples","docs",".github"}
+DIRS = {"skills",".agents","android","windows","tools","test","lib","assets","examples","docs",".github"}
 
 
 def bump(previous, kind):
@@ -19,6 +19,8 @@ def bump(previous, kind):
 
 
 def build(out):
+    from roadmap import check
+    check()
     from asset_skills import audit,sha
     index=audit(ROOT/'assets/workshop')
     from skill_index import verify
@@ -59,7 +61,7 @@ if __name__=="__main__":
     if args.next:
         print(bump(VERSION,args.next))
     else:
-        out=args.output or Path(f"SGR-{VERSION}.zip")
+        out=args.output or Path(f"SGR-core-internal-{VERSION}.zip")
         build(out)
         print(out)
 

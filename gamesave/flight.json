@@ -1,0 +1,21 @@
+{
+  "careers": {},
+  "log": [],
+  "owner": "rick_skywalker",
+  "schema": 1,
+  "ship": {
+    "berth": null,
+    "crew": {},
+    "drive": 4,
+    "fuel": 100,
+    "hull": 100,
+    "name": "Modified light freighter",
+    "pending": null,
+    "upgrades": {
+      "drive": 0,
+      "plating": 0,
+      "shields": 0,
+      "tank": 0
+    }
+  }
+}
