@@ -1581,6 +1581,35 @@ def check(root):
         if 'requiresResolution' not in policy.get('folder_delta', ''):
             rep.error('diet.policy', 'folder_delta',
                       'folder delta lost the requiresResolution verdict')
+        # Engine-computes rule (Nathan, 2026-12-30): the core policy
+        # must state it, brief/results must carry derived totals, and
+        # no template may ask the AI for a computed value.
+        for lock in ('handled by the engine', 'Never calculate, derive '
+                     'or estimate', 'narrate around it or request '
+                     'resolution', 'never invent it'):
+            if lock not in core:
+                rep.error('diet.derived', 'core',
+                          f'core policy lost the engine-computes '
+                          f'lock {lock!r}')
+        derived = diet.get('derived_results', {})
+        carry = set(derived.get('brief_must_carry', []))
+        withheld = set(derived.get('withheld_inputs', []))
+        if len(carry) < 12 or len(withheld) < 6 or carry & withheld:
+            rep.error('diet.derived', 'derived_results',
+                      'brief must carry derived totals and withhold '
+                      'formula inputs, disjointly')
+        if 'derivedResults' not in envelope.get('keys', []):
+            rep.error('diet.derived', 'delta_envelope',
+                      'generation delta must carry derivedResults')
+        asks = derived.get('forbidden_template_asks', [])
+        templates = ' '.join([policy.get('sandbox_delta', ''),
+                              policy.get('folder_delta', ''),
+                              policy.get('generation_delta', '')]
+                             + salvage.get('choice_pad_pool', []))
+        for ask in asks:
+            if ask.lower() in templates.lower():
+                rep.error('diet.derived', 'templates',
+                          f'template asks the AI to compute: {ask!r}')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),

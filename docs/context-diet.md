@@ -26,7 +26,7 @@ Sandbox narrator call, mature campaign, typical location LOC023:
 
 | Component | Before | After |
 |---|---:|---:|
-| Policy (narrative + request) | 4,710 | 4,198 (core+sandbox+generation) |
+| Policy (narrative + request) | 4,710 | 4,594 (core+sandbox+generation, incl. engine-computes rule) |
 | Narrator cards | 1,554 | 1,554 (unchanged; #13 is Batch C) |
 | npcDirectory (196 seed rows 72,631 + routines est. 29,400) | ~102,031 | 4,969 (13 local full rows) |
 | locations (all 34) | 14,350 | 1,977 (current + public index) |
@@ -34,10 +34,10 @@ Sandbox narrator call, mature campaign, typical location LOC023:
 | generatorOptions | ~3,500 | pruned, first call only (see #3) |
 | committedHistory (cap) + previousScene duplicate | 24,000 + ~2,000 | ~7,110 (3 verbatim + 21 ledger lines) |
 | profile / localNpcs / localGates / action (est.) | ~1,800 | ~1,800 |
-| **Total** | **~160,800 chars ≈ 40,200 tok** | **~21,900 chars ≈ 5,500 tok** |
+| **Total** | **~160,800 chars ≈ 40,200 tok** | **~22,257 chars ≈ 5,564 tok** |
 
 Hub worst case LOC001 (20 residents, 13 resident factions): after
-≈26,100 chars ≈ 6,500 tok. Both beat the ~7,500 tok target. A generation
+≈26,500 chars ≈ 6,600 tok. Both beat the ~7,500 tok target. A generation
 (spawn) turn today re-sends nearly the whole context on the second call
 (~79k tok for the turn); with the delta envelope (#3) the second call is
 ~11k chars, so a spawn turn is ~8,200 tok total. Folder path policy
@@ -154,8 +154,8 @@ structured output, where available, is transport work in `Narrator`.
 
 One static core (agency, canon, knowledge limits, no-mechanics) plus a
 per-path delta: sandbox, folder, generation. Fixture `policy` carries
-the exact texts and char counts: core 1,329; sandbox 811; folder 1,147;
-generation 2,058. Sandbox first call 4,710 → 4,198 chars; the bigger win
+the exact texts and char counts: core 1,725; sandbox 811; folder 1,147;
+generation 2,058. Sandbox first call 4,710 → 4,594 chars; the bigger win
 is one maintained rule set and an identical static prefix. Ordering:
 core, path delta, narrator cards, then context JSON static-to-dynamic
 (location index, local NPCs, current location/institution, ledger,
@@ -167,6 +167,39 @@ change — today a format slip is a full-price re-call.
 
 Wiring (ChatGPT): policy constants move beside `narrativePolicy`;
 `Narrator.generate` gains the optional cache marker for Anthropic.
+
+
+## Engine computes every derivative (Nathan, 2026-12-30)
+
+> All calculations, formulas, for derivative need to be handled by the
+> engine and the AI use the results.
+
+The unified core policy now states this verbatim in operational form:
+the AI never calculates, derives or estimates a number; it uses only
+numbers and bands the brief or a result gives it; if a needed number is
+absent it narrates around it or requests resolution
+(`{"requiresResolution":true}` in the folder path), never invents it,
+and never reverse-engineers hidden inputs (foe rating, check target,
+odds, loot weights, market index, classification subscores) from a
+band. Fixture `derived_results` is the contract: `brief_must_carry`
+lists the derived totals every brief/results payload must include so
+the narrator never has to derive them (vitality/Force current+max+band,
+credits and last delta, level/XP/XP-to-next/AP, equipped effect
+totals, check outcome + margin band, damage dealt/taken + foe
+condition band, XP gained, faction tier + points away, deadline
+countdown, travel minutes/fuel/cost, price paid, loot + rarity band;
+disposition band and warrant class/bounty arrive with Batch C / the
+Aegis Accord fixture and are cross-referenced, not duplicated here).
+`withheld_inputs` lists what stays engine-side. The generation delta
+envelope gains a `derivedResults` key carrying exactly those results
+into the second call. Ledger outcome numbers are copied verbatim from
+the settling receipt, never recomputed or totalled. No prompt
+template, choice pad or policy delta may ask the AI for a computed
+value (`forbidden_template_asks`, validator-checked). The full
+formula inventory — every domain, current owner, evidence path and
+result-only contract — lives in Batch B (`docs/engine-inputs.md`,
+fixture `formula_inventory`); this batch owns the narrator-facing
+rule and the brief/results carriage.
 
 ## Acceptance checks for the wiring PR
 
@@ -181,6 +214,7 @@ Wiring (ChatGPT): policy constants move beside `narrativePolicy`;
   the player.
 - Continuity: objective persists when absent; history projection keeps
   the newest scene verbatim and drops `previousScene`.
+- Engine-computes: core policy carries the rule; brief/delta payloads carry `derived_results.brief_must_carry` and none of `withheld_inputs`; no template asks the AI for a computed value.
 - Validator and drift check stay at 0 errors, 0 waivers; Dispatch
   closure sources (`generation.dart`, `narrative_context.dart` are in
   the closure) mean a Dispatch rebuild + fingerprint refresh before
