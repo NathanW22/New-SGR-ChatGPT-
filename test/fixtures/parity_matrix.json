@@ -1,0 +1,206 @@
+{
+ "meta": {
+  "table": "parity_matrix",
+  "status": "1.17 PARITY host-matrix fixture; gaps are recorded, not fixed here",
+  "stamp": "last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30",
+  "rule": "Same decisions and mechanical outcomes on both hosts (ROADMAP 1.17). A cell is yes only where the surface ships it today; staged/spec cells name the fixture that carries the contract."
+ },
+ "surfaces": [
+  "folder_host_sgr_py",
+  "flutter_play_folder",
+  "flutter_sandbox_sqlite",
+  "gate_dispatch_html"
+ ],
+ "features": [
+  {
+   "feature": "narrator_contract_flags",
+   "folder_host_sgr_py": "spec (host-manual)",
+   "flutter_play_folder": "no: exact-key check rejects flags",
+   "flutter_sandbox_sqlite": "no: not stripped/appended",
+   "gate_dispatch_html": "no",
+   "contract": "test/fixtures/narrator_contract.json"
+  },
+  {
+   "feature": "salvage_parse",
+   "folder_host_sgr_py": "no",
+   "flutter_play_folder": "no",
+   "flutter_sandbox_sqlite": "no",
+   "gate_dispatch_html": "no",
+   "contract": "narrator_contract salvage cases"
+  },
+  {
+   "feature": "narrator_cards",
+   "folder_host_sgr_py": "yes (host context)",
+   "flutter_play_folder": "partial: folder policy, cards not in folder path",
+   "flutter_sandbox_sqlite": "yes (generation.dart)",
+   "gate_dispatch_html": "no: narrative_context.dart outside closure",
+   "contract": "docs/context-diet.md"
+  },
+  {
+   "feature": "intel_cases",
+   "folder_host_sgr_py": "yes (tools/intel.py)",
+   "flutter_play_folder": "no: assets/intel_cases.json absent from pubspec assets",
+   "flutter_sandbox_sqlite": "no: same pubspec gap",
+   "gate_dispatch_html": "no",
+   "contract": "pubspec gap flagged; bundle or port bank"
+  },
+  {
+   "feature": "gear_registry",
+   "folder_host_sgr_py": "yes",
+   "flutter_play_folder": "yes (bundled asset)",
+   "flutter_sandbox_sqlite": "yes (bundled asset)",
+   "gate_dispatch_html": "partial: gear_tables.dart in closure, GearTables.load not called, loot falls back to signatures",
+   "contract": "assets/gear_registry.json"
+  },
+  {
+   "feature": "seed_roster",
+   "folder_host_sgr_py": "yes",
+   "flutter_play_folder": "yes (bundled asset)",
+   "flutter_sandbox_sqlite": "yes (bundled asset)",
+   "gate_dispatch_html": "no: seed not embedded",
+   "contract": "assets/seed.json 211/34"
+  },
+  {
+   "feature": "menu_commands",
+   "folder_host_sgr_py": "yes (SGR.py verbs)",
+   "flutter_play_folder": "13 readCommands, /menu lists 8",
+   "flutter_sandbox_sqlite": "partial",
+   "gate_dispatch_html": "no",
+   "contract": "polish_pack qol_display"
+  },
+  {
+   "feature": "save_records",
+   "folder_host_sgr_py": "10 RECORDS + 6 ledgers, checksummed snapshot",
+   "flutter_play_folder": "same folder snapshot",
+   "flutter_sandbox_sqlite": "own SQLite timeline, no auto conversion",
+   "gate_dispatch_html": "browser storage, own timeline",
+   "contract": "docs/campaign-persistence.md"
+  },
+  {
+   "feature": "flight",
+   "folder_host_sgr_py": "yes (tools/flight.py)",
+   "flutter_play_folder": "read-only ship/crew lines",
+   "flutter_sandbox_sqlite": "partial",
+   "gate_dispatch_html": "no",
+   "contract": "INCIDENT_RESPONSES data staged, selection unwired"
+  },
+  {
+   "feature": "regions_supply",
+   "folder_host_sgr_py": "yes (tools/regions.py)",
+   "flutter_play_folder": "localSupply in narrator context",
+   "flutter_sandbox_sqlite": "no",
+   "gate_dispatch_html": "no",
+   "contract": "docs/regions.md"
+  },
+  {
+   "feature": "ambitions_journeys",
+   "folder_host_sgr_py": "yes",
+   "flutter_play_folder": "partial (spotlight in context)",
+   "flutter_sandbox_sqlite": "partial",
+   "gate_dispatch_html": "no",
+   "contract": "docs/ambitions.md (1.15)"
+  },
+  {
+   "feature": "portraits",
+   "folder_host_sgr_py": "yes",
+   "flutter_play_folder": "yes (contact book)",
+   "flutter_sandbox_sqlite": "yes",
+   "gate_dispatch_html": "partial: portrait.dart in closure",
+   "contract": "docs/portrait-continuity.md (1.16)"
+  },
+  {
+   "feature": "barks_dressing_minor_actors",
+   "folder_host_sgr_py": "staged fixture only",
+   "flutter_play_folder": "no",
+   "flutter_sandbox_sqlite": "no",
+   "gate_dispatch_html": "no",
+   "contract": "test/fixtures/state_engine.json"
+  },
+  {
+   "feature": "save_projection_preservation",
+   "folder_host_sgr_py": "unknown records dropped from projections; schema!=1 rejected",
+   "flutter_play_folder": "same whitelist",
+   "flutter_sandbox_sqlite": "n/a",
+   "gate_dispatch_html": "n/a",
+   "contract": "accept-and-preserve fixture is a 1.17/1.18 item"
+  }
+ ],
+ "measured": {
+  "pubspec_assets": [
+   "assets/seed.json",
+   "assets/gear_registry.json",
+   "assets/gate_loot_pools.json",
+   "assets/contacts/"
+  ],
+  "intel_cases_bundled": false,
+  "dispatch_closure_sources": [
+   "lib/core/civic.dart",
+   "lib/core/contact_web.dart",
+   "lib/core/corellia.dart",
+   "lib/core/factions.dart",
+   "lib/core/front.dart",
+   "lib/core/gate.dart",
+   "lib/core/gear_tables.dart",
+   "lib/core/inhabitants.dart",
+   "lib/core/life.dart",
+   "lib/core/network.dart",
+   "lib/core/npc_catalog.dart",
+   "lib/core/npc_compiler.dart",
+   "lib/core/portrait.dart",
+   "lib/core/routes.dart",
+   "lib/core/sites.dart",
+   "tools/preview/page.html",
+   "tools/preview/web.dart"
+  ],
+  "core_files_total": 39,
+  "core_files_outside_dispatch_closure": [
+   "lib/core/action_director.dart",
+   "lib/core/action_resolution.dart",
+   "lib/core/campaign_folder.dart",
+   "lib/core/campaign_play.dart",
+   "lib/core/character_mechanics.dart",
+   "lib/core/contact_book.dart",
+   "lib/core/expedition.dart",
+   "lib/core/faction_ledger.dart",
+   "lib/core/flight.dart",
+   "lib/core/gate_actions.dart",
+   "lib/core/gate_dossier.dart",
+   "lib/core/generation.dart",
+   "lib/core/narrative_context.dart",
+   "lib/core/progression.dart",
+   "lib/core/relay.dart",
+   "lib/core/release.dart",
+   "lib/core/repair.dart",
+   "lib/core/sandbox_context.dart",
+   "lib/core/scene_brief.dart",
+   "lib/core/social.dart",
+   "lib/core/spotlight.dart",
+   "lib/core/story_bank.dart",
+   "lib/core/story_focus.dart",
+   "lib/core/story_forge.dart"
+  ],
+  "read_commands": [
+   "/menu",
+   "/brief",
+   "/save",
+   "/character",
+   "/inventory",
+   "/missions",
+   "/contacts",
+   "/intel",
+   "/galaxy",
+   "/factions",
+   "/ship",
+   "/crew",
+   "/history"
+  ],
+  "menu_listed_default": 8
+ },
+ "gaps_flagged": [
+  "assets/intel_cases.json not in pubspec.yaml assets: native Play cannot load intel cases",
+  "24 of 39 lib/core files outside Dispatch closure, incl. 1.11-1.16 systems",
+  "flags[] emission absent on every surface; folder surface actively rejects it",
+  "narrator cards absent from folder path and Dispatch",
+  "Dispatch GearTables.load never called; seed/intel not embedded"
+ ]
+}

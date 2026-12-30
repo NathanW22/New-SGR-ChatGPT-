@@ -41,6 +41,35 @@ The folder route supports same-location narrative decisions. It writes the new p
 
 The linked narrator receives scene text, time, basic PC status, selected visible information, recent public events and the player action. Use a trusted endpoint. It cannot directly overwrite campaign fields. Verify narrative claims against the saved record.
 
+## What is in a save (10 RECORDS + 6 ledgers)
+
+The checksummed `campaign_state.json` snapshot (`schema: 1`, revision,
+action ledger, sha256) is authoritative. Its `records` map carries ten
+campaign records plus six engine ledgers; the same names project to
+`<name>.json` files beside the snapshot. Projections are copies — the
+snapshot wins any disagreement.
+
+| Kind | Names |
+|---|---|
+| RECORDS (proposal-editable) | `character`, `inventory`, `npcs`, `missions`, `intelligence`, `history`, `clock_state`, `context_pack`, `gate_run`, `save_metadata` |
+| Ledgers (engine-rebuilt, not proposal-editable) | `appearance`, `world_sim`, `social`, `progression`, `factions`, `flight` |
+
+Semantics that look contradictory until stated once:
+
+- **Unknown fields inside a record are preserved** across commits, so
+  newer state survives older hosts. **Unknown records are rejected**
+  (`Unknown record`): a proposal may only replace the ten RECORDS;
+  ledger changes go through their management/decision/flight proposals.
+- **Unknown records in a snapshot are dropped from projections** (only
+  the 10+6 names project). They remain in the snapshot until a commit
+  rebuilds it — accept-and-preserve is a 1.17/1.18 parity item, recorded
+  in `test/fixtures/parity_matrix.json`.
+- **`schema != 1` is hard-rejected** by both folder hosts. There is no
+  second delta-proposal format: proposals are complete replacement
+  objects for changed records, exactly as below.
+- `campaign_previous.json` retains the prior snapshot; a checksum failure
+  means restore, never hand-edit.
+
 ## Commit from chat
 
 For a legacy folder containing ten complete campaign records and no snapshot, run `python3 tools/campaign_save.py --save PATH init` once. The checksummed `campaign_state.json` is authoritative. The JSON records outside it are projections. Preserve unknown fields. A checksum catches corruption but cannot authenticate the writer.

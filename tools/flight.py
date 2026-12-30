@@ -34,6 +34,25 @@ RESPONSES = {
     'brace':('Hold course behind the shields', 5,0,0,16),
     'wait':('Go dark and wait for a clear track',180,0,0,0),
     'scan':('Map a passage on passive sensors',45,2,0,3)}
+
+# Batch 3 data lift: incident-specific response rows (fixture shape).
+# Selection wiring is game-side: responses() still returns the six generic
+# RESPONSES until ChatGPT merges these per pending incident; costs/minutes
+# here are engine-stamped results, never narrator inputs.
+INCIDENT_RESPONSES = {
+    'Pirates': [{'id': 'pay_toll', 'label': 'Pay the painted toll', 'credits': 300, 'minutes': 15}, {'id': 'run_blockade', 'label': 'Run the blockade', 'hull_risk': 'high', 'minutes': 20}],
+    'Patrol': [{'id': 'submit_scan', 'label': 'Submit to the scan', 'minutes': 30}, {'id': 'spoof_reply', 'label': 'Answer with the duplicate transponder', 'risk': 'exposure'}],
+    'Debris': [{'id': 'thread_field', 'label': 'Thread the pod field', 'minutes': 25}, {'id': 'salvage_pod', 'label': 'Tractor one pod aboard', 'minutes': 40}],
+    'Derelict': [{'id': 'dock_suit', 'label': 'Dock in suits, airlock first', 'minutes': 60}, {'id': 'mark_report', 'label': 'Mark and report it', 'minutes': 10}],
+    'Beacon': [{'id': 'trust_first', 'label': 'Trust the first beacon', 'risk': 'mines'}, {'id': 'probe_route', 'label': 'Probe with a sensor sweep', 'minutes': 35}],
+    'Customs': [{'id': 'open_hold', 'label': 'Open the hold for inspection', 'minutes': 45}, {'id': 'bonded_papers', 'label': 'Present bonded papers', 'credits': 150}],
+    'Signal': [{'id': 'answer_old', 'label': 'Answer the eleven-year-old call', 'minutes': 20}, {'id': 'log_silent', 'label': 'Log it and stay silent', 'minutes': 5}],
+    'Storm': [{'id': 'ride_front', 'label': 'Ride the ion front', 'hull_risk': 'medium'}, {'id': 'shelter_shadow', 'label': 'Shelter in a planet shadow', 'minutes': 120}],
+    'Traffic': [{'id': 'match_convoy', 'label': 'Match convoy speed, no transponder', 'minutes': 30}, {'id': 'hail_escort', 'label': 'Hail the escort', 'risk': 'attention'}],
+    'Tug': [{'id': 'contest_claim', 'label': 'Contest tow rights on record', 'minutes': 25}, {'id': 'pay_release', 'label': 'Pay the release fee', 'credits': 400}],
+    'Quarantine': [{'id': 'hold_screen', 'label': 'Hold for screening', 'minutes': 90}, {'id': 'medical_papers', 'label': 'Present clinic papers', 'minutes': 20}],
+    'Echo': [{'id': 'change_course', 'label': 'Change course off your own echo', 'minutes': 30}, {'id': 'answer_self', 'label': 'Answer yourself, eleven seconds early', 'risk': 'unknown'}],
+}
 PENDING = 'flight-intercept'
 
 

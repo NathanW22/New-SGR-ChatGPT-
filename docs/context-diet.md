@@ -1,5 +1,9 @@
 # Context diet — Batch A (engine-dependence)
 
+> Batch 3: salvage, echo-drop and policy composition now live in the
+> single [narrator contract](narrator-contract.md). This doc remains the
+> measured-anatomy and selection record.
+
 Nathan's goal (2026-12-30): take work off the narrator AI's plate and make
 it engine-dependent, saving tokens and giving the AI headroom to craft
 immersive, engaging stories. This is Batch A of three: items #1, #3, #4,
@@ -15,7 +19,7 @@ Measured 2026-12-30 on main `99a83ada` (1.12.1+29), not the scan's 1.10
 clone. `lib/play.dart`, `lib/core/generation.dart`,
 `lib/core/campaign_play.dart` and `lib/narrator.dart` are byte-identical
 to the 1.12.0 clone; `lib/core/narrative_context.dart` changed only in
-Aegis Accord / Corellia cards. The seed grew: **196 NPCs and 34
+Aegis Accord / Corellia cards. The seed grew: **211 NPCs and 34
 locations** (scan: 165/33), 27 civic polities, 24 faction cards, 34
 location cards. So the catalogue dump is worse than scanned, not better.
 
@@ -27,13 +31,13 @@ Sandbox narrator call, mature campaign, typical location LOC023:
 |---|---:|---:|
 | Policy (narrative + request) | 4,710 | 4,594 (core+sandbox+generation, incl. engine-computes rule) |
 | Narrator cards | 1,554 | 1,554 (unchanged; #13 is Batch C) |
-| npcDirectory (196 seed rows 72,631 + routines est. 29,400) | ~102,031 | 4,969 (13 local full rows) |
-| locations (all 34) | 14,350 | 1,977 (current + public index) |
+| npcDirectory (211 seed rows 80,369 + routines est. 31,600 at 150/NPC) | ~112,019 | 5,002 (13 local full rows) |
+| locations (all 34) | 15,955 | 1,977 (current + public index) |
 | publicInstitutions (all 27, est.) | ~6,832 | ~253 (current only) |
 | generatorOptions | ~3,500 | pruned, first call only (see #3) |
 | committedHistory (cap) + previousScene duplicate | 24,000 + ~2,000 | ~7,110 (3 verbatim + 21 ledger lines) |
 | profile / localNpcs / localGates / action (est.) | ~1,800 | ~1,800 |
-| **Total** | **~160,800 chars ≈ 40,200 tok** | **~22,257 chars ≈ 5,564 tok** |
+| **Total** | **~172,370 chars ≈ 43,100.0 tok** | **~22,290 chars ≈ 5,572 tok** |
 
 Hub worst case LOC001 (20 residents, 13 resident factions): after
 ≈26,500 chars ≈ 6,600 tok. Both beat the ~7,500 tok target. A generation
@@ -67,7 +71,7 @@ recomputed from seed by the validator):
 - Remote seed NPCs are **omitted**, not stubbed. Travel is mechanically
   blocked and continuity stamps the location, so a remote NPC cannot
   enter the scene; duplicate-name protection already lives engine-side
-  in `GenerationBatch.compile` (`knownNames`). Stubs for all 196 would
+  in `GenerationBatch.compile` (`knownNames`). Stubs for all 211 would
   still cost ~14,100 chars (~3,500 tok) as objects, ~8k as tuples, for
   no scene function. **Nathan decision:** omitted (recommended, hits
   target) vs tuple stubs (+~2,000 tok/call, AI can name-drop remote

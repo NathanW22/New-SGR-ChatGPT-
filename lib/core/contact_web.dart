@@ -22,20 +22,79 @@ class ContactWeb {
     };
   }
 
+  // Batch 3 pool lift: circles 4-5 -> 8 classes (fixture rows;
+  // origins stay single-string until the game side widens the type).
   static const pools = <String, List<String>>{
     'Freight': [
       'Pilot',
       'Freighter Captain',
       'Dockworker',
       'Courier',
-      'Mechanic'
+      'Mechanic',
+      'Convoy Captain',
+      'Transport Specialist',
+      'Shipyard Mechanic',
     ],
-    'Workshop': ['Engineer', 'Technician', 'Merchant', 'Mechanic'],
-    'Intelligence': ['Investigator', 'Translator', 'Courier', 'Journalist'],
-    'Archives': ['Researcher', 'Teacher', 'Translator', 'Journalist'],
-    'Clinic': ['Physician', 'Researcher', 'Technician', 'Courier'],
-    'Trade': ['Merchant', 'Shopkeeper', 'Freighter Captain', 'Investigator'],
-    'Home': ['Teacher', 'Chef', 'Artist', 'Musician', 'Shopkeeper'],
+    'Workshop': [
+      'Engineer',
+      'Technician',
+      'Merchant',
+      'Mechanic',
+      'Droid Engineer',
+      'Smith',
+      'Containment Engineer',
+      'Architect',
+    ],
+    'Intelligence': [
+      'Investigator',
+      'Translator',
+      'Courier',
+      'Journalist',
+      'Intelligence Agent',
+      'Broker',
+      'Cipher Technician',
+      'Security Analyst',
+    ],
+    'Archives': [
+      'Researcher',
+      'Teacher',
+      'Translator',
+      'Journalist',
+      'Archivist',
+      'Librarian',
+      'Archaeologist',
+      'Linguist',
+    ],
+    'Clinic': [
+      'Physician',
+      'Researcher',
+      'Technician',
+      'Courier',
+      'Medic',
+      'Healer',
+      'Herbalist',
+      'Combat Medic',
+    ],
+    'Trade': [
+      'Merchant',
+      'Shopkeeper',
+      'Freighter Captain',
+      'Investigator',
+      'Bonded Merchant',
+      'Factor',
+      'Accountant',
+      'Escrow Broker',
+    ],
+    'Home': [
+      'Teacher',
+      'Chef',
+      'Artist',
+      'Musician',
+      'Shopkeeper',
+      'Farmer',
+      'Accountant',
+      'Surveyor',
+    ],
   };
   static const motifs = {
     'Freight': 'freight|port|dock|ship|pilot|cargo|courier|transport',

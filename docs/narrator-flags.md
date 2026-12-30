@@ -1,5 +1,10 @@
 # Narrator flags · spec + fixture + validator (no engine wiring yet)
 
+> Batch 3: the emission contract now lives in the single
+> [narrator contract](narrator-contract.md) (`flags[]` accepted on every
+> surface, max 2/turn, malformed drops individually). This doc remains
+> the storage/export/triage record.
+
 Nathan, 2026-12-30: "If the ai doesn't agree with something it can make a
 flag, which would be stored somewhere that would eventually make it to
 GitHub to be investigated by an ai during development updates."

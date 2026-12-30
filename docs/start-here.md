@@ -2,6 +2,27 @@
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
 
+## Which route am I on?
+
+- **Resuming** (you have a campaign ZIP or `gamesave/` folder): extract to a
+  fresh directory, run `python3 -B SGR.py verify` then
+  `python3 -B SGR.py resume` from the extracted root, and continue at the
+  saved decision. Never silently start a new game over a save.
+- **Fresh start** (no campaign yet): there is no campaign to resume, so do
+  not invent one from chat history. Start from the complete game ZIP (or a
+  release extraction), create the character through the game's opening
+  flow, and let the first commit create the `gamesave/` snapshot; from
+  then on the resume route above applies. For an isolated practice run,
+  `python3 tools/demo_campaign.py /new/path/gamesave` creates a demo save
+  in a new destination — it is not your campaign and must never replace
+  one.
+- **`SGR.py` truth:** `SGR.py` exists only inside the portable game ZIP
+  (it is `tools/chat_entry.py` packaged at the ZIP root by
+  `tools/portable.py`). In a source checkout there is no `SGR.py`; use the
+  `tools/*.py` commands directly (see
+  [campaign persistence](gamesave/SGR-Core/docs/campaign-persistence.md)).
+  Docs that invoke `SGR.py` assume the extracted ZIP root.
+
 ## Living portraits
 
 Consult [portrait continuity](gamesave/SGR-Core/docs/portrait-continuity.md) for equipment, visible injury, recovery or disguise changes. Run `python3 -B SGR.py portrait` for the player or add the known subject ID. Reuse verified art and keep pending requests private. On development updates follow [main verification](gamesave/SGR-Core/docs/merge-policy.md).
