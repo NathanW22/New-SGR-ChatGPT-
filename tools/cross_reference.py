@@ -1446,6 +1446,163 @@ def check(root):
                               f'wing staff {member} is not a seed '
                               f'NPC')
 
+
+    # --- Batch C2 polish pack fixture (presence-aware) -------------------
+    # Tier-3 fills in owning-table shape plus validator pack 2 joins
+    # (docs/polish-pack.md). Pool widenings shift seeded draws and land
+    # with a version bump; here they are checked, not wired.
+    polish_src = _read(root, 'test/fixtures/polish_pack.json')
+    if not polish_src:
+        rep.skipped.append('polish pack fixture')
+    else:
+        polish, dupes = _json_no_dupes(polish_src)
+        for key in dupes:
+            rep.error('polish.json', key, f'duplicate key {key} in polish fixture')
+        # Commerce STOCK join: every stocked name must resolve to gear,
+        # catalog or signature rows (supplier lookup crash guard).
+        factions_src = _read(root, 'tools/factions.py')
+        stock = _py_literal(factions_src, 'STOCK') if factions_src else None
+        if stock:
+            known = set(item_names) | set(base_gear)
+            for name in stock:
+                if name not in known and 'Repair kit' not in name and \
+                        'Secure communicator' not in name:
+                    rep.error('polish.commerce_stock', name,
+                              f'STOCK item {name} joins no gear table')
+        # Life pools keep existing strings, widen materially.
+        life = polish.get('life', {})
+        goal_texts = [g['text'] for g in life.get('daily_goals', [])]
+        for existing_goal in ('Check on an overdue contact',
+                              'Secure supplies for the next shift',
+                              'Pay back an old favor'):
+            if existing_goal not in goal_texts:
+                rep.error('polish.life_pools', existing_goal,
+                          'life goals dropped an existing string')
+        if len(goal_texts) < 18 or len(set(goal_texts)) != len(goal_texts):
+            rep.error('polish.life_pools', 'goals', 'life goal pool thin/duplicated')
+        if len(life.get('aspirations', [])) < 12:
+            rep.error('polish.life_pools', 'aspirations', 'aspiration pool thin')
+        # Gate palettes join sites; hazard shape name|tell|counter.
+        for row in polish.get('gate_palettes', []):
+            if row['loc_id'] not in site_keys:
+                rep.error('polish.gate_palettes', row['loc_id'],
+                          f"{row['loc_id']} palette addition has no gate site")
+            if len(row['add_hazard'].split('|')) != 3:
+                rep.error('polish.gate_palettes', row['loc_id'],
+                          'added hazard lacks name|tell|counter shape')
+            if row['foes_before'] >= 3 and row['hazards_before'] >= 3:
+                rep.error('polish.gate_palettes', row['loc_id'],
+                          'palette addition targets a non-thin site')
+        # Contact circles: pools/origins widened, nothing dropped.
+        for circle, row in polish.get('contact_circles', {}).items():
+            if len(row['pool']) < 8 or len(row['origins']) < 3:
+                rep.error('polish.contact_circles', circle,
+                          f'{circle} circle still thin')
+            if len(set(row['pool'])) != len(row['pool']):
+                rep.error('polish.contact_circles', circle,
+                          f'{circle} pool has duplicates')
+        # Crate themes: slot/effect vocabulary, unique names.
+        crate_names = []
+        for theme in polish.get('crate_themes', []):
+            if len(theme['items']) != 5:
+                rep.error('polish.crate_themes', theme['theme'],
+                          'crate theme must carry 5 items')
+            for item in theme['items']:
+                crate_names.append(item['name'])
+                if item['slot'] not in SLOTS or item['effect'] not in EFFECTS:
+                    rep.error('polish.crate_themes', item['name'],
+                              f"{item['name']} slot/effect outside vocabulary")
+                if item['name'] in item_names:
+                    rep.error('polish.crate_themes', item['name'],
+                              f"{item['name']} collides with shipped gear")
+        if len(crate_names) != len(set(crate_names)):
+            rep.error('polish.crate_themes', 'names', 'duplicate crate item name')
+        # Compiler pools/schedules/filler rules.
+        compiler = polish.get('compiler', {})
+        for pool, values in compiler.get('pools', {}).items():
+            if len(values) < 6 or len(set(values)) != len(values):
+                rep.error('polish.compiler', pool, f'compiler pool {pool} thin/dup')
+        if len(compiler.get('schedules', [])) < 5:
+            rep.error('polish.compiler', 'schedules', 'schedule templates thin')
+        # Armor ceiling measurement recomputed from the registry.
+        registry_src = _read(root, 'assets/gear_registry.json')
+        if registry_src:
+            gear = json.loads(registry_src).get('gear', {})
+            best = {}
+            for item in gear.values():
+                if item.get('effect') == 'armor':
+                    best[item['slot']] = max(best.get(item['slot'], 0),
+                                             item.get('bonus', 0))
+            ceiling = polish.get('armor_ceiling', {})
+            if best != ceiling.get('measured_best_per_slot') or \
+                    sum(best.values()) != ceiling.get('measured_stack_sum'):
+                rep.error('polish.armor_ceiling', 'measured',
+                          f'armor stack recomputes to {best} sum {sum(best.values())}')
+            # Registry fills cover every empty buff/description exactly.
+            fills = {(f['name'], f['field']) for f in polish.get('registry_fills', [])}
+            for name, item in gear.items():
+                for field in ('buff', 'description'):
+                    if not item.get(field) and (name, field) not in fills:
+                        rep.error('polish.registry_fills', name,
+                                  f'{name} empty {field} has no fill')
+            for name, field in fills:
+                if name not in gear or gear[name].get(field):
+                    rep.error('polish.registry_fills', name,
+                              f'fill for {name} {field} is stale')
+        # Flight responses join INCIDENTS.
+        flight_src = _read(root, 'tools/flight.py')
+        incidents = _py_literal(flight_src, 'INCIDENTS') if flight_src else None
+        if incidents:
+            covered = {r['incident'] for r in polish.get('flight_incident_responses', [])}
+            if covered != set(incidents):
+                rep.error('polish.flight_responses', 'coverage',
+                          'flight responses do not cover INCIDENTS exactly')
+        # Forge approach additions unique vs existing pool.
+        approach = polish.get('forge_approach_additions', [])
+        if len(approach) < 2 or len(set(approach)) != len(approach):
+            rep.error('polish.forge_approach', 'pool', 'approach additions thin/dup')
+        for word in approach:
+            if f"'{word}'" in forge_src:
+                rep.error('polish.forge_approach', word,
+                          f'approach {word} already in story_forge pool')
+        # Catalog additions join factions; story vocab reviewed.
+        for row in polish.get('catalog_additions', []):
+            if row['faction'] not in catalog:
+                rep.error('polish.catalog_additions', row['faction'],
+                          'catalog addition for unknown faction')
+        for row in polish.get('story_faction_vocab', []):
+            if row.get('faction_code') and row['faction_code'] not in catalog:
+                rep.error('polish.story_vocab', row['label'],
+                          'story vocab maps to unknown faction')
+        # Vocab drift record matches shipped rank sets.
+        drift = polish.get('vocab_drift', {}).get('ranks', {})
+        gate_src = _read(root, 'lib/core/gate.dart')
+        if gate_src and 'EX' in drift.get('gate.dart', []):
+            rep.error('polish.vocab_drift', 'ranks',
+                      'gate.dart ranks recorded with EX')
+        # Routes duties join seed NPCs and locations.
+        seed_by_id = {n['npc_id']: n for n in npcs}
+        for row in polish.get('routes_duties', []):
+            if row['npc_id'] not in seed_by_id:
+                rep.error('polish.routes_duties', row['npc_id'],
+                          'duty row for unknown NPC')
+            if row['place'] not in loc_names:
+                rep.error('polish.routes_duties', row['npc_id'],
+                          f"duty place {row['place']} is not a seed location")
+            if len(row['duties']) != 3:
+                rep.error('polish.routes_duties', row['npc_id'],
+                          'duty row must carry 3 duties')
+        # Examples carry shape keys; QoL rows present.
+        for ex in polish.get('examples', []):
+            if not ex.get('shape') or not ex.get('example'):
+                rep.error('polish.examples', str(ex)[:40], 'example missing shape/body')
+        if len(polish.get('examples', [])) < 6:
+            rep.error('polish.examples', 'rows', 'examples pack thin')
+        if len(polish.get('qol_display', [])) < 4:
+            rep.error('polish.qol_display', 'rows', 'QoL display spec thin')
+        if re.search(r'Aegis Concord', polish_src):
+            rep.error('polish.canon', 'aegis', 'fixture uses the old Aegis name')
+
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
                      ('lib/core/sites.dart', sites_src),
