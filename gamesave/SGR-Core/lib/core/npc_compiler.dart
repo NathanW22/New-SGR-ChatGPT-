@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'gear_tables.dart';
 part 'npc_catalog.dart';
 part 'contact_web.dart';
 part 'portrait.dart';

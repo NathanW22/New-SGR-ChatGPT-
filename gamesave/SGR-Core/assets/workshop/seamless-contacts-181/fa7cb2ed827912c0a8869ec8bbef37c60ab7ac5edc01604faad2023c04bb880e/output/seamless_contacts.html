@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'"><title>SGR 1.8.1 — Contacts</title><!-- SGR 1.8.1 • tools/seamless_contacts.py + last observed portrait tiles • /*PINS*/ -->
+<style>
+*{box-sizing:border-box}body{background:#101315;color:#eee;font:16px system-ui;margin:auto;max-width:700px;padding:20px}h1,h2{margin:8px 0}small{color:#b8bcbf}button,input{font:inherit;color:inherit;background:#20252a;border:1px solid #41474d;border-radius:10px;padding:12px}button{cursor:pointer}input{width:100%;margin:12px 0}article{border:1px solid #41474d;border-radius:14px;margin:10px 0;overflow:hidden;background:#191d20}.person{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0}.person img,.fallback{width:65px;aspect-ratio:3/4;object-fit:cover;border-radius:8px}.fallback{display:grid;place-items:center;background:#30353a}.detail{padding:16px}.hero{width:100%;max-height:300px;object-fit:contain;background:#101315;border-radius:10px}.tabs{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.tabs button[aria-selected=true]{border-color:#e8c488;color:#e8c488}dt{color:#b8bcbf;font-size:13px}dd{margin:3px 0 14px;white-space:pre-wrap}progress{width:100%;accent-color:#e8c488}button:focus-visible{outline:2px solid #e8c488} [hidden]{display:none!important}body{line-height:1.45;overflow-wrap:anywhere}h1{font-size:32px;font-weight:650;letter-spacing:-1px}header small,h3,.accent{color:#e8c488}header small{font-size:11px;letter-spacing:2px}h3{font-size:14px;margin:23px 0 9px}small{display:block}.person img,.fallback{flex-shrink:0}.person .tag{margin-left:auto;color:#e8c488}article:has(.detail){border-color:#a88d63}.hero{max-height:245px}button:disabled{opacity:.6}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.tabs button{font-size:clamp(11px,3.1vw,14px);padding:11px 0}button:hover{border-color:#e8c488}.link{display:block;width:100%;margin:6px 0;text-align:left}.detail{border-top:1px solid #41474d}.detail>button{margin:8px 6px 0 0}dialog{background:#191d20;color:#eee;border:1px solid #535659;border-radius:16px;width:min(92vw,410px)}dialog::backdrop{background:#000b}textarea,select{background:#101315;border:1px solid #535659;font:inherit;color:#fff;display:block;border-radius:8px;padding:12px;width:100%;margin:10px 0}dialog button{margin:4px}#result{font-size:13px}#result textarea{font:12px monospace;height:120px}footer{margin-top:20px}dd small{margin-top:4px}progress{height:9px;display:block}progress::-webkit-progress-bar{background:#383d40;border-radius:6px}progress::-webkit-progress-value{background:#e8c488;border-radius:6px}.fallback{font-size:20px;color:#e8c488}body.large .person img{width:88px}body.compact .person img{width:48px}@media(max-width:460px){body{padding:15px}.detail{padding:12px}}
+</style><header><small>STAR GATE RUNNER • 1.8.1</small><h1>Contacts</h1><p id="clock"></p></header><input id="search" aria-label="Search contacts" placeholder="Search contacts…"><small id="count"></small><main id="list"></main><footer><small>Read-only snapshot. Browsing does not submit commands or advance gameplay.</small></footer><dialog id="relay" aria-labelledby="who">
+<h2 id="who"></h2><p id="route"></p>
+<label>Relay mode<select id="mode"><option>Request a callback</option><option>Send a message</option><option>Open a live channel</option></select></label>
+<textarea rows="4" id="message" aria-label="Message" maxlength="320" placeholder="Write a message…" hidden></textarea>
+<small>A confirmed attempt costs one turn in the game. Preparing a request here is free. The recipient may be unavailable.</small>
+<button id="prepare" class="accent">Review request</button><button id="cancel">Cancel</button>
+<div hidden id="result"><p>Save this request or copy it into your current SGR chat for confirmation. Nothing has been sent.</p>
+<textarea readonly aria-label="Relay request" id="payload"></textarea><button id="copy">Copy request</button><button id="download">Save JSON</button></div></dialog>
+<script>
+const book=/*BOOK*/;
+const q=s=>document.querySelector(s);
+const tabs=['Overview','Relations','History','Appearance'];
+let selected=-1,tab='Overview',trail=[];
+function el(tag,text,css){
+ const x=document.createElement(tag);
+ if(text!==undefined)x.textContent=text;
+ if(css)x.className=css;
+ return x
+}
+function button(label,fn,css){const x=el('button',label,css);x.onclick=fn;return x}
+function portrait(c,hero=false){
+ if(!c.png)return el('span',c.identified?c.name[0]:'?', 'fallback');
+ const x=el('img');x.src='data:image/png;base64,'+c.png;x.alt=c.name+' • last observed';
+ if(hero)x.className='hero';
+ return x
+}
+function rows(panel,heading,data){
+ if(!data.length)return;
+ panel.append(el('h3',heading));
+ const dl=el('dl');
+ for(const e of data){
+   const dd=el('dd',e.value);
+   if(e.source)dd.append(el('small',e.source));
+   dl.append(el('dt',e.label),dd)
+ }
+ panel.append(dl)
+}
+function scoreBars(panel,c){
+ for(const [key,val] of Object.entries(c.scores)){
+   panel.append(el('div',key+'  ·  '+val+'/100'));
+   if(book.charts){
+     const bar=el('progress');bar.max=100;bar.value=val;
+     bar.setAttribute('aria-label',key);panel.append(bar,el('br'))
+   }
+ }
+ if(!Object.keys(c.scores).length)panel.append(el('p','No recorded relationship scores.'))
+}
+function go(i,next='Overview',search=''){
+ selected=i;tab=next;q('#search').value=search;render();
+ const current=q('[aria-expanded=true]');
+ if(current){current.focus({preventScroll:true});current.scrollIntoView({block:'start'})}
+}
+function detail(c,i){
+ const d=el('div',undefined,'detail');
+ if(c.png)d.append(portrait(c,true));
+ if(trail.length)d.append(button('‹ Back to '+book.contacts[trail.at(-1)[0]].name,()=>go(...trail.pop())));
+ d.append(el('h2',c.name));
+ const meta=[c.species,c.age?'Age '+c.age:'',c.duration,c.circle].filter(Boolean);
+ if(meta.length)d.append(el('small',meta.join(' · ')));
+ if(c.channel)d.append(el('p',c.channel));
+ if(c.blocked)d.append(el('small',c.blocked));
+ else d.append(button('Prepare comm relay',()=>compose(i),'accent'));
+ if(book.details){
+  const nav=el('div',undefined,'tabs');nav.setAttribute('role','tablist');
+  const panel=el('div');panel.setAttribute('role','tabpanel');panel.id='panel';
+  for(const t of tabs){
+   const btn=button(t,()=>{tab=t;render();q('[aria-selected=true]').focus({preventScroll:true})});
+   btn.setAttribute('role','tab');btn.setAttribute('aria-selected',t===tab);
+   btn.setAttribute('aria-controls','panel');nav.append(btn)
+  }
+  d.append(nav);
+  if(tab==='Relations'){
+    scoreBars(panel,c);
+    if(c.connections?.length)panel.append(el('h3','Known connections'));
+    for(const j of c.connections||[]){
+      panel.append(button(book.contacts[j].name+'  ›',()=>{
+        trail.push([i,tab,q('#search').value]);go(j)
+      },'link'))
+    }
+  }else if(tab==='Overview'){
+    rows(panel,'Known facts',c.facts);rows(panel,'Orders & operations',c.operations);
+    rows(panel,'Unconfirmed',c.leads)
+  }else if(tab==='History')rows(panel,'Shared history · latest first',c.history);
+  else rows(panel,'Last observed appearance',c.appearance);
+  if(!panel.children.length)panel.append(el('p','No recorded information.'));
+  d.append(panel)
+ }else scoreBars(d,c);
+ d.append(button('Collapse dossier',()=>{trail=[];selected=-1;render();q('#person'+i)?.focus()}));
+ return d
+}
+function render(){
+ const list=q('#list');list.replaceChildren();let count=0;
+ const query=q('#search').value.trim().toLowerCase();
+ book.contacts.forEach((c,i)=>{
+   const values=[c.name,c.role,c.circle,c.species,c.channel,c.alert,c.duration,c.deadline,
+     ...[...c.facts,...c.leads,...c.operations,...c.history,...c.appearance].flatMap(e=>[e.label,e.value,e.source])];
+   if(!values.join(' ').toLowerCase().includes(query))return;
+   count++;
+   const a=el('article'),b=button(undefined,()=>{trail=[];selected=selected===i?-1:i;tab='Overview';render();q('#person'+i).focus({preventScroll:true})},'person');
+   b.id='person'+i;b.setAttribute('aria-expanded',selected===i);
+   const info=el('span');info.append(el('strong',c.name));
+   if(c.role)info.append(el('small',c.role));
+   if(c.suspected)info.append(el('small','Unconfirmed role','accent'));
+   if(c.alert)info.append(el('small',c.alert,'accent'));
+   if(c.deadline)info.append(el('small',c.deadline));
+   b.append(portrait(c),info,el('span',selected===i?'−':'+','tag'));
+   a.append(b);if(selected===i)a.append(detail(c,i));list.append(a)
+ });
+ q('#count').textContent=count+' of '+book.contacts.length+' contacts';
+ if(!count)list.append(el('p','No matching contacts.'))
+}
+function compose(i){
+ const c=book.contacts[i];if(c.blocked)return;
+ const mode=q('#mode'),msg=q('#message'),out=q('#result');
+ q('#who').textContent=c.name;q('#route').textContent=c.channel;
+ mode.selectedIndex=0;msg.value='';
+ function invalidate(){out.hidden=true;msg.hidden=mode.selectedIndex!==1;q('#copy').textContent='Copy request';msg.setCustomValidity('')}
+ mode.onchange=msg.oninput=invalidate;invalidate();
+ q('#prepare').onclick=()=>{
+   const message=msg.hidden?'':msg.value.trim();
+   if(!msg.hidden&&!message){msg.setCustomValidity('Write a message first.');msg.reportValidity();return}
+   q('#payload').value=JSON.stringify({type:'sgr-relay-1',checkpoint:book.checkpoint,index:i,recipient:c.name,channel:c.channel,mode:mode.value,message});
+   out.hidden=false
+ };
+ q('#relay').showModal()
+}
+q('#cancel').onclick=()=>q('#relay').close();
+q('#copy').onclick=async()=>{
+ const t=q('#payload');t.select();
+ try{await navigator.clipboard.writeText(t.value);q('#copy').textContent='Copied'}
+ catch{q('#copy').textContent='Select and copy above'}
+};
+q('#download').onclick=()=>{
+ const a=el('a');a.href=URL.createObjectURL(new Blob([q('#payload').value],{type:'application/json'}));
+ a.download='SGR-relay.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)
+};
+document.body.className=book.portraitSize;
+q('#clock').textContent='Day '+book.day+'  ·  Turn '+book.turn+(book.time?'  ·  '+book.time:'');
+q('#search').oninput=()=>{selected=-1;trail=[];render()};render();
+</script></html>

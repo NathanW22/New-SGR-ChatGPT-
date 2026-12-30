@@ -1,3 +1,5 @@
+import 'gear_tables.dart';
+
 /// Linked campaigns. Read and verify rewards without running combat in a menu.
 void validateProgression(Map p, Map pc) {
   void check(bool ok) {
@@ -67,8 +69,15 @@ List<String> equippedLines(Map r) {
   return [
     if (slots is Map)
       for (final e in slots.entries)
-        if (e.value is String) '${e.key} · ${e.value}'
+        if (e.value is String) _equippedLine(e.key, e.value)
   ];
+}
+
+String _equippedLine(Object? slot, String item) {
+  final entry = GearTables.registry[item];
+  if (entry is Map)
+    return '$slot · $item (${entry['effect']} +${entry['bonus']})';
+  return '$slot · $item';
 }
 
 Map<String, dynamic> publicProgression(Map r) {

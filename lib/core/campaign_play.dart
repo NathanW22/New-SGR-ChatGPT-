@@ -3,6 +3,7 @@ import 'dart:io';
 import 'campaign_folder.dart';
 import 'release.dart';
 import 'progression.dart';
+import 'faction_ledger.dart';
 import 'contact_book.dart';
 import '../narrator.dart';
 
@@ -15,6 +16,7 @@ const readCommands = {
   '/contacts',
   '/intel',
   '/galaxy',
+  '/factions',
   '/history'
 };
 bool isMenu(String? s) => readCommands.contains(s?.trim().toLowerCase());
@@ -67,8 +69,11 @@ String campaignMenu(FolderCampaign folder, String action) {
       ]);
     case '/contacts':
       return contactLines(contactBook(s, layout: layout, withArt: false));
+    case '/factions':
+      final view = factionLines(r).trim();
+      return view.isEmpty ? 'No confirmed faction standing.' : view;
     case '/galaxy':
-      return "${r['context_pack']['loc']} · Day ${clock['day']} · ${clock['local_time'] ?? ''}";
+      return "${r['context_pack']['loc']} · Day ${clock['day']} · ${clock['local_time'] ?? ''}${factionLines(r)}";
     case '/history':
       return lines((r['history']['events'] as List)
           .reversed
@@ -154,6 +159,7 @@ JsonMap narratorContext(JsonMap snapshot, String action) {
       'credits'
     ]),
     if (r['progression'] != null) 'progression': publicProgression(r),
+    if (r['factions'] != null) 'factions': publicFactions(r),
     'items': _strings(r['inventory']['items']),
     'observations': _strings(intel['observed']),
     'lastHeardReports': worldReports(r),

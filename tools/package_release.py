@@ -9,7 +9,7 @@ from update_game import VERSION, MANIFEST, digest, release, require
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = {"analysis_options.yaml","AGENTS.md","README.md","UPDATE-GAME.md","pubspec.yaml","pubspec.lock",
               ".metadata",".gitignore","SGR-Gate-Dispatch.html"}
-DIRS = {"android","windows","tools","test","lib","assets","examples","docs",".github"}
+DIRS = {".agents","android","windows","tools","test","lib","assets","examples","docs",".github"}
 
 
 def bump(previous, kind):
@@ -21,8 +21,10 @@ def bump(previous, kind):
 def build(out):
     from asset_skills import audit,sha
     index=audit(ROOT/'assets/workshop')
+    from skill_index import verify
+    verify(index)
     tracked={info['output']['sha256'] for info in index.values()}
-    for name in ['docs/SGR-Last-Call.html','docs/SGR-Field-Trial.html','tools/preview/loadout.html','docs/SGR-Story-Forge.html','SGR-Gate-Dispatch.html','docs/SGR-Portrait-Studio.html',
+    for name in ['docs/SGR-Ninth-Berth.html','docs/SGR-Last-Call.html','docs/SGR-Field-Trial.html','tools/preview/loadout.html','docs/SGR-Story-Forge.html','SGR-Gate-Dispatch.html','docs/SGR-Portrait-Studio.html',
                  'assets/concept/portrait-direction.png','assets/concept/night-freight.png','assets/concept/contact-network.png','tools/preview/contacts.html','tools/preview/seamless_contacts.html','assets/seed.json','docs/SGR-NPC-Compiler.html', *[f'assets/contacts/{i}.png' for i in range(24)]]:
         require(sha((ROOT/name).read_bytes()) in tracked,'Record the new asset revision before release: '+name)
     content = {}

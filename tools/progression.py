@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from campaign_save import require
+from faction_gear import SIGNATURES
 
 STATS = ('strength','agility','endurance','reflexes','intelligence','perception',
          'willpower','charisma','engineering','force_sensitivity','force_control','combat_aptitude')
@@ -24,6 +25,9 @@ GEAR = {
     'Engineering toolkit':('utility','engineering',6),'Repair kit':('utility','engineering',3),
     'Encrypted datapad':('utility','engineering',3)
 }
+GEAR.update({item: (slot, effect, value) for item, slot, effect, value in SIGNATURES.values()})
+
+
 def _load_registry():
     # Generated from the canonical SGR sheets; sheets stay canonical.
     # Optional at runtime: a missing file leaves GEAR as the only registry.
@@ -31,9 +35,12 @@ def _load_registry():
                       'assets','gear_registry.json')
     try:
         with open(path,encoding='utf-8') as f:
-            return json.load(f).get('gear',{})
-    except (OSError,ValueError):
+            gear = json.load(f).get('gear',{})
+            return gear if isinstance(gear,dict) else {}
+    except (OSError,ValueError,AttributeError):
         return {}
+
+
 REGISTRY=_load_registry()
 THEMES = {
     'sentinel':[('Resonance crystal','neck','force'),('Deflection bracer','off','duel'),
@@ -189,8 +196,8 @@ def equipment(p,item):
 
 
 def compatible(slot,group):
-    return slot==group or (group=='either' and slot in ('main','off')) or \
-        (group in ('ring','utility') and slot.startswith(group) and slot in SLOTS)
+    return slot in SLOTS and (slot == group or (group == 'either' and slot in ('main','off'))
+                              or (group in ('ring','utility') and slot.startswith(group)))
 
 
 def two_handed(item):
@@ -212,6 +219,9 @@ def effects(p,inv):
             if not rule or not compatible('chest' if slot=='body' else slot,rule[0]):continue
             seen.add(item)
             total[rule[1]]=total.get(rule[1],0)+rule[2]
+            # Sniper weapons grant aim rather than extra damage. A visor alone cannot fire.
+            if rule[1]=='aim' and slot=='main' and REGISTRY.get(item,{}).get('category')=='ranged':
+                total.setdefault('blaster',0)
     for name in p['skills_unlocked'].values():
         effect,value=SKILLS[name]
         total[effect]=total.get(effect,0)+value
@@ -299,7 +309,7 @@ def manage(r,operations,action):
                         'Item missing, unusable or already worn')
                 rule=equipment(p,item)
                 require(rule and compatible(slot,rule[0]),'Wrong slot or unregistered equipment')
-                require(not (two_handed(item) and 'off' in slots),
+                require(not (two_handed(item) and slots.get('off')),
                         'Two-handed weapon needs both hands; stow the off-hand item first')
                 require(not (slot=='off' and two_handed(slots.get('main'))),
                         'Main hand holds a two-handed weapon; stow it before dual wielding')
@@ -345,7 +355,7 @@ def duel(r,p,op,action):
     e=effects(p,inv)
     near=move=='close' or (move!='withdraw' and f['distance']=='near')
     require((hit not in ('saber','strike') or near) and (hit!='escape' or not near),'Out of range')
-    require((hit!='saber' and react!='parry' or e.get('saber')) and (hit!='blast' or e.get('blaster')),
+    require((hit!='saber' and react!='parry' or e.get('saber')) and (hit!='blast' or 'blaster' in e),
             'Equip the declared weapon first')
     require(hit!='force' or pc['force']>=10,'Insufficient Force')
     f['distance']='near' if near else 'far'

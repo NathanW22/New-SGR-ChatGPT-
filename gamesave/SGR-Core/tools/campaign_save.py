@@ -54,6 +54,9 @@ def validate(records):
     if 'progression' in records:
         from progression import validate as validate_progression
         validate_progression(records['progression'],pc)
+    if 'factions' in records:
+        from factions import validate as validate_factions
+        validate_factions(records['factions'],pc)
     if 'social' in records:
         from social import validate as validate_social
         validate_social(records['social'],clock['turn'])
@@ -81,7 +84,7 @@ def load(root):
 def project(root,obj):
     require(not (root/'pending_save_flush.json').exists() or read(root/'pending_save_flush.json')==[],'Pending campaign writes')
     for k,v in obj['records'].items():
-        if k in RECORDS or k in ('appearance','world_sim','social','progression'): atomic(root/(k+'.json'),v)
+        if k in RECORDS or k in ('appearance','world_sim','social','progression','factions'): atomic(root/(k+'.json'),v)
     atomic(root/'pending_save_flush.json',[])
 
 def locked(root, fn):
@@ -104,6 +107,8 @@ def initialize(root,world_seed=None):
         records['social']=seed(records)
         from progression import seed as initial_progression
         records['progression']=initial_progression(records)
+        from factions import seed as initial_factions
+        records['factions']=initial_factions(records)
         obj=envelope(records,0,{})
         atomic(root/SNAPSHOT,obj); project(root,obj); return load(root)
     return locked(root,work)
@@ -149,6 +154,8 @@ def commit(root, proposal, *, preview=False):
         require(new[-1].get('action_id')==action,'Missing committed action event')
         from progression import run
         run(records,old['records'],action,proposal.get('progression_updates',[]))
+        from factions import run as resolve_factions
+        resolve_factions(records,old['records'],action,proposal)
         from appearance import resolve
         records['appearance']=resolve(records,old['records'].get('appearance'),action,proposal.get('appearance_updates'))
         from world_sim import advance

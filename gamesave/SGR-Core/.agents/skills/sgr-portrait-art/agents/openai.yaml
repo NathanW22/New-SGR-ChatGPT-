@@ -1,0 +1,14 @@
+interface:
+  display_name: SGR Portrait Art
+  short_description: Reuse the original SGR painted portrait style
+  default_prompt: Use $sgr-portrait-art to create a new character in the established
+    SGR portrait style.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

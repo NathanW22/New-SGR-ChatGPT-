@@ -1,7 +1,7 @@
 {
   "owner": "SGR",
-  "version": "1.7.0",
-  "release": "e77c7d0471bffb7154827c360cf65a202e8cef78cf2edb9dc39da82534333b36",
+  "version": "1.8.1",
+  "release": "cbc4bb61a4b8da0ebd0f44104baff318a20a7f340179672785b0f7c9bf52fde4",
   "format": "folder",
   "checkpoint": {
     "day": 2,
@@ -72,16 +72,13 @@
         "rule": "Preserve unidentified subject. Wait for an earned reveal."
       }
     ],
-    "campaignDigest": "c425be28e806a42ded66aee31df9fd0e458b09847e2fefc588dee15ba700df71",
+    "campaignDigest": "95da5e3fe4be9d1062cea056f3b00d31b234d38eda383d91259f7d1e2847f452",
     "localTime": "00:39",
     "location": "Nar Shaddaa — Docking platform 92",
     "openGates": [],
     "ignoreUntilRefreshed": []
   },
-  "fixes": [
-    "Initialized progression from recorded level, XP and AP where available. No historical rewards or equipment inferred.",
-    "Rebuilt projections from verified snapshot: progression"
-  ],
-  "backup": "gamesave.before-SGR-1.7.0-7e1dd40880",
-  "backupFingerprint": "b4988636f3c9d196c495ce2786db80993ee45ac781b57e92aa2a007e460820c6"
+  "fixes": [],
+  "backup": "gamesave.before-SGR-1.8.1-256a68e438",
+  "backupFingerprint": "f1687940339827dd87dae708e1e4027e7a26ea059994a2a3f903ee7317c0df8f"
 }

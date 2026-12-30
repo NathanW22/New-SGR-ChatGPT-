@@ -1,5 +1,6 @@
 import 'core/release.dart';
 import 'core/gear_tables.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'dispatch.dart';
 import 'package:flutter/material.dart';
 import 'store.dart';
@@ -12,7 +13,7 @@ import 'expedition_lab.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await GearTables.load();
+  await GearTables.load(rootBundle.loadString);
   runApp(const Sgr());
 }
 

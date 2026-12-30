@@ -1,0 +1,14 @@
+interface:
+  display_name: SGR Asset Workshop
+  short_description: Save exact SGR asset sources and combine reusable skills
+  default_prompt: Use $sgr-asset-workshop to combine SGR art references and archive
+    the result with its source.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

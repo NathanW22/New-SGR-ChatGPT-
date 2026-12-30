@@ -1,0 +1,129 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/ninth-berth.html",
+      "sha256": "4f65a8bc1922834cf8d9504c99aa29ac6f8585e61ef29440ad0dae0750f5f5e5",
+      "size": 7266
+    },
+    {
+      "path": "inputs/001/progression.py",
+      "sha256": "80440411adc7a69a63688ff7b63b3a73b3dcd44896f72d8174348651b8bd1309",
+      "size": 22591
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "24b1eb31c3c07c290c776a4b0d2cfe36249da05c22c1703ee15293e89585daaa",
+      "size": 10141
+    },
+    {
+      "path": "inputs/003/world_sim.py",
+      "sha256": "3a81f8f47527f4d7513c0bc621bae1dec58d32011b827d81de331eb4e55cff26",
+      "size": 9868
+    },
+    {
+      "path": "inputs/004/demo_campaign.py",
+      "sha256": "8b316cbbd83bf598027b5114c6788476001f70672e2fd294100ad3b64ba0f254",
+      "size": 3333
+    },
+    {
+      "path": "inputs/005/appearance.py",
+      "sha256": "44aa5a934f2d56ceaea39363a51c39c6e679b92f334bafe7c2ffe578570bd8b8",
+      "size": 9808
+    },
+    {
+      "path": "inputs/006/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/007/social.py",
+      "sha256": "04ad4e92943e243835883f2a1f3dfcc8f9ccb6b65ada33f13741d076970a9f60",
+      "size": 16152
+    },
+    {
+      "path": "inputs/008/faction_gear.py",
+      "sha256": "fc9957356f304bc28bcb85da4536fe0135fb4032855c1ba56a5f3763e916be0a",
+      "size": 1421
+    },
+    {
+      "path": "inputs/009/factions.py",
+      "sha256": "09ca0d5d909c5ecf46db0fa6a278864fe6b89b45d21920abfc9cfdbf6809eae8",
+      "size": 12076
+    },
+    {
+      "path": "inputs/010/faction_names.json",
+      "sha256": "b4f7f2090013f568bae5ae8a5df0975c6c0b4207c8cfb72b9a910bace67f1428",
+      "size": 710
+    },
+    {
+      "path": "inputs/011/portrait_brief.py",
+      "sha256": "041ea11f62b58553c9a70b4d996d33d313dd1aa0eb0791ef36ddd1b99a4cff7a",
+      "size": 4452
+    },
+    {
+      "path": "inputs/012/asset_bridge.py",
+      "sha256": "3269b35b63f9b1aaae1379966814ba82d3d8fd574f214dc8698cdb584938197d",
+      "size": 3902
+    },
+    {
+      "path": "inputs/013/asset_skills.py",
+      "sha256": "9dbacf7d5f99c70d79ef4acd9a5f1107ce15d67c0c6dafcf12191f122502ac86",
+      "size": 12091
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Ninth-Berth.html",
+    "sha256": "cc67feeb3c5eb9e45f414fd75a2de7698913f3a66f6f4725c1e5a86144a764ed",
+    "size": 17415
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/ninth_berth.py",
+    "sha256": "3ab0d153a1bd591d41ace78761b82fd396f49b3062b2a88589b336ff62c5c506",
+    "size": 5620
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 tools/ninth_berth.py. Each route signs a public contract, commits it and previews six follow-ups in isolation.",
+    "name": "ninth-berth-180",
+    "provenance": "source",
+    "roles": {
+      "mechanics": "Faction ledger settlement and desk transactions.",
+      "story": "Six rival berth claims and their consequences."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/ninth-berth.html",
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/world_sim.py",
+        "tools/demo_campaign.py",
+        "tools/appearance.py",
+        "tools/ui_edit.py",
+        "tools/social.py",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json",
+        "tools/portrait_brief.py",
+        "tools/asset_bridge.py",
+        "tools/asset_skills.py"
+      ],
+      "release": "1.8.0",
+      "source": "tools/ninth_berth.py",
+      "target": "docs/SGR-Ninth-Berth.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Reuse six choices and the custom narrator handoff.",
+        "role": "layout",
+        "skill": "field-trial-180@2b540c0208fa064b80335ff72b1a5b2e21b6f8f28bb39b608c0ea8630ed93535"
+      },
+      {
+        "how": "Resolve both signatories by NPC compiler ID.",
+        "role": "data",
+        "skill": "faction-list-180@4fc3de3e127a41457555608fd0261b66ea1cb9136be8c0e3cdcf1b918602d55e"
+      }
+    ]
+  }
+}

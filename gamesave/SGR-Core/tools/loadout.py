@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from campaign_save import load, require
-from progression import summary, stat, STATS, SLOTS, equipment, compatible, owned, SKILLS
+from progression import summary, stat, STATS, SLOTS, equipment, compatible, owned, SKILLS, two_handed
 from ui_edit import run
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -25,7 +25,7 @@ def model(save):
         rule=equipment(p,name)
         if rule:
             group,effect,value=rule
-            choices[name]=dict(slots=[k for k in SLOTS if compatible(k,group)],effect=effect,value=value)
+            choices[name]=dict(slots=[k for k in SLOTS if compatible(k,group)],effect=effect,value=value,two_handed=two_handed(name))
     enabled=pc['alive'] and not p['combat'] and not r['gate_run'].get('active') and (
         r['context_pack'].get('pending_action') is None and not run(save/'ui','status').get('pending'))
     return dict(name=pc['name'],role=pc.get('character_class'),clock=r['clock_state']['turn'],

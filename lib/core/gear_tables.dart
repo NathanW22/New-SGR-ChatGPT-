@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:flutter/services.dart';
 
 /// Generated gear tables: the 342-item gear registry and the rank x role
 /// gate loot pools, built from the canonical SGR sheets (Weapons, Armor,
@@ -13,16 +12,28 @@ class GearTables {
 
   static bool get loaded => registry.isNotEmpty;
 
-  static Future<void> load() async {
+  static Future<void> load(Future<String> Function(String) readAsset) async {
     try {
-      final reg = jsonDecode(
-              await rootBundle.loadString('assets/gear_registry.json'))
+      final reg = jsonDecode(await readAsset('assets/gear_registry.json'))
           as Map<String, dynamic>;
-      final loot = jsonDecode(
-              await rootBundle.loadString('assets/gate_loot_pools.json'))
+      final loot = jsonDecode(await readAsset('assets/gate_loot_pools.json'))
           as Map<String, dynamic>;
-      registry = (reg['gear'] as Map).cast<String, dynamic>();
-      pools = (loot['pools'] as Map).cast<String, dynamic>();
+      final items = reg['gear'] as Map<String, dynamic>;
+      final ranks = loot['pools'] as Map<String, dynamic>;
+      for (final roles in ranks.values) {
+        for (final pool in (roles as Map).values) {
+          for (final row in pool as List) {
+            if (row is! Map ||
+                !items.containsKey(row['name']) ||
+                row['weight'] is! int ||
+                row['weight'] <= 0) {
+              throw const FormatException('Invalid loot entry');
+            }
+          }
+        }
+      }
+      registry = items;
+      pools = ranks;
     } catch (_) {
       registry = const {};
       pools = const {};

@@ -2,6 +2,7 @@ import '../lib/core/gate_dossier.dart';
 import 'dart:convert';
 import 'dart:io';
 import '../lib/core/gate.dart';
+import '../lib/core/gear_tables.dart';
 import '../lib/core/generation.dart';
 
 /// Trusted local preview. Reads JSON from stdin and never touches a save.
@@ -28,6 +29,11 @@ Future<void> main(List<String> args) async {
     if (name is! String || name.trim().isEmpty)
       throw const FormatException(
           'Provide a locationName for a non-Gate location');
+    if (request['gateRequest'] != null) {
+      await GearTables.load((name) => File.fromUri(
+              Uri.base.resolveUri(Platform.script).resolve('../' + name))
+          .readAsString());
+    }
     final batch = GenerationBatch.compile(request,
         location: location,
         allowPortraitLocks: args.contains('--engine'),
