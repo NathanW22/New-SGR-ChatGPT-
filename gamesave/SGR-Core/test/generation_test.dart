@@ -71,6 +71,7 @@ RecordMap input() => {
 class Scripted extends Narrator {
   final List<RecordMap> replies;
   final calls = <RecordMap>[];
+  final policies = <String>[];
   Scripted(this.replies)
       : super(
             endpoint: Uri.parse('https://example.invalid'),
@@ -79,6 +80,7 @@ class Scripted extends Narrator {
             provider: 'test');
   @override
   Future<String> generate(String system, RecordMap context) async {
+    policies.add(system);
     calls.add(copy(context));
     return jsonEncode(replies.removeAt(0));
   }
@@ -88,6 +90,40 @@ Future<(Opening, GenerationBatch)> play(Scripted n,
         {List<RecordMap> locals = const []}) =>
     generateScene(n, input(), {'LOC005': 'Dathomir'}, [], residents: locals);
 void main() {
+  test(
+      'An unplaced actor never selects opening cards. The confirmed site selects the final guidance.',
+      () async {
+    final narrator = Scripted([request, scene]);
+    final context = input()..remove('previousScene');
+    context['npcDirectory'] = [
+      {'faction_id': 'NOCT'},
+      {'loc_id': 'LOC005', 'faction_id': 'RUNR'},
+      {'loc_id': 'LOC005', 'faction_id': 'RUNR'},
+    ];
+    await generateScene(narrator, context, {'LOC005': 'Dathomir'}, []);
+    expect(narrator.policies.first, isNot(contains('Narrator flavour cards')));
+    expect(narrator.policies.last, contains('Location LOC005:'));
+    expect('Faction RUNR:'.allMatches(narrator.policies.last), hasLength(1));
+    expect(jsonEncode(narrator.calls.last),
+        isNot(contains('Narrator flavour cards')));
+  });
+
+  test(
+      'All domain laws preserve deterministic draws and the three special rules',
+      () {
+    expect(gateLaws, hasLength(18));
+    expect(guardianTraits.toSet(), hasLength(12));
+    expect(relicForms.toSet(), hasLength(10));
+    for (final law in gateLaws.keys) {
+      final g = Gate.generate(73, 'B', classification: law);
+      final record = g.toJson();
+      expect(record, Gate.generate(73, 'B', classification: law).toJson());
+      expect(g.traits.toSet(), hasLength(3));
+      expect(record.containsKey('clock'), law == 'Chronos');
+      expect(record.containsKey('nemesis'), law == 'Nemesis');
+      expect(record.containsKey('links'), law == 'Nexus');
+    }
+  });
   test(
       'slot repair retains wounds, casualty state, phase, inventory and original identity',
       () {

@@ -2,6 +2,7 @@ name: Flutter checks
 on: [push, pull_request]
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -10,6 +11,25 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Read open and draft PR paths
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh pr list --state open --limit 100 --json number,isDraft,changedFiles,files > "$RUNNER_TEMP/sgr-prs.json"; then
+            rm -f "$RUNNER_TEMP/sgr-prs.json"
+          fi
+      - name: Show roadmap dependencies and overlapping PRs
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CURRENT_PR: ${{ github.event.pull_request.number }}
+        run: |
+          args=(--base "$BASE_SHA" --summary --exclude-pr "$CURRENT_PR")
+          if [ -s "$RUNNER_TEMP/sgr-prs.json" ]; then
+            args+=(--prs "$RUNNER_TEMP/sgr-prs.json")
+          fi
+          python3 -B tools/roadmap.py "${args[@]}" >> "$GITHUB_STEP_SUMMARY"
       - name: Verify game, assets and save compatibility
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

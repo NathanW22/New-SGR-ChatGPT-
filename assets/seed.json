@@ -1656,199 +1656,199 @@
       "location_id": "LOC001",
       "name": "Coruscant",
       "type": "Planet",
-      "key_lore_notes": "Jedi Temple, Senate, growing Senate corruption. Gate research restricted."
+      "key_lore_notes": "Jedi Temple, Senate, growing Senate corruption. Gate research restricted. Traffic lanes stack to the weather ceiling and brake dust settles on every ledge; below the polished districts the undercity keeps its own ledgers. Temple, Senate, security firms and quiet cover details all watch the same breaches, and a Gate here is a political incident before it is a wound."
     },
     {
       "location_id": "LOC002",
       "name": "Tatooine",
       "type": "Planet",
-      "key_lore_notes": "First Tear gate events. Precursor beacon activity. Mos Eisley, Dune Sea."
+      "key_lore_notes": "First Tear gate events. Precursor beacon activity. Mos Eisley, Dune Sea. Twin suns bleach the salt flats while vaporator farms count water by the cup and caravans move under Hutt shadow. Scavengers read the dunes like ledgers, Tusken bands guard their routes, and beacon static under the sand still answers signals nobody admits sending."
     },
     {
       "location_id": "LOC003",
       "name": "Mustafar",
       "type": "Planet",
-      "key_lore_notes": "Precursor warning inscription. Ancient Sith temple over Precursor site. Volcanic, Force-bleeding."
+      "key_lore_notes": "Precursor warning inscription. Ancient Sith temple over Precursor site. Volcanic, Force-bleeding. Lava rivers cut black glass plains and the inscription shelf stays warm through ashfall. Research teams work behind containment berms while Sith watchers measure every bleed; the Force here does not whisper, it presses, and old warnings read like they were carved yesterday."
     },
     {
       "location_id": "LOC004",
       "name": "Ilum",
       "type": "Planet",
-      "key_lore_notes": "Bleeding Cathedral potential site. Kyber mining. Sacred Jedi world."
+      "key_lore_notes": "Bleeding Cathedral potential site. Kyber mining. Sacred Jedi world. Ice caverns ring with kyber song and frost seals every breath to the mask. Jedi pilgrims and Arcanum researchers cross the frozen nave under strict rite, while crystal wraiths gather where mining cuts run too deep and the high note in the stone turns to a scream."
     },
     {
       "location_id": "LOC005",
       "name": "Dathomir",
       "type": "Planet",
-      "key_lore_notes": "Nightsister clans under Mother Talzin. Force disturbances sensed. Toxic mists, rancor pits. Ventress and Savage have history here."
+      "key_lore_notes": "Nightsister clans under Mother Talzin. Force disturbances sensed. Toxic mists, rancor pits. Ventress and Savage have history here. Green ichor pools steam between thorn altars and rancor pens, and clan law is older than any offworld charter. Outsiders are weighed, priced and watched; the mists carry voices the clans recognise and visitors should not answer."
     },
     {
       "location_id": "LOC006",
       "name": "Mandalore",
       "type": "Planet",
-      "key_lore_notes": "Death Watch (Bo-Katan) vs New Mandalorians (Duchess Satine Kryze). Beskar debris, ancient gate knowledge. Sundari is the political center."
+      "key_lore_notes": "Death Watch (Bo-Katan) vs New Mandalorians (Duchess Satine Kryze). Beskar debris, ancient gate knowledge. Sundari is the political center. Domed cities argue pacifism over forge smoke while clan halls keep armour oiled and claims remembered. Every dent in the rubble faces the same way, and a Gate on Mandalore becomes a question of honour before anyone draws."
     },
     {
       "location_id": "LOC007",
       "name": "Nar Shaddaa",
       "type": "Moon",
-      "key_lore_notes": "Vertical city, smuggling, artifact trade. Crimson Syndicate base."
+      "key_lore_notes": "Vertical city, smuggling, artifact trade. Crimson Syndicate base. Neon tiers stack dock over market over safehouse, and freight lifts howl past syndicate fronts at every level. Artifact fences, exile registries, information exchanges and tribute vaults share the same lifts; on Nar Shaddaa everything is for sale except the names people refuse to give."
     },
     {
       "location_id": "LOC008",
       "name": "Felucia",
       "type": "Planet",
-      "key_lore_notes": "First Tear gate events. Jungle, fungus fields, hallucinations."
+      "key_lore_notes": "First Tear gate events. Jungle, fungus fields, hallucinations. Luminous marshes breathe spore clouds over cap forests, and footprints double under a single pair of boots. Hunters and enforcers work the pollen gorges in sealed masks, trusting instruments over eyes, because Felucia shows every visitor a familiar face at the worst possible moment."
     },
     {
       "location_id": "LOC009",
       "name": "Kaelor",
       "type": "Planet",
-      "key_lore_notes": "Outer moon prison facility (Aegis Concord)."
+      "key_lore_notes": "Outer moon prison facility (Aegis Concord). Intake locks, isolation tiers and watch posts ring a cold little moon where Aegis Concord keeps its quietest problems. Analysts and strike teams share corridors with red-sealed transfers, and every lock on Kaelor clicks twice: once for the door, once for the record."
     },
     {
       "location_id": "LOC010",
       "name": "Nal Hutta",
       "type": "Planet",
-      "key_lore_notes": "Hutt Cartel throneworld. Artifact smuggling operations."
+      "key_lore_notes": "Hutt Cartel throneworld. Artifact smuggling operations. Tribute gongs shake mud-brick courts while kajidic factors weigh cargo, debts and insults on the same scales. Rot bubbles through flagstones older than the Republic, and every bargain struck on Nal Hutta is remembered by someone with a very long memory and longer reach."
     },
     {
       "location_id": "LOC011",
       "name": "Ahch-To",
       "type": "Planet",
-      "key_lore_notes": "Jedi Order founding site. Ancient Force nexus."
+      "key_lore_notes": "Jedi Order founding site. Ancient Force nexus. Stone stairs vanish under ocean swell and brine runs over carved lintels older than the Order itself. Almost nobody comes here on purpose; the island keeps its own counsel, the Force sits close and quiet, and a seer’s warnings carry further than any beacon."
     },
     {
       "location_id": "LOC012",
       "name": "Lehon (Rakata Prime)",
       "type": "Planet",
-      "key_lore_notes": "Kwa / Rakata ruins. Precursor gate technology origins."
+      "key_lore_notes": "Kwa / Rakata ruins. Precursor gate technology origins. Glyphs deepen like fresh cuts when old stone trembles, and archive teams camp among temples built by empires that should not return. Fragmented Precursor echoes still haunt the ruin steps, so every inscription is copied twice and trusted once."
     },
     {
       "location_id": "LOC013",
       "name": "Centerpoint Station",
       "type": "Station",
-      "key_lore_notes": "Celestial construct. Hyperspace manipulation ties to Precursors."
+      "key_lore_notes": "Celestial construct. Hyperspace manipulation ties to Precursors. A loose bolt can circle a room at eye level while station crews pretend not to notice. Corporate researchers, route archivists and maintenance inspectors share decks built to bend gravity itself, and every atlas kept here has pages that do not match the charts."
     },
     {
       "location_id": "LOC014",
       "name": "Kamino",
       "type": "Planet",
-      "key_lore_notes": "Cloning facilities. Storm surges, clone-related events."
+      "key_lore_notes": "Cloning facilities. Storm surges, clone-related events. Rain hammers transparisteel domes while bootheels answer in perfect time along white corridors. Kaminoan cloners sell precision and discretion in equal measure; a Gate here threatens contracts, genomes and an army that never asked to exist."
     },
     {
       "location_id": "LOC015",
       "name": "Naboo",
       "type": "Planet",
-      "key_lore_notes": "Gungan swamps, political intrigue."
+      "key_lore_notes": "Gungan swamps, political intrigue. Marble palaces reflect in lake water while swamp mists hide Gungan cities below the reeds. Free-port factors audit bonded cargo under festival banners, passage brokers arrange quiet departures, and Naboo courtesy has ended more careers than Naboo blasters ever will."
     },
     {
       "location_id": "LOC016",
       "name": "Geonosis",
       "type": "Planet",
-      "key_lore_notes": "Arid winds, insect swarms, Separatist droid factories."
+      "key_lore_notes": "Arid winds, insect swarms, Separatist droid factories. Foundries tick in swarms beneath hive spires and dry wind rasps across exposed teeth. Corporate operatives and Separatist commanders count droid output by the legion, while Geonosian workers read the rock better than any survey droid."
     },
     {
       "location_id": "LOC017",
       "name": "Yavin 4",
       "type": "Moon",
-      "key_lore_notes": "Jungle vines, ancient temples, Force nexus."
+      "key_lore_notes": "Jungle vines, ancient temples, Force nexus. Wet vines tighten around landing pads and red stone knocks beneath boots in temple archives no living order built. Gate researchers and veteran mentors camp in the canopy shadow, where the Force pools in old Massassi stone and dreams arrive uninvited."
     },
     {
       "location_id": "LOC018",
       "name": "Hoth",
       "type": "Planet",
-      "key_lore_notes": "Blizzards, ice traps. Potential gate site."
+      "key_lore_notes": "Blizzards, ice traps. Potential gate site. Lashes freeze together on perimeter trenches and cracks run ahead across blue ice. Route beacons blink through whiteouts for rescue crews and mercenaries alike; Hoth kills by patience, and anything warm here is either shelter, prey or a lie."
     },
     {
       "location_id": "LOC019",
       "name": "Endor",
       "type": "Moon",
-      "key_lore_notes": "Forest canopy, Ewok ambushes."
+      "key_lore_notes": "Forest canopy, Ewok ambushes. Bark bites into climbing hands while the canopy falls silent overhead. Ewok villages watch every trail from rope bridges, exile refuges hide under root and fern, and offworlders who mistake small for harmless rarely make the mistake twice."
     },
     {
       "location_id": "LOC020",
       "name": "Kashyyyk",
       "type": "Planet",
-      "key_lore_notes": "Tree platforms, Wookiee territory."
+      "key_lore_notes": "Tree platforms, Wookiee territory. Warm sap coats ladder rungs between platform cities hung in wroshyr crowns, and the whole forest sways without wind. Wookiee honour debts outlive the debtors, route scouts chart lost approaches below the canopy, and the Shadowlands keep whatever falls."
     },
     {
       "location_id": "LOC021",
       "name": "Alderaan",
       "type": "Planet",
-      "key_lore_notes": "Crystal caves, kyber ties."
+      "key_lore_notes": "Crystal caves, kyber ties. Crystal chimes sound deep underground and dust falls upward into gallery light. Delegates argue treaties over wine while Jedi and Republic envoys weigh what the caves are worth; Alderaan remembers every death it has not yet suffered, and guards its peace like a weapon."
     },
     {
       "location_id": "LOC022",
       "name": "Jakku",
       "type": "Planet",
-      "key_lore_notes": "Wreckage fields, scavenger events."
+      "key_lore_notes": "Wreckage fields, scavenger events. Scorched insulation catches in the throat between capital-ship ribs half-buried in sand. Gate Hunters, scout leaders and exile mechanics strip hulls that still tick with old power, and every wreck on Jakku fights back a little before it gives up its salvage."
     },
     {
       "location_id": "LOC023",
       "name": "Mos Eisley",
       "type": "City (Tatooine)",
-      "key_lore_notes": "Cantina brawls, bounty hunters."
+      "key_lore_notes": "Cantina brawls, bounty hunters. A spaceport of domed cantinas, docking bays and fixers who know every channel on Tatooine. Smuggler captains, a free clinic for displaced families, sealed-packet couriers and unmarked convoys all pass the same well-worn doors; Mos Eisley sells discretion by the hour."
     },
     {
       "location_id": "LOC024",
       "name": "Unknown Regions",
       "type": "Region",
-      "key_lore_notes": "Rift Breach events. Force Anomaly activity."
+      "key_lore_notes": "Rift Breach events. Force Anomaly activity. Breath comes back a second early and distress calls skip the same word twice. Nocturne anchor teams and Precursor fragments drift beyond charted lanes where compasses argue; the Unknown Regions do not hide things, they simply decline to be known."
     },
     {
       "location_id": "LOC025",
       "name": "Outer Rim Fronts",
       "type": "Region",
-      "key_lore_notes": "Multiple military campaigns, gate activity."
+      "key_lore_notes": "Multiple military campaigns, gate activity. Artillery rings beyond stretcher canvas and dust jumps on field-hospital tarps. Jedi generals, clone captains, Sith terror operatives and rescue pilots share the same shattered fronts, where a Gate opening mid-battle is just one more order nobody gave."
     },
     {
       "location_id": "LOC026",
       "name": "Aegis Concord Prison (Kaelor Moon)",
       "type": "Facility",
-      "key_lore_notes": "Aegis Concord high-security prison. Optional site, not a required opening."
+      "key_lore_notes": "Aegis Concord high-security prison. Optional site, not a required opening. The Kaelor moon facility holds what the Concord cannot try in public: black-site tiers, sealed records and a High Judge whose sentences arrive already signed. Escape is a rumour the guards allow, because hope keeps prisoners predictable."
     },
     {
       "location_id": "LOC027",
       "name": "Precursor Vault (Unknown)",
       "type": "Site",
-      "key_lore_notes": "Thal Veyron site. Major Precursor archive."
+      "key_lore_notes": "Thal Veyron site. Major Precursor archive. Narrator-only: not a public destination and never a route offered to travellers. A single guardian keeps an archive older than the Kwa, where entry sequences are broken on purpose and the memory inside is left intact. What is catalogued here stays unlisted."
     },
     {
       "location_id": "LOC028",
       "name": "Bleeding Cathedral Site (Ilum or hidden Sith world)",
       "type": "Gate Site",
-      "key_lore_notes": "A-rank Signature Gate manifestation."
+      "key_lore_notes": "A-rank Signature Gate manifestation. Narrator-only: a hidden site, never public routing. A cathedral-shaped bleed tied to Ilum or some unlisted Sith world, where a partially possessed host and Gate Anchor architects circle the same wound. Its bells are heard in dreams before any instrument admits a signal."
     },
     {
       "location_id": "LOC029",
       "name": "Etti IV",
       "type": "Planet",
-      "key_lore_notes": "Corporate Sector headquarters."
+      "key_lore_notes": "Corporate Sector headquarters. Ozone lifts from polished floors and every door tries to read a badge. Executives, security directors, escrow brokers and sealed-testimony archivists work charter desks and patent vaults where discoveries are licensed before they are understood, and privacy is a product tier."
     },
     {
       "location_id": "LOC030",
       "name": "Raxus Prime",
       "type": "Planet",
-      "key_lore_notes": "Separatist political center."
+      "key_lore_notes": "Separatist political center. A roll call rattles from broken speakers over lava-lit foundry yards and parliament ruins. Count Dooku’s alliance argues independence in halls built by droid money, while assassins and envoys pass each other on the same ash-grey stairs."
     },
     {
       "location_id": "LOC031",
       "name": "The Sooted Till",
       "type": "Site (Nar Shaddaa, under LOC007)",
-      "key_lore_notes": "Abandoned fuel-and-parts annex behind a shuttered till. Civic maps say condemned. Public FORB cell — not the Ear’s temple. Password sentence at the well-door: “The till still owes the night.” Wrong sentence = empty warm room, or the Due later. Dead-drop hole in the floor. Too hot. Sweet rot under solvent. Bride’s Kiss is not stored here."
+      "key_lore_notes": "Abandoned fuel-and-parts annex behind a shuttered till. Civic maps say condemned. Public FORB cell — not the Ear’s temple. Password sentence at the well-door: “The till still owes the night.” Wrong sentence = empty warm room, or the Due later. Dead-drop hole in the floor. Too hot. Sweet rot under solvent. Bride’s Kiss is not stored here. The annex smells of solvent and sweet rot, and its regulars arrive like debtors, not guests."
     },
     {
       "location_id": "LOC032",
       "name": "The Low Choir",
       "type": "Site (unlisted)",
-      "key_lore_notes": "Member-only house. Name and door-sentence learned only after three FORB quests in that save. Cap 6 bodies: FORB006 Sable Quinn, FORB007 Jora Venn, FORB008 Nim Tahl, plus up to 3 unnamed Devoted. Willing specialists in toy-mode inside this door only. Password: “The choir keeps the mouth.” Not the Till. Not the Ear’s temple. Kiss not stored here. Default is a house, not a gate; if a bleed opens after membership, theme: “Room that will not clock out.” Do not print performer names. Do not teleport a PC here."
+      "key_lore_notes": "Member-only house. Name and door-sentence learned only after three FORB quests in that save. Cap 6 bodies: FORB006 Sable Quinn, FORB007 Jora Venn, FORB008 Nim Tahl, plus up to 3 unnamed Devoted. Willing specialists in toy-mode inside this door only. Password: “The choir keeps the mouth.” Not the Till. Not the Ear’s temple. Kiss not stored here. Default is a house, not a gate; if a bleed opens after membership, theme: “Room that will not clock out.” Do not print performer names. Do not teleport a PC here. Inside, voices stay low, names stay unprinted, and the house clock is never trusted."
     },
     {
       "location_id": "LOC033",
       "name": "The Ear’s Temple",
       "type": "Site (unlisted)",
-      "key_lore_notes": "Main temple of the Keepers. Seat of the Ear, supreme of the Keepers and the only living mouth the Bride uses. Bride-matter is guarded here by the Born-Kept. Not public. Not the Till. Not the Low Choir. Name and door learned only through FORB trust in that save. No gate. Do not teleport a PC here."
+      "key_lore_notes": "Main temple of the Keepers. Seat of the Ear, supreme of the Keepers and the only living mouth the Bride uses. Bride-matter is guarded here by the Born-Kept. Not public. Not the Till. Not the Low Choir. Name and door learned only through FORB trust in that save. No gate. Do not teleport a PC here. What is guarded here is guarded by silence first and by the Born-Kept second."
     }
   ]
 }

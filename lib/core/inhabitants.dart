@@ -160,6 +160,14 @@ const gateLaws = {
   'Legacy': 'Preserve the old oath',
   'Nemesis': 'Track the marked rival',
   'Unclassified': 'Mirror the first intrusion',
+  'Verdant': 'Root the intruders in place',
+  'Gravitic': 'Bend every fall toward the heart',
+  'Veiled': 'Hide the true chamber',
+  'Judged': 'Weigh every oath spoken inside',
+  'Fractured': 'Split the domain against itself',
+  'Pilgrim': 'Demand the long way round',
+  'Echoing': 'Answer every strike in kind',
+  'Static': 'Hold every signal in place',
 };
 const tactics = {
   'Anchor': ('VIT', 'Block the safest lane', 'Brace', 'Riot shield'),
