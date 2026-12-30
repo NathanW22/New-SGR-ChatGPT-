@@ -1,0 +1,129 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/contact-index.json",
+      "sha256": "466e8cc040620e9d59cc92ef0be3ac0e97b77d6fcec84d66e9a601d861e88bdc",
+      "size": 2200
+    },
+    {
+      "path": "inputs/001/contact_index.dart",
+      "sha256": "329aaa7e79a5e431c2a24ffd343b7c0881903e6be697b67b2a8710579494e6fa",
+      "size": 156
+    },
+    {
+      "path": "inputs/002/contact_book.dart",
+      "sha256": "1588c3ef6e80e91fea86fc04d0511fbcc4c4ad993fe4a5d65582f41e626409cb",
+      "size": 19663
+    },
+    {
+      "path": "inputs/003/campaign_save.py",
+      "sha256": "aaa6dce22b82f58332978779a5b09608613fbdf8590980a393acfae495c77bb5",
+      "size": 10840
+    },
+    {
+      "path": "inputs/004/progression.py",
+      "sha256": "ee895dacb76b2c25697d509bc341193f7b662a8e2074fbf0189675592e8ddb47",
+      "size": 24686
+    },
+    {
+      "path": "inputs/005/social.py",
+      "sha256": "04ad4e92943e243835883f2a1f3dfcc8f9ccb6b65ada33f13741d076970a9f60",
+      "size": 16152
+    },
+    {
+      "path": "inputs/006/world_sim.py",
+      "sha256": "3a81f8f47527f4d7513c0bc621bae1dec58d32011b827d81de331eb4e55cff26",
+      "size": 9868
+    },
+    {
+      "path": "inputs/007/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/008/portrait_brief.py",
+      "sha256": "041ea11f62b58553c9a70b4d996d33d313dd1aa0eb0791ef36ddd1b99a4cff7a",
+      "size": 4452
+    },
+    {
+      "path": "inputs/009/relay.dart",
+      "sha256": "65f09b24a97f760ba8bcd6426ff1cf896c806341b2e06bdbd39810ffa6918d7a",
+      "size": 4570
+    },
+    {
+      "path": "inputs/010/flight.py",
+      "sha256": "62feafcfc914072901c0d3860cec4808a0709c96200eb89c153a6bf6b0b92ef9",
+      "size": 15890
+    },
+    {
+      "path": "inputs/011/gear_registry.json",
+      "sha256": "61944ce3c77cf785f3e308ad3736d1d4466e4d522f3490aa1816812d9eaf1594",
+      "size": 174256
+    },
+    {
+      "path": "inputs/012/faction_gear.py",
+      "sha256": "d8f75729fd8cf660399b8dd6805927d65e8deb17bc2d7ca0edb69cac298e7cf5",
+      "size": 8560
+    },
+    {
+      "path": "inputs/013/factions.py",
+      "sha256": "fee37a5468f03f71f1964b89404b608b5e0cd12576dcde839b4b7b5e4ab16314",
+      "size": 12271
+    },
+    {
+      "path": "inputs/014/faction_names.json",
+      "sha256": "b4f7f2090013f568bae5ae8a5df0975c6c0b4207c8cfb72b9a910bace67f1428",
+      "size": 710
+    }
+  ],
+  "output": {
+    "path": "output/seamless_contacts.html",
+    "sha256": "5ebf70003ccd50fbe6ef2ead3fdfe8469482af44497e240b05494473a1cfd78e",
+    "size": 10287
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/seamless_contacts.py",
+    "sha256": "bb8908de0a61200b39cbcafa735ee253cd21cbd2a4ebfb50d370c7a2756d1bff",
+    "size": 13833
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Render public records with tools/seamless_contacts.py. Embed only last observed artwork and the local relay draft.",
+    "name": "seamless-contacts-1110",
+    "provenance": "source",
+    "roles": {
+      "layout": "Inline mobile overview, four tabs and reversible navigation."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/contact-index.json",
+        "tools/preview/contact_index.dart",
+        "lib/core/contact_book.dart",
+        "tools/campaign_save.py",
+        "tools/progression.py",
+        "tools/social.py",
+        "tools/world_sim.py",
+        "tools/ui_edit.py",
+        "tools/portrait_brief.py",
+        "lib/core/relay.dart",
+        "tools/flight.py",
+        "assets/gear_registry.json",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json"
+      ],
+      "release": "1.11.0",
+      "source": "tools/seamless_contacts.py",
+      "target": "tools/preview/seamless_contacts.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Use the same public fields and relay contract.",
+        "role": "layout",
+        "skill": "contact-screen-1110@361e9642e6e77dcb317d9585cdb44948c1b7072445b9dcf1f501d3c5f7befbf3"
+      }
+    ]
+  }
+}

@@ -1,3 +1,5 @@
+import 'decision.dart' as decision;
+
 /// Portable command dispatcher. Uses the same entry points as the engine.
 import 'brief.dart' as brief;
 import 'generate.dart' as generate;
@@ -12,6 +14,8 @@ import 'verify_update.dart' as update;
 Future<void> main(List<String> args) async {
   final rest = args.skip(1).toList();
   switch (args.isEmpty ? '' : args.first) {
+    case 'decision':
+      await decision.main(rest);
     case 'brief':
       brief.main(rest);
     case 'generate':

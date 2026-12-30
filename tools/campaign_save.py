@@ -119,7 +119,9 @@ def initialize(root,world_seed=None):
     return locked(root,work)
 
 def commit(root, proposal, *, preview=False):
+    original = proposal
     def work():
+        proposal = original
         old=load(root); action=proposal['action_id']; require(isinstance(action,str) and bool(action.strip()),'Missing action ID')
         require(not (root/'pending_save_flush.json').exists() or read(root/'pending_save_flush.json')==[],'Pending campaign writes')
         fingerprint=digest(proposal)
@@ -131,6 +133,9 @@ def commit(root, proposal, *, preview=False):
             from ui_edit import load as load_ui
             require(load_ui(root/'ui').get('pending') is None,'UI edit pending')
         require(proposal['expected_revision']==old['revision'],'Stale revision')
+        if 'decision' in proposal:
+            from decision import prepare as resolve_decision
+            proposal = resolve_decision(old,proposal)
         if 'management' in proposal:
             require(set(proposal) in ({'action_id','expected_revision','management'},
                     {'action_id','expected_revision','management','checkpoint'}),'Manage separately from gameplay')

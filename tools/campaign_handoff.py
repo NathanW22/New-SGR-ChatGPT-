@@ -22,11 +22,8 @@ def resume(root):
     pc,scene = data['character'],data['context_pack']
     events = [e for e in data['history']['events'] if visible(e)]
     ui = load_ui(root/'ui') if (root/'ui/ui_state.json').exists() else {}
-    suggestions,seen = [],set()
-    for c in scene.get('choices') or []:
-        if isinstance(c,str) and c.strip() and c.strip().lower() not in seen:
-            seen.add(c.strip().lower())
-            suggestions.append(c)
+    from decision import plan
+    actions = plan(snap)
     prose = scene.get('prose')
     if scene.get('prose_turn',scene['turn'])!=scene['turn'] or not isinstance(prose,str) or not prose.strip():
         prose = next((e['event'] for e in reversed(events) if isinstance(e.get('event'),str) and e['event'].strip()),scene['loc'])
@@ -38,7 +35,8 @@ def resume(root):
         'prose':prose,'objective':scene.get('objective') or scene.get('chapter') or scene['loc'],
         'ship':ship_view(data),'progression':summary(data),'factions':faction_summary(data),
         'reports':public_reports(data.get('world_sim',{})),
-        'choices':suggestions[:6],'custom_input':ui.get('layout',{}).get('actions',{}).get('custom_input',True),
+        'choices':actions['choices'],'options':actions['options'],'priorities':actions['priorities'],
+        'custom_input':actions['custom_input'] and ui.get('layout',{}).get('actions',{}).get('custom_input',True),
         'ui_revision':ui.get('revision'),'edit_pending':ui.get('pending') is not None,
         'action_pending':scene.get('pending_action') is not None,
         'gate':{k:data['gate_run'][k] for k in ('active','current_room','rooms_total') if k in data['gate_run']}
