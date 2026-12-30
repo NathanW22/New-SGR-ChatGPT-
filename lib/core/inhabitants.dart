@@ -438,7 +438,11 @@ class EncounterSpec {
 
     if (sentient) {
       if (!items.any((i) => i['name'] == 'Lightsaber'))
-        add(tactics[role]!.$4, 'Equipped', true);
+        add(
+            GearTables.drawLoot(rank, role, roll.rand('loot')) ??
+                tactics[role]!.$4,
+            'Equipped',
+            true);
       add('$hazard protection kit', 'Carried', true);
     } else {
       add(

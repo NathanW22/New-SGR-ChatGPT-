@@ -1,6 +1,8 @@
 """Linked campaigns. Earn from resolved outcomes, keep all awards inside the save transaction."""
 import copy
 import hashlib
+import json
+import os
 from campaign_save import require
 
 STATS = ('strength','agility','endurance','reflexes','intelligence','perception',
@@ -22,6 +24,17 @@ GEAR = {
     'Engineering toolkit':('utility','engineering',6),'Repair kit':('utility','engineering',3),
     'Encrypted datapad':('utility','engineering',3)
 }
+def _load_registry():
+    # Generated from the canonical SGR sheets; sheets stay canonical.
+    # Optional at runtime: a missing file leaves GEAR as the only registry.
+    path=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                      'assets','gear_registry.json')
+    try:
+        with open(path,encoding='utf-8') as f:
+            return json.load(f).get('gear',{})
+    except (OSError,ValueError):
+        return {}
+REGISTRY=_load_registry()
 THEMES = {
     'sentinel':[('Resonance crystal','neck','force'),('Deflection bracer','off','duel'),
                 ('Temple weave','chest','armor'),('Watcher visor','head','aim'),('Focus band','ring','force')],
@@ -164,7 +177,12 @@ def equipment(p,item):
     if item in p['gear']:
         g=p['gear'][item]
         return g['slot'],g['effect'],g['bonus']
-    return GEAR.get(item)
+    if item in GEAR:
+        return GEAR[item]
+    entry=REGISTRY.get(item)
+    if entry:
+        return entry['slot'],entry['effect'],entry['bonus']
+    return None
 
 
 def compatible(slot,group):
