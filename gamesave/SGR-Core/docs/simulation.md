@@ -4,6 +4,8 @@
 
 The world advances on the campaign clock. The narrator writes from a local point of view. An interesting off-screen event earns its place in the story when someone has a way to learn about it or bears its consequences.
 
+For 1.15.0 use the [new career rules](ambitions.md) for point spending, private goals and joint hiring. The measurements below describe the 1.14.0 baseline.
+
 ## What three generations of Crusader Kings teach us
 
 These observations use published rules and developer explanations. The manuals describe player-visible outcomes. They cannot establish private implementation details. SGR has its own rules, code, pacing and setting.

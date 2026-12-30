@@ -1,0 +1,39 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/aegis_accord.json",
+      "sha256": "c736436d59579733526885a1f194bbc22e537a9e002af58b4631d60f5dee67a9",
+      "size": 16122
+    }
+  ],
+  "output": {
+    "path": "output/intel_cases.json",
+    "sha256": "4f0134ecacbfe26417f44f1e0a42cb4847c62fccf8a724243bef2eed6cae9e3d",
+    "size": 3843
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/investigation_bank.py",
+    "sha256": "32f793c66295b0cf946609889f240e60af2a93f0987b939aa852738921e1e43b",
+    "size": 3625
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B skills/investigation_bank.py to rebuild the scenario bank and approved stage owners. Compare using --verify.",
+    "name": "investigation-bank-1150",
+    "provenance": "source",
+    "roles": {
+      "data": "Location locks, records, sources, reference clocks and Accord signatories."
+    },
+    "settings": {
+      "paths": [
+        "test/fixtures/aegis_accord.json"
+      ],
+      "release": "1.15.0",
+      "source": "skills/investigation_bank.py",
+      "target": "assets/intel_cases.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

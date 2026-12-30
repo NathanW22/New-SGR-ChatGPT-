@@ -53,7 +53,7 @@ def notes(r,ids):
             brief['voice']=voice
         journey=outlook(r,who)
         if journey:
-            brief['pursuit']={k:journey[k] for k in ('project','completed_projects','accolades')}
+            brief['pursuit']={k:journey[k] for k in ('project','completed_projects','accolades','plan')}
         impacts=cues(s,who)
         if impacts:
             brief['reaction']=impacts[-1]
@@ -70,7 +70,8 @@ def notes(r,ids):
             continue
         shared.append((e['turn'],key,dict(participants=sorted(present),account=e['text'],
                        knownToPlayer=pc in e['witnesses'] and e.get('shared',False))))
-    links=[]
+    from ambitions import connections
+    links=list(connections(r.get('world_sim',{'threads':{}}),valid,s))
     for who in sorted(valid):
         known=(people[who].get('public_contact') or {}).get('connections',[])
         for other in sorted(valid.intersection(known)-{who}):
@@ -78,7 +79,9 @@ def notes(r,ids):
     for job in r.get('world_sim',{}).get('threads',{}).values():
         if (job['kind']=='job' and job['status']=='completed' and
                 {job['payer'],job['worker']}<=valid):
-            links.append(dict(source=job['payer'],contact=job['worker'],basis='completed work'))
+            link=dict(source=job['payer'],contact=job['worker'],basis='completed work')
+            if link not in links:
+                links.append(link)
     return dict(actors=out,links=links[:8],sharedMoments=[x[-1] for x in sorted(shared)[-3:]])
 
 

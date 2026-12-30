@@ -48,7 +48,7 @@ INPUT = ROOT / 'test/fixtures/sheet_export.json'
 STAMP = ROOT / 'test/fixtures/sheet_export.stamp.json'
 GENERATOR = 'tools/gear_import.py'
 GENERATOR_VERSION = 1
-GAME = 'Star Gate Runner 1.14.0'
+GAME = 'Star Gate Runner 1.15.0'
 
 TIERS = ['E', 'D', 'C', 'B', 'A', 'S']
 # Tier -> flat bonus, calibrated to in-game anchors: generic Lightsaber

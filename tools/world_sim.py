@@ -87,51 +87,6 @@ def accounts(npc):
     return fields
 
 
-def job(thread,when,state,profiles,old,occupied,local_ids,completed,actors):
-    """Resolve a funded, local assignment once, using only pre-existing participants."""
-    payer=thread['payer']
-    def local(n):
-        return (active(n) and not n.get('gateId') and not n.get('canon')
-                and n.get('locationId',n.get('location'))==thread['location'])
-    def eligible(key):
-        return local(profiles.get(key)) and local(old.get(key)) and accounts(profiles[key])
-    pay=thread['pay']
-    if not eligible(payer) or accounts(profiles[payer])[0]['credits']<pay:
-        thread['status']='unfunded'
-        return 'unfunded'
-    candidates=[]
-    for key in local_ids:
-        if (key==payer or (key,when) in occupied or not eligible(key)
-                or profiles[key].get('available') is False or old[key].get('available') is False):
-            continue
-        if not all(any(a<=when%1440<b and task==thread['activity'] for a,b,task in schedule(n))
-                   for n in [old[key],profiles[key]]):
-            continue
-        traits=(old[key].get('dossier') or {}).get('Psychology',{}).get('traits',[])
-        trust=state['trust'].get(payer,{}).get(key,0)
-        # The employer's preference and the worker's willingness are directional.
-        confidence=actors.get(key,{}).get('reliability',{}).get(payer,0)
-        if confidence<=-2:
-            continue
-        aim=(old[key].get('dossier') or {}).get('History',{}).get('objective')
-        eager=aim in ('Pay off a debt','Earn recognition','Build a business')
-        candidates.append((-(thread['trait'] in traits),-trust,-confidence,
-                           -min(3,completed.get(key,0)),-int(eager),key))
-    if not candidates:
-        thread['status']='unfilled'
-        return 'unfilled'
-    worker=min(candidates)[-1]
-    occupied.add((worker,when))
-    completed[worker]=completed.get(worker,0)+1
-    for cid,amount in ((payer,-pay),(worker,pay)):
-        for wallet in accounts(profiles[cid]):
-            wallet['credits']+=amount
-    ties=state['trust'].setdefault(payer,{})
-    ties[worker]=min(10,ties.get(worker,0)+1)
-    thread.update(status='completed',worker=worker,step=1)
-    return thread['outcome']
-
-
 def observation(t,loc):
     kind,i=t['kind'],t['step']
     allowed=[t['location']]
@@ -146,7 +101,7 @@ def observation(t,loc):
     return t['outcome'] if kind=='job' else t['stages'][i-1]
 
 
-def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,action='start',excluded=(),actors=None):
+def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,action='start',excluded=(),actors=None,prior_social=None):
     """Mutates only the proposal's private NPC copy for actual settled jobs."""
     now=minute(records['clock_state'])
     start=minute(before) if before else now
@@ -198,14 +153,29 @@ def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,act
         for t in threads.values():
             if t['kind']=='job' and t['status']=='completed':
                 completed[t['worker']]=completed.get(t['worker'],0)+1
-    occupied={(who,due) for due,key,_,_ in pending if threads[key]['kind']=='job' for who in excluded}
+    from ambitions import record,settle,cooperation
+    from social_life import limits
+    batches={}
+    for due,key,_,_ in pending:
+        if threads[key]['kind']=='job':
+            batches.setdefault(due,[]).append(key)
+    if batches:
+        history=record(threads)
+        social=prior_social or records.get('social',{})
+        support=cooperation(social)
+        pairs={(e['actor'],e['other']) for e in social.get('events',{}).values()
+               if e.get('kind')=='interaction' and e.get('scope')=='CONTACT'}
+        blocked={(a,b) for a,b in pairs if 'CONTACT' in limits(social,a,b)}
+    results={}
     for due,key,result,total in sorted(pending):
         t=threads[key]
         if not total:
             t['status']='expired'
         elif t['kind']=='job':
-            result=job(t,due,state,profiles,old,occupied,
-                       local_ids.get(t['location'],[]),completed,actors or {})
+            if due in batches:
+                results=settle(batches.pop(due),due,state,profiles,old,set(excluded),local_ids,
+                               completed,actors or {},blocked,history,support)
+            result=results[key]
         else:
             t['step']+=1
             if t['step']==total and t['kind']!='rumor':

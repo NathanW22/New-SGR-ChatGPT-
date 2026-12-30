@@ -68,6 +68,15 @@ def main():
         else:
             require(len(args) in (2,3),'Use region [demo | post LANE DESK | crew/express/wait LANE]')
             data=draft(snap,*args)
+    elif cmd=='ambitions':
+        from ambitions import inspect as career, demo, offer
+        if args==['demo']:
+            data=demo()
+        elif args==['--offer']:
+            data=dict(checkpoint=snap['sha256'],hostOnly=offer(snap['records'],json.load(sys.stdin)))
+        else:
+            require(len(args)==2 and args[0]=='--host','Use ambitions demo, --offer or --host ID')
+            data=dict(checkpoint=snap['sha256'],hostOnly=career(snap['records'],args[1]))
     elif cmd=='capabilities':
         from capabilities import describe
         require(len(args)<=1,'Use capabilities [system]')
@@ -160,7 +169,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, capabilities, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, resume, capabilities, ambitions, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

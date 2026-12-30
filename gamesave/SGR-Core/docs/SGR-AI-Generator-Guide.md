@@ -7,6 +7,8 @@ Use [portrait production](portrait-production.md) when the compiler creates a ch
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](../UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
 
+Read [ambitions and hiring](ambitions.md) when adjudicating an NPC goal or a paid offer. Keep existing goal locks and earned advancement. Inspect funded work before promising an outcome.
+
 ## Standing instruction for every returning NPC
 
 **Find the original sheet by ID before creating anyone. When a sheet lacks required fields, lock everything already established, use the same NPC generator to fill the gaps, check the proposed additions against the current story, then update that same sheet.** If the story and the proposal disagree, preserve the existing record and withhold the additions. Never create a second version of the person to resolve a conflict.

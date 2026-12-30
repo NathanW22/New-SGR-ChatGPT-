@@ -1,6 +1,7 @@
 """Private NPC careers. Resolve elapsed opportunities once, never from prose."""
 from campaign_save import require
 from progression import target
+import ambitions
 from world_sim import active, schedule
 
 # Autonomous work is deliberately modest. These are NPC-owned projects,
@@ -116,6 +117,7 @@ def advance(r,state,old,start,now,action,excluded):
         row=careers.get(who)
         if row:
             verify_sheet(n,row)
+            ambitions.check(n,row)
         if not prior or not eligible(prior) or not eligible(n) or who in excluded:
             if row:
                 row.pop('since',None)
@@ -131,6 +133,16 @@ def advance(r,state,old,start,now,action,excluded):
             row=dict(origin=origin,practice=0,jobs=[],**derive(origin,0,[]))
             verify_sheet(n,row)
             careers[who]=row
+        if 'foundation' not in row:
+            row['foundation']=ambitions.foundation(prior,row)
+            ambitions.apply(n,row)
+        elif ambitions.motive(n)!=row['foundation']['aim']:
+            # A confirmed objective change supersedes the prior track without resetting earned levels.
+            base=row['foundation']
+            base.update(previous=base['aim'],aim=ambitions.motive(n),
+                        projects=row['completed_projects'],contracts=len(row['jobs']))
+            row.pop('since',None)
+            same=False
         before=row['practice'],len(row['jobs'])
         if same:
             a,b=period
@@ -151,6 +163,7 @@ def advance(r,state,old,start,now,action,excluded):
         if before!=(row['practice'],len(row['jobs'])):
             row.update(derive(origin,row['practice'],row['jobs']))
             sync(n,row)
+            ambitions.apply(n,row)
     if careers:
         state['journeys']=careers
 
@@ -158,7 +171,13 @@ def advance(r,state,old,start,now,action,excluded):
 def validate(r):
     state=r['world_sim']
     people={n['id']:n for n in r['npcs']['records']}
+    for job in state['threads'].values():
+        if 'runner_up' in job:
+            require(job['kind']=='job' and job['status']=='completed' and job['runner_up'] in people and
+                    job['runner_up'] not in (job['payer'],job['worker']),'Invalid competing application')
     for who,row in state.get('journeys',{}).items():
+        if who in people:
+            ambitions.check(people[who],row)
         require(who in people and type(row['practice']) is int and row['practice']>=0
                 and row.get('since',0)<=state['cursor'] and row['jobs']==sorted(set(row['jobs'])),
                 'Bad NPC career')
@@ -175,4 +194,7 @@ def outlook(r,who):
     row=r.get('world_sim',{}).get('journeys',{}).get(who)
     if not row:
         return {}
-    return {k:row[k] for k in ('level','xp','level_target','earned_ap','project','steps','completed_projects','accolades')}
+    detail=ambitions.inspect(r,who)
+    if 'plan' not in detail:
+        return {}
+    return {'plan':detail['plan'],'points':detail['points'],**{k:row[k] for k in ('level','xp','level_target','earned_ap','project','steps','completed_projects','accolades')}}

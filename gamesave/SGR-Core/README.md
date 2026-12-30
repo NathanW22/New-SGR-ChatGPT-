@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.14.0
+# Star Gate Runner · 1.15.0
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.15.0
+
+[Ambitions and hiring](docs/ambitions.md) adds personal practice goals, independent job selection, rivalries, working alliances and automatic NPC advancement. In a complete game try `python3 -B SGR.py ambitions demo` to see two hiring desks compete in an isolated save.
 
 ## New in 1.14.0
 
