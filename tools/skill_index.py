@@ -64,6 +64,8 @@ def verify(index):
                 ('Field-Trial','Ninth-Berth','NPC-Compiler','Story-Forge','Portrait-Studio'))}
     check(needed <= outputs, 'Missing release recipes '+str(needed - outputs))
     tracked = {entry['output']['sha256'] for entry in index.values()}
+    for name in ('gear_registry','gate_loot_pools'):
+        check(sha(read(ROOT/'assets'/(name+'.json'))) in tracked, 'Archive the current '+name)
     for folder in ('docs','assets/concept','assets/contacts'):
         for item in (ROOT/folder).rglob('*'):
             if item.suffix.lower() in {'.html','.png','.jpg','.webp','.mp3','.wav','.mp4','.svg'}:

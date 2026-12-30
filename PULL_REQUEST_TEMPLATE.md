@@ -1,0 +1,13 @@
+## SGR compatibility
+
+Describe the addition, the existing behavior it touches and how conflicts were resolved.
+
+- [ ] Combined with current main and preserved Muse's established mechanics and UI.
+- [ ] Checked Meta additions against existing IDs, file formats and generator fallbacks.
+- [ ] Updated applicable [generation instructions](skills/README.md), exact source, inputs, stamps and reproducible example.
+- [ ] Verified the combined package and upgraded a copy of the save twice without gameplay drift.
+- [ ] Ran the [compatibility procedure](docs/merge-policy.md), including Flutter, Python, relevant offline checks and `python3 -B skills/gear_variant.py --verify`.
+
+## Verification
+
+Record the tested main and PR commit IDs, results, unresolved limitations and any missing original sources.

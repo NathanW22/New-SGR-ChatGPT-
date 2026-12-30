@@ -1,6 +1,10 @@
-# Star Gate Runner · 1.8.0
+# Star Gate Runner · 1.8.1
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.8.1
+
+[Gear registry and Gate loot](docs/gear-import.md) adds 342 equipment records and 35 weighted encounter pools. Native Flutter and the file generator use the same tables for new sentient spawns. The existing offline Dispatch replay continues using its original equipment policy. The loadout planner and host enforce two-handed weapons and compatible off-hand gear. Existing faction rewards, unique items and saved gear stay intact.
 
 ## New in 1.8.0
 
@@ -112,7 +116,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.8.0 release verification
+## SGR 1.8.1 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

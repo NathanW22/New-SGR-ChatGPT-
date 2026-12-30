@@ -1,0 +1,46 @@
+{
+  "gear": {
+    "Breakwater Scout Rifle": {
+      "bonus": 2,
+      "buff": "",
+      "category": "ranged",
+      "damage": "2d6",
+      "description": "A salt-stained scout rifle with a canvas sling and a hooded optic.",
+      "effect": "aim",
+      "grade": "Worn",
+      "id": "WPN-DRAFT-PORT-01",
+      "lore": "Port Cinder issued these to spotters after the fog swallowed the outer beacons.",
+      "named": false,
+      "off_eligible": false,
+      "rarity": "common",
+      "sheet": "SGR_Weapons",
+      "slot": "main",
+      "tags": [
+        "surplus",
+        "common",
+        "aff_AGI"
+      ],
+      "tier": "E",
+      "two_handed": true,
+      "weapon_class": "Sniper"
+    }
+  },
+  "proposed_placements": [
+    {
+      "rank": "E",
+      "role": "Hunter",
+      "weight": 30
+    },
+    {
+      "rank": "D",
+      "role": "Hunter",
+      "weight": 15
+    },
+    {
+      "rank": "C",
+      "role": "Hunter",
+      "weight": 6
+    }
+  ],
+  "status": "draft"
+}

@@ -15,7 +15,7 @@ import tempfile
 import uuid
 import zipfile
 
-VERSION = "1.8.0"
+VERSION = "1.8.1"
 MANIFEST = "sgr-update.json"
 CORE = "SGR-Core"
 RESUME = "SGR-RESUME.json"
@@ -80,7 +80,7 @@ def release(archive):
     require(manifest["files"] == {n:digest(b) for n,b in data.items() if n != MANIFEST},
             "File list or checksum mismatch")
     require({"lib/store.dart","lib/core/gate.dart","tools/update_game.py","AGENTS.md",
-             "assets/seed.json","docs/SGR-AI-Generator-Guide.md","pubspec.yaml",
+             "assets/seed.json","assets/gear_registry.json","assets/gate_loot_pools.json","docs/SGR-AI-Generator-Guide.md","pubspec.yaml",
              "tools/verify_update.dart","tools/social.py","lib/core/social.dart","tools/progression.py","lib/core/progression.dart","lib/core/faction_ledger.dart","tools/factions.py","tools/faction_gear.py","tools/faction_names.json","docs/SKILLS.md","UPDATE-GAME.md"} <= data.keys(), "Incomplete update")
     require(f"version: {VERSION}+" in data["pubspec.yaml"].decode(), "Version mismatch")
     return data

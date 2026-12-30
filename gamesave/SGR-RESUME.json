@@ -1,7 +1,7 @@
 {
   "owner": "SGR",
-  "version": "1.8.0",
-  "release": "d6bcb0afe18faf58fcb8dfbddc400bda71606693b03fbe790d147c65732dcfff",
+  "version": "1.8.1",
+  "release": "cbc4bb61a4b8da0ebd0f44104baff318a20a7f340179672785b0f7c9bf52fde4",
   "format": "folder",
   "checkpoint": {
     "day": 2,
@@ -78,10 +78,7 @@
     "openGates": [],
     "ignoreUntilRefreshed": []
   },
-  "fixes": [
-    "Initialized verified faction balances. No retroactive payouts or assumed allegiances.",
-    "Rebuilt projections from verified snapshot: factions"
-  ],
-  "backup": "gamesave.before-SGR-1.8.0-0cad0e8fee",
-  "backupFingerprint": "f9249a34f6c9b498accceb209bc76e594305279e40184b667598ee6c1bc30f5b"
+  "fixes": [],
+  "backup": "gamesave.before-SGR-1.8.1-256a68e438",
+  "backupFingerprint": "f1687940339827dd87dae708e1e4027e7a26ea059994a2a3f903ee7317c0df8f"
 }

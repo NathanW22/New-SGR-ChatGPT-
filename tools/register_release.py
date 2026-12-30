@@ -17,26 +17,35 @@ def parent(prefix, role, how):
 
 def freeze(name, target, source, files, method, roles, uses=(), kind='interface'):
     if 'tools/progression.py' in files:
-        files = [*files,'tools/faction_gear.py','tools/factions.py','tools/faction_names.json']
+        files = [*files,'assets/gear_registry.json','tools/faction_gear.py','tools/factions.py','tools/faction_names.json']
     if 'tools/appearance.py' in files:
         files = list(dict.fromkeys([*files,'tools/portrait_brief.py','tools/asset_bridge.py',
                                    'tools/asset_skills.py','tools/world_sim.py','tools/social.py']))
-    spec = dict(name=name+'-180', kind=kind, tool='Dart 3.14.4 and Python 3',
+    spec = dict(name=name+'-181', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.8.0'))
+                settings=dict(paths=files, source=source, target=target, release='1.8.1'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
+# External tables arrived as generated data. Archive the actual imports and their
+# attribution without presenting an unprovided spreadsheet generator as recovered.
+for table in ('gear_registry', 'gate_loot_pools'):
+    record(vault, dict(name=table.replace('_','-')+'-181', kind='data', tool='SGR sheets import',
+           method='Preserve the published JSON from pull request 1. The sheet compiler was not supplied.',
+           roles={'data':'Canonical equipment or weighted encounter data.'}, uses=[],
+           provenance='imported', settings=dict(commit='e2658c77c1d99b3949d18d9d78795706e571c46b')),
+           pair(root/'assets'/(table+'.json')),pair(root/'docs/gear-import.md'))
+
 for name, pin, page, files in [
-        ('gate-dispatch','4da33b','SGR-Gate-Dispatch.html',['web.dart','page.html']),
-        ('portrait-studio','1a541c','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
-        ('story-forge','6de88a','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
+        ('gate-dispatch','ef2cce','SGR-Gate-Dispatch.html',['web.dart','page.html']),
+        ('portrait-studio','3d08fe','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
+        ('story-forge','36f4f8','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
     inputs = ['tools/preview/'+f for f in files] + core
     if name == 'portrait-studio':
         inputs.extend(['assets/concept/style.json','assets/concept/portrait-direction.png'])
     if name == 'story-forge':
         inputs.extend(['tools/story_forge.dart','assets/concept/night-freight.png'])
-    ancestor = parent(name+'-170@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
+    ancestor = parent(name+'-180@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
     freeze(name, page, 'tools/preview/build.py', inputs,
            'Run python3 tools/preview/build.py against the tracked source and referenced master art.',
            {'workflow':'Offline browser build.'},[ancestor])
@@ -45,12 +54,12 @@ web = freeze('npc-web','docs/SGR-NPC-Compiler.html','tools/preview/build_contact
              ['tools/preview/'+f for f in ['npc-original.html','web_contacts.dart','npc-web.js','factions.dart']]+core,
              'Run python3 tools/preview/build_contacts.py to include additive faction choices and the existing network generator.',
              {'mechanics':'Seed-compatible locked NPC generation.'},
-             [parent('npc-web-170@','mechanics','Preserve age-scaled networks and contextual inventories.')])
+             [parent('npc-web-180@','mechanics','Preserve age-scaled networks and contextual inventories.')])
 screen = freeze('contact-screen','tools/preview/contacts.html','tools/contacts.dart',
                 ['lib/contacts.dart','tools/relay.dart',*core],
                 'Export through dart tools/contacts.dart using a verified campaign.',
                 {'layout':'Dossier and relay review.'},
-                [parent('contact-screen-170@','layout','Keep the layered dossier and player-visible network.'),
+                [parent('contact-screen-180@','layout','Keep the layered dossier and player-visible network.'),
                  dict(skill=web,role='mechanics',how='Use only discovered contacts and visible links.')])
 local = freeze('seamless-contacts','tools/preview/seamless_contacts.html','tools/seamless_contacts.py',
                ['tools/preview/contact-index.json','tools/preview/contact_index.dart','lib/core/contact_book.dart',

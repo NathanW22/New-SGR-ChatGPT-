@@ -157,7 +157,7 @@ RecordMap forge(RecordMap request, {RecordMap? snapshot}) {
     'schema': 1,
     'recipe': {
       'generator': 'story-forge',
-      'version': '1.8.0',
+      'version': '1.8.1',
       'request': request,
       'source': ['lib/core/story_forge.dart', 'lib/core/story_bank.dart'],
       'method':

@@ -1,0 +1,28 @@
+{
+  "inputs": [],
+  "output": {
+    "path": "output/gear_registry.json",
+    "sha256": "61944ce3c77cf785f3e308ad3736d1d4466e4d522f3490aa1816812d9eaf1594",
+    "size": 174256
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/gear-import.md",
+    "sha256": "45a628010e94f199cdfc450e72be9b2c1cc51431afe0224b80e3fa9ce9b9b46a",
+    "size": 1600
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Preserve the published JSON from pull request 1. The sheet compiler was not supplied.",
+    "name": "gear-registry-181",
+    "provenance": "imported",
+    "roles": {
+      "data": "Canonical equipment or weighted encounter data."
+    },
+    "settings": {
+      "commit": "e2658c77c1d99b3949d18d9d78795706e571c46b"
+    },
+    "tool": "SGR sheets import",
+    "uses": []
+  }
+}
