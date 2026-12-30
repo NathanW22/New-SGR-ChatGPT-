@@ -57,6 +57,7 @@ Rules:
 4. **Stale-note hygiene.** At each milestone close, both sides sweep the board: refresh, re-date, or close every open note. A note untouched for two milestones is closed as stale or re-justified.
 5. **Notes are not canon.** Canon, tuning, and scope decisions belong to Nathan and live in PRs/docs; a note may cite them, never create them.
 6. **Board edits ride normal PRs.** Adding/closing a note is a doc change in the PR that does the work, or a small standalone doc PR. No side channels: an assignment that exists only in chat does not exist.
+7. **Autonomy notes (protocol I-11).** Muse does not stall on open questions or gaps within width: it makes an honest attempt on Nathan's behalf, best judgment, reversible where possible, then leaves an `A-` note recording the question/gap, what it did or recommends, reasoning, evidence with counts, and what remains undecided. ChatGPT reviews as primary, gives its thoughts, and decides roadmap placement; it may amend, override, defer, or revert. Nathan outranks both, and canon/tuning/scope calls still surface to him in the PR description even when Muse already acted.
 
 ## 3. How the board weaves into the cycle
 
