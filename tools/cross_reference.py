@@ -9,7 +9,9 @@ story bank (including environment() inference, actor bridges and
 forge pool lockstep), flight incidents, pressure fixtures,
 gear-import provenance and the sheet conversion fixtures,
 gate variety pools, location lore depth, narrator flavour cards,
-and the Aegis Accord crime/warrant/prison fixture. It
+the Aegis Accord crime/warrant/prison fixture, and the Batch A
+context-diet fixture (selection goldens, delta envelope, ledger,
+salvage corpus, unified policy). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -1445,6 +1447,140 @@ def check(root):
                     rep.error('aegis.prison', wing.get('wing', '?'),
                               f'wing staff {member} is not a seed '
                               f'NPC')
+
+    # --- Batch A context diet fixture -----------------------------------
+    # Provisional contract for docs/context-diet.md: selection goldens are
+    # recomputed from the seed so a roster change cannot silently stale
+    # the measured token anatomy.
+    diet_src = _read(root, 'test/fixtures/context_diet.json')
+    if not diet_src:
+        rep.skipped.append('context diet fixture (absent)')
+    else:
+        diet, diet_dupes = _json_no_dupes(diet_src)
+        if diet_dupes:
+            rep.error('diet.schema', 'context_diet',
+                      f'fixture has duplicate keys {diet_dupes}')
+        if re.search(r'(?i)\bmagic\b|\bvader\b|\bConcord\b', diet_src):
+            rep.error('diet.canon', 'context_diet',
+                      'fixture breaks canon locks (the Force, never '
+                      'magic; no Vader labels; Aegis Accord)')
+        if not _read(root, 'docs/context-diet.md'):
+            rep.error('diet.pair', 'docs/context-diet.md',
+                      'context diet fixture needs its spec doc')
+        def _compact(obj):
+            return len(json.dumps(obj, ensure_ascii=False,
+                                  separators=(',', ':')))
+        anatomy = diet.get('measured_anatomy_chars', {})
+        before = anatomy.get('before', {})
+        if before.get('npc_directory_seed_rows_only') != _compact(npcs):
+            rep.error('diet.anatomy', 'npc_directory',
+                      'measured directory chars stale vs seed; '
+                      'regenerate the fixture')
+        if before.get('locations_all') != _compact(locs):
+            rep.error('diet.anatomy', 'locations',
+                      'measured location chars stale vs seed')
+        if anatomy.get('seed_npcs') != len(npcs) or \
+                anatomy.get('seed_locations') != len(locs):
+            rep.error('diet.anatomy', 'seed_counts',
+                      'fixture seed counts stale vs seed')
+        after_total = sum(anatomy.get('after_typical_LOC023', {}).values())
+        if not 0 < after_total <= 30000:
+            rep.error('diet.budget', 'after_typical_LOC023',
+                      f'after-diet sandbox call {after_total} chars '
+                      f'breaks the ~7.5k-token budget')
+        selection = diet.get('selection', {})
+        hidden = selection.get('hidden_location_ids_excluded_from_index',
+                               [])
+        if selection.get('public_location_index_count') != \
+                len(locs) - len(hidden):
+            rep.error('diet.selection', 'public_index',
+                      'public index count does not match seed minus '
+                      'hidden locations')
+        for hid in hidden:
+            if hid not in loc_ids:
+                rep.error('diet.selection', hid,
+                          f'hidden location {hid} is not a seed location')
+        if set(selection.get('routine_private_keys_dropped', [])) & \
+                set(selection.get('routine_public_keys', [])):
+            rep.error('diet.selection', 'routine_keys',
+                      'a private routine key is also public')
+        full_keys = [k for k in selection.get('full_row_keys', [])
+                     if k != 'routine']
+        for example in selection.get('examples', []):
+            loc = example.get('location_id')
+            residents = [n for n in npcs if n['loc_id'] == loc]
+            if example.get('full_npc_ids') != \
+                    [n['npc_id'] for n in residents]:
+                rep.error('diet.selection', loc,
+                          f'golden full-row ids for {loc} stale vs seed')
+            rows = [{k: n[k] for k in full_keys} for n in residents]
+            if example.get('full_chars') != _compact(rows):
+                rep.error('diet.selection', loc,
+                          f'golden full-row chars for {loc} stale')
+            if example.get('remote_omitted') != len(npcs) - len(residents):
+                rep.error('diet.selection', loc,
+                          f'remote-omitted count for {loc} stale')
+            if loc in hidden:
+                rep.error('diet.selection', loc,
+                          'a narrator-only location is a public example')
+        nira = [n for n in npcs if n['npc_id'] == 'CIV003']
+        loc023 = next((e for e in selection.get('examples', [])
+                       if e.get('location_id') == 'LOC023'), {})
+        if not nira or nira[0]['loc_id'] != 'LOC023' or \
+                'CIV003' not in loc023.get('full_npc_ids', []):
+            rep.error('diet.canon', 'CIV003',
+                      'Nira Sol CIV003 must be a full row at LOC023')
+        envelope = diet.get('delta_envelope', {})
+        overlap = set(envelope.get('keys', [])) & \
+            set(envelope.get('forbidden_keys', []))
+        if overlap:
+            rep.error('diet.envelope', 'delta_envelope',
+                      f'delta envelope both sends and forbids {overlap}')
+        for catalogue in ('npcDirectory', 'locations',
+                          'publicInstitutions', 'committedHistory'):
+            if catalogue not in envelope.get('forbidden_keys', []):
+                rep.error('diet.envelope', catalogue,
+                          f'{catalogue} must stay out of the delta')
+        ledger = diet.get('history_ledger', {})
+        if ledger.get('verbatim_scenes') not in (2, 3):
+            rep.error('diet.ledger', 'verbatim_scenes',
+                      'verbatim scene count outside the reviewed 2-3')
+        for line in ledger.get('examples', []):
+            if len(line) > ledger.get('ledger_line_max_chars', 0):
+                rep.error('diet.ledger', line[:40],
+                          'ledger example breaks its own length cap')
+        salvage = diet.get('salvage', {})
+        cases = salvage.get('cases', [])
+        case_ids = [c.get('id') for c in cases]
+        if len(case_ids) != len(set(case_ids)) or len(cases) < 12:
+            rep.error('diet.salvage', 'cases',
+                      'salvage corpus needs 12+ uniquely id-ed cases')
+        for case in cases:
+            if case.get('expected') not in salvage.get('outcomes', []):
+                rep.error('diet.salvage', case.get('id', '?'),
+                          'salvage case outcome outside the vocabulary')
+            if not str(case.get('input', '')).strip():
+                rep.error('diet.salvage', case.get('id', '?'),
+                          'salvage case has empty input')
+        if len(salvage.get('choice_pad_pool', [])) < 6:
+            rep.error('diet.salvage', 'choice_pad_pool',
+                      'pad pool must cover a full six-choice scene')
+        policy = diet.get('policy', {})
+        for name in ('core', 'sandbox_delta', 'folder_delta',
+                     'generation_delta'):
+            text = policy.get(name, '')
+            if policy.get('chars', {}).get(name) != len(text):
+                rep.error('diet.policy', name,
+                          f'policy char count for {name} stale')
+        core = policy.get('core', '')
+        for lock in ('player alone owns', 'locationId',
+                     'witnessed or legitimately learned'):
+            if lock not in core:
+                rep.error('diet.policy', 'core',
+                          f'core policy lost its {lock!r} lock')
+        if 'requiresResolution' not in policy.get('folder_delta', ''):
+            rep.error('diet.policy', 'folder_delta',
+                      'folder delta lost the requiresResolution verdict')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
