@@ -1,0 +1,2 @@
+# 0.5.4 — persistent manual checks
+Explicit test controls select a domain and difficulty (40/75/110). Success is score >= target. Force checks cost 10 reserves on either outcome. The SQLite transaction updates the character profile, event ledger and turn together, rejecting stale world snapshots. The narrator receives the latest runtime via profile. No target-specific damage, NPC resistance, recovery or automatic natural-language action classification is implemented. Flutter/Dart unavailable; tests authored but not executed. Standalone HTML dispatch unchanged.

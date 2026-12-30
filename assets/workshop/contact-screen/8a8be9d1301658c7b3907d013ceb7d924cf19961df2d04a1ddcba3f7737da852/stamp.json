@@ -1,0 +1,90 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/contact_book.dart",
+      "sha256": "6ed66aa28ddf6b278ea6fc4f998cfe5e6c7aa7f2568fede64ae0bd621a760a24",
+      "size": 17976
+    },
+    {
+      "path": "inputs/001/campaign_folder.dart",
+      "sha256": "6da4b9c63835116c0f1ab35c2b3886456bf73f56d23929b1f769e5f83bbf0e0f",
+      "size": 8610
+    },
+    {
+      "path": "inputs/002/relay.dart",
+      "sha256": "53aac6fd6a6b4a9f36605390cb4c75da4928f16ccbf126d27109cd74b01abde1",
+      "size": 4206
+    },
+    {
+      "path": "inputs/003/play.dart",
+      "sha256": "1995a09abec6fd21620b68a83130eb544f16381c51ee0c769f1f787d2c2eddc6",
+      "size": 15635
+    },
+    {
+      "path": "inputs/004/contacts.dart",
+      "sha256": "515d9cbed6e1c155c68fa7199ccbbbe0037c737c7a1541de51a7ea92e4ba111c",
+      "size": 17294
+    },
+    {
+      "path": "inputs/005/relay.dart",
+      "sha256": "95b5ba1590075b59254da32ed1216e5c4ab57e43bf1fe1cbddcac91b6654e27e",
+      "size": 629
+    },
+    {
+      "path": "inputs/006/network_branch.py",
+      "sha256": "fceb4326ab8c370d62ef33116285adc71dfaffde22d240c9951e4fbc04d725bf",
+      "size": 2857
+    },
+    {
+      "path": "inputs/007/contact_network.dart",
+      "sha256": "7e6c107ef0543c299d5947bb724342f549d79fc97fd597ba2758df4ef1d49909",
+      "size": 7741
+    }
+  ],
+  "output": {
+    "path": "output/contacts.html",
+    "sha256": "5002ebe2657fbae81c36951f0d36955251ceefc1edd4672733d4c55f676e7fde",
+    "size": 18414
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/contacts.dart",
+    "sha256": "ad7f461e846a2d37f1f085eb3a27c3350c71fd33eb5d393d736c0a790a0b5c89",
+    "size": 1810
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Use the approved contacts projection. Supply a verified save to tools/contacts.dart. Only include the portrait revisions that match observed appearances.",
+    "name": "contact-screen",
+    "provenance": "source",
+    "roles": {
+      "layout": "Searchable mobile roster and layered dossier with explicit relay confirmation."
+    },
+    "settings": {
+      "paths": [
+        "lib/core/contact_book.dart",
+        "lib/core/campaign_folder.dart",
+        "lib/core/relay.dart",
+        "lib/play.dart",
+        "lib/contacts.dart",
+        "tools/relay.dart",
+        "tools/network_branch.py",
+        "tools/contact_network.dart"
+      ],
+      "release": "1.5.2"
+    },
+    "tool": "Dart and HTML",
+    "uses": [
+      {
+        "how": "Match the generated faces by observed fingerprint.",
+        "role": "identity",
+        "skill": "contact-network@f1a611780e00749d3e48a964249c04916fcda9690824bc6b6aec2d4ace619dfc"
+      },
+      {
+        "how": "Expose only discovered links, never private sheet data.",
+        "role": "mechanics",
+        "skill": "npc-web@52087d6a94e1664bf02334b35aa16f0c4f77c342a6947b2a9156acca7c6f40c8"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "inputs": [],
+  "output": {
+    "path": "output/3.png",
+    "sha256": "cd876ad75e9d5cc931844f17d8a159ebc2b99530e307a8bf16eca79caea870bf",
+    "size": 14855
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/contacts-art.cjs",
+    "sha256": "5e37c8ab0ef9c47bd29167fcbd94012132dc90dbeb02a81fd0ae984f993522a7",
+    "size": 1244
+  },
+  "spec": {
+    "kind": "portrait",
+    "method": "Render the exact supplied thumbnail window from IMG_1449.webp. The private screen is referenced by digest.",
+    "name": "contact-thumbnail",
+    "provenance": "source",
+    "roles": {
+      "identity": "Last observed presentation for profile tile 3"
+    },
+    "settings": {
+      "paths": [],
+      "reference_sha256": "a0647ef06337be58d0d8bc378fe24a0d1fd541fee145b76715638a1342ee5910",
+      "release": "1.5.2",
+      "tile": 3
+    },
+    "tool": "Playwright Chromium",
+    "uses": []
+  }
+}

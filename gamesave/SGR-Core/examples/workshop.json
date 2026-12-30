@@ -1,0 +1,13 @@
+{
+  "subject": "Concepts for the same customs shift. Keep the crate sealed.",
+  "shared": {"time": "23:57", "view": "Inside the cargo lift", "key light": "Amber cage lamp above the left shoulder"},
+  "uses": [
+    {"skill": "portrait-study", "role": "style", "how": "Reuse tactile brushwork and facial focus only."},
+    {"skill": "night-freight", "role": "palette", "how": "Use vermilion only for the seal."},
+    {"skill": "freight-opening", "role": "setting", "how": "Keep the two ends of the broken cable in view."}
+  ],
+  "items": {
+    "pilot": "Frame the listening pilot in three-quarter profile. Use approved jacket and portrait references.",
+    "evidence": "Show only the seal and crate corner in close-up. Leave the contents unseen."
+  }
+}

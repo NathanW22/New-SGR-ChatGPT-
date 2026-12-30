@@ -1,0 +1,28 @@
+{
+  "inputs": [],
+  "output": {
+    "path": "output/SGR-Gate-Dispatch.html",
+    "sha256": "6aeb7b8af694c7bd0227b7c11439462560e55aa5a767290a01b23a18a8070ac7",
+    "size": 236159
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/package_release.py",
+    "sha256": "2d5d70b55dc02b732fd94b2929cff62e3fff0886417cfbc60479e58de67064bd",
+    "size": 3035
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Update visible release label only; no runtime rebuild.",
+    "name": "gate-dispatch-version",
+    "provenance": "source",
+    "roles": {
+      "workflow": "Version label maintenance"
+    },
+    "settings": {
+      "release": "1.5.3"
+    },
+    "tool": "Python text replacement",
+    "uses": []
+  }
+}

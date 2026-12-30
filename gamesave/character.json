@@ -1,0 +1,43 @@
+{
+  "abilities": [
+    "Force Magnetism (receptive adults)",
+    "Psychological Architect",
+    "Soul Resonance (willing individuals)",
+    "Force Domination (nonsexual)"
+  ],
+  "age": 29,
+  "alive": true,
+  "attributes": {
+    "agility": 95,
+    "charisma": 98,
+    "combat_aptitude": 99,
+    "endurance": 90,
+    "engineering": 99,
+    "force_control": 95,
+    "force_sensitivity": 100,
+    "intelligence": 98,
+    "perception": 95,
+    "reflexes": 98,
+    "strength": 90,
+    "willpower": 98
+  },
+  "backstory": "Taken from Earth by Jedi at age 3; trained by Mace Windu, experienced cruel treatment; undercover for Vagabond intelligence network for four years.",
+  "character_class": "Chosen One",
+  "credits": 184975,
+  "force": 94,
+  "id": "rick_skywalker",
+  "max_force": 100,
+  "max_vitality": 140,
+  "name": "Rick Skywalker",
+  "perks": [
+    "Dominating Presence",
+    "Apex Duelist",
+    "Limitless Force Potential",
+    "Force Prodigy",
+    "Technological Savant",
+    "Master Seducer"
+  ],
+  "primary": "Dark Jedi",
+  "secondary": "Engineering",
+  "vitality": 140
+}

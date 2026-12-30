@@ -1,0 +1,15 @@
+{
+  "day": 16, "hour": 21, "turn": 85,
+  "residents": [
+    {"id":"local-1","name":"Vara","locationId":"LOC005","faction":"RUNR","stage":"Full member","injuries":["Left hand scar"],
+     "dossier":{"Identity":{"age":35},"Inventory":[],"Economy":{"credits":0},"Relationships":{"currentRelationship":"Married"}}}
+  ],
+  "committedProse":["Vara works as a Gate Engineer. She left the last scanner with the search party."],
+  "request": {
+    "locationId":"LOC005",
+    "npcRepairs":[
+      {"id":"local-1","reason":"The search party returns for the guide.",
+       "facts":{"class":"Gate Engineer"},"evidence":"Vara works as a Gate Engineer."}
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Character mechanics 0.5.3
+Starting numeric scores compile into persistent profile JSON. Unspecified standard attributes default to 50. No point budget. Recognized perks have deterministic check bonuses; duplicate names are case insensitive. Custom perks remain unmapped. Growth is a reserved effect identifier, not implemented progression. Check scores are previews, not committed action resolution. No active powers are granted. Origin compiler remains pending. Flutter runtime tests not executed in editing environment.

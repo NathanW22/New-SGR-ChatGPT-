@@ -1,0 +1,74 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/builtin_skills.py",
+      "sha256": "d1eb14d9ff1897c31ca88b6c67ed12c48d1f666562ab20ada08b904145125a41",
+      "size": 5093
+    },
+    {
+      "path": "inputs/001/campaign_handoff.py",
+      "sha256": "acac4541c5032dadb933f7acc56c99ee7e7a380d9597a70b7f258d1aa3ecd5fe",
+      "size": 5170
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "3c1b5ccfea686efba772a7d45240a8905a811bd325e729fa74506f0fd2cdd065",
+      "size": 7801
+    },
+    {
+      "path": "inputs/003/world_sim.py",
+      "sha256": "3a81f8f47527f4d7513c0bc621bae1dec58d32011b827d81de331eb4e55cff26",
+      "size": 9868
+    },
+    {
+      "path": "inputs/004/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/005/appearance.py",
+      "sha256": "44aa5a934f2d56ceaea39363a51c39c6e679b92f334bafe7c2ffe578570bd8b8",
+      "size": 9808
+    },
+    {
+      "path": "inputs/006/portrait_brief.py",
+      "sha256": "041ea11f62b58553c9a70b4d996d33d313dd1aa0eb0791ef36ddd1b99a4cff7a",
+      "size": 4452
+    },
+    {
+      "path": "inputs/007/asset_skills.py",
+      "sha256": "9dbacf7d5f99c70d79ef4acd9a5f1107ce15d67c0c6dafcf12191f122502ac86",
+      "size": 12091
+    },
+    {
+      "path": "inputs/008/asset_bridge.py",
+      "sha256": "3269b35b63f9b1aaae1379966814ba82d3d8fd574f214dc8698cdb584938197d",
+      "size": 3902
+    }
+  ],
+  "output": {
+    "path": "output/opening.json",
+    "sha256": "ec4dbd2ba1171b99d9b3d0e9cd959eefe1741a043e8d0a9dce1a6577cad4114f",
+    "size": 934
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/demo_campaign.py",
+    "sha256": "8b316cbbd83bf598027b5114c6788476001f70672e2fd294100ad3b64ba0f254",
+    "size": 3333
+  },
+  "spec": {
+    "kind": "scene",
+    "method": "Create the independent Night Freight demo. Keep only the opening the player can see.",
+    "name": "freight-opening",
+    "provenance": "source",
+    "roles": {
+      "prop": "A sealed freight crate. The source of the knocks stays out of sight.",
+      "setting": "A wire-mesh cargo lift below customs. The severed upper cable hangs in two pieces.",
+      "story": "The freight lift stops one deck below the customs floor. A voice on the emergency line reads out the serial number of a crate beside your boot. “I need you to check the seal.”\n\nThrough the wire mesh you can see both ends of the lift cable. Someone has cut the upper one. The car is still rising.\n\nThe crate gives three soft knocks. On the other end of the line, the dispatcher whispers, “That was supposed to be empty.”"
+    },
+    "settings": {},
+    "tool": "Python 3.11+",
+    "uses": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "day": 16, "hour": 21, "turn": 84,
+  "knownNames": ["Veyra Kael"], "hasGate": false,
+  "request": {
+    "locationId": "LOC005",
+    "npcRequests": [
+      {"reason": "The survey crew lost its guide at the tree line.", "locks": {"faction": "RUNR", "class": "Gate Engineer", "stage": "Initiate"}}
+    ],
+    "gateRequest": {
+      "reason": "The survey stakes began ringing in sequence after sunset.",
+      "locks": {"rank":"S","size":"Large","classification":"Nexus","entityType":"Force-altered entity","bleeding":true}
+    }
+  }
+}

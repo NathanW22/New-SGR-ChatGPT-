@@ -1,0 +1,42 @@
+[
+  {
+    "npc_id": "ARC-SV",
+    "name": "Sera Voss",
+    "species": "",
+    "role": "Rival hunter",
+    "loc_id": "",
+    "faction_id": "HUNT",
+    "dialogue_voice": "Names a price before she asks a question.",
+    "key_traits": "Values clean contracts. A competing claim can become a temporary alliance."
+  },
+  {
+    "npc_id": "ARC-ZV",
+    "name": "Zara Ven",
+    "species": "",
+    "role": "Seer connected to the Precursors",
+    "loc_id": "",
+    "faction_id": "PREC",
+    "dialogue_voice": "Describes the sound or texture of a vision before offering its meaning.",
+    "key_traits": "Distinguishes a possible future from a memory. Resists being treated as an oracle."
+  },
+  {
+    "npc_id": "ARC-DV",
+    "name": "Darth Vethis",
+    "species": "",
+    "role": "Sith adversary pursuing Gate power",
+    "loc_id": "",
+    "faction_id": "SITH",
+    "dialogue_voice": "Asks opponents to account for the cost of their convictions.",
+    "key_traits": "Cultivates dependency. Ascension requires a resolved story event."
+  },
+  {
+    "npc_id": "ARC-GG",
+    "name": "General Grievous",
+    "species": "Kaleesh cyborg",
+    "role": "Separatist general and Jedi hunter",
+    "loc_id": "",
+    "faction_id": "SEPA",
+    "dialogue_voice": "Short military orders give way to personal challenges.",
+    "key_traits": "Command and trophy collecting. Check era, survival and campaign divergence before use."
+  }
+]

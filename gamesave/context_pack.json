@@ -1,0 +1,23 @@
+{
+  "chapter": "The Tyranus Directive",
+  "character": "rick_skywalker",
+  "choices": [
+    "Shadow the woman",
+    "Intercept the briefcase",
+    "Approach the woman",
+    "Track the Obsidian Venture",
+    "Deploy a tracking device",
+    "Contact Veyra",
+    "Secure the intelligence"
+  ],
+  "day": 2,
+  "gate": {
+    "active": false
+  },
+  "loc": "Nar Shaddaa — Docking platform 92",
+  "local_time": "00:39",
+  "o66": 99,
+  "objective": "Decide how to handle the departing woman and intelligence cylinders",
+  "pending_action": null,
+  "turn": 5
+}

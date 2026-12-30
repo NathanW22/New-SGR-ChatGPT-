@@ -1,0 +1,28 @@
+{
+  "inputs": [],
+  "output": {
+    "path": "output/seamless_contacts.html",
+    "sha256": "ec92ff99ec677be491fd9f53262a6a3ded26a1465c69c22f75db878ec184c3ef",
+    "size": 4071
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/seamless_contacts.py",
+    "sha256": "1be3108c8c19ac380079f53e3b5e44d340fddbe3f89037656307065db32ffd0f",
+    "size": 4773
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Export player-visible records and matching portrait assets into local tabs.",
+    "name": "seamless-contacts",
+    "provenance": "source",
+    "roles": {
+      "workflow": "Read-only offline contact navigation"
+    },
+    "settings": {
+      "release": "1.5.3"
+    },
+    "tool": "Python and HTML",
+    "uses": []
+  }
+}

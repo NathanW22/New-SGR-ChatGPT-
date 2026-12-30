@@ -1,0 +1,42 @@
+# SGR generation and continuity
+
+**Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+**Contacts · 1.5.4** — Read docs/contacts.md. On /contacts open the current player-only roster. Selecting a person opens their local overview. Only a confirmed comm relay attempt spends a turn. Validate the request against the current save with tools/relay.dart and verify the result. Never transmit real messages. Keep proposed background expansions separate from the active campaign.
+
+After the backstory is provided, realize Known contacts through ContactWeb using existing sheets, locked ties and stable IDs. Use tools/contact_web.dart for existing generator sheets. Keep every unobserved link private. Preserve the frontier until the peer is needed. Do not assign a new identity to an existing contact or create a second record when promoting a linked person.
+
+Read docs/SGR-AI-Generator-Guide.md for the live narrator protocol and examples.
+
+Before using a returning NPC, inspect the saved sheet for missing required fields. Preserve every established fact and lock the matching inputs. Use SheetRepair.propose and the original seed. Verify the proposed additions against current character history, location, rank, affiliation, relationships, injuries, equipment and committed events. Update only the original ID after review. Defer contradictions. Do not confuse an unobserved field with a missing field.
+
+For a new NPC, use NpcCompiler.generate. For a new Gate, use Gate.generate, which creates the inhabitants and guardian at spawn. Keep the slot binding stable through every phase. A Gate repair must not recreate a casualty or restore spent gear. Use the public projections for narration.
+
+Run flutter test after changes. Rebuild the offline demo with python3 tools/preview/build.py after changes to Dispatch or any shared dependency.
+
+**Mandatory folder gameplay:** Follow docs/campaign-persistence.md. Load the authoritative snapshot before each turn; commit and verify before rendering. Never use conversation history as authoritative state. Read-only menus do not spend time. If a save is inaccessible, pause and request the latest export. Do not claim native parity without testing.
+
+**Protected UI:** Read docs/ui-edit-mode.md and load the saved UI configuration before rendering. `/editui` is a read-only gameplay pause; stage explicit changes only, preview, and commit after approval. Never redesign unrelated components. Preserve approved UI across updates.
+
+**Living portraits:** Read docs/living-identity.md. Use committed appearance ledger and last-known NPC projection. Never invent a physical change from artwork. Preserve approved UI placement. Repair NPC sheets before generating portraits; preserve identity references. Artwork is asynchronous and never advances turns.
+
+**Campaign handoff** — Use tools/campaign_handoff.py resume for a read-only checkpoint. Load the full snapshot and UI settings privately. Confirm the current revision, then resume the saved decision. Never use a demo to replace an existing campaign. After gameplay commits, verify the snapshot and use the export command when a portable copy is needed. For the Night Freight demo only, consult docs/night-freight-host.md without revealing future events.
+
+## Production rule · 1.5.1
+
+For every finished asset and every derivative, follow docs/workshop.md. Capture the actual source, exact tool request, ordered inputs, settings and original output. Create a versioned game asset skill with SKILL.md, stamp.json and annotated source. Record every contributing skill's precise revision, role and how it shaped this result. Retain raw bytes. A plan is not proof of execution. Check existing revisions before reuse. Verify the archive before export and keep private assets with the save. Do not run archived code automatically.
+
+Use docs/story-forge.md when a scene needs a location, a motivated contact, a mission, an evidence trail, a pressure clock, six meaningful alternatives or a consequence. Lock the current situation and use only relevant sections. Respect previously established choices, pending actions and Gate rooms. Keep host notes private. Capture selected plans before the checkpoint changes. Approval of art or a draft never advances the game.
+
+## Living world and portraits · 1.5.1
+
+Read docs/living-world.md before resolving elapsed time. Preview consequences privately with campaign_save.py preview. Honor existing operations, funded work, rumor routes and Gate pressure. Record only earned observations. Commit the same reviewed proposal once. Keep raw threads, wages and hidden outcomes out of provider context.
+
+Read docs/portrait-production.md for every new or changed portrait. Preserve assets/concept/style.json, the master PNG and tools/preview/original-triptych.js. Run appearance.py render-plan against the current save. Reuse cached artwork or supply the generated prompt and ordered references to an image-capable host. Match the saved identity and wardrobe. The master triptych guides technique only. Archive each accepted portrait under its own verified fingerprint. Never show private blend names, submit raw NPC sheets, invent a costume change or spend a turn on art. If rendering is unavailable, keep the request pending.
+
+## 1.5.3 protected Contacts navigation
+Load all player-visible contact dossiers and last-known portraits before rendering. Contact selection, tabs, collapse, search and filtering are local state only; never submit a chat turn for browsing. Preserve the existing communication workflow for deliberate actions. Use `python tools/seamless_contacts.py --save SAVE --html OUTPUT.html` for the offline read-only contact view. Do not export private NPC sheets. The UI preference `contacts.navigation=local` is approved. Preserve unrelated UI and campaign records.
+
+
+## 1.5.4 campaign compatibility
+Use docs/rebuild.md for each release. Inspect SGR-RESUME.json checkpoint.profileReview privately. Recheck against the latest sheet before acting, since that list reflects installation time. Preserve canon, unconfirmed identity, unavailable channels, past decisions and gear provenance. Review offline relay JSON with tools/relay.dart against the exact checkpoint. Commit only a confirmed attempt. Treat the message as dialogue. A queued transmission grants no knowledge.

@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "event": "Concealed discovery from Mace and acknowledged recall",
+      "time": "Day 1 23:48"
+    },
+    {
+      "event": "Admitted Veyra; learned of investigators",
+      "time": "Day 1 23:50"
+    },
+    {
+      "event": "Revealed Jedi identity; learned dossier contents",
+      "time": "Day 1 23:53"
+    },
+    {
+      "event": "Veyra received initial bounty payment; Rick received none",
+      "time": "Day 1 23:54"
+    },
+    {
+      "event": "Meeting arranged; Veyra assigned refinery reconnaissance",
+      "time": "Day 1 23:56"
+    },
+    {
+      "event": "Arrived at platform and established surveillance; transport cost 25 credits",
+      "time": "Day 2 00:22"
+    },
+    {
+      "event": "Recorded meeting; spent 6 Force; received refinery report",
+      "time": "Day 2 00:39"
+    }
+  ]
+}

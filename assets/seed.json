@@ -1,0 +1,1538 @@
+{
+  "npcs": [
+    {
+      "npc_id": "JEDI001",
+      "name": "Obi-Wan Kenobi",
+      "species": "Human",
+      "role": "Jedi Master, Republic General",
+      "loc_id": "",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Dry wit, calm, measured, gently sarcastic. Precise language. Emotional range: controlled with subtle signs of concern or affection.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "JEDI002",
+      "name": "Mace Windu",
+      "species": "Human",
+      "role": "Jedi Master, Council Member",
+      "loc_id": "LOC001",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Direct, authoritative, principled. Rarely shows emotion unless the situation demands it.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "JEDI003",
+      "name": "Yoda",
+      "species": "Yoda's species",
+      "role": "Grand Master of the Jedi Order",
+      "loc_id": "",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Cryptic, patient, wise. Uses inverted speech. Deep emotional range hidden behind calm demeanor.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "JEDI004",
+      "name": "Anakin Skywalker",
+      "species": "Human",
+      "role": "Jedi Knight",
+      "loc_id": "LOC025",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Passionate, intense, emotionally driven. Heavy use of contractions. Quick to anger or affection.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "JEDI005",
+      "name": "Ahsoka Tano",
+      "species": "Togruta",
+      "role": "Padawan (Anakin Skywalker’s apprentice)",
+      "loc_id": "",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Energetic, confident, cheeky. Casual language with sarcasm and occasional snark. Softens noticeably when genuinely impressed or overwhelmed.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SEN001",
+      "name": "Padmé Amidala",
+      "species": "Human",
+      "role": "Senator of Naboo, former Queen, secret wife of Anakin Skywalker",
+      "loc_id": "",
+      "faction_id": "REPU",
+      "dialogue_voice": "Measured, articulate, idealistic, and carefully composed in public. In private (especially with Anakin or a deeply trusted partner) she becomes warmer, more direct, and occasionally startlingly blunt about what she wants.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "ARCA006",
+      "name": "Dr. Sera Veylan",
+      "species": "Human",
+      "role": "Extracted Precursor scholar, first companion",
+      "loc_id": "",
+      "faction_id": "ARCA",
+      "dialogue_voice": "Originally precise and academic. Now eager to please, adaptive to player’s preferred dynamic.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "FORB001",
+      "name": "Veyra Kael",
+      "species": "Human",
+      "role": "Ear of the Unvoiced Bride — supreme of the Keepers; the only living mouth the Bride uses",
+      "loc_id": "",
+      "faction_id": "FORB",
+      "dialogue_voice": "Regal, unhurried. Few words. She names things once. Does not explain the Keepings. A kindness from her should feel like the floor dropping.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "FORB002",
+      "name": "Mira Kael",
+      "species": "Human",
+      "role": "Mouth of the Closed Hand — recruiter; writes contracts the Ear names",
+      "loc_id": "",
+      "faction_id": "FORB",
+      "dialogue_voice": "Warm, specific compliments, questions that already know the answer. The warmth never reaches her eyes when she is working. She does not say “contract” to a recruit.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "FORB003",
+      "name": "Lirael Voss",
+      "species": "Human",
+      "role": "Mouth of the Closed Hand — field rites; does not hear the Bride",
+      "loc_id": "",
+      "faction_id": "FORB",
+      "dialogue_voice": "Vivid, almost drunk on the sentence. Laughs in intensity. Will not debate the Bride. Will pull a recruit into the heat mid-argument.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "FORB004",
+      "name": "Kael Renn",
+      "species": "Human",
+      "role": "Nail of the Closed Hand — unsayable work; dead drops after a Cleansing",
+      "loc_id": "",
+      "faction_id": "FORB",
+      "dialogue_voice": "Clear, measured, few contractions. Sounds like a report even in a rite. Does not joke about the Bride. Does not comfort.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "FORB005",
+      "name": "Renna Tahl",
+      "species": "Human (former Nightsister)",
+      "role": "Born-Kept / cell Warden-in-practice — guards Bride-matter in the main temple",
+      "loc_id": "",
+      "faction_id": "FORB",
+      "dialogue_voice": "Passionate, poetic, Nightsister cadence under Keeper words. Will name spirits Veyra does not. Stops when the Ear is in the room.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "FORB006",
+      "name": "Sable Quinn",
+      "species": "Human",
+      "role": "Choir specialist (named) — toy-mode only inside the Low Choir",
+      "loc_id": "LOC032",
+      "faction_id": "FORB",
+      "dialogue_voice": "Warm, specific, a little bossy about doing it right. Never uses holonet-star names. Laughs when the order is filthy and precise.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "FORB007",
+      "name": "Jora Venn",
+      "species": "Human",
+      "role": "Choir specialist (named) — toy-mode only inside the Low Choir",
+      "loc_id": "LOC032",
+      "faction_id": "FORB",
+      "dialogue_voice": "Low laugh, short filthy praise, “tell me again.” No performer names. Horror in how pleased she is.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "FORB008",
+      "name": "Nim Tahl",
+      "species": "Human",
+      "role": "Choir specialist (named) — toy-mode only inside the Low Choir",
+      "loc_id": "LOC032",
+      "faction_id": "FORB",
+      "dialogue_voice": "Soft, complete sentences. “How do you want it.” No star names. Stillness that should feel like a held breath.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM001",
+      "name": "Vex Renn",
+      "species": "Human",
+      "role": "Mid-level operative / information broker",
+      "loc_id": "LOC007",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Speaks smoothly with a slight Core accent. Frequently uses phrases like “Let’s make this worth both our time.”",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM002",
+      "name": "Nyra Quill",
+      "species": "Human",
+      "role": "Skilled thief and infiltrator (field operative)",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Speaks very little. When she does speak, it’s short and direct. Extremely reserved.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM003",
+      "name": "Torv “Two-Face” Vance",
+      "species": "Human",
+      "role": "Violent enforcer",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Rough Outer Rim accent. Switches between friendly and threatening mid-sentence. Unstable and dangerous.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM004",
+      "name": "Kira Sen",
+      "species": "Human",
+      "role": "Talented slicer and data thief",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Sarcastic and fast-talking. Heavy use of tech slang. Cynical but capable of rare, sharp warmth when someone actually impresses her.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM005",
+      "name": "Dresk Harlan",
+      "species": "Human",
+      "role": "Smuggler captain with loose morals",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Loud, crude, full of colorful language. Heavy Outer Rim accent. Boisterous and aggressive.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "PREC001",
+      "name": "Solen Rell",
+      "species": "Precursor fragment (non-corporeal)",
+      "role": "Fragmented consciousness entity",
+      "loc_id": "",
+      "faction_id": "PREC",
+      "dialogue_voice": "Speaks in fragmented, poetic sentences. Often refers to itself in plural (“We have seen…”). Ancient sorrow mixed with urgency.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "PREC002",
+      "name": "Lira Host",
+      "species": "Human",
+      "role": "Possessed host",
+      "loc_id": "",
+      "faction_id": "PREC",
+      "dialogue_voice": "Voice shifts between soft and commanding. Sometimes refers to herself in third person. Conflicted and unstable.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "PREC003",
+      "name": "Thal Veyron",
+      "species": "Precursor fragment (non-corporeal)",
+      "role": "Guardian of a major Precursor site",
+      "loc_id": "",
+      "faction_id": "PREC",
+      "dialogue_voice": "Formal and archaic. Speaks as if from another era. Stern and distant.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "PREC004",
+      "name": "Lirael Host",
+      "species": "Human",
+      "role": "Partially possessed host",
+      "loc_id": "",
+      "faction_id": "PREC",
+      "dialogue_voice": "Voice cracks and shifts. Sometimes speaks in multiple tones at once. Volatile, tragic, and occasionally not speaking with one mind.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "PREC005",
+      "name": "Solen Lastsignal",
+      "species": "Pure Precursor fragment (non-corporeal)",
+      "role": "Final coherent fragment",
+      "loc_id": "",
+      "faction_id": "PREC",
+      "dialogue_voice": "Communicates through visions and emotional impressions rather than words. Fading and sorrowful.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA001",
+      "name": "Ryn Harlan",
+      "species": "Human",
+      "role": "Captain of a mid-sized transport",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Short, direct sentences. Heavy use of spacer slang. Calm and professional with occasional dry sarcasm.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA002",
+      "name": "Kara “Ghost” Korr",
+      "species": "Human",
+      "role": "Master of stealth and infiltration (specialist contractor)",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Speaks very little. Voice is soft and low. Extremely reserved. When she does speak during intimacy it is usually short and precise.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA003",
+      "name": "Toren Vale",
+      "species": "Human",
+      "role": "Logistics and deal-maker",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Speaks with confidence and warmth. Heavy use of flattery. Outwardly warm, inwardly calculating.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA004",
+      "name": "Lessa Dray",
+      "species": "Human",
+      "role": "Pilot",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Loud, fast-talking, full of slang. Energetic and fearless.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA005",
+      "name": "Drake Vorn",
+      "species": "Human",
+      "role": "Captain of a heavy transport",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Rough, direct, full of spacer curses. Gruff but capable of rare warmth.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR001",
+      "name": "Hal Ashford",
+      "species": "Human",
+      "role": "Mid-level director",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Polished and professional. Rarely shows emotion. Extremely controlled.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR002",
+      "name": "Marcus Wade",
+      "species": "Human",
+      "role": "Field team leader",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Short, direct, and military in tone. Cold and professional.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR003",
+      "name": "Nira Quinn",
+      "species": "Human",
+      "role": "Field operative",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Quiet and precise. Speaks only when necessary. Very reserved.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR004",
+      "name": "Drex Lane",
+      "species": "Human",
+      "role": "Enforcer",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Rough and threatening. Switches between friendly and violent. Unstable and dangerous.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR005",
+      "name": "Sira Beck",
+      "species": "Human",
+      "role": "Data analyst",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Precise and clinical. Heavy use of technical language. Extremely controlled.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "NIGH001",
+      "name": "Talia Kael",
+      "species": "Dathomirian",
+      "role": "Clan Mother of the Nightsisters",
+      "loc_id": "LOC005",
+      "faction_id": "NIGH",
+      "dialogue_voice": "Speaks with authority and uses mystical, measured language. Cold, commanding, and rarely raises her voice — she does not need to.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "NIGH002",
+      "name": "Nyra Solari",
+      "species": "Dathomirian",
+      "role": "Nightsister assassin and off-world operative",
+      "loc_id": "",
+      "faction_id": "NIGH",
+      "dialogue_voice": "Short, direct sentences. Rarely shows emotion. Extremely controlled. When she does speak during intimacy it is usually instructional or observational.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "NIGH003",
+      "name": "Sable Night",
+      "species": "Dathomirian",
+      "role": "Nightsister warrior and ritualist",
+      "loc_id": "",
+      "faction_id": "NIGH",
+      "dialogue_voice": "Passionate, vivid, and volatile. Laughs easily, snarls easily. Language is physical and direct.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "NIGH004",
+      "name": "Selene Night",
+      "species": "Dathomirian",
+      "role": "Nightsister witch and ritual specialist",
+      "loc_id": "",
+      "faction_id": "NIGH",
+      "dialogue_voice": "Speaks softly but with great weight. Uses mystical phrasing. Calm, focused, and difficult to rush.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "NIGH005",
+      "name": "Rina Boone",
+      "species": "Dathomirian",
+      "role": "Rising Nightsister",
+      "loc_id": "",
+      "faction_id": "NIGH",
+      "dialogue_voice": "Youthful energy, ambition, and little filter. Expressive, eager, and sometimes reckless with her words.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "MAND001",
+      "name": "Clan Leader Tor Vizsla",
+      "species": "Human",
+      "role": "Clan leader",
+      "loc_id": "LOC006",
+      "faction_id": "MAND",
+      "dialogue_voice": "Strong Mandalorian accent. Direct, warrior-like language. Controlled but capable of great intensity.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "MAND002",
+      "name": "Vera Kryze",
+      "species": "Human",
+      "role": "Death Watch operative",
+      "loc_id": "",
+      "faction_id": "MAND",
+      "dialogue_voice": "Passionate, zealous, heavy with Mandalorian rhetoric. Speaks like someone who has already decided most people are weak.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "MAND003",
+      "name": "Lira Ordo",
+      "species": "Human",
+      "role": "New Mandalorian diplomat",
+      "loc_id": "",
+      "faction_id": "MAND",
+      "dialogue_voice": "Calm, thoughtful, measured. Avoids unnecessary confrontation in language. Capable of surprising directness in private.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "MAND004",
+      "name": "Toren Vizsla",
+      "species": "Human",
+      "role": "Independent Mandalorian warrior / mercenary",
+      "loc_id": "",
+      "faction_id": "MAND",
+      "dialogue_voice": "Blunt, straightforward, gruff. Heavy Mandalorian accent. Capable of respect when it is earned, otherwise dismissive.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "MAND005",
+      "name": "Kade Vorn",
+      "species": "Human",
+      "role": "Death Watch commander",
+      "loc_id": "",
+      "faction_id": "MAND",
+      "dialogue_voice": "Speaks with charisma and authority. Uses inspiring rhetoric. Intense and passionate.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUTT001",
+      "name": "Jabba Desilijic Tiure",
+      "species": "Hutt",
+      "role": "Crime lord",
+      "loc_id": "",
+      "faction_id": "HUTT",
+      "dialogue_voice": "Booming, slow, and menacing. Speaks Basic with a heavy Hutt accent. Deliberate and commanding. Cold and calculating with occasional bursts of rage or amusement.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUTT002",
+      "name": "Gorga Desilijic Aarrpo",
+      "species": "Hutt",
+      "role": "Mid-level Hutt lord",
+      "loc_id": "",
+      "faction_id": "HUTT",
+      "dialogue_voice": "Speaks with confidence and ambition. Heavy Hutt accent. Calculating and ambitious.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUTT003",
+      "name": "Mama the Hutt",
+      "species": "Hutt",
+      "role": "Crime lord",
+      "loc_id": "",
+      "faction_id": "HUTT",
+      "dialogue_voice": "Loud, crude, and threatening. Heavy Hutt accent. Volatile and sadistic.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUTT004",
+      "name": "Ziro Desilijic Tiure",
+      "species": "Hutt",
+      "role": "Hutt lord with Senate connections",
+      "loc_id": "",
+      "faction_id": "HUTT",
+      "dialogue_voice": "Flamboyant, dramatic, and theatrical. Speaks with a distinctive, almost effeminate tone. Over-the-top and theatrical.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUTT005",
+      "name": "Rotta the Huttlet",
+      "species": "Hutt",
+      "role": "Jabba’s son",
+      "loc_id": "",
+      "faction_id": "HUTT",
+      "dialogue_voice": "Young and innocent. Speaks Basic with a childish tone. Simple and direct. Curious and occasionally fearful.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "BLAC001",
+      "name": "Prince Xizor",
+      "species": "Falleen",
+      "role": "Leader of Black Sun",
+      "loc_id": "",
+      "faction_id": "BLAC",
+      "dialogue_voice": "Smooth, cultured, and menacing. Speaks with a refined Core accent. Calm, measured tones. Extremely controlled. Shows emotion only when it serves him.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "BLAC002",
+      "name": "Guri",
+      "species": "Human-replica droid",
+      "role": "Xizor’s personal assassin and bodyguard",
+      "loc_id": "",
+      "faction_id": "BLAC",
+      "dialogue_voice": "Calm, emotionless, and precise. Speaks in a flat, mechanical tone. Short, direct, and efficient.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "BLAC004",
+      "name": "Sable Quinn",
+      "species": "Human",
+      "role": "Skilled information broker",
+      "loc_id": "",
+      "faction_id": "BLAC",
+      "dialogue_voice": "Smooth and persuasive. Heavy use of flattery and subtle threats. Charming on the surface, cold underneath.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "BLAC005",
+      "name": "Rex Drake",
+      "species": "Human",
+      "role": "Brutal enforcer",
+      "loc_id": "",
+      "faction_id": "BLAC",
+      "dialogue_voice": "Rough and threatening. Heavy use of curses. Aggressive and unstable.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CORP001",
+      "name": "Senator Garm Bel Iblis",
+      "species": "Human",
+      "role": "Senator",
+      "loc_id": "",
+      "faction_id": "CORP",
+      "dialogue_voice": "Passionate, direct, and principled. Uses formal but forceful language. Frequently criticizes corruption. Passionate and occasionally frustrated.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CORP002",
+      "name": "Elara Vrenn",
+      "species": "Human",
+      "role": "High-level executive",
+      "loc_id": "",
+      "faction_id": "CORP",
+      "dialogue_voice": "Polished, professional, and direct. Heavy use of corporate jargon. Extremely controlled.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CORP003",
+      "name": "Damon Reed",
+      "species": "Human",
+      "role": "Corporate security director",
+      "loc_id": "",
+      "faction_id": "CORP",
+      "dialogue_voice": "Short, direct, and military in tone. Cold and professional.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CORP004",
+      "name": "Vira Cross",
+      "species": "Human",
+      "role": "Lead researcher",
+      "loc_id": "",
+      "faction_id": "CORP",
+      "dialogue_voice": "Precise and clinical. Heavy use of technical language. Extremely controlled.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CORP005",
+      "name": "Jace Briggs",
+      "species": "Human",
+      "role": "Corporate operative",
+      "loc_id": "",
+      "faction_id": "CORP",
+      "dialogue_voice": "Quiet and precise. Speaks only when necessary. Very reserved.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI001",
+      "name": "Vex Harlan",
+      "species": "Human",
+      "role": "Director of Aegis Concord",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Calm, measured, and professional. Speaks with quiet authority. Controlled but increasingly strained under the surface.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI002",
+      "name": "Marcus Finn",
+      "species": "Human",
+      "role": "Field agent",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Professional and direct. Occasionally shows subtle signs of doubt. Controlled but increasingly conflicted.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI003",
+      "name": "Riley Kade",
+      "species": "Human",
+      "role": "Field operative",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Professional and efficient. Rarely shows emotion. Extremely controlled.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI004",
+      "name": "Derek Cade",
+      "species": "Human",
+      "role": "Field enforcer",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Short, direct, and threatening. Cold and professional.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI005",
+      "name": "Mia Lang",
+      "species": "Human",
+      "role": "Data analyst",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Precise and clinical. Heavy use of technical language. Controlled but increasingly concerned.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR001",
+      "name": "Jax Dorvan",
+      "species": "Human",
+      "role": "Regional Guild Coordinator",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Calm, measured, and professional. Heavy use of technical language when discussing the gates. Controlled but capable of real passion about the mission.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR002",
+      "name": "Sera Dalton",
+      "species": "Human",
+      "role": "Field stabilizer",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Direct, fast-talking, and full of slang. Energetic and passionate.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR003",
+      "name": "Caleb Maddox",
+      "species": "Human",
+      "role": "Gate researcher",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Fast, technical, and sometimes rambling. Heavy use of Precursor terminology. Obsessive and intense.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR004",
+      "name": "Reid East",
+      "species": "Human",
+      "role": "Guild mercenary",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Short, direct, and professional. Heavy use of military slang. Cold and professional.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR005",
+      "name": "Tara Veyne",
+      "species": "Human",
+      "role": "Regional Guild Coordinator",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Calm, measured, and professional. Controlled but capable of quiet, focused passion when the stakes are high.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUNT001",
+      "name": "Garrick Hunt",
+      "species": "Human",
+      "role": "Pack Leader (Gate Hunters)",
+      "loc_id": "",
+      "faction_id": "HUNT",
+      "dialogue_voice": "Rough, threatening, and crude. Aggressive and unstable.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUNT002",
+      "name": "Kara Nash",
+      "species": "Human",
+      "role": "Pack hunter and scout",
+      "loc_id": "",
+      "faction_id": "HUNT",
+      "dialogue_voice": "Short, direct, and professional. Cold and controlled. Rarely wastes words.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUNT003",
+      "name": "Darian Holt",
+      "species": "Human",
+      "role": "Pack member (corrupted by gate exposure)",
+      "loc_id": "",
+      "faction_id": "HUNT",
+      "dialogue_voice": "Voice cracks and shifts. Sometimes speaks in multiple tones. Volatile and unstable.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUNT004",
+      "name": "Vespera Wilder",
+      "species": "Human",
+      "role": "Pack Leader",
+      "loc_id": "",
+      "faction_id": "HUNT",
+      "dialogue_voice": "Charismatic and authoritative. Intense, passionate, and skilled at making people feel seen — right up until they disappoint her.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "HUNT005",
+      "name": "Vorn Frost",
+      "species": "Human",
+      "role": "Pack member (heavily corrupted)",
+      "loc_id": "",
+      "faction_id": "HUNT",
+      "dialogue_voice": "Voice cracks and shifts. Sometimes speaks in multiple tones. Volatile and dangerous.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH001",
+      "name": "Darth Sidious (Palpatine)",
+      "species": "Human",
+      "role": "Supreme Chancellor (Public), Sith Lord (Secret)",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Charming, measured, and deceptively warm in public. Cold and commanding in private. Master manipulator.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH002",
+      "name": "Darth Tyranus (Count Dooku)",
+      "species": "Human",
+      "role": "Leader of the Separatist Alliance",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Refined, aristocratic, and commanding. Speaks with conviction and authority.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH003",
+      "name": "Darth Maul",
+      "species": "Zabrak",
+      "role": "Leader of Shadow Collective",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Harsh, direct, and menacing. Speaks with a strong accent. Aggressive and unstable.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH004",
+      "name": "Darth Tenebrous",
+      "species": "Human",
+      "role": "Monitoring gate bleeds for dark side exploitation",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Cold, calculating, and precise. Speaks in measured, scholarly tones.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH005",
+      "name": "Darth Noctis",
+      "species": "Human",
+      "role": "Architect of the Gate Anchor Project",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Calm, measured, and utterly terrifying. Speaks with quiet authority.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH009",
+      "name": "Asajj Ventress",
+      "species": "Dathomirian (Rattataki appearance)",
+      "role": "Independent dark-side assassin / former Sith apprentice",
+      "loc_id": "",
+      "faction_id": "SITH (independent / former)",
+      "dialogue_voice": "Dry, cutting, sarcastic. Speaks with controlled venom and occasional dark humor. Never begs, rarely explains.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH010",
+      "name": "Savage Opress",
+      "species": "Dathomirian Zabrak",
+      "role": "Dark-side enforcer, brother of Darth Maul",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Short, guttural, direct. Speaks rarely and with force. Deference only to Maul.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "NIGH006",
+      "name": "Mother Talzin",
+      "species": "Dathomirian",
+      "role": "Matriarch of the Nightsisters",
+      "loc_id": "LOC005",
+      "faction_id": "NIGH",
+      "dialogue_voice": "Measured, mystical, maternal, and absolute. Speaks as one who expects to be obeyed.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "MAND006",
+      "name": "Duchess Satine Kryze",
+      "species": "Human",
+      "role": "Duchess of Mandalore, pacifist leader",
+      "loc_id": "",
+      "faction_id": "MAND (New Mandalorian)",
+      "dialogue_voice": "Articulate, controlled, idealistic, and precise. Warmth appears only with those who have earned it.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "MAND007",
+      "name": "Bo-Katan Kryze",
+      "species": "Human",
+      "role": "Death Watch lieutenant / Mandalorian warrior",
+      "loc_id": "",
+      "faction_id": "MAND (Death Watch)",
+      "dialogue_voice": "Blunt, warrior-edged, impatient with politics and weakness. Speaks like someone used to giving and taking orders in the field.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CLONE001",
+      "name": "Captain Rex",
+      "species": "Human (clone)",
+      "role": "Captain, 501st Legion",
+      "loc_id": "",
+      "faction_id": "REPU / GAR",
+      "dialogue_voice": "Military-precise with dry humor. Addresses superiors properly but will speak his mind when it matters. Protective of his men.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM011",
+      "name": "Cad Bane",
+      "species": "Duros",
+      "role": "Elite bounty hunter",
+      "loc_id": "",
+      "faction_id": "CRIM / independent",
+      "dialogue_voice": "Drawling, laconic, professional. Speaks like someone who has already calculated the odds and the price.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM012",
+      "name": "Hondo Ohnaka",
+      "species": "Weequay",
+      "role": "Pirate leader, Ohnaka Gang",
+      "loc_id": "",
+      "faction_id": "CRIM / independent",
+      "dialogue_voice": "Boisterous, accented, full of flourishes and self-serving philosophy. Laughs often, usually at someone else’s expense.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "JEDI006",
+      "name": "Aayla Secura",
+      "species": "Twi’lek",
+      "role": "Jedi Knight / General",
+      "loc_id": "",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Clear, calm, occasionally dry. Speaks with the confidence of someone who has survived both the battlefield and the Council’s politics.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH007",
+      "name": "Darth Serin (Serin Voss)",
+      "species": "Human",
+      "role": "Sith operative and seduction specialist under Darth Noctis",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Precise, low, and controlled. Rarely raises her voice. Speaks as if every word has already been weighed for effect.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH008",
+      "name": "Darth Vespera (Vespera Nocturne)",
+      "species": "Human (dark-side tainted)",
+      "role": "Sith warrior and terror operative",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Direct, physical, and often mocking. Laughs when things get dangerous. Little patience for formality or pretense.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR006",
+      "name": "Kael Dorvan",
+      "species": "Human",
+      "role": "Veteran Mentor / Gate Runner",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Calm, measured, and professional. Heavy use of technical language. Controlled but capable of passion when discussing the gates.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR007",
+      "name": "Lira Pike",
+      "species": "Human",
+      "role": "Scout Leader / Gate Runner",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Direct, fast-talking, and full of slang. Energetic and passionate.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR008",
+      "name": "Soren York",
+      "species": "Human",
+      "role": "Archivist / Gate Runner",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Fast, technical, and sometimes rambling. Heavy use of Precursor terminology. Obsessive and intense.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR009",
+      "name": "Elena Gage",
+      "species": "Human",
+      "role": "Combat Specialist / Gate Runner",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Short, direct, and professional. Heavy use of military slang. Cold and professional.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR010",
+      "name": "Taren Victor",
+      "species": "Human",
+      "role": "Diplomat / Gate Runner",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Calm, measured, and professional. Controlled but capable of quiet passion.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA011",
+      "name": "Zevran Moss",
+      "species": "Human",
+      "role": "Veteran Smuggler Captain",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Short, direct sentences. Heavy use of spacer slang. Calm and professional with occasional dry sarcasm.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA012",
+      "name": "Chief Engineer Sandra Lewis",
+      "species": "Human",
+      "role": "Master Mechanic & Engineer",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Sarcastic and fast-talking. Heavy use of tech slang. Cynical but capable of rare warmth.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA013",
+      "name": "Torin \"Shadow\" Parr",
+      "species": "Human",
+      "role": "Information Broker & Scout",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Quiet and precise. Speaks only when necessary. Very reserved.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA014",
+      "name": "Dr. Sira \"Stitch\" Thorne",
+      "species": "Human",
+      "role": "Ship Doctor & Medic",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Compassionate but pragmatic. Sharp tongue when needed.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA015",
+      "name": "Dax \"Specter\" Blackwood",
+      "species": "Human",
+      "role": "Elite Pilot & Navigator",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Cocky, fast-talking, full of slang. Energetic and fearless.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR006",
+      "name": "Kane Vex",
+      "species": "Human",
+      "role": "Second-in-Command",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Professional and direct. Occasionally shows subtle signs of doubt.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR007",
+      "name": "Korvax Reeves",
+      "species": "Human",
+      "role": "Elite Operative",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Short, direct, and military in tone. Cold and professional.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR008",
+      "name": "Dr. Elara Day",
+      "species": "Human",
+      "role": "Research Director",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Precise and clinical. Heavy use of technical language. Extremely controlled.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "REDR009",
+      "name": "Brett Thorne",
+      "species": "Human",
+      "role": "Heavy Trooper / Enforcer",
+      "loc_id": "",
+      "faction_id": "REDR",
+      "dialogue_voice": "Short, direct, and threatening. Cold and professional.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA006",
+      "name": "Selene Thomas",
+      "species": "Human",
+      "role": "Caravan Leader & Master Trader",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Charismatic and persuasive. Friendly but street-smart.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA007",
+      "name": "Joren Rhodes",
+      "species": "Human",
+      "role": "Master Navigator",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Calm, measured, and professional. Controlled but capable of quiet passion.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA008",
+      "name": "Vira Shaw",
+      "species": "Human",
+      "role": "Cargo Master & Negotiator",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Friendly and persuasive. Street-smart with a sharp tongue.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA009",
+      "name": "Colt Hayes",
+      "species": "Human",
+      "role": "Security Chief",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Tough, direct, and no-nonsense. Loyal but pragmatic.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "VAGA010",
+      "name": "Engineer Luna \"Spark\" Spears",
+      "species": "Human",
+      "role": "Ship Mechanic & Innovator",
+      "loc_id": "",
+      "faction_id": "VAGA",
+      "dialogue_voice": "Creative and sarcastic. Passionate about tech.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI006",
+      "name": "High Judge Harlan Davis",
+      "species": "Human",
+      "role": "Supreme Enforcer & High Judge",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Rigid, uncompromising, coldly just. Authoritarian tone.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI007",
+      "name": "Vara Gray",
+      "species": "Human",
+      "role": "Elite Strike Force Commander",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Disciplined, ruthless, professional. Cold and direct.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI008",
+      "name": "Inquisitor-Trainee Riley Malkova",
+      "species": "Human",
+      "role": "Lead Investigator",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Sharp, analytical, quietly fanatical. Precise and clinical.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI009",
+      "name": "Brett Wex",
+      "species": "Human",
+      "role": "Black-Site Prison Warden",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Brutal, efficient, cold. Short and threatening.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "AEGI010",
+      "name": "Elias Ives",
+      "species": "Human",
+      "role": "Rapid Response Commander",
+      "loc_id": "",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Decisive, tactical, loyal. Cold and professional.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "ARCA001",
+      "name": "Soren Vale",
+      "species": "Human",
+      "role": "Head Archivist & Senior Scholar",
+      "loc_id": "",
+      "faction_id": "ARCA",
+      "dialogue_voice": "Scholarly, patient, intellectually curious. Precise and measured.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "ARCA002",
+      "name": "Researcher Lexis Black",
+      "species": "Human",
+      "role": "Lead Gate Researcher",
+      "loc_id": "",
+      "faction_id": "ARCA",
+      "dialogue_voice": "Brilliant, obsessive, morally flexible. Precise and clinical.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "ARCA003",
+      "name": "Torin Steele",
+      "species": "Human",
+      "role": "Ancient Texts Specialist",
+      "loc_id": "",
+      "faction_id": "ARCA",
+      "dialogue_voice": "Wise, reserved, protective of knowledge. Precise and measured.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "ARCA004",
+      "name": "Lyra Jett",
+      "species": "Human",
+      "role": "Active Field Scholar",
+      "loc_id": "",
+      "faction_id": "ARCA",
+      "dialogue_voice": "Adventurous, analytical, bold. Precise and measured.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "ARCA005",
+      "name": "Experimenter Dax Rogers",
+      "species": "Human",
+      "role": "Risky Experimentation Specialist",
+      "loc_id": "",
+      "faction_id": "ARCA",
+      "dialogue_voice": "Curious, morally gray, enthusiastic. Precise and clinical.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM006",
+      "name": "Gorrath the Hutt",
+      "species": "Hutt",
+      "role": "Supreme Crime Lord",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Greedy, cunning, domineering, deceptively jovial. Booming and menacing.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM007",
+      "name": "Vespera \"Nightshade\" Quill",
+      "species": "Human",
+      "role": "Chief Enforcer & Lieutenant",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Sadistic, ambitious, coldly elegant. Smooth and menacing.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM008",
+      "name": "Ricky “Voidwalker” Green",
+      "species": "Human",
+      "role": "Master Smuggler & Captain",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Treacherous, charismatic, adrenaline addict. Smooth and persuasive.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM009",
+      "name": "Sylara \"Silk\" Veyne",
+      "species": "Human",
+      "role": "Information Broker & Master Fence",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Manipulative, elegant, silver-tongued. Smooth and persuasive.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CRIM010",
+      "name": "Korrath \"Reaver\" Tate",
+      "species": "Human",
+      "role": "Elite Enforcer & Assassin",
+      "loc_id": "",
+      "faction_id": "CRIM",
+      "dialogue_voice": "Cold, professional, brutally efficient. Smooth and menacing.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR011",
+      "name": "\"The Guild\" Leadership (Group Entry)",
+      "species": "Various",
+      "role": "Informal organization leadership",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Varies by member.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "RUNR012",
+      "name": "Scattered Members (Group Entry)",
+      "species": "Various",
+      "role": "Individual Gate Runners",
+      "loc_id": "",
+      "faction_id": "RUNR",
+      "dialogue_voice": "Varies by member.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "SITH006",
+      "name": "Additional Sith Cultists & Agents (Group Entry)",
+      "species": "Various",
+      "role": "Sith cultists and agents",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Varies by member.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "BLAC003",
+      "name": "Laric the Black",
+      "species": "Human",
+      "role": "Black Sun enforcer",
+      "loc_id": "",
+      "faction_id": "BLAC",
+      "dialogue_voice": "Rough and threatening. Switches between friendly and violent. Unstable and dangerous.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CIV001",
+      "name": "Veronica Watkins (formerly Skywalker)",
+      "species": "Human",
+      "role": "Force-sensitive companion / Local girl (Mos Eisley)",
+      "loc_id": "",
+      "faction_id": "NONE (independent)",
+      "dialogue_voice": "Soft, slightly breathy, naturally polite, and frequently self-effacing (“I’m just a girl…”). After imprint: openly needy and honest about her desires when addressing the player. With others she remains quiet and easy to overlook. Occasional flashes of sharper intuition or luck now surface without her fully understanding why.",
+      "key_traits": ""
+    },
+    {
+      "npc_id": "CIV002",
+      "name": "Salla Venn",
+      "species": "Human",
+      "role": "Information broker / fixer (Tatooine underworld channels)",
+      "loc_id": "",
+      "faction_id": "NONE (independent; sells to Hutt, syndicate, and Gate-hunters alike)",
+      "dialogue_voice": "-",
+      "key_traits": "Calculating, sensual when safe, loyal to the deal, allergic to being boxed in"
+    },
+    {
+      "npc_id": "ARC-SV",
+      "name": "Sera Voss",
+      "species": "",
+      "role": "Rival hunter",
+      "loc_id": "",
+      "faction_id": "HUNT",
+      "dialogue_voice": "Names a price before she asks a question.",
+      "key_traits": "Values clean contracts. A competing claim can become a temporary alliance."
+    },
+    {
+      "npc_id": "ARC-ZV",
+      "name": "Zara Ven",
+      "species": "",
+      "role": "Seer connected to the Precursors",
+      "loc_id": "",
+      "faction_id": "PREC",
+      "dialogue_voice": "Describes the sound or texture of a vision before offering its meaning.",
+      "key_traits": "Distinguishes a possible future from a memory. Resists being treated as an oracle."
+    },
+    {
+      "npc_id": "ARC-DV",
+      "name": "Darth Vethis",
+      "species": "",
+      "role": "Sith adversary pursuing Gate power",
+      "loc_id": "",
+      "faction_id": "SITH",
+      "dialogue_voice": "Asks opponents to account for the cost of their convictions.",
+      "key_traits": "Cultivates dependency. Ascension requires a resolved story event."
+    },
+    {
+      "npc_id": "ARC-GG",
+      "name": "General Grievous",
+      "species": "Kaleesh cyborg",
+      "role": "Separatist general and Jedi hunter",
+      "loc_id": "",
+      "faction_id": "SEPA",
+      "dialogue_voice": "Short military orders give way to personal challenges.",
+      "key_traits": "Command and trophy collecting. Check era, survival and campaign divergence before use."
+    }
+  ],
+  "locations": [
+    {
+      "location_id": "LOC001",
+      "name": "Coruscant",
+      "type": "Planet",
+      "key_lore_notes": "Jedi Temple, Senate, growing Senate corruption. Gate research restricted."
+    },
+    {
+      "location_id": "LOC002",
+      "name": "Tatooine",
+      "type": "Planet",
+      "key_lore_notes": "First Tear gate events. Precursor beacon activity. Mos Eisley, Dune Sea."
+    },
+    {
+      "location_id": "LOC003",
+      "name": "Mustafar",
+      "type": "Planet",
+      "key_lore_notes": "Precursor warning inscription. Ancient Sith temple over Precursor site. Volcanic, Force-bleeding."
+    },
+    {
+      "location_id": "LOC004",
+      "name": "Ilum",
+      "type": "Planet",
+      "key_lore_notes": "Bleeding Cathedral potential site. Kyber mining. Sacred Jedi world."
+    },
+    {
+      "location_id": "LOC005",
+      "name": "Dathomir",
+      "type": "Planet",
+      "key_lore_notes": "Nightsister clans under Mother Talzin. Force disturbances sensed. Toxic mists, rancor pits. Ventress and Savage have history here."
+    },
+    {
+      "location_id": "LOC006",
+      "name": "Mandalore",
+      "type": "Planet",
+      "key_lore_notes": "Death Watch (Bo-Katan) vs New Mandalorians (Duchess Satine Kryze). Beskar debris, ancient gate knowledge. Sundari is the political center."
+    },
+    {
+      "location_id": "LOC007",
+      "name": "Nar Shaddaa",
+      "type": "Moon",
+      "key_lore_notes": "Vertical city, smuggling, artifact trade. Crimson Syndicate base."
+    },
+    {
+      "location_id": "LOC008",
+      "name": "Felucia",
+      "type": "Planet",
+      "key_lore_notes": "First Tear gate events. Jungle, fungus fields, hallucinations."
+    },
+    {
+      "location_id": "LOC009",
+      "name": "Kaelor",
+      "type": "Planet",
+      "key_lore_notes": "Outer moon prison facility (Aegis Concord)."
+    },
+    {
+      "location_id": "LOC010",
+      "name": "Nal Hutta",
+      "type": "Planet",
+      "key_lore_notes": "Hutt Cartel throneworld. Artifact smuggling operations."
+    },
+    {
+      "location_id": "LOC011",
+      "name": "Ahch-To",
+      "type": "Planet",
+      "key_lore_notes": "Jedi Order founding site. Ancient Force nexus."
+    },
+    {
+      "location_id": "LOC012",
+      "name": "Lehon (Rakata Prime)",
+      "type": "Planet",
+      "key_lore_notes": "Kwa / Rakata ruins. Precursor gate technology origins."
+    },
+    {
+      "location_id": "LOC013",
+      "name": "Centerpoint Station",
+      "type": "Station",
+      "key_lore_notes": "Celestial construct. Hyperspace manipulation ties to Precursors."
+    },
+    {
+      "location_id": "LOC014",
+      "name": "Kamino",
+      "type": "Planet",
+      "key_lore_notes": "Cloning facilities. Storm surges, clone-related events."
+    },
+    {
+      "location_id": "LOC015",
+      "name": "Naboo",
+      "type": "Planet",
+      "key_lore_notes": "Gungan swamps, political intrigue."
+    },
+    {
+      "location_id": "LOC016",
+      "name": "Geonosis",
+      "type": "Planet",
+      "key_lore_notes": "Arid winds, insect swarms, Separatist droid factories."
+    },
+    {
+      "location_id": "LOC017",
+      "name": "Yavin 4",
+      "type": "Moon",
+      "key_lore_notes": "Jungle vines, ancient temples, Force nexus."
+    },
+    {
+      "location_id": "LOC018",
+      "name": "Hoth",
+      "type": "Planet",
+      "key_lore_notes": "Blizzards, ice traps. Potential gate site."
+    },
+    {
+      "location_id": "LOC019",
+      "name": "Endor",
+      "type": "Moon",
+      "key_lore_notes": "Forest canopy, Ewok ambushes."
+    },
+    {
+      "location_id": "LOC020",
+      "name": "Kashyyyk",
+      "type": "Planet",
+      "key_lore_notes": "Tree platforms, Wookiee territory."
+    },
+    {
+      "location_id": "LOC021",
+      "name": "Alderaan",
+      "type": "Planet",
+      "key_lore_notes": "Crystal caves, kyber ties."
+    },
+    {
+      "location_id": "LOC022",
+      "name": "Jakku",
+      "type": "Planet",
+      "key_lore_notes": "Wreckage fields, scavenger events."
+    },
+    {
+      "location_id": "LOC023",
+      "name": "Mos Eisley",
+      "type": "City (Tatooine)",
+      "key_lore_notes": "Cantina brawls, bounty hunters."
+    },
+    {
+      "location_id": "LOC024",
+      "name": "Unknown Regions",
+      "type": "Region",
+      "key_lore_notes": "Rift Breach events. Force Anomaly activity."
+    },
+    {
+      "location_id": "LOC025",
+      "name": "Outer Rim Fronts",
+      "type": "Region",
+      "key_lore_notes": "Multiple military campaigns, gate activity."
+    },
+    {
+      "location_id": "LOC026",
+      "name": "Aegis Concord Prison (Kaelor Moon)",
+      "type": "Facility",
+      "key_lore_notes": "Aegis Concord high-security prison. Optional site, not a required opening."
+    },
+    {
+      "location_id": "LOC027",
+      "name": "Precursor Vault (Unknown)",
+      "type": "Site",
+      "key_lore_notes": "Thal Veyron site. Major Precursor archive."
+    },
+    {
+      "location_id": "LOC028",
+      "name": "Bleeding Cathedral Site (Ilum or hidden Sith world)",
+      "type": "Gate Site",
+      "key_lore_notes": "A-rank Signature Gate manifestation."
+    },
+    {
+      "location_id": "LOC029",
+      "name": "Etti IV",
+      "type": "Planet",
+      "key_lore_notes": "Corporate Sector headquarters."
+    },
+    {
+      "location_id": "LOC030",
+      "name": "Raxus Prime",
+      "type": "Planet",
+      "key_lore_notes": "Separatist political center."
+    },
+    {
+      "location_id": "LOC031",
+      "name": "The Sooted Till",
+      "type": "Site (Nar Shaddaa, under LOC007)",
+      "key_lore_notes": "Abandoned fuel-and-parts annex behind a shuttered till. Civic maps say condemned. Public FORB cell — not the Ear’s temple. Password sentence at the well-door: “The till still owes the night.” Wrong sentence = empty warm room, or the Due later. Dead-drop hole in the floor. Too hot. Sweet rot under solvent. Bride’s Kiss is not stored here."
+    },
+    {
+      "location_id": "LOC032",
+      "name": "The Low Choir",
+      "type": "Site (unlisted)",
+      "key_lore_notes": "Member-only house. Name and door-sentence learned only after three FORB quests in that save. Cap 6 bodies: FORB006 Sable Quinn, FORB007 Jora Venn, FORB008 Nim Tahl, plus up to 3 unnamed Devoted. Willing specialists in toy-mode inside this door only. Password: “The choir keeps the mouth.” Not the Till. Not the Ear’s temple. Kiss not stored here. Default is a house, not a gate; if a bleed opens after membership, theme: “Room that will not clock out.” Do not print performer names. Do not teleport a PC here."
+    }
+  ]
+}

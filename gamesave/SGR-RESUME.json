@@ -1,0 +1,90 @@
+{
+  "owner": "SGR",
+  "version": "1.5.4",
+  "release": "83436f9b9792f58f272f70ad5ec4ecbae88583e5f60e83f15d3a50e8ae245e3d",
+  "format": "folder",
+  "checkpoint": {
+    "day": 2,
+    "turn": 5,
+    "profileReview": [
+      {
+        "id": "veyra_senn",
+        "sections": [
+          "History",
+          "Progression",
+          "Faction",
+          "Appearance",
+          "Psychology",
+          "Relationships",
+          "Schedule",
+          "Known contacts",
+          "Inventory"
+        ],
+        "rule": "Lock known facts and verify generated additions against the current scene before reuse."
+      },
+      {
+        "id": "mace_windu",
+        "sections": [
+          "History",
+          "Progression",
+          "Economy",
+          "Faction",
+          "Appearance",
+          "Psychology",
+          "Relationships",
+          "Schedule",
+          "Known contacts",
+          "Inventory"
+        ],
+        "rule": "Verify era and existing canon before completing this profile."
+      },
+      {
+        "id": "san_hill",
+        "sections": [
+          "History",
+          "Progression",
+          "Economy",
+          "Faction",
+          "Appearance",
+          "Psychology",
+          "Relationships",
+          "Schedule",
+          "Known contacts",
+          "Inventory"
+        ],
+        "rule": "Verify era and existing canon before completing this profile."
+      },
+      {
+        "id": "unknown_woman_92",
+        "sections": [
+          "Identity",
+          "History",
+          "Progression",
+          "Economy",
+          "Faction",
+          "Appearance",
+          "Psychology",
+          "Relationships",
+          "Schedule",
+          "Known contacts",
+          "Inventory"
+        ],
+        "rule": "Preserve unidentified subject. Wait for an earned reveal."
+      }
+    ],
+    "campaignDigest": "d392d27bcb4b94b771c92391372fa5e69c012d00bdd8a8c70ebcf736391d7aef",
+    "localTime": "00:39",
+    "location": "Nar Shaddaa — Docking platform 92",
+    "openGates": [],
+    "ignoreUntilRefreshed": []
+  },
+  "fixes": [
+    "Restored existing facts for veyra_senn in Identity.name, Identity.species, Identity.age, Economy.occupation",
+    "Restored existing facts for mace_windu in Identity.name",
+    "Restored existing facts for san_hill in Identity.name",
+    "Initialized world ledger at the saved minute without replaying time",
+    "Rebuilt projections from verified snapshot: npcs, world_sim"
+  ],
+  "backup": "gamesave.before-SGR-1.5.4-97cf79f24e",
+  "backupFingerprint": "1963d6eb056d20b68d37fc720893dce991d239299805d92be571dc3a48437e61"
+}

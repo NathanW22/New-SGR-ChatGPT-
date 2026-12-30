@@ -1,0 +1,30 @@
+{
+  "records": [
+    {
+      "briefcase_secured": false,
+      "departure_window_seconds_estimate": 90,
+      "id": "tyranus",
+      "recording_secured": true,
+      "status": "active"
+    },
+    {
+      "id": "false_betrayal",
+      "initial_payment": 50000,
+      "location": "Sector 12 refinery",
+      "meeting": "Day 2 03:00",
+      "outstanding_payment": 150000,
+      "status": "active"
+    },
+    {
+      "agent": "veyra_senn",
+      "findings": [
+        "Shell corporation established six months ago",
+        "Republic communications relay",
+        "Armed personnel",
+        "Secured underground level"
+      ],
+      "id": "refinery",
+      "status": "active"
+    }
+  ]
+}

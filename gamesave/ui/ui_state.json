@@ -1,0 +1,126 @@
+{
+  "history": [
+    {
+      "layout": {
+        "actions": {
+          "custom_input": true,
+          "descriptions": true,
+          "emojis": true,
+          "numbered": true
+        },
+        "header": {
+          "fields": [
+            "day",
+            "turn",
+            "local_time",
+            "location",
+            "era",
+            "countdown"
+          ]
+        },
+        "imagery": {
+          "cinematic": true,
+          "portrait_size": "standard"
+        },
+        "menus": {
+          "collapsible": true,
+          "items": [
+            "Character",
+            "Inventory",
+            "Missions",
+            "Contacts",
+            "Intel",
+            "Galaxy",
+            "History",
+            "Save"
+          ]
+        },
+        "status": {
+          "fields": [
+            "vitality",
+            "force",
+            "credits",
+            "detection"
+          ]
+        },
+        "theme": {
+          "spacing": "compact",
+          "style": "cinematic"
+        },
+        "visuals": {
+          "charts": true,
+          "dossiers": true,
+          "tactical_maps": true
+        }
+      },
+      "revision": 0
+    }
+  ],
+  "layout": {
+    "actions": {
+      "custom_input": true,
+      "descriptions": true,
+      "emojis": true,
+      "numbered": true
+    },
+    "contacts": {
+      "navigation": "local",
+      "portraits": true,
+      "search": true,
+      "tabs": [
+        "Overview",
+        "Relations",
+        "History",
+        "Appearance"
+      ]
+    },
+    "header": {
+      "fields": [
+        "day",
+        "turn",
+        "local_time",
+        "location",
+        "era",
+        "countdown"
+      ]
+    },
+    "imagery": {
+      "cinematic": true,
+      "portrait_size": "standard"
+    },
+    "menus": {
+      "collapsible": true,
+      "items": [
+        "Character",
+        "Inventory",
+        "Missions",
+        "Contacts",
+        "Intel",
+        "Galaxy",
+        "History",
+        "Save"
+      ]
+    },
+    "status": {
+      "fields": [
+        "vitality",
+        "force",
+        "credits",
+        "detection"
+      ]
+    },
+    "theme": {
+      "spacing": "compact",
+      "style": "cinematic"
+    },
+    "visuals": {
+      "charts": true,
+      "dossiers": true,
+      "tactical_maps": true
+    }
+  },
+  "pending": null,
+  "revision": 1,
+  "schema": 1,
+  "sha256": "f90079c172926a241ab4215959f46df7d0b36b09b9034bb51aaa65a5fa959fee"
+}

@@ -1,0 +1,3816 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGR | Master NPC Compiler</title><style> *{box-sizing:border-box}body{margin:0;background:#101722;color:#e7edf5;font:15px system-ui}main{max-width:1000px;margin:auto;padding:24px}h1{font-size:28px;margin:8px 0}small,p{color:#aab9cc}section{background:#1b2635;border:1px solid #344358;border-radius:12px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:block;color:#aab9cc;font-size:13px}select,input,button{width:100%;font:inherit;padding:10px;border-radius:7px;border:1px solid #53657c;background:#111b29;color:#fff;margin-top:5px}button{background:#254d66;cursor:pointer;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#101722;padding:12px;text-align:center;border-radius:8px}.stat strong{display:block;font-size:22px}.line{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #344358}.line span:first-child{color:#aab9cc}.line span:last-child{text-align:right;overflow-wrap:anywhere}.item{padding:12px 0;border-bottom:1px solid #344358}.item small{display:block;margin-top:5px}#error{color:#ffb3a8}progress{width:100%;accent-color:#78b9b0}details{margin:12px 0}summary{cursor:pointer} @media(max-width:480px){main{padding:12px}.line{gap:8px}}</style><main><small>STAR GATE RUNNER / DEVELOPMENT TOOLS</small><h1>Master NPC Compiler</h1><p>Expanded edition · deterministic generation · inventory compiled last</p><section><div id="locks" class="grid"></div><details><summary>Advanced locks</summary><div id="advanced" class="grid"></div></details><div class="grid"><button id="roll">Generate NPC</button><button id="reset">Reset locks</button><button id="export">Export complete JSON</button></div><p id="error" role="alert"></p></section><section><h2 id="name"></h2><p id="subtitle"></p><div id="stats" class="stats"></div></section><section><label>Character dossier section<select id="tab"></select></label><div id="content"></div></section><small>Standalone prototype. World registration, source-authoritative equipment, appearance references and historical validation are not yet integrated.</small></main><!-- SGR 1.5.2 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
+<script>// SGR 1.5.2 • Adds a single dossier field before Inventory. The original
+// generator still performs every existing roll. The Dart compiler builds ties.
+let resolveNetwork
+function connectWeb(fn){resolveNetwork=fn}
+function network(npc,count,story,ties=[]){
+ const data=JSON.parse(resolveNetwork(JSON.stringify({npc,count,story,ties})))
+ if(data.error)throw Error(data.error)
+ return data
+}
+function contactPanel(c,web){
+ c.append(el('h3',web.target+' known contacts'),el('p',web.links.length+' linked · '+web.state))
+ if(!web.target)return
+ if(web.state!=='complete'){
+  const text=el('textarea'),known=el('textarea'),apply=el('button','Build contact web'),message=el('p')
+  for(const e of [text,known]){e.rows=4;e.style.cssText='box-sizing:border-box;width:100%;padding:10px;font:inherit;background:#111b29;color:white;border:1px solid #53657c;border-radius:8px'}
+  text.placeholder='Enter the approved backstory here'
+  const h=current.dossier.History
+  text.value=[h.childhood,h.development,h.affiliationHistory,h.reason,h.formativeEvent].join('. ')+'.'
+  known.placeholder='Name | relationship | class | age | faction code'
+  c.append(el('h4','Review backstory'),text,el('p','Lock named contacts below, one per line. Use exact class names. Leave unknown values blank.'),known,el('small','Example — Tova Kell | Former shipmate | Pilot | 36 | NONE'),apply,message)
+  apply.onclick=()=>{
+    try{
+     const ties=known.value.split('\n').filter(v=>v.trim()).map(line=>{
+      const [name,basis,job,age,faction]=line.split('|').map(v=>v.trim())
+      if(!name||!basis)throw Error('Supply a name and a relationship.')
+      return {basis,locks:{name,...job&&{class:job},...age&&{age:Number(age)},...faction&&{faction}}}
+     })
+     current.dossier['Known contacts']=network(current,web.locked?web.target:null,text.value.trim(),ties)
+     render()
+    }catch(e){message.textContent=e.message}
+  }
+  return
+ }
+ c.append(el('p',web.backstory))
+ const labels=new Map([[current.id,current.name],...web.people.map(p=>[p.id,p.name])])
+ for(const p of web.people){
+  const row=el('details'),d=p.dossier
+  row.append(el('summary',p.name+' · '+d.Progression.class+' · '+d.Identity.age))
+  for(const edge of web.edges.filter(e=>e.a===p.id||e.b===p.id)){
+   row.append(el('p',labels.get(edge.a===p.id?edge.b:edge.a)+' — '+edge.basis))
+  }
+  const view=el('details'),body=el('pre',JSON.stringify(d,null,2))
+  body.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere'
+  view.append(el('summary','Full private NPC sheet'),body);row.append(view);c.append(row)
+ }
+}
+
+(function dartProgram(){function copyProperties(a,b){var t=Object.keys(a)
+for(var s=0;s<t.length;s++){var r=t[s]
+b[r]=a[r]}}function mixinPropertiesHard(a,b){var t=Object.keys(a)
+for(var s=0;s<t.length;s++){var r=t[s]
+if(!b.hasOwnProperty(r)){b[r]=a[r]}}}function mixinPropertiesEasy(a,b){Object.assign(b,a)}var z=function(){var t=function(){}
+t.prototype={p:{}}
+var s=new t()
+if(!(Object.getPrototypeOf(s)&&Object.getPrototypeOf(s).p===t.prototype.p))return false
+try{if(typeof navigator!="undefined"&&typeof navigator.userAgent=="string"&&navigator.userAgent.indexOf("Chrome/")>=0)return true
+if(typeof version=="function"&&version.length==0){var r=version()
+if(/^\d+\.\d+\.\d+\.\d+$/.test(r))return true}}catch(q){}return false}()
+function inherit(a,b){a.prototype.constructor=a
+a.prototype["$i"+a.name]=a
+if(b!=null){if(z){Object.setPrototypeOf(a.prototype,b.prototype)
+return}var t=Object.create(b.prototype)
+copyProperties(a.prototype,t)
+a.prototype=t}}function inheritMany(a,b){for(var t=0;t<b.length;t++){inherit(b[t],a)}}function mixinEasy(a,b){mixinPropertiesEasy(b.prototype,a.prototype)
+a.prototype.constructor=a}function mixinHard(a,b){mixinPropertiesHard(b.prototype,a.prototype)
+a.prototype.constructor=a}function lazy(a,b,c,d){var t=a
+a[b]=t
+a[c]=function(){if(a[b]===t){a[b]=d()}a[c]=function(){return this[b]}
+return a[b]}}function lazyFinal(a,b,c,d){var t=a
+a[b]=t
+a[c]=function(){if(a[b]===t){var s=d()
+if(a[b]!==t){A.hm(b)}a[b]=s}var r=a[b]
+a[c]=function(){return r}
+return r}}function makeConstList(a,b){if(b!=null)A.i(a,b)
+a.$flags=7
+return a}function convertToFastObject(a){function t(){}t.prototype=a
+new t()
+return a}function convertAllToFastObject(a){for(var t=0;t<a.length;++t){convertToFastObject(a[t])}}var y=0
+function instanceTearOffGetter(a,b){var t=null
+return a?function(c){if(t===null)t=A.da(b)
+return new t(c,this)}:function(){if(t===null)t=A.da(b)
+return new t(this,null)}}function staticTearOffGetter(a){var t=null
+return function(){if(t===null)t=A.da(a).prototype
+return t}}var x=0
+function tearOffParameters(a,b,c,d,e,f,g,h,i,j){if(typeof h=="number"){h+=x}return{co:a,iS:b,iI:c,rC:d,dV:e,cs:f,fs:g,fT:h,aI:i||0,nDA:j}}function installStaticTearOff(a,b,c,d,e,f,g,h){var t=tearOffParameters(a,true,false,c,d,e,f,g,h,false)
+var s=staticTearOffGetter(t)
+a[b]=s}function installInstanceTearOff(a,b,c,d,e,f,g,h,i,j){c=!!c
+var t=tearOffParameters(a,false,c,d,e,f,g,h,i,!!j)
+var s=instanceTearOffGetter(c,t)
+a[b]=s}function setOrUpdateInterceptorsByTag(a){var t=v.interceptorsByTag
+if(!t){v.interceptorsByTag=a
+return}copyProperties(a,t)}function setOrUpdateLeafTags(a){var t=v.leafTags
+if(!t){v.leafTags=a
+return}copyProperties(a,t)}function updateTypes(a){var t=v.types
+var s=t.length
+t.push.apply(t,a)
+return s}function updateHolder(a,b){copyProperties(b,a)
+return a}var hunkHelpers=function(){var t=function(a,b,c,d,e){return function(f,g,h,i){return installInstanceTearOff(f,g,a,b,c,d,[h],i,e,false)}},s=function(a,b,c,d){return function(e,f,g,h){return installStaticTearOff(e,f,a,b,c,[g],h,d)}}
+return{inherit:inherit,inheritMany:inheritMany,mixin:mixinEasy,mixinHard:mixinHard,installStaticTearOff:installStaticTearOff,installInstanceTearOff:installInstanceTearOff,_instance_0u:t(0,0,null,["$0"],0),_instance_1u:t(0,1,null,["$1"],0),_instance_2u:t(0,2,null,["$2"],0),_instance_0i:t(1,0,null,["$0"],0),_instance_1i:t(1,1,null,["$1"],0),_instance_2i:t(1,2,null,["$2"],0),_static_0:s(0,null,["$0"],0),_static_1:s(1,null,["$1"],0),_static_2:s(2,null,["$2"],0),makeConstList:makeConstList,lazy:lazy,lazyFinal:lazyFinal,updateHolder:updateHolder,convertToFastObject:convertToFastObject,updateTypes:updateTypes,setOrUpdateInterceptorsByTag:setOrUpdateInterceptorsByTag,setOrUpdateLeafTags:setOrUpdateLeafTags}}()
+function initializeDeferredHunk(a){x=v.types.length
+a(hunkHelpers,v,w,$)}var J={
+de(a,b,c,d){return{i:a,p:b,e:c,x:d}},
+db(a){var t,s,r,q,p,o="_$dart_js",n=a[v.dispatchPropertyName]
+if(n==null)if($.dc==null){A.hd()
+n=a[v.dispatchPropertyName]}if(n!=null){t=n.p
+if(!1===t)return n.i
+if(!0===t)return a
+s=Object.getPrototypeOf(a)
+if(t===s)return n.i
+if(n.e===s)throw A.c(A.dI("Return interceptor for "+A.u(t(a,n))))}r=a.constructor
+if(r==null)q=null
+else{p=$.cA
+if(p==null)p=$.cA=A.cM(o)
+q=r[p]}if(q!=null)return q
+q=A.hi(a)
+if(q!=null)return q
+if(typeof a=="function")return B.X
+t=Object.getPrototypeOf(a)
+if(t==null)return B.x
+if(t===Object.prototype)return B.x
+if(typeof r=="function"){p=$.cA
+if(p==null)p=$.cA=A.cM(o)
+Object.defineProperty(r,p,{value:B.m,enumerable:false,writable:true,configurable:true})
+return B.m}return B.m},
+eR(a,b){if(a<0||a>4294967295)throw A.c(A.aj(a,0,4294967295,"length",null))
+return J.eS(new Array(a),b)},
+dr(a,b){if(a<0)throw A.c(A.cW("Length must be a non-negative integer: "+a))
+return A.i(new Array(a),b.i("z<0>"))},
+eS(a,b){var t=A.i(a,b.i("z<0>"))
+t.$flags=1
+return t},
+eT(a,b){var t=u.U
+return J.ew(t.a(a),t.a(b))},
+ds(a){if(a<256)switch(a){case 9:case 10:case 11:case 12:case 13:case 32:case 133:case 160:return!0
+default:return!1}switch(a){case 5760:case 8192:case 8193:case 8194:case 8195:case 8196:case 8197:case 8198:case 8199:case 8200:case 8201:case 8202:case 8232:case 8233:case 8239:case 8287:case 12288:case 65279:return!0
+default:return!1}},
+eU(a,b){var t,s
+for(t=a.length;b<t;){s=a.charCodeAt(b)
+if(s!==32&&s!==13&&!J.ds(s))break;++b}return b},
+eV(a,b){var t,s,r
+for(t=a.length;b>0;b=s){s=b-1
+if(!(s<t))return A.j(a,s)
+r=a.charCodeAt(s)
+if(r!==32&&r!==13&&!J.ds(r))break}return b},
+aq(a){if(typeof a=="number"){if(Math.floor(a)==a)return J.aP.prototype
+return J.by.prototype}if(typeof a=="string")return J.ad.prototype
+if(a==null)return J.aQ.prototype
+if(typeof a=="boolean")return J.bx.prototype
+if(Array.isArray(a))return J.z.prototype
+if(typeof a!="object"){if(typeof a=="function")return J.a5.prototype
+if(typeof a=="symbol")return J.aT.prototype
+if(typeof a=="bigint")return J.aR.prototype
+return a}if(a instanceof A.m)return a
+return J.db(a)},
+aI(a){if(typeof a=="string")return J.ad.prototype
+if(a==null)return a
+if(Array.isArray(a))return J.z.prototype
+if(typeof a!="object"){if(typeof a=="function")return J.a5.prototype
+if(typeof a=="symbol")return J.aT.prototype
+if(typeof a=="bigint")return J.aR.prototype
+return a}if(a instanceof A.m)return a
+return J.db(a)},
+bm(a){if(a==null)return a
+if(Array.isArray(a))return J.z.prototype
+if(typeof a!="object"){if(typeof a=="function")return J.a5.prototype
+if(typeof a=="symbol")return J.aT.prototype
+if(typeof a=="bigint")return J.aR.prototype
+return a}if(a instanceof A.m)return a
+return J.db(a)},
+e8(a){if(typeof a=="number")return J.ax.prototype
+if(typeof a=="string")return J.ad.prototype
+if(a==null)return a
+if(!(a instanceof A.m))return J.aC.prototype
+return a},
+dh(a,b){if(typeof a=="number"&&typeof b=="number")return a+b
+return J.e8(a).S(a,b)},
+q(a,b){if(a==null)return b==null
+if(typeof a!="object")return b!=null&&a===b
+return J.aq(a).M(a,b)},
+o(a,b){if(typeof b==="number")if(Array.isArray(a)||typeof a=="string"||A.hg(a,a[v.dispatchPropertyName]))if(b>>>0===b&&b<a.length)return a[b]
+return J.aI(a).h(a,b)},
+eu(a,b,c){return J.bm(a).j(a,b,c)},
+ev(a,b){return J.bm(a).p(a,b)},
+ew(a,b){return J.e8(a).T(a,b)},
+ex(a,b){return J.aI(a).u(a,b)},
+di(a,b){return J.bm(a).C(a,b)},
+Z(a){return J.aq(a).gA(a)},
+ey(a){return J.aI(a).gai(a)},
+at(a){return J.bm(a).gq(a)},
+cV(a){return J.aI(a).gl(a)},
+ez(a){return J.aq(a).gv(a)},
+au(a){return J.aq(a).k(a)},
+eA(a,b){return J.bm(a).al(a,b)},
+bv:function bv(){},
+bx:function bx(){},
+aQ:function aQ(){},
+aS:function aS(){},
+a6:function a6(){},
+bN:function bN(){},
+aC:function aC(){},
+a5:function a5(){},
+aR:function aR(){},
+aT:function aT(){},
+z:function z(a){this.$ti=a},
+bw:function bw(){},
+cd:function cd(a){this.$ti=a},
+ac:function ac(a,b,c){var _=this
+_.a=a
+_.b=b
+_.c=0
+_.d=null
+_.$ti=c},
+ax:function ax(){},
+aP:function aP(){},
+by:function by(){},
+ad:function ad(){}},A={cY:function cY(){},
+a8(a,b){a=a+b&536870911
+a=a+((a&524287)<<10)&536870911
+return a^a>>>6},
+d2(a){a=a+((a&67108863)<<3)&536870911
+a^=a>>>11
+return a+((a&16383)<<15)&536870911},
+e6(a,b,c){return a},
+dd(a){var t,s
+for(t=$.O.length,s=0;s<t;++s)if(a===$.O[s])return!0
+return!1},
+dG(a,b,c,d){A.d0(b,"start")
+A.d0(c,"end")
+if(b>c)A.c4(A.aj(b,0,c,"start",null))
+return new A.b5(a,b,c,d.i("b5<0>"))},
+eZ(a,b,c,d){if(u.V.b(a))return new A.aN(a,b,c.i("@<0>").D(d).i("aN<1,2>"))
+return new A.ah(a,b,c.i("@<0>").D(d).i("ah<1,2>"))},
+f_(a,b,c,d){return new A.ai(a,b,c.i("@<0>").D(d).i("ai<1,2>"))},
+bC:function bC(a){this.a=a},
+cw:function cw(){},
+f:function f(){},
+J:function J(){},
+b5:function b5(a,b,c,d){var _=this
+_.a=a
+_.b=b
+_.c=c
+_.$ti=d},
+ag:function ag(a,b,c){var _=this
+_.a=a
+_.b=b
+_.c=0
+_.d=null
+_.$ti=c},
+ah:function ah(a,b,c){this.a=a
+this.b=b
+this.$ti=c},
+aN:function aN(a,b,c){this.a=a
+this.b=b
+this.$ti=c},
+aW:function aW(a,b,c){var _=this
+_.a=null
+_.b=a
+_.c=b
+_.$ti=c},
+ai:function ai(a,b,c){this.a=a
+this.b=b
+this.$ti=c},
+U:function U(a,b,c){this.a=a
+this.b=b
+this.$ti=c},
+a1:function a1(a,b,c){this.a=a
+this.b=b
+this.$ti=c},
+t:function t(){},
+eI(){throw A.c(A.b8("Cannot modify unmodifiable Map"))},
+eg(a){var t=A.ef(a)
+if(t!=null)return t
+return"minified:"+a},
+hg(a,b){var t
+if(b!=null){t=b.x
+if(t!=null)return t}return u.p.b(a)},
+u(a){var t
+if(typeof a=="string")return a
+if(typeof a=="number"){if(a!==0)return""+a}else if(!0===a)return"true"
+else if(!1===a)return"false"
+else if(a==null)return"null"
+t=J.au(a)
+return t},
+bO(a){var t,s=$.dA
+if(s==null)s=$.dA=Symbol("identityHashCode")
+t=a[s]
+if(t==null){t=Math.random()*0x3fffffff|0
+a[s]=t}return t},
+bP(a){var t,s,r,q
+if(a instanceof A.m)return A.N(A.aa(a),null)
+t=J.aq(a)
+if(t===B.W||t===B.Y||u.o.b(a)){s=B.n(a)
+if(s!=="Object"&&s!=="")return s
+r=a.constructor
+if(typeof r=="function"){q=r.name
+if(typeof q=="string"&&q!=="Object"&&q!=="")return q}}return A.N(A.aa(a),null)},
+dB(a){var t,s,r
+if(a==null||typeof a=="number"||A.d7(a))return J.au(a)
+if(typeof a=="string")return JSON.stringify(a)
+if(a instanceof A.a4)return a.k(0)
+if(a instanceof A.am)return a.af(!0)
+t=$.es()
+for(s=0;s<1;++s){r=t[s].b1(a)
+if(r!=null)return r}return"Instance of '"+A.bP(a)+"'"},
+F(a){var t
+if(a<=65535)return String.fromCharCode(a)
+if(a<=1114111){t=a-65536
+return String.fromCharCode((B.d.a2(t,10)|55296)>>>0,t&1023|56320)}throw A.c(A.aj(a,0,1114111,null,null))},
+ea(a){throw A.c(A.h2(a))},
+j(a,b){if(a==null)J.cV(a)
+throw A.c(A.c2(a,b))},
+c2(a,b){var t,s="index"
+if(!A.d8(b))return new A.a3(!0,b,s,null)
+t=J.cV(a)
+if(b<0||b>=t)return A.cX(b,t,a,s)
+return A.dC(b,s)},
+h2(a){return new A.a3(!0,a,null,null)},
+c(a){return A.H(a,new Error())},
+H(a,b){var t
+if(a==null)a=new A.b6()
+b.dartException=a
+t=A.hn
+if("defineProperty" in Object){Object.defineProperty(b,"message",{get:t})
+b.name=""}else b.toString=t
+return b},
+hn(){return J.au(this.dartException)},
+c4(a,b){throw A.H(a,b==null?new Error():b)},
+ab(a,b,c){var t
+if(b==null)b=0
+if(c==null)c=0
+t=Error()
+A.c4(A.fA(a,b,c),t)},
+fA(a,b,c){var t,s,r,q,p,o,n,m,l
+if(typeof b=="string")t=b
+else{s="[]=;add;removeWhere;retainWhere;removeRange;setRange;setInt8;setInt16;setInt32;setUint8;setUint16;setUint32;setFloat32;setFloat64".split(";")
+r=s.length
+q=b
+if(q>r){c=q/r|0
+q%=r}t=s[q]}p=typeof c=="string"?c:"modify;remove from;add to".split(";")[c]
+o=u.j.b(a)?"list":"ByteData"
+n=a.$flags|0
+m="a "
+if((n&4)!==0)l="constant "
+else if((n&2)!==0){l="unmodifiable "
+m="an "}else l=(n&1)!==0?"fixed-length ":""
+return new A.b7("'"+t+"': Cannot "+p+" "+m+l+o)},
+c3(a){throw A.c(A.W(a))},
+a0(a){var t,s,r,q,p,o
+a=A.ee(a.replace(String({}),"$receiver$"))
+t=a.match(/\\\$[a-zA-Z]+\\\$/g)
+if(t==null)t=A.i([],u.s)
+s=t.indexOf("\\$arguments\\$")
+r=t.indexOf("\\$argumentsExpr\\$")
+q=t.indexOf("\\$expr\\$")
+p=t.indexOf("\\$method\\$")
+o=t.indexOf("\\$receiver\\$")
+return new A.cx(a.replace(new RegExp("\\\\\\$arguments\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$argumentsExpr\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$expr\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$method\\\\\\$","g"),"((?:x|[^x])*)").replace(new RegExp("\\\\\\$receiver\\\\\\$","g"),"((?:x|[^x])*)"),s,r,q,p,o)},
+cy(a){return function($expr$){var $argumentsExpr$="$arguments$"
+try{$expr$.$method$($argumentsExpr$)}catch(t){return t.message}}(a)},
+dH(a){return function($expr$){try{$expr$.$method$}catch(t){return t.message}}(a)},
+cZ(a,b){var t=b==null,s=t?null:b.method
+return new A.bA(a,s,t?null:b.receiver)},
+df(a){if(a==null)return new A.cs(a)
+if(typeof a!=="object")return a
+if("dartException" in a)return A.as(a,a.dartException)
+return A.h1(a)},
+as(a,b){if(u.C.b(b))if(b.$thrownJsError==null)b.$thrownJsError=a
+return b},
+h1(a){var t,s,r,q,p,o,n,m,l,k,j,i,h
+if(!("message" in a))return a
+t=a.message
+if("number" in a&&typeof a.number=="number"){s=a.number
+r=s&65535
+if((B.d.a2(s,16)&8191)===10)switch(r){case 438:return A.as(a,A.cZ(A.u(t)+" (Error "+r+")",null))
+case 445:case 5007:A.u(t)
+return A.as(a,new A.b1())}}if(a instanceof TypeError){q=$.ei()
+p=$.ej()
+o=$.ek()
+n=$.el()
+m=$.eo()
+l=$.ep()
+k=$.en()
+$.em()
+j=$.er()
+i=$.eq()
+h=q.F(t)
+if(h!=null)return A.as(a,A.cZ(A.e(t),h))
+else{h=p.F(t)
+if(h!=null){h.method="call"
+return A.as(a,A.cZ(A.e(t),h))}else if(o.F(t)!=null||n.F(t)!=null||m.F(t)!=null||l.F(t)!=null||k.F(t)!=null||n.F(t)!=null||j.F(t)!=null||i.F(t)!=null){A.e(t)
+return A.as(a,new A.b1())}}return A.as(a,new A.bW(typeof t=="string"?t:""))}if(a instanceof RangeError){if(typeof t=="string"&&t.indexOf("call stack")!==-1)return new A.b4()
+t=function(b){try{return String(b)}catch(g){}return null}(a)
+return A.as(a,new A.a3(!1,null,null,typeof t=="string"?t.replace(/^RangeError:\s*/,""):t))}if(typeof InternalError=="function"&&a instanceof InternalError)if(typeof t=="string"&&t==="too much recursion")return new A.b4()
+return a},
+eb(a){if(a==null)return J.Z(a)
+if(typeof a=="object")return A.bO(a)
+return J.Z(a)},
+h9(a,b){var t,s,r,q=a.length
+for(t=0;t<q;t=r){s=t+1
+r=s+1
+b.j(0,a[t],a[s])}return b},
+fJ(a,b,c,d,e,f){u.Z.a(a)
+switch(A.v(b)){case 0:return a.$0()
+case 1:return a.$1(c)
+case 2:return a.$2(c,d)
+case 3:return a.$3(c,d,e)
+case 4:return a.$4(c,d,e,f)}throw A.c(new A.cz("Unsupported number of arguments for wrapped closure"))},
+h3(a,b){var t=a.$identity
+if(!!t)return t
+t=A.h4(a,b)
+a.$identity=t
+return t},
+h4(a,b){var t
+switch(b){case 0:t=a.$0
+break
+case 1:t=a.$1
+break
+case 2:t=a.$2
+break
+case 3:t=a.$3
+break
+case 4:t=a.$4
+break
+default:t=null}if(t!=null)return t.bind(a)
+return function(c,d,e){return function(f,g,h,i){return e(c,d,f,g,h,i)}}(a,b,A.fJ)},
+eH(a1){var t,s,r,q,p,o,n,m,l,k,j=a1.co,i=a1.iS,h=a1.iI,g=a1.nDA,f=a1.aI,e=a1.fs,d=a1.cs,c=e[0],b=d[0],a=j[c],a0=a1.fT
+a0.toString
+t=i?Object.create(new A.bT().constructor.prototype):Object.create(new A.av(null,null).constructor.prototype)
+t.$initialize=t.constructor
+s=i?function static_tear_off(){this.$initialize()}:function tear_off(a2,a3){this.$initialize(a2,a3)}
+t.constructor=s
+s.prototype=t
+t.$_name=c
+t.$_target=a
+r=!i
+if(r)q=A.dn(c,a,h,g)
+else{t.$static_name=c
+q=a}t.$S=A.eD(a0,i,h)
+t[b]=q
+for(p=q,o=1;o<e.length;++o){n=e[o]
+if(typeof n=="string"){m=j[n]
+l=n
+n=m}else l=""
+k=d[o]
+if(k!=null){if(r)n=A.dn(l,n,h,g)
+t[k]=n}if(o===f)p=n}t.$C=p
+t.$R=a1.rC
+t.$D=a1.dV
+return s},
+eD(a,b,c){if(typeof a=="number")return a
+if(typeof a=="string"){if(b)throw A.c("Cannot compute signature for static tearoff.")
+return function(d,e){return function(){return e(this,d)}}(a,A.eB)}throw A.c("Error in functionType of tearoff")},
+eE(a,b,c,d){var t=A.dm
+switch(b?-1:a){case 0:return function(e,f){return function(){return f(this)[e]()}}(c,t)
+case 1:return function(e,f){return function(g){return f(this)[e](g)}}(c,t)
+case 2:return function(e,f){return function(g,h){return f(this)[e](g,h)}}(c,t)
+case 3:return function(e,f){return function(g,h,i){return f(this)[e](g,h,i)}}(c,t)
+case 4:return function(e,f){return function(g,h,i,j){return f(this)[e](g,h,i,j)}}(c,t)
+case 5:return function(e,f){return function(g,h,i,j,k){return f(this)[e](g,h,i,j,k)}}(c,t)
+default:return function(e,f){return function(){return e.apply(f(this),arguments)}}(d,t)}},
+dn(a,b,c,d){if(c)return A.eG(a,b,d)
+return A.eE(b.length,d,a,b)},
+eF(a,b,c,d){var t=A.dm,s=A.eC
+switch(b?-1:a){case 0:throw A.c(new A.bR("Intercepted function with no arguments."))
+case 1:return function(e,f,g){return function(){return f(this)[e](g(this))}}(c,s,t)
+case 2:return function(e,f,g){return function(h){return f(this)[e](g(this),h)}}(c,s,t)
+case 3:return function(e,f,g){return function(h,i){return f(this)[e](g(this),h,i)}}(c,s,t)
+case 4:return function(e,f,g){return function(h,i,j){return f(this)[e](g(this),h,i,j)}}(c,s,t)
+case 5:return function(e,f,g){return function(h,i,j,k){return f(this)[e](g(this),h,i,j,k)}}(c,s,t)
+case 6:return function(e,f,g){return function(h,i,j,k,l){return f(this)[e](g(this),h,i,j,k,l)}}(c,s,t)
+default:return function(e,f,g){return function(){var r=[g(this)]
+Array.prototype.push.apply(r,arguments)
+return e.apply(f(this),r)}}(d,s,t)}},
+eG(a,b,c){var t,s
+if($.dk==null)$.dk=A.dj("interceptor")
+if($.dl==null)$.dl=A.dj("receiver")
+t=b.length
+s=A.eF(t,c,a,b)
+return s},
+da(a){return A.eH(a)},
+eB(a,b){return A.bl(v.typeUniverse,A.aa(a.a),b)},
+dm(a){return a.a},
+eC(a){return a.b},
+dj(a){var t,s,r,q=new A.av("receiver","interceptor"),p=Object.getOwnPropertyNames(q)
+p.$flags=1
+t=p
+for(p=t.length,s=0;s<p;++s){r=t[s]
+if(q[r]===a)return r}throw A.c(A.cW("Field name "+a+" not found."))},
+cM(a){return v.getIsolateTag(a)},
+hi(a){var t,s,r,q,p,o=A.e($.e9.$1(a)),n=$.cL[o]
+if(n!=null){Object.defineProperty(a,v.dispatchPropertyName,{value:n,enumerable:false,writable:true,configurable:true})
+return n.i}t=$.cQ[o]
+if(t!=null)return t
+s=v.interceptorsByTag[o]
+if(s==null){r=A.cI($.e5.$2(a,o))
+if(r!=null){n=$.cL[r]
+if(n!=null){Object.defineProperty(a,v.dispatchPropertyName,{value:n,enumerable:false,writable:true,configurable:true})
+return n.i}t=$.cQ[r]
+if(t!=null)return t
+s=v.interceptorsByTag[r]
+o=r}}if(s==null)return null
+t=s.prototype
+q=o[0]
+if(q==="!"){n=A.cS(t)
+$.cL[o]=n
+Object.defineProperty(a,v.dispatchPropertyName,{value:n,enumerable:false,writable:true,configurable:true})
+return n.i}if(q==="~"){$.cQ[o]=t
+return t}if(q==="-"){p=A.cS(t)
+Object.defineProperty(Object.getPrototypeOf(a),v.dispatchPropertyName,{value:p,enumerable:false,writable:true,configurable:true})
+return p.i}if(q==="+")return A.ec(a,t)
+if(q==="*")throw A.c(A.dI(o))
+if(v.leafTags[o]===true){p=A.cS(t)
+Object.defineProperty(Object.getPrototypeOf(a),v.dispatchPropertyName,{value:p,enumerable:false,writable:true,configurable:true})
+return p.i}else return A.ec(a,t)},
+ec(a,b){var t=Object.getPrototypeOf(a)
+Object.defineProperty(t,v.dispatchPropertyName,{value:J.de(b,t,null,null),enumerable:false,writable:true,configurable:true})
+return b},
+cS(a){return J.de(a,!1,null,!!a.$iL)},
+hk(a,b,c){var t=b.prototype
+if(v.leafTags[a]===true)return A.cS(t)
+else return J.de(t,c,null,null)},
+hd(){if(!0===$.dc)return
+$.dc=!0
+A.he()},
+he(){var t,s,r,q,p,o,n,m
+$.cL=Object.create(null)
+$.cQ=Object.create(null)
+A.hc()
+t=v.interceptorsByTag
+s=Object.getOwnPropertyNames(t)
+if(typeof window!="undefined"){window
+r=function(){}
+for(q=0;q<s.length;++q){p=s[q]
+o=$.ed.$1(p)
+if(o!=null){n=A.hk(p,t[p],o)
+if(n!=null){Object.defineProperty(o,v.dispatchPropertyName,{value:n,enumerable:false,writable:true,configurable:true})
+r.prototype=o}}}}for(q=0;q<s.length;++q){p=s[q]
+if(/^[A-Za-z_]/.test(p)){m=t[p]
+t["!"+p]=m
+t["~"+p]=m
+t["-"+p]=m
+t["+"+p]=m
+t["*"+p]=m}}},
+hc(){var t,s,r,q,p,o,n=B.y()
+n=A.aG(B.z,A.aG(B.A,A.aG(B.o,A.aG(B.o,A.aG(B.B,A.aG(B.C,A.aG(B.D(B.n),n)))))))
+if(typeof dartNativeDispatchHooksTransformer!="undefined"){t=dartNativeDispatchHooksTransformer
+if(typeof t=="function")t=[t]
+if(Array.isArray(t))for(s=0;s<t.length;++s){r=t[s]
+if(typeof r=="function")n=r(n)||n}}q=n.getTag
+p=n.getUnknownTag
+o=n.prototypeForTag
+$.e9=new A.cN(q)
+$.e5=new A.cO(p)
+$.ed=new A.cP(o)},
+aG(a,b){return a(b)||b},
+h6(a,b){var t=b.length,s=v.rttc[""+t+";"+a]
+if(s==null)return null
+if(t===0)return s
+if(t===s.length)return s.apply(null,b)
+return s(b)},
+eW(a,b,c,d,e,f){var t=b?"m":"",s=c?"":"i",r=d?"u":"",q=e?"s":"",p=function(g,h){try{return new RegExp(g,h)}catch(o){return o}}(a,t+s+r+q+f)
+if(p instanceof RegExp)return p
+throw A.c(A.aO("Illegal RegExp pattern ("+String(p)+")",a))},
+hl(a,b,c){var t=a.indexOf(b,c)
+return t>=0},
+ee(a){if(/[[\]{}()*+?.\\^$|]/.test(a))return a.replace(/[[\]{}()*+?.\\^$|]/g,"\\$&")
+return a},
+Y:function Y(a,b){this.a=a
+this.b=b},
+aK:function aK(){},
+l:function l(a,b,c){this.a=a
+this.b=b
+this.$ti=c},
+b9:function b9(a,b){this.a=a
+this.$ti=b},
+ak:function ak(a,b,c){var _=this
+_.a=a
+_.b=b
+_.c=0
+_.d=null
+_.$ti=c},
+aL:function aL(){},
+aM:function aM(a,b,c){this.a=a
+this.b=b
+this.$ti=c},
+b3:function b3(){},
+cx:function cx(a,b,c,d,e,f){var _=this
+_.a=a
+_.b=b
+_.c=c
+_.d=d
+_.e=e
+_.f=f},
+b1:function b1(){},
+bA:function bA(a,b,c){this.a=a
+this.b=b
+this.c=c},
+bW:function bW(a){this.a=a},
+cs:function cs(a){this.a=a},
+a4:function a4(){},
+bp:function bp(){},
+bU:function bU(){},
+bT:function bT(){},
+av:function av(a,b){this.a=a
+this.b=b},
+bR:function bR(a){this.a=a},
+X:function X(a){var _=this
+_.a=0
+_.f=_.e=_.d=_.c=_.b=null
+_.r=0
+_.$ti=a},
+ce:function ce(a){this.a=a},
+ci:function ci(a,b){this.a=a
+this.b=b
+this.c=null},
+af:function af(a,b){this.a=a
+this.$ti=b},
+aV:function aV(a,b,c,d){var _=this
+_.a=a
+_.b=b
+_.c=c
+_.d=null
+_.$ti=d},
+S:function S(a,b){this.a=a
+this.$ti=b},
+ae:function ae(a,b,c,d){var _=this
+_.a=a
+_.b=b
+_.c=c
+_.d=null
+_.$ti=d},
+cN:function cN(a){this.a=a},
+cO:function cO(a){this.a=a},
+cP:function cP(a){this.a=a},
+am:function am(){},
+aD:function aD(){},
+bz:function bz(a,b){var _=this
+_.a=a
+_.b=b
+_.e=_.c=null},
+a2(a,b,c){if(a>>>0!==a||a>=c)throw A.c(A.c2(b,a))},
+ay:function ay(){},
+aZ:function aZ(){},
+bE:function bE(){},
+az:function az(){},
+aX:function aX(){},
+aY:function aY(){},
+bF:function bF(){},
+bG:function bG(){},
+bH:function bH(){},
+bI:function bI(){},
+bJ:function bJ(){},
+bK:function bK(){},
+bL:function bL(){},
+b_:function b_(){},
+bM:function bM(){},
+bc:function bc(){},
+bd:function bd(){},
+be:function be(){},
+bf:function bf(){},
+d1(a,b){var t=b.c
+return t==null?b.c=A.bj(a,"dq",[b.x]):t},
+dE(a){var t=a.w
+if(t===6||t===7)return A.dE(a.x)
+return t===11||t===12},
+f2(a){return a.as},
+aH(a){return A.cG(v.typeUniverse,a,!1)},
+ao(a0,a1,a2,a3){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a=a1.w
+switch(a){case 5:case 1:case 2:case 3:case 4:return a1
+case 6:t=a1.x
+s=A.ao(a0,t,a2,a3)
+if(s===t)return a1
+return A.dQ(a0,s,!0)
+case 7:t=a1.x
+s=A.ao(a0,t,a2,a3)
+if(s===t)return a1
+return A.dP(a0,s,!0)
+case 8:r=a1.y
+q=A.aF(a0,r,a2,a3)
+if(q===r)return a1
+return A.bj(a0,a1.x,q)
+case 9:p=a1.x
+o=A.ao(a0,p,a2,a3)
+n=a1.y
+m=A.aF(a0,n,a2,a3)
+if(o===p&&m===n)return a1
+return A.d4(a0,o,m)
+case 10:l=a1.x
+k=a1.y
+j=A.aF(a0,k,a2,a3)
+if(j===k)return a1
+return A.dR(a0,l,j)
+case 11:i=a1.x
+h=A.ao(a0,i,a2,a3)
+g=a1.y
+f=A.fZ(a0,g,a2,a3)
+if(h===i&&f===g)return a1
+return A.dO(a0,h,f)
+case 12:e=a1.y
+a3+=e.length
+d=A.aF(a0,e,a2,a3)
+p=a1.x
+o=A.ao(a0,p,a2,a3)
+if(d===e&&o===p)return a1
+return A.d5(a0,o,d,!0)
+case 13:c=a1.x
+if(c<a3)return a1
+b=a2[c-a3]
+if(b==null)return a1
+return b
+default:throw A.c(A.bo("Attempted to substitute unexpected RTI kind "+a))}},
+aF(a,b,c,d){var t,s,r,q,p=b.length,o=A.cH(p)
+for(t=!1,s=0;s<p;++s){r=b[s]
+q=A.ao(a,r,c,d)
+if(q!==r)t=!0
+o[s]=q}return t?o:b},
+h_(a,b,c,d){var t,s,r,q,p,o,n=b.length,m=A.cH(n)
+for(t=!1,s=0;s<n;s+=3){r=b[s]
+q=b[s+1]
+p=b[s+2]
+o=A.ao(a,p,c,d)
+if(o!==p)t=!0
+m.splice(s,3,r,q,o)}return t?m:b},
+fZ(a,b,c,d){var t,s=b.a,r=A.aF(a,s,c,d),q=b.b,p=A.aF(a,q,c,d),o=b.c,n=A.h_(a,o,c,d)
+if(r===s&&p===q&&n===o)return b
+t=new A.bY()
+t.a=r
+t.b=p
+t.c=n
+return t},
+i(a,b){a[v.arrayRti]=b
+return a},
+e7(a){var t=a.$S
+if(t!=null){if(typeof t=="number")return A.hb(t)
+return a.$S()}return null},
+hf(a,b){var t
+if(A.dE(b))if(a instanceof A.a4){t=A.e7(a)
+if(t!=null)return t}return A.aa(a)},
+aa(a){if(a instanceof A.m)return A.r(a)
+if(Array.isArray(a))return A.R(a)
+return A.d6(J.aq(a))},
+R(a){var t=a[v.arrayRti],s=u.n
+if(t==null)return s
+if(t.constructor!==s.constructor)return s
+return t},
+r(a){var t=a.$ti
+return t!=null?t:A.d6(a)},
+d6(a){var t=a.constructor,s=t.$ccache
+if(s!=null)return s
+return A.fH(a,t)},
+fH(a,b){var t=a instanceof A.a4?Object.getPrototypeOf(Object.getPrototypeOf(a)).constructor:b,s=A.fq(v.typeUniverse,t.name)
+b.$ccache=s
+return s},
+hb(a){var t,s=v.types,r=s[a]
+if(typeof r=="string"){t=A.cG(v.typeUniverse,r,!1)
+s[a]=t
+return t}return r},
+ha(a){return A.ap(A.r(a))},
+d9(a){var t
+if(a instanceof A.am)return A.h8(a.$r,a.ac())
+t=a instanceof A.a4?A.e7(a):null
+if(t!=null)return t
+if(u.k.b(a))return J.ez(a).a
+if(Array.isArray(a))return A.R(a)
+return A.aa(a)},
+ap(a){var t=a.r
+return t==null?a.r=new A.cF(a):t},
+h8(a,b){var t,s,r=b,q=r.length
+if(q===0)return u.F
+if(0>=q)return A.j(r,0)
+t=A.bl(v.typeUniverse,A.d9(r[0]),"@<0>")
+for(s=1;s<q;++s){if(!(s<r.length))return A.j(r,s)
+t=A.dT(v.typeUniverse,t,A.d9(r[s]))}return A.bl(v.typeUniverse,t,a)},
+V(a){return A.ap(A.cG(v.typeUniverse,a,!1))},
+fG(a){var t=this
+t.b=A.fY(t)
+return t.b(a)},
+fY(a){var t,s,r,q,p
+if(a===u.K)return A.fP
+if(A.ar(a))return A.fT
+t=a.w
+if(t===6)return A.fE
+if(t===1)return A.e3
+if(t===7)return A.fK
+s=A.fX(a)
+if(s!=null)return s
+if(t===8){r=a.x
+if(a.y.every(A.ar)){a.f="$i"+r
+if(r==="h")return A.fN
+if(a===u.m)return A.fM
+return A.fS}}else if(t===10){q=A.h6(a.x,a.y)
+p=q==null?A.e3:q
+return p==null?A.dZ(p):p}return A.fC},
+fX(a){if(a.w===8){if(a===u.S)return A.d8
+if(a===u.i||a===u.H)return A.fO
+if(a===u.N)return A.fR
+if(a===u.y)return A.d7}return null},
+fF(a){var t=this,s=A.fB
+if(A.ar(t))s=A.fx
+else if(t===u.K)s=A.dZ
+else if(A.aJ(t)){s=A.fD
+if(t===u.x)s=A.c1
+else if(t===u.v)s=A.cI
+else if(t===u.u)s=A.ft
+else if(t===u.D)s=A.dY
+else if(t===u.I)s=A.fu
+else if(t===u.B)s=A.fw}else if(t===u.S)s=A.v
+else if(t===u.N)s=A.e
+else if(t===u.y)s=A.fs
+else if(t===u.H)s=A.dX
+else if(t===u.i)s=A.dW
+else if(t===u.m)s=A.fv
+t.a=s
+return t.a(a)},
+fC(a){var t=this
+if(a==null)return A.aJ(t)
+return A.hh(v.typeUniverse,A.hf(a,t),t)},
+fE(a){if(a==null)return!0
+return this.x.b(a)},
+fS(a){var t,s=this
+if(a==null)return A.aJ(s)
+t=s.f
+if(a instanceof A.m)return!!a[t]
+return!!J.aq(a)[t]},
+fN(a){var t,s=this
+if(a==null)return A.aJ(s)
+if(typeof a!="object")return!1
+if(Array.isArray(a))return!0
+t=s.f
+if(a instanceof A.m)return!!a[t]
+return!!J.aq(a)[t]},
+fM(a){var t=this
+if(a==null)return!1
+if(typeof a=="object"){if(a instanceof A.m)return!!a[t.f]
+return!0}if(typeof a=="function")return!0
+return!1},
+e2(a){if(typeof a=="object"){if(a instanceof A.m)return u.m.b(a)
+return!0}if(typeof a=="function")return!0
+return!1},
+fB(a){var t=this
+if(a==null){if(A.aJ(t))return a}else if(t.b(a))return a
+throw A.H(A.e_(a,t),new Error())},
+fD(a){var t=this
+if(a==null||t.b(a))return a
+throw A.H(A.e_(a,t),new Error())},
+e_(a,b){return new A.bh("TypeError: "+A.dJ(a,A.N(b,null)))},
+dJ(a,b){return A.bt(a)+": type '"+A.N(A.d9(a),null)+"' is not a subtype of type '"+b+"'"},
+Q(a,b){return new A.bh("TypeError: "+A.dJ(a,b))},
+fK(a){var t=this
+return t.x.b(a)||A.d1(v.typeUniverse,t).b(a)},
+fP(a){return a!=null},
+dZ(a){if(a!=null)return a
+throw A.H(A.Q(a,"Object"),new Error())},
+fT(a){return!0},
+fx(a){return a},
+e3(a){return!1},
+d7(a){return!0===a||!1===a},
+fs(a){if(!0===a)return!0
+if(!1===a)return!1
+throw A.H(A.Q(a,"bool"),new Error())},
+ft(a){if(!0===a)return!0
+if(!1===a)return!1
+if(a==null)return a
+throw A.H(A.Q(a,"bool?"),new Error())},
+dW(a){if(typeof a=="number")return a
+throw A.H(A.Q(a,"double"),new Error())},
+fu(a){if(typeof a=="number")return a
+if(a==null)return a
+throw A.H(A.Q(a,"double?"),new Error())},
+d8(a){return typeof a=="number"&&Math.floor(a)===a},
+v(a){if(typeof a=="number"&&Math.floor(a)===a)return a
+throw A.H(A.Q(a,"int"),new Error())},
+c1(a){if(typeof a=="number"&&Math.floor(a)===a)return a
+if(a==null)return a
+throw A.H(A.Q(a,"int?"),new Error())},
+fO(a){return typeof a=="number"},
+dX(a){if(typeof a=="number")return a
+throw A.H(A.Q(a,"num"),new Error())},
+dY(a){if(typeof a=="number")return a
+if(a==null)return a
+throw A.H(A.Q(a,"num?"),new Error())},
+fR(a){return typeof a=="string"},
+e(a){if(typeof a=="string")return a
+throw A.H(A.Q(a,"String"),new Error())},
+cI(a){if(typeof a=="string")return a
+if(a==null)return a
+throw A.H(A.Q(a,"String?"),new Error())},
+fv(a){if(A.e2(a))return a
+throw A.H(A.Q(a,"JSObject"),new Error())},
+fw(a){if(a==null)return a
+if(A.e2(a))return a
+throw A.H(A.Q(a,"JSObject?"),new Error())},
+e4(a,b){var t,s,r
+for(t="",s="",r=0;r<a.length;++r,s=", ")t+=s+A.N(a[r],b)
+return t},
+fW(a,b){var t,s,r,q,p,o,n=a.x,m=a.y
+if(""===n)return"("+A.e4(m,b)+")"
+t=m.length
+s=n.split(",")
+r=s.length-t
+for(q="(",p="",o=0;o<t;++o,p=", "){q+=p
+if(r===0)q+="{"
+q+=A.N(m[o],b)
+if(r>=0)q+=" "+s[r];++r}return q+"})"},
+e0(a2,a3,a4){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=", ",a1=null
+if(a4!=null){t=a4.length
+if(a3==null)a3=A.i([],u.s)
+else a1=a3.length
+s=a3.length
+for(r=t;r>0;--r)B.a.p(a3,"T"+(s+r))
+for(q=u.X,p="<",o="",r=0;r<t;++r,o=a0){n=a3.length
+m=n-1-r
+if(!(m>=0))return A.j(a3,m)
+p=p+o+a3[m]
+l=a4[r]
+k=l.w
+if(!(k===2||k===3||k===4||k===5||l===q))p+=" extends "+A.N(l,a3)}p+=">"}else p=""
+q=a2.x
+j=a2.y
+i=j.a
+h=i.length
+g=j.b
+f=g.length
+e=j.c
+d=e.length
+c=A.N(q,a3)
+for(b="",a="",r=0;r<h;++r,a=a0)b+=a+A.N(i[r],a3)
+if(f>0){b+=a+"["
+for(a="",r=0;r<f;++r,a=a0)b+=a+A.N(g[r],a3)
+b+="]"}if(d>0){b+=a+"{"
+for(a="",r=0;r<d;r+=3,a=a0){b+=a
+if(e[r+1])b+="required "
+b+=A.N(e[r+2],a3)+" "+e[r]}b+="}"}if(a1!=null){a3.toString
+a3.length=a1}return p+"("+b+") => "+c},
+N(a,b){var t,s,r,q,p,o,n,m=a.w
+if(m===5)return"erased"
+if(m===2)return"dynamic"
+if(m===3)return"void"
+if(m===1)return"Never"
+if(m===4)return"any"
+if(m===6){t=a.x
+s=A.N(t,b)
+r=t.w
+return(r===11||r===12?"("+s+")":s)+"?"}if(m===7)return"FutureOr<"+A.N(a.x,b)+">"
+if(m===8){q=A.h0(a.x)
+p=a.y
+return p.length>0?q+("<"+A.e4(p,b)+">"):q}if(m===10)return A.fW(a,b)
+if(m===11)return A.e0(a,b,null)
+if(m===12)return A.e0(a.x,b,a.y)
+if(m===13){o=a.x
+n=b.length
+o=n-1-o
+if(!(o>=0&&o<n))return A.j(b,o)
+return b[o]}return"?"},
+h0(a){var t=A.ef(a)
+if(t!=null)return t
+return"minified:"+a},
+fr(a,b){var t=a.tR[b]
+while(typeof t=="string")t=a.tR[t]
+return t},
+fq(a,b){var t,s,r,q,p,o=a.eT,n=o[b]
+if(n==null)return A.cG(a,b,!1)
+else if(typeof n=="number"){t=n
+s=A.bk(a,5,"#")
+r=A.cH(t)
+for(q=0;q<t;++q)r[q]=s
+p=A.bj(a,b,r)
+o[b]=p
+return p}else return n},
+fp(a,b){return A.dU(a.tR,b)},
+fo(a,b){return A.dU(a.eT,b)},
+cG(a,b,c){var t,s=a.eC,r=s.get(b)
+if(r!=null)return r
+t=A.dS(a,null,b,!1)
+s.set(b,t)
+return t},
+bl(a,b,c){var t,s,r=b.z
+if(r==null)r=b.z=new Map()
+t=r.get(c)
+if(t!=null)return t
+s=A.dS(a,b,c,!0)
+r.set(c,s)
+return s},
+dT(a,b,c){var t,s,r,q=b.Q
+if(q==null)q=b.Q=new Map()
+t=c.as
+s=q.get(t)
+if(s!=null)return s
+r=A.d4(a,b,c.w===9?c.y:[c])
+q.set(t,r)
+return r},
+dS(a,b,c,d){return A.fh(A.fb(a,b,c,d))},
+a9(a,b){b.a=A.fF
+b.b=A.fG
+return b},
+bk(a,b,c){var t,s,r=a.eC.get(c)
+if(r!=null)return r
+t=new A.T(null,null)
+t.w=b
+t.as=c
+s=A.a9(a,t)
+a.eC.set(c,s)
+return s},
+dQ(a,b,c){var t,s=b.as+"?",r=a.eC.get(s)
+if(r!=null)return r
+t=A.fm(a,b,s,c)
+a.eC.set(s,t)
+return t},
+fm(a,b,c,d){var t,s,r
+if(d){t=b.w
+s=!0
+if(!A.ar(b))if(!(b===u.b||b===u.T))if(t!==6)s=t===7&&A.aJ(b.x)
+if(s)return b
+else if(t===1)return u.b}r=new A.T(null,null)
+r.w=6
+r.x=b
+r.as=c
+return A.a9(a,r)},
+dP(a,b,c){var t,s=b.as+"/",r=a.eC.get(s)
+if(r!=null)return r
+t=A.fk(a,b,s,c)
+a.eC.set(s,t)
+return t},
+fk(a,b,c,d){var t,s
+if(d){t=b.w
+if(A.ar(b)||b===u.K)return b
+else if(t===1)return A.bj(a,"dq",[b])
+else if(b===u.b||b===u.T)return u.W}s=new A.T(null,null)
+s.w=7
+s.x=b
+s.as=c
+return A.a9(a,s)},
+fn(a,b){var t,s,r=""+b+"^",q=a.eC.get(r)
+if(q!=null)return q
+t=new A.T(null,null)
+t.w=13
+t.x=b
+t.as=r
+s=A.a9(a,t)
+a.eC.set(r,s)
+return s},
+bi(a){var t,s,r,q=a.length
+for(t="",s="",r=0;r<q;++r,s=",")t+=s+a[r].as
+return t},
+fj(a){var t,s,r,q,p,o=a.length
+for(t="",s="",r=0;r<o;r+=3,s=","){q=a[r]
+p=a[r+1]?"!":":"
+t+=s+q+p+a[r+2].as}return t},
+bj(a,b,c){var t,s,r,q=b
+if(c.length>0)q+="<"+A.bi(c)+">"
+t=a.eC.get(q)
+if(t!=null)return t
+s=new A.T(null,null)
+s.w=8
+s.x=b
+s.y=c
+if(c.length>0)s.c=c[0]
+s.as=q
+r=A.a9(a,s)
+a.eC.set(q,r)
+return r},
+d4(a,b,c){var t,s,r,q,p,o
+if(b.w===9){t=b.x
+s=b.y.concat(c)}else{s=c
+t=b}r=t.as+(";<"+A.bi(s)+">")
+q=a.eC.get(r)
+if(q!=null)return q
+p=new A.T(null,null)
+p.w=9
+p.x=t
+p.y=s
+p.as=r
+o=A.a9(a,p)
+a.eC.set(r,o)
+return o},
+dR(a,b,c){var t,s,r="+"+(b+"("+A.bi(c)+")"),q=a.eC.get(r)
+if(q!=null)return q
+t=new A.T(null,null)
+t.w=10
+t.x=b
+t.y=c
+t.as=r
+s=A.a9(a,t)
+a.eC.set(r,s)
+return s},
+dO(a,b,c){var t,s,r,q,p,o=b.as,n=c.a,m=n.length,l=c.b,k=l.length,j=c.c,i=j.length,h="("+A.bi(n)
+if(k>0){t=m>0?",":""
+h+=t+"["+A.bi(l)+"]"}if(i>0){t=m>0?",":""
+h+=t+"{"+A.fj(j)+"}"}s=o+(h+")")
+r=a.eC.get(s)
+if(r!=null)return r
+q=new A.T(null,null)
+q.w=11
+q.x=b
+q.y=c
+q.as=s
+p=A.a9(a,q)
+a.eC.set(s,p)
+return p},
+d5(a,b,c,d){var t,s=b.as+("<"+A.bi(c)+">"),r=a.eC.get(s)
+if(r!=null)return r
+t=A.fl(a,b,c,s,d)
+a.eC.set(s,t)
+return t},
+fl(a,b,c,d,e){var t,s,r,q,p,o,n,m
+if(e){t=c.length
+s=A.cH(t)
+for(r=0,q=0;q<t;++q){p=c[q]
+if(p.w===1){s[q]=p;++r}}if(r>0){o=A.ao(a,b,s,0)
+n=A.aF(a,c,s,0)
+return A.d5(a,o,n,c!==n)}}m=new A.T(null,null)
+m.w=12
+m.x=b
+m.y=c
+m.as=d
+return A.a9(a,m)},
+fb(a,b,c,d){return{u:a,e:b,r:c,s:[],p:0,n:d}},
+fh(a){var t,s,r,q,p,o,n,m=a.r,l=a.s
+for(t=m.length,s=0;s<t;){r=m.charCodeAt(s)
+if(r>=48&&r<=57)s=A.fd(s+1,r,m,l)
+else if((((r|32)>>>0)-97&65535)<26||r===95||r===36||r===124)s=A.dL(a,s,m,l,!1)
+else if(r===46)s=A.dL(a,s,m,l,!0)
+else{++s
+switch(r){case 44:break
+case 58:l.push(!1)
+break
+case 33:l.push(!0)
+break
+case 59:l.push(A.al(a.u,a.e,l.pop()))
+break
+case 94:l.push(A.fn(a.u,l.pop()))
+break
+case 35:l.push(A.bk(a.u,5,"#"))
+break
+case 64:l.push(A.bk(a.u,2,"@"))
+break
+case 126:l.push(A.bk(a.u,3,"~"))
+break
+case 60:l.push(a.p)
+a.p=l.length
+break
+case 62:A.ff(a,l)
+break
+case 38:A.fe(a,l)
+break
+case 63:q=a.u
+l.push(A.dQ(q,A.al(q,a.e,l.pop()),a.n))
+break
+case 47:q=a.u
+l.push(A.dP(q,A.al(q,a.e,l.pop()),a.n))
+break
+case 40:l.push(-3)
+l.push(a.p)
+a.p=l.length
+break
+case 41:A.fc(a,l)
+break
+case 91:l.push(a.p)
+a.p=l.length
+break
+case 93:p=l.splice(a.p)
+A.dM(a.u,a.e,p)
+a.p=l.pop()
+l.push(p)
+l.push(-1)
+break
+case 123:l.push(a.p)
+a.p=l.length
+break
+case 125:p=l.splice(a.p)
+A.fi(a.u,a.e,p)
+a.p=l.pop()
+l.push(p)
+l.push(-2)
+break
+case 43:o=m.indexOf("(",s)
+l.push(m.substring(s,o))
+l.push(-4)
+l.push(a.p)
+a.p=l.length
+s=o+1
+break
+default:throw"Bad character "+r}}}n=l.pop()
+return A.al(a.u,a.e,n)},
+fd(a,b,c,d){var t,s,r=b-48
+for(t=c.length;a<t;++a){s=c.charCodeAt(a)
+if(!(s>=48&&s<=57))break
+r=r*10+(s-48)}d.push(r)
+return a},
+dL(a,b,c,d,e){var t,s,r,q,p,o,n=b+1
+for(t=c.length;n<t;++n){s=c.charCodeAt(n)
+if(s===46){if(e)break
+e=!0}else{if(!((((s|32)>>>0)-97&65535)<26||s===95||s===36||s===124))r=s>=48&&s<=57
+else r=!0
+if(!r)break}}q=c.substring(b,n)
+if(e){t=a.u
+p=a.e
+if(p.w===9)p=p.x
+o=A.fr(t,p.x)[q]
+if(o==null)A.c4('No "'+q+'" in "'+A.f2(p)+'"')
+d.push(A.bl(t,p,o))}else d.push(q)
+return n},
+ff(a,b){var t,s=a.u,r=A.dK(a,b),q=b.pop()
+if(typeof q=="string")b.push(A.bj(s,q,r))
+else{t=A.al(s,a.e,q)
+switch(t.w){case 11:b.push(A.d5(s,t,r,a.n))
+break
+default:b.push(A.d4(s,t,r))
+break}}},
+fc(a,b){var t,s,r,q=a.u,p=b.pop(),o=null,n=null
+if(typeof p=="number")switch(p){case-1:o=b.pop()
+break
+case-2:n=b.pop()
+break
+default:b.push(p)
+break}else b.push(p)
+t=A.dK(a,b)
+p=b.pop()
+switch(p){case-3:p=b.pop()
+if(o==null)o=q.sEA
+if(n==null)n=q.sEA
+s=A.al(q,a.e,p)
+r=new A.bY()
+r.a=t
+r.b=o
+r.c=n
+b.push(A.dO(q,s,r))
+return
+case-4:b.push(A.dR(q,b.pop(),t))
+return
+default:throw A.c(A.bo("Unexpected state under `()`: "+A.u(p)))}},
+fe(a,b){var t=b.pop()
+if(0===t){b.push(A.bk(a.u,1,"0&"))
+return}if(1===t){b.push(A.bk(a.u,4,"1&"))
+return}throw A.c(A.bo("Unexpected extended operation "+A.u(t)))},
+dK(a,b){var t=b.splice(a.p)
+A.dM(a.u,a.e,t)
+a.p=b.pop()
+return t},
+al(a,b,c){if(typeof c=="string")return A.bj(a,c,a.sEA)
+else if(typeof c=="number"){b.toString
+return A.fg(a,b,c)}else return c},
+dM(a,b,c){var t,s=c.length
+for(t=0;t<s;++t)c[t]=A.al(a,b,c[t])},
+fi(a,b,c){var t,s=c.length
+for(t=2;t<s;t+=3)c[t]=A.al(a,b,c[t])},
+fg(a,b,c){var t,s,r=b.w
+if(r===9){if(c===0)return b.x
+t=b.y
+s=t.length
+if(c<=s)return t[c-1]
+c-=s
+b=b.x
+r=b.w}else if(c===0)return b
+if(r!==8)throw A.c(A.bo("Indexed base must be an interface type"))
+t=b.y
+if(c<=t.length)return t[c-1]
+throw A.c(A.bo("Bad index "+c+" for "+b.k(0)))},
+hh(a,b,c){var t,s=b.d
+if(s==null)s=b.d=new Map()
+t=s.get(c)
+if(t==null){t=A.B(a,b,null,c,null)
+s.set(c,t)}return t},
+B(a,b,c,d,e){var t,s,r,q,p,o,n,m,l,k,j
+if(b===d)return!0
+if(A.ar(d))return!0
+t=b.w
+if(t===4)return!0
+if(A.ar(b))return!1
+if(b.w===1)return!0
+s=t===13
+if(s)if(A.B(a,c[b.x],c,d,e))return!0
+r=d.w
+q=u.b
+if(b===q||b===u.T){if(r===7)return A.B(a,b,c,d.x,e)
+return d===q||d===u.T||r===6}if(d===u.K){if(t===7)return A.B(a,b.x,c,d,e)
+return t!==6}if(t===7){if(!A.B(a,b.x,c,d,e))return!1
+return A.B(a,A.d1(a,b),c,d,e)}if(t===6)return A.B(a,q,c,d,e)&&A.B(a,b.x,c,d,e)
+if(r===7){if(A.B(a,b,c,d.x,e))return!0
+return A.B(a,b,c,A.d1(a,d),e)}if(r===6)return A.B(a,b,c,q,e)||A.B(a,b,c,d.x,e)
+if(s)return!1
+q=t!==11
+if((!q||t===12)&&d===u.Z)return!0
+p=t===10
+if(p&&d===u.L)return!0
+if(r===12){if(b===u.g)return!0
+if(t!==12)return!1
+o=b.y
+n=d.y
+m=o.length
+if(m!==n.length)return!1
+c=c==null?o:o.concat(c)
+e=e==null?n:n.concat(e)
+for(l=0;l<m;++l){k=o[l]
+j=n[l]
+if(!A.B(a,k,c,j,e)||!A.B(a,j,e,k,c))return!1}return A.e1(a,b.x,c,d.x,e)}if(r===11){if(b===u.g)return!0
+if(q)return!1
+return A.e1(a,b,c,d,e)}if(t===8){if(r!==8)return!1
+return A.fL(a,b,c,d,e)}if(p&&r===10)return A.fQ(a,b,c,d,e)
+return!1},
+e1(a2,a3,a4,a5,a6){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1
+if(!A.B(a2,a3.x,a4,a5.x,a6))return!1
+t=a3.y
+s=a5.y
+r=t.a
+q=s.a
+p=r.length
+o=q.length
+if(p>o)return!1
+n=o-p
+m=t.b
+l=s.b
+k=m.length
+j=l.length
+if(p+k<o+j)return!1
+for(i=0;i<p;++i){h=r[i]
+if(!A.B(a2,q[i],a6,h,a4))return!1}for(i=0;i<n;++i){h=m[i]
+if(!A.B(a2,q[p+i],a6,h,a4))return!1}for(i=0;i<j;++i){h=m[n+i]
+if(!A.B(a2,l[i],a6,h,a4))return!1}g=t.c
+f=s.c
+e=g.length
+d=f.length
+for(c=0,b=0;b<d;b+=3){a=f[b]
+for(;;){if(c>=e)return!1
+a0=g[c]
+c+=3
+if(a<a0)return!1
+a1=g[c-2]
+if(a0<a){if(a1)return!1
+continue}h=f[b+1]
+if(a1&&!h)return!1
+h=g[c-1]
+if(!A.B(a2,f[b+2],a6,h,a4))return!1
+break}}while(c<e){if(g[c+1])return!1
+c+=3}return!0},
+fL(a,b,c,d,e){var t,s,r,q,p,o=b.x,n=d.x
+while(o!==n){t=a.tR[o]
+if(t==null)return!1
+if(typeof t=="string"){o=t
+continue}s=t[n]
+if(s==null)return!1
+r=s.length
+q=r>0?new Array(r):v.typeUniverse.sEA
+for(p=0;p<r;++p)q[p]=A.bl(a,b,s[p])
+return A.dV(a,q,null,c,d.y,e)}return A.dV(a,b.y,null,c,d.y,e)},
+dV(a,b,c,d,e,f){var t,s=b.length
+for(t=0;t<s;++t)if(!A.B(a,b[t],d,e[t],f))return!1
+return!0},
+fQ(a,b,c,d,e){var t,s=b.y,r=d.y,q=s.length
+if(q!==r.length)return!1
+if(b.x!==d.x)return!1
+for(t=0;t<q;++t)if(!A.B(a,s[t],c,r[t],e))return!1
+return!0},
+aJ(a){var t=a.w,s=!0
+if(!(a===u.b||a===u.T))if(!A.ar(a))if(t!==6)s=t===7&&A.aJ(a.x)
+return s},
+ar(a){var t=a.w
+return t===2||t===3||t===4||t===5||a===u.X},
+dU(a,b){var t,s,r=Object.keys(b),q=r.length
+for(t=0;t<q;++t){s=r[t]
+a[s]=b[s]}},
+cH(a){return a>0?new Array(a):v.typeUniverse.sEA},
+T:function T(a,b){var _=this
+_.a=a
+_.b=b
+_.r=_.f=_.d=_.c=null
+_.w=0
+_.as=_.Q=_.z=_.y=_.x=null},
+bY:function bY(){this.c=this.b=this.a=null},
+cF:function cF(a){this.a=a},
+bX:function bX(){},
+bh:function bh(a){this.a=a},
+dN(a,b,c){return 0},
+an:function an(a,b){var _=this
+_.a=a
+_.e=_.d=_.c=_.b=null
+_.$ti=b},
+aE:function aE(a,b){this.a=a
+this.$ti=b},
+dv(a,b){return new A.X(a.i("@<0>").D(b).i("X<1,2>"))},
+C(a,b,c){return b.i("@<0>").D(c).i("du<1,2>").a(A.h9(a,new A.X(b.i("@<0>").D(c).i("X<1,2>"))))},
+P(a,b){return new A.X(a.i("@<0>").D(b).i("X<1,2>"))},
+eX(a){return new A.ba(a.i("ba<0>"))},
+d3(){var t=Object.create(null)
+t["<non-identifier-key>"]=t
+delete t["<non-identifier-key>"]
+return t},
+eP(a,b){var t=J.at(a.a)
+if(new A.a1(t,a.b,a.$ti.i("a1<1>")).m())return t.gn()
+return null},
+dw(a,b,c){var t=A.dv(b,c)
+a.H(0,new A.cj(t,b,c))
+return t},
+d_(a){var t,s
+if(A.dd(a))return"{...}"
+t=new A.aB("")
+try{s={}
+B.a.p($.O,a)
+t.a+="{"
+s.a=!0
+a.H(0,new A.cl(s,t))
+t.a+="}"}finally{if(0>=$.O.length)return A.j($.O,-1)
+$.O.pop()}s=t.a
+return s.charCodeAt(0)==0?s:s},
+ba:function ba(a){var _=this
+_.a=0
+_.f=_.e=_.d=_.c=_.b=null
+_.r=0
+_.$ti=a},
+c0:function c0(a){this.a=a
+this.b=null},
+bb:function bb(a,b,c){var _=this
+_.a=a
+_.b=b
+_.d=_.c=null
+_.$ti=c},
+cj:function cj(a,b,c){this.a=a
+this.b=b
+this.c=c},
+p:function p(){},
+x:function x(){},
+ck:function ck(a){this.a=a},
+cl:function cl(a,b){this.a=a
+this.b=b},
+a7:function a7(){},
+bg:function bg(){},
+fV(a,b){var t,s,r,q=null
+try{q=JSON.parse(a)}catch(s){t=A.df(s)
+r=A.aO(String(t),null)
+throw A.c(r)}r=A.cJ(q)
+return r},
+cJ(a){var t
+if(a==null)return null
+if(typeof a!="object")return a
+if(!Array.isArray(a))return new A.bZ(a,Object.create(null))
+for(t=0;t<a.length;++t)a[t]=A.cJ(a[t])
+return a},
+dt(a,b,c){return new A.aU(a,b)},
+fz(a){return a.b7()},
+f9(a,b){return new A.cB(a,[],A.h5())},
+fa(a,b,c){var t,s=new A.aB(""),r=A.f9(s,b)
+r.V(a)
+t=s.a
+return t.charCodeAt(0)==0?t:t},
+bZ:function bZ(a,b){this.a=a
+this.b=b
+this.c=null},
+c_:function c_(a){this.a=a},
+bq:function bq(){},
+bs:function bs(){},
+aU:function aU(a,b){this.a=a
+this.b=b},
+bB:function bB(a,b){this.a=a
+this.b=b},
+cf:function cf(){},
+ch:function ch(a){this.b=a},
+cg:function cg(a){this.a=a},
+cC:function cC(){},
+cD:function cD(a,b){this.a=a
+this.b=b},
+cB:function cB(a,b,c){this.c=a
+this.a=b
+this.b=c},
+dx(a,b,c,d){var t,s=c?J.dr(a,d):J.eR(a,d)
+if(a!==0&&b!=null)for(t=0;t<s.length;++t)s[t]=b
+return s},
+dy(a,b,c){var t,s=A.i([],c.i("z<0>"))
+for(t=J.at(a);t.m();)B.a.p(s,c.a(t.gn()))
+if(b)return s
+s.$flags=1
+return s},
+eY(a,b,c){var t=A.bD(a,c)
+return t},
+bD(a,b){var t,s
+if(Array.isArray(a))return A.i(a.slice(0),b.i("z<0>"))
+t=A.i([],b.i("z<0>"))
+for(s=J.at(a);s.m();)B.a.p(t,s.gn())
+return t},
+M(a,b){return new A.bz(a,A.eW(a,!1,b,!1,!1,""))},
+dF(a,b,c){var t=J.at(b)
+if(!t.m())return a
+if(c.length===0){do a+=A.u(t.gn())
+while(t.m())}else{a+=A.u(t.gn())
+while(t.m())a=a+c+A.u(t.gn())}return a},
+bt(a){if(typeof a=="number"||A.d7(a)||a==null)return J.au(a)
+if(typeof a=="string")return JSON.stringify(a)
+return A.dB(a)},
+bo(a){return new A.bn(a)},
+cW(a){return new A.a3(!1,null,null,a)},
+dC(a,b){return new A.b2(null,null,!0,a,b,"Value not in range")},
+aj(a,b,c,d,e){return new A.b2(b,c,!0,a,d,"Invalid value")},
+f1(a,b,c){if(0>a||a>c)throw A.c(A.aj(a,0,c,"start",null))
+if(b!=null){if(a>b||b>c)throw A.c(A.aj(b,a,c,"end",null))
+return b}return c},
+d0(a,b){if(a<0)throw A.c(A.aj(a,0,null,b,null))
+return a},
+cX(a,b,c,d){return new A.bu(b,!0,a,d,"Index out of range")},
+b8(a){return new A.b7(a)},
+dI(a){return new A.bV(a)},
+f3(a){return new A.bS(a)},
+W(a){return new A.br(a)},
+aO(a,b){return new A.y(a,b)},
+eQ(a,b,c){var t,s
+if(A.dd(a)){if(b==="("&&c===")")return"(...)"
+return b+"..."+c}t=A.i([],u.s)
+B.a.p($.O,a)
+try{A.fU(a,t)}finally{if(0>=$.O.length)return A.j($.O,-1)
+$.O.pop()}s=A.dF(b,u.R.a(t),", ")+c
+return s.charCodeAt(0)==0?s:s},
+cc(a,b,c){var t,s
+if(A.dd(a))return b+"..."+c
+t=new A.aB(b)
+B.a.p($.O,a)
+try{s=t
+s.a=A.dF(s.a,a,", ")}finally{if(0>=$.O.length)return A.j($.O,-1)
+$.O.pop()}t.a+=c
+s=t.a
+return s.charCodeAt(0)==0?s:s},
+fU(a,b){var t,s,r,q,p,o,n,m=a.gq(a),l=0,k=0
+for(;;){if(!(l<80||k<3))break
+if(!m.m())return
+t=A.u(m.gn())
+B.a.p(b,t)
+l+=t.length+2;++k}if(!m.m()){if(k<=5)return
+if(0>=b.length)return A.j(b,-1)
+s=b.pop()
+if(0>=b.length)return A.j(b,-1)
+r=b.pop()}else{q=m.gn();++k
+if(!m.m()){if(k<=4){B.a.p(b,A.u(q))
+return}s=A.u(q)
+if(0>=b.length)return A.j(b,-1)
+r=b.pop()
+l+=s.length+2}else{p=m.gn();++k
+for(;m.m();q=p,p=o){o=m.gn();++k
+if(k>100){for(;;){if(!(l>75&&k>3))break
+if(0>=b.length)return A.j(b,-1)
+l-=b.pop().length+2;--k}B.a.p(b,"...")
+return}}r=A.u(q)
+s=A.u(p)
+l+=s.length+r.length+4}}if(k>b.length+2){l+=5
+n="..."}else n=null
+for(;;){if(!(l>80&&b.length>3))break
+if(0>=b.length)return A.j(b,-1)
+l-=b.pop().length+2
+if(n==null){l+=5
+n="..."}}if(n!=null)B.a.p(b,n)
+B.a.p(b,r)
+B.a.p(b,s)},
+f0(a,b,c,d){var t
+if(B.k===c){t=B.d.gA(a)
+b=J.Z(b)
+return A.d2(A.a8(A.a8($.cU(),t),b))}if(B.k===d){t=B.d.gA(a)
+b=J.Z(b)
+c=J.Z(c)
+return A.d2(A.a8(A.a8(A.a8($.cU(),t),b),c))}t=B.d.gA(a)
+b=J.Z(b)
+c=J.Z(c)
+d=J.Z(d)
+d=A.d2(A.a8(A.a8(A.a8(A.a8($.cU(),t),b),c),d))
+return d},
+w:function w(){},
+bn:function bn(a){this.a=a},
+b6:function b6(){},
+a3:function a3(a,b,c,d){var _=this
+_.a=a
+_.b=b
+_.c=c
+_.d=d},
+b2:function b2(a,b,c,d,e,f){var _=this
+_.e=a
+_.f=b
+_.a=c
+_.b=d
+_.c=e
+_.d=f},
+bu:function bu(a,b,c,d,e){var _=this
+_.f=a
+_.a=b
+_.b=c
+_.c=d
+_.d=e},
+b7:function b7(a){this.a=a},
+bV:function bV(a){this.a=a},
+bS:function bS(a){this.a=a},
+br:function br(a){this.a=a},
+b4:function b4(){},
+cz:function cz(a){this.a=a},
+y:function y(a,b){this.a=a
+this.b=b},
+d:function d(){},
+I:function I(a,b,c){this.a=a
+this.b=b
+this.$ti=c},
+b0:function b0(){},
+m:function m(){},
+bQ:function bQ(a){var _=this
+_.a=a
+_.c=_.b=0
+_.d=-1},
+aB:function aB(a){this.a=a},
+dp(a,b,c){var t,s,r=c==null,q=!r
+if(q){t=!0
+if(!(c<0))if(!(c>80))t=a==null&&c!==0}else t=!1
+if(t)throw A.c(B.K)
+if(r)s=a==null?0:8+B.e.aY((a-21)*0.65)+new A.aA(A.cu(2166136261,b)).a8("network:size",0,4)
+else s=c
+r=s===0?"complete":"awaiting backstory"
+return A.C(["target",s,"locked",q,"state",r,"links",A.i([],u.s)],u.N,u.z)},
+eJ(e5,e6,e7,e8){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2=null,d3="dossier",d4="id",d5="Known contacts",d6="backstory",d7="Progression",d8="Home",d9="target",e0="name",e1="Identity",e2="links",e3="homeland",e4="complete"
+if(B.c.I(e6).length===0||e6.length>8000)throw A.c(B.O)
+t=e5.h(0,d3)
+s=A.e(e5.h(0,d4))
+r=e5.h(0,"seed")
+q=r==null?d2:J.au(r)
+if(q==null)q=s
+r=J.aI(t)
+p=u.G
+o=p.a(r.h(t,d5))
+if(o.h(0,d6)!=null){if(!J.q(o.h(0,d6),e6)||e8.length!==0)throw A.c(B.P)
+return A.dw(o,u.N,u.z)}n=e6+" "+A.u(J.o(r.h(t,d7),"class"))
+m=u.s
+l=A.i([],m)
+for(k=B.bL.gR(),j=k.$ti,k=new A.an(k.a(),j.i("an<1>")),j=j.c;k.m();){i=k.b
+if(i==null)i=j.a(i)
+h=A.M(i.b,!1)
+if(h.b.test(n))l.push(i.a)}l.push(d8)
+g=A.v(o.h(0,d9))
+k=u.N
+f=A.P(k,u.P)
+e=A.P(k,k)
+d=new A.cb()
+for(j=u.t,i=A.i([e5],j),B.a.P(i,e7),h=i.length,c=0;c<i.length;i.length===h||(0,A.c3)(i),++c){b=i[c]
+a=A.e(b.h(0,d4))
+if(B.c.I(a).length===0||f.t(a))throw A.c(B.U)
+f.j(0,a,b)
+a0=b.h(0,e0)
+if(a0==null){a1=b.h(0,d3)
+if(a1==null)a0=d2
+else{a1=J.o(a1,e1)
+a1=a1==null?d2:J.o(a1,e0)
+a0=a1}}if(typeof a0=="string"&&a0.length!==0){if(e.t(d.$1(a0)))throw A.c(B.N)
+e.j(0,d.$1(a0),a)}}a2=A.i([],m)
+a3=A.i([],j)
+a4=A.i([],j)
+i=u.a
+a5=A.P(k,i)
+a6=new A.ca(A.eX(k),a3)
+a7=new A.c6(a2,s,a6,a5)
+j=A.i([],j)
+for(h=J.at(u.R.a(o.h(0,e2))),a1=u.z;h.m();){a=h.gn()
+if(!B.a.J(e8,new A.c7(a)))j.push(A.C(["id",a,"basis","Already linked"],k,a1))}B.a.P(j,e8)
+for(h=new A.S(e,e.$ti.i("S<1,2>")).gq(0);h.m();){a8=h.d
+a9=a8.b
+if(a9!==s){b0=A.M("(?:^|[^a-z0-9])"+A.ee(a8.a)+"(?![a-z0-9])",!0)
+b1=A.e(d.$1(e6))
+b0=!b0.b.test(b1)}else b0=!0
+if(b0)continue
+if(!B.a.J(j,new A.c8(a8,d)))B.a.p(j,A.C(["id",a9,"basis","Named in the supplied backstory"],k,a1))}if(j.length>g)throw A.c(B.S)
+b2=new A.aA(A.cu(2166136261,q))
+for(h=s+":tie:",b3=0;b3<g;++b3){b4=b3<j.length
+b5=b4?j[b3]:A.P(k,a1)
+a9=b5.h(0,"locks")
+b6=A.dw(p.a(a9==null?A.P(a1,a1):a9),k,a1)
+b7=b5.h(0,"circle")
+if(b7==null)b7=b4?"Established":l[B.d.ap(B.d.aI(b3-j.length,3),l.length)]
+a9=b5.h(0,"basis")
+b8=a9==null?B.v.h(0,b7):a9
+if(b8==null)b8="Established in the backstory"
+b9=b5.h(0,d4)
+if(b9==null)b9=b6.h(0,e0)==null?d2:e.h(0,d.$1(A.e(b6.h(0,e0))))
+if(b9!=null){b=f.h(0,b9)
+if(b==null)throw A.c(B.M)
+c0=b.h(0,d3)
+for(a9=new A.ae(b6,b6.r,b6.e,A.r(b6).i("ae<1,2>")),b0=c0==null;a9.m();){a8=a9.d
+b1=a8.a
+c1=b.h(0,b1)
+if(c1==null)if(b0)c1=d2
+else{c1=J.o(c0,e1)
+c1=c1==null?d2:J.o(c1,b1)}if(c1==null)if(b0)c1=d2
+else{c1=J.o(c0,d7)
+c1=c1==null?d2:J.o(c1,b1)}if(c1==null){c1=d2
+if(!b0){c2=J.o(c0,"Faction")
+if(!(c2==null))c1=J.o(c2,b1==="wing"?"division":b1)}}if(c1==null){c1=b.h(0,"attributes")
+c1=c1==null?d2:J.o(c1,b1)}if(c1==null){if(b0)c1=d2
+else{c1=J.o(c0,"Appearance")
+c1=c1==null?d2:J.o(c1,b1)}c3=c1}else c3=c1
+if(c3==null)if(b0)c3=d2
+else{c1=J.o(c0,"Portrait sources")
+c1=c1==null?d2:J.o(c1,b1)
+c3=c1}if(!J.q(c3,a8.b))throw A.c(A.aO("Review existing contact lock "+b1+".",d2))}a7.$3(A.e(b9),A.e(b7),A.e(b8))
+continue}a9=""+b3
+a=h+a9
+if(f.t(a))throw A.c(B.G)
+if(!b4){b6.j(0,"faction","NONE")
+b0=B.bM.h(0,b7)
+b0.toString
+i.a(b0)
+b1=b0.length
+c1=B.e.L(b2.G("job:"+a9)*(b1-1+1))
+if(!(c1>=0&&c1<b1))return A.j(b0,c1)
+b6.j(0,"class",b0[c1])
+if(J.q(b7,d8))b6.j(0,e3,J.o(r.h(t,e1),e3))}c4=b5.h(0,"location")
+if(c4==null)c4=J.q(b7,d8)?J.o(r.h(t,e1),e3):J.o(r.h(t,e1),"residence")
+A.e(c4)
+A.e(b8)
+c5=A.dz(a,c4,b6,b8)
+if(e.t(d.$1(A.e(c5.h(0,e0))))){if(b6.t(e0))throw A.c(B.F)
+for(b0="last:"+a9+":",a9="first:"+a9+":",c6=1;c6<=500;++c6){b1=""+c6
+c1=B.u.h(0,J.o(J.o(c5.h(0,d3),e1),"sex"))
+c1=i.a(c1==null?B.p:c1)
+c2=c1.length
+c7=B.e.L(b2.G(a9+b1)*(c2-1+1))
+if(!(c7>=0&&c7<c2))return A.j(c1,c7)
+c7=J.dh(c1[c7]," ")
+i.a(B.f)
+c1=B.f.length
+b1=B.e.L(b2.G(b0+b1)*(c1-1+1))
+if(!(b1>=0&&b1<c1))return A.j(B.f,b1)
+a0=B.c.S(c7,B.f[b1])
+if(!e.t(d.$1(a0))){b6.j(0,e0,a0)
+break}}if(!b6.t(e0))throw A.c(B.R)
+c5=A.dz(a,c4,b6,b8)}e.j(0,d.$1(A.e(c5.h(0,e0))),a)
+f.j(0,a,c5)
+B.a.p(a4,c5)
+a7.$3(a,A.e(b7),b8)}for(r=new A.S(a5,a5.$ti.i("S<1,2>")).gq(0);r.m();){b7=r.d
+p=J.eA(b7.b,new A.c9(a4))
+c8=A.bD(p,p.$ti.i("d.E"))
+p=b7.a
+if(p==="Established")continue
+for(l="Worked together through "+p,c9=1;c9<c8.length;++c9){j=c8[c9-1]
+i=c8[c9]
+h=B.v.h(0,p)
+a6.$3(j,i,h==null?l:h)}}for(r=a4.length,c=0;c<a4.length;a4.length===r||(0,A.c3)(a4),++c){b=a4[c]
+a=b.h(0,d4)
+d0=J.o(b.h(0,d3),d5)
+p=A.i([],m)
+for(l=a3.length,d1=0;d1<a3.length;a3.length===l||(0,A.c3)(a3),++d1){a8=a3[d1]
+if(J.q(a8.h(0,"a"),a)||J.q(a8.h(0,"b"),a))p.push(A.e(J.q(a8.h(0,"a"),a)?a8.h(0,"b"):a8.h(0,"a")))}l=J.aI(d0)
+j=l.h(d0,d9)
+i=p.length
+if(typeof j!=="number")return j.B()
+if(j<i)throw A.c(B.H)
+l.j(d0,e2,p)
+l.j(d0,"state",p.length===l.h(d0,d9)?e4:"frontier")}r=A.P(k,a1)
+for(p=o.gR(),p=p.gq(p);p.m();){m=p.gn()
+r.j(0,A.e(m.a),m.b)}r.j(0,"state",e4)
+r.j(0,d6,e6)
+r.j(0,e2,a2)
+r.j(0,"edges",a3)
+r.j(0,"people",a4)
+return r},
+dD(a,b){return(a&65535)*b+(((a>>>16)*b&65535)<<16>>>0)>>>0},
+cu(a,b){var t,s,r
+for(t=new A.bQ(b);t.m();){s=t.d
+r=a^(s<65536?s:55296+B.d.a2(s-65536,10))
+a=(r&65535)*16777619+(((r>>>16)*16777619&65535)<<16>>>0)>>>0}return a},
+dz(g3,g4,g5,g6){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2,d3,d4,d5,d6,d7,d8,d9,e0,e1,e2=null,e3="demeanor",e4="sex",e5="faction",e6="Precursor construct",e7="name",e8="presentation",e9="physique",f0="orientation",f1="Bisexual",f2="Registry validation pending",f3="None established",f4="face",f5="hair",f6="open",f7="Construct component",f8="Equipped",f9="Personal possession",g0="Personal purchase",g1="Carried",g2={}
+g2.a=g5
+if(g3.length===0||B.c.I(g4).length===0||B.c.I(g6).length===0)throw A.c(B.T)
+t=new A.aA(A.cu(2166136261,g3))
+s=t.gaZ()
+r=t.gaT()
+q=t.gaW()
+p=t.gaU()
+for(o=new A.S(g5,A.r(g5).i("S<1,2>")).gq(0),n=u.s;o.m();){m=o.d
+l=m.a
+if(B.bY.u(0,l))if(B.a.u(A.i(["age","CRP","knownContacts"],n),l))k=!A.d8(m.b)
+else{k=m.b
+k=typeof k!="string"||B.c.I(k).length===0||k.length>100}else k=!0
+if(k)throw A.c(A.aO("Invalid lock: "+l,e2))}o=u.N
+l=A.bD(B.i,o)
+l.push(e3)
+if(B.a.J(l,g2.a.ga3())){l=g2.a
+k=A.dv(o,u.z)
+k.P(0,l)
+l=g2.a.h(0,e4)
+k.j(0,e4,l==null?"Female":l)
+g2.a=k
+if(!J.q(k.h(0,e4),"Female"))throw A.c(B.I)}j=new A.cr(g2,p)
+i=new A.co(e2)
+l=B.j.gE()
+k=A.r(l)
+h=k.i("U<d.E>")
+g=A.bD(new A.U(l,k.i("G(d.E)").a(new A.cp(g2,i)),h),h.i("d.E"))
+if(g.length===0)throw A.c(B.J)
+if(g2.a.t(e5))l=j.$2(e5,g)
+else{if(B.a.u(g,"NONE")){l=q.$1("independent")
+if(typeof l!=="number")return l.B()
+l=l<0.65}else l=!1
+l=l?"NONE":p.$1$2(e5,g,o)}A.e(l)
+k=B.j.h(0,l)
+k.toString
+f=l==="PREC"
+if(f)h=["Not applicable"]
+else h=l==="NIGH"?["Female"]:["Female","Male"]
+e=A.e(j.$2(e4,h))
+if(f)h=[e6]
+else if(l==="NIGH")h=["Dathomirian Zabrak"]
+else h=B.a.ar(B.ak,0,11)
+d=A.e(j.$2("species",h))
+c=A.e(j.$2("class",i.$1(l)))
+b=A.e(j.$2("wing",u.j.a(k.h(0,"wings"))))
+h=l==="NONE"
+a=A.e(h?"Unaffiliated":j.$2("stage",B.q))
+a0=u.S
+a1=A.dG(B.q,0,A.e6(5,"count",a0),o).u(0,a)
+a2=B.a.u(A.i(["Former member","Defector","Suspended"],n),a)
+if(f)a3=e2
+else{a3=g2.a.h(0,"age")
+if(a3==null)a3=r.$3("age",21,76)}A.c1(a3)
+if(a3!=null)a4=a3<21||a3>120
+else a4=!1
+if(a4)throw A.c(B.E)
+a4=g2.a.h(0,"homeland")
+if(a4==null){a4=q.$1("local")
+if(typeof a4!=="number")return a4.B()
+a4=a4<0.65?p.$1$2("home",u.a.a(k.h(0,"homes")),o):p.$1$2("home",B.ar,o)}A.e(a4)
+a5=g2.a.h(0,e7)
+if(a5==null){a5=B.u.h(0,f?"Neutral":e)
+a5.toString
+a5=B.c.S(J.dh(p.$1$2("first",a5,o)," "),p.$1$2("surname",B.f,o))}A.e(a5)
+a6=B.a.u(A.i(["JEDI","SITH","NIGH"],n),l)||c==="Independent Force Adept"
+a7=g2.a.h(0,"CRP")
+a8=A.v(a7==null?r.$3("crp",A.v(k.h(0,"min")),A.v(k.h(0,"max"))):a7)
+if(f)a7=40
+else{a3.toString
+a7=a3-18}a9=a1?7:40
+b0=r.$3("level",1,Math.min(a7,a9))
+a9=A.P(o,a0)
+for(a7=["VIT","STR","AGI","SEN","FRC","STM","INT"],b1=a7.length,b2=0;b2<b1;++b2){b3=a7[b2]
+if(b3==="FRC")b4=a6?r.$3(b3,12,28):r.$3(b3,0,5)
+else{b4=r.$3(b3,7,19)
+if(b3==="INT"){b5=A.M("Engineer|Scholar|Research",!0)
+b5=b5.b.test(c)}else b5=!1
+b5=b5?4:0
+if(typeof b4!=="number")return b4.S()
+b5=b4+b5
+b4=b5}a9.j(0,b3,b4)}a9.j(0,"CRP",a8)
+b6=t.ak("trait","Playful|Assertive|Affectionate|Strategic|Independent|Mysterious|Adventurous|Sophisticated|Intellectual|Compassionate|Ambitious|Rebellious|Reserved|Disciplined|Charismatic|Competitive|Loyal|Resourceful|Romantic|Perceptive|Patient|Skeptical|Idealistic|Pragmatic|Meticulous|Impulsive|Stoic|Curious|Generous|Guarded|Witty|Diplomatic",3)
+b7=s.$2("goal","Build a business|Master a discipline|Protect family|Discover lost knowledge|Earn recognition|Pay off a debt|Find a missing friend|Secure a home|Explore distant worlds|Mentor a successor|Expose corruption|Retire peacefully")
+if(f)b8="Construct chassis"
+else if(l==="JEDI"&&!a2)b8="Jedi robes"
+else{a7=l==="NIGH"?"Dathomiri robes":s.$2("attire","Professional clothing|Travel coat|Formal attire|Work coveralls|Casual clothing|Weatherproof jacket|Utility vest")
+b8=a7}a7=e==="Female"
+b9=a7?A.h7(t,g2.a,l,c,b6,!1,a2,b8):e2
+b1=b9==null
+c0=A.cI(b1?e2:b9.h(0,e8))
+if(c0==null)c0=b8
+c1=A.cI(b1?e2:b9.h(0,e9))
+if(c1==null)c1=""
+b4=A.M("Tall|Statuesque|Long",!0)
+c2=b4.b.test(c1)
+b4=A.M("Petite|Compact|Short",!0)
+c3=b4.b.test(c1)
+c4=r.$3("credits",100,1000+b0*900)
+if(f)c5=e2
+else{c5="Heterosexual"
+if(a7){b4=q.$1(f0)
+if(typeof b4!=="number")return b4.B()
+if(b4<0.87)b4=c5
+else{b4=q.$1(f0)
+if(typeof b4!=="number")return b4.B()
+b4=b4<0.96?f1:"Lesbian"}c5=b4}else{b4=q.$1(f0)
+if(typeof b4!=="number")return b4.B()
+if(b4<0.99)b4=c5
+else{b4=q.$1(f0)
+if(typeof b4!=="number")return b4.B()
+b4=b4<0.998?f1:"Gay"}c5=b4}}c6=f?e2:j.$2("exclusive",B.aJ)
+c7=f?e2:j.$2("primary",B.l)
+b4=u.t
+if(f)c8=A.i([],b4)
+else{b5=A.i([],b4)
+for(c9=u.z,b2=0;b2<26;++b2){d0=B.l[b2]
+b5.push(A.C(["name",d0,"score",d0===c7?r.$3(d0,85,100):B.e.L(Math.pow(q.$1(d0),1.8)*85)],o,c9))}c8=b5}a0=A.P(o,a0)
+for(d1=0;d1<26;++d1)a0.j(0,B.l[d1],d1)
+B.a.W(c8,new A.cq(a0))
+a0=u.z
+b5=A.P(o,a0)
+c9=u.X
+b5.j(0,"Identity",A.C(["name",a5,"sex",e,"species",d,"age",a3,"homeland",a4,"residence",g4,"languages","Galactic Basic; local language pending","citizenship",f2],o,c9))
+d2=A.e(k.h(0,e7))
+d3=s.$2("loyalty","Strong|Developing|Questioning|Principled|Conflicted")
+d4=a1?"Mentor assignment required":"None active"
+d5=a2?"Former affiliation":A.e(k.h(0,e7))
+d6=a1||a2?"Restricted":"Role-dependent"
+b5.j(0,"Faction",A.C(["affiliation",d2,"division",b,"stage",a,"loyalty",d3,"mentor",d4,"publicAllegiance",d5,"secretAllegiance",f3,"clearance",d6,"obligation",a1?"Complete initiation":A.e(k.h(0,"goal"))],o,o))
+d2=k.h(0,"paths")
+d3=s.$2("perk","Quick Learner|Resilient|Keen Observer|Resourceful|Steady Focus|Adaptable|Precise|Field Veteran")
+d4=a6?"Training history required":f3
+d5=s.$2("apt","Perception|Engineering|Coordination|Social insight|Strategy|Medicine|Navigation|Memory")
+d6=a1?"Developing":s.$2("mastery","Practiced|Advanced|Specialized")
+b5.j(0,"Progression",A.C(["class",c,"level",b0,"paths",d2,"subclass",c+" specialization","perk",d3,"forceTraining",d4,"aptitude",d5,"mastery",d6],o,c9))
+c9=!b1
+if(c9)b5.j(0,"Portrait sources",b9.h(0,"sources"))
+if(f)a7=A.C(["form",e6],o,o)
+else{d2=A.P(o,a0)
+if(c9)d2.P(0,A.C(["demeanor",b9.h(0,e3),"expression",b9.h(0,"expression")],o,a0))
+c9=b1?e2:b9.h(0,e9)
+d2.j(0,e9,c9==null?s.$2("build","Broad muscular|Lean athletic|Tall athletic|Compact muscular|Average build|Heavyset|Wiry|Stocky|Long-limbed"):c9)
+if(c2)c9=174
+else c9=a7?150:163
+if(c3)a7=165
+else a7=a7?190:205
+d2.j(0,"heightCm",r.$3("height",c9,a7))
+a7=b1?e2:b9.h(0,f4)
+d2.j(0,f4,a7==null?s.$2(f4,"Angular|Soft-featured|Refined|Rounded|Defined|Heart-shaped|Oval|Square|Prominent cheekbones"):a7)
+d2.j(0,"eyes",s.$2("eyes","Amber|Brown|Green|Blue|Gray|Hazel|Gold|Violet"))
+if(B.a.u(A.i(["Twi\u2019lek","Togruta","Nautolan","Duros","Rodian"],n),d))a7="Species-specific head anatomy"
+else{a7=b1?e2:b9.h(0,f5)
+if(a7==null)a7=s.$2(f5,"Dark waves|Auburn curls|Short black hair|Blonde|Copper|Silver|Braided brown|Shaved|Dark straight|Salt and pepper")}d2.j(0,f5,a7)
+a7=l==="NIGH"
+d2.j(0,"complexion",a7?s.$2("skin","Pearl gray|Cool lavender|Pale ash|Silver gray"):s.$2("skin","Fair|Warm|Olive|Deep|Medium|Copper-toned"))
+d2.j(0,"voice",s.$2("voice","Measured and low|Warm and expressive|Clear and precise|Soft and composed|Raspy|Bright|Formal|Melodic"))
+d2.j(0,"movement",s.$2("move","Graceful|Purposeful|Relaxed|Disciplined|Restless|Deliberate"))
+d2.j(0,"distinguishing",a7&&!a2?s.$2("sigil","Charcoal cheek chevrons|Fine black temple arcs|Obsidian brow diamonds|Twin chin lines"):s.$2("mark","Freckles|Small scar|Distinctive brows|Calloused hands|Unusual jewelry|No prominent marks"))
+d2.j(0,e8,c0)
+a7=d2}b5.j(0,"Appearance",a7)
+a7=s.$2("fear","Failure|Loss of independence|Betrayal|Losing loved ones|Public disgrace|Isolation|Financial ruin|Being forgotten")
+b1=s.$2("confidence","Low|Moderate|High|Very high")
+c9=s.$2("public","Composed|Warm|Direct|Reserved|Formal|Animated|Skeptical")
+d2=s.$2("private","Affectionate|Reflective|Playful|Intense|Quiet|Candid")
+d3=s.$2("humor","Dry|Witty|Playful|Subtle|Absurd|Deadpan")
+d4=s.$2("vuln","Perfectionism|Overcommitment|Difficulty trusting|Fear of rejection|Impatience|Pride")
+d5=e==="Male"?"Honor, discipline and loyalty in platonic male encounters":"Chemistry, appearance and reputation in compatible romantic encounters"
+d6=u.K
+b5.j(0,"Psychology",A.C(["traits",b6,"ambition",b7,"fear",a7,"confidence",b1,"publicDisposition",c9,"privateDisposition",d2,"humor",d3,"vulnerability",d4,"firstImpression",d5],o,d6))
+if(f)a7=e2
+else{a7=s.$2("attraction","Confidence and competence|Honor and reliability|Intelligence and wit|Physical fitness|Charisma and independence|Kindness|Shared values|Creative talent")
+b1=q.$1(f6)
+if(typeof b1!=="number")return b1.B()
+if(b1<0.4)b1="Approachable"
+else{b1=q.$1(f6)
+if(typeof b1!=="number")return b1.B()
+if(b1<0.75)b1="Selective"
+else{b1=q.$1(f6)
+if(typeof b1!=="number")return b1.B()
+b1=b1<0.95?"Slow-building":"Reserved"}}c9=s.$2("initiative","Responsive|Confident|Assertive|Spontaneous|Cautious")
+d2=s.$2("affection","Physical closeness|Shared experiences|Verbal affection|Thoughtful gestures|Practical support")
+d3=s.$2("commit","Casual|Long-term|Undecided|Marriage-oriented")
+d4=s.$2("shared","Curious|Selective|Interested|Uninterested")
+d5=J.q(c6,"Strictly monogamous")?"Exclusive":"Requires mutual agreement"
+d5=A.C(["orientation",c5,"attraction",a7,"openness",b1,"initiative",c9,"affection",d2,"exclusivity",c6,"commitment",d3,"sharedInterest",d4,"outsideAgreement",d5,"jealousy",s.$2("jealous","Minimal|Low|Moderate|High"),"attachment",s.$2("attach","Independent|Affectionate|Deeply attached|Guarded"),"compersion",s.$2("compersion","Low|Moderate|High"),"needs",s.$2("needs","Companionship|Affection|Excitement|Independence|Security|Recognition"),"currentRelationship","Not established"],o,a0)
+a7=d5}b5.j(0,"Relationships",a7)
+if(f)a7=e2
+else{a7=s.$2("signature","Queenly|Devoted|Playful|Passionate|Tender|Adventurous|Assertive|Receptive|Reciprocal|Sensual|Adaptable|Romantic|Reserved")
+if(1>=c8.length)return A.j(c8,1)
+b1=c8[1].h(0,e7)
+if(2>=c8.length)return A.j(c8,2)
+b1=A.C(["signatureStyle",a7,"primary",c7,"secondary",b1,"tertiary",c8[2].h(0,e7),"discretion",s.$2("discretion","Highly private|Discreet|Selectively open"),"boundaries","Mutual willingness and negotiated limits","history","Initial generated profile","spectrum",c8],o,a0)
+a7=b1}b5.j(0,"Private preferences",a7)
+a7=!h
+b5.j(0,"Economy",A.C(["occupation",c,"employer",!a7||a2?"Independent":A.e(k.h(0,e7)),"credits",c4,"incomeSource","Professional assignments","property",f2,"equipment","See Inventory","financialAmbition",b7],o,d6))
+b5.j(0,"Schedule",A.C(["rest","00:00\u201307:00; 22:00\u201324:00","preparation","07:00\u201309:00","work","09:00\u201313:00","meal","13:00\u201314:00","assignments","14:00\u201318:00","personal","18:00\u201322:00"],o,o))
+if(a2)h="Previously affiliated with "+A.e(k.h(0,e7))
+else h=h?"Independent career":"Entered "+A.e(k.h(0,e7))+" recruitment"
+b5.j(0,"History",A.C(["childhood","Raised on "+a4,"development","Pursued "+c+" training","affiliationHistory",h,"location",g4,"reason",g6,"objective",b7,"formativeEvent",s.$2("event","Changed mentors|Survived a difficult journey|Completed a major project|Lost a business partner|Moved away from family|Earned a professional qualification"),"validation","Chronology and world records require validation"],o,o))
+b5.j(0,"Known contacts",A.dp(a3,g3,A.c1(g2.a.h(0,"knownContacts"))))
+d7=A.C(["id",g3,"seed",g3,"name",a5,"faction",l,"attributes",a9,"dossier",b5],o,a0)
+d8=A.i([],b4)
+o=new A.cm(d8,g3,a5,r)
+h=new A.cn(t,o)
+if(f){o.$4("Integrated memory core",1,f7,f8)
+o.$4("Signal transceiver",1,f7,f8)}else{o.$4(c0,1,f9,f8)
+o.$4("Comlink",1,g0,g1)
+o.$4("Identification",1,"Civil registry",g1)
+h.$5("personal","Personal journal|Family keepsake|Personal correspondence|Photograph|Music player|Pocket chronometer|Travel blanket|Reading tablet|Pendant|Sketchbook|Local guide|Repair pouch|Spare clothing|Water flask|Travel rations",r.$3("personalcount",2,5),f9,g1)
+if(!a7||a2)d9="Professional purchase"
+else d9=a1?"Training loan":"Professional issue"
+e0=!a7||a2?a5:A.e(k.h(0,e7))
+a0=A.M("Engineer|Mechanic|Smith|Armorer|Technician|Artisan",!0)
+if(a0.b.test(c))e1="Precision tool kit|Diagnostic scanner|Fusion cutter|Circuit tester|Calibration gauge|Insulated gloves|Spare regulator|Repair manual"
+else{a0=A.M("Merchant|Broker|Executive|Factor|Accountant|Auditor",!0)
+if(a0.b.test(c))e1="Commercial datapad|Trade contracts|Merchandise samples|Credit terminal|Price ledger|Cargo manifest|Customs permits|Inventory scanner"
+else{a0=A.M("Medic|Healer|Physician|Herbalist",!0)
+if(a0.b.test(c))a0="Medical scanner|Medical kit|Medpac|Sterile supplies|Diagnostic tablet|Splint kit|Herbal pouch|Emergency blanket"
+else{a0=A.M("Pilot|Transport|Captain|Courier",!0)
+if(a0.b.test(c))a0="Navigation datapad|Flight headset|Flight documents|Route charts|Emergency beacon|Flight gloves|Cargo manifest|Repair kit"
+else{a0=A.M("Research|Archivist|Scholar|Archaeologist|Relic|Linguist|Conservator",!0)
+if(a0.b.test(c))a0="Research scanner|Research notes|Sample container|Translation tablet|Archive access token|Field notebook|Survey probe|Preservation case"
+else{a0=A.M("Warrior|Vanguard|Hunter|Sniper|Enforcer|Assassin|Scout|Security|Military|Guardian",!0)
+a0=a0.b.test(c)?"Protective vest|Field binoculars|Utility belt|Medpac|Rangefinder|Field pack|Emergency beacon|Protective gloves":"Professional datapad|Assignment records|Utility pouch|Reference manual|Portable scanner|Work gloves|Field notebook|Travel case"}}}e1=a0}}h.$6("role",e1,r.$3("rolecount",3,5),d9,g1,e0)
+if(B.a.u(A.i(["JEDI","SITH"],n),l)&&!a2){n=a1?"Training lightsaber":"Lightsaber"
+a0=a1?"Mentor loan":"Personal construction"
+o.$5(n,1,a0,f8,a1?A.e(k.h(0,e7)):a5)}if(l==="MAND"&&!a2){n=a1?"Training armor":"Clan armor"
+a0=a1?"Clan loan":"Clan issue"
+o.$5(n,1,a0,f8,A.e(k.h(0,e7)))}if(l==="NIGH"&&!a2)h.$6("ritual","Ritual components|Ceremonial pendant|Herbal medicine pouch|Ritual journal|Clan token",3,"Clan supplies",g1,A.e(k.h(0,e7)))
+if(l==="RUNR"&&!a2)h.$6("gate","Gate mapping device|Emergency beacon|Environmental scanner|Salvage container|Expedition journal",3,"Guild issue",g1,A.e(k.h(0,e7)))
+if(a7&&!a2){n=a1?"Temporary authorization":"Membership record"
+o.$5("Faction credentials",1,n,g1,A.e(k.h(0,e7)))}n=A.M("Travel|Purchasing|Delivering",!0)
+if(n.b.test(g6))o.$4("Travel bag",1,g0,g1)
+if(c4>4000)h.$5("stored","Spare clothing|Personal archive|Household tools|Emergency supplies|Professional reference library|Spare equipment",2,g0,"Stored")}b5.j(0,"Inventory",d8)
+return d7},
+h7(a,a0,a1,a2,a3,a4,a5,a6){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f="Seductive",e=u.a,d=A.bD($.et(),e),c=u.N,b=A.P(c,e)
+for(t=u.Q.a(a0.ga3()),s=B.a.gq(B.i),t=new A.a1(s,t,u.A),r=A.R(d),q=r.i("G(1)"),r=r.i("U<1>");t.m();){p=s.gn()
+o=A.eP(new A.U(d,q.a(new A.cK(a0,p)),r),e)
+if(o==null)throw A.c(A.aO("Unknown or duplicate "+p,null))
+b.j(0,p,o)
+B.a.aX(d,o)}for(n=0;n<3;++n){m=B.i[n]
+if(!b.t(m)){e=d.length
+e=B.e.L(a.G(m)*(e-1+1))
+d.$flags&1&&A.ab(d,"removeAt",1)
+if(e<0||e>=d.length)A.c4(A.dC(e,null))
+b.j(0,m,d.splice(e,1)[0])}}l=a1==="NIGH"&&!a5
+e=u.s
+k=B.a.J(a3,B.a.gag(A.i(["Reserved","Stoic","Guarded","Disciplined"],e)))
+j=B.a.J(a3,B.a.gag(A.i(["Playful","Charismatic","Witty","Romantic"],e)))
+i=a0.h(0,"demeanor")
+if(i==null)if(k)i="Guarded"
+else{t=a.G("allure")
+if(l)s=0.62
+else s=j?0.39:0.12
+if(t<s)t=f
+else if(j)t="Playful"
+else if(B.a.u(a3,"Sophisticated"))t="Regal"
+else t=B.a.u(a3,"Compassionate")?"Serene":"Pragmatic"
+i=t}if(!B.a.u(B.aq,i))throw A.c(B.V)
+if(!a4){t=A.M("Huntress|Guardian|Soldier|Trooper|Guard|Assassin|Commando|Scout|Warrior|Raider",!0)
+h=t.b.test(a2)}else h=!0
+t=A.M("Pilot|Mechanic|Engineer|Medic|Healer|Herbalist|Technician|Miner",!0)
+g=t.b.test(a2)
+switch(i){case"Seductive":t=B.bT
+break
+case"Playful":t=B.bU
+break
+case"Regal":t=B.bX
+break
+case"Guarded":t=B.bV
+break
+case"Serene":t=B.bW
+break
+default:t=B.bS
+break}A:{if(l)s=h
+else s=!1
+if(s){e="Dathomiri hunting robes, fitted wine-red leather with articulated black guards, a low hood and bound sleeves"
+break A}if(l)s=g
+else s=!1
+if(s){e="Dathomiri working robes, belted madder linen, rolled sleeves and a soot-dark apron"
+break A}if(l){e=J.q(i,f)?"Dathomiri ceremonial robes, off-shoulder oxblood silk over an opaque wrapped bodice with a black cinched waist and silver crescent clasp":"Dathomiri ritual robes, layered garnet and charcoal with bone-white embroidery"
+break A}if(a1==="JEDI"&&!a5){e="Jedi robes, layered earth-toned tunic and woven obi"
+break A}if(h){e="Field uniform, fitted reinforced panels and flexible articulated sleeves"
+break A}if(g){e="Tailored work suit with secured cuffs and a utility belt"
+break A}s=B.c.u(a2,"Broker")
+if(s){e=J.q(i,"Guarded")?"Tailored charcoal suit with a stand collar and concealed fastenings":"Midnight teal velvet suit with sweeping gold lapels over fitted satin"
+break A}e=J.q(i,f)?a.U("finery",A.i("Midnight teal velvet suit with sweeping gold lapels over fitted satin|Backless amethyst evening gown with an opaque draped front|Fitted black high-slit coat over a bronze silk jumpsuit".split("|"),e),c):a6
+break A}s=A.P(c,c)
+for(n=0;n<3;++n){m=B.i[n]
+r=b.h(0,m)
+if(0>=r.length)return A.j(r,0)
+s.j(0,m,r[0])}r=b.h(0,"frameRef")
+if(1>=r.length)return A.j(r,1)
+r=r[1]
+q=b.h(0,"faceRef")
+if(2>=q.length)return A.j(q,2)
+q=q[2]
+p=b.h(0,"accentRef")
+if(3>=p.length)return A.j(p,3)
+return A.C(["sources",s,"physique",r,"face",q,"hair",p[3],"demeanor",i,"expression",t.b,"presentation",e+", "+t.a],c,u.z)},
+cb:function cb(){},
+ca:function ca(a,b){this.a=a
+this.b=b},
+c6:function c6(a,b,c,d){var _=this
+_.a=a
+_.b=b
+_.c=c
+_.d=d},
+c7:function c7(a){this.a=a},
+c8:function c8(a,b){this.a=a
+this.b=b},
+c9:function c9(a){this.a=a},
+c5:function c5(a){this.a=a},
+aA:function aA(a){this.a=a},
+cv:function cv(a,b){this.a=a
+this.b=b},
+cr:function cr(a,b){this.a=a
+this.b=b},
+co:function co(a){this.a=a},
+cp:function cp(a,b){this.a=a
+this.b=b},
+cq:function cq(a){this.a=a},
+cm:function cm(a,b,c,d){var _=this
+_.a=a
+_.b=b
+_.c=c
+_.d=d},
+cn:function cn(a,b){this.a=a
+this.b=b},
+cT:function cT(){},
+cK:function cK(a,b){this.a=a
+this.b=b},
+hj(){var t,s=new A.cR()
+if(typeof s=="function")A.c4(A.cW("Attempting to rewrap a JS function."))
+t=function(a,b){return function(c){return a(b,c,arguments.length)}}(A.fy,s)
+t[$.dg()]=s
+v.G.connectWeb(t)},
+cR:function cR(){},
+ef(a){return v.mangledGlobalNames[a]},
+hm(a){throw A.H(new A.bC("Field '"+a+"' has been assigned during initialization."),new Error())},
+fy(a,b,c){u.Z.a(a)
+if(A.v(c)>=1)return a.$1(b)
+return a.$0()}},B={}
+var w=[A,J,B]
+var $={}
+A.cY.prototype={}
+J.bv.prototype={
+M(a,b){return a===b},
+gA(a){return A.bO(a)},
+k(a){return"Instance of '"+A.bP(a)+"'"},
+gv(a){return A.ap(A.d6(this))}}
+J.bx.prototype={
+k(a){return String(a)},
+gA(a){return a?519018:218159},
+gv(a){return A.ap(u.y)},
+$in:1,
+$iG:1}
+J.aQ.prototype={
+M(a,b){return null==b},
+k(a){return"null"},
+gA(a){return 0},
+$in:1}
+J.aS.prototype={$iA:1}
+J.a6.prototype={
+gA(a){return 0},
+k(a){return String(a)}}
+J.bN.prototype={}
+J.aC.prototype={}
+J.a5.prototype={
+k(a){var t=a[$.eh()]
+if(t==null)t=a[$.dg()]
+if(t==null)return this.au(a)
+return"JavaScript function for "+J.au(t)},
+$iaw:1}
+J.aR.prototype={
+gA(a){return 0},
+k(a){return String(a)}}
+J.aT.prototype={
+gA(a){return 0},
+k(a){return String(a)}}
+J.z.prototype={
+p(a,b){A.R(a).c.a(b)
+a.$flags&1&&A.ab(a,29)
+a.push(b)},
+aX(a,b){var t
+a.$flags&1&&A.ab(a,"remove",1)
+for(t=0;t<a.length;++t)if(J.q(a[t],b)){a.splice(t,1)
+return!0}return!1},
+al(a,b){var t=A.R(a)
+return new A.U(a,t.i("G(1)").a(b),t.i("U<1>"))},
+P(a,b){A.R(a).i("d<1>").a(b)
+a.$flags&1&&A.ab(a,"addAll",2)
+this.aw(a,b)
+return},
+aw(a,b){var t,s
+u.n.a(b)
+t=b.length
+if(t===0)return
+if(a===b)throw A.c(A.W(a))
+for(s=0;s<t;++s)a.push(b[s])},
+aL(a){a.$flags&1&&A.ab(a,"clear","clear")
+a.length=0},
+C(a,b){if(!(b<a.length))return A.j(a,b)
+return a[b]},
+ar(a,b,c){var t=a.length
+if(b>t)throw A.c(A.aj(b,0,t,"start",null))
+if(c==null)c=t
+else if(c<b||c>t)throw A.c(A.aj(c,b,t,"end",null))
+if(b===c)return A.i([],A.R(a))
+return A.i(a.slice(b,c),A.R(a))},
+J(a,b){var t,s
+A.R(a).i("G(1)").a(b)
+t=a.length
+for(s=0;s<t;++s){if(b.$1(a[s]))return!0
+if(a.length!==t)throw A.c(A.W(a))}return!1},
+W(a,b){var t,s,r,q,p,o=A.R(a)
+o.i("a(1,1)?").a(b)
+a.$flags&2&&A.ab(a,"sort")
+t=a.length
+if(t<2)return
+if(b==null)b=J.fI()
+if(t===2){s=a[0]
+r=a[1]
+o=b.$2(s,r)
+if(typeof o!=="number")return o.ao()
+if(o>0){a[0]=r
+a[1]=s}return}q=0
+if(o.c.b(null))for(p=0;p<a.length;++p)if(a[p]===void 0){a[p]=null;++q}a.sort(A.h3(b,2))
+if(q>0)this.aE(a,q)},
+aq(a){return this.W(a,null)},
+aE(a,b){var t,s=a.length
+for(;t=s-1,s>0;s=t)if(a[t]===null){a[t]=void 0;--b
+if(b===0)break}},
+u(a,b){var t
+for(t=0;t<a.length;++t)if(J.q(a[t],b))return!0
+return!1},
+gai(a){return a.length!==0},
+k(a){return A.cc(a,"[","]")},
+gq(a){return new J.ac(a,a.length,A.R(a).i("ac<1>"))},
+gA(a){return A.bO(a)},
+gl(a){return a.length},
+h(a,b){A.v(b)
+if(!(b>=0&&b<a.length))throw A.c(A.c2(a,b))
+return a[b]},
+j(a,b,c){A.v(b)
+A.R(a).c.a(c)
+a.$flags&2&&A.ab(a)
+if(!(b>=0&&b<a.length))throw A.c(A.c2(a,b))
+a[b]=c},
+$if:1,
+$id:1,
+$ih:1}
+J.bw.prototype={
+b1(a){var t,s,r
+if(!Array.isArray(a))return null
+t=a.$flags|0
+if((t&4)!==0)s="const, "
+else if((t&2)!==0)s="unmodifiable, "
+else s=(t&1)!==0?"fixed, ":""
+r="Instance of '"+A.bP(a)+"'"
+if(s==="")return r
+return r+" ("+s+"length: "+a.length+")"}}
+J.cd.prototype={}
+J.ac.prototype={
+gn(){var t=this.d
+return t==null?this.$ti.c.a(t):t},
+m(){var t,s=this,r=s.a,q=r.length
+if(s.b!==q){r=A.c3(r)
+throw A.c(r)}t=s.c
+if(t>=q){s.d=null
+return!1}s.d=r[t]
+s.c=t+1
+return!0},
+$iD:1}
+J.ax.prototype={
+T(a,b){var t
+A.dX(b)
+if(a<b)return-1
+else if(a>b)return 1
+else if(a===b){if(a===0){t=this.ga7(b)
+if(this.ga7(a)===t)return 0
+if(this.ga7(a))return-1
+return 1}return 0}else if(isNaN(a)){if(isNaN(b))return 0
+return 1}else return-1},
+ga7(a){return a===0?1/a<0:a<0},
+L(a){var t,s
+if(a>=0){if(a<=2147483647)return a|0}else if(a>=-2147483648){t=a|0
+return a===t?t:t-1}s=Math.floor(a)
+if(isFinite(s))return s
+throw A.c(A.b8(""+a+".floor()"))},
+aY(a){if(a>0){if(a!==1/0)return Math.round(a)}else if(a>-1/0)return 0-Math.round(0-a)
+throw A.c(A.b8(""+a+".round()"))},
+k(a){if(a===0&&1/a<0)return"-0.0"
+else return""+a},
+gA(a){var t,s,r,q,p=a|0
+if(a===p)return p&536870911
+t=Math.abs(a)
+s=Math.log(t)/0.6931471805599453|0
+r=Math.pow(2,s)
+q=t<1?t/r:r/t
+return((q*9007199254740992|0)+(q*3542243181176521|0))*599197+s*1259&536870911},
+ap(a,b){var t=a%b
+if(t===0)return 0
+if(t>0)return t
+return t+b},
+aI(a,b){return(a|0)===a?a/b|0:this.aJ(a,b)},
+aJ(a,b){var t=a/b
+if(t>=-2147483648&&t<=2147483647)return t|0
+if(t>0){if(t!==1/0)return Math.floor(t)}else if(t>-1/0)return Math.ceil(t)
+throw A.c(A.b8("Result of truncating division is "+A.u(t)+": "+A.u(a)+" ~/ "+b))},
+a2(a,b){var t
+if(a>0)t=this.aG(a,b)
+else{t=b>31?31:b
+t=a>>t>>>0}return t},
+aG(a,b){return b>31?0:a>>>b},
+gv(a){return A.ap(u.H)},
+$ia_:1,
+$ik:1,
+$iK:1}
+J.aP.prototype={
+gv(a){return A.ap(u.S)},
+$in:1,
+$ia:1}
+J.by.prototype={
+gv(a){return A.ap(u.i)},
+$in:1}
+J.ad.prototype={
+S(a,b){return a+b},
+N(a,b,c){return a.substring(b,A.f1(b,c,a.length))},
+I(a){var t,s,r,q=a.trim(),p=q.length
+if(p===0)return q
+if(0>=p)return A.j(q,0)
+if(q.charCodeAt(0)===133){t=J.eU(q,1)
+if(t===p)return""}else t=0
+s=p-1
+if(!(s>=0))return A.j(q,s)
+r=q.charCodeAt(s)===133?J.eV(q,s):p
+if(t===0&&r===p)return q
+return q.substring(t,r)},
+u(a,b){return A.hl(a,b,0)},
+T(a,b){var t
+A.e(b)
+if(a===b)t=0
+else t=a<b?-1:1
+return t},
+k(a){return a},
+gA(a){var t,s,r
+for(t=a.length,s=0,r=0;r<t;++r){s=s+a.charCodeAt(r)&536870911
+s=s+((s&524287)<<10)&536870911
+s^=s>>6}s=s+((s&67108863)<<3)&536870911
+s^=s>>11
+return s+((s&16383)<<15)&536870911},
+gv(a){return A.ap(u.N)},
+gl(a){return a.length},
+h(a,b){A.v(b)
+if(!(b.b5(0,0)&&b.B(0,a.length)))throw A.c(A.c2(a,b))
+return a[b]},
+$in:1,
+$ia_:1,
+$ict:1,
+$ib:1}
+A.bC.prototype={
+k(a){return"LateInitializationError: "+this.a}}
+A.cw.prototype={}
+A.f.prototype={}
+A.J.prototype={
+gq(a){var t=this
+return new A.ag(t,t.gl(t),A.r(t).i("ag<J.E>"))},
+gK(a){return this.gl(this)===0},
+u(a,b){var t,s=this,r=s.gl(s)
+for(t=0;t<r;++t){if(J.q(s.C(0,t),b))return!0
+if(r!==s.gl(s))throw A.c(A.W(s))}return!1},
+aj(a,b,c){var t=A.r(this)
+return new A.ai(this,t.D(c).i("1(J.E)").a(b),t.i("@<J.E>").D(c).i("ai<1,2>"))}}
+A.b5.prototype={
+gaA(){var t=this.a.length,s=this.c
+if(s>t)return t
+return s},
+gaH(){var t=this.a.length,s=this.b
+if(s>t)return t
+return s},
+gl(a){var t,s=this.a.length,r=this.b
+if(r>=s)return 0
+t=this.c
+if(t>=s)return s-r
+return t-r},
+C(a,b){var t=this,s=t.gaH()+b,r=t.gaA()
+if(s>=r)throw A.c(A.cX(b,t.gl(0),t,"index"))
+return J.di(t.a,s)},
+b0(a){var t,s,r,q,p=this,o=p.b,n=p.a,m=n.length,l=p.c
+if(l<m)m=l
+t=m-o
+if(t<=0){n=J.dr(0,p.$ti.c)
+return n}s=J.bm(n)
+r=A.dx(t,s.C(n,o),!0,p.$ti.c)
+for(q=1;q<t;++q){B.a.j(r,q,s.C(n,o+q))
+if(n.length<m)throw A.c(A.W(p))}return r}}
+A.ag.prototype={
+gn(){var t=this.d
+return t==null?this.$ti.c.a(t):t},
+m(){var t,s=this,r=s.a,q=J.aI(r),p=q.gl(r)
+if(s.b!==p)throw A.c(A.W(r))
+t=s.c
+if(t>=p){s.d=null
+return!1}s.d=q.C(r,t);++s.c
+return!0},
+$iD:1}
+A.ah.prototype={
+gq(a){var t=this.a
+return new A.aW(t.gq(t),this.b,A.r(this).i("aW<1,2>"))},
+gl(a){var t=this.a
+return t.gl(t)}}
+A.aN.prototype={$if:1}
+A.aW.prototype={
+m(){var t=this,s=t.b
+if(s.m()){t.a=t.c.$1(s.gn())
+return!0}t.a=null
+return!1},
+gn(){var t=this.a
+return t==null?this.$ti.y[1].a(t):t},
+$iD:1}
+A.ai.prototype={
+gl(a){return J.cV(this.a)},
+C(a,b){return this.b.$1(J.di(this.a,b))}}
+A.U.prototype={
+gq(a){return new A.a1(J.at(this.a),this.b,this.$ti.i("a1<1>"))}}
+A.a1.prototype={
+m(){var t,s
+for(t=this.a,s=this.b;t.m();)if(s.$1(t.gn()))return!0
+return!1},
+gn(){return this.a.gn()},
+$iD:1}
+A.t.prototype={
+sl(a,b){throw A.c(A.b8("Cannot change the length of a fixed-length list"))},
+p(a,b){A.aa(a).i("t.E").a(b)
+throw A.c(A.b8("Cannot add to a fixed-length list"))}}
+A.Y.prototype={$r:"+(1,2)",$s:1}
+A.aK.prototype={
+gK(a){return this.gl(this)===0},
+k(a){return A.d_(this)},
+j(a,b,c){var t=A.r(this)
+t.c.a(b)
+t.y[1].a(c)
+A.eI()},
+gR(){return new A.aE(this.aP(),A.r(this).i("aE<I<1,2>>"))},
+aP(){var t=this
+return function(){var s=0,r=1,q=[],p,o,n,m,l
+return function $async$gR(a,b,c){if(b===1){q.push(c)
+s=r}for(;;)switch(s){case 0:p=t.gE(),p=p.gq(p),o=A.r(t),n=o.y[1],o=o.i("I<1,2>")
+case 2:if(!p.m()){s=3
+break}m=p.gn()
+l=t.h(0,m)
+s=4
+return a.b=new A.I(m,l==null?n.a(l):l,o),1
+case 4:s=2
+break
+case 3:return 0
+case 1:return a.c=q.at(-1),3}}}},
+$iE:1}
+A.l.prototype={
+gl(a){return this.b.length},
+gad(){var t=this.$keys
+if(t==null){t=Object.keys(this.a)
+this.$keys=t}return t},
+t(a){if(typeof a!="string")return!1
+if("__proto__"===a)return!1
+return this.a.hasOwnProperty(a)},
+h(a,b){if(!this.t(b))return null
+return this.b[this.a[b]]},
+H(a,b){var t,s,r,q
+this.$ti.i("~(1,2)").a(b)
+t=this.gad()
+s=this.b
+for(r=t.length,q=0;q<r;++q)b.$2(t[q],s[q])},
+gE(){return new A.b9(this.gad(),this.$ti.i("b9<1>"))}}
+A.b9.prototype={
+gl(a){return this.a.length},
+gq(a){var t=this.a
+return new A.ak(t,t.length,this.$ti.i("ak<1>"))}}
+A.ak.prototype={
+gn(){var t=this.d
+return t==null?this.$ti.c.a(t):t},
+m(){var t=this,s=t.c
+if(s>=t.b){t.d=null
+return!1}t.d=t.a[s]
+t.c=s+1
+return!0},
+$iD:1}
+A.aL.prototype={}
+A.aM.prototype={
+gl(a){return this.b},
+gq(a){var t,s=this,r=s.$keys
+if(r==null){r=Object.keys(s.a)
+s.$keys=r}t=r
+return new A.ak(t,t.length,s.$ti.i("ak<1>"))},
+u(a,b){if("__proto__"===b)return!1
+return this.a.hasOwnProperty(b)}}
+A.b3.prototype={}
+A.cx.prototype={
+F(a){var t,s,r=this,q=new RegExp(r.a).exec(a)
+if(q==null)return null
+t=Object.create(null)
+s=r.b
+if(s!==-1)t.arguments=q[s+1]
+s=r.c
+if(s!==-1)t.argumentsExpr=q[s+1]
+s=r.d
+if(s!==-1)t.expr=q[s+1]
+s=r.e
+if(s!==-1)t.method=q[s+1]
+s=r.f
+if(s!==-1)t.receiver=q[s+1]
+return t}}
+A.b1.prototype={
+k(a){return"Null check operator used on a null value"}}
+A.bA.prototype={
+k(a){var t,s=this,r="NoSuchMethodError: method not found: '",q=s.b
+if(q==null)return"NoSuchMethodError: "+s.a
+t=s.c
+if(t==null)return r+q+"' ("+s.a+")"
+return r+q+"' on '"+t+"' ("+s.a+")"}}
+A.bW.prototype={
+k(a){var t=this.a
+return t.length===0?"Error":"Error: "+t}}
+A.cs.prototype={
+k(a){return"Throw of null ('"+(this.a===null?"null":"undefined")+"' from JavaScript)"}}
+A.a4.prototype={
+k(a){var t=this.constructor,s=t==null?null:t.name
+return"Closure '"+A.eg(s==null?"unknown":s)+"'"},
+$iaw:1,
+gb4(){return this},
+$C:"$1",
+$R:1,
+$D:null}
+A.bp.prototype={$C:"$2",$R:2}
+A.bU.prototype={}
+A.bT.prototype={
+k(a){var t=this.$static_name
+if(t==null)return"Closure of unknown static method"
+return"Closure '"+A.eg(t)+"'"}}
+A.av.prototype={
+M(a,b){if(b==null)return!1
+if(this===b)return!0
+if(!(b instanceof A.av))return!1
+return this.$_target===b.$_target&&this.a===b.a},
+gA(a){return(A.eb(this.a)^A.bO(this.$_target))>>>0},
+k(a){return"Closure '"+this.$_name+"' of "+("Instance of '"+A.bP(this.a)+"'")}}
+A.bR.prototype={
+k(a){return"RuntimeError: "+this.a}}
+A.X.prototype={
+gl(a){return this.a},
+gK(a){return this.a===0},
+gE(){return new A.af(this,A.r(this).i("af<1>"))},
+gR(){return new A.S(this,A.r(this).i("S<1,2>"))},
+t(a){var t,s
+if(typeof a=="string"){t=this.b
+if(t==null)return!1
+return t[a]!=null}else if(typeof a=="number"&&(a&0x3fffffff)===a){s=this.c
+if(s==null)return!1
+return s[a]!=null}else return this.aQ(a)},
+aQ(a){var t=this.d
+if(t==null)return!1
+return this.a5(this.ab(t,a),a)>=0},
+P(a,b){A.r(this).i("E<1,2>").a(b).H(0,new A.ce(this))},
+h(a,b){var t,s,r,q,p=null
+if(typeof b=="string"){t=this.b
+if(t==null)return p
+s=t[b]
+r=s==null?p:s.b
+return r}else if(typeof b=="number"&&(b&0x3fffffff)===b){q=this.c
+if(q==null)return p
+s=q[b]
+r=s==null?p:s.b
+return r}else return this.aR(b)},
+aR(a){var t,s,r=this.d
+if(r==null)return null
+t=this.ab(r,a)
+s=this.a5(t,a)
+if(s<0)return null
+return t[s].b},
+j(a,b,c){var t,s,r=this,q=A.r(r)
+q.c.a(b)
+q.y[1].a(c)
+if(typeof b=="string"){t=r.b
+r.a9(t==null?r.b=r.a0():t,b,c)}else if(typeof b=="number"&&(b&0x3fffffff)===b){s=r.c
+r.a9(s==null?r.c=r.a0():s,b,c)}else r.aS(b,c)},
+aS(a,b){var t,s,r,q,p=this,o=A.r(p)
+o.c.a(a)
+o.y[1].a(b)
+t=p.d
+if(t==null)t=p.d=p.a0()
+s=p.ah(a)
+r=t[s]
+if(r==null)t[s]=[p.a1(a,b)]
+else{q=p.a5(r,a)
+if(q>=0)r[q].b=b
+else r.push(p.a1(a,b))}},
+H(a,b){var t,s,r=this
+A.r(r).i("~(1,2)").a(b)
+t=r.e
+s=r.r
+while(t!=null){b.$2(t.a,t.b)
+if(s!==r.r)throw A.c(A.W(r))
+t=t.c}},
+a9(a,b,c){var t,s=A.r(this)
+s.c.a(b)
+s.y[1].a(c)
+t=a[b]
+if(t==null)a[b]=this.a1(b,c)
+else t.b=c},
+a1(a,b){var t=this,s=A.r(t),r=new A.ci(s.c.a(a),s.y[1].a(b))
+if(t.e==null)t.e=t.f=r
+else t.f=t.f.c=r;++t.a
+t.r=t.r+1&1073741823
+return r},
+ah(a){return J.Z(a)&1073741823},
+ab(a,b){return a[this.ah(b)]},
+a5(a,b){var t,s
+if(a==null)return-1
+t=a.length
+for(s=0;s<t;++s)if(J.q(a[s].a,b))return s
+return-1},
+k(a){return A.d_(this)},
+a0(){var t=Object.create(null)
+t["<non-identifier-key>"]=t
+delete t["<non-identifier-key>"]
+return t},
+$idu:1}
+A.ce.prototype={
+$2(a,b){var t=this.a,s=A.r(t)
+t.j(0,s.c.a(a),s.y[1].a(b))},
+$S(){return A.r(this.a).i("~(1,2)")}}
+A.ci.prototype={}
+A.af.prototype={
+gl(a){return this.a.a},
+gK(a){return this.a.a===0},
+gq(a){var t=this.a
+return new A.aV(t,t.r,t.e,this.$ti.i("aV<1>"))}}
+A.aV.prototype={
+gn(){return this.d},
+m(){var t,s=this,r=s.a
+if(s.b!==r.r)throw A.c(A.W(r))
+t=s.c
+if(t==null){s.d=null
+return!1}else{s.d=t.a
+s.c=t.c
+return!0}},
+$iD:1}
+A.S.prototype={
+gl(a){return this.a.a},
+gq(a){var t=this.a
+return new A.ae(t,t.r,t.e,this.$ti.i("ae<1,2>"))}}
+A.ae.prototype={
+gn(){var t=this.d
+t.toString
+return t},
+m(){var t,s=this,r=s.a
+if(s.b!==r.r)throw A.c(A.W(r))
+t=s.c
+if(t==null){s.d=null
+return!1}else{s.d=new A.I(t.a,t.b,s.$ti.i("I<1,2>"))
+s.c=t.c
+return!0}},
+$iD:1}
+A.cN.prototype={
+$1(a){return this.a(a)},
+$S:2}
+A.cO.prototype={
+$2(a,b){return this.a(a,b)},
+$S:7}
+A.cP.prototype={
+$1(a){return this.a(A.e(a))},
+$S:8}
+A.am.prototype={
+k(a){return this.af(!1)},
+af(a){var t,s,r,q,p,o=this.aB(),n=this.ac(),m=(a?"Record ":"")+"("
+for(t=o.length,s="",r=0;r<t;++r,s=", "){m+=s
+q=o[r]
+if(typeof q=="string")m=m+q+": "
+if(!(r<n.length))return A.j(n,r)
+p=n[r]
+m=a?m+A.dB(p):m+A.u(p)}m+=")"
+return m.charCodeAt(0)==0?m:m},
+aB(){var t,s=this.$s
+while($.cE.length<=s)B.a.p($.cE,null)
+t=$.cE[s]
+if(t==null){t=this.az()
+B.a.j($.cE,s,t)}return t},
+az(){var t,s,r,q=this.$r,p=q.indexOf("("),o=q.substring(1,p),n=q.substring(p),m=n==="()"?0:n.replace(/[^,]/g,"").length+1,l=A.i(new Array(m),u.f)
+for(t=0;t<m;++t)l[t]=t
+if(o!==""){s=o.split(",")
+t=s.length
+for(r=m;t>0;){--r;--t
+B.a.j(l,r,s[t])}}l=A.dy(l,!1,u.K)
+l.$flags=3
+return l}}
+A.aD.prototype={
+ac(){return[this.a,this.b]},
+M(a,b){if(b==null)return!1
+return b instanceof A.aD&&this.$s===b.$s&&J.q(this.a,b.a)&&J.q(this.b,b.b)},
+gA(a){return A.f0(this.$s,this.a,this.b,B.k)}}
+A.bz.prototype={
+k(a){return"RegExp/"+this.a+"/"+this.b.flags},
+$ict:1}
+A.ay.prototype={
+gv(a){return B.bZ},
+$in:1}
+A.aZ.prototype={}
+A.bE.prototype={
+gv(a){return B.c_},
+$in:1}
+A.az.prototype={
+gl(a){return a.length},
+$iL:1}
+A.aX.prototype={
+h(a,b){A.v(b)
+A.a2(b,a,a.length)
+return a[b]},
+j(a,b,c){A.v(b)
+A.dW(c)
+a.$flags&2&&A.ab(a)
+A.a2(b,a,a.length)
+a[b]=c},
+$if:1,
+$id:1,
+$ih:1}
+A.aY.prototype={
+j(a,b,c){A.v(b)
+A.v(c)
+a.$flags&2&&A.ab(a)
+A.a2(b,a,a.length)
+a[b]=c},
+$if:1,
+$id:1,
+$ih:1}
+A.bF.prototype={
+gv(a){return B.c0},
+$in:1}
+A.bG.prototype={
+gv(a){return B.c1},
+$in:1}
+A.bH.prototype={
+gv(a){return B.c2},
+h(a,b){A.v(b)
+A.a2(b,a,a.length)
+return a[b]},
+$in:1}
+A.bI.prototype={
+gv(a){return B.c3},
+h(a,b){A.v(b)
+A.a2(b,a,a.length)
+return a[b]},
+$in:1}
+A.bJ.prototype={
+gv(a){return B.c4},
+h(a,b){A.v(b)
+A.a2(b,a,a.length)
+return a[b]},
+$in:1}
+A.bK.prototype={
+gv(a){return B.c6},
+h(a,b){A.v(b)
+A.a2(b,a,a.length)
+return a[b]},
+$in:1}
+A.bL.prototype={
+gv(a){return B.c7},
+h(a,b){A.v(b)
+A.a2(b,a,a.length)
+return a[b]},
+$in:1}
+A.b_.prototype={
+gv(a){return B.c8},
+gl(a){return a.length},
+h(a,b){A.v(b)
+A.a2(b,a,a.length)
+return a[b]},
+$in:1}
+A.bM.prototype={
+gv(a){return B.c9},
+gl(a){return a.length},
+h(a,b){A.v(b)
+A.a2(b,a,a.length)
+return a[b]},
+$in:1}
+A.bc.prototype={}
+A.bd.prototype={}
+A.be.prototype={}
+A.bf.prototype={}
+A.T.prototype={
+i(a){return A.bl(v.typeUniverse,this,a)},
+D(a){return A.dT(v.typeUniverse,this,a)}}
+A.bY.prototype={}
+A.cF.prototype={
+k(a){return A.N(this.a,null)}}
+A.bX.prototype={
+k(a){return this.a}}
+A.bh.prototype={}
+A.an.prototype={
+gn(){var t=this.b
+return t==null?this.$ti.c.a(t):t},
+aF(a,b){var t,s,r
+a=A.v(a)
+b=b
+t=this.a
+for(;;)try{s=t(this,a,b)
+return s}catch(r){b=r
+a=1}},
+m(){var t,s,r,q,p=this,o=null,n=0
+for(;;){t=p.d
+if(t!=null)try{if(t.m()){p.b=t.gn()
+return!0}else p.d=null}catch(s){o=s
+n=1
+p.d=null}r=p.aF(n,o)
+if(1===r)return!0
+if(0===r){p.b=null
+q=p.e
+if(q==null||q.length===0){p.a=A.dN
+return!1}if(0>=q.length)return A.j(q,-1)
+p.a=q.pop()
+n=0
+o=null
+continue}if(2===r){n=0
+o=null
+continue}if(3===r){o=p.c
+p.c=null
+q=p.e
+if(q==null||q.length===0){p.b=null
+p.a=A.dN
+throw o
+return!1}if(0>=q.length)return A.j(q,-1)
+p.a=q.pop()
+n=1
+continue}throw A.c(A.f3("sync*"))}return!1},
+b6(a){var t,s,r=this
+if(a instanceof A.aE){t=a.a()
+s=r.e
+if(s==null)s=r.e=[]
+B.a.p(s,r.a)
+r.a=t
+return 2}else{r.d=J.at(a)
+return 2}},
+$iD:1}
+A.aE.prototype={
+gq(a){return new A.an(this.a(),this.$ti.i("an<1>"))}}
+A.ba.prototype={
+gq(a){var t=this,s=new A.bb(t,t.r,t.$ti.i("bb<1>"))
+s.c=t.e
+return s},
+gl(a){return this.a},
+p(a,b){var t,s,r=this
+r.$ti.c.a(b)
+if(typeof b=="string"&&b!=="__proto__"){t=r.b
+return r.aa(t==null?r.b=A.d3():t,b)}else if(typeof b=="number"&&(b&1073741823)===b){s=r.c
+return r.aa(s==null?r.c=A.d3():s,b)}else return r.av(b)},
+av(a){var t,s,r,q=this
+q.$ti.c.a(a)
+t=q.d
+if(t==null)t=q.d=A.d3()
+s=J.Z(a)&1073741823
+r=t[s]
+if(r==null)t[s]=[q.Y(a)]
+else{if(q.aC(r,a)>=0)return!1
+r.push(q.Y(a))}return!0},
+aa(a,b){this.$ti.c.a(b)
+if(u._.a(a[b])!=null)return!1
+a[b]=this.Y(b)
+return!0},
+Y(a){var t=this,s=new A.c0(t.$ti.c.a(a))
+if(t.e==null)t.e=t.f=s
+else t.f=t.f.b=s;++t.a
+t.r=t.r+1&1073741823
+return s},
+aC(a,b){var t,s
+if(a==null)return-1
+t=a.length
+for(s=0;s<t;++s)if(J.q(a[s].a,b))return s
+return-1}}
+A.c0.prototype={}
+A.bb.prototype={
+gn(){var t=this.d
+return t==null?this.$ti.c.a(t):t},
+m(){var t=this,s=t.c,r=t.a
+if(t.b!==r.r)throw A.c(A.W(r))
+else if(s==null){t.d=null
+return!1}else{t.d=t.$ti.i("1?").a(s.a)
+t.c=s.b
+return!0}},
+$iD:1}
+A.cj.prototype={
+$2(a,b){this.a.j(0,this.b.a(a),this.c.a(b))},
+$S:9}
+A.p.prototype={
+gq(a){return new A.ag(a,a.length,A.aa(a).i("ag<p.E>"))},
+C(a,b){if(!(b<a.length))return A.j(a,b)
+return a[b]},
+gai(a){return a.length!==0},
+al(a,b){var t=A.aa(a)
+return new A.U(a,t.i("G(p.E)").a(b),t.i("U<p.E>"))},
+p(a,b){var t
+A.aa(a).i("p.E").a(b)
+t=a.length
+this.sl(a,t+1)
+if(!(t<a.length))return A.j(a,t)
+a[t]=b},
+k(a){return A.cc(a,"[","]")}}
+A.x.prototype={
+H(a,b){var t,s,r,q=A.r(this)
+q.i("~(x.K,x.V)").a(b)
+for(t=this.gE(),t=t.gq(t),q=q.i("x.V");t.m();){s=t.gn()
+r=this.h(0,s)
+b.$2(s,r==null?q.a(r):r)}},
+gR(){return this.gE().aj(0,new A.ck(this),A.r(this).i("I<x.K,x.V>"))},
+gl(a){var t=this.gE()
+return t.gl(t)},
+gK(a){var t=this.gE()
+return t.gK(t)},
+k(a){return A.d_(this)},
+$iE:1}
+A.ck.prototype={
+$1(a){var t=this.a,s=A.r(t)
+s.i("x.K").a(a)
+t=t.h(0,a)
+if(t==null)t=s.i("x.V").a(t)
+return new A.I(a,t,s.i("I<x.K,x.V>"))},
+$S(){return A.r(this.a).i("I<x.K,x.V>(x.K)")}}
+A.cl.prototype={
+$2(a,b){var t,s=this.a
+if(!s.a)this.b.a+=", "
+s.a=!1
+s=this.b
+t=A.u(a)
+s.a=(s.a+=t)+": "
+t=A.u(b)
+s.a+=t},
+$S:3}
+A.a7.prototype={
+k(a){return A.cc(this,"{","}")},
+$if:1,
+$id:1}
+A.bg.prototype={}
+A.bZ.prototype={
+h(a,b){var t,s=this.b
+if(s==null)return this.c.h(0,b)
+else if(typeof b!="string")return null
+else{t=s[b]
+return typeof t=="undefined"?this.aD(b):t}},
+gl(a){return this.b==null?this.c.a:this.O().length},
+gK(a){return this.gl(0)===0},
+gE(){if(this.b==null){var t=this.c
+return new A.af(t,A.r(t).i("af<1>"))}return new A.c_(this)},
+j(a,b,c){var t,s,r=this
+if(r.b==null)r.c.j(0,b,c)
+else if(r.t(b)){t=r.b
+t[b]=c
+s=r.a
+if(s==null?t!=null:s!==t)s[b]=null}else r.aK().j(0,b,c)},
+t(a){if(this.b==null)return this.c.t(a)
+return Object.prototype.hasOwnProperty.call(this.a,a)},
+H(a,b){var t,s,r,q,p=this
+u.E.a(b)
+if(p.b==null)return p.c.H(0,b)
+t=p.O()
+for(s=0;s<t.length;++s){r=t[s]
+q=p.b[r]
+if(typeof q=="undefined"){q=A.cJ(p.a[r])
+p.b[r]=q}b.$2(r,q)
+if(t!==p.c)throw A.c(A.W(p))}},
+O(){var t=u.Y.a(this.c)
+if(t==null)t=this.c=A.i(Object.keys(this.a),u.s)
+return t},
+aK(){var t,s,r,q,p,o=this
+if(o.b==null)return o.c
+t=A.P(u.N,u.z)
+s=o.O()
+for(r=0;q=s.length,r<q;++r){p=s[r]
+t.j(0,p,o.h(0,p))}if(q===0)B.a.p(s,"")
+else B.a.aL(s)
+o.a=o.b=null
+return o.c=t},
+aD(a){var t
+if(!Object.prototype.hasOwnProperty.call(this.a,a))return null
+t=A.cJ(this.a[a])
+return this.b[a]=t}}
+A.c_.prototype={
+gl(a){return this.a.gl(0)},
+C(a,b){var t=this.a
+if(t.b==null)t=t.gE().C(0,b)
+else{t=t.O()
+if(!(b<t.length))return A.j(t,b)
+t=t[b]}return t},
+gq(a){var t=this.a
+if(t.b==null){t=t.gE()
+t=t.gq(t)}else{t=t.O()
+t=new J.ac(t,t.length,A.R(t).i("ac<1>"))}return t}}
+A.bq.prototype={}
+A.bs.prototype={}
+A.aU.prototype={
+k(a){var t=A.bt(this.a)
+return(this.b!=null?"Converting object to an encodable object failed:":"Converting object did not return an encodable object:")+" "+t}}
+A.bB.prototype={
+k(a){return"Cyclic error in JSON stringify"}}
+A.cf.prototype={
+aM(a,b){var t=A.fV(a,this.gaN().a)
+return t},
+a4(a,b){var t=A.fa(a,this.gaO().b,null)
+return t},
+gaO(){return B.a_},
+gaN(){return B.Z}}
+A.ch.prototype={}
+A.cg.prototype={}
+A.cC.prototype={
+an(a){var t,s,r,q,p,o,n=a.length
+for(t=this.c,s=0,r=0;r<n;++r){q=a.charCodeAt(r)
+if(q>92){if(q>=55296){p=q&64512
+if(p===55296){o=r+1
+o=!(o<n&&(a.charCodeAt(o)&64512)===56320)}else o=!1
+if(!o)if(p===56320){p=r-1
+p=!(p>=0&&(a.charCodeAt(p)&64512)===55296)}else p=!1
+else p=!0
+if(p){if(r>s)t.a+=B.c.N(a,s,r)
+s=r+1
+p=A.F(92)
+t.a+=p
+p=A.F(117)
+t.a+=p
+p=A.F(100)
+t.a+=p
+p=q>>>8&15
+p=A.F(p<10?48+p:87+p)
+t.a+=p
+p=q>>>4&15
+p=A.F(p<10?48+p:87+p)
+t.a+=p
+p=q&15
+p=A.F(p<10?48+p:87+p)
+t.a+=p}}continue}if(q<32){if(r>s)t.a+=B.c.N(a,s,r)
+s=r+1
+p=A.F(92)
+t.a+=p
+switch(q){case 8:p=A.F(98)
+t.a+=p
+break
+case 9:p=A.F(116)
+t.a+=p
+break
+case 10:p=A.F(110)
+t.a+=p
+break
+case 12:p=A.F(102)
+t.a+=p
+break
+case 13:p=A.F(114)
+t.a+=p
+break
+default:p=A.F(117)
+t.a+=p
+p=A.F(48)
+t.a=(t.a+=p)+p
+p=q>>>4&15
+p=A.F(p<10?48+p:87+p)
+t.a+=p
+p=q&15
+p=A.F(p<10?48+p:87+p)
+t.a+=p
+break}}else if(q===34||q===92){if(r>s)t.a+=B.c.N(a,s,r)
+s=r+1
+p=A.F(92)
+t.a+=p
+p=A.F(q)
+t.a+=p}}if(s===0)t.a+=a
+else if(s<n)t.a+=B.c.N(a,s,n)},
+X(a){var t,s,r,q
+for(t=this.a,s=t.length,r=0;r<s;++r){q=t[r]
+if(a==null?q==null:a===q)throw A.c(new A.bB(a,null))}B.a.p(t,a)},
+V(a){var t,s,r,q,p=this
+if(p.am(a))return
+p.X(a)
+try{t=p.b.$1(a)
+if(!p.am(t)){r=A.dt(a,null,p.gae())
+throw A.c(r)}r=p.a
+if(0>=r.length)return A.j(r,-1)
+r.pop()}catch(q){s=A.df(q)
+r=A.dt(a,s,p.gae())
+throw A.c(r)}},
+am(a){var t,s,r=this
+if(typeof a=="number"){if(!isFinite(a))return!1
+r.c.a+=B.e.k(a)
+return!0}else if(a===!0){r.c.a+="true"
+return!0}else if(a===!1){r.c.a+="false"
+return!0}else if(a==null){r.c.a+="null"
+return!0}else if(typeof a=="string"){t=r.c
+t.a+='"'
+r.an(a)
+t.a+='"'
+return!0}else if(u.j.b(a)){r.X(a)
+r.b2(a)
+t=r.a
+if(0>=t.length)return A.j(t,-1)
+t.pop()
+return!0}else if(u.G.b(a)){r.X(a)
+s=r.b3(a)
+t=r.a
+if(0>=t.length)return A.j(t,-1)
+t.pop()
+return s}else return!1},
+b2(a){var t,s=this.c
+s.a+="["
+if(J.ey(a)){if(0>=a.length)return A.j(a,0)
+this.V(a[0])
+for(t=1;t<a.length;++t){s.a+=","
+this.V(a[t])}}s.a+="]"},
+b3(a){var t,s,r,q,p,o,n=this,m={}
+if(a.gK(a)){n.c.a+="{}"
+return!0}t=a.gl(a)*2
+s=A.dx(t,null,!1,u.X)
+r=m.a=0
+m.b=!0
+a.H(0,new A.cD(m,s))
+if(!m.b)return!1
+q=n.c
+q.a+="{"
+for(p='"';r<t;r+=2,p=',"'){q.a+=p
+n.an(A.e(s[r]))
+q.a+='":'
+o=r+1
+if(!(o<t))return A.j(s,o)
+n.V(s[o])}q.a+="}"
+return!0}}
+A.cD.prototype={
+$2(a,b){var t,s
+if(typeof a!="string")this.a.b=!1
+t=this.b
+s=this.a
+B.a.j(t,s.a++,a)
+B.a.j(t,s.a++,b)},
+$S:3}
+A.cB.prototype={
+gae(){var t=this.c.a
+return t.charCodeAt(0)==0?t:t}}
+A.w.prototype={}
+A.bn.prototype={
+k(a){var t=this.a
+if(t!=null)return"Assertion failed: "+A.bt(t)
+return"Assertion failed"}}
+A.b6.prototype={}
+A.a3.prototype={
+ga_(){return"Invalid argument"+(!this.a?"(s)":"")},
+gZ(){return""},
+k(a){var t=this,s=t.c,r=s==null?"":" ("+s+")",q=t.d,p=q==null?"":": "+q,o=t.ga_()+r+p
+if(!t.a)return o
+return o+t.gZ()+": "+A.bt(t.ga6())},
+ga6(){return this.b}}
+A.b2.prototype={
+ga6(){return A.dY(this.b)},
+ga_(){return"RangeError"},
+gZ(){var t,s=this.e,r=this.f
+if(s==null)t=r!=null?": Not less than or equal to "+A.u(r):""
+else if(r==null)t=": Not greater than or equal to "+A.u(s)
+else if(r>s)t=": Not in inclusive range "+A.u(s)+".."+A.u(r)
+else t=r<s?": Valid value range is empty":": Only valid value is "+A.u(s)
+return t}}
+A.bu.prototype={
+ga6(){return A.v(this.b)},
+ga_(){return"RangeError"},
+gZ(){if(A.v(this.b)<0)return": index must not be negative"
+var t=this.f
+if(t===0)return": no indices are valid"
+return": index should be less than "+t},
+gl(a){return this.f}}
+A.b7.prototype={
+k(a){return"Unsupported operation: "+this.a}}
+A.bV.prototype={
+k(a){return"UnimplementedError: "+this.a}}
+A.bS.prototype={
+k(a){return"Bad state: "+this.a}}
+A.br.prototype={
+k(a){var t=this.a
+if(t==null)return"Concurrent modification during iteration."
+return"Concurrent modification during iteration: "+A.bt(t)+"."}}
+A.b4.prototype={
+k(a){return"Stack Overflow"},
+$iw:1}
+A.cz.prototype={
+k(a){return"Exception: "+this.a}}
+A.y.prototype={
+k(a){var t=this.a,s=""!==t?"FormatException: "+t:"FormatException",r=this.b
+if(typeof r=="string"){if(r.length>78)r=B.c.N(r,0,75)+"..."
+return s+"\n"+r}else return s}}
+A.d.prototype={
+aj(a,b,c){var t=A.r(this)
+return A.eZ(this,t.D(c).i("1(d.E)").a(b),t.i("d.E"),c)},
+gl(a){var t,s=this.gq(this)
+for(t=0;s.m();)++t
+return t},
+C(a,b){var t,s
+A.d0(b,"index")
+t=this.gq(this)
+for(s=b;t.m();){if(s===0)return t.gn();--s}throw A.c(A.cX(b,b-s,this,"index"))},
+k(a){return A.eQ(this,"(",")")}}
+A.I.prototype={
+k(a){return"MapEntry("+A.u(this.a)+": "+A.u(this.b)+")"}}
+A.b0.prototype={
+gA(a){return A.m.prototype.gA.call(this,0)},
+k(a){return"null"}}
+A.m.prototype={$im:1,
+M(a,b){return this===b},
+gA(a){return A.bO(this)},
+k(a){return"Instance of '"+A.bP(this)+"'"},
+gv(a){return A.ha(this)},
+toString(){return this.k(this)}}
+A.bQ.prototype={
+gn(){return this.d},
+m(){var t,s,r,q=this,p=q.b=q.c,o=q.a,n=o.length
+if(p===n){q.d=-1
+return!1}if(!(p<n))return A.j(o,p)
+t=o.charCodeAt(p)
+s=p+1
+if((t&64512)===55296&&s<n){if(!(s<n))return A.j(o,s)
+r=o.charCodeAt(s)
+if((r&64512)===56320){q.c=s+1
+q.d=65536+((t&1023)<<10)+(r&1023)
+return!0}}q.c=s
+q.d=t
+return!0},
+$iD:1}
+A.aB.prototype={
+gl(a){return this.a.length},
+k(a){var t=this.a
+return t.charCodeAt(0)==0?t:t},
+$if4:1}
+A.cb.prototype={
+$1(a){return B.c.I(a).toLowerCase()},
+$S:4}
+A.ca.prototype={
+$3(a,b,c){var t=A.i([a,b],u.s)
+B.a.aq(t)
+if(a===b||B.c.I(c).length===0)throw A.c(B.L)
+if(this.a.p(0,A.cc(t,"[","]")))B.a.p(this.b,A.C(["a",t[0],"b",t[1],"basis",c],u.N,u.z))},
+$S:5}
+A.c6.prototype={
+$3(a,b,c){var t,s=this,r=s.a
+if(B.a.u(r,a)||a===s.b)throw A.c(B.Q)
+B.a.p(r,a)
+s.c.$3(s.b,a,c)
+r=s.d
+t=r.h(0,b)
+if(t==null){t=A.i([],u.s)
+r.j(0,b,t)
+r=t}else r=t
+J.ev(r,a)},
+$S:5}
+A.c7.prototype={
+$1(a){return J.q(u.P.a(a).h(0,"id"),this.a)},
+$S:0}
+A.c8.prototype={
+$1(a){var t,s
+u.P.a(a)
+t=this.a
+if(!J.q(a.h(0,"id"),t.b)){s=a.h(0,"locks")
+s=s==null?null:J.o(s,"name")
+t=J.q(this.b.$1(A.e(s==null?"":s)),t.a)}else t=!0
+return t},
+$S:0}
+A.c9.prototype={
+$1(a){return B.a.J(this.a,new A.c5(A.e(a)))},
+$S:6}
+A.c5.prototype={
+$1(a){return J.q(u.P.a(a).h(0,"id"),this.a)},
+$S:0}
+A.aA.prototype={
+G(a){var t=A.cu(this.a,a)
+t=A.dD((t^t>>>16)>>>0,2146121005)
+t=A.dD((t^t>>>15)>>>0,2221713035)
+return((t^t>>>16)>>>0)/4294967296},
+a8(a,b,c){return b+B.e.L(this.G(a)*(c-b+1))},
+U(a,b,c){var t
+c.i("h<0>").a(b)
+t=this.a8(a,0,b.length-1)
+if(!(t>=0&&t<b.length))return A.j(b,t)
+return b[t]},
+aV(a,b){return this.U(a,b,u.z)},
+b_(a,b){return this.U(a,A.i(b.split("|"),u.s),u.N)},
+ak(a,b,c){var t=A.i(b.split("|"),u.s)
+B.a.W(t,new A.cv(this,a))
+return A.dG(t,0,A.e6(c,"count",u.S),u.N).b0(0)}}
+A.cv.prototype={
+$2(a,b){var t,s
+A.e(a)
+A.e(b)
+t=this.a
+s=this.b
+return B.e.T(t.G(s+a),t.G(s+b))},
+$S:14}
+A.cr.prototype={
+$2(a,b){var t=this.a
+if(!t.a.t(a))return this.b.$1$2(a,b,u.z)
+if(!B.a.u(b,t.a.h(0,a)))throw A.c(A.aO("Incompatible "+a+" lock",null))
+return t.a.h(0,a)},
+$S:15}
+A.co.prototype={
+$1(a){var t=u.j.a(B.j.h(0,a).h(0,"classes"))
+return t},
+$S:16}
+A.cp.prototype={
+$1(a){var t,s,r,q,p="species"
+A.e(a)
+t=B.j.h(0,a)
+t.toString
+s=this.a
+if(s.a.t("class")&&!J.ex(this.b.$1(a),s.a.h(0,"class")))return!1
+if(s.a.t("wing")&&!B.a.u(u.j.a(t.h(0,"wings")),s.a.h(0,"wing")))return!1
+if(s.a.t("stage")&&a==="NONE"!==J.q(s.a.h(0,"stage"),"Unaffiliated"))return!1
+if(s.a.t("CRP")){r=s.a.h(0,"CRP")
+q=t.h(0,"min")
+if(typeof r!=="number")return r.B()
+if(typeof q!=="number")return A.ea(q)
+if(!(r<q)){r=s.a.h(0,"CRP")
+t=t.h(0,"max")
+if(typeof r!=="number")return r.ao()
+if(typeof t!=="number")return A.ea(t)
+t=r>t}else t=!0}else t=!1
+if(t)return!1
+t=a==="PREC"
+if(t&&B.a.J(A.i(["age","exclusive","primary"],u.s),s.a.ga3()))return!1
+if(s.a.t("sex"))if(t===J.q(s.a.h(0,"sex"),"Not applicable"))r=a==="NIGH"&&J.q(s.a.h(0,"sex"),"Male")
+else r=!0
+else r=!1
+if(r)return!1
+if(s.a.t(p))if(t===J.q(s.a.h(0,p),"Precursor construct"))t=a!=="NIGH"||J.q(s.a.h(0,p),"Dathomirian Zabrak")
+else t=!1
+else t=!0
+return t},
+$S:6}
+A.cq.prototype={
+$2(a,b){var t,s,r=u.P
+r.a(a)
+r.a(b)
+t=A.v(b.h(0,"score"))-A.v(a.h(0,"score"))
+if(t!==0)r=t
+else{r=this.a
+s=r.h(0,a.h(0,"name"))
+s.toString
+r=r.h(0,b.h(0,"name"))
+r.toString
+r=B.d.T(s,r)}return r},
+$S:17}
+A.cm.prototype={
+$5(a,b,c,d,e){var t=this,s=t.a,r=t.b,q=""+s.length,p=e==null?t.c:e
+B.a.p(s,A.C(["id",r+":item:"+q,"name",a,"qty",b,"origin",c,"storage",d,"owner",p,"possessor",t.c,"possessorId",r,"condition",t.d.$3("condition"+q,65,100)],u.N,u.z))},
+$4(a,b,c,d){return this.$5(a,b,c,d,null)},
+$S:18}
+A.cn.prototype={
+$6(a,b,c,d,e,f){var t,s,r,q
+for(t=this.a.ak(a,b,c),s=t.length,r=this.b,q=0;q<t.length;t.length===s||(0,A.c3)(t),++q)r.$5(t[q],1,d,e,f)},
+$5(a,b,c,d,e){return this.$6(a,b,c,d,e,null)},
+$S:19}
+A.cT.prototype={
+$1(a){return A.i(A.e(a).split("|"),u.s)},
+$S:20}
+A.cK.prototype={
+$1(a){u.a.a(a)
+if(0>=a.length)return A.j(a,0)
+return a[0]===this.a.h(0,this.b)},
+$S:21}
+A.cR.prototype={
+$1(a){var t,s,r,q,p,o,n,m,l=null
+A.e(a)
+try{t=B.h.aM(a,l)
+s=J.o(t,"npc")
+r=J.o(s,"dossier")
+q=A.dp(A.c1(J.o(J.o(r,"Identity"),"age")),A.e(J.o(s,"seed")),A.c1(J.o(t,"count")))
+J.eu(r,"Known contacts",q)
+if(J.o(t,"story")==null){o=B.h.a4(q,l)
+return o}n=u.P
+o=B.h.a4(A.eJ(n.a(s),A.e(J.o(t,"story")),B.b2,A.dy(u.R.a(J.o(t,"ties")),!0,n)),l)
+return o}catch(m){p=A.df(m)
+n=u.N
+o=B.h.a4(A.C(["error",J.au(p)],n,n),l)
+return o}},
+$S:4};(function aliases(){var t=J.a6.prototype
+t.au=t.k})();(function installTearOffs(){var t=hunkHelpers._static_2,s=hunkHelpers._instance_1i,r=hunkHelpers._instance_1u,q=hunkHelpers._static_1,p=hunkHelpers.installInstanceTearOff,o=hunkHelpers._instance_2u
+t(J,"fI","eT",22)
+s(J.z.prototype,"gag","u",1)
+r(A.X.prototype,"ga3","t",1)
+q(A,"h5","fz",2)
+var n
+r(n=A.aA.prototype,"gaW","G",10)
+p(n,"gaT",0,3,null,["$3"],["a8"],11,0,0)
+p(n,"gaU",0,2,null,["$1$2","$2"],["U","aV"],12,0,0)
+o(n,"gaZ","b_",13)})();(function inheritance(){var t=hunkHelpers.mixin,s=hunkHelpers.inherit,r=hunkHelpers.inheritMany
+s(A.m,null)
+r(A.m,[A.cY,J.bv,A.b3,J.ac,A.w,A.cw,A.d,A.ag,A.aW,A.a1,A.t,A.am,A.aK,A.ak,A.a7,A.cx,A.cs,A.a4,A.x,A.ci,A.aV,A.ae,A.bz,A.T,A.bY,A.cF,A.an,A.c0,A.bb,A.p,A.bq,A.bs,A.cC,A.b4,A.cz,A.y,A.I,A.b0,A.bQ,A.aB,A.aA])
+r(J.bv,[J.bx,J.aQ,J.aS,J.aR,J.aT,J.ax,J.ad])
+r(J.aS,[J.a6,J.z,A.ay,A.aZ])
+r(J.a6,[J.bN,J.aC,J.a5])
+s(J.bw,A.b3)
+s(J.cd,J.z)
+r(J.ax,[J.aP,J.by])
+r(A.w,[A.bC,A.b6,A.bA,A.bW,A.bR,A.bX,A.aU,A.bn,A.a3,A.b7,A.bV,A.bS,A.br])
+r(A.d,[A.f,A.ah,A.U,A.b9,A.aE])
+r(A.f,[A.J,A.af,A.S])
+r(A.J,[A.b5,A.ai,A.c_])
+s(A.aN,A.ah)
+s(A.aD,A.am)
+s(A.Y,A.aD)
+s(A.l,A.aK)
+r(A.a7,[A.aL,A.bg])
+s(A.aM,A.aL)
+s(A.b1,A.b6)
+r(A.a4,[A.bp,A.bU,A.cN,A.cP,A.ck,A.cb,A.ca,A.c6,A.c7,A.c8,A.c9,A.c5,A.co,A.cp,A.cm,A.cn,A.cT,A.cK,A.cR])
+r(A.bU,[A.bT,A.av])
+r(A.x,[A.X,A.bZ])
+r(A.bp,[A.ce,A.cO,A.cj,A.cl,A.cD,A.cv,A.cr,A.cq])
+r(A.aZ,[A.bE,A.az])
+r(A.az,[A.bc,A.be])
+s(A.bd,A.bc)
+s(A.aX,A.bd)
+s(A.bf,A.be)
+s(A.aY,A.bf)
+r(A.aX,[A.bF,A.bG])
+r(A.aY,[A.bH,A.bI,A.bJ,A.bK,A.bL,A.b_,A.bM])
+s(A.bh,A.bX)
+s(A.ba,A.bg)
+s(A.bB,A.aU)
+s(A.cf,A.bq)
+r(A.bs,[A.ch,A.cg])
+s(A.cB,A.cC)
+r(A.a3,[A.b2,A.bu])
+t(A.bc,A.p)
+t(A.bd,A.t)
+t(A.be,A.p)
+t(A.bf,A.t)})()
+var v={G:typeof self!="undefined"?self:globalThis,typeUniverse:{eC:new Map(),tR:{},eT:{},tPV:{},sEA:[]},mangledGlobalNames:{a:"int",k:"double",K:"num",b:"String",G:"bool",b0:"Null",h:"List",m:"Object",E:"Map",A:"JSObject"},mangledNames:{},types:["G(E<b,@>)","G(m?)","@(@)","~(m?,m?)","b(b)","~(b,b,b)","G(b)","@(@,b)","@(b)","~(@,@)","k(b)","a(b,a,a)","0^(b,h<0^>)<m?>","b(b,b)","a(b,b)","@(b,h<@>)","h<@>(b)","a(E<b,@>,E<b,@>)","~(b,a,b,b[b?])","~(b,b,a,b,b[b?])","h<b>(b)","G(h<b>)","a(@,@)"],interceptorsByTag:null,leafTags:null,arrayRti:Symbol("$ti"),rttc:{"2;":(a,b)=>c=>c instanceof A.Y&&a.b(c.a)&&b.b(c.b)}}
+A.fp(v.typeUniverse,JSON.parse('{"bN":"a6","aC":"a6","a5":"a6","hs":"ay","bx":{"G":[],"n":[]},"aQ":{"n":[]},"aS":{"A":[]},"a6":{"A":[]},"z":{"h":["1"],"f":["1"],"A":[],"d":["1"]},"bw":{"b3":[]},"cd":{"z":["1"],"h":["1"],"f":["1"],"A":[],"d":["1"]},"ac":{"D":["1"]},"ax":{"k":[],"K":[],"a_":["K"]},"aP":{"k":[],"a":[],"K":[],"a_":["K"],"n":[]},"by":{"k":[],"K":[],"a_":["K"],"n":[]},"ad":{"b":[],"a_":["b"],"ct":[],"n":[]},"bC":{"w":[]},"f":{"d":["1"]},"J":{"f":["1"],"d":["1"]},"b5":{"J":["1"],"f":["1"],"d":["1"],"d.E":"1","J.E":"1"},"ag":{"D":["1"]},"ah":{"d":["2"],"d.E":"2"},"aN":{"ah":["1","2"],"f":["2"],"d":["2"],"d.E":"2"},"aW":{"D":["2"]},"ai":{"J":["2"],"f":["2"],"d":["2"],"d.E":"2","J.E":"2"},"U":{"d":["1"],"d.E":"1"},"a1":{"D":["1"]},"Y":{"aD":[],"am":[]},"aK":{"E":["1","2"]},"l":{"aK":["1","2"],"E":["1","2"]},"b9":{"d":["1"],"d.E":"1"},"ak":{"D":["1"]},"aL":{"a7":["1"],"f":["1"],"d":["1"]},"aM":{"aL":["1"],"a7":["1"],"f":["1"],"d":["1"]},"b1":{"w":[]},"bA":{"w":[]},"bW":{"w":[]},"a4":{"aw":[]},"bp":{"aw":[]},"bU":{"aw":[]},"bT":{"aw":[]},"av":{"aw":[]},"bR":{"w":[]},"X":{"x":["1","2"],"du":["1","2"],"E":["1","2"],"x.K":"1","x.V":"2"},"af":{"f":["1"],"d":["1"],"d.E":"1"},"aV":{"D":["1"]},"S":{"f":["I<1,2>"],"d":["I<1,2>"],"d.E":"I<1,2>"},"ae":{"D":["I<1,2>"]},"aD":{"am":[]},"bz":{"ct":[]},"ay":{"A":[],"n":[]},"aZ":{"A":[]},"bE":{"A":[],"n":[]},"az":{"L":["1"],"A":[]},"aX":{"p":["k"],"h":["k"],"L":["k"],"f":["k"],"A":[],"d":["k"],"t":["k"]},"aY":{"p":["a"],"h":["a"],"L":["a"],"f":["a"],"A":[],"d":["a"],"t":["a"]},"bF":{"p":["k"],"h":["k"],"L":["k"],"f":["k"],"A":[],"d":["k"],"t":["k"],"n":[],"p.E":"k","t.E":"k"},"bG":{"p":["k"],"h":["k"],"L":["k"],"f":["k"],"A":[],"d":["k"],"t":["k"],"n":[],"p.E":"k","t.E":"k"},"bH":{"p":["a"],"h":["a"],"L":["a"],"f":["a"],"A":[],"d":["a"],"t":["a"],"n":[],"p.E":"a","t.E":"a"},"bI":{"p":["a"],"h":["a"],"L":["a"],"f":["a"],"A":[],"d":["a"],"t":["a"],"n":[],"p.E":"a","t.E":"a"},"bJ":{"p":["a"],"h":["a"],"L":["a"],"f":["a"],"A":[],"d":["a"],"t":["a"],"n":[],"p.E":"a","t.E":"a"},"bK":{"p":["a"],"h":["a"],"L":["a"],"f":["a"],"A":[],"d":["a"],"t":["a"],"n":[],"p.E":"a","t.E":"a"},"bL":{"p":["a"],"h":["a"],"L":["a"],"f":["a"],"A":[],"d":["a"],"t":["a"],"n":[],"p.E":"a","t.E":"a"},"b_":{"p":["a"],"h":["a"],"L":["a"],"f":["a"],"A":[],"d":["a"],"t":["a"],"n":[],"p.E":"a","t.E":"a"},"bM":{"p":["a"],"h":["a"],"L":["a"],"f":["a"],"A":[],"d":["a"],"t":["a"],"n":[],"p.E":"a","t.E":"a"},"bX":{"w":[]},"bh":{"w":[]},"an":{"D":["1"]},"aE":{"d":["1"],"d.E":"1"},"ba":{"a7":["1"],"f":["1"],"d":["1"]},"bb":{"D":["1"]},"x":{"E":["1","2"]},"a7":{"f":["1"],"d":["1"]},"bg":{"a7":["1"],"f":["1"],"d":["1"]},"bZ":{"x":["b","@"],"E":["b","@"],"x.K":"b","x.V":"@"},"c_":{"J":["b"],"f":["b"],"d":["b"],"d.E":"b","J.E":"b"},"aU":{"w":[]},"bB":{"w":[]},"k":{"K":[],"a_":["K"]},"a":{"K":[],"a_":["K"]},"h":{"f":["1"],"d":["1"]},"K":{"a_":["K"]},"b":{"a_":["b"],"ct":[]},"bn":{"w":[]},"b6":{"w":[]},"a3":{"w":[]},"b2":{"w":[]},"bu":{"w":[]},"b7":{"w":[]},"bV":{"w":[]},"bS":{"w":[]},"br":{"w":[]},"b4":{"w":[]},"bQ":{"D":["a"]},"aB":{"f4":[]},"eO":{"h":["a"],"f":["a"],"d":["a"]},"f8":{"h":["a"],"f":["a"],"d":["a"]},"f7":{"h":["a"],"f":["a"],"d":["a"]},"eM":{"h":["a"],"f":["a"],"d":["a"]},"f5":{"h":["a"],"f":["a"],"d":["a"]},"eN":{"h":["a"],"f":["a"],"d":["a"]},"f6":{"h":["a"],"f":["a"],"d":["a"]},"eK":{"h":["k"],"f":["k"],"d":["k"]},"eL":{"h":["k"],"f":["k"],"d":["k"]}}'))
+A.fo(v.typeUniverse,JSON.parse('{"f":1,"az":1,"bg":1,"bq":2,"bs":2}'))
+var u=(function rtii(){var t=A.aH
+return{U:t("a_<@>"),M:t("l<b,m>"),w:t("l<b,b>"),O:t("l<b,h<b>>"),V:t("f<@>"),C:t("w"),Z:t("aw"),R:t("d<@>"),t:t("z<E<b,@>>"),f:t("z<m>"),s:t("z<b>"),n:t("z<@>"),T:t("aQ"),m:t("A"),g:t("a5"),p:t("L<@>"),a:t("h<b>"),j:t("h<@>"),P:t("E<b,@>"),G:t("E<@,@>"),b:t("b0"),K:t("m"),L:t("ht"),F:t("+()"),N:t("b"),k:t("n"),o:t("aC"),A:t("a1<b>"),y:t("G"),Q:t("G(b)"),i:t("k"),z:t("@"),S:t("a"),W:t("dq<b0>?"),B:t("A?"),Y:t("h<@>?"),X:t("m?"),v:t("b?"),_:t("c0?"),u:t("G?"),I:t("k?"),x:t("a?"),D:t("K?"),H:t("K"),E:t("~(b,@)")}})();(function constants(){var t=hunkHelpers.makeConstList
+B.W=J.bv.prototype
+B.a=J.z.prototype
+B.d=J.aP.prototype
+B.e=J.ax.prototype
+B.c=J.ad.prototype
+B.X=J.a5.prototype
+B.Y=J.aS.prototype
+B.x=J.bN.prototype
+B.m=J.aC.prototype
+B.n=function getTagFallback(o) {
+  var s = Object.prototype.toString.call(o);
+  return s.substring(8, s.length - 1);
+}
+B.y=function() {
+  var toStringFunction = Object.prototype.toString;
+  function getTag(o) {
+    var s = toStringFunction.call(o);
+    return s.substring(8, s.length - 1);
+  }
+  function getUnknownTag(object, tag) {
+    if (/^HTML[A-Z].*Element$/.test(tag)) {
+      var name = toStringFunction.call(object);
+      if (name == "[object Object]") return null;
+      return "HTMLElement";
+    }
+  }
+  function getUnknownTagGenericBrowser(object, tag) {
+    if (object instanceof HTMLElement) return "HTMLElement";
+    return getUnknownTag(object, tag);
+  }
+  function prototypeForTag(tag) {
+    if (typeof window == "undefined") return null;
+    if (typeof window[tag] == "undefined") return null;
+    var constructor = window[tag];
+    if (typeof constructor != "function") return null;
+    return constructor.prototype;
+  }
+  function discriminator(tag) { return null; }
+  var isBrowser = typeof HTMLElement == "function";
+  return {
+    getTag: getTag,
+    getUnknownTag: isBrowser ? getUnknownTagGenericBrowser : getUnknownTag,
+    prototypeForTag: prototypeForTag,
+    discriminator: discriminator };
+}
+B.D=function(getTagFallback) {
+  return function(hooks) {
+    if (typeof navigator != "object") return hooks;
+    var userAgent = navigator.userAgent;
+    if (typeof userAgent != "string") return hooks;
+    if (userAgent.indexOf("DumpRenderTree") >= 0) return hooks;
+    if (userAgent.indexOf("Chrome") >= 0) {
+      function confirm(p) {
+        return typeof window == "object" && window[p] && window[p].name == p;
+      }
+      if (confirm("Window") && confirm("HTMLElement")) return hooks;
+    }
+    hooks.getTag = getTagFallback;
+  };
+}
+B.z=function(hooks) {
+  if (typeof dartExperimentalFixupGetTag != "function") return hooks;
+  hooks.getTag = dartExperimentalFixupGetTag(hooks.getTag);
+}
+B.C=function(hooks) {
+  if (typeof navigator != "object") return hooks;
+  var userAgent = navigator.userAgent;
+  if (typeof userAgent != "string") return hooks;
+  if (userAgent.indexOf("Firefox") == -1) return hooks;
+  var getTag = hooks.getTag;
+  var quickMap = {
+    "BeforeUnloadEvent": "Event",
+    "DataTransfer": "Clipboard",
+    "GeoGeolocation": "Geolocation",
+    "Location": "!Location",
+    "WorkerMessageEvent": "MessageEvent",
+    "XMLDocument": "!Document"};
+  function getTagFirefox(o) {
+    var tag = getTag(o);
+    return quickMap[tag] || tag;
+  }
+  hooks.getTag = getTagFirefox;
+}
+B.B=function(hooks) {
+  if (typeof navigator != "object") return hooks;
+  var userAgent = navigator.userAgent;
+  if (typeof userAgent != "string") return hooks;
+  if (userAgent.indexOf("Trident/") == -1) return hooks;
+  var getTag = hooks.getTag;
+  var quickMap = {
+    "BeforeUnloadEvent": "Event",
+    "DataTransfer": "Clipboard",
+    "HTMLDDElement": "HTMLElement",
+    "HTMLDTElement": "HTMLElement",
+    "HTMLPhraseElement": "HTMLElement",
+    "Position": "Geoposition"
+  };
+  function getTagIE(o) {
+    var tag = getTag(o);
+    var newTag = quickMap[tag];
+    if (newTag) return newTag;
+    if (tag == "Object") {
+      if (window.DataView && (o instanceof window.DataView)) return "DataView";
+    }
+    return tag;
+  }
+  function prototypeForTagIE(tag) {
+    var constructor = window[tag];
+    if (constructor == null) return null;
+    return constructor.prototype;
+  }
+  hooks.getTag = getTagIE;
+  hooks.prototypeForTag = prototypeForTagIE;
+}
+B.A=function(hooks) {
+  var getTag = hooks.getTag;
+  var prototypeForTag = hooks.prototypeForTag;
+  function getTagFixed(o) {
+    var tag = getTag(o);
+    if (tag == "Document") {
+      if (!!o.xmlVersion) return "!Document";
+      return "!HTMLDocument";
+    }
+    return tag;
+  }
+  function prototypeForTagFixed(tag) {
+    if (tag == "Document") return null;
+    return prototypeForTag(tag);
+  }
+  hooks.getTag = getTagFixed;
+  hooks.prototypeForTag = prototypeForTagFixed;
+}
+B.o=function(hooks) { return hooks; }
+
+B.h=new A.cf()
+B.k=new A.cw()
+B.E=new A.y("Adult age must be 21\u2013120",null)
+B.F=new A.y("Use the established ID.",null)
+B.G=new A.y("Existing contact slot. Reuse its ID.",null)
+B.H=new A.y("Contact lock excludes established edges.",null)
+B.I=new A.y("Portrait locks require an adult female profile",null)
+B.J=new A.y("No compatible faction",null)
+B.K=new A.y("Known contacts must be 0\u201380 for a person or 0 for a construct.",null)
+B.L=new A.y("Invalid relationship.",null)
+B.M=new A.y("Unknown contact ID. Supply locks for a new person.",null)
+B.N=new A.y("Ambiguous names. Resolve IDs before linking.",null)
+B.O=new A.y("Provide a backstory of up to 8000 characters.",null)
+B.P=new A.y("Review the established web before revising it.",null)
+B.Q=new A.y("Duplicate or self contact.",null)
+B.R=new A.y("Name pool exhausted.",null)
+B.S=new A.y("Increase the contact count to preserve all established ties.",null)
+B.T=new A.y("Missing NPC context",null)
+B.U=new A.y("Duplicate or missing contact ID.",null)
+B.V=new A.y("Invalid demeanor",null)
+B.Z=new A.cg(null)
+B.a_=new A.ch(null)
+B.p=t(["Echo","Beacon","Fragment","Witness","Archive","Signal","Sentinel"],u.s)
+B.ak=t(["Human","Twi\u2019lek","Mirialan","Zabrak","Togruta","Dathomirian Zabrak","Chiss","Pantoran","Nautolan","Rodian","Duros","Precursor construct"],u.s)
+B.q=t(["Interested","Candidate","Recruited","Initiate","Probationary","Full member","Veteran","Leadership","Suspended","Former member","Defector"],u.s)
+B.aq=t(["Seductive","Playful","Regal","Guarded","Pragmatic","Serene"],u.s)
+B.ar=t(["Coruscant","Naboo","Corellia","Tatooine","Nar Shaddaa","Dathomir","Mandalore","Alderaan","Ord Mantell","Bespin","Korriban","Raxus","Serenno","Mirial","Ryloth","Shili","Iridonia","Concordia","Nal Hutta","Mustafar","Hoth","Utapau","Kashyyyk","Felucia","Saleucami","Mygeeto","Corporate Sector"],u.s)
+B.aJ=t(["Strictly monogamous","Negotiable exclusivity","Mutually open","Polyamorous"],u.s)
+B.b2=t([],u.t)
+B.i=t(["frameRef","faceRef","accentRef"],u.s)
+B.f=t(["Voss","Korr","Venn","Vael","Morrow","Solis","Dray","Renn","Kest","Arden","Bex","Cairn","Dorne","Eris","Fane","Gant","Hale","Istran","Jex","Kade","Lorne","Merr","Nox","Orrel","Pryce","Quell","Rusk","Saren","Tarn","Ulric","Vey","Wex","Xand","Yarrow","Zane","Aster","Bral","Cress","Drell","Eland","Frost","Grell","Hark","Iven","Jast","Krell","Lask","Morn","Neral","Oss","Pell","Rath","Sorn","Trell","Varn","Wren","Zell","Kavan","Rellis","Tovan"],u.s)
+B.l=t(["Dominant","Submissive","Switch","Brat","Brat tamer","Master/Mistress","Slave","Rigger","Rope bunny","Sadist","Masochist","Degrader","Degradee","Primal Hunter","Primal Prey","Owner","Pet","Exhibitionist","Voyeur","Experimentalist","Non-monogamist","Vanilla","Praise","Affection","Adult roleplay","Sensory preferences"],u.s)
+B.bQ={JEDI:0,SITH:1,RUNR:2,HUNT:3,AEGI:4,ARCA:5,CRIM:6,PREC:7,REPU:8,SEPA:9,MAND:10,HUTT:11,BLAC:12,CORP:13,NIGH:14,VAGA:15,REDR:16,NOCT:17,FORB:18,NONE:19}
+B.b={id:0,name:1,wings:2,classes:3,paths:4,min:5,max:6,homes:7,goal:8}
+B.ao=t(["Traditionalists","War Hawks","Reformists","Gate Skeptics"],u.s)
+B.at=t(["Guardian","Consular","Sentinel","Healer","Jedi Guardian","Jedi Sentinel","Jedi Consular","Jedi Healer","Librarian","Temple Artisan"],u.s)
+B.a0=t(["Light Side","Jedi Discipline"],u.s)
+B.ah=t(["Coruscant","Naboo","Corellia"],u.s)
+B.bG=new A.l(B.b,["JEDI","Jedi Order",B.ao,B.at,B.a0,0,25,B.ah,"Protect peace"],u.M)
+B.aM=t(["Sidious circle","Dooku loyalists","Maul collective","Noctis project","Tenebrous scholars"],u.s)
+B.b0=t(["Warrior","Assassin","Sorcerer","Sith Warrior","Sith Sorcerer","Sith Assassin","Sith Alchemist","Relic Seeker"],u.s)
+B.aw=t(["Dark Side","Sith Mastery"],u.s)
+B.aG=t(["Korriban","Serenno"],u.s)
+B.bv=new A.l(B.b,["SITH","Sith Collective",B.aM,B.b0,B.aw,75,100,B.aG,"Acquire power"],u.M)
+B.bo=t(["Stabilizers","Researchers","Mercenaries","Exiles"],u.s)
+B.an=t(["Scout","Gate Engineer","Expedition Vanguard","Gate Vanguard","Relic Specialist","Expedition Scout","Combat Medic","Survey Pilot"],u.s)
+B.b1=t(["Expedition","Gate Craft"],u.s)
+B.ad=t(["Corellia","Coruscant"],u.s)
+B.bs=new A.l(B.b,["RUNR","Gate Runners",B.bo,B.an,B.b1,0,100,B.ad,"Earn merit through clears"],u.M)
+B.a8=t(["Corporate packs","Sith cultist packs","Independent mercenaries","Noctis packs"],u.s)
+B.aP=t(["Tracker","Hunter","Salvager","Bounty Hunter","Relic Hunter","Sniper","Tracker Medic"],u.s)
+B.av=t(["Hunt","Contract"],u.s)
+B.bh=t(["Tatooine","Nar Shaddaa"],u.s)
+B.bw=new A.l(B.b,["HUNT","Gate Hunters",B.a8,B.aP,B.av,0,100,B.bh,"Recover trophies"],u.M)
+B.bj=t(["Vex Harlan loyalists","Palpatine infiltrators","Noctis agents","Idealists"],u.s)
+B.bb=t(["Intelligence Agent","Containment Specialist","Intelligence Officer","Security Analyst","Field Medic"],u.s)
+B.aS=t(["Security","Intelligence"],u.s)
+B.ae=t(["Coruscant"],u.s)
+B.bH=new A.l(B.b,["AEGI","Aegis Concord",B.bj,B.bb,B.aS,0,100,B.ae,"Contain threats"],u.M)
+B.b4=t(["Order of the Gate","Traditionalists","Activists","Researchers"],u.s)
+B.bg=t(["Archivist","Archaeologist","Researcher","Force Scholar","Conservator","Linguist"],u.s)
+B.aF=t(["Knowledge","Preservation"],u.s)
+B.aK=t(["Mustafar","Coruscant"],u.s)
+B.bC=new A.l(B.b,["ARCA","The Arcanum",B.b4,B.bg,B.aF,0,100,B.aK,"Preserve restricted knowledge"],u.M)
+B.a3=t(["Leadership","Artifact Division","Gate Operations","Republic Infiltrators"],u.s)
+B.a6=t(["Smuggler","Broker","Operative","Artifact Broker","Enforcer","Fence"],u.s)
+B.al=t(["Enterprise","Underworld"],u.s)
+B.t=t(["Nar Shaddaa"],u.s)
+B.bA=new A.l(B.b,["CRIM","Crimson Syndicate",B.a3,B.a6,B.al,0,100,B.t,"Profit from artifact trade"],u.M)
+B.au=t(["Beacons","Warning Frequencies","Gate Guardians","Wound Healers"],u.s)
+B.aj=t(["Guardian","Beacon","Wound Healer","Ancient Guardian","Memory Custodian","Wound Stabilizer"],u.s)
+B.aI=t(["Memory","Preservation"],u.s)
+B.r=t(["Unknown"],u.s)
+B.bD=new A.l(B.b,["PREC","Precursor Remnant",B.au,B.aj,B.aI,0,100,B.r,"Preserve ancient memory"],u.M)
+B.aC=t(["Military command","Civil administration"],u.s)
+B.aW=t(["Officer","Diplomat","Engineer","Military Officer","Intelligence Agent","Logistics Officer","Physician"],u.s)
+B.b_=t(["Public Service","Duty"],u.s)
+B.af=t(["Coruscant","Alderaan","Naboo"],u.s)
+B.bx=new A.l(B.b,["REPU","Galactic Republic",B.aC,B.aW,B.b_,0,100,B.af,"Protect Republic interests"],u.M)
+B.bc=t(["Military command","Corporate backers"],u.s)
+B.aX=t(["Officer","Droid Engineer","Diplomat","Military Strategist","Logistics Officer","Technician"],u.s)
+B.ay=t(["Independence","Industry"],u.s)
+B.aQ=t(["Raxus","Serenno"],u.s)
+B.bK=new A.l(B.b,["SEPA","Separatist Alliance",B.bc,B.aX,B.ay,0,100,B.aQ,"Secure independence"],u.M)
+B.bn=t(["New Mandalorians","Death Watch","Independents"],u.s)
+B.b6=t(["Warrior","Smith","Scout","Administrator","Clan Warrior","Beskar Smith","Armorer","Clan Medic"],u.s)
+B.aa=t(["Clan","Honor"],u.s)
+B.aH=t(["Mandalore","Concordia"],u.s)
+B.bF=new A.l(B.b,["MAND","Mandalorian Clans",B.bn,B.b6,B.aa,0,100,B.aH,"Serve the clan"],u.M)
+B.aT=t(["Kajidic factors","Artifact traders"],u.s)
+B.bd=t(["Factor","Broker","Enforcer","Contract Broker","Smuggler","Accountant"],u.s)
+B.ab=t(["Contract","Commerce"],u.s)
+B.aO=t(["Nal Hutta","Nar Shaddaa"],u.s)
+B.br=new A.l(B.b,["HUTT","Hutt Cartel",B.aT,B.bd,B.ab,0,100,B.aO,"Collect tribute"],u.M)
+B.bf=t(["Information brokers","Front businesses"],u.s)
+B.ap=t(["Broker","Operative","Enforcer","Intelligence Broker","Underboss","Courier"],u.s)
+B.aB=t(["Influence","Underworld"],u.s)
+B.aU=t(["Coruscant","Nar Shaddaa"],u.s)
+B.by=new A.l(B.b,["BLAC","Black Sun",B.bf,B.ap,B.aB,0,100,B.aU,"Gain leverage"],u.M)
+B.b3=t(["Research division","Defense contractors"],u.s)
+B.ax=t(["Researcher","Executive","Engineer","Corporate Executive","Auditor","Technician"],u.s)
+B.aA=t(["Industry","Commerce"],u.s)
+B.bk=t(["Corporate Sector"],u.s)
+B.bB=new A.l(B.b,["CORP","Corporate Sector",B.b3,B.ax,B.aA,0,100,B.bk,"Secure commercial rights"],u.M)
+B.ba=t(["Witches","Clan defenders"],u.s)
+B.b5=t(["Witch","Spirit Binder","Clan Guardian","Nightsister Witch","Shadow Huntress","Ritualist","Herbalist"],u.s)
+B.aD=t(["Dathomiri Magick","Clan Duty"],u.s)
+B.ai=t(["Dathomir"],u.s)
+B.bz=new A.l(B.b,["NIGH","Nightsisters",B.ba,B.b5,B.aD,40,95,B.ai,"Protect the clan"],u.M)
+B.bi=t(["Guild Masters","Gate Transporters","Independent Operators","Sith Infiltrators"],u.s)
+B.b7=t(["Pilot","Mechanic","Transporter","Transport Specialist","Explorer","Freighter Captain"],u.s)
+B.bq=t(["Travel","Guild Craft"],u.s)
+B.be=t(["Corellia","Nar Shaddaa"],u.s)
+B.bI=new A.l(B.b,["VAGA","Vagabond Guild",B.bi,B.b7,B.bq,0,100,B.be,"Complete contracts"],u.M)
+B.bl=t(["Unknowing Employees","Nocturne Operatives","Inner Circle","Possessed Hosts"],u.s)
+B.a4=t(["Security Officer","Surveyor","Engineer","Containment Engineer","Contract Operative","Medic"],u.s)
+B.aR=t(["Security","Contract"],u.s)
+B.ag=t(["Coruscant","Corellia"],u.s)
+B.bu=new A.l(B.b,["REDR","Redrock Security Consortium",B.bl,B.a4,B.aR,0,100,B.ag,"Fulfill security contracts"],u.M)
+B.a2=t(["Nocturne operatives","Cover detail"],u.s)
+B.aE=t(["Anchor Agent","Operative","Anchor Specialist","Covert Operative","Strategist"],u.s)
+B.b8=t(["Order","Anchor Doctrine"],u.s)
+B.bt=new A.l(B.b,["NOCT","The Hollow Veil",B.a2,B.aE,B.b8,65,100,B.r,"Advance the Anchor Project"],u.M)
+B.aV=t(["House cell","Bride cell"],u.s)
+B.am=t(["Acolyte","Initiate","Devoted","Ritualist","Forbidden Archivist","Relic Custodian"],u.s)
+B.a9=t(["Forbidden Knowledge","Cell Duty"],u.s)
+B.bE=new A.l(B.b,["FORB","Keepers of the Forbidden",B.aV,B.am,B.a9,0,100,B.t,"Serve the cell"],u.M)
+B.az=t(["Independent"],u.s)
+B.as=t(["Merchant","Engineer","Physician","Pilot","Researcher","Independent Force Adept","Artist","Mechanic","Farmer","Teacher","Journalist","Chef","Courier","Miner","Architect","Translator","Dockworker","Shopkeeper","Musician","Investigator","Technician","Freighter Captain"],u.s)
+B.aY=t(["Independence","Professional Mastery"],u.s)
+B.ac=t(["Corellia"],u.s)
+B.bJ=new A.l(B.b,["NONE","Unaffiliated",B.az,B.as,B.aY,0,100,B.ac,"Build an independent life"],u.M)
+B.j=new A.l(B.bQ,[B.bG,B.bv,B.bs,B.bw,B.bH,B.bC,B.bA,B.bD,B.bx,B.bK,B.bF,B.br,B.by,B.bB,B.bz,B.bI,B.bu,B.bt,B.bE,B.bJ],A.aH("l<b,E<b,m>>"))
+B.bR={}
+B.ca=new A.l(B.bR,[],A.aH("l<b,@>"))
+B.bO={Female:0,Male:1,Neutral:2}
+B.aL=t(["Nyra","Veyra","Serena","Kaela","Valena","Elara","Mira","Sariya","Talia","Selene","Avara","Liora","Nessa","Rhea","Vessa","Kira","Zara","Ilyana","Maren","Asha","Tessara","Nima","Sela","Rinna","Vanya","Cerys","Dara","Evara","Fenna","Galia","Hessa","Isara","Jessa","Kessa","Lysa","Maela","Nerissa","Orla","Pyria","Quenna","Ravia","Sora","Thessa","Una","Vela","Wrenna","Xara","Ylena","Zevra","Amara","Briya","Calira","Delia","Elyra","Farah","Nalia","Oriana","Ravena","Savia","Teyla"],u.s)
+B.b9=t(["Kael","Darian","Varek","Ronan","Cassian","Jarek","Talon","Daven","Aric","Bren","Cadan","Dax","Eron","Fenn","Garran","Halen","Iven","Joran","Kellan","Loran","Marek","Naren","Oren","Perrin","Quin","Rellan","Soren","Tavian","Ulan","Varen","Wylan","Xeran","Yoren","Zarek","Alden","Bastian","Corin","Draven","Elias","Faron","Galen","Hadrin","Ilan","Jovan","Korin","Lucan","Miran","Nolan","Orin","Pavel","Riven","Silas","Torin","Vossan","Zev","Kato","Rask","Teren","Dorian","Niko"],u.s)
+B.u=new A.l(B.bO,[B.aL,B.b9,B.p],u.O)
+B.bN={Freight:0,Workshop:1,Intelligence:2,Archives:3,Clinic:4,Trade:5}
+B.bL=new A.l(B.bN,["freight|port|dock|ship|pilot|cargo|courier|transport","workshop|repair|engineer|mechanic|technician|artisan","undercover|intelligence|informant|agent|spy|broker|surveillance|investigator","archive|temple|jedi|library|scholar|research|teacher","clinic|medic|hospital|healer|physician","trade|mercantile|merchant|market|bank|shopkeeper"],u.w)
+B.w={Freight:0,Workshop:1,Intelligence:2,Archives:3,Clinic:4,Trade:5,Home:6}
+B.a7=t(["Pilot","Freighter Captain","Dockworker","Courier","Mechanic"],u.s)
+B.bm=t(["Engineer","Technician","Merchant","Mechanic"],u.s)
+B.a5=t(["Investigator","Translator","Courier","Journalist"],u.s)
+B.bp=t(["Researcher","Teacher","Translator","Journalist"],u.s)
+B.a1=t(["Physician","Researcher","Technician","Courier"],u.s)
+B.aZ=t(["Merchant","Shopkeeper","Freighter Captain","Investigator"],u.s)
+B.aN=t(["Teacher","Chef","Artist","Musician","Shopkeeper"],u.s)
+B.bM=new A.l(B.w,[B.a7,B.bm,B.a5,B.bp,B.a1,B.aZ,B.aN],u.O)
+B.v=new A.l(B.w,["Worked the same freight route","Shared a repair contract","Exchanged tips through a mutual source","Used the same research collection","Coordinated a clinic supply run","Met through a trade counter","Knew each other through a local gathering"],u.w)
+B.bS=new A.Y("clean pressed seams and a close practical cut","alert eyes, economical posture")
+B.bT=new A.Y("sculpted waist, sweeping diagonal lines, satin accents","knowing half-smile, chin slightly lowered, steady eye contact")
+B.bU=new A.Y("asymmetric folds and bright contrast piping","one lifted brow, a smile just forming")
+B.bV=new A.Y("overlapping high collar and quiet matte layers","watchful sideways glance, shoulders angled")
+B.bW=new A.Y("soft cross folds and tonal stitching","open posture, quiet warmth")
+B.bX=new A.Y("high sculpted collar and sweeping vertical pleats","level chin, calm appraisal")
+B.bP={name:0,sex:1,species:2,age:3,class:4,homeland:5,faction:6,wing:7,stage:8,CRP:9,knownContacts:10,exclusive:11,primary:12,frameRef:13,faceRef:14,accentRef:15,demeanor:16}
+B.bY=new A.aM(B.bP,17,A.aH("aM<b>"))
+B.bZ=A.V("ho")
+B.c_=A.V("hp")
+B.c0=A.V("eK")
+B.c1=A.V("eL")
+B.c2=A.V("eM")
+B.c3=A.V("eN")
+B.c4=A.V("eO")
+B.c5=A.V("m")
+B.c6=A.V("f5")
+B.c7=A.V("f6")
+B.c8=A.V("f7")
+B.c9=A.V("f8")})();(function staticFields(){$.cA=null
+$.O=A.i([],u.f)
+$.dA=null
+$.dl=null
+$.dk=null
+$.e9=null
+$.e5=null
+$.ed=null
+$.cL=null
+$.cQ=null
+$.dc=null
+$.cE=A.i([],A.aH("z<h<m>?>"))})();(function lazyInitializers(){var t=hunkHelpers.lazyFinal
+t($,"hr","eh",()=>A.cM("_$dart_dartClosure"))
+t($,"hq","dg",()=>A.cM("_$dart_dartClosure_dartJSInterop"))
+t($,"hF","es",()=>A.i([new J.bw()],A.aH("z<b3>")))
+t($,"hu","ei",()=>A.a0(A.cy({
+toString:function(){return"$receiver$"}})))
+t($,"hv","ej",()=>A.a0(A.cy({$method$:null,
+toString:function(){return"$receiver$"}})))
+t($,"hw","ek",()=>A.a0(A.cy(null)))
+t($,"hx","el",()=>A.a0(function(){var $argumentsExpr$="$arguments$"
+try{null.$method$($argumentsExpr$)}catch(s){return s.message}}()))
+t($,"hA","eo",()=>A.a0(A.cy(void 0)))
+t($,"hB","ep",()=>A.a0(function(){var $argumentsExpr$="$arguments$"
+try{(void 0).$method$($argumentsExpr$)}catch(s){return s.message}}()))
+t($,"hz","en",()=>A.a0(A.dH(null)))
+t($,"hy","em",()=>A.a0(function(){try{null.$method$}catch(s){return s.message}}()))
+t($,"hD","er",()=>A.a0(A.dH(void 0)))
+t($,"hC","eq",()=>A.a0(function(){try{(void 0).$method$}catch(s){return s.message}}()))
+t($,"hE","cU",()=>A.eb(B.c5))
+t($,"hG","et",()=>{var s=A.f_(A.i(B.c.I("Lena Paul|Full hourglass|Full cheeks and rounded chin|Loose honey waves\nMia Malkova|Long athletic curves|Soft oval with high cheeks|Champagne lengths\nAngela White|Full compact curves|Sculpted brows and rounded jaw|Espresso waves\nGianna Michaels|Statuesque full figure|Wide smile and lifted cheeks|Chestnut curls\nHoney Gold|Petite athletic|Tapered jaw and warm smile|Dark tousled layers\nAbigail Mac|Toned hourglass|High cheeks and almond eyes|Glossy brunette layers\nRiley Reid|Petite slender|Soft cheeks and expressive brows|Loose light brown hair\nMia Khalifa|Compact hourglass|Strong brows and oval jaw|Long raven hair\nEva Lovia|Balanced athletic curves|Refined cheekbones and wide eyes|Dark chocolate waves\nSasha Grey|Slender angular|Long oval and level brows|Straight ink-black hair\nNatasha Nice|Soft full figure|Round cheeks and defined lips|Warm brunette curls\nAdriana Chechik|Compact athletic|Small chin and arched brows|Dark side part\nBrandi Love|Tall toned hourglass|Defined cheeks and long jaw|Golden layers\nAlexis Texas|Full hips and strong legs|Rounded jaw and bright eyes|Pale gold waves\nBelle Knox|Petite balanced|Heart-shaped face and high brows|Long brown waves\nVanna Bardot|Slender athletic|Fine jaw and wide-set eyes|Auburn waves\nSophie Rain|Soft hourglass|Full lips and rounded cheeks|Glossy brown lengths\nEmily Ratajkowski|Long lean hourglass|Prominent lips and angular cheeks|Dark center part\nBelle Delphine|Petite fine frame|Rounded eyes and pointed chin|Rose curls\nSalma Hayek|Petite full hourglass|High rounded cheeks and strong arches|Thick midnight waves\nAna de Armas|Compact graceful curves|Soft heart shape and broad smile|Chestnut bob\nSydney Sweeney|Petite hourglass|Wide-set eyes and delicate jaw|Wheat-blonde layers\nMonica Bellucci|Statuesque soft curves|Full lips and sculpted oval|Dark side-swept waves\nAlexandra Daddario|Tall athletic curves|Broad cheekbones and wide eyes|Deep brown waves\nChristina Hendricks|Full sculpted hourglass|High rounded cheeks and small chin|Copper pin curls\nAshley Graham|Full broad curves|Strong jaw and arched brows|Brunette blowout\nSofia Vergara|Long full hourglass|High cheeks and broad smile|Caramel waves\nKelly Brook|Soft balanced hourglass|Softly sculpted cheeks and dimples|Chestnut side part\nKate Upton|Tall full athletic|Round cheeks and a small dimple|Sunlit blonde waves\nKat Dennings|Compact soft curves|Defined lips and expressive eyes|Long mahogany curls\nDenise Milani|Compact full hourglass|Defined cheek line and short jaw|Dark glossy curls\nHayley Atwell|Strong balanced curves|Oval cheeks and a defined brow|Brown rolled waves\nIskra Lawrence|Strong full hips|Soft cheeks and rounded chin|Warm gold waves\nBarbie Ferreira|Full rounded frame|Wide eyes and full brows|Black layered bob\nAriana Grande|Petite slender|Delicate jaw and arched brows|High chestnut ponytail\nJenna Ortega|Compact slender|Sharp chin and defined cheeks|Dark cropped fringe\nLily Collins|Fine angular frame|Bold brows and tapered face|Short glossy brown waves\nLucy Hale|Petite balanced|Wide eyes and angled brows|Dark blunt bob\nEmma Roberts|Long fine frame|Fine cheekbones and small mouth|Pale blonde lob\nVanessa Hudgens|Petite toned|Rounded cheeks and almond eyes|Thick black curls\nNatalie Portman|Delicate balanced frame|Oval face and precise jaw|Neat brown chignon\nMila Kunis|Compact graceful|Large almond eyes and full cheeks|Silky espresso layers\nCamila Mendes|Petite athletic curves|Straight bold brows and small chin|Dark polished part\nVictoria Justice|Long slender frame|High cheeks and balanced jaw|Straight dark lengths\nGal Gadot|Tall lean athletic|Long cheek line and strong jaw|Dark swept-back knot\nJessica Biel|Broad athletic shoulders|Square jaw and high cheeks|Caramel layered waves\nScarlett Johansson|Compact athletic curves|High cheeks and full lips|Champagne swept bob\nJessica Alba|Lean toned curves|Oval jaw and luminous smile|Warm brown highlights\nMichelle Rodriguez|Compact muscular|Strong jaw and hooded eyes|Loose black waves\nAlicia Vikander|Fine muscular frame|Tapered oval and wide-set eyes|Chestnut low knot\nBrie Larson|Strong athletic|Broad smile and angular chin|Sandy waves\nCharlize Theron|Tall statuesque|High flat cheekbones and angular jaw|Platinum crop\nKatheryn Winnick|Athletic hourglass|Defined brow and angular cheeks|Golden side braids\nRonda Rousey|Broad muscular|Strong jaw and rounded cheeks|Blonde tight braids\nEva Green|Long elegant curves|High arches and deep-set eyes|Jet black waves\nPen\xe9lope Cruz|Compact curvaceous|Almond eyes and defined nose|Dark voluminous layers\nRachel Weisz|Balanced soft curves|Strong brows and sculpted jaw|Rich mahogany waves\nCatherine Zeta-Jones|Statuesque hourglass|Angular cheeks and full smile|Sleek raven lengths\nAngelina Jolie|Tall sinewy|Angular jaw and full lips|Swept-back brown waves\nRebecca Ferguson|Lean balanced frame|High cheeks and narrow eyes|Copper brown layers\nElizabeth Hurley|Long toned curves|Long oval and high arches|Honey brown waves\nJessica Chastain|Elegant hourglass|High cheeks and fine chin|Long red waves\nRosamund Pike|Tall slender|Cut-glass cheekbones and fine jaw|Ash blonde bob\nHalle Berry|Compact muscular curves|High cheekbones and tapered chin|Tousled dark pixie\nMegan Fox|Petite toned hourglass|Defined cheekbones and lifted brows|Black satin waves\nMadison Beer|Fine curving frame|Full lips and heart-shaped jaw|Long cocoa waves\nIrina Shayk|Long athletic|Heavy-lidded eyes and strong cheeks|Slicked dark part\nAdriana Lima|Tall athletic hourglass|Lifted eyes and strong arches|Dark loose lengths\nBarbara Palvin|Soft athletic curves|Round cheeks and wide eyes|Soft brown waves\nMargot Robbie|Long balanced curves|Broad cheekbones and square chin|Sun-gold layers\nEiza Gonz\xe1lez|Tall lean curves|High cheeks and tapered jaw|Espresso bob\nJasmine Tookes|Long toned frame|Defined cheeks and almond eyes|Sleek dark bun\nPriyanka Chopra Jonas|Strong hourglass|Full lips and strong brow|Dark cascading waves\nBeyonc\xe9|Powerful full curves|Soft cheeks and long oval|Golden curls\nRuby Rose|Lean angular frame|Chiseled jaw and bold brows|Short dark undercut\nZo\xeb Kravitz|Petite angular|Sharp cheeks and narrow chin|Fine dark braids\nHalsey|Compact lean|Defined lips and pointed chin|Cobalt crop\nKristen Stewart|Long wiry frame|Angular jaw and hooded eyes|Tousled ash layers\nAnya Taylor-Joy|Long fine frame|Wide-set eyes and high cheekbones|Long pale blonde hair\nCara Delevingne|Tall slim athletic|Heavy brows and pointed chin|Ash blonde shag\nMary Elizabeth Winstead|Long graceful frame|Wide smile and defined chin|Short dark waves\nKaren Gillan|Tall long-limbed|High forehead and rounded jaw|Long copper hair\nElizabeth Olsen|Soft slender frame|Rounded cheeks and arched brows|Sandy brown waves\nFlorence Pugh|Compact strong curves|Rounded jaw and bold brows|Short blonde sweep\nDoja Cat|Compact fluid curves|High cheeks and lifted eyes|Close silver crop\nMegan Thee Stallion|Tall powerful hourglass|High cheeks and full smile|Long polished waves\nCardi B|Compact full curves|Strong cheek line and full lips|Sharp black bob\nShakira|Petite athletic curves|Soft oval and wide smile|Wild golden curls\n").split("\n"),u.s),A.aH("h<b>(b)").a(new A.cT()),u.N,u.a)
+return A.eY(s,!0,s.$ti.i("J.E"))})})();(function nativeSupport(){!function(){var t=function(a){var n={}
+n[a]=1
+return Object.keys(hunkHelpers.convertToFastObject(n))[0]}
+v.getIsolateTag=function(a){return t("___dart_"+a+v.isolateTag)}
+var s="___dart_isolate_tags_"
+var r=Object[s]||(Object[s]=Object.create(null))
+var q="_ZxYxX"
+for(var p=0;;p++){var o=t(q+"_"+p+"_")
+if(!(o in r)){r[o]=1
+v.isolateTag=o
+break}}v.dispatchPropertyName=v.getIsolateTag("dispatch_record")}()
+hunkHelpers.setOrUpdateInterceptorsByTag({ArrayBuffer:A.ay,SharedArrayBuffer:A.ay,ArrayBufferView:A.aZ,DataView:A.bE,Float32Array:A.bF,Float64Array:A.bG,Int16Array:A.bH,Int32Array:A.bI,Int8Array:A.bJ,Uint16Array:A.bK,Uint32Array:A.bL,Uint8ClampedArray:A.b_,CanvasPixelArray:A.b_,Uint8Array:A.bM})
+hunkHelpers.setOrUpdateLeafTags({ArrayBuffer:true,SharedArrayBuffer:true,ArrayBufferView:false,DataView:true,Float32Array:true,Float64Array:true,Int16Array:true,Int32Array:true,Int8Array:true,Uint16Array:true,Uint32Array:true,Uint8ClampedArray:true,CanvasPixelArray:true,Uint8Array:false})
+A.az.$nativeSuperclassTag="ArrayBufferView"
+A.bc.$nativeSuperclassTag="ArrayBufferView"
+A.bd.$nativeSuperclassTag="ArrayBufferView"
+A.aX.$nativeSuperclassTag="ArrayBufferView"
+A.be.$nativeSuperclassTag="ArrayBufferView"
+A.bf.$nativeSuperclassTag="ArrayBufferView"
+A.aY.$nativeSuperclassTag="ArrayBufferView"})()
+Function.prototype.$1=function(a){return this(a)}
+Function.prototype.$2=function(a,b){return this(a,b)}
+Function.prototype.$0=function(){return this()}
+Function.prototype.$3=function(a,b,c){return this(a,b,c)}
+Function.prototype.$1$1=function(a){return this(a)}
+Function.prototype.$1$2=function(a,b){return this(a,b)}
+Function.prototype.$4=function(a,b,c,d){return this(a,b,c,d)}
+Function.prototype.$5=function(a,b,c,d,e){return this(a,b,c,d,e)}
+Function.prototype.$6=function(a,b,c,d,e,f){return this(a,b,c,d,e,f)}
+convertAllToFastObject(w)
+convertToFastObject($);(function(a){if(typeof document==="undefined"){a(null)
+return}if(typeof document.currentScript!="undefined"){a(document.currentScript)
+return}var t=document.scripts
+function onLoad(b){for(var r=0;r<t.length;++r){t[r].removeEventListener("load",onLoad,false)}a(b.target)}for(var s=0;s<t.length;++s){t[s].addEventListener("load",onLoad,false)}})(function(a){v.currentScript=a
+var t=A.hj
+if(typeof dartMainRunner==="function"){dartMainRunner(t,[])}else{t([])}})})()
+</script><script>const rows=[
+['JEDI','Jedi Order','Traditionalists|War Hawks|Reformists|Gate Skeptics','Guardian|Consular|Sentinel|Healer','Light Side|Jedi Discipline',0,25,'Coruscant|Naboo|Corellia','Protect peace'],
+['SITH','Sith Collective','Sidious circle|Dooku loyalists|Maul collective|Noctis project|Tenebrous scholars','Warrior|Assassin|Sorcerer','Dark Side|Sith Mastery',75,100,'Korriban|Serenno','Acquire power'],
+['RUNR','Gate Runners','Stabilizers|Researchers|Mercenaries|Exiles','Scout|Gate Engineer|Expedition Vanguard','Expedition|Gate Craft',0,100,'Corellia|Coruscant','Earn merit through clears'],
+['HUNT','Gate Hunters','Corporate packs|Sith cultist packs|Independent mercenaries|Noctis packs','Tracker|Hunter|Salvager','Hunt|Contract',0,100,'Tatooine|Nar Shaddaa','Recover trophies'],
+['AEGI','Aegis Concord','Vex Harlan loyalists|Palpatine infiltrators|Noctis agents|Idealists','Intelligence Agent|Containment Specialist','Security|Intelligence',0,100,'Coruscant','Contain threats'],
+['ARCA','The Arcanum','Order of the Gate|Traditionalists|Activists|Researchers','Archivist|Archaeologist|Researcher','Knowledge|Preservation',0,100,'Mustafar|Coruscant','Preserve restricted knowledge'],
+['CRIM','Crimson Syndicate','Leadership|Artifact Division|Gate Operations|Republic Infiltrators','Smuggler|Broker|Operative','Enterprise|Underworld',0,100,'Nar Shaddaa','Profit from artifact trade'],
+['PREC','Precursor Remnant','Beacons|Warning Frequencies|Gate Guardians|Wound Healers','Guardian|Beacon|Wound Healer','Memory|Preservation',0,100,'Unknown','Preserve ancient memory'],
+['REPU','Galactic Republic','Military command|Civil administration','Officer|Diplomat|Engineer','Public Service|Duty',0,100,'Coruscant|Alderaan|Naboo','Protect Republic interests'],
+['SEPA','Separatist Alliance','Military command|Corporate backers','Officer|Droid Engineer|Diplomat','Independence|Industry',0,100,'Raxus|Serenno','Secure independence'],
+['MAND','Mandalorian Clans','New Mandalorians|Death Watch|Independents','Warrior|Smith|Scout|Administrator','Clan|Honor',0,100,'Mandalore|Concordia','Serve the clan'],
+['HUTT','Hutt Cartel','Kajidic factors|Artifact traders','Factor|Broker|Enforcer','Contract|Commerce',0,100,'Nal Hutta|Nar Shaddaa','Collect tribute'],
+['BLAC','Black Sun','Information brokers|Front businesses','Broker|Operative|Enforcer','Influence|Underworld',0,100,'Coruscant|Nar Shaddaa','Gain leverage'],
+['CORP','Corporate Sector','Research division|Defense contractors','Researcher|Executive|Engineer','Industry|Commerce',0,100,'Corporate Sector','Secure commercial rights'],
+['NIGH','Nightsisters','Witches|Clan defenders','Witch|Spirit Binder|Clan Guardian','Dathomiri Magick|Clan Duty',40,95,'Dathomir','Protect the clan'],
+['VAGA','Vagabond Guild','Guild Masters|Gate Transporters|Independent Operators|Sith Infiltrators','Pilot|Mechanic|Transporter','Travel|Guild Craft',0,100,'Corellia|Nar Shaddaa','Complete contracts'],
+['REDR','Redrock Security Consortium','Unknowing Employees|Nocturne Operatives|Inner Circle|Possessed Hosts','Security Officer|Surveyor|Engineer','Security|Contract',0,100,'Coruscant|Corellia','Fulfill security contracts'],
+['NOCT','The Hollow Veil','Nocturne operatives|Cover detail','Anchor Agent|Operative','Order|Anchor Doctrine',65,100,'Unknown','Advance the Anchor Project'],
+['FORB','Keepers of the Forbidden','House cell|Bride cell','Acolyte|Initiate|Devoted','Forbidden Knowledge|Cell Duty',0,100,'Nar Shaddaa','Serve the cell']];
+const catalog=Object.fromEntries(rows.map(([id,name,wings,classes,paths,min,max,homes,goal])=>[id,{id,name,wings:wings.split('|'),classes:classes.split('|'),paths:paths.split('|'),min,max,homes:homes.split('|'),goal}]));
+const split=s=>s.split('|');
+catalog.NONE={id:'NONE',name:'Unaffiliated',wings:['Independent'],classes:split('Merchant|Engineer|Physician|Pilot|Researcher|Independent Force Adept|Artist|Mechanic|Farmer|Teacher|Journalist|Chef|Courier|Miner|Architect|Translator|Dockworker|Shopkeeper|Musician|Investigator|Technician|Freighter Captain'),paths:['Independence','Professional Mastery'],min:0,max:100,homes:['Corellia'],goal:'Build an independent life'};
+const additions={JEDI:'Jedi Guardian|Jedi Sentinel|Jedi Consular|Jedi Healer|Librarian|Temple Artisan',SITH:'Sith Warrior|Sith Sorcerer|Sith Assassin|Sith Alchemist|Relic Seeker',RUNR:'Gate Vanguard|Relic Specialist|Expedition Scout|Combat Medic|Survey Pilot',HUNT:'Bounty Hunter|Relic Hunter|Sniper|Tracker Medic',AEGI:'Intelligence Officer|Security Analyst|Field Medic',ARCA:'Force Scholar|Conservator|Linguist',CRIM:'Artifact Broker|Enforcer|Fence',PREC:'Ancient Guardian|Memory Custodian|Wound Stabilizer',REPU:'Military Officer|Intelligence Agent|Logistics Officer|Physician',SEPA:'Military Strategist|Logistics Officer|Technician',MAND:'Clan Warrior|Beskar Smith|Armorer|Clan Medic',HUTT:'Contract Broker|Smuggler|Accountant',BLAC:'Intelligence Broker|Underboss|Courier',CORP:'Corporate Executive|Auditor|Technician',NIGH:'Nightsister Witch|Shadow Huntress|Ritualist|Herbalist',VAGA:'Transport Specialist|Explorer|Freighter Captain',REDR:'Containment Engineer|Contract Operative|Medic',NOCT:'Anchor Specialist|Covert Operative|Strategist',FORB:'Ritualist|Forbidden Archivist|Relic Custodian'};
+for(const [k,v] of Object.entries(additions))catalog[k].classes.push(...split(v));
+const planets=split('Coruscant|Naboo|Corellia|Tatooine|Nar Shaddaa|Dathomir|Mandalore|Alderaan|Ord Mantell|Bespin|Korriban|Raxus|Serenno|Mirial|Ryloth|Shili|Iridonia|Concordia|Nal Hutta|Mustafar|Hoth|Utapau|Kashyyyk|Felucia|Saleucami|Mygeeto|Corporate Sector');
+const species=split('Human|Twi’lek|Mirialan|Zabrak|Togruta|Dathomirian Zabrak|Chiss|Pantoran|Nautolan|Rodian|Duros|Precursor construct');
+const stages=split('Interested|Candidate|Recruited|Initiate|Probationary|Full member|Veteran|Leadership|Suspended|Former member|Defector');
+const prefs=split('Dominant|Submissive|Switch|Brat|Brat tamer|Master/Mistress|Slave|Rigger|Rope bunny|Sadist|Masochist|Degrader|Degradee|Primal Hunter|Primal Prey|Owner|Pet|Exhibitionist|Voyeur|Experimentalist|Non-monogamist|Vanilla|Praise|Affection|Adult roleplay|Sensory preferences');
+const names={Female:split('Nyra|Veyra|Serena|Kaela|Valena|Elara|Mira|Sariya|Talia|Selene|Avara|Liora|Nessa|Rhea|Vessa|Kira|Zara|Ilyana|Maren|Asha|Tessara|Nima|Sela|Rinna|Vanya|Cerys|Dara|Evara|Fenna|Galia|Hessa|Isara|Jessa|Kessa|Lysa|Maela|Nerissa|Orla|Pyria|Quenna|Ravia|Sora|Thessa|Una|Vela|Wrenna|Xara|Ylena|Zevra|Amara|Briya|Calira|Delia|Elyra|Farah|Nalia|Oriana|Ravena|Savia|Teyla'),Male:split('Kael|Darian|Varek|Ronan|Cassian|Jarek|Talon|Daven|Aric|Bren|Cadan|Dax|Eron|Fenn|Garran|Halen|Iven|Joran|Kellan|Loran|Marek|Naren|Oren|Perrin|Quin|Rellan|Soren|Tavian|Ulan|Varen|Wylan|Xeran|Yoren|Zarek|Alden|Bastian|Corin|Draven|Elias|Faron|Galen|Hadrin|Ilan|Jovan|Korin|Lucan|Miran|Nolan|Orin|Pavel|Riven|Silas|Torin|Vossan|Zev|Kato|Rask|Teren|Dorian|Niko'),Neutral:split('Echo|Beacon|Fragment|Witness|Archive|Signal|Sentinel')};
+const surnames=split('Voss|Korr|Venn|Vael|Morrow|Solis|Dray|Renn|Kest|Arden|Bex|Cairn|Dorne|Eris|Fane|Gant|Hale|Istran|Jex|Kade|Lorne|Merr|Nox|Orrel|Pryce|Quell|Rusk|Saren|Tarn|Ulric|Vey|Wex|Xand|Yarrow|Zane|Aster|Bral|Cress|Drell|Eland|Frost|Grell|Hark|Iven|Jast|Krell|Lask|Morn|Neral|Oss|Pell|Rath|Sorn|Trell|Varn|Wren|Zell|Kavan|Rellis|Tovan');
+const structures=split('Strictly monogamous|Negotiable exclusivity|Mutually open|Polyamorous');
+function generate(seed,locks={},scene={}){
+ let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);const rand=k=>{let x=h;for(const c of k)x=Math.imul(x^c.charCodeAt(0),16777619);x^=x>>>16;x=Math.imul(x,0x7feb352d);x^=x>>>15;x=Math.imul(x,0x846ca68b);return ((x^x>>>16)>>>0)/4294967296};const num=(k,a,b)=>a+Math.floor(rand(k)*(b-a+1));const pick=(k,a)=>a[num(k,0,a.length-1)];const get=(k,a)=>{if(locks[k]!==undefined&&locks[k]!==''){if(!a.includes(locks[k]))throw Error('Incompatible '+k+' lock');return locks[k]}return pick(k,a)};const text=(k,s)=>pick(k,split(s));const eligible=Object.keys(catalog).filter(k=>(!locks.class||catalog[k].classes.includes(locks.class))&&(!locks.stage||k!=='NONE')&&(!locks.sex||k!=='PREC'&&!(k==='NIGH'&&locks.sex==='Male'))&&(!locks.species|| (k==='PREC')===(locks.species==='Precursor construct')&&(k!=='NIGH'||locks.species==='Dathomirian Zabrak')));if(!eligible.length)throw Error('No compatible faction');const faction=locks.faction?get('faction',eligible):eligible.includes('NONE')&&rand('independent')<.65?'NONE':pick('faction',eligible);const r=catalog[faction],non=faction==='PREC';const sex=get('sex',non?['Not applicable']:faction==='NIGH'?['Female']:['Female','Male']);const sp=get('species',non?['Precursor construct']:faction==='NIGH'?['Dathomirian Zabrak']:species.slice(0,-1));const cls=get('class',r.classes),wing=get('wing',r.wings),stage=faction==='NONE'?'Unaffiliated':get('stage',stages);const novice=stages.slice(0,5).includes(stage),former=['Former member','Defector','Suspended'].includes(stage);const age=non?null:locks.age??num('age',21,76);if(!non&&(!Number.isInteger(age)||age<21||age>120))throw Error('Adult age must be 21–120');const home=locks.homeland??(rand('local')<.65?pick('home',r.homes):pick('home',planets)),location=scene.location||locks.location||pick('location',planets);const name=locks.name||pick('first',names[non?'Neutral':sex])+' '+pick('surname',surnames);const force=['JEDI','SITH','NIGH'].includes(faction)||cls==='Independent Force Adept';const crp=locks.CRP??num('crp',r.min,r.max);if(!Number.isInteger(crp)||crp<r.min||crp>r.max)throw Error('Alignment conflicts with faction');const level=num('level',1,Math.max(1,Math.min(non?40:age-18,novice?7:40)));const attributes=Object.fromEntries(split('VIT|STR|AGI|SEN|FRC|STM|INT').map(k=>[k,k==='FRC'?force?num(k,12,28):num(k,0,5):num(k,7,19)+(/Engineer|Scholar|Research/.test(cls)&&k==='INT'?4:0)]));attributes.CRP=crp;
+ const traits=split('Playful|Assertive|Affectionate|Strategic|Independent|Mysterious|Adventurous|Sophisticated|Intellectual|Compassionate|Ambitious|Rebellious|Reserved|Disciplined|Charismatic|Competitive|Loyal|Resourceful|Romantic|Perceptive|Patient|Skeptical|Idealistic|Pragmatic|Meticulous|Impulsive|Stoic|Curious|Generous|Guarded|Witty|Diplomatic').sort((a,b)=>rand('trait'+a)-rand('trait'+b)).slice(0,3);const goal=text('goal','Build a business|Master a discipline|Protect family|Discover lost knowledge|Earn recognition|Pay off a debt|Find a missing friend|Secure a home|Explore distant worlds|Mentor a successor|Expose corruption|Retire peacefully');const reason=scene.reason||locks.reason||text('reason','Completing a professional assignment|Visiting a contact|Seeking employment|Purchasing supplies|Traveling between assignments|Attending a training session|Negotiating a contract|Delivering correspondence');const attire=non?'Construct chassis':faction==='JEDI'&&!former?'Jedi robes':faction==='NIGH'?'Dathomiri robes':text('attire','Professional clothing|Travel coat|Formal attire|Work coveralls|Casual clothing|Weatherproof jacket|Utility vest');const credits=num('credits',100,1000+level*900);const orientation=non?null:sex==='Female'?rand('orientation')<.87?'Heterosexual':rand('orientation')<.96?'Bisexual':'Lesbian':rand('orientation')<.99?'Heterosexual':rand('orientation')<.998?'Bisexual':'Gay';const structure=non?null:get('exclusive',structures);const primary=non?null:get('primary',prefs);const spectrum=non?[]:prefs.map(p=>({name:p,score:p===primary?num(p,85,100):Math.floor(Math.pow(rand(p),1.8)*85)})).sort((a,b)=>b.score-a.score);
+ const dossier={Identity:{name,sex,species:sp,age,homeland:home,residence:location,languages:'Galactic Basic; local language pending',citizenship:'Registry validation pending'},Faction:{affiliation:r.name,division:wing,stage,loyalty:text('loyalty','Strong|Developing|Questioning|Principled|Conflicted'),mentor:novice?'Mentor assignment required':'None active',publicAllegiance:former?'Former affiliation':r.name,secretAllegiance:'None established',clearance:novice||former?'Restricted':'Role-dependent',obligation:novice?'Complete initiation':r.goal},Progression:{class:cls,level,paths:r.paths,subclass:cls+' specialization',perk:text('perk','Quick Learner|Resilient|Keen Observer|Resourceful|Steady Focus|Adaptable|Precise|Field Veteran'),forceTraining:force?'Training history required':'None established',aptitude:text('apt','Perception|Engineering|Coordination|Social insight|Strategy|Medicine|Navigation|Memory'),mastery:novice?'Developing':text('mastery','Practiced|Advanced|Specialized')},Appearance:non?{form:'Precursor construct'}:{physique:sex==='Female'?text('build','Petite athletic|Full hourglass|Tall statuesque|Curvaceous athletic|Slender elegant|Soft full figure|Toned hourglass|Broad athletic|Compact sturdy|Long-limbed'):text('build','Broad muscular|Lean athletic|Tall athletic|Compact muscular|Average build|Heavyset|Wiry|Stocky|Long-limbed'),heightCm:num('height',sex==='Female'?150:163,sex==='Female'?190:205),face:text('face','Angular|Soft-featured|Refined|Rounded|Defined|Heart-shaped|Oval|Square|Prominent cheekbones'),eyes:text('eyes','Amber|Brown|Green|Blue|Gray|Hazel|Gold|Violet'),hair:['Twi’lek','Togruta','Nautolan'].includes(sp)?'Species-specific head anatomy':text('hair','Dark waves|Auburn curls|Short black hair|Blonde|Copper|Silver|Braided brown|Shaved|Dark straight|Salt and pepper'),complexion:text('skin','Fair|Warm|Olive|Deep|Medium|Copper-toned'),voice:text('voice','Measured and low|Warm and expressive|Clear and precise|Soft and composed|Raspy|Bright|Formal|Melodic'),movement:text('move','Graceful|Purposeful|Relaxed|Disciplined|Restless|Deliberate'),distinguishing:text('mark','Freckles|Small scar|Distinctive brows|Calloused hands|Unusual jewelry|No prominent marks'),presentation:attire},Psychology:{traits,ambition:goal,fear:text('fear','Failure|Loss of independence|Betrayal|Losing loved ones|Public disgrace|Isolation|Financial ruin|Being forgotten'),confidence:text('confidence','Low|Moderate|High|Very high'),publicDisposition:text('public','Composed|Warm|Direct|Reserved|Formal|Animated|Skeptical'),privateDisposition:text('private','Affectionate|Reflective|Playful|Intense|Quiet|Candid'),humor:text('humor','Dry|Witty|Playful|Subtle|Absurd|Deadpan'),vulnerability:text('vuln','Perfectionism|Overcommitment|Difficulty trusting|Fear of rejection|Impatience|Pride'),firstImpression:sex==='Male'?'Honor, discipline and loyalty in platonic male encounters':'Chemistry, appearance and reputation in compatible romantic encounters'},Relationships:non?null:{orientation,attraction:text('attraction','Confidence and competence|Honor and reliability|Intelligence and wit|Physical fitness|Charisma and independence|Kindness|Shared values|Creative talent'),openness:rand('open')<.4?'Approachable':rand('open')<.75?'Selective':rand('open')<.95?'Slow-building':'Reserved',initiative:text('initiative','Responsive|Confident|Assertive|Spontaneous|Cautious'),affection:text('affection','Physical closeness|Shared experiences|Verbal affection|Thoughtful gestures|Practical support'),exclusivity:structure,commitment:text('commit','Casual|Long-term|Undecided|Marriage-oriented'),sharedInterest:text('shared','Curious|Selective|Interested|Uninterested'),outsideAgreement:structure==='Strictly monogamous'?'Exclusive':'Requires mutual agreement',jealousy:text('jealous','Minimal|Low|Moderate|High'),attachment:text('attach','Independent|Affectionate|Deeply attached|Guarded'),compersion:text('compersion','Low|Moderate|High'),needs:text('needs','Companionship|Affection|Excitement|Independence|Security|Recognition'),currentRelationship:'Not established'},'Private preferences':non?null:{signatureStyle:text('signature','Queenly|Devoted|Playful|Passionate|Tender|Adventurous|Assertive|Receptive|Reciprocal|Sensual|Adaptable|Romantic|Reserved'),primary,secondary:spectrum[1].name,tertiary:spectrum[2].name,discretion:text('discretion','Highly private|Discreet|Selectively open'),boundaries:'Mutual willingness and negotiated limits',history:'Initial generated profile',spectrum},Economy:{occupation:cls,employer:faction==='NONE'||former?'Independent':r.name,credits,incomeSource:'Professional assignments',property:'Registry validation pending',equipment:'See Inventory',financialAmbition:goal},Schedule:{rest:'00:00–07:00; 22:00–24:00',preparation:'07:00–09:00',work:'09:00–13:00',meal:'13:00–14:00',assignments:'14:00–18:00',personal:'18:00–22:00'},History:{childhood:'Raised on '+home,development:'Pursued '+cls+' training',affiliationHistory:former?'Previously affiliated with '+r.name:faction==='NONE'?'Independent career':'Entered '+r.name+' recruitment',location,reason,objective:goal,formativeEvent:text('event','Changed mentors|Survived a difficult journey|Completed a major project|Lost a business partner|Moved away from family|Earned a professional qualification'),validation:'Chronology and world records require validation'}};
+ // Inventory is compiled only after all profile sections.
+ const items=[];const add=(name,qty,origin,storage,owner)=>items.push({id:`npc-${h>>>0}-item-${items.length+1}`,name,qty,origin,storage,owner:owner||dossier.Identity.name,possessor:dossier.Identity.name,condition:num('condition'+items.length,65,100)});const choose=(key,pool,count,origin,storage,owner)=>split(pool).sort((a,b)=>rand(key+a)-rand(key+b)).slice(0,count).forEach(n=>add(n,1,origin,storage,owner));if(non){add('Integrated memory core',1,'Construct component','Equipped');add('Signal transceiver',1,'Construct component','Equipped')}else{add(attire,1,'Personal possession','Equipped');add('Comlink',1,'Personal purchase','Carried');add('Identification',1,'Civil registry','Carried');choose('personal','Personal journal|Family keepsake|Personal correspondence|Photograph|Music player|Pocket chronometer|Travel blanket|Reading tablet|Pendant|Sketchbook|Local guide|Repair pouch|Spare clothing|Water flask|Travel rations',num('personalcount',2,5),'Personal possession','Carried');const issue=faction==='NONE'||former?'Professional purchase':novice?'Training loan':'Professional issue',owner=faction==='NONE'||former?name:r.name;const role=/Engineer|Mechanic|Smith|Armorer|Technician|Artisan/.test(cls)?'Precision tool kit|Diagnostic scanner|Fusion cutter|Circuit tester|Calibration gauge|Insulated gloves|Spare regulator|Repair manual':/Merchant|Broker|Executive|Factor|Accountant|Auditor/.test(cls)?'Commercial datapad|Trade contracts|Merchandise samples|Credit terminal|Price ledger|Cargo manifest|Customs permits|Inventory scanner':/Medic|Healer|Physician|Herbalist/.test(cls)?'Medical scanner|Medical kit|Medpac|Sterile supplies|Diagnostic tablet|Splint kit|Herbal pouch|Emergency blanket':/Pilot|Transport|Captain|Courier/.test(cls)?'Navigation datapad|Flight headset|Flight documents|Route charts|Emergency beacon|Flight gloves|Cargo manifest|Repair kit':/Research|Archivist|Scholar|Archaeologist|Relic|Linguist|Conservator/.test(cls)?'Research scanner|Research notes|Sample container|Translation tablet|Archive access token|Field notebook|Survey probe|Preservation case':/Warrior|Vanguard|Hunter|Sniper|Enforcer|Assassin|Scout|Security|Military|Guardian/.test(cls)?'Protective vest|Field binoculars|Utility belt|Medpac|Rangefinder|Field pack|Emergency beacon|Protective gloves':'Professional datapad|Assignment records|Utility pouch|Reference manual|Portable scanner|Work gloves|Field notebook|Travel case';choose('role',role,num('rolecount',3,5),issue,'Carried',owner);if(['JEDI','SITH'].includes(faction)&&!former)add(novice?'Training lightsaber':'Lightsaber',1,novice?'Mentor loan':'Personal construction','Equipped',novice?r.name:name);if(faction==='MAND'&&!former)add(novice?'Training armor':'Clan armor',1,novice?'Clan loan':'Clan issue','Equipped',r.name);if(faction==='NIGH'&&!former)choose('ritual','Ritual components|Ceremonial pendant|Herbal medicine pouch|Ritual journal|Clan token',3,'Clan supplies','Carried',r.name);if(faction==='RUNR'&&!former)choose('gate','Gate mapping device|Emergency beacon|Environmental scanner|Salvage container|Expedition journal',3,'Guild issue','Carried',r.name);if(faction!=='NONE'&&!former)add('Faction credentials',1,novice?'Temporary authorization':'Membership record','Carried',r.name);if(/Travel|Purchasing|Delivering/.test(reason))add('Travel bag',1,'Personal purchase','Carried');if(credits>4000)choose('stored','Spare clothing|Personal archive|Household tools|Emergency supplies|Professional reference library|Spare equipment',2,'Personal purchase','Stored');}dossier.Inventory=items;return {id:'npc-'+(h>>>0).toString(16),seed:String(seed),name,faction,attributes,dossier};}
+if(typeof module!=='undefined')module.exports={catalog,generate,planets,species,stages,prefs,structures,names,surnames};
+
+let current,serial=Date.now();const $=id=>document.getElementById(id);const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};const fields={};function field(parent,key,label,options,type='text'){const l=el('label',label),e=el(options?'select':'input');if(options){for(const [v,t] of [['','Automatic'],...options.map(x=>Array.isArray(x)?x:[x,x])]){const o=el('option',t);o.value=v;e.append(o)}}else{e.type=type;e.placeholder='Automatic'}l.append(e);$(parent).append(l);fields[key]=e;return e}field('locks','sex','Gender',['Female','Male']);field('locks','faction','Faction',Object.values(catalog).map(x=>[x.id,x.name]));field('locks','class','Class',[...new Set(Object.values(catalog).flatMap(x=>x.classes))].sort());field('locks','stage','Membership stage',stages);field('locks','knownContacts','Known contacts',null,'number');fields.knownContacts.min=0;fields.knownContacts.max=80;fields.knownContacts.placeholder='Automatic by age';field('advanced','name','Name');field('advanced','age','Age',null,'number');field('advanced','species','Species',species);field('advanced','homeland','Homeland',planets);field('advanced','location','Scene location',planets);field('advanced','reason','Reason for presence');field('advanced','exclusive','Exclusivity',structures);field('advanced','primary','Primary private preference',prefs);field('advanced','CRP','Alignment (CRP)',null,'number');function updateClasses(){const f=fields.faction.value,old=fields.class.value,cs=f?catalog[f].classes:[...new Set(Object.values(catalog).flatMap(x=>x.classes))].sort();fields.class.replaceChildren();for(const v of ['',...cs]){const o=el('option',v||'Automatic');o.value=v;fields.class.append(o)}if(cs.includes(old))fields.class.value=old}fields.faction.onchange=updateClasses;function roll(){try{const locks=Object.fromEntries(Object.entries(fields).filter(([k,e])=>e.value!=='').map(([k,e])=>[k,['age','CRP','knownContacts'].includes(k)?Number(e.value):e.value]));current=generate(++serial,locks);
+const plan=network(current,locks.knownContacts)
+const inventory=current.dossier.Inventory
+delete current.dossier.Inventory
+current.dossier['Known contacts']=plan
+current.dossier.Inventory=inventory
+$('error').textContent='';$('name').textContent=current.name;const d=current.dossier;$('subtitle').textContent=`Level ${d.Progression.level} · ${d.Progression.class} · ${d.Faction.affiliation} · ${d.Identity.residence}`;const webButton=el('button',d['Known contacts'].target+' known contacts · View network')
+webButton.onclick=()=>{$('tab').value='Known contacts';render();$('tab').scrollIntoView({block:'center'})}
+$('subtitle').append(webButton);$('stats').replaceChildren();for(const [k,v] of Object.entries(current.attributes)){const s=el('div');s.className='stat';s.append(el('small',k),el('strong',v));$('stats').append(s)}const old=$('tab').value;$('tab').replaceChildren();for(const k of Object.keys(d)){const o=el('option',k);$('tab').append(o)}$('tab').value=old||'Identity';render()}catch(e){current=null;$('error').textContent=e.message;$('name').textContent='No valid profile';$('subtitle').textContent='';$('stats').replaceChildren();$('content').replaceChildren()}}function render(){if(!current)return;const c=$('content'),d=current.dossier[$('tab').value];c.replaceChildren();if($('tab').value==='Known contacts'){contactPanel(c,d);return}if(!d){c.append(el('p','Not applicable to this entity.'));return}if(Array.isArray(d)){const f=el('select');for(const v of ['All','Equipped','Carried','Stored'])f.append(el('option',v));c.append(el('p',`${d.length} inventory entries · ${current.dossier.Economy.credits.toLocaleString()} Cr available`),f);const list=el('div');c.append(list);function show(){list.replaceChildren();for(const i of d.filter(i=>f.value==='All'||i.storage===f.value)){const x=el('div');x.className='item';x.append(el('strong',i.name+' ×'+i.qty),el('small',i.storage+' · '+i.origin+' · Owner: '+i.owner),el('small','Condition: '+i.condition+'%'));list.append(x)}}f.onchange=show;show();return}for(const [k,v] of Object.entries(d)){if(k==='spectrum'){for(const s of v){const x=el('div');x.className='item';x.append(el('span',s.name+' · '+s.score+'%'));const bar=el('progress');bar.max=100;bar.value=s.score;x.append(bar);c.append(x)}continue}const x=el('div');x.className='line';x.append(el('span',k.replace(/([A-Z])/g,' $1')),el('span',Array.isArray(v)?v.join(', '):String(v??'Not applicable')));c.append(x)}}$('tab').onchange=render;$('roll').onclick=roll;$('reset').onclick=()=>{Object.values(fields).forEach(e=>e.value='');updateClasses();roll()};$('export').onclick=()=>{if(!current)return;const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=current.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};roll();</script></html>

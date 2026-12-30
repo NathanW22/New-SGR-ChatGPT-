@@ -1,0 +1,37 @@
+{
+  "inputs": [],
+  "output": {
+    "path": "output/9.png",
+    "sha256": "8db93552cdb596fd003a47a339e8da30d6606ae6af2b96ca9489c8748856dba8",
+    "size": 131825
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/network-tiles.cjs",
+    "sha256": "e015152cc0c2dba7049e3a96af9b6b8e4d0e1e5072bca88f35bafe5c01e8cdc6",
+    "size": 843
+  },
+  "spec": {
+    "kind": "portrait",
+    "method": "Display the assigned panel of the original twenty-person study in a separate image window.",
+    "name": "contact-thumbnail",
+    "provenance": "source",
+    "roles": {
+      "identity": "Last observed presentation for profile tile 9"
+    },
+    "settings": {
+      "paths": [],
+      "reference_sha256": "60d442adb2f603ab00d64d714e3d6e144b8548ccc560b86a1bddbe8bb96ae4f0",
+      "release": "1.5.2",
+      "tile": 9
+    },
+    "tool": "Playwright Chromium",
+    "uses": [
+      {
+        "how": "Use the face, light and wardrobe in panel 5 counting from zero.",
+        "role": "identity",
+        "skill": "contact-network@f1a611780e00749d3e48a964249c04916fcda9690824bc6b6aec2d4ace619dfc"
+      }
+    ]
+  }
+}

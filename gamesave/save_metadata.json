@@ -1,0 +1,33 @@
+{
+  "custom_records": "character, inventory, npcs, missions, intelligence, history are conversational extensions, not verified native runtime schemas",
+  "format": "SGR folder campaign",
+  "menu_policy": "Read-only menus do not advance time; commit saves after gameplay actions; retain backups.",
+  "network_branch": {
+    "added": [
+      "circle-sera-dain",
+      "circle-orris-kel",
+      "circle-nima-voss",
+      "circle-halen-drex",
+      "circle-tal-renna",
+      "circle-varo-pell",
+      "circle-ilen-marr",
+      "circle-corren-vale",
+      "circle-pava-tir",
+      "circle-daro-ess",
+      "circle-kesa-rinn",
+      "circle-jorad-fenn",
+      "circle-siva-thale",
+      "circle-bex-dallo",
+      "circle-neris-korr",
+      "circle-tovan-jett",
+      "circle-anja-brell",
+      "circle-lio-sen",
+      "circle-mira-quell",
+      "circle-den-orro"
+    ],
+    "note": "Optional SGR 1.5.2 history expansion. Added contacts are new fiction. No prior orders, debts, intel or favors awarded.",
+    "origin": "36284ffde0d7cf64d9bab841647c2777fa1ef987c057f62283b27b978b055be0"
+  },
+  "origin": "Reconstructed from conversational gameplay, not native runtime export",
+  "turn_note": "Turn 5 is a provisional migration counter; original engine turn unavailable. History includes pre-checkpoint events."
+}

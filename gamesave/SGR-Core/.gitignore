@@ -1,0 +1,16 @@
+.dart_tool/
+build/
+.flutter-plugins*
+.env*
+*.sqlite*
+*.db
+*.jks
+key.properties
+secrets/
+saves/
+__pycache__/
+*.pyc
+*.before-SGR-*/
+.sgr-stage-*/
+*.local
+android/local.properties

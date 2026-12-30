@@ -1,0 +1,57 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/portrait-direction.png",
+      "sha256": "db28bb93ffd2c1b76864fc422330208e75fe2ceb0965385afc67801d8a90cbb1",
+      "size": 2526192
+    }
+  ],
+  "output": {
+    "path": "output/night-freight.png",
+    "sha256": "ea4526024d30f34f36eaf1749e9c87acfb7f7757d2a03d873b80cb62b8eda13c",
+    "size": 2523451
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/night-freight.js",
+    "sha256": "49f09027ba7b555e9d8d5d5ababed52dca1411a2b2b6b7427a50c40ff3222bf3",
+    "size": 2287
+  },
+  "spec": {
+    "kind": "painting",
+    "method": "Apply the painted style to a wide narrative scene. Use the supplied art for technique alone. The pilot design is a concept.",
+    "name": "night-freight",
+    "provenance": "source",
+    "roles": {
+      "layout": "A low diagonal view with a listening figure at left and an oversized crate at right.",
+      "lighting": "One warm cage lamp against cold falling ribbons of light.",
+      "palette": "Petroleum blue shadows, amber practical light and vermilion seal.",
+      "prop": "Riveted rectangular freight crate with scuffed dark seams and red seal."
+    },
+    "settings": {
+      "model_version": null,
+      "prompt": "Create an original wide 3:2 cinematic establishing painting for the Night Freight chapter of a dark science fantasy roleplaying game. Use the uploaded portrait sheet solely for brushwork, lit fabric, copper highlights and glowing atmosphere. One uninterrupted widescreen shot, not panels. No text, no UI, no logos. None of the three people from the sheet appear here.\n\nThe freight lift has stopped one deck below customs. Both torn ends of the upper braided steel lift cable hang apart, their brightly lit, frayed silver wires clearly visible through an open patch of industrial mesh high against the blue night. The lift car is inexplicably still rising. Beyond the cage, vertical ribbons of turquoise spaceport light fall away into the depths. A huge, battered rectangular freight crate with a vivid vermilion numbered-style seal but no lettering dominates the right foreground. Make its worn metal seams, small dark ventilation slots, waxy orange-red seal and edges catch a warm work light. Whatever is inside remains unseen. The crate has just knocked three times.\n\nOn the left, a completely original 32-year-old adult freight pilot in a worn, fully closed russet flight jacket, practical trousers and work boots crouches in profile, holding a palm a finger's width from the crate as she listens for another knock. Slight low angle, strong diagonal leading lines, believable scale. Short dark coiled hair, warm medium brown skin, tense attentive expression. Read her face in a narrow triangle of amber light. Keep her clear of the severed cable silhouette. No magic, weapons, armor, monsters or reveals.\n\nDetailed digital oil painting for a prestige RPG with sharp facial focus, moody chiaroscuro, believable skin texture, bold art-directed silhouettes, luminous rim light. Deep petroleum blues, a single orange practical lamp, atmospheric steam, rich darks and cool colored perspective. Let the quiet gesture carry the suspense.",
+      "replay": "Replace the original local image path with inputs/000/portrait-direction.png.",
+      "seed": null,
+      "transparent_background": false
+    },
+    "tool": "image_gen__imagegen",
+    "uses": [
+      {
+        "how": "Transfer brushwork, edge light and textile detail without copying faces or a panel layout.",
+        "role": "style",
+        "skill": "portrait-study@03f4cf6ff7e3c03f484a3d21d783c151d346df3d0ffdc6bc6fc553c5caa70364"
+      },
+      {
+        "how": "Keep the torn cable visible through mesh above the freight lift.",
+        "role": "setting",
+        "skill": "freight-opening@f5025e1fd9ab42a4d25a3c5bf0be90ee1217623abc6cc8873eec648c406b7d58"
+      },
+      {
+        "how": "Show the pilot listening at the sealed crate after three knocks. Preserve the mystery.",
+        "role": "story",
+        "skill": "freight-opening@f5025e1fd9ab42a4d25a3c5bf0be90ee1217623abc6cc8873eec648c406b7d58"
+      }
+    ]
+  }
+}

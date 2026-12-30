@@ -1,0 +1,4 @@
+analyzer:
+  exclude:
+    # Immutable inputs are stored in capture order, outside their build tree.
+    - assets/workshop/**

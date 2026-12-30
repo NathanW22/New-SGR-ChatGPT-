@@ -1,0 +1,101 @@
+# Star Gate Runner · 1.5.4
+
+**Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.5.4
+
+- Contacts now includes the same public roster, sources, suspected roles, observed appearance, order deadlines, linked history and known connections in both exports. Use the four-tab view to review a relay request. Only a confirmed in-game attempt spends a turn.
+- The update stages a copy, restores missing sheet fields from recorded facts, initializes missing appearance records and starts an absent world ledger at the saved minute. The installation receipt lists outstanding profile work. Read [Campaign rebuilds](docs/rebuild.md).
+- The [NPC compiler](docs/SGR-NPC-Compiler.html) offers 24 named factions and Unaffiliated. Select Merchants' Guild, The Exiled, Shadow Brokers, Wayfarers' Exchange or Maul's Shadow Collective, or lock one of their unique classes. Existing automatic rolls and the 19 Dispatch doctrines retain their prior pools.
+- Four additional characters bring the seed roster to 134. Sera Voss, Zara Ven, Darth Vethis and General Grievous are candidates for era-appropriate scenes. Their inclusion makes no claim about whom the player has met.
+
+### Repository layout
+
+The root holds the game source. In the full project checkout, `gamesave/` holds the rebuilt checkpoint with its matching core, `exports/` holds the standalone Contacts snapshot, and `reference/` holds the DeepSeek comparison material. The portable engine ZIP excludes these campaign and reference directories. Treat the saved world as the source of truth. Regenerate the snapshot after gameplay changes.
+
+## Next milestone
+
+1.6.0 will focus on witness-specific memory, promises, report delivery and changes of agenda. Preserve the distinction between a relay attempt and a confirmed receipt. Future milestones will connect choices to those memories, unify progression and consequences, then integrate the full campaign loop for 2.0.0.
+
+## New in 1.5.2
+
+[Contacts](docs/contacts.md) adds searchable overviews, known connections and one-turn comm relay attempts in linked campaigns. [Master NPC Compiler](docs/SGR-NPC-Compiler.html) adds one age-scaled Known contacts field with backstory-driven networks. The optional expanded campaign ships separately. Updating the engine leaves existing history intact.
+
+## New in 1.5.1
+
+* [Story Forge](docs/SGR-Story-Forge.html) links location, character motivation, mission, clues, time pressure, decisions and consequences. [The host guide](docs/story-forge.md) covers snapshot-aware generation and the NPC handoff.
+* [Asset Workshop](docs/workshop.md) preserves exact sources, annotated copies, revision history, recipe inputs and contribution stamps. [Combine several skills](examples/workshop.json) or inspect the [Night Freight concept](assets/concept/night-freight.png) and its records under assets/workshop/night-freight.
+* [Update game](UPDATE-GAME.md) upgrades 1.5.0 in place with a backup. Player UI and campaign time are unchanged. Keep the core and private asset archive separate.
+
+## New in 1.5.0
+
+* [Portrait Studio](docs/SGR-Portrait-Studio.html) runs offline after extraction. Lock three visual sources out of 88, reroll the rest and export the NPC, original image, source call and prompt. A separate image tool renders new art.
+* [Portrait production](docs/portrait-production.md) keeps the original art recipe and creates a single-subject request from the last observed appearance. The game uses the same wardrobe in the NPC sheet and equipped inventory.
+* [Living world](docs/living-world.md) resolves funded NPC work, trust, operations, rumors and Gate pressure during folder campaigns. Preview a turn before committing it. Night Freight now starts with two timed developments.
+* [Installation](UPDATE-GAME.md) preserves the existing campaign. This release contains source, offline tools and the updater. It contains no personal save or compiled mobile app.
+
+## Continue a folder campaign
+
+SGR 1.4.0 introduced shared narrative saves for Flutter Play and file-enabled chat hosts. The [handoff guide](docs/campaign-persistence.md) covers startup, read-only menus, turn commits, exporting and recovery. This release does not change the SQLite sandbox or the offline Dispatch timeline.
+
+Try **Night Freight** in a fresh folder. A freight car keeps rising with a severed cable, and someone inside a sealed crate has just knocked three times.
+
+```sh
+python3 tools/demo_campaign.py /new/path/gamesave
+flutter pub get
+flutter run --dart-define=SGR_CAMPAIGN_DIR=/new/path/gamesave
+```
+
+Use AI Linking & Configuration, then Play / Continue. The folder route handles narrative decisions at the current location. Continue mechanical encounters and travel in the campaign host. For an existing save, skip the demo command and point Play at its own directory. No release contains a personal campaign.
+
+## Shared generators and NPC continuity
+
+Read the [AI generator guide](docs/SGR-AI-Generator-Guide.md) before narrating or modifying a saved character. Reuse an existing ID, preserve established facts, fill missing fields, check the current story and apply only approved updates to the original sheet.
+
+* **Offline Dispatch** works immediately in the included HTML. Land on Dathomir, cycle Enemy type to Force-altered entity, approach the Gate, enter and select Inspect the enemy formation. Use a counter or exploit the formation. After the guardian falls, recover the material once before choosing the expedition outcome. Reports list salvage. The browser and Flutter Dispatch replay their own local command histories. Keep the same build for reproducible replay.
+* **Flutter AI Play** uses the same Dart NPC and Gate compilers, with SQLite persistence and on-demand narrator requests. Open a Gate panel to enter and choose duel, engineering or Force. Failures reveal patterns, adding 8 to the next attempt in that phase. Force costs 10 per attempt. The next narrative turn receives the committed result. The room checks are an abstract resolution model. Individual turns, unrestricted travel, full economies and synchronization between modes remain outside this release.
+* **Character creation** preserves custom attributes, paths, backstory and perks. Descriptive gaps can use the NPC compiler for ages 21–120. It awards no inventory, credits or powers. Canon roster records remain authored. Unpromoted local Dispatch contacts retain the separate civic simulation.
+* **Compatibility** combines the 0.5.4 character and action work with a native Dart port of the 0.5.3 expanded NPC compiler. The engine supports 26 authored Gate sites, 7 entity types, 10 classifications and E through EX. EX is an explicit generator option. Dispatch keeps its original E through S rank cycle. Chronos tracks attempts, Nexus records links and Nemesis records a target. Other classification effects appear in encounter data and tactics. The 35-section dossier is available from the local tool.
+* **Saves** use SQLite schema 3. On launch the game creates the generated tables if absent and retains existing generated NPC rows. Back up any older production save before an upgrade. The bundled preview and examples contain no campaign database or API keys.
+
+## Browser demo
+
+Gate Dispatch is a playable, local text RPG prototype. Open **SGR-Gate-Dispatch.html** in a browser for an immediate run. It works offline and needs no account. If the file viewer only displays a preview, download the HTML and open it in a browser with JavaScript enabled. Browser storage availability depends on the browser and file origin. Moving the file can leave an existing save behind. Start fresh clears the demo in that browser.
+
+## Try a connected story
+
+1. Land on Tatooine. Visit the Dune Sea relay, cover the missing delivery, then offer the mechanic a place on your crew. You can instead leave them at the post, rest, and inspect the ledger. A witness to diverted funds can become a recurring character independently.
+2. Study at the local school. Approach a stable E gate. Inspect the crews’ equipment before accepting an offer. Spend focus on dangerous terrain. The guardian has a second phase. Choose whether to honor the contract at extraction.
+3. Read Reports & crew. Carry a signed report to the supplier or book passage to Nar Shaddaa to check the news there. Witnesses, confidence and travel time matter.
+4. To test a different Order 66 outcome, clear a gate, travel to Felucia, open Timeline lab and advance to Day 94. Return to port and divert the patrol. Advance to the signal and inspect Aayla’s record. Compare with a fresh run without the diversion. Time skips are permanent for that demo.
+
+## Flutter
+
+Windows and Android host projects are included. Use Flutter stable with the platform toolchain. From the extracted root run the following commands.
+
+```
+flutter pub get
+flutter test
+flutter run -d windows
+```
+
+For Android select a device from `flutter devices` and replace windows with its ID. Use `flutter build apk --debug` for a test package. Configure your own release signing and application ID before distribution. For Linux-hosted Flutter tests install libsqlite3-dev. Regenerate the HTML using `python3 tools/preview/build.py` with Dart on PATH. For the market baseline run `dart tools/soak.dart`.
+
+Gate dispatch on the Flutter menu stores its own command history in SQLite. The HTML and Flutter saves do not sync. An explicitly linked narrator can decide whether a known local helper merits a continuing role. The screen identifies the contact and district context sent. The offline path needs no provider. Play / Continue uses the seven-step creator and AI narration. It receives civic and schedule guidance but has its own clock and does not consume Gate Dispatch events. Its provider receives character, setting and scene data. Do not submit private information to an untrusted endpoint.
+
+## Scope
+
+Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, test scenarios and open work. The earlier design and milestone notes are historical. No APK, executable, API credentials or personal campaign saves are included.
+
+## Historical notes for 0.5.1
+See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
+
+## SGR 1.5.4 release verification
+
+Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
+
+## UI Edit Mode
+See [UI Edit Mode](docs/ui-edit-mode.md). Folder configuration and narrator protocol; native rendering pending.
+
+### 1.5.3 Seamless Contacts
+Offline read-only contact viewer: `python tools/seamless_contacts.py --save /path/gamesave --html /path/contacts.html`. It embeds matching archived portraits and supports local expansion, search and four tabs. Native Flutter and the existing communication workflow are unchanged. Test with `SGR_TEST_SAVE=/path/gamesave python tools/test_seamless_contacts.py` (Playwright and Chromium required).

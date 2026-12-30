@@ -1,0 +1,37 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/arc_roster.json",
+      "sha256": "79022d1b5a043122dc20101e9843df55a8ebf3fcec3bbb8b9a96b27575141381",
+      "size": 1406
+    }
+  ],
+  "output": {
+    "path": "output/seed.json",
+    "sha256": "7d9d6e1d7579ea324d000b57373fa80eac6add036bd020607aafc0a56650f6fd",
+    "size": 52321
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/import_seed.py",
+    "sha256": "9ec108cfd402c40088a3e01b9dfc879292ac3db704a2a074e841f7351702297e",
+    "size": 978
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Append four compatible story profiles after the supplied CSV roster and retain original order.",
+    "name": "arc-roster-154",
+    "provenance": "source",
+    "roles": {
+      "data": "Stable NPC seed library."
+    },
+    "settings": {
+      "paths": [
+        "tools/arc_roster.json"
+      ],
+      "release": "1.5.4"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}
