@@ -1446,6 +1446,226 @@ def check(root):
                               f'wing staff {member} is not a seed '
                               f'NPC')
 
+
+    # --- Batch C1 state engine fixture (presence-aware) ------------------
+    # Spec/fixture contract for disposition, missions/warrants/debts,
+    # conditions, folder cards, dressing, prose lint, social vocab and
+    # the host manifest (docs/state-engine.md). Hard rule: engine owns
+    # every formula; goldens are recomputed here so a drifted table
+    # fails instead of teaching the AI to calculate.
+    state_src = _read(root, 'test/fixtures/state_engine.json')
+    if not state_src:
+        rep.skipped.append('state engine fixture')
+    else:
+        state, dupes = _json_no_dupes(state_src)
+        for key in dupes:
+            rep.error('state.json', key, f'duplicate key {key} in state fixture')
+        if 'never calculates' not in state.get('meta', {}).get('hard_rule', ''):
+            rep.error('state.hard_rule', 'meta',
+                      'state fixture lost the engine-calculates hard rule')
+        disp = state.get('disposition', {})
+        rows = {r['code']: r for r in disp.get('event_deltas', [])}
+        if len(rows) != len(disp.get('event_deltas', [])):
+            rep.error('state.disposition', 'codes', 'duplicate disposition event code')
+        # Existing social_life EFFECTS must not drift.
+        life_src = _read(root, 'tools/social_life.py')
+        effects = _py_literal(life_src, 'EFFECTS') if life_src else None
+        if effects:
+            for code, deltas in effects.items():
+                row = rows.get(code)
+                if not row or not row.get('existing') or row['deltas'] != deltas:
+                    rep.error('state.disposition', code,
+                              f'existing EFFECTS row {code} drifted from social_life.py')
+        metrics = set(disp.get('metrics', []))
+        for code, row in rows.items():
+            if not set(row['deltas']) <= metrics:
+                rep.error('state.disposition', code,
+                          f'{code} deltas name unknown metrics')
+            if any(abs(v) > 15 for v in row['deltas'].values()):
+                rep.error('state.disposition', code, f'{code} delta out of band')
+            if not -3 <= row.get('reliability', 0) <= 3:
+                rep.error('state.disposition', code, f'{code} reliability out of band')
+            if 'attraction' in row['deltas'] and not row.get('existing'):
+                rep.error('state.disposition', code,
+                          f'{code} adds an attraction delta outside the guarded set')
+        bands = disp.get('bands', [])
+        if bands:
+            covered = [v for b in bands for v in range(b['min'], b['max'] + 1)]
+            if covered != list(range(101)):
+                rep.error('state.disposition', 'bands',
+                          'disposition bands do not tile 0..100 exactly')
+        gold = disp.get('golden', {})
+        after = dict(gold.get('base', {}))
+        for code in gold.get('codes', []):
+            for k, v in rows.get(code, {}).get('deltas', {}).items():
+                after[k] = max(0, min(100, after.get(k, 50) + v))
+        if after != gold.get('after'):
+            rep.error('state.disposition', 'golden',
+                      f'disposition golden recomputes to {after}')
+        # Missions / warrants / debts / classification formulas.
+        missions = state.get('missions', {})
+        stages = set(missions.get('stages', []))
+        for tr in missions.get('transitions', []):
+            if tr['from'] not in stages or tr['to'] not in stages:
+                rep.error('state.missions', tr.get('from', '?'),
+                          'mission transition names an unknown stage')
+        mg = missions.get('golden', {})
+        kind_days = missions.get('deadline_days', {}).get(mg.get('kind'))
+        if kind_days is None or mg.get('deadline_minute') != \
+                mg.get('accepted_minute', 0) + kind_days * 1440 or \
+                mg.get('minutes_until_deadline') != \
+                mg.get('deadline_minute', 0) - mg.get('now_minute', 0):
+            rep.error('state.missions', 'golden', 'mission deadline golden drifted')
+        bounty = state.get('warrants', {}).get('bounty', {})
+        wg = state.get('warrants', {}).get('golden', {})
+        raw = bounty.get('base', {}).get(wg.get('class'), 0) + \
+            bounty.get('per_score_point', 0) * wg.get('score_total', 0)
+        if wg.get('taken_alive'):
+            raw *= 1 + bounty.get('alive_bonus_fraction', 0)
+        raw *= 1 - min(bounty.get('injury_deduction_cap_fraction', 0),
+                       wg.get('injury_points', 0) *
+                       bounty.get('injury_deduction_per_point', 0))
+        if round(raw) != wg.get('bounty_credits'):
+            rep.error('state.warrants', 'golden',
+                      f'warrant bounty golden recomputes to {round(raw)}')
+        terms = state.get('debts', {}).get('terms', {}).get('creditor_kinds', {})
+        dg = state.get('debts', {}).get('golden', {})
+        term = terms.get(dg.get('creditor_kind'), {})
+        interest = min(term.get('cap_fraction', 0) * dg.get('principal', 0),
+                       dg.get('principal', 0) * term.get('rate_per_period', 0) *
+                       (dg.get('elapsed_days', 0) // max(1, term.get('period_days', 1))))
+        if round(dg.get('principal', 0) + interest) != dg.get('balance_credits'):
+            rep.error('state.debts', 'golden', 'debt balance golden drifted')
+        aegis_src = _read(root, 'test/fixtures/aegis_accord.json')
+        review_days = {}
+        if aegis_src:
+            for row in json.loads(aegis_src).get('classification', []):
+                review_days[row['class']] = row['review_days']
+        for case in state.get('classification', {}).get('goldens', []):
+            scores, total = case['scores'], sum(case['scores'].values())
+            cap, harm = scores['capability'], scores['harm']
+            if total >= 22 or case['escape_with_help'] or \
+                    (case['bleed_linked'] and cap >= 4):
+                cls = 'Aurek-Sealed'
+            elif total >= 17 or (cap == 5 and harm >= 4) or case['bleed_linked']:
+                cls = 'Aurek'
+            elif total >= 10 or cap == 4:
+                cls = 'Besh'
+            else:
+                cls = 'Cresh'
+            if total != case['total'] or cls != case['class'] or \
+                    (review_days and review_days.get(cls) != case['review_days']):
+                rep.error('state.classification', str(total),
+                          f'classification golden total={total} class={cls} drifted')
+        # Conditions join consumables fixture treatment names.
+        cons_src = _read(root, 'test/fixtures/consumables.json')
+        cons_names = ({c['name'] for c in json.loads(cons_src)['consumables']}
+                      if cons_src else set())
+        cond_rows = {r['code']: r for r in state.get('conditions', {}).get('rows', [])}
+        for code, row in cond_rows.items():
+            if row.get('treatment') and cons_names and \
+                    row['treatment'] not in cons_names:
+                rep.error('state.conditions', code,
+                          f"{code} treatment {row['treatment']} not in consumables")
+            if not (60 <= row.get('recovery_minutes', 0) <= 10080):
+                rep.error('state.conditions', code,
+                          f'{code} recovery_minutes out of band')
+        cg = state.get('conditions', {}).get('golden', {})
+        crow = cond_rows.get(cg.get('code'), {})
+        eff = crow.get('recovery_minutes', 0)
+        if cg.get('treated') and crow.get('treatment_factor'):
+            eff *= crow['treatment_factor']
+        if cg.get('rested'):
+            eff *= crow.get('rest_factor', 1)
+        if round(eff) != cg.get('effective_recovery_minutes'):
+            rep.error('state.conditions', 'golden', 'condition recovery golden drifted')
+        # Dressing coverage: every doctrine faction barked, every seed
+        # location dressed, hidden locations narrator-only.
+        dressing = state.get('dressing', {})
+        for code in sorted(doctrine):
+            if len(dressing.get('barks', {}).get(code, [])) < 3:
+                rep.error('state.dressing', code, f'{code} has fewer than 3 barks')
+        dressed = {r['loc_id']: r for r in dressing.get('location_dressing', [])}
+        for lid in loc_ids:
+            if lid not in dressed or len(dressed[lid]['lines']) < 2:
+                rep.error('state.dressing', lid, f'{lid} dressing missing/thin')
+        for lid in ('LOC027', 'LOC028', 'LOC032', 'LOC033'):
+            if lid in dressed and not dressed[lid].get('narrator_only'):
+                rep.error('state.dressing', lid, f'{lid} dressing must be narrator-only')
+        price_bands = dressing.get('price_bands', {})
+        pg = dressing.get('price_golden', {})
+        price = round(price_bands.get('goods', {}).get(pg.get('good'), 0) *
+                      price_bands.get('loc_multiplier', {}).get(pg.get('loc_kind'), 0) *
+                      price_bands.get('standing_factor', {}).get(pg.get('standing'), 0))
+        if price != pg.get('price_credits'):
+            rep.error('state.dressing', 'price_golden',
+                      f'price golden recomputes to {price}')
+        if len(dressing.get('minor_actors', [])) < 20:
+            rep.error('state.dressing', 'minor_actors', 'minor-actor pool too thin')
+        # Cards rule + goldens respect caps/secrecy.
+        cards = state.get('cards_folder', {})
+        cap = cards.get('caps', {}).get('faction_cards', 3)
+        for sel in cards.get('golden_selections', []):
+            picked = sel.get('selected', [])
+            if len([p for p in picked if not p.startswith('LOC')]) > cap:
+                rep.error('state.cards', sel.get('scene', '?'),
+                          'golden selection exceeds faction card cap')
+            if not picked or not picked[0].startswith('LOC'):
+                rep.error('state.cards', sel.get('scene', '?'),
+                          'golden selection lacks a location card')
+        # Prose lint lexicon lockstep with tools/prose_lint.py + corpus.
+        lint = state.get('prose_lint', {})
+        lint_src = _read(root, 'tools/prose_lint.py')
+        for rule in lint.get('rules', []):
+            if lint_src and f"'{rule['id']}'" not in lint_src:
+                rep.error('state.lint', rule['id'],
+                          f"lint rule {rule['id']} missing from prose_lint.py")
+        if len(lint.get('corpus', [])) < 20:
+            rep.error('state.lint', 'corpus', 'lint corpus too thin')
+        for case in lint.get('corpus', []):
+            if re.search(r'(?i)\bmagic\b|\bvader\b', case['prose']) and \
+                    not case['expect']:
+                rep.error('state.lint', 'corpus',
+                          'corpus pass case breaks canon locks')
+        # Social vocab joins existing goals; host manifest covers calls.
+        vocab = state.get('social_vocab', {})
+        if not {'PROTECT_PC', 'RETURN_FAVOR', 'DEMAND_ASSURANCE'} <= \
+                set(vocab.get('goals', [])):
+            rep.error('state.social_vocab', 'goals',
+                      'social goals lost existing GOALS values')
+        if len(state.get('host_manifest', [])) < 8:
+            rep.error('state.host_manifest', 'rows', 'host manifest too thin')
+        # Prompt guard: policy strings must not ask the AI to calculate;
+        # golden brief carries derived results, not raw inputs.
+        forbidden = state.get('prompt_guard', {}).get('forbidden_asks', [])
+        for rel in ('lib/core/narrative_context.dart',
+                    'lib/core/campaign_play.dart', 'lib/core/generation.dart'):
+            src = _read(root, rel).lower()
+            for ask in forbidden:
+                if ask.lower() in src:
+                    rep.error('state.prompt_guard', rel,
+                              f'{rel} asks the AI to {ask!r}')
+        brief = state.get('brief_derived', {}).get('golden_brief', {})
+        brief_text = json.dumps(brief)
+        for raw_input in ('score_total', 'rate_per_period', 'loc_multiplier',
+                          'recovery_minutes', 'deltas'):
+            if raw_input in brief_text:
+                rep.error('state.brief', raw_input,
+                          f'golden brief carries raw input {raw_input}')
+        if 'minutes_until_deadline' not in brief_text or \
+                'price_credits' not in brief_text:
+            rep.error('state.brief', 'golden',
+                      'golden brief missing derived totals')
+        # Canon locks over the whole fixture.
+        canon_src = state_src
+        for case in lint.get('corpus', []):
+            canon_src = canon_src.replace(case['prose'], '')
+        for rule in lint.get('rules', []):
+            if rule.get('pattern'):
+                canon_src = canon_src.replace(rule['pattern'], '')
+        if re.search(r'Aegis Concord', canon_src):
+            rep.error('state.canon', 'aegis', 'fixture uses the old Aegis name')
+
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
                      ('lib/core/sites.dart', sites_src),

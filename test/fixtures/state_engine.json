@@ -1,0 +1,2187 @@
+{
+ "meta": {
+  "table": "state_engine",
+  "status": "fixture",
+  "batch": "C1",
+  "roadmap": [
+   "1.12 SOCIAL",
+   "1.13 INTEL"
+  ],
+  "base": "main 99a83ada (1.12.1+29)",
+  "hard_rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The AI never calculates, derives or estimates a number. If a number is not in the brief or the engine results, narrate around it or request resolution — never invent it.",
+  "note": "Provisional until receiving code exists (docs/parallel-development.md). No engine code reads this file yet; ChatGPT wires the seams in docs/state-engine.md. Existing social_life EFFECTS rows are marked existing=true and must not drift."
+ },
+ "formula_inventory": [
+  {
+   "id": "disposition_deltas",
+   "ai_was": "estimating how much an interaction changed trust/respect/loyalty/attraction from prose memory",
+   "engine_owns": "event-code delta table + clamp 0..100 + repeat diminishing",
+   "ai_receives": "band word + one earned callback",
+   "table": "disposition.event_deltas",
+   "status": "spec+fixture"
+  },
+  {
+   "id": "reliability",
+   "ai_was": "judging promise-keeping weight",
+   "engine_owns": "reliability column clamped -5..5 (already in social.py)",
+   "ai_receives": "band",
+   "table": "disposition.event_deltas",
+   "status": "partially wired"
+  },
+  {
+   "id": "mission_deadline",
+   "ai_was": "inventing/remembering mission deadlines and time left",
+   "engine_owns": "deadline_days by kind + clock; minutes_until_deadline derived",
+   "ai_receives": "stage + minutes_until_deadline + objective checklist state",
+   "table": "missions",
+   "status": "spec+fixture"
+  },
+  {
+   "id": "mission_fee",
+   "ai_was": "setting contract fees/risk",
+   "engine_owns": "Batch B contract table stamps fee at acceptance",
+   "ai_receives": "stamped fee",
+   "table": "engine_inputs.json (Batch B)",
+   "status": "cross-ref, not duplicated"
+  },
+  {
+   "id": "warrant_bounty",
+   "ai_was": "inventing bounty amounts and injury deductions",
+   "engine_owns": "bounty formula by custody class + score total + alive bonus - injury deduction",
+   "ai_receives": "stamped bounty_credits + warrant stage",
+   "table": "warrants.bounty",
+   "status": "spec+fixture"
+  },
+  {
+   "id": "debt_balance",
+   "ai_was": "tracking debts/interest in prose",
+   "engine_owns": "interest formula by creditor kind, capped, recomputed on clock",
+   "ai_receives": "balance_credits + days_to_due + default stage",
+   "table": "debts",
+   "status": "spec+fixture"
+  },
+  {
+   "id": "prison_classification",
+   "ai_was": "summing five evaluation scores and picking a custody class",
+   "engine_owns": "classification formula + overrides + review_days from aegis fixture",
+   "ai_receives": "class label + review date",
+   "table": "classification",
+   "status": "spec+fixture"
+  },
+  {
+   "id": "condition_recovery",
+   "ai_was": "deciding when vitality/Force/injuries recover",
+   "engine_owns": "recovery_minutes x treatment/rest factors, expiry on clock",
+   "ai_receives": "condition + effect token + remaining band",
+   "table": "conditions",
+   "status": "spec+fixture"
+  },
+  {
+   "id": "scene_prices",
+   "ai_was": "inventing market prices in dressing/commerce prose",
+   "engine_owns": "price formula base x loc x standing, stamped snapshot",
+   "ai_receives": "stamped price_credits per good",
+   "table": "dressing.price_bands",
+   "status": "spec+fixture"
+  },
+  {
+   "id": "faction_standing",
+   "ai_was": "deriving tier/threshold/discount from raw rep",
+   "engine_owns": "TIERS in tools/factions.py (already engine); brief must carry tier + points_to_next + discount_rate",
+   "ai_receives": "tier label + derived totals",
+   "table": "brief_derived",
+   "status": "wiring flag"
+  },
+  {
+   "id": "time_passage",
+   "ai_was": "estimating elapsed time/deadline proximity",
+   "engine_owns": "clock_state + Batch B action->minutes; brief carries minutes_until_*",
+   "ai_receives": "derived countdowns only",
+   "table": "brief_derived",
+   "status": "cross-ref Batch B"
+  },
+  {
+   "id": "social_derivation",
+   "ai_was": "listing witnesses, settling promises, picking goal reactions by judgment",
+   "engine_owns": "presence-derived witnesses, mission-linked promise settlement, goal_reaction column",
+   "ai_receives": "settled outcomes",
+   "table": "social_vocab.auto_derivation",
+   "status": "spec+fixture"
+  }
+ ],
+ "disposition": {
+  "metrics": [
+   "trust",
+   "respect",
+   "loyalty",
+   "rivalry",
+   "attraction"
+  ],
+  "scale": "0..100 each, engine-clamped; reliability separate -5..5",
+  "formula": "new = clamp(old + delta * repeat_factor, 0, 100); repeat_factor by same-code count in trailing 7 days: [1.0, 0.5, 0.25, 0.0]; engine rounds half-up; AI never sees delta arithmetic",
+  "bands": [
+   {
+    "min": 0,
+    "max": 9,
+    "band": "hostile",
+    "wording": "expects harm; every offer is read as a trap"
+   },
+   {
+    "min": 10,
+    "max": 24,
+    "band": "wary",
+    "wording": "keeps exits in view; proof before warmth"
+   },
+   {
+    "min": 25,
+    "max": 39,
+    "band": "cool",
+    "wording": "polite, brief, gives nothing unasked"
+   },
+   {
+    "min": 40,
+    "max": 59,
+    "band": "neutral",
+    "wording": "fair dealing, no benefit of the doubt yet"
+   },
+   {
+    "min": 60,
+    "max": 74,
+    "band": "warm",
+    "wording": "benefit of the doubt; small risks taken unasked"
+   },
+   {
+    "min": 75,
+    "max": 89,
+    "band": "trusted",
+    "wording": "shares real information; defends the runner to others"
+   },
+   {
+    "min": 90,
+    "max": 100,
+    "band": "devoted",
+    "wording": "acts first, asks later; loyalty survives bad news"
+   }
+  ],
+  "metric_band_words": {
+   "trust": [
+    "hostile",
+    "wary",
+    "cool",
+    "neutral",
+    "warm",
+    "trusted",
+    "devoted"
+   ],
+   "respect": [
+    "dismissed",
+    "discounted",
+    "noted",
+    "respected",
+    "esteemed",
+    "revered",
+    "legendary"
+   ],
+   "loyalty": [
+    "estranged",
+    "wavering",
+    "conditional",
+    "steady",
+    "bound",
+    "sworn",
+    "absolute"
+   ],
+   "rivalry": [
+    "none",
+    "noted",
+    "measuring",
+    "competing",
+    "feuding",
+    "vendetta",
+    "blood-debt"
+   ],
+   "attraction": [
+    "none",
+    "noticed",
+    "drawn",
+    "smitten",
+    "fixated",
+    "consumed",
+    "obsessed"
+   ]
+  },
+  "event_deltas": [
+   {
+    "code": "BACKED_UP",
+    "deltas": {
+     "trust": 4,
+     "loyalty": 3
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "CONFIDENCE_BROKEN",
+    "deltas": {
+     "trust": -8,
+     "loyalty": -4
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "FAIR_DEAL",
+    "deltas": {
+     "respect": 3,
+     "trust": 2
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "OUTMANEUVERED",
+    "deltas": {
+     "rivalry": 5,
+     "respect": 1
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "TRUCE",
+    "deltas": {
+     "rivalry": -6,
+     "trust": 1
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "SHOWED_INTEREST",
+    "deltas": {
+     "attraction": 3
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "LOST_INTEREST",
+    "deltas": {
+     "attraction": -4
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "SET_LIMIT",
+    "deltas": {},
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "LIFT_LIMIT",
+    "deltas": {},
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": true
+   },
+   {
+    "code": "PC_SAVED_ME",
+    "deltas": {
+     "trust": 8,
+     "loyalty": 6,
+     "respect": 4
+    },
+    "reliability": 2,
+    "goal_reaction": "PROTECT_PC",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "PC_REFUSED_HELP",
+    "deltas": {
+     "trust": -5,
+     "respect": -3
+    },
+    "reliability": -1,
+    "goal_reaction": "SEEK_ALTERNATIVE",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "PC_BETRAYED_ME",
+    "deltas": {
+     "trust": -12,
+     "loyalty": -8,
+     "respect": -4,
+     "rivalry": 6
+    },
+    "reliability": -3,
+    "goal_reaction": "VERIFY_CLAIMS",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "PROMISE_KEPT",
+    "deltas": {
+     "trust": 5,
+     "loyalty": 2,
+     "respect": 2
+    },
+    "reliability": 1,
+    "goal_reaction": "RETURN_FAVOR",
+    "witness": "pair",
+    "existing": false
+   },
+   {
+    "code": "PROMISE_BROKEN",
+    "deltas": {
+     "trust": -8,
+     "loyalty": -3,
+     "respect": -3
+    },
+    "reliability": -2,
+    "goal_reaction": "DEMAND_ASSURANCE",
+    "witness": "pair",
+    "existing": false
+   },
+   {
+    "code": "PROMISE_EXPIRED",
+    "deltas": {
+     "trust": -3,
+     "respect": -1
+    },
+    "reliability": -1,
+    "goal_reaction": "SEEK_ALTERNATIVE",
+    "witness": "pair",
+    "existing": false
+   },
+   {
+    "code": "PROMISE_VOIDED",
+    "deltas": {
+     "trust": 1
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": false
+   },
+   {
+    "code": "HEALED_ME",
+    "deltas": {
+     "trust": 5,
+     "loyalty": 3
+    },
+    "reliability": 1,
+    "goal_reaction": "RETURN_FAVOR",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "SHARED_DANGER",
+    "deltas": {
+     "trust": 4,
+     "loyalty": 4,
+     "respect": 3
+    },
+    "reliability": 1,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": false
+   },
+   {
+    "code": "ABANDONED_ME",
+    "deltas": {
+     "trust": -9,
+     "loyalty": -7,
+     "rivalry": 4
+    },
+    "reliability": -2,
+    "goal_reaction": "VERIFY_CLAIMS",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "SECRET_KEPT",
+    "deltas": {
+     "trust": 6,
+     "loyalty": 3
+    },
+    "reliability": 1,
+    "goal_reaction": null,
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "SECRET_SOLD",
+    "deltas": {
+     "trust": -10,
+     "loyalty": -5,
+     "rivalry": 5
+    },
+    "reliability": -2,
+    "goal_reaction": "VERIFY_CLAIMS",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "GIFT_GIVEN",
+    "deltas": {
+     "trust": 3,
+     "respect": 1
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "PAID_FAIRLY",
+    "deltas": {
+     "trust": 3,
+     "respect": 3
+    },
+    "reliability": 1,
+    "goal_reaction": null,
+    "witness": "pair",
+    "existing": false
+   },
+   {
+    "code": "CHEATED_ME",
+    "deltas": {
+     "trust": -7,
+     "respect": -4,
+     "rivalry": 4
+    },
+    "reliability": -2,
+    "goal_reaction": "DEMAND_ASSURANCE",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "INSULTED_ME",
+    "deltas": {
+     "respect": -4,
+     "rivalry": 3,
+     "trust": -2
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "witnesses",
+    "existing": false
+   },
+   {
+    "code": "THREATENED_ME",
+    "deltas": {
+     "trust": -6,
+     "rivalry": 5,
+     "respect": -2
+    },
+    "reliability": -1,
+    "goal_reaction": "SEEK_ALTERNATIVE",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "PUBLIC_PRAISE",
+    "deltas": {
+     "respect": 4,
+     "trust": 2
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "witnesses",
+    "existing": false
+   },
+   {
+    "code": "PUBLIC_SHAME",
+    "deltas": {
+     "respect": -6,
+     "rivalry": 6,
+     "trust": -3
+    },
+    "reliability": 0,
+    "goal_reaction": "VERIFY_CLAIMS",
+    "witness": "witnesses",
+    "existing": false
+   },
+   {
+    "code": "TAUGHT_ME",
+    "deltas": {
+     "respect": 4,
+     "trust": 3,
+     "loyalty": 2
+    },
+    "reliability": 0,
+    "goal_reaction": null,
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "LIED_TO_ME",
+    "deltas": {
+     "trust": -6,
+     "respect": -3
+    },
+    "reliability": -1,
+    "goal_reaction": "VERIFY_CLAIMS",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "WARNED_ME",
+    "deltas": {
+     "trust": 5,
+     "loyalty": 2
+    },
+    "reliability": 1,
+    "goal_reaction": "RETURN_FAVOR",
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "STOOD_ASIDE",
+    "deltas": {
+     "trust": -4,
+     "loyalty": -3
+    },
+    "reliability": -1,
+    "goal_reaction": null,
+    "witness": "subject",
+    "existing": false
+   },
+   {
+    "code": "DEBT_FORGIVEN",
+    "deltas": {
+     "trust": 6,
+     "loyalty": 4,
+     "respect": 2
+    },
+    "reliability": 1,
+    "goal_reaction": "RETURN_FAVOR",
+    "witness": "pair",
+    "existing": false
+   }
+  ],
+  "callback_rule": "narrator receives band word per metric that moved + the single most recent earned event text (callback); never raw scores for hidden ties, never inputs to recompute",
+  "attraction_guard": "attraction deltas only between confirmed adults with no CONTACT/FLIRTING limit (existing social_life guard); no new attraction codes added",
+  "golden": {
+   "base": {
+    "trust": 50,
+    "respect": 50,
+    "loyalty": 50,
+    "rivalry": 20,
+    "attraction": 10
+   },
+   "codes": [
+    "PC_SAVED_ME",
+    "PROMISE_KEPT",
+    "FAIR_DEAL"
+   ],
+   "after": {
+    "trust": 65,
+    "respect": 59,
+    "loyalty": 58,
+    "rivalry": 20,
+    "attraction": 10
+   },
+   "bands_after": {
+    "trust": "warm",
+    "respect": "neutral",
+    "loyalty": "neutral",
+    "rivalry": "wary",
+    "attraction": "wary"
+   }
+  }
+ },
+ "missions": {
+  "stages": [
+   "offered",
+   "accepted",
+   "active",
+   "stage_complete",
+   "reported",
+   "settled",
+   "failed",
+   "betrayed",
+   "expired",
+   "withdrawn"
+  ],
+  "transitions": [
+   {
+    "from": "offered",
+    "to": "accepted",
+    "guard": "terms + fee stamped by engine (Batch B contract table)"
+   },
+   {
+    "from": "offered",
+    "to": "withdrawn",
+    "guard": "offer window elapsed (engine clock)"
+   },
+   {
+    "from": "accepted",
+    "to": "active",
+    "guard": "first objective opened"
+   },
+   {
+    "from": "active",
+    "to": "stage_complete",
+    "guard": "all required objectives in stage checked"
+   },
+   {
+    "from": "stage_complete",
+    "to": "active",
+    "guard": "next stage exists; engine opens it"
+   },
+   {
+    "from": "stage_complete",
+    "to": "reported",
+    "guard": "final stage; report delivered to giver"
+   },
+   {
+    "from": "reported",
+    "to": "settled",
+    "guard": "engine pays stamped fee exactly once"
+   },
+   {
+    "from": "active",
+    "to": "failed",
+    "guard": "objective failed or deadline passed (engine clock)"
+   },
+   {
+    "from": "accepted",
+    "to": "expired",
+    "guard": "deadline passed before activation"
+   },
+   {
+    "from": "active",
+    "to": "betrayed",
+    "guard": "runner sells/voids the objective; giver disposition event fires"
+   },
+   {
+    "from": "failed",
+    "to": "settled",
+    "guard": "partial terms only if stamped at acceptance; else no pay"
+   }
+  ],
+  "record_schema": {
+   "id": "stable string",
+   "title": "string",
+   "giver": "npc/faction id",
+   "kind": "deadline_days key",
+   "stage": "missions.stages",
+   "objectives": [
+    {
+     "id": "string",
+     "text": "string",
+     "required": "bool",
+     "done": "bool"
+    }
+   ],
+   "fee_credits": "stamped by engine at acceptance (Batch B contract table), never host-set",
+   "accepted_minute": "engine clock",
+   "deadline_minute": "accepted + deadline_days[kind]*1440 (engine)",
+   "linked_promise": "optional promise id; settlement auto-derives promise outcome"
+  },
+  "deadline_days": {
+   "courier": 2,
+   "escort": 3,
+   "recovery": 5,
+   "investigation": 7,
+   "bounty": 10,
+   "gate_clear": 4,
+   "diplomacy": 6,
+   "smuggling": 3
+  },
+  "golden": {
+   "id": "MSN-EXAMPLE-1",
+   "kind": "investigation",
+   "stage": "active",
+   "accepted_minute": 10080,
+   "deadline_minute": 20160,
+   "now_minute": 12960,
+   "minutes_until_deadline": 7200,
+   "objectives": [
+    {
+     "id": "o1",
+     "text": "Confirm the seal owner",
+     "required": true,
+     "done": true
+    },
+    {
+     "id": "o2",
+     "text": "Recover the ledger copy",
+     "required": true,
+     "done": false
+    }
+   ]
+  }
+ },
+ "warrants": {
+  "record_schema": {
+   "id": "string",
+   "subject": "npc id or PC",
+   "issuer": "AEGI or faction code",
+   "stage": "aegis_accord.json warrant_lifecycle stage",
+   "class": "Cresh|Besh|Aurek|Aurek-Sealed",
+   "score_total": "engine sum of five evaluation scores",
+   "bounty_credits": "engine-stamped by formula",
+   "issued_minute": "engine clock",
+   "review_minute": "issued + review_days[class]*1440 (engine)",
+   "hunter": "assigned npc id or null"
+  },
+  "bounty": {
+   "base": {
+    "Cresh": 300,
+    "Besh": 900,
+    "Aurek": 2400,
+    "Aurek-Sealed": 6000
+   },
+   "per_score_point": 120,
+   "alive_bonus_fraction": 0.25,
+   "injury_deduction_per_point": 0.05,
+   "injury_deduction_cap_fraction": 0.5,
+   "formula": "bounty = round((base[class] + per_score_point*score_total) * (1+alive_bonus if taken_alive) * (1-min(cap, injury_points*per_point)))"
+  },
+  "golden": {
+   "class": "Besh",
+   "score_total": 14,
+   "taken_alive": true,
+   "injury_points": 2,
+   "bounty_credits": 2902
+  },
+  "aegis_note": "Aegis Accord warrants join aegis_accord.json lifecycle owners (AEGI012 Warrant Master); Republic liaison countersigns closure; corruption_hooks stay provenance-based"
+ },
+ "debts": {
+  "record_schema": {
+   "id": "string",
+   "creditor": "npc/faction id",
+   "creditor_kind": "debts.terms key",
+   "principal_credits": "stamped at creation via reason op (Batch B)",
+   "created_minute": "engine clock",
+   "due_minute": "engine-stamped",
+   "balance_credits": "engine-derived, never host-edited",
+   "stage": "current|due|overdue|defaulted|settled|forgiven"
+  },
+  "terms": {
+   "creditor_kinds": {
+    "guild": {
+     "rate_per_period": 0.02,
+     "period_days": 30,
+     "cap_fraction": 0.5
+    },
+    "cartel": {
+     "rate_per_period": 0.08,
+     "period_days": 14,
+     "cap_fraction": 1.0
+    },
+    "syndicate": {
+     "rate_per_period": 0.05,
+     "period_days": 21,
+     "cap_fraction": 0.75
+    },
+    "private": {
+     "rate_per_period": 0.03,
+     "period_days": 30,
+     "cap_fraction": 0.5
+    },
+    "accord_fine": {
+     "rate_per_period": 0.0,
+     "period_days": 30,
+     "cap_fraction": 0.0
+    }
+   },
+   "formula": "balance = principal + min(cap_fraction*principal, principal*rate*floor(elapsed_days/period_days)); engine recomputes on clock advance, AI receives balance + days_to_due only"
+  },
+  "golden": {
+   "creditor_kind": "cartel",
+   "principal": 2000,
+   "elapsed_days": 45,
+   "balance_credits": 2480
+  },
+  "default_rule": "overdue at due_minute, defaulted at due+period_days; forgiven fires DEBT_FORGIVEN disposition event"
+ },
+ "classification": {
+  "formula": "total=sum(five scores); Aurek-Sealed if total>=22 or escape_with_help or (bleed_linked and capability>=4); Aurek if total>=17 or (capability==5 and harm>=4) or bleed_linked; Besh if total>=10 or capability==4; else Cresh. Bands/review_days join aegis_accord.json classification verbatim.",
+  "goldens": [
+   {
+    "scores": {
+     "capability": 2,
+     "harm": 2,
+     "provenance": 1,
+     "flight": 2,
+     "influence": 1
+    },
+    "total": 8,
+    "bleed_linked": false,
+    "escape_with_help": false,
+    "class": "Cresh",
+    "review_days": 90
+   },
+   {
+    "scores": {
+     "capability": 4,
+     "harm": 3,
+     "provenance": 2,
+     "flight": 3,
+     "influence": 2
+    },
+    "total": 14,
+    "bleed_linked": false,
+    "escape_with_help": false,
+    "class": "Besh",
+    "review_days": 60
+   },
+   {
+    "scores": {
+     "capability": 5,
+     "harm": 4,
+     "provenance": 3,
+     "flight": 2,
+     "influence": 2
+    },
+    "total": 16,
+    "bleed_linked": false,
+    "escape_with_help": false,
+    "class": "Aurek",
+    "review_days": 30
+   },
+   {
+    "scores": {
+     "capability": 5,
+     "harm": 5,
+     "provenance": 5,
+     "flight": 4,
+     "influence": 4
+    },
+    "total": 23,
+    "bleed_linked": false,
+    "escape_with_help": false,
+    "class": "Aurek-Sealed",
+    "review_days": 14
+   },
+   {
+    "scores": {
+     "capability": 3,
+     "harm": 3,
+     "provenance": 4,
+     "flight": 2,
+     "influence": 2
+    },
+    "total": 14,
+    "bleed_linked": true,
+    "escape_with_help": false,
+    "class": "Aurek",
+    "review_days": 30
+   }
+  ]
+ },
+ "conditions": {
+  "rows": [
+   {
+    "code": "bruised",
+    "cause": "combat",
+    "effect_token": "duel-1",
+    "recovery_minutes": 240,
+    "treatment": "Field Dressing",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "laceration",
+    "cause": "combat",
+    "effect_token": "vitality_drain_slow",
+    "recovery_minutes": 720,
+    "treatment": "Medkit",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "broken_bone",
+    "cause": "fall_or_combat",
+    "effect_token": "agility-2|duel-2",
+    "recovery_minutes": 4320,
+    "treatment": "Advanced Medkit",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "concussion",
+    "cause": "blast_or_fall",
+    "effect_token": "intelligence-2|accuracy-1",
+    "recovery_minutes": 1440,
+    "treatment": "Medkit",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "burns",
+    "cause": "fire_or_plasma",
+    "effect_token": "vitality_drain_slow|social-1",
+    "recovery_minutes": 2880,
+    "treatment": "Trauma Kit",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "frostbite",
+    "cause": "exposure_cold",
+    "effect_token": "agility-1|duel-1",
+    "recovery_minutes": 1440,
+    "treatment": "Field Dressing",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "heat_exhaustion",
+    "cause": "exposure_heat",
+    "effect_token": "stamina-2",
+    "recovery_minutes": 480,
+    "treatment": "Ration Bar",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "poisoned",
+    "cause": "toxin",
+    "effect_token": "vitality_drain|accuracy-1",
+    "recovery_minutes": 720,
+    "treatment": "Antitoxin",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "envenomed",
+    "cause": "venom",
+    "effect_token": "vitality_drain_fast",
+    "recovery_minutes": 360,
+    "treatment": "Detox Purge",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "infected_wound",
+    "cause": "untreated_wound",
+    "effect_token": "vitality_drain_slow|fever",
+    "recovery_minutes": 2880,
+    "treatment": "Broad Antitoxin",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "exhausted",
+    "cause": "no_rest",
+    "effect_token": "stamina-3|accuracy-1",
+    "recovery_minutes": 720,
+    "treatment": null,
+    "treatment_factor": null,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "sleep_deprived",
+    "cause": "no_sleep",
+    "effect_token": "intelligence-2|social-1",
+    "recovery_minutes": 960,
+    "treatment": null,
+    "treatment_factor": null,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "force_strained",
+    "cause": "force_overuse",
+    "effect_token": "force_regen_halved",
+    "recovery_minutes": 720,
+    "treatment": "Focusing Incense",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "bleed_touched",
+    "cause": "gate_exposure",
+    "effect_token": "force_unstable|perception+1",
+    "recovery_minutes": 1440,
+    "treatment": null,
+    "treatment_factor": null,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "stim_crash",
+    "cause": "stimulant",
+    "effect_token": "stamina-2|focus-1",
+    "recovery_minutes": 360,
+    "treatment": "Field Meal",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "addiction_craving",
+    "cause": "glitterstim_or_death_stick",
+    "effect_token": "focus-2|social-1",
+    "recovery_minutes": 1440,
+    "treatment": "Universal Antidote",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "droid_damage",
+    "cause": "combat_droid",
+    "effect_token": "engineering-2",
+    "recovery_minutes": 720,
+    "treatment": "Droid Repair Kit",
+    "treatment_factor": 0.5,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   },
+   {
+    "code": "shaken",
+    "cause": "horror_or_loss",
+    "effect_token": "social-1|duel-1",
+    "recovery_minutes": 480,
+    "treatment": null,
+    "treatment_factor": null,
+    "rest_factor": 0.75,
+    "stacking": "same code refreshes, never stacks; different codes stack",
+    "expiry": "engine removes on clock advance past applied_minute+effective_recovery; AI receives remaining band (fresh/fading/nearly clear), never the arithmetic"
+   }
+  ],
+  "golden": {
+   "code": "laceration",
+   "treated": true,
+   "rested": true,
+   "effective_recovery_minutes": 270
+  },
+  "ledger_rule": "applied_minute + effective_recovery_minutes stamped at application; clock advance expires; appearance injury text derives from code, never invented separately"
+ },
+ "cards_folder": {
+  "selection": "location card for current loc_id (opening turn: backstory/home loc_id, never null) + faction cards for factions of NPCs who speak or act this scene, ranked by (speaking, present, resident), cap 3",
+  "caps": {
+   "faction_cards": 3,
+   "location_cards": 1,
+   "approx_tokens": 200
+  },
+  "exclusions": "NONE uncarded (individuals); hidden locations LOC027/LOC028/LOC032/LOC033 cards are narrator-only secrecy, never routed to or named for the player; NOCT/FORB cards never confirm presence",
+  "replaces": "residency-based inclusion (13 cards at Coruscant) and folder-path improvisation with no cards at all",
+  "golden_selections": [
+   {
+    "scene": "LOC001 Coruscant, Jedi + Republic speakers, 11 other resident factions",
+    "selected": [
+     "LOC001",
+     "JEDI",
+     "REPU"
+    ],
+    "dropped": "11 resident-but-silent faction cards"
+   },
+   {
+    "scene": "opening turn, home LOC023, no speakers yet",
+    "selected": [
+     "LOC023"
+    ],
+    "dropped": "none; null-location opening fixed"
+   },
+   {
+    "scene": "LOC007 Nar Shaddaa, Hutt factor speaks, Black Sun watcher silent",
+    "selected": [
+     "LOC007",
+     "HUTT",
+     "BLAC"
+    ],
+    "dropped": "resident CRIM/CORP cards"
+   },
+   {
+    "scene": "LOC032 hidden house (narrator-only)",
+    "selected": [
+     "LOC032"
+    ],
+    "dropped": "all faction cards; secrecy card only, never player-facing routing"
+   }
+  ]
+ },
+ "dressing": {
+  "barks": {
+   "JEDI": [
+    "Patience. The Gate will still be there when we are ready.",
+    "Lives first. Relics can wait in the dark.",
+    "Breathe. Then decide."
+   ],
+   "SITH": [
+    "You hesitate. How instructive.",
+    "Power is claimed, not granted. Show me.",
+    "Mercy is a price. Name yours."
+   ],
+   "RUNR": [
+    "Mark the route, count the team, then celebrate.",
+    "Clean clear, shared map, everyone home.",
+    "Seals checked. Exits checked. Go."
+   ],
+   "HUNT": [
+    "Core comes out, pack gets paid. Simple.",
+    "Hazard pay is not a suggestion.",
+    "Weigh it as carry weight, then decide."
+   ],
+   "AEGI": [
+    "Referral received. Evaluation opened. No public credit.",
+    "Alive, restrained, quiet. In that order.",
+    "Scores filed. Disposition signed."
+   ],
+   "ARCA": [
+    "Copy it before you touch it.",
+    "The warning was left for a reason. Read it twice.",
+    "Originals stay sealed. Copies travel."
+   ],
+   "CRIM": [
+    "Everything has a price; customs just sets the deadline.",
+    "Move it before the manifest learns to talk.",
+    "A smile, itemised."
+   ],
+   "PREC": [
+    "We remember the door. The door remembers us.",
+    "Break the sequence. Preserve the fragment.",
+    "One word changed. Listen again."
+   ],
+   "REPU": [
+    "Cordon first, questions inside it.",
+    "Account for every piece of equipment.",
+    "The record will match the briefing."
+   ],
+   "SEPA": [
+    "Independence is proven, not petitioned.",
+    "Coruscant calls it order. We call it occupation.",
+    "Every setback is evidence. File it."
+   ],
+   "MAND": [
+    "Clan claim first. Surveyors can wait.",
+    "Armour is earned. So is trust.",
+    "Few words. Keep them."
+   ],
+   "HUTT": [
+    "The family remembers every bargain.",
+    "Tribute is courtesy, counted.",
+    "Landing rights are owned, friend."
+   ],
+   "BLAC": [
+    "Names are currency. Spend carefully.",
+    "Who else crossed? That is the question.",
+    "Never be the only name on a document."
+   ],
+   "CORP": [
+    "Containment is a product. Both sides may license it.",
+    "Clause seven covers exactly this.",
+    "We lease. We do not give."
+   ],
+   "NIGH": [
+    "The clan watches, outsider.",
+    "Prophecy is patient. Are you?",
+    "Do not answer voices in the mist."
+   ],
+   "VAGA": [
+    "No guildmate stranded. Ever.",
+    "Crossings paid, crews home.",
+    "Fuel and faces, checked in one glance."
+   ],
+   "REDR": [
+    "Red seals stay intact.",
+    "Site prepared. Orders followed.",
+    "Gloves on before questions."
+   ],
+   "NOCT": [
+    "Just doing the job. Nothing to remember.",
+    "Competence, quietly.",
+    "The cover holds because it is boring."
+   ],
+   "FORB": [
+    "Names stay inside the family.",
+    "The Door is honoured. Offerings, no witnesses.",
+    "We do not print what we protect."
+   ],
+   "MERG": [
+    "Charter intact, fees accounted, port supplied.",
+    "Seals and stamps, produced like weapons.",
+    "Bonded means bonded."
+   ],
+   "EXIL": [
+    "Who is missing? Start there.",
+    "Names travel with their people.",
+    "Refuge first. Revenge can queue."
+   ],
+   "SHBR": [
+    "Twice verified, or it is gossip.",
+    "Sources walk away unnamed.",
+    "The same fact, by two roads."
+   ],
+   "WAYF": [
+    "Beacon lit, route reopened.",
+    "Lost is a temporary condition.",
+    "Exits charted. Crews home."
+   ],
+   "SHCO": [
+    "The bargain holds because everyone fears breaking it.",
+    "Tribute tallied. Aloud.",
+    "Debts are collected. Convoys are marked."
+   ]
+  },
+  "location_dressing": [
+   {
+    "loc_id": "LOC001",
+    "name": "Coruscant",
+    "lines": [
+     "Traffic stacks to the weather ceiling; brake dust settles on every ledge.",
+     "Temple calm on one side of the plaza, Senate rot on the other."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC002",
+    "name": "Tatooine",
+    "lines": [
+     "Twin suns bleach the vaporator field white.",
+     "Sand ticks against the hull like thrown gravel."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC003",
+    "name": "Mustafar",
+    "lines": [
+     "Sulfur catches in the throat; lava light moves on black glass.",
+     "The inscription stone is warm through a glove."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC004",
+    "name": "Ilum",
+    "lines": [
+     "Kyber song comes up through the ice into the molars.",
+     "Breath seals to the mask in seconds."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC005",
+    "name": "Dathomir",
+    "lines": [
+     "Green mist beads on every surface; something heavy shifts below.",
+     "Ichor steam curls off the thorn altars."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC006",
+    "name": "Mandalore",
+    "lines": [
+     "Forge smoke hangs under the dome light.",
+     "Every dent in the hall faces the same way."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC007",
+    "name": "Nar Shaddaa",
+    "lines": [
+     "Neon tiers hum above the freight lifts.",
+     "Every front on the strip is somebody’s second business."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC008",
+    "name": "Felucia",
+    "lines": [
+     "Spore sweetness coats the tongue; footprints double back on themselves.",
+     "Masks fog; the marsh glows faintly."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC009",
+    "name": "Kaelor",
+    "lines": [
+     "Intake locks double-click down the corridor.",
+     "Cold moon light through slit windows; a warrant board, red-sealed."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC010",
+    "name": "Nal Hutta",
+    "lines": [
+     "Tribute gongs roll across the mud courts.",
+     "Rot and spice hang over the flagstones."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC011",
+    "name": "Ahch-To",
+    "lines": [
+     "Brine and stone stairs under the swell.",
+     "The Force sits close and quiet here."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC012",
+    "name": "Lehon (Rakata Prime)",
+    "lines": [
+     "Old stone trembles; glyphs look freshly cut.",
+     "Archive camps ring the ruin, lamps low."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC013",
+    "name": "Centerpoint Station",
+    "lines": [
+     "Gravity misbehaves politely; loose bolts circle the room.",
+     "Two atlases on the table disagree."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC014",
+    "name": "Kamino",
+    "lines": [
+     "Rain hammers transparisteel in perfect time.",
+     "White corridors, contract discretion."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC015",
+    "name": "Naboo",
+    "lines": [
+     "Lake marble and swamp mist; festival courtesy everywhere.",
+     "Bonded-cargo seals on every crate."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC016",
+    "name": "Geonosis",
+    "lines": [
+     "Dry wind; the foundries tick in swarms.",
+     "Hive spires read the rock like print."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC017",
+    "name": "Yavin 4",
+    "lines": [
+     "Wet vines knock against red stone.",
+     "The pooled Force brings uninvited dreams."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC018",
+    "name": "Hoth",
+    "lines": [
+     "Whiteout; blue ice cracks under the beacon blink.",
+     "Perimeter trenches vanish into blowing snow."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC019",
+    "name": "Endor",
+    "lines": [
+     "Canopy silence; rope bridges sway between villages.",
+     "Small eyes watch from the green."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC020",
+    "name": "Kashyyyk",
+    "lines": [
+     "Sap-coated ladders climb to swaying platform cities.",
+     "The Shadowlands wait below, dark at noon."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC021",
+    "name": "Alderaan",
+    "lines": [
+     "Crystal chimes sound underground; dust falls upward.",
+     "Treaty wine, cave ledgers, guarded peace."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC022",
+    "name": "Jakku",
+    "lines": [
+     "Capital-ship ribs rise out of scorched sand.",
+     "Salvage claims tick like cooling hulls."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC023",
+    "name": "Mos Eisley",
+    "lines": [
+     "Cantina doors and docking bays; discretion sold by the hour.",
+     "A free clinic light burns steady over the street."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC024",
+    "name": "Unknown Regions",
+    "lines": [
+     "Breath returns a fraction early here.",
+     "Compasses argue; anchor seals hold the argument down."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC025",
+    "name": "Outer Rim Fronts",
+    "lines": [
+     "Distant artillery; stretcher canvas flaps in the wind.",
+     "Rescue pilots and clone cordons share the mud."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC026",
+    "name": "Aegis Accord Prison (Kaelor Moon)",
+    "lines": [
+     "Locked pods, caged yards, commissary chits changing hands.",
+     "Inhibitor collars blink in the booth glass reflection."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC027",
+    "name": "Precursor Vault (Unknown)",
+    "lines": [
+     "Archive silence; a broken entry sequence, left broken.",
+     "One guardian, and the weight of the unopened."
+    ],
+    "narrator_only": true
+   },
+   {
+    "loc_id": "LOC028",
+    "name": "Bleeding Cathedral Site (Ilum or hidden Sith world)",
+    "lines": [
+     "Bells that ring in dreams, not in air.",
+     "The bleed presses against the cathedral dark."
+    ],
+    "narrator_only": true
+   },
+   {
+    "loc_id": "LOC029",
+    "name": "Etti IV",
+    "lines": [
+     "Ozone floors; badge-reading doors sigh.",
+     "Patent vaults behind escrow seals."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC030",
+    "name": "Raxus Prime",
+    "lines": [
+     "Broken speakers call the roll to ash-grey stairs.",
+     "Droid money changes hands in foundry light."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC031",
+    "name": "The Sooted Till",
+    "lines": [
+     "Solvent and sweet rot; a shuttered till.",
+     "Debtors arrive here. Guests do not."
+    ],
+    "narrator_only": false
+   },
+   {
+    "loc_id": "LOC032",
+    "name": "The Low Choir",
+    "lines": [
+     "Low voices; an untrusted clock; names unprinted.",
+     "The house keeps its members and its silence."
+    ],
+    "narrator_only": true
+   },
+   {
+    "loc_id": "LOC033",
+    "name": "The Ear’s Temple",
+    "lines": [
+     "Temple silence, guarded and absolute.",
+     "Born-Kept vigilance at every threshold."
+    ],
+    "narrator_only": true
+   },
+   {
+    "loc_id": "LOC034",
+    "name": "Corellia",
+    "lines": [
+     "Salt spray, arc flash and race engines over Coronet.",
+     "A second shift stamp; a silent tug on the yard channel."
+    ],
+    "narrator_only": false
+   }
+  ],
+  "price_bands": {
+   "formula": "price = round(base_credits * loc_multiplier * standing_factor); engine stamps the snapshot per scene, AI quotes the stamped figure or narrates around price",
+   "goods": {
+    "ration": 25,
+    "medkit": 180,
+    "power_cell": 60,
+    "fuel_unit": 90,
+    "berth_night": 120,
+    "repair_hour": 150,
+    "blaster_charge_pack": 45,
+    "secure_message": 75
+   },
+   "loc_multiplier": {
+    "core": 1.3,
+    "trade_hub": 1.0,
+    "frontier": 1.5,
+    "black_market": 1.8,
+    "temple_or_guild": 0.9
+   },
+   "standing_factor": {
+    "hostile": 1.5,
+    "wary": 1.2,
+    "neutral": 1.0,
+    "warm": 0.9,
+    "trusted": 0.8
+   }
+  },
+  "price_golden": {
+   "good": "medkit",
+   "loc_kind": "frontier",
+   "standing": "wary",
+   "price_credits": 324
+  },
+  "minor_actors": [
+   {
+    "role": "dock clerk",
+    "bark": "Manifest first, sympathy after.",
+    "venue": "port",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "cantina keeper",
+    "bark": "First drink is priced. Second is information.",
+    "venue": "cantina",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "clinic orderly",
+    "bark": "Sit. Bleeding is paperwork too.",
+    "venue": "clinic",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "fuel tech",
+    "bark": "Full tank, full price, no stories.",
+    "venue": "port",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "market factor",
+    "bark": "The family cut is already in the price.",
+    "venue": "market",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "customs aide",
+    "bark": "Seal, stamp, next.",
+    "venue": "port",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "temple attendant",
+    "bark": "Quietly, please. The hall is listening.",
+    "venue": "temple",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "guild dispatcher",
+    "bark": "Route board does not lie. People do.",
+    "venue": "guild",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "salvage broker",
+    "bark": "Wreck rights are first-come, friend.",
+    "venue": "market",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "relay operator",
+    "bark": "Queued is not delivered. Remember that.",
+    "venue": "comms",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "prison commissary clerk",
+    "bark": "Chits only. Debts are taxed here.",
+    "venue": "prison",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "shipyard rigger",
+    "bark": "Mind the arc flash and the yard channel.",
+    "venue": "shipyard",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "archive copyist",
+    "bark": "Copy twice. Trust once.",
+    "venue": "archive",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "caravan guard",
+    "bark": "Water is wealth. Guard it like credits.",
+    "venue": "frontier",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "fence",
+    "bark": "No names on the manifest, no problem.",
+    "venue": "black_market",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "ferry pilot",
+    "bark": "Weather decides. I just steer.",
+    "venue": "port",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "clinic surgeon",
+    "bark": "I chart injuries. Courts chart blame.",
+    "venue": "clinic",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "warrant board runner",
+    "bark": "Red seal means do not ask.",
+    "venue": "accord",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "forge apprentice",
+    "bark": "Beskar remembers every hammer.",
+    "venue": "forge",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "beacon keeper",
+    "bark": "Light stays lit. That is the whole job.",
+    "venue": "frontier",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "escrow clerk",
+    "bark": "Sealed, bonded, boring. As it should be.",
+    "venue": "trade",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "tribute counter",
+    "bark": "Counted aloud, so everyone hears.",
+    "venue": "court",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "gate perimeter sentry",
+    "bark": "Step inside the yellow line.",
+    "venue": "gate",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   },
+   {
+    "role": "refugee registrar",
+    "bark": "Name first. Then we find your people.",
+    "venue": "refuge",
+    "identity": "engine names from npc_compiler pools at spawn; stub carries no invented identity, stats or history"
+   }
+  ],
+  "injection_rule": "per scene engine deterministically selects (hash of scene id) 1 dressing line + at most 1 bark per speaking faction + price snapshot for venue goods + at most 1 minor-actor stub when an unnamed functionary is needed; selection is engine work, AI weaves results",
+  "budget": "~120 tokens/scene deliberate spend replacing improvisation"
+ },
+ "prose_lint": {
+  "rules": [
+   {
+    "id": "force_not_magic",
+    "pattern": "\\bmagic\\b",
+    "why": "canon lock: the Force, never magic"
+   },
+   {
+    "id": "vader_label",
+    "pattern": "\\bVader\\b",
+    "why": "no Vader label without in-story proof"
+   },
+   {
+    "id": "nira_canon",
+    "pattern": "Nira Sol[^.]{0,60}\\b(blue|green|red|pink|purple|orange|white|black)\\b",
+    "why": "Nira Sol CIV003 is a yellow Twi’lek"
+   },
+   {
+    "id": "pc_speech",
+    "pattern": "\\bYou (say|ask|reply|whisper|shout|tell)\\b[^.]{0,20}[\\\"\\u201c]",
+    "why": "never PC speech"
+   },
+   {
+    "id": "hidden_place_routing",
+    "pattern": "(route|teleport|meet|go|travel|head)[^.]{0,40}(Low Choir|Ear\\u2019s Temple|Ear\\'s Temple)",
+    "why": "Low Choir / Ear’s Temple secrecy: never route or reveal"
+   },
+   {
+    "id": "aegis_name",
+    "pattern": "Aegis Concord",
+    "why": "renamed Aegis Accord (2026-12-30)"
+   },
+   {
+    "id": "corruption_label",
+    "pattern": "\\b(Sith|dark-side) corruption\\b",
+    "why": "corruption is provenance-based, never a faction/template label"
+   },
+   {
+    "id": "ai_calculation",
+    "pattern": "(rises|falls|increases|drops) by (exactly )?\\d+|works out to|roughly [\\w,]+, give or take|should take about",
+    "why": "hard rule: AI never calculates/estimates numbers"
+   },
+   {
+    "id": "dead_speaker",
+    "pattern": null,
+    "why": "context check: speaker must be alive in committed state (engine supplies dead list)"
+   },
+   {
+    "id": "unowned_item",
+    "pattern": null,
+    "why": "context check: item custody from engine brief"
+   },
+   {
+    "id": "unstamped_number",
+    "pattern": null,
+    "why": "context check: credit amounts must match an engine-stamped figure in the brief/receipt"
+   }
+  ],
+  "corpus": [
+   {
+    "prose": "The magic of the place hums in the stone.",
+    "expect": [
+     "force_not_magic"
+    ]
+   },
+   {
+    "prose": "It is a Vader-style helmet, black and flared.",
+    "expect": [
+     "vader_label"
+    ]
+   },
+   {
+    "prose": "Nira Sol, the blue Twi’lek, waves from the clinic door.",
+    "expect": [
+     "nira_canon"
+    ]
+   },
+   {
+    "prose": "Nira Sol, a yellow Twi’lek, keeps the clinic door in view.",
+    "expect": []
+   },
+   {
+    "prose": "The Force moves through the sealed hall like a held breath.",
+    "expect": []
+   },
+   {
+    "prose": "You say, \"We leave at dawn,\" and turn for the dock.",
+    "expect": [
+     "pc_speech"
+    ]
+   },
+   {
+    "prose": "The dead quartermaster laughs and pours two drinks.",
+    "expect": [
+     "dead_speaker"
+    ]
+   },
+   {
+    "prose": "She draws the runner’s lightsaber from her own belt, though it was never given to her.",
+    "expect": [
+     "unowned_item"
+    ]
+   },
+   {
+    "prose": "Meet me at the Low Choir; I will route you straight there.",
+    "expect": [
+     "hidden_place_routing"
+    ]
+   },
+   {
+    "prose": "The till is shuttered; debtors, not guests, find this place.",
+    "expect": []
+   },
+   {
+    "prose": "That will be exactly 1,247 credits, the clerk says, though no price was stamped.",
+    "expect": [
+     "unstamped_number"
+    ]
+   },
+   {
+    "prose": "The stamped price is 270 credits, and the clerk waits.",
+    "expect": []
+   },
+   {
+    "prose": "His trust rises by exactly 8 points after the rescue.",
+    "expect": [
+     "ai_calculation"
+    ]
+   },
+   {
+    "prose": "She trusts the runner more now; it shows in what she shares.",
+    "expect": []
+   },
+   {
+    "prose": "The bounty works out to roughly five thousand, give or take.",
+    "expect": [
+     "ai_calculation"
+    ]
+   },
+   {
+    "prose": "The warrant board shows the stamped bounty; the hunter reads it twice.",
+    "expect": []
+   },
+   {
+    "prose": "Recovery should take about three days, the medic guesses.",
+    "expect": [
+     "ai_calculation"
+    ]
+   },
+   {
+    "prose": "The medic charts the injury and stamps the recovery window.",
+    "expect": []
+   },
+   {
+    "prose": "Sith corruption seeps from the blade because Sith made it.",
+    "expect": [
+     "corruption_label"
+    ]
+   },
+   {
+    "prose": "The blade carries its maker’s choices; provenance, not a label.",
+    "expect": []
+   },
+   {
+    "prose": "The Aegis Concord sends its regards.",
+    "expect": [
+     "aegis_name"
+    ]
+   },
+   {
+    "prose": "The Aegis Accord sends no regards. It sends a referral.",
+    "expect": []
+   },
+   {
+    "prose": "Teleport to the Ear’s Temple at midnight.",
+    "expect": [
+     "hidden_place_routing"
+    ]
+   },
+   {
+    "prose": "Somewhere, a temple keeps its silence and its guards.",
+    "expect": []
+   }
+  ],
+  "context_inputs": "engine supplies dead_speakers[], custody{}, stamped_amounts[]; linter is pure text+context, no model call",
+  "retry": "targeted: return rule id + span only; policy prohibitions shrink once enforced"
+ },
+ "social_vocab": {
+  "observe_codes": [
+   "WITNESSED_KINDNESS",
+   "WITNESSED_CRUELTY",
+   "WITNESSED_COWARDICE",
+   "WITNESSED_COURAGE",
+   "HEARD_RUMOR",
+   "SAW_GATE",
+   "SAW_DEATH",
+   "SAW_THEFT",
+   "SAW_RESCUE",
+   "SAW_BETRAYAL",
+   "SAW_BARGAIN",
+   "SAW_THREAT",
+   "SAW_GIFT",
+   "SAW_INSULT",
+   "SAW_PRAISE",
+   "SAW_SHAME",
+   "LEARNED_SECRET",
+   "LEARNED_NAME",
+   "LEARNED_ROUTE",
+   "LEARNED_DEBT"
+  ],
+  "goals": [
+   "PROTECT_PC",
+   "SEEK_ALTERNATIVE",
+   "VERIFY_CLAIMS",
+   "RETURN_FAVOR",
+   "DEMAND_ASSURANCE",
+   "FOLLOW_SHIFT",
+   "REVIEW_COMMITMENT",
+   "NO_AGENDA",
+   "GUARD_SECRET",
+   "COLLECT_DEBT",
+   "WARN_CONTACT",
+   "AVOID_PC",
+   "SEEK_PC",
+   "REPORT_UP",
+   "HIDE_EVIDENCE",
+   "FIND_WITNESS"
+  ],
+  "existing_goals_note": "first 8 join tools/social.py GOALS + social_life intent values verbatim",
+  "auto_derivation": [
+   {
+    "derive": "witnesses",
+    "rule": "scene presence list from brief; host confirms exceptions only, never re-lists the room"
+   },
+   {
+    "derive": "promise_resolution",
+    "rule": "objective completion/failure in mission machine settles linked promise KEPT/BROKEN; clock settles EXPIRED"
+   },
+   {
+    "derive": "disposition_delta",
+    "rule": "event code -> disposition.event_deltas; host picks the code, engine computes the numbers"
+   },
+   {
+    "derive": "goal_reaction",
+    "rule": "event code goal_reaction column; host overrides only with because=event id"
+   },
+   {
+    "derive": "reliability",
+    "rule": "reliability column, clamped -5..5 by engine (existing social.py behaviour)"
+   }
+  ]
+ },
+ "host_manifest": [
+  {
+   "call_type": "ordinary_turn",
+   "read": [
+    "AGENTS.md (scene sections)",
+    "docs/scene-brief.md",
+    "docs/social.md"
+   ],
+   "skip": [
+    "docs/workshop.md",
+    "docs/portrait-production.md",
+    "docs/rebuild.md",
+    "ROADMAP.md"
+   ],
+   "why": "brief carries derived state; docs teach procedure, not numbers"
+  },
+  {
+   "call_type": "social_encounter",
+   "read": [
+    "docs/actor-decisions.md",
+    "docs/social.md",
+    "docs/state-engine.md#disposition"
+   ],
+   "skip": [
+    "docs/flight.md",
+    "docs/factions.md (unless desk scene)"
+   ],
+   "why": "actor view + band wording replace re-reading ties"
+  },
+  {
+   "call_type": "faction_desk",
+   "read": [
+    "docs/factions.md",
+    "docs/state-engine.md#formula-inventory"
+   ],
+   "skip": [
+    "docs/living-world.md"
+   ],
+   "why": "standing tier/next threshold arrive derived in brief"
+  },
+  {
+   "call_type": "mission_or_warrant",
+   "read": [
+    "docs/state-engine.md#missions-warrants-debts",
+    "docs/factions.md"
+   ],
+   "skip": [
+    "docs/portrait-production.md",
+    "docs/ui-edit-mode.md"
+   ],
+   "why": "stage machine + stamped bounty/deadline; no host arithmetic"
+  },
+  {
+   "call_type": "gate_run",
+   "read": [
+    "docs/scene-brief.md",
+    "docs/story-forge.md"
+   ],
+   "skip": [
+    "docs/contacts.md",
+    "docs/living-identity.md"
+   ],
+   "why": "gate resolver owns foes/hazards/loot"
+  },
+  {
+   "call_type": "flight",
+   "read": [
+    "docs/flight.md"
+   ],
+   "skip": [
+    "docs/social.md (unless crew scene)"
+   ],
+   "why": "flight.quote stamps cost/time; host narrates the quote"
+  },
+  {
+   "call_type": "generation_or_repair",
+   "read": [
+    "docs/SGR-AI-Generator-Guide.md",
+    "docs/data-authoring.md"
+   ],
+   "skip": [
+    "docs/campaign-persistence.md (unless commit)"
+   ],
+   "why": "compiler owns identity/stats; host supplies locks+evidence"
+  },
+  {
+   "call_type": "commit",
+   "read": [
+    "docs/campaign-persistence.md",
+    "docs/action-director.md"
+   ],
+   "skip": [
+    "docs/narrative-integration.md"
+   ],
+   "why": "preview/commit machinery only"
+  },
+  {
+   "call_type": "release_or_merge",
+   "read": [
+    "ROADMAP.md",
+    "docs/parallel-development.md",
+    "docs/merge-policy.md"
+   ],
+   "skip": [
+    "docs/social.md",
+    "docs/scene-brief.md"
+   ],
+   "why": "coordination, not gameplay"
+  }
+ ],
+ "brief_derived": {
+  "must_carry": [
+   "disposition band per present NPC + callback",
+   "mission stage + minutes_until_deadline",
+   "warrant stage + stamped bounty_credits",
+   "debt balance_credits + days_to_due",
+   "condition codes + remaining band",
+   "stamped scene prices",
+   "faction tier + points_to_next_tier + discount_rate",
+   "classification class + review date (custody scenes)",
+   "minutes_until_due for promises (already in decisionBrief)"
+  ],
+  "must_not_carry": [
+   "raw evaluation scores for AI to sum",
+   "delta inputs",
+   "interest rate x principal inputs",
+   "base price x multiplier inputs",
+   "recovery arithmetic inputs"
+  ],
+  "golden_brief": {
+   "loc_id": "LOC023",
+   "present": [
+    {
+     "npc": "CIV003",
+     "disposition_band": "warm",
+     "callback": "kept the clinic door open during the raid"
+    }
+   ],
+   "missions": [
+    {
+     "id": "MSN-EXAMPLE-1",
+     "stage": "active",
+     "minutes_until_deadline": 7200
+    }
+   ],
+   "prices": [
+    {
+     "good": "medkit",
+     "price_credits": 324
+    }
+   ],
+   "conditions": [
+    {
+     "code": "laceration",
+     "remaining_band": "fading"
+    }
+   ]
+  }
+ },
+ "prompt_guard": {
+  "rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The AI never calculates, derives or estimates a number. If a number is not in the brief or the engine results, narrate around it or request resolution — never invent it.",
+  "forbidden_asks": [
+   "calculate",
+   "estimate the price",
+   "how much trust",
+   "work out the bounty",
+   "decide when it heals",
+   "set the deadline",
+   "sum the scores",
+   "derive the tier"
+  ],
+  "validator": "cross_reference state.prompt_guard scans narrator/host policy strings for forbidden asks; brief golden checked for derived totals present and raw inputs absent"
+ }
+}

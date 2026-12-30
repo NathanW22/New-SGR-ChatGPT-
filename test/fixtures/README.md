@@ -17,6 +17,7 @@ shape, references and provenance.
 | `materials_loc_join.json` | 21 + 27 | Materials joined to LOC IDs only where `FoundAt` names that place; generic source kinds (trade, salvage, …) and places with no LOC ID (jedha, thyferra, verpine) are listed explicitly, never invented. Site materials are the 27 gate-site strings, with lexical candidate sheet IDs where one matches |
 | `aegis_accord.json` | 4 classes, 7 gangs, 14 inmates | Aegis Accord crime classification, warrant lifecycle, Kaelor prison structure, gang ecosystem and corruption hooks, shaped for 1.12 SOCIAL / 1.13 INTEL. No crime or warrant interface exists yet |
 | `relic_traits.json` | 27 | Trait/protection flavour per gate site. Alignment label and corruption fields are excluded pending Nathan's provenance call — corruption is assigned by provenance, never as a template stat. The 5 sheet artifact samples are traceability only, not merged into site rows |
+| `state_engine.json` | 33 events, 72 barks, 34 dressing | Batch C1 state-engine contract (docs/state-engine.md): disposition deltas/bands, mission stage machine, warrant bounty + debt + classification formulas, conditions ledger, folder-card selection, dressing/bark/price/minor-actor tables, prose-lint lexicon+corpus, social vocab, host manifest. Engine owns every formula; AI receives results. No engine code reads it yet |
 
 Mods, enhancements and enhancement currency are explicitly excluded
 from conversion: they need per-instance socket identity, which
