@@ -1,6 +1,10 @@
-# Star Gate Runner 1.12.1
+# Star Gate Runner 1.13.0
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
+
+## Intelligence
+
+Read the current casebook with `python3 -B SGR.py intel`. Open the Casebook HTML in exports for the saved snapshot. The separate SGR-Casebook.html under gamesave/SGR-Core/docs is a practice file. For new missions follow gamesave/SGR-Core/docs/investigations.md. Do not open a case or spend a turn during load.
 
 ## Development
 
@@ -18,6 +22,14 @@ python3 -B SGR.py resume
 Read `gamesave/SGR-Core/AGENTS.md` and `gamesave/SGR-Core/docs/campaign-persistence.md`. The current `gamesave/campaign_state.json` and committed `gamesave/ui/ui_state.json` govern play. CONTENTS.json and RESUME.json describe the exported instant. Verify these once on fresh extraction. After valid changes use resume against the living save. Stop on missing or contradictory state. Never silently start a new game or advance time to catch up. If file execution is unavailable, the resume card supports inspection only. Explain the limitation before taking an action.
 
 Show the saved scene at the current decision in the approved layout. Preserve its header, stats, known images, collapsible menus and six projected suggestions in order. Offer **7. Write your own action**. Keep secrets and unobserved relationships out of public views. Open Contacts and Loadout from exports for this checkpoint. Their buttons draft requests. Review and resolve only the player's confirmed choices through the live folder. Menu inspection and /editui do not spend turns.
+
+## Consequences before prose
+
+Read [the engine workflow](gamesave/SGR-Core/docs/consequences.md). For a confirmed PC betrayal use the betrayal draft with the harmed party and actual witnesses only. Request effects for the relevant actor before writing. The engine handles the web, penalties and subsequent deliveries. Never calculate them yourself or expose private reactions.
+
+## Before writing a new scene
+
+Use the [writing guide](gamesave/SGR-Core/docs/story-direction.md). Run `python3 -B SGR.py story "player action"` privately for optional memories. Let dialogue, pace and local detail grow from the player's move. Use only relevant systems. Keep all mechanics and visibility checks. No callback is required. Resume existing scenes verbatim.
 
 ## Scene awareness
 
@@ -41,7 +53,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.12.1-turn-006.zip
+python3 -B SGR.py pack SGR-1.13.0-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.

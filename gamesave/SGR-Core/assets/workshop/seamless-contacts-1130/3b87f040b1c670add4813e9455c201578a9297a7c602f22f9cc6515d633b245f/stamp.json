@@ -1,0 +1,159 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/contact-index.json",
+      "sha256": "466e8cc040620e9d59cc92ef0be3ac0e97b77d6fcec84d66e9a601d861e88bdc",
+      "size": 2200
+    },
+    {
+      "path": "inputs/001/contact_index.dart",
+      "sha256": "329aaa7e79a5e431c2a24ffd343b7c0881903e6be697b67b2a8710579494e6fa",
+      "size": 156
+    },
+    {
+      "path": "inputs/002/contact_book.dart",
+      "sha256": "6e2e84a36f16c0f6070526c021086e375eeb537b009f14b58db74702e1e31c41",
+      "size": 19934
+    },
+    {
+      "path": "inputs/003/campaign_save.py",
+      "sha256": "24361a4bc30b5d1570f4e330a86a99e17947dca598616906b07bf70988c7f831",
+      "size": 11187
+    },
+    {
+      "path": "inputs/004/progression.py",
+      "sha256": "cfa7e0e91c35a9b76eae88025af160c2362f204ed4fcbd42ebca34b040cf8caa",
+      "size": 26016
+    },
+    {
+      "path": "inputs/005/social.py",
+      "sha256": "46d82ac1e188317f728204865cf5efecce74aa9269fb9e5c385fc92c4e5443c1",
+      "size": 20533
+    },
+    {
+      "path": "inputs/006/world_sim.py",
+      "sha256": "3a81f8f47527f4d7513c0bc621bae1dec58d32011b827d81de331eb4e55cff26",
+      "size": 9868
+    },
+    {
+      "path": "inputs/007/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/008/portrait_brief.py",
+      "sha256": "041ea11f62b58553c9a70b4d996d33d313dd1aa0eb0791ef36ddd1b99a4cff7a",
+      "size": 4452
+    },
+    {
+      "path": "inputs/009/relay.dart",
+      "sha256": "8683a88cde1b0de075bc5fd1b465c43687537fa16eab9e87efaeb7eae3437a7a",
+      "size": 4761
+    },
+    {
+      "path": "inputs/010/flight.py",
+      "sha256": "78ac52f9cfe516d82439a70f1a1f567c6d7b4f8a5def9ddb1437ae2789d53f32",
+      "size": 16669
+    },
+    {
+      "path": "inputs/011/gear_registry.json",
+      "sha256": "7f2cc66f8467c84e9bcd33fcac5a36b833d591c5810003b2789d901856d96692",
+      "size": 174897
+    },
+    {
+      "path": "inputs/012/faction_gear.py",
+      "sha256": "c2f0587e998fb6b0c322e37037fd0dbc4b75830faf9d73dc595e31077c5ec1aa",
+      "size": 8558
+    },
+    {
+      "path": "inputs/013/factions.py",
+      "sha256": "3557b071df55e0b482c6841d718de2aef142d8b08660ec3799121cefb493db33",
+      "size": 13696
+    },
+    {
+      "path": "inputs/014/faction_names.json",
+      "sha256": "b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214",
+      "size": 709
+    },
+    {
+      "path": "inputs/015/social_life.py",
+      "sha256": "9e05b16061cfca8fdaa29e10ed65ccb38e3b9aaef7d71aa55ea23acbb4c59242",
+      "size": 10361
+    },
+    {
+      "path": "inputs/016/consequences.py",
+      "sha256": "c85d2eeeaac625cecad7425a7c77cbfdf70bc73632193f19e436abd6181a8554",
+      "size": 11733
+    },
+    {
+      "path": "inputs/017/corellia.py",
+      "sha256": "67b6dbf570968f1132aae70cd482a82c582ec64f3b7e862da1f16355b9a22d96",
+      "size": 5172
+    },
+    {
+      "path": "inputs/018/intel.py",
+      "sha256": "5cd527f9b2f7d0b3f4a3956655b1eccfee6baab63e914b92fbdf0785cf08e459",
+      "size": 16286
+    },
+    {
+      "path": "inputs/019/intel_cases.json",
+      "sha256": "4f0134ecacbfe26417f44f1e0a42cb4847c62fccf8a724243bef2eed6cae9e3d",
+      "size": 3843
+    }
+  ],
+  "output": {
+    "path": "output/seamless_contacts.html",
+    "sha256": "7863c6c65f390624af9e6c6b34dbfdc64c25cb3c25444df99b2b4a87450626d8",
+    "size": 10287
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/seamless_contacts.py",
+    "sha256": "9605648f8a1358e5934e14a24b854b7283cd3db912e97ab6d2c933e30b98b6c6",
+    "size": 14238
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Render public records with tools/seamless_contacts.py. Embed only last observed artwork and the local relay draft.",
+    "name": "seamless-contacts-1130",
+    "provenance": "source",
+    "roles": {
+      "layout": "Inline mobile overview, four tabs and reversible navigation."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/contact-index.json",
+        "tools/preview/contact_index.dart",
+        "lib/core/contact_book.dart",
+        "tools/campaign_save.py",
+        "tools/progression.py",
+        "tools/social.py",
+        "tools/world_sim.py",
+        "tools/ui_edit.py",
+        "tools/portrait_brief.py",
+        "lib/core/relay.dart",
+        "tools/flight.py",
+        "assets/gear_registry.json",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json",
+        "tools/social_life.py",
+        "tools/consequences.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json"
+      ],
+      "release": "1.13.0",
+      "source": "tools/seamless_contacts.py",
+      "target": "tools/preview/seamless_contacts.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Use the same public fields and relay contract.",
+        "role": "layout",
+        "skill": "contact-screen-1130@a86f2f20222b0f43cf5890e89029cec0a88d5054acf78cb7af1b7015e6e12aa6"
+      }
+    ]
+  }
+}

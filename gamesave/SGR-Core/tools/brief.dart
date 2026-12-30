@@ -1,3 +1,5 @@
+import '../lib/core/campaign_play.dart' show savedScene;
+import '../lib/core/story_focus.dart';
 import '../lib/core/action_director.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -5,6 +7,21 @@ import '../lib/core/campaign_folder.dart';
 import '../lib/core/scene_brief.dart';
 
 void main(List<String> args) {
+  if (args.length == 3 && args[1] == '--story' && args.last.trim().isNotEmpty) {
+    final snap = FolderCampaign(Directory(args.first)).load();
+    final records = snap['records'];
+    final scene = savedScene(snap);
+    final links = storyMemories(args.last, records['history']['events']);
+    stdout.writeln(jsonEncode({
+      'checkpoint': snap['sha256'],
+      'action': args.last,
+      'place': scene['locationId'],
+      'objective': scene['objective'],
+      if (links.isNotEmpty) 'optionalMemories': links,
+      'direction': storyDirection.trim(),
+    }));
+    return;
+  }
   if (args.isEmpty ||
       args.length > 2 ||
       (args.length == 2 && !['--host', '--text'].contains(args.last))) {

@@ -9,7 +9,9 @@ story bank (including environment() inference, actor bridges and
 forge pool lockstep), flight incidents, pressure fixtures,
 gear-import provenance and the sheet conversion fixtures,
 gate variety pools, location lore depth, narrator flavour cards,
-and the Aegis Accord crime/warrant/prison fixture. It
+the Aegis Accord crime/warrant/prison fixture, and the Batch A
+context-diet fixture (selection goldens, delta envelope, ledger,
+salvage corpus, unified policy), and the engine input fixtures. It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -1445,6 +1447,924 @@ def check(root):
                     rep.error('aegis.prison', wing.get('wing', '?'),
                               f'wing staff {member} is not a seed '
                               f'NPC')
+
+    # --- Batch A context diet fixture -----------------------------------
+    # Provisional contract for docs/context-diet.md: selection goldens are
+    # recomputed from the seed so a roster change cannot silently stale
+    # the measured token anatomy.
+    diet_src = _read(root, 'test/fixtures/context_diet.json')
+    if not diet_src:
+        rep.skipped.append('context diet fixture (absent)')
+    else:
+        diet, diet_dupes = _json_no_dupes(diet_src)
+        if diet_dupes:
+            rep.error('diet.schema', 'context_diet',
+                      f'fixture has duplicate keys {diet_dupes}')
+        if re.search(r'(?i)\bmagic\b|\bvader\b|\bConcord\b', diet_src):
+            rep.error('diet.canon', 'context_diet',
+                      'fixture breaks canon locks (the Force, never '
+                      'magic; no Vader labels; Aegis Accord)')
+        if not _read(root, 'docs/context-diet.md'):
+            rep.error('diet.pair', 'docs/context-diet.md',
+                      'context diet fixture needs its spec doc')
+        def _compact(obj):
+            return len(json.dumps(obj, ensure_ascii=False,
+                                  separators=(',', ':')))
+        anatomy = diet.get('measured_anatomy_chars', {})
+        before = anatomy.get('before', {})
+        if before.get('npc_directory_seed_rows_only') != _compact(npcs):
+            rep.error('diet.anatomy', 'npc_directory',
+                      'measured directory chars stale vs seed; '
+                      'regenerate the fixture')
+        if before.get('locations_all') != _compact(locations):
+            rep.error('diet.anatomy', 'locations',
+                      'measured location chars stale vs seed')
+        if anatomy.get('seed_npcs') != len(npcs) or \
+                anatomy.get('seed_locations') != len(locations):
+            rep.error('diet.anatomy', 'seed_counts',
+                      'fixture seed counts stale vs seed')
+        after_total = sum(anatomy.get('after_typical_LOC023', {}).values())
+        if not 0 < after_total <= 30000:
+            rep.error('diet.budget', 'after_typical_LOC023',
+                      f'after-diet sandbox call {after_total} chars '
+                      f'breaks the ~7.5k-token budget')
+        selection = diet.get('selection', {})
+        hidden = selection.get('hidden_location_ids_excluded_from_index',
+                               [])
+        if selection.get('public_location_index_count') != \
+                len(locations) - len(hidden):
+            rep.error('diet.selection', 'public_index',
+                      'public index count does not match seed minus '
+                      'hidden locations')
+        for hid in hidden:
+            if hid not in loc_ids:
+                rep.error('diet.selection', hid,
+                          f'hidden location {hid} is not a seed location')
+        if set(selection.get('routine_private_keys_dropped', [])) & \
+                set(selection.get('routine_public_keys', [])):
+            rep.error('diet.selection', 'routine_keys',
+                      'a private routine key is also public')
+        full_keys = [k for k in selection.get('full_row_keys', [])
+                     if k != 'routine']
+        for example in selection.get('examples', []):
+            loc = example.get('location_id')
+            residents = [n for n in npcs if n['loc_id'] == loc]
+            if example.get('full_npc_ids') != \
+                    [n['npc_id'] for n in residents]:
+                rep.error('diet.selection', loc,
+                          f'golden full-row ids for {loc} stale vs seed')
+            rows = [{k: n[k] for k in full_keys} for n in residents]
+            if example.get('full_chars') != _compact(rows):
+                rep.error('diet.selection', loc,
+                          f'golden full-row chars for {loc} stale')
+            if example.get('remote_omitted') != len(npcs) - len(residents):
+                rep.error('diet.selection', loc,
+                          f'remote-omitted count for {loc} stale')
+            if loc in hidden:
+                rep.error('diet.selection', loc,
+                          'a narrator-only location is a public example')
+        nira = [n for n in npcs if n['npc_id'] == 'CIV003']
+        loc023 = next((e for e in selection.get('examples', [])
+                       if e.get('location_id') == 'LOC023'), {})
+        if not nira or nira[0]['loc_id'] != 'LOC023' or \
+                'CIV003' not in loc023.get('full_npc_ids', []):
+            rep.error('diet.canon', 'CIV003',
+                      'Nira Sol CIV003 must be a full row at LOC023')
+        envelope = diet.get('delta_envelope', {})
+        overlap = set(envelope.get('keys', [])) & \
+            set(envelope.get('forbidden_keys', []))
+        if overlap:
+            rep.error('diet.envelope', 'delta_envelope',
+                      f'delta envelope both sends and forbids {overlap}')
+        for catalogue in ('npcDirectory', 'locations',
+                          'publicInstitutions', 'committedHistory'):
+            if catalogue not in envelope.get('forbidden_keys', []):
+                rep.error('diet.envelope', catalogue,
+                          f'{catalogue} must stay out of the delta')
+        ledger = diet.get('history_ledger', {})
+        if ledger.get('verbatim_scenes') not in (2, 3):
+            rep.error('diet.ledger', 'verbatim_scenes',
+                      'verbatim scene count outside the reviewed 2-3')
+        for line in ledger.get('examples', []):
+            if len(line) > ledger.get('ledger_line_max_chars', 0):
+                rep.error('diet.ledger', line[:40],
+                          'ledger example breaks its own length cap')
+        salvage = diet.get('salvage', {})
+        cases = salvage.get('cases', [])
+        case_ids = [c.get('id') for c in cases]
+        if len(case_ids) != len(set(case_ids)) or len(cases) < 12:
+            rep.error('diet.salvage', 'cases',
+                      'salvage corpus needs 12+ uniquely id-ed cases')
+        for case in cases:
+            if case.get('expected') not in salvage.get('outcomes', []):
+                rep.error('diet.salvage', case.get('id', '?'),
+                          'salvage case outcome outside the vocabulary')
+            if not str(case.get('input', '')).strip():
+                rep.error('diet.salvage', case.get('id', '?'),
+                          'salvage case has empty input')
+        if len(salvage.get('choice_pad_pool', [])) < 6:
+            rep.error('diet.salvage', 'choice_pad_pool',
+                      'pad pool must cover a full six-choice scene')
+        policy = diet.get('policy', {})
+        for name in ('core', 'sandbox_delta', 'folder_delta',
+                     'generation_delta'):
+            text = policy.get(name, '')
+            if policy.get('chars', {}).get(name) != len(text):
+                rep.error('diet.policy', name,
+                          f'policy char count for {name} stale')
+        core = policy.get('core', '')
+        for lock in ('player alone owns', 'locationId',
+                     'witnessed or legitimately learned'):
+            if lock not in core:
+                rep.error('diet.policy', 'core',
+                          f'core policy lost its {lock!r} lock')
+        if 'requiresResolution' not in policy.get('folder_delta', ''):
+            rep.error('diet.policy', 'folder_delta',
+                      'folder delta lost the requiresResolution verdict')
+        # Engine-computes rule (Nathan, 2026-12-30): the core policy
+        # must state it, brief/results must carry derived totals, and
+        # no template may ask the AI for a computed value.
+        for lock in ('handled by the engine', 'Never calculate, derive '
+                     'or estimate', 'narrate around it or request '
+                     'resolution', 'never invent it'):
+            if lock not in core:
+                rep.error('diet.derived', 'core',
+                          f'core policy lost the engine-computes '
+                          f'lock {lock!r}')
+        derived = diet.get('derived_results', {})
+        carry = set(derived.get('brief_must_carry', []))
+        withheld = set(derived.get('withheld_inputs', []))
+        if len(carry) < 12 or len(withheld) < 6 or carry & withheld:
+            rep.error('diet.derived', 'derived_results',
+                      'brief must carry derived totals and withhold '
+                      'formula inputs, disjointly')
+        if 'derivedResults' not in envelope.get('keys', []):
+            rep.error('diet.derived', 'delta_envelope',
+                      'generation delta must carry derivedResults')
+        asks = derived.get('forbidden_template_asks', [])
+        templates = ' '.join([policy.get('sandbox_delta', ''),
+                              policy.get('folder_delta', ''),
+                              policy.get('generation_delta', '')]
+                             + salvage.get('choice_pad_pool', []))
+        for ask in asks:
+            if ask.lower() in templates.lower():
+                rep.error('diet.derived', 'templates',
+                          f'template asks the AI to compute: {ask!r}')
+
+    # --- Batch B engine-inputs fixture -----------------------------------
+    # Provisional contract for docs/engine-inputs.md: anchoring tables,
+    # choice pools, reason-op bands, brief v2 golden and delta format.
+    # Rows are recomputed from their formulas/anchors so calibration
+    # cannot silently drift from the engine constants they cite.
+    inputs_src = _read(root, 'test/fixtures/engine_inputs.json')
+    if not inputs_src:
+        rep.skipped.append('engine inputs fixture (absent)')
+    else:
+        inputs, inputs_dupes = _json_no_dupes(inputs_src)
+        if inputs_dupes:
+            rep.error('inputs.schema', 'engine_inputs',
+                      f'fixture has duplicate keys {inputs_dupes}')
+        if re.search(r'(?i)\bmagic\b|\bvader\b|\bConcord\b', inputs_src):
+            rep.error('inputs.canon', 'engine_inputs',
+                      'fixture breaks a canon lock (Force vocabulary, '
+                      'no unproven Sith label, Aegis Accord name)')
+        if not _read(root, 'docs/engine-inputs.md'):
+            rep.error('inputs.pair', 'docs/engine-inputs.md',
+                      'engine inputs fixture needs its spec doc')
+        anchoring = inputs.get('anchoring', {})
+        # Foe bands: 7 ranks x 5 roles, recomputed from the formula,
+        # inside duel() bounds, monotonic across ranks per role.
+        foe = anchoring.get('foe_bands', {})
+        formula = foe.get('formula', {})
+        base_by_rank = formula.get('base_by_rank', {})
+        role_mods = formula.get('role_modifiers', {})
+        foe_rows = {(r.get('rank'), r.get('role')): r
+                    for r in foe.get('rows', [])}
+        ranks = ['E', 'D', 'C', 'B', 'A', 'S', 'EX']
+        roles = ['Anchor', 'Hunter', 'Control', 'Elite', 'Guardian']
+        if set(foe_rows) != {(r, role) for r in ranks for role in roles}:
+            rep.error('inputs.foe_coverage', 'foe_bands',
+                      'foe bands must cover every rank x role pair')
+        for (rank, role), row in foe_rows.items():
+            base = base_by_rank.get(rank, {})
+            mod = role_mods.get(role, {})
+            expect = {
+                'rating': base.get('rating', 0) + mod.get('rating_delta', 0),
+                'vitality': round(base.get('vitality', 0)
+                                  * mod.get('vitality_multiplier', 0)),
+                'attack': base.get('attack', 0) + mod.get('attack_delta', 0),
+                'range': mod.get('range')}
+            if any(row.get(k) != v for k, v in expect.items()):
+                rep.error('inputs.foe_formula', f'{rank}/{role}',
+                          f'foe row {row} != formula result {expect}')
+            if not (1 <= row.get('rating', 0) <= 200
+                    and 1 <= row.get('vitality', 0) <= 500
+                    and 1 <= row.get('attack', 0) <= 100):
+                rep.error('inputs.foe_bounds', f'{rank}/{role}',
+                          'foe row outside duel() opposition bounds')
+        for role in roles:
+            ratings = [foe_rows.get((r, role), {}).get('rating', 0)
+                       for r in ranks]
+            if ratings != sorted(ratings) or len(set(ratings)) != len(ranks):
+                rep.error('inputs.foe_monotonic', role,
+                          f'foe ratings not strictly increasing: {ratings}')
+        # Contract fees: every kind x risk, bands ordered and rising
+        # with risk, inside the factions.contract fee bound.
+        contract_rows = anchoring.get('contract_fees', {}).get('rows', [])
+        by_kind = {}
+        for row in contract_rows:
+            by_kind.setdefault(row.get('kind'), {})[row.get('risk')] = row
+            if not (0 <= row.get('fee_min', -1) <= row.get('fee_max', -1)
+                    <= 1000000):
+                rep.error('inputs.contract_band', str(row.get('kind')),
+                          f'contract fee band invalid: {row}')
+        for kind, risks in by_kind.items():
+            if set(risks) != {'routine', 'sensitive', 'critical'}:
+                rep.error('inputs.contract_coverage', str(kind),
+                          'contract kind must cover all three risk terms')
+                continue
+            fees = [risks[r]['fee_max'] for r in
+                    ('routine', 'sensitive', 'critical')]
+            if fees != sorted(fees):
+                rep.error('inputs.contract_monotonic', str(kind),
+                          f'contract fees do not rise with risk: {fees}')
+        # Crew pay: flight roles, skill bands tile 0-20, pay rises.
+        crew_rows = anchoring.get('crew_pay', {}).get('rows', [])
+        for role in ('pilot', 'navigator', 'engineer'):
+            rows = sorted((r for r in crew_rows if r.get('role') == role),
+                          key=lambda r: r.get('skill_min', 0))
+            covered = [s for r in rows
+                       for s in range(r.get('skill_min', 0),
+                                      r.get('skill_max', -1) + 1)]
+            pays = [r.get('pay_per_leg', 0) for r in rows]
+            if covered != list(range(21)) or pays != sorted(pays) \
+                    or not all(0 <= p <= 10000 for p in pays):
+                rep.error('inputs.crew_pay', role,
+                          'crew skill bands must tile 0-20 with rising '
+                          f'pay inside the flight bound: {rows}')
+        # Difficulty rubric: known domains/difficulties, all covered.
+        rubric_rows = anchoring.get('difficulty_rubric', {}).get('rows', [])
+        if {r.get('domain') for r in rubric_rows} != {
+                'social', 'engineering', 'force', 'duel'} or \
+                {r.get('difficulty') for r in rubric_rows} != {
+                'routine', 'challenging', 'extreme'} or \
+                len({r.get('tag') for r in rubric_rows}) != len(rubric_rows):
+            rep.error('inputs.rubric', 'difficulty_rubric',
+                      'rubric must cover all check domains and '
+                      'difficulties with unique tags')
+        targets = anchoring.get('difficulty_rubric', {}).get(
+            'targets_existing', {})
+        if targets != {'routine': 40, 'challenging': 75, 'extreme': 110}:
+            rep.error('inputs.rubric_targets', 'difficulty_rubric',
+                      'rubric targets drifted from progression TIER')
+        # Action minutes: unique, positive, sleep is a full night.
+        action_rows = anchoring.get('action_minutes', {}).get('rows', [])
+        minutes_by_action = {r.get('action'): r.get('minutes')
+                             for r in action_rows}
+        if len(minutes_by_action) != len(action_rows) or \
+                not all(type(m) is int and m > 0
+                        for m in minutes_by_action.values()) or \
+                minutes_by_action.get('sleep') != 480:
+            rep.error('inputs.action_minutes', 'action_minutes',
+                      'action minutes must be unique positive integers '
+                      'with sleep at 480')
+        # Choice pools: 4 domains, unique ids, minutes from the action
+        # table, difficulty only on checks, templates carry {target}.
+        choice = inputs.get('choice_metadata', {})
+        pools = choice.get('pools', {})
+        if set(pools) != {'social', 'intel', 'travel', 'gate'}:
+            rep.error('inputs.choice_domains', 'choice_metadata',
+                      'choice pools must cover social/intel/travel/gate')
+        seen_ids = set()
+        for domain, rows in pools.items():
+            if len(rows) < 6:
+                rep.error('inputs.choice_coverage', domain,
+                          'choice pool needs at least six scaffolds')
+            for row in rows:
+                if row.get('id') in seen_ids \
+                        or row.get('domain') != domain \
+                        or row.get('minutes') != minutes_by_action.get(
+                            row.get('minutes_action')) \
+                        or '{target}' not in row.get('label_template', '') \
+                        or (row.get('op') == 'check') != (
+                            row.get('difficulty') in
+                            ('routine', 'challenging', 'extreme')):
+                    rep.error('inputs.choice_row', str(row.get('id')),
+                              f'choice scaffold invalid: {row}')
+                seen_ids.add(row.get('id'))
+        # Reason ops: the nine ops, bands ordered; tier prices rise and
+        # contain desk STOCK prices for registry items of that tier;
+        # heal dice recomputed from the consumables fixture.
+        reason = inputs.get('reason_ops', {})
+        if [r.get('op') for r in reason.get('ops', [])] != [
+                'buy', 'sell', 'loot', 'heal', 'rest', 'bribe', 'fine',
+                'reward', 'travel-local']:
+            rep.error('inputs.reason_ops', 'reason_ops',
+                      'reason ops must be the nine documented ops')
+        for row in reason.get('ops', []):
+            if minutes_by_action.get(row.get('minutes_action')) is None:
+                rep.error('inputs.reason_minutes', str(row.get('op')),
+                          'reason op minutes_action not in action table')
+        tier_price = reason.get('tier_price', {})
+        band_max = [tier_price.get(t, [0, 0])[1] for t in 'EDCBAS']
+        if band_max != sorted(band_max) or any(
+                not (0 < lo <= hi) for lo, hi in tier_price.values()):
+            rep.error('inputs.tier_price', 'tier_price',
+                      'tier price bands must be positive and rising')
+        for item_name, (price, _minimum) in stock.items():
+            tier = registry.get(item_name, {}).get('tier')
+            if tier and not (tier_price[tier][0] <= price
+                             <= tier_price[tier][1]):
+                rep.error('inputs.stock_band', item_name,
+                          f'desk price {price} outside tier {tier} band '
+                          f'{tier_price[tier]}')
+        consumables_src = _read(root, 'test/fixtures/consumables.json')
+        if consumables_src:
+            consumables = json.loads(consumables_src).get('consumables', [])
+            for row in reason.get('heal_dice', []):
+                match = [c for c in consumables
+                         if c.get('name') == row.get('item')]
+                tokens = match[0].get('effect_tokens', []) if match else []
+                if f"heal:{row.get('dice')}" not in tokens:
+                    rep.error('inputs.heal_dice', str(row.get('item')),
+                              'heal row does not match consumables '
+                              'fixture effect token')
+        # Brief v2 golden: equipped totals/descriptions recomputed
+        # from the registry; present NPC is a seed NPC.
+        brief = inputs.get('brief_v2', {})
+        golden = brief.get('golden_brief', {})
+        snapshot = brief.get('golden_snapshot', {})
+        totals = {}
+        for item in golden.get('equipped_items', []):
+            reg = registry.get(item.get('name'), {})
+            if reg.get('effect') != item.get('effect') \
+                    or reg.get('bonus') != item.get('bonus') \
+                    or reg.get('description') != item.get('description'):
+                rep.error('inputs.brief_item', str(item.get('name')),
+                          'golden equipped item drifted from registry')
+            totals[item.get('effect')] = totals.get(item.get('effect'), 0) \
+                + item.get('bonus', 0)
+        # Quiet authority skill adds +6 social (progression SKILLS).
+        if 'Quiet authority' in snapshot.get('skills', []):
+            totals['social'] = totals.get('social', 0) + 6
+        if totals != golden.get('equipped_totals'):
+            rep.error('inputs.brief_totals', 'brief_v2',
+                      f'golden totals {golden.get("equipped_totals")} '
+                      f'!= recomputed {totals}')
+        for npc in golden.get('present_npcs', []):
+            if npc.get('id') not in {n['npc_id'] for n in npcs}:
+                rep.error('inputs.brief_npc', str(npc.get('id')),
+                          'golden present NPC is not a seed NPC')
+        # Delta proposal: example ops in vocabulary, patch paths
+        # allowlisted, receipt totals match the example deltas.
+        delta = inputs.get('delta_proposal', {})
+        vocab = set(delta.get('ops', []))
+        allow = set(delta.get('patch_allowlist', []))
+        forbid = set(delta.get('patch_forbidden', []))
+        if allow & forbid:
+            rep.error('inputs.delta_paths', 'delta_proposal',
+                      'patch allowlist and forbidden list overlap')
+        example = delta.get('example', {})
+        credits = minutes = 0
+        for op in example.get('deltas', []):
+            if op.get('op') not in vocab:
+                rep.error('inputs.delta_op', str(op.get('op')),
+                          'delta example uses unknown op')
+            if op.get('op') == 'patch-record' and \
+                    f"{op.get('record')}.{op.get('path')}" not in allow:
+                rep.error('inputs.delta_patch', str(op.get('path')),
+                          'delta example patches a non-allowlisted path')
+            if op.get('op') == 'reason-op':
+                credits += op.get('credits', 0)
+            if op.get('op') == 'set-clock':
+                minutes += op.get('minutes', 0)
+        receipt = delta.get('receipt_example', {})
+        if receipt.get('credits_delta') != credits \
+                or receipt.get('minutes_delta') != minutes \
+                or len(receipt.get('applied', [])) != len(
+                    example.get('deltas', [])):
+            rep.error('inputs.delta_receipt', 'delta_proposal',
+                      'receipt example does not match delta example')
+        measured = delta.get('measured_size_simulation', {})
+        if not (measured.get('delta_proposal_chars', 10 ** 9)
+                < measured.get('whole_record_echo_chars', 0) // 10):
+            rep.error('inputs.delta_size', 'delta_proposal',
+                      'measured delta must be under a tenth of the echo')
+        # Engine-computes rule (Nathan, 2026-12-30): inventory covers
+        # every formula domain; derived-table examples recompute.
+        inv_rows = inputs.get('formula_inventory', {}).get('rows', [])
+        inv_domains = [r.get('domain') for r in inv_rows]
+        if inv_domains != ['damage_health', 'skill_checks_difficulty',
+                           'prices_fees_pay', 'travel_time_fuel',
+                           'xp_progression_leveling', 'disposition_deltas',
+                           'faction_standing', 'economy_market_movement',
+                           'time_passage_deadlines', 'loot_rarity_rolls',
+                           'crafting_yields', 'ship_crew_stats',
+                           'gate_scaling', 'warrant_bounty_amounts',
+                           'prison_classification_scores'] or any(
+                not all(r.get(k) for k in (
+                    'was_ai_computing', 'engine_owns_now_via', 'evidence',
+                    'formula_table_status',
+                    'ai_receives_result_band_only', 'inputs_withheld'))
+                for r in inv_rows):
+            rep.error('inputs.inventory', 'formula_inventory',
+                      'inventory must cover all 15 domains with owner, '
+                      'evidence, status, result and withheld inputs')
+        derived = anchoring.get('derived_tables', {})
+        travel = derived.get('travel_fuel', {})
+        for ex in travel.get('examples', []):
+            band = travel.get('bands_existing', {}).get(ex.get('band'), {})
+            lane = travel.get('lanes_existing', {}).get(ex.get('lane'), {})
+            expect = {
+                'minutes': max(1, -(-band.get('base_minutes', 0)
+                    * ex.get('drive', 0) * lane.get('time_pct', 0)
+                    * (100 - ex.get('navigator_effective', 0)) // 30000)),
+                'fuel': -(-band.get('fuel', 0) * lane.get('burn_pct', 0)
+                    * (100 - ex.get('engineer_effective', 0)) // 10000),
+                'paid': band.get('tariff', 0) * lane.get('fare_pct', 0)
+                    // 100 + ex.get('result', {}).get('wages', 0),
+                'wages': ex.get('result', {}).get('wages', 0)}
+            if ex.get('result') != expect:
+                rep.error('inputs.derived_travel', str(ex.get('band')),
+                          f"travel example {ex.get('result')} != {expect}")
+        xp = derived.get('xp_progression', {})
+        n, targets_ok = 1000, True
+        level_targets = {}
+        for level in range(1, 51):
+            level_targets[level] = n
+            n = (n * 6 + 2) // 5
+        for level, value in xp.get('level_targets', {}).items():
+            if level_targets.get(int(level)) != value:
+                targets_ok = False
+        if not targets_ok or xp.get('check_xp_existing') != {
+                'routine': 250, 'challenging': 750, 'extreme': 2000}:
+            rep.error('inputs.derived_xp', 'xp_progression',
+                      'level targets or check XP drifted from '
+                      'progression.py')
+        for ex in derived.get('market_movement', {}).get('examples', []):
+            price = max(3, ex['base'] * (ex['index'] + 34
+                        - min(60, max(0, ex['stock']))
+                        + ex['damage'] * 5) // 100)
+            band = ('cheap' if price * 100 <= 85 * ex['base'] else
+                    'fair' if price * 100 <= 115 * ex['base'] else 'dear')
+            if (price, band) != (ex.get('price'), ex.get('band')):
+                rep.error('inputs.derived_market', str(ex),
+                          'market quote/band example does not recompute')
+        dist_w = {0: 10, 1: 5, 2: 2}
+        rarity_w = {'E-C': {'common': 3, 'uncommon': 2, 'rare': 1},
+                    'B-EX': {'common': 1, 'uncommon': 2, 'rare': 3}}
+        for ex in derived.get('loot_rolls', {}).get('weight_examples', []):
+            if ex.get('weight') != dist_w[ex['tier_distance']] * \
+                    rarity_w[ex['gate_band']][ex['rarity']]:
+                rep.error('inputs.derived_loot', str(ex),
+                          'loot weight example breaks the pool rule')
+        craft = derived.get('crafting_yields', {})
+        tier_order = 'EDCBAS'
+        craft_minutes = [craft.get('minutes_by_result_tier', {}).get(t, 0)
+                         for t in tier_order]
+        if craft_minutes != sorted(craft_minutes) or not all(craft_minutes):
+            rep.error('inputs.derived_craft', 'crafting_yields',
+                      'craft minutes must rise with result tier')
+        for ex in craft.get('examples', []):
+            weakest = min(ex['material_tiers'], key=tier_order.index)
+            if (ex.get('result_tier'), ex.get('yield_qty'),
+                    ex.get('minutes')) != (
+                    weakest, 1,
+                    craft['minutes_by_result_tier'][weakest]):
+                rep.error('inputs.derived_craft', str(ex),
+                          'craft example breaks weakest-link/yield/minutes')
+        for ex in derived.get('ship_crew_derived', {}).get('examples', []):
+            if 'fuel_capacity' in ex and (
+                    ex['fuel_capacity'] != 100 + 25 * ex['tank_upgrades']
+                    or ex['refuel_paid']
+                    != 8 * (ex['fuel_capacity'] - ex['fuel'])):
+                rep.error('inputs.derived_ship', str(ex),
+                          'ship capacity/refuel example does not recompute')
+            if 'repair_paid' in ex and ex['repair_paid'] != \
+                    (100 - ex['hull']) * (35 - ex['engineer_effective']):
+                rep.error('inputs.derived_ship', str(ex),
+                          'repair price example does not recompute')
+        for ex in derived.get('gate_scaling', {}).get('examples', []):
+            if ex.get('target') != 32 + 6 * ex['tier'] \
+                    + 3 * ex['pressure'] + (6 if ex['boss'] else 0) or \
+                    ex.get('yield_day') != ex['tier'] + 1 or \
+                    ex.get('yield_night') != 2 * (ex['tier'] + 1):
+                rep.error('inputs.derived_gate', str(ex),
+                          'gate target/yield example does not recompute')
+        bounty = derived.get('bounty_prison', {})
+        amounts = [bounty.get('bounty_by_class', {}).get(c, 0) for c in
+                   ('Cresh', 'Besh', 'Aurek', 'Aurek-Sealed')]
+        if amounts != sorted(amounts) or not all(amounts):
+            rep.error('inputs.derived_bounty', 'bounty_prison',
+                      'bounty must rise with custody class')
+        for ex in bounty.get('examples', []):
+            total = sum(ex['scores'])
+            cls = ('Cresh' if total <= 9 else 'Besh' if total <= 16
+                   else 'Aurek' if total <= 21 else 'Aurek-Sealed')
+            if (ex.get('total'), ex.get('class'), ex.get('bounty')) != (
+                    total, cls, bounty['bounty_by_class'][cls]):
+                rep.error('inputs.derived_bounty', str(ex),
+                          'classification/bounty example does not '
+                          'recompute from Aegis bands')
+        char = golden.get('character_derived', {})
+        snap_char = snapshot.get('character', {})
+        snap_prog = snapshot.get('progression', {})
+        def _band(cur, mx, words):
+            pct = cur * 100 // mx
+            return pct, (words[0] if pct >= 75 else words[1]
+                         if pct >= 50 else words[2] if pct >= 25
+                         else words[3])
+        vp, vb = _band(snap_char.get('vitality', 0),
+                       snap_char.get('max_vitality', 1),
+                       ('steady', 'hurt', 'badly hurt', 'critical'))
+        fp, fb = _band(snap_char.get('force', 0),
+                       snap_char.get('max_force', 1),
+                       ('full', 'strained', 'low', 'spent'))
+        if char.get('vitality', {}).get('percent') != vp or \
+                char.get('vitality', {}).get('band') != vb or \
+                char.get('force', {}).get('percent') != fp or \
+                char.get('force', {}).get('band') != fb or \
+                char.get('xp_to_next') != snap_prog.get('level_target', 0) \
+                - snap_prog.get('xp', 0) or \
+                'character_derived' not in brief.get('fields', []):
+            rep.error('inputs.brief_derived', 'brief_v2',
+                      'character-derived totals do not recompute from '
+                      'the golden snapshot')
+
+    # --- Batch C1 state engine fixture (presence-aware) ------------------
+    # Spec/fixture contract for disposition, missions/warrants/debts,
+    # conditions, folder cards, dressing, prose lint, social vocab and
+    # the host manifest (docs/state-engine.md). Hard rule: engine owns
+    # every formula; goldens are recomputed here so a drifted table
+    # fails instead of teaching the AI to calculate.
+    state_src = _read(root, 'test/fixtures/state_engine.json')
+    if not state_src:
+        rep.skipped.append('state engine fixture')
+    else:
+        state, dupes = _json_no_dupes(state_src)
+        for key in dupes:
+            rep.error('state.json', key, f'duplicate key {key} in state fixture')
+        if 'never calculates' not in state.get('meta', {}).get('hard_rule', ''):
+            rep.error('state.hard_rule', 'meta',
+                      'state fixture lost the engine-calculates hard rule')
+        disp = state.get('disposition', {})
+        rows = {r['code']: r for r in disp.get('event_deltas', [])}
+        if len(rows) != len(disp.get('event_deltas', [])):
+            rep.error('state.disposition', 'codes', 'duplicate disposition event code')
+        # Existing social_life EFFECTS must not drift.
+        life_src = _read(root, 'tools/social_life.py')
+        effects = _py_literal(life_src, 'EFFECTS') if life_src else None
+        if effects:
+            for code, deltas in effects.items():
+                row = rows.get(code)
+                if not row or not row.get('existing') or row['deltas'] != deltas:
+                    rep.error('state.disposition', code,
+                              f'existing EFFECTS row {code} drifted from social_life.py')
+        metrics = set(disp.get('metrics', []))
+        for code, row in rows.items():
+            if not set(row['deltas']) <= metrics:
+                rep.error('state.disposition', code,
+                          f'{code} deltas name unknown metrics')
+            if any(abs(v) > 15 for v in row['deltas'].values()):
+                rep.error('state.disposition', code, f'{code} delta out of band')
+            if not -3 <= row.get('reliability', 0) <= 3:
+                rep.error('state.disposition', code, f'{code} reliability out of band')
+            if 'attraction' in row['deltas'] and not row.get('existing'):
+                rep.error('state.disposition', code,
+                          f'{code} adds an attraction delta outside the guarded set')
+        bands = disp.get('bands', [])
+        if bands:
+            covered = [v for b in bands for v in range(b['min'], b['max'] + 1)]
+            if covered != list(range(101)):
+                rep.error('state.disposition', 'bands',
+                          'disposition bands do not tile 0..100 exactly')
+        gold = disp.get('golden', {})
+        after = dict(gold.get('base', {}))
+        for code in gold.get('codes', []):
+            for k, v in rows.get(code, {}).get('deltas', {}).items():
+                after[k] = max(0, min(100, after.get(k, 50) + v))
+        if after != gold.get('after'):
+            rep.error('state.disposition', 'golden',
+                      f'disposition golden recomputes to {after}')
+        # Missions / warrants / debts / classification formulas.
+        missions = state.get('missions', {})
+        stages = set(missions.get('stages', []))
+        for tr in missions.get('transitions', []):
+            if tr['from'] not in stages or tr['to'] not in stages:
+                rep.error('state.missions', tr.get('from', '?'),
+                          'mission transition names an unknown stage')
+        mg = missions.get('golden', {})
+        kind_days = missions.get('deadline_days', {}).get(mg.get('kind'))
+        if kind_days is None or mg.get('deadline_minute') != \
+                mg.get('accepted_minute', 0) + kind_days * 1440 or \
+                mg.get('minutes_until_deadline') != \
+                mg.get('deadline_minute', 0) - mg.get('now_minute', 0):
+            rep.error('state.missions', 'golden', 'mission deadline golden drifted')
+        bounty = state.get('warrants', {}).get('bounty', {})
+        wg = state.get('warrants', {}).get('golden', {})
+        raw = bounty.get('base', {}).get(wg.get('class'), 0) + \
+            bounty.get('per_score_point', 0) * wg.get('score_total', 0)
+        if wg.get('taken_alive'):
+            raw *= 1 + bounty.get('alive_bonus_fraction', 0)
+        raw *= 1 - min(bounty.get('injury_deduction_cap_fraction', 0),
+                       wg.get('injury_points', 0) *
+                       bounty.get('injury_deduction_per_point', 0))
+        if round(raw) != wg.get('bounty_credits'):
+            rep.error('state.warrants', 'golden',
+                      f'warrant bounty golden recomputes to {round(raw)}')
+        terms = state.get('debts', {}).get('terms', {}).get('creditor_kinds', {})
+        dg = state.get('debts', {}).get('golden', {})
+        term = terms.get(dg.get('creditor_kind'), {})
+        interest = min(term.get('cap_fraction', 0) * dg.get('principal', 0),
+                       dg.get('principal', 0) * term.get('rate_per_period', 0) *
+                       (dg.get('elapsed_days', 0) // max(1, term.get('period_days', 1))))
+        if round(dg.get('principal', 0) + interest) != dg.get('balance_credits'):
+            rep.error('state.debts', 'golden', 'debt balance golden drifted')
+        aegis_src = _read(root, 'test/fixtures/aegis_accord.json')
+        review_days = {}
+        if aegis_src:
+            for row in json.loads(aegis_src).get('classification', []):
+                review_days[row['class']] = row['review_days']
+        for case in state.get('classification', {}).get('goldens', []):
+            scores, total = case['scores'], sum(case['scores'].values())
+            cap, harm = scores['capability'], scores['harm']
+            if total >= 22 or case['escape_with_help'] or \
+                    (case['bleed_linked'] and cap >= 4):
+                cls = 'Aurek-Sealed'
+            elif total >= 17 or (cap == 5 and harm >= 4) or case['bleed_linked']:
+                cls = 'Aurek'
+            elif total >= 10 or cap == 4:
+                cls = 'Besh'
+            else:
+                cls = 'Cresh'
+            if total != case['total'] or cls != case['class'] or \
+                    (review_days and review_days.get(cls) != case['review_days']):
+                rep.error('state.classification', str(total),
+                          f'classification golden total={total} class={cls} drifted')
+        # Conditions join consumables fixture treatment names.
+        cons_src = _read(root, 'test/fixtures/consumables.json')
+        cons_names = ({c['name'] for c in json.loads(cons_src)['consumables']}
+                      if cons_src else set())
+        cond_rows = {r['code']: r for r in state.get('conditions', {}).get('rows', [])}
+        for code, row in cond_rows.items():
+            if row.get('treatment') and cons_names and \
+                    row['treatment'] not in cons_names:
+                rep.error('state.conditions', code,
+                          f"{code} treatment {row['treatment']} not in consumables")
+            if not (60 <= row.get('recovery_minutes', 0) <= 10080):
+                rep.error('state.conditions', code,
+                          f'{code} recovery_minutes out of band')
+        cg = state.get('conditions', {}).get('golden', {})
+        crow = cond_rows.get(cg.get('code'), {})
+        eff = crow.get('recovery_minutes', 0)
+        if cg.get('treated') and crow.get('treatment_factor'):
+            eff *= crow['treatment_factor']
+        if cg.get('rested'):
+            eff *= crow.get('rest_factor', 1)
+        if round(eff) != cg.get('effective_recovery_minutes'):
+            rep.error('state.conditions', 'golden', 'condition recovery golden drifted')
+        # Dressing coverage: every doctrine faction barked, every seed
+        # location dressed, hidden locations narrator-only.
+        dressing = state.get('dressing', {})
+        for code in sorted(doctrine):
+            if len(dressing.get('barks', {}).get(code, [])) < 3:
+                rep.error('state.dressing', code, f'{code} has fewer than 3 barks')
+        dressed = {r['loc_id']: r for r in dressing.get('location_dressing', [])}
+        for lid in loc_ids:
+            if lid not in dressed or len(dressed[lid]['lines']) < 2:
+                rep.error('state.dressing', lid, f'{lid} dressing missing/thin')
+        for lid in ('LOC027', 'LOC028', 'LOC032', 'LOC033'):
+            if lid in dressed and not dressed[lid].get('narrator_only'):
+                rep.error('state.dressing', lid, f'{lid} dressing must be narrator-only')
+        price_bands = dressing.get('price_bands', {})
+        pg = dressing.get('price_golden', {})
+        price = round(price_bands.get('goods', {}).get(pg.get('good'), 0) *
+                      price_bands.get('loc_multiplier', {}).get(pg.get('loc_kind'), 0) *
+                      price_bands.get('standing_factor', {}).get(pg.get('standing'), 0))
+        if price != pg.get('price_credits'):
+            rep.error('state.dressing', 'price_golden',
+                      f'price golden recomputes to {price}')
+        if len(dressing.get('minor_actors', [])) < 20:
+            rep.error('state.dressing', 'minor_actors', 'minor-actor pool too thin')
+        # Cards rule + goldens respect caps/secrecy.
+        cards = state.get('cards_folder', {})
+        cap = cards.get('caps', {}).get('faction_cards', 3)
+        for sel in cards.get('golden_selections', []):
+            picked = sel.get('selected', [])
+            if len([p for p in picked if not p.startswith('LOC')]) > cap:
+                rep.error('state.cards', sel.get('scene', '?'),
+                          'golden selection exceeds faction card cap')
+            if not picked or not picked[0].startswith('LOC'):
+                rep.error('state.cards', sel.get('scene', '?'),
+                          'golden selection lacks a location card')
+        # Prose lint lexicon lockstep with tools/prose_lint.py + corpus.
+        lint = state.get('prose_lint', {})
+        lint_src = _read(root, 'tools/prose_lint.py')
+        for rule in lint.get('rules', []):
+            if lint_src and f"'{rule['id']}'" not in lint_src:
+                rep.error('state.lint', rule['id'],
+                          f"lint rule {rule['id']} missing from prose_lint.py")
+        if len(lint.get('corpus', [])) < 20:
+            rep.error('state.lint', 'corpus', 'lint corpus too thin')
+        for case in lint.get('corpus', []):
+            if re.search(r'(?i)\bmagic\b|\bvader\b', case['prose']) and \
+                    not case['expect']:
+                rep.error('state.lint', 'corpus',
+                          'corpus pass case breaks canon locks')
+        # Social vocab joins existing goals; host manifest covers calls.
+        vocab = state.get('social_vocab', {})
+        if not {'PROTECT_PC', 'RETURN_FAVOR', 'DEMAND_ASSURANCE'} <= \
+                set(vocab.get('goals', [])):
+            rep.error('state.social_vocab', 'goals',
+                      'social goals lost existing GOALS values')
+        if len(state.get('host_manifest', [])) < 8:
+            rep.error('state.host_manifest', 'rows', 'host manifest too thin')
+        # Prompt guard: policy strings must not ask the AI to calculate;
+        # golden brief carries derived results, not raw inputs.
+        forbidden = state.get('prompt_guard', {}).get('forbidden_asks', [])
+        for rel in ('lib/core/narrative_context.dart',
+                    'lib/core/campaign_play.dart', 'lib/core/generation.dart'):
+            src = _read(root, rel).lower()
+            for ask in forbidden:
+                if ask.lower() in src:
+                    rep.error('state.prompt_guard', rel,
+                              f'{rel} asks the AI to {ask!r}')
+        brief = state.get('brief_derived', {}).get('golden_brief', {})
+        brief_text = json.dumps(brief)
+        for raw_input in ('score_total', 'rate_per_period', 'loc_multiplier',
+                          'recovery_minutes', 'deltas'):
+            if raw_input in brief_text:
+                rep.error('state.brief', raw_input,
+                          f'golden brief carries raw input {raw_input}')
+        if 'minutes_until_deadline' not in brief_text or \
+                'price_credits' not in brief_text:
+            rep.error('state.brief', 'golden',
+                      'golden brief missing derived totals')
+        # Canon locks over the whole fixture.
+        canon_src = state_src
+        for case in lint.get('corpus', []):
+            canon_src = canon_src.replace(case['prose'], '')
+        for rule in lint.get('rules', []):
+            if rule.get('pattern'):
+                canon_src = canon_src.replace(rule['pattern'], '')
+        if re.search(r'Aegis Concord', canon_src):
+            rep.error('state.canon', 'aegis', 'fixture uses the old Aegis name')
+
+    # --- Batch C2 polish pack fixture (presence-aware) -------------------
+    # Tier-3 fills in owning-table shape plus validator pack 2 joins
+    # (docs/polish-pack.md). Pool widenings shift seeded draws and land
+    # with a version bump; here they are checked, not wired.
+    polish_src = _read(root, 'test/fixtures/polish_pack.json')
+    if not polish_src:
+        rep.skipped.append('polish pack fixture')
+    else:
+        polish, dupes = _json_no_dupes(polish_src)
+        for key in dupes:
+            rep.error('polish.json', key, f'duplicate key {key} in polish fixture')
+        # Commerce STOCK join: every stocked name must resolve to gear,
+        # catalog or signature rows (supplier lookup crash guard).
+        factions_src = _read(root, 'tools/factions.py')
+        stock = _py_literal(factions_src, 'STOCK') if factions_src else None
+        if stock:
+            known = set(item_names) | set(base_gear)
+            for name in stock:
+                if name not in known and 'Repair kit' not in name and \
+                        'Secure communicator' not in name:
+                    rep.error('polish.commerce_stock', name,
+                              f'STOCK item {name} joins no gear table')
+        # Life pools keep existing strings, widen materially.
+        life = polish.get('life', {})
+        goal_texts = [g['text'] for g in life.get('daily_goals', [])]
+        for existing_goal in ('Check on an overdue contact',
+                              'Secure supplies for the next shift',
+                              'Pay back an old favor'):
+            if existing_goal not in goal_texts:
+                rep.error('polish.life_pools', existing_goal,
+                          'life goals dropped an existing string')
+        if len(goal_texts) < 18 or len(set(goal_texts)) != len(goal_texts):
+            rep.error('polish.life_pools', 'goals', 'life goal pool thin/duplicated')
+        if len(life.get('aspirations', [])) < 12:
+            rep.error('polish.life_pools', 'aspirations', 'aspiration pool thin')
+        # Gate palettes join sites; hazard shape name|tell|counter.
+        for row in polish.get('gate_palettes', []):
+            if row['loc_id'] not in site_keys:
+                rep.error('polish.gate_palettes', row['loc_id'],
+                          f"{row['loc_id']} palette addition has no gate site")
+            if len(row['add_hazard'].split('|')) != 3:
+                rep.error('polish.gate_palettes', row['loc_id'],
+                          'added hazard lacks name|tell|counter shape')
+            if row['foes_before'] >= 3 and row['hazards_before'] >= 3:
+                rep.error('polish.gate_palettes', row['loc_id'],
+                          'palette addition targets a non-thin site')
+        # Contact circles: pools/origins widened, nothing dropped.
+        for circle, row in polish.get('contact_circles', {}).items():
+            if len(row['pool']) < 8 or len(row['origins']) < 3:
+                rep.error('polish.contact_circles', circle,
+                          f'{circle} circle still thin')
+            if len(set(row['pool'])) != len(row['pool']):
+                rep.error('polish.contact_circles', circle,
+                          f'{circle} pool has duplicates')
+        # Crate themes: slot/effect vocabulary, unique names.
+        crate_names = []
+        for theme in polish.get('crate_themes', []):
+            if len(theme['items']) != 5:
+                rep.error('polish.crate_themes', theme['theme'],
+                          'crate theme must carry 5 items')
+            for item in theme['items']:
+                crate_names.append(item['name'])
+                if item['slot'] not in SLOTS or item['effect'] not in EFFECTS:
+                    rep.error('polish.crate_themes', item['name'],
+                              f"{item['name']} slot/effect outside vocabulary")
+                if item['name'] in item_names:
+                    rep.error('polish.crate_themes', item['name'],
+                              f"{item['name']} collides with shipped gear")
+        if len(crate_names) != len(set(crate_names)):
+            rep.error('polish.crate_themes', 'names', 'duplicate crate item name')
+        # Compiler pools/schedules/filler rules.
+        compiler = polish.get('compiler', {})
+        for pool, values in compiler.get('pools', {}).items():
+            if len(values) < 6 or len(set(values)) != len(values):
+                rep.error('polish.compiler', pool, f'compiler pool {pool} thin/dup')
+        if len(compiler.get('schedules', [])) < 5:
+            rep.error('polish.compiler', 'schedules', 'schedule templates thin')
+        # Armor ceiling measurement recomputed from the registry.
+        registry_src = _read(root, 'assets/gear_registry.json')
+        if registry_src:
+            gear = json.loads(registry_src).get('gear', {})
+            best = {}
+            for item in gear.values():
+                if item.get('effect') == 'armor':
+                    best[item['slot']] = max(best.get(item['slot'], 0),
+                                             item.get('bonus', 0))
+            ceiling = polish.get('armor_ceiling', {})
+            if best != ceiling.get('measured_best_per_slot') or \
+                    sum(best.values()) != ceiling.get('measured_stack_sum'):
+                rep.error('polish.armor_ceiling', 'measured',
+                          f'armor stack recomputes to {best} sum {sum(best.values())}')
+            # Registry fills cover every empty buff/description exactly.
+            fills = {(f['name'], f['field']) for f in polish.get('registry_fills', [])}
+            for name, item in gear.items():
+                for field in ('buff', 'description'):
+                    if not item.get(field) and (name, field) not in fills:
+                        rep.error('polish.registry_fills', name,
+                                  f'{name} empty {field} has no fill')
+            for name, field in fills:
+                if name not in gear or gear[name].get(field):
+                    rep.error('polish.registry_fills', name,
+                              f'fill for {name} {field} is stale')
+        # Flight responses join INCIDENTS.
+        flight_src = _read(root, 'tools/flight.py')
+        incidents = _py_literal(flight_src, 'INCIDENTS') if flight_src else None
+        if incidents:
+            covered = {r['incident'] for r in polish.get('flight_incident_responses', [])}
+            if covered != set(incidents):
+                rep.error('polish.flight_responses', 'coverage',
+                          'flight responses do not cover INCIDENTS exactly')
+        # Forge approach additions unique vs existing pool.
+        approach = polish.get('forge_approach_additions', [])
+        if len(approach) < 2 or len(set(approach)) != len(approach):
+            rep.error('polish.forge_approach', 'pool', 'approach additions thin/dup')
+        for word in approach:
+            if f"'{word}'" in forge_src:
+                rep.error('polish.forge_approach', word,
+                          f'approach {word} already in story_forge pool')
+        # Catalog additions join factions; story vocab reviewed.
+        for row in polish.get('catalog_additions', []):
+            if row['faction'] not in catalog:
+                rep.error('polish.catalog_additions', row['faction'],
+                          'catalog addition for unknown faction')
+        for row in polish.get('story_faction_vocab', []):
+            if row.get('faction_code') and row['faction_code'] not in catalog:
+                rep.error('polish.story_vocab', row['label'],
+                          'story vocab maps to unknown faction')
+        # Vocab drift record matches shipped rank sets.
+        drift = polish.get('vocab_drift', {}).get('ranks', {})
+        gate_src = _read(root, 'lib/core/gate.dart')
+        if gate_src and 'EX' in drift.get('gate.dart', []):
+            rep.error('polish.vocab_drift', 'ranks',
+                      'gate.dart ranks recorded with EX')
+        # Routes duties join seed NPCs and locations.
+        seed_by_id = {n['npc_id']: n for n in npcs}
+        for row in polish.get('routes_duties', []):
+            if row['npc_id'] not in seed_by_id:
+                rep.error('polish.routes_duties', row['npc_id'],
+                          'duty row for unknown NPC')
+            if row['place'] not in loc_names:
+                rep.error('polish.routes_duties', row['npc_id'],
+                          f"duty place {row['place']} is not a seed location")
+            if len(row['duties']) != 3:
+                rep.error('polish.routes_duties', row['npc_id'],
+                          'duty row must carry 3 duties')
+        # Examples carry shape keys; QoL rows present.
+        for ex in polish.get('examples', []):
+            if not ex.get('shape') or not ex.get('example'):
+                rep.error('polish.examples', str(ex)[:40], 'example missing shape/body')
+        if len(polish.get('examples', [])) < 6:
+            rep.error('polish.examples', 'rows', 'examples pack thin')
+        if len(polish.get('qol_display', [])) < 4:
+            rep.error('polish.qol_display', 'rows', 'QoL display spec thin')
+        if re.search(r'Aegis Concord', polish_src):
+            rep.error('polish.canon', 'aegis', 'fixture uses the old Aegis name')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),

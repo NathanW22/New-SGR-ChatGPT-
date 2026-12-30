@@ -51,6 +51,8 @@ def validate(records):
     for k in ('vitality','force'):
         require(type(pc.get('max_'+k)) is int and pc[k]<=pc['max_'+k], 'Resource exceeds maximum')
     require(isinstance(records['history'].get('events'),list), 'Missing event ledger')
+    from intel import validate as validate_intel
+    validate_intel(records)
     if 'progression' in records:
         from progression import validate as validate_progression
         validate_progression(records['progression'],pc)
@@ -156,6 +158,10 @@ def commit(root, proposal, *, preview=False):
             require(old['records']['context_pack'].get('pending_action')!=PENDING,'Resolve the flight decision')
             changes=proposal['records']; require(set(changes)<=set(RECORDS),'Unknown record')
             records=copy.deepcopy({**old['records'],**changes})
+        if 'decision' not in original:
+            from intel import cases, marks
+            require(cases(records)==cases(old['records']) and marks(records)==marks(old['records']),
+                    'Investigation records require a reviewed decision')
         records.pop('social',None)
         records.pop('world_sim',None)
         validate(records)

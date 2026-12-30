@@ -10,9 +10,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'narrator.dart';
-import 'core/routes.dart';
+import 'core/sandbox_context.dart';
 import 'core/generation.dart';
-import 'core/civic.dart';
 import 'store.dart';
 import 'creator.dart';
 import 'character_profile.dart';
@@ -164,9 +163,6 @@ class _PlayState extends State<Play> {
       final u = await widget.store.read();
       final seed = jsonDecode(await rootBundle.loadString('assets/seed.json'))
           as Map<String, dynamic>;
-      final locations = <String, String>{
-        for (final x in seed['locations']) x['location_id']: x['name']
-      };
       Map<String, dynamic>? profile;
       if (u.activeCharacter == null) {
         if (!mounted) return;
@@ -182,26 +178,8 @@ class _PlayState extends State<Play> {
               'Existing sandbox character has no playable scene. Use a fresh database.');
       }
       final hour = (9 + u.turn ~/ 6) % 24;
-      final route = Timeline();
-      final directory = <Map<String, dynamic>>[];
-      for (final row in seed['npcs']) {
-        final routine = route.brief(row, u.day, hour);
-        if (routine['alive'] == false) continue;
-        final entry = <String, dynamic>{...row, 'routine': routine};
-        if (routine.containsKey('where')) entry.remove('loc_id');
-        directory.add(entry);
-      }
-      final ports = {
-        for (final e in civic.entries)
-          'LOC${e.key.toString().padLeft(3, '0')}': {
-            'authority': e.value.authority(u.day),
-            'market': e.value.market,
-            'council': e.value.chamber,
-            'school': e.value.college,
-            'outpost': e.value.post,
-            'issue': e.value.issue
-          }
-      };
+      final sandbox = SandboxContext(seed, u.day, hour);
+      final locations = sandbox.allowed(scene?['locationId']);
       final saved = await widget.store.residents();
       final (next, batch) = await generateScene(
           widget.narrator,
@@ -209,16 +187,15 @@ class _PlayState extends State<Play> {
             'day': u.day,
             'turn': u.turn,
             'profile': profile,
-            'locations': seed['locations'],
-            'npcDirectory': directory,
             'localNpcs': [
               for (final n in saved)
-                if (scene == null || n['locationId'] == scene!['locationId'])
+                if (scene != null && n['locationId'] == scene!['locationId'])
                   residentView(n, locations[n["locationId"]] ?? "Unknown")
             ],
-            'localGates': await widget.store.gateViews(scene?['locationId']),
+            'localGates': scene == null
+                ? []
+                : await widget.store.gateViews(scene?['locationId']),
             'approximateShiftHour': hour,
-            'publicInstitutions': ports,
             'previousScene': scene,
             'committedHistory':
                 await widget.store.narrativeHistory(u.activeCharacter),
@@ -229,7 +206,8 @@ class _PlayState extends State<Play> {
             for (final n in [...seed['npcs'], ...saved])
               if (n['name'] is String) n['name'] as String
           ],
-          residents: saved);
+          residents: saved,
+          sandbox: sandbox);
       await widget.store.commitScene(
           expected: u,
           profile: profile,

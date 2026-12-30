@@ -287,6 +287,7 @@ Brief actionPlan(Brief snapshot, {bool host = false, String? writeIn}) {
       'pending',
       'check',
       'faction',
+      'investigate',
       'social'
     }.contains(resolver)) return deny('unknown resolver');
     if (mode == 'story' && ['gate', 'pending', 'combat'].contains(resolver))

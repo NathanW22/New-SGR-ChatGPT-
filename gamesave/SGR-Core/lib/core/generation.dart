@@ -1,6 +1,8 @@
+import 'story_focus.dart';
 import 'dart:convert';
 import 'gate.dart';
 import 'repair.dart';
+import 'sandbox_context.dart';
 import 'narrative_context.dart';
 import '../narrator.dart';
 
@@ -318,7 +320,10 @@ List<String> _sceneFactions(RecordMap context, String? location) {
   }
 
   for (final row in context['npcDirectory'] ?? const []) {
-    if (row is Map && row['loc_id'] == location) add(row['faction_id']);
+    if (row is Map &&
+        (row['loc_id'] == location ||
+            (context['currentLocation']?['location_id'] == location &&
+                row.containsKey('routine')))) add(row['faction_id']);
   }
   final site = sites[location];
   if (site != null) {
@@ -335,20 +340,49 @@ Future<(Opening, GenerationBatch)> generateScene(
     RecordMap context,
     Map<String, String> locations,
     Iterable<String> knownNames,
-    {List<RecordMap> residents = const []}) async {
+    {List<RecordMap> residents = const [],
+    SandboxContext? sandbox}) async {
   final previous = context['previousScene'] as RecordMap?;
   final previousLocation = previous?['locationId'] as String?;
+  final history = context['committedHistory'] as List? ?? const [];
+  final memories = storyMemories(
+      context['playerAction'] is String ? context['playerAction'] : '',
+      history);
+  final first = <String, dynamic>{
+    ...context,
+    if (memories.isNotEmpty) 'optionalMemories': memories
+  };
+  if (sandbox != null) {
+    first.addAll(sandbox.select(previousLocation, history));
+    first['committedHistory'] = lightweightHistory(history);
+    if (previous != null &&
+        history.isNotEmpty &&
+        history.last['scene']?['locationId'] == previousLocation &&
+        history.last['scene']?['prose'] == previous['prose']) {
+      first.remove('previousScene');
+    }
+  }
+  final factions = _sceneFactions(first, previousLocation);
+  final locks = options(previousLocation);
+  if (sandbox != null && previousLocation != null) {
+    final keep = {...factions, context['profile']?['faction'], 'NONE'};
+    (locks['factions'] as Map).removeWhere((k, v) => !keep.contains(k));
+  }
   final raw = await narrator.generate(
-      narrativePolicy +
-          narratorCards(
-              locationId: previousLocation,
-              factionIds: _sceneFactions(context, previousLocation)) +
-          requestPolicy,
-      {...context, 'generatorOptions': options(previous?['locationId'])});
+      storyDirection +
+          narrativePolicy +
+          narratorCards(locationId: previousLocation, factionIds: factions) +
+          requestPolicy +
+          (sandbox == null
+              ? ''
+              : ' Opening tuples are ID, name, public place and faction. Only local residents may enter. mentionedElsewhere is historical context.'),
+      {...first, 'generatorOptions': locks});
   final req = jsonDecode(raw);
   if (req is! RecordMap) throw const FormatException('Scene JSON expected');
   final location = req['locationId'];
-  if (!locations.containsKey(location))
+  if (!locations.containsKey(location) ||
+      (sandbox != null &&
+          !sandbox.allowed(previousLocation).containsKey(location)))
     throw const FormatException('Unknown location');
   validateSceneContinuity(location, previous);
   var batch = const GenerationBatch();
@@ -371,9 +405,27 @@ Future<(Opening, GenerationBatch)> generateScene(
         ],
         hasGate: (context['localGates'] as List).any(
             (g) => g['locationId'] == location && g['status'] != 'cleared'));
+    final local = sandbox?.select(location, history) ?? context;
+    final delta = <String, dynamic>{
+      for (final key in ['day', 'turn', 'playerAction', 'localGates'])
+        if (context.containsKey(key)) key: context[key],
+      'locationId': location,
+      if (memories.isNotEmpty) 'optionalMemories': memories,
+      if (previous != null)
+        'previousSceneStub': {
+          'locationId': previousLocation,
+          'objective': previous['objective'],
+          'proseTail': clipScene(previous['prose'] ?? '', 600, tail: true)
+        },
+      'localFullNpcs': [
+        ...local['npcDirectory'] ?? [],
+        ...context['localNpcs'] ?? []
+      ],
+      ...batch.publicView
+    };
     result = await narrator.generate(
-        '$narrativePolicy${narratorCards(locationId: location as String, factionIds: _sceneFactions(context, location))}\nReturn the final scene at $location using only compiled public records. Compare repairCandidates to the committed story, location, faction, role, injuries and possessions. Include approvedRepairs with only verified IDs. Do not use rejected additions or reveal unobserved history. No further generation. Respect Gate visibility and lastResult. Never reveal unobserved facts.',
-        {...context, ...batch.publicView});
+        '$storyDirection$narrativePolicy${narratorCards(locationId: location as String, factionIds: _sceneFactions(local, location))}\nReturn the final scene at $location using only compiled public records. Compare repairCandidates to the committed story, location, faction, role, injuries and possessions. Include approvedRepairs with only verified IDs. Do not use rejected additions or reveal unobserved history. No further generation. Respect Gate visibility and lastResult. Never reveal unobserved facts.',
+        sandbox == null ? {...context, ...batch.publicView} : delta);
     final finalJson = jsonDecode(result);
     if (finalJson is! Map ||
         finalJson.containsKey('npcRequests') ||

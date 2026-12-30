@@ -15,6 +15,7 @@ GOALS = {'PC_SAVED_ME': 'PROTECT_PC', 'PC_REFUSED_HELP': 'SEEK_ALTERNATIVE',
          'PC_BETRAYED_ME': 'VERIFY_CLAIMS', 'PROMISE_KEPT': 'RETURN_FAVOR',
          'PROMISE_BROKEN': 'DEMAND_ASSURANCE', 'PROMISE_EXPIRED': 'SEEK_ALTERNATIVE'}
 SHAPES = {
+    'betrayal': 'target text witnesses',
     'observe': 'code text witnesses', 'recall': 'actor memory',
     'report': 'sender recipient memory route', 'receipt': 'report status',
     'promise': 'by to terms due_turn', 'resolve': 'promise status reason',
@@ -107,7 +108,10 @@ def validate(state, turn):
     for k,e in events.items():
         require(isinstance(e,dict) and type(e.get('turn')) is int and 0 <= e['turn'] <= turn
                 and e.get('kind') in {*SHAPES, 'prior', 'relay', 'decision'}, 'Invalid social event')
-        if e['kind']=='interaction':
+        if e['kind']=='interaction' and 'incident' in e:
+            from consequences import validate_impact
+            validate_impact(state,k,e)
+        elif e['kind']=='interaction':
             source = events.get(e.get('because'),{})
             require(e.get('actor') in actors and e.get('other') in actors and e['actor']!=e['other']
                     and source.get('kind') in ('observe','resolve')
@@ -143,6 +147,8 @@ def validate(state, turn):
                 p['by'] in actors and p['to'] in actors and p['by'] != p['to'] and
                 p['status'] in ('OPEN',*TERMINAL) and type(p['due_turn']) is int and
                 (p['status']!='OPEN' or p['due_turn']>turn), 'Invalid promise')
+    from consequences import validate_routes
+    validate_routes(state)
     for key,msg in state['reports'].items():
         require(key in events and events[key]['kind'] in ('report','relay') and
                 msg['sender'] in actors and msg['recipient'] in actors and
@@ -204,6 +210,8 @@ def advance(r, previous, action, updates, *, before=None):
 
     now = minute(r['clock_state']) if r['clock_state'].get('local_time') else None
     start = minute(before) if before and before.get('local_time') else None
+    from consequences import tick, betrayal
+    tick(state,people,now,action,turn)
     due_plans(state,people,start,now,action,turn,lambda at: expire(True,at))
     expire(True)
     for sequence,u in enumerate(updates):
@@ -214,7 +222,11 @@ def advance(r, previous, action, updates, *, before=None):
         fields = set(SHAPES[op].split()) | {'op','id'}
         optional = {'interaction':'scope','plan':'recipient','promise':'due_at', 'observe':'shared', 'receipt':'acknowledged'}.get(op)
         require(set(u)==fields or (optional and set(u)==fields|{optional}), 'Wrong fields for '+op)
-        if op=='interaction':
+        if op=='betrayal':
+            require(not any(e.get('action')==action and 'offender' in e for e in events.values()),
+                    'Only one betrayal incident per decision')
+            betrayal(state,people,pc,u,turn,action,now)
+        elif op=='interaction':
             pair(u['actor'],u['other'])
             require(isinstance(u['because'],str) and token(u['response']), 'Invalid response')
             add(state,key,op,action,turn,**interact(state,people,pc,u,turn,action,sequence))
@@ -223,6 +235,9 @@ def advance(r, previous, action, updates, *, before=None):
             recalled(who,u['because'])
             if 'recipient' in u:
                 pair(who,u['recipient'])
+                cause=events[u['because']]
+                require('offender' not in events.get(cause.get('root',u['because']),{}),
+                        'Betrayal routes are engine-managed')
             add(state,key,op,action,turn,**plan(state,who,people[who],u,now,pc))
         elif op=='observe':
             witnesses, code = u['witnesses'],u['code']
@@ -250,6 +265,8 @@ def advance(r, previous, action, updates, *, before=None):
             pair(sender,target)
             require('CONTACT' not in limits(state,target,sender),'Contact boundary active')
             e = recalled(sender,u['memory'])
+            require('offender' not in events.get(e.get('root',u['memory']),{}),
+                    'Betrayal routes are engine-managed')
             require(short(u['route']), 'A report requires a route')
             add(state,key,op,action,turn,memory=u['memory'],sender=sender,recipient=target)
             state['reports'][key] = dict(sender=sender,recipient=target,route=u['route'],status='queued',
@@ -257,7 +274,7 @@ def advance(r, previous, action, updates, *, before=None):
         elif op=='receipt':
             msg = state['reports'].get(u['report'])
             status = u['status']
-            require(msg and msg['status'] in ('queued','ringing') and status in ('delivered','failed'),
+            require(msg and not msg.get('automatic') and msg['status'] in ('queued','ringing') and status in ('delivered','failed'),
                     'Invalid or duplicate receipt')
             require(events[u['report']]['turn']<turn,'Delivery requires a later confirmed event')
             ack=u.get('acknowledged',False)
@@ -323,7 +340,9 @@ def perspective(state, who):
 def contact_rows(state, pc, who):
     """Return only shared, player-facing entries. Never expose private goals or IDs."""
     for event in changes(state,who,pc,True):
-        label=event['response'].replace('_',' ').capitalize()
+        label={'PC_BETRAYED_ME':'Betrayed by you','SAW_BETRAYAL':'Witnessed betrayal',
+               'SAW_ALLY_BETRAYED':'Witnessed betrayal of an ally'}.get(
+                   event['response'],event['response'].replace('_',' ').capitalize())
         value=', '.join(f'{k} {v:+d}' for k,v in event['effects'].items())
         yield ('history',label,value or event['scope'].replace('_',' ').title(),'Turn '+str(event['turn']))
     for scope in limits(state,who,pc,True):

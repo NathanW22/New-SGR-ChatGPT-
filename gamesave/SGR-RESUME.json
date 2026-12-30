@@ -1,7 +1,7 @@
 {
   "owner": "SGR",
-  "version": "1.12.1",
-  "release": "12221351beb57935b509146689890bef7ff737aa21159881a96355f760c50fbe",
+  "version": "1.13.0",
+  "release": "8bdc551f0d73644b7d5da2fb66b9564e623696f6392a9efcdf98c8a4817f99d6",
   "format": "folder",
   "checkpoint": {
     "day": 2,
@@ -79,6 +79,6 @@
     "ignoreUntilRefreshed": []
   },
   "fixes": [],
-  "backup": "gamesave.before-SGR-1.12.1-53224d0a4c",
-  "backupFingerprint": "3b751d35d48b32c1bacad7fc2ae7b83150611d28a4b5a16f02ae9236a097439e"
+  "backup": "gamesave.before-SGR-1.13.0-729aaad615",
+  "backupFingerprint": "c25c3cde3f11bc4fc7ce7b48caef5406ed0603327cb0941ccedff3bb9cc12aab"
 }

@@ -31,8 +31,12 @@ def choose(snapshot, slot, text=None):
     require(selection is not None, 'Action unavailable. Review the current scene.')
     intent = dict(slot=slot, **selection)
     checkpoint = snapshot['sha256']
-    return dict(expected_revision=snapshot['revision'], checkpoint=checkpoint,
+    proposal = dict(expected_revision=snapshot['revision'], checkpoint=checkpoint,
                 action_id='decision-'+digest([checkpoint, intent]), decision=intent)
+    if intent['resolver']=='investigate':
+        from intel import mapped
+        return mapped(snapshot,proposal)
+    return proposal
 
 
 def narration(scene):
@@ -67,7 +71,13 @@ def prepare(snapshot, proposal):
     require(owner != 'relay', 'Use relay --request with decision.relay and review before confirming')
     require(owner not in ('inspect','pending','gate','review'), 'Review the outstanding decision with its host')
     outcome = proposal['outcome']
-    allowed = {'scene','progression_updates','world_updates','social_updates','faction_exchange','appearance_updates'}
+    case_action = isinstance(outcome,dict) and 'investigation' in outcome
+    if owner=='investigate':
+        require(case_action,'Required investigation outcome missing')
+    if case_action:
+        require(owner in ('story','investigate') and set(outcome)=={'scene','investigation'},
+                'Resolve a case separately')
+    allowed = {'investigation','scene','progression_updates','world_updates','social_updates','faction_exchange','appearance_updates'}
     require(isinstance(outcome,dict) and set(outcome) <= allowed, 'Use only reviewed outcome fields')
     scene = outcome.get('scene')
     narration(scene)
@@ -85,7 +95,7 @@ def prepare(snapshot, proposal):
         require('faction_exchange' in outcome, 'Supply verified exchange terms')
     if owner == 'social':
         require(outcome.get('social_updates'), 'Supply a witnessed social operation')
-    result.update({k:v for k,v in outcome.items() if k!='scene'})
+    result.update({k:v for k,v in outcome.items() if k not in ('scene','investigation')})
     changes = {k:copy.deepcopy(snapshot['records'][k])
                for k in ('clock_state','context_pack','character','history')}
     clock, context = changes['clock_state'], changes['context_pack']
@@ -104,4 +114,7 @@ def prepare(snapshot, proposal):
     changes['history']['events'].append(dict(action_id=result['action_id'],action=intent['label'],
         turn=clock['turn'],day=clock['day'],time=clock.get('local_time'),event=scene['prose'],
         minutes=intent['minutes'],credits_spent=intent['credits']))
+    if case_action:
+        from intel import resolve
+        result['progression_updates']=resolve(snapshot,proposal,changes)
     return dict(**result,records=changes)

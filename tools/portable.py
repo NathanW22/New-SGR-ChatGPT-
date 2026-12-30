@@ -38,6 +38,8 @@ def package(save, target):
         export_dir.mkdir()
         contacts(isolated,export_dir/f'SGR-Contacts-{VERSION}.html')
         loadout(isolated,export_dir/f'SGR-Loadout-{VERSION}.html')
+        from casebook import export as casebook
+        casebook(isolated,export_dir/f'SGR-Casebook-{VERSION}.html')
         (work/'RESUME.json').write_bytes(encode(card))
         payload={p.relative_to(work).as_posix():p for p in work.rglob('*')
                  if p.is_file() and p.name!='snapshot.zip'}

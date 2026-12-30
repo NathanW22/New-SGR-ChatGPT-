@@ -1,7 +1,7 @@
 name: star_gate_runner
 description: Persistent text RPG foundation.
 publish_to: none
-version: 1.12.1+29
+version: 1.13.0+30
 environment:
   sdk: '>=3.4.0 <4.0.0'
 dependencies:

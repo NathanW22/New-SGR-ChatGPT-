@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "kind": "narrator_flags_contract",
+  "status": "provisional fixture; no engine code reads this yet (docs/parallel-development.md)",
+  "emission": {
+    "max_per_turn": 2,
+    "categories": {
+      "formula": "formula/result dispute",
+      "lore": "lore/canon conflict",
+      "state": "state inconsistency",
+      "choice": "choice quality",
+      "missing": "missing data",
+      "tone": "tone/voice",
+      "other": "other"
+    },
+    "severities": [
+      "low",
+      "med",
+      "high"
+    ],
+    "field_caps": {
+      "engine": 120,
+      "expect": 120,
+      "why": 160
+    },
+    "max_flag_chars": 512,
+    "policy_text": "Engine results are binding: every calculation, formula and derived value is engine-handled, so use results exactly as given. If you disagree with a result, a fact, or the available choices, comply in the prose and add an optional flags list (max 2) naming the disagreement; never argue with the engine in prose and never override its result silently. Flag shape: {\"cat\":\"formula|lore|state|choice|missing|tone|other\",\"sev\":\"low|med|high\",\"engine\":\"what the engine gave\",\"expect\":\"what you expected\",\"why\":\"one short reason\",\"refs\":{\"loc\":\"LOC000\",\"npc\":[\"ID\"],\"mission\":\"id\"}}.",
+    "policy_chars": 577
+  },
+  "stored_record": {
+    "file": "gamesave/narrator_flags.jsonl",
+    "format": "append-only JSONL sidecar, outside the checksummed campaign_state.json snapshot",
+    "occurrence_fields": [
+      "v",
+      "id",
+      "fp",
+      "cat",
+      "sev",
+      "engine",
+      "expect",
+      "why",
+      "refs?",
+      "turn",
+      "day",
+      "revision",
+      "version"
+    ],
+    "aggregate_fields": [
+      "id",
+      "fp",
+      "cat",
+      "sev",
+      "engine",
+      "expect",
+      "why",
+      "refs",
+      "count",
+      "first_seen",
+      "last_seen",
+      "status"
+    ],
+    "fingerprint": "sha256(cat|norm(engine)|norm(expect)|loc|sorted(npc)|mission)[:16]; why/turn excluded so reworded repeats dedupe"
+  },
+  "examples": [
+    {
+      "name": "formula_duel_damage",
+      "flag": {
+        "cat": "formula",
+        "sev": "high",
+        "engine": "duel hit settled for 14 damage against armor total 9",
+        "expect": "armor should have reduced it to about 5",
+        "why": "armor bonus appears counted for the attacker, not the defender",
+        "refs": {
+          "loc": "LOC023"
+        }
+      },
+      "stamp": {
+        "turn": 41,
+        "day": 6,
+        "revision": 40,
+        "version": "1.12.1+29"
+      },
+      "expect_fp": "a1bb95a4ca949b14",
+      "expect_id": "FLG-a1bb95a4ca94"
+    },
+    {
+      "name": "lore_npc_location",
+      "flag": {
+        "cat": "lore",
+        "sev": "med",
+        "engine": "seed places the contact at LOC023 this shift",
+        "expect": "their routine puts them off-world until day 8",
+        "why": "scene presence conflicts with the established routine",
+        "refs": {
+          "loc": "LOC023",
+          "npc": [
+            "CIV003"
+          ]
+        }
+      },
+      "stamp": {
+        "turn": 42,
+        "day": 6,
+        "revision": 41,
+        "version": "1.12.1+29"
+      },
+      "expect_fp": "0f413ae3edbdc5db",
+      "expect_id": "FLG-0f413ae3edbd"
+    },
+    {
+      "name": "state_item_custody",
+      "flag": {
+        "cat": "state",
+        "sev": "high",
+        "engine": "inventory lists the datapad with the PC",
+        "expect": "it was handed to the broker two scenes ago",
+        "why": "custody record and committed prose disagree",
+        "refs": {
+          "mission": "false_betrayal"
+        }
+      },
+      "stamp": {
+        "turn": 43,
+        "day": 6,
+        "revision": 42,
+        "version": "1.12.1+29"
+      },
+      "expect_fp": "379ecbcb91bbafa3",
+      "expect_id": "FLG-379ecbcb91bb"
+    },
+    {
+      "name": "choice_duplicate_intent",
+      "flag": {
+        "cat": "choice",
+        "sev": "low",
+        "engine": "choices 2 and 5 both resolve to questioning the broker",
+        "expect": "six choices should cover distinct intents",
+        "why": "duplicate intent wastes a decision slot",
+        "refs": {
+          "loc": "LOC023"
+        }
+      },
+      "stamp": {
+        "turn": 44,
+        "day": 7,
+        "revision": 43,
+        "version": "1.12.1+29"
+      },
+      "expect_fp": "ea7d65d958314edf",
+      "expect_id": "FLG-ea7d65d95831"
+    },
+    {
+      "name": "missing_price_band",
+      "flag": {
+        "cat": "missing",
+        "sev": "med",
+        "engine": "no price band supplied for a used speeder",
+        "expect": "an anchoring band like other commerce goods",
+        "why": "had to invent a price with no engine input",
+        "refs": {
+          "loc": "LOC001"
+        }
+      },
+      "stamp": {
+        "turn": 45,
+        "day": 7,
+        "revision": 44,
+        "version": "1.12.1+29"
+      },
+      "expect_fp": "967873a07f5f4e4c",
+      "expect_id": "FLG-967873a07f5f"
+    },
+    {
+      "name": "tone_faction_voice",
+      "flag": {
+        "cat": "tone",
+        "sev": "low",
+        "engine": "faction card voice is terse and formal",
+        "expect": "dockside crew should sound rougher",
+        "why": "card voice flattens a working crew into officials",
+        "refs": {
+          "loc": "LOC001"
+        }
+      },
+      "stamp": {
+        "turn": 46,
+        "day": 7,
+        "revision": 45,
+        "version": "1.12.1+29"
+      },
+      "expect_fp": "00308dcd9a4ac05f",
+      "expect_id": "FLG-00308dcd9a4a"
+    },
+    {
+      "name": "other_clock_display",
+      "flag": {
+        "cat": "other",
+        "sev": "low",
+        "engine": "brief shows local time without a day marker",
+        "expect": "day marker beside the time",
+        "why": "ambiguous whether the deadline is today or tomorrow"
+      },
+      "stamp": {
+        "turn": 47,
+        "day": 7,
+        "revision": 46,
+        "version": "1.12.1+29"
+      },
+      "expect_fp": "81f87752212684c5",
+      "expect_id": "FLG-81f877522126"
+    }
+  ],
+  "emission_cases": [
+    {
+      "name": "absent_flags",
+      "input": null,
+      "expect_kept": 0,
+      "expect_drop_reasons": []
+    },
+    {
+      "name": "flags_not_a_list",
+      "input": {
+        "cat": "formula"
+      },
+      "expect_kept": 0,
+      "expect_drop_reasons": [
+        "flags_not_a_list"
+      ]
+    },
+    {
+      "name": "malformed_dropped_scene_survives",
+      "input": [
+        {
+          "cat": "nonsense",
+          "sev": "high",
+          "engine": "x",
+          "expect": "y",
+          "why": "z"
+        },
+        {
+          "cat": "formula",
+          "sev": "high",
+          "engine": "duel hit settled for 14 damage against armor total 9",
+          "expect": "armor should have reduced it to about 5",
+          "why": "armor bonus appears counted for the attacker, not the defender",
+          "refs": {
+            "loc": "LOC023"
+          }
+        }
+      ],
+      "expect_kept": 1,
+      "expect_drop_reasons": [
+        "bad_category"
+      ]
+    },
+    {
+      "name": "unknown_keys_rejected",
+      "input": [
+        {
+          "cat": "formula",
+          "sev": "high",
+          "engine": "duel hit settled for 14 damage against armor total 9",
+          "expect": "armor should have reduced it to about 5",
+          "why": "armor bonus appears counted for the attacker, not the defender",
+          "refs": {
+            "loc": "LOC023"
+          },
+          "prose": "smuggled scene text"
+        }
+      ],
+      "expect_kept": 0,
+      "expect_drop_reasons": [
+        "unknown_keys"
+      ]
+    },
+    {
+      "name": "overlong_engine_dropped",
+      "input": [
+        {
+          "cat": "formula",
+          "sev": "high",
+          "engine": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "expect": "armor should have reduced it to about 5",
+          "why": "armor bonus appears counted for the attacker, not the defender",
+          "refs": {
+            "loc": "LOC023"
+          }
+        }
+      ],
+      "expect_kept": 0,
+      "expect_drop_reasons": [
+        "engine_too_long"
+      ]
+    },
+    {
+      "name": "overlong_why_truncated_not_dropped",
+      "input": [
+        {
+          "cat": "formula",
+          "sev": "high",
+          "engine": "duel hit settled for 14 damage against armor total 9",
+          "expect": "armor should have reduced it to about 5",
+          "why": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+          "refs": {
+            "loc": "LOC023"
+          }
+        }
+      ],
+      "expect_kept": 1,
+      "expect_drop_reasons": []
+    },
+    {
+      "name": "bad_loc_ref",
+      "input": [
+        {
+          "cat": "formula",
+          "sev": "high",
+          "engine": "duel hit settled for 14 damage against armor total 9",
+          "expect": "armor should have reduced it to about 5",
+          "why": "armor bonus appears counted for the attacker, not the defender",
+          "refs": {
+            "loc": "Mos Eisley"
+          }
+        }
+      ],
+      "expect_kept": 0,
+      "expect_drop_reasons": [
+        "bad_loc_ref"
+      ]
+    },
+    {
+      "name": "duplicate_in_turn_collapses",
+      "input": [
+        {
+          "cat": "formula",
+          "sev": "high",
+          "engine": "duel hit settled for 14 damage against armor total 9",
+          "expect": "armor should have reduced it to about 5",
+          "why": "armor bonus appears counted for the attacker, not the defender",
+          "refs": {
+            "loc": "LOC023"
+          }
+        },
+        {
+          "cat": "formula",
+          "sev": "high",
+          "engine": "duel hit settled for 14 damage against armor total 9",
+          "expect": "armor should have reduced it to about 5",
+          "why": "armor bonus appears counted for the attacker, not the defender",
+          "refs": {
+            "loc": "LOC023"
+          }
+        }
+      ],
+      "expect_kept": 1,
+      "expect_drop_reasons": [
+        "duplicate_in_turn"
+      ]
+    },
+    {
+      "name": "turn_cap_keeps_highest_severity",
+      "input": [
+        {
+          "cat": "tone",
+          "sev": "low",
+          "engine": "a",
+          "expect": "b",
+          "why": "c"
+        },
+        {
+          "cat": "state",
+          "sev": "high",
+          "engine": "d",
+          "expect": "e",
+          "why": "f"
+        },
+        {
+          "cat": "missing",
+          "sev": "med",
+          "engine": "g",
+          "expect": "h",
+          "why": "i"
+        }
+      ],
+      "expect_kept": 2,
+      "expect_drop_reasons": [
+        "over_turn_cap"
+      ]
+    }
+  ],
+  "dedupe_case": {
+    "occurrences": [
+      {
+        "flag": {
+          "cat": "formula",
+          "sev": "high",
+          "engine": "duel hit settled for 14 damage against armor total 9",
+          "expect": "armor should have reduced it to about 5",
+          "why": "armor bonus appears counted for the attacker, not the defender",
+          "refs": {
+            "loc": "LOC023"
+          }
+        },
+        "stamp": {
+          "turn": 41,
+          "day": 6,
+          "revision": 40,
+          "version": "1.12.1+29"
+        }
+      },
+      {
+        "flag": {
+          "cat": "formula",
+          "sev": "med",
+          "engine": "duel hit settled for 14 damage against armor total 9",
+          "expect": "armor should have reduced it to about 5",
+          "why": "same dispute, reworded rationale",
+          "refs": {
+            "loc": "LOC023"
+          }
+        },
+        "stamp": {
+          "turn": 55,
+          "day": 9,
+          "revision": 54,
+          "version": "1.12.1+29"
+        }
+      },
+      {
+        "flag": {
+          "cat": "missing",
+          "sev": "med",
+          "engine": "no price band supplied for a used speeder",
+          "expect": "an anchoring band like other commerce goods",
+          "why": "had to invent a price with no engine input",
+          "refs": {
+            "loc": "LOC001"
+          }
+        },
+        "stamp": {
+          "turn": 56,
+          "day": 9,
+          "revision": 55,
+          "version": "1.12.1+29"
+        }
+      }
+    ],
+    "expect": {
+      "aggregates": 2,
+      "count": 2,
+      "sev": "high",
+      "first_turn": 41,
+      "last_turn": 55
+    }
+  },
+  "cap_case": {
+    "max_store_lines": 500,
+    "max_store_bytes": 262144,
+    "max_aggregates": 200,
+    "max_export": 50,
+    "rotation": "over either store cap, compact to aggregate lines keeping top max_aggregates by severity, count, recency; dropped count recorded in a meta line"
+  },
+  "export_case": {
+    "aggregates": [
+      {
+        "id": "FLG-a1bb95a4ca94",
+        "fp": "a1bb95a4ca949b14",
+        "cat": "formula",
+        "sev": "high",
+        "engine": "duel hit settled for 14 damage against armor total 9",
+        "expect": "armor should have reduced it to about 5",
+        "why": "Zztestname took 14 damage; armor looked ignored",
+        "refs": {
+          "loc": "LOC023"
+        },
+        "count": 1,
+        "first_seen": {
+          "turn": 41,
+          "day": 6,
+          "revision": 40,
+          "version": "1.12.1+29"
+        },
+        "last_seen": {
+          "turn": 41,
+          "day": 6,
+          "revision": 40,
+          "version": "1.12.1+29"
+        },
+        "status": "new",
+        "player_name": "Zztestname",
+        "prose": "PRIVATE PROSE SENTINEL",
+        "player_action": "PRIVATE ACTION SENTINEL",
+        "save_path": "/home/example/gamesave",
+        "endpoint": "https://example.invalid",
+        "model": "example-model",
+        "exported_at": "2026-12-30T00:00:00Z"
+      }
+    ],
+    "redact": [
+      "Zztestname"
+    ],
+    "expect_absent": [
+      "Zztestname",
+      "PRIVATE PROSE SENTINEL",
+      "PRIVATE ACTION SENTINEL",
+      "/home/example/gamesave",
+      "example.invalid",
+      "example-model",
+      "2026-12-30T"
+    ],
+    "expect_present": [
+      "[redacted]",
+      "FLG-a1bb95a4ca94",
+      "\"status\": \"new\""
+    ]
+  }
+}

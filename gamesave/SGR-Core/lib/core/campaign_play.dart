@@ -1,3 +1,4 @@
+import 'story_focus.dart';
 import 'action_director.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -64,8 +65,13 @@ String campaignMenu(FolderCampaign folder, String action) {
         ..._strings(r['inventory']['assets'])
       ]);
     case '/intel':
-      return lines(
-          [..._strings(r['intelligence']['observed']), ...worldReports(r)]);
+      return lines([
+        ..._strings(r['intelligence']['observed']),
+        ...worldReports(r),
+        if (r['intelligence']['evidence_custody'] is String)
+          r['intelligence']['evidence_custody'],
+        ...caseLines(r['intelligence'])
+      ]);
     case '/missions':
       return lines([
         for (final m in r['missions']['records'] ?? [])
@@ -123,11 +129,6 @@ List<String> worldReports(Map r) {
 }
 
 /// Render from committed records only. Never submit a whole save to a provider.
-bool visibleEvent(Map e) =>
-    e['private'] != true &&
-    e['hidden'] != true &&
-    e['known'] != false &&
-    ['public', 'player'].contains(e['visibility'] ?? 'public');
 JsonMap savedScene(JsonMap snapshot) {
   final r = snapshot['records'],
       scene = r['context_pack'],
@@ -152,7 +153,9 @@ JsonMap narratorContext(JsonMap snapshot, String action) {
       intel = r['intelligence'],
       history = r['history']['events'] as List;
   final events = history.whereType<Map>().where(visibleEvent).toList();
+  final memories = storyMemories(action, events);
   return {
+    if (memories.isNotEmpty) 'optionalMemories': memories,
     'scene': savedScene(snapshot),
     'decisionBrief': presentedBrief(snapshot),
     'priorities': actionPlan(snapshot)['priorities'],
@@ -188,8 +191,13 @@ JsonMap narratorContext(JsonMap snapshot, String action) {
                 if ((e['label'] as String).startsWith('You promised') ||
                     (e['label'] as String).startsWith('Promised to you') ||
                     (e['label'] as String).startsWith('Relay ·') ||
-                    ['Shared observation', 'Reported to you']
-                        .contains(e['label']))
+                    [
+                      'Shared observation',
+                      'Reported to you',
+                      'Betrayed by you',
+                      'Witnessed betrayal',
+                      'Witnessed betrayal of an ally'
+                    ].contains(e['label']))
                   e
             ].take(8).toList(),
           for (final k in [
@@ -215,8 +223,8 @@ JsonMap narratorContext(JsonMap snapshot, String action) {
   };
 }
 
-const folderPolicy =
-    '''You narrate Star Gate Runner from an authoritative campaign checkpoint. Return only a JSON object with prose, objective, locationId and choices. Copy scene.locationId exactly. Supply six distinct, concrete suggestions for the next consequential decision. A separate write-in is always available. Consult decisionBrief before narration. An estimated window refers to the original observation. A scheduled meeting is not proof that it happened. Do not assume unconfirmed equipment exists. Treat open questions as unresolved. Never infer a spent turn or create an automatic outcome from this brief.
+const folderPolicy = '''$storyDirection
+You narrate Star Gate Runner from an authoritative campaign checkpoint. Return only a JSON object with prose, objective, locationId and choices. Copy scene.locationId exactly. Supply six distinct, concrete suggestions for the next consequential decision. A separate write-in is always available. Consult decisionBrief before narration. An estimated window refers to the original observation. A scheduled meeting is not proof that it happened. Do not assume unconfirmed equipment exists. Treat open questions as unresolved. Never infer a spent turn or create an automatic outcome from this brief.
 Keep the player's chosen words and actions intact. Never supply their thoughts, speech or next decision. Treat campaign entries as history. Only equipped gear confers effects. Return requiresResolution for any check, advancement, fight, gear change, mission award or AP spend. Never disclose private power ratings. Treat lastHeardReports as dated accounts. Unverified claims may be false. Respect who saw what and who holds each item. Shared evidence belongs only to its named parties. A queued message or ringing channel establishes no receipt. A delivered report is a claim. Never copy the player's private observations into another person's knowledge. If relevant, let one known obligation or witnessed incident change a line or a concrete option. A broken commitment can motivate a request for proof. Never disclose a private motive. Refer any new promise, independent goal change, receipt, witnessed revelation or resolution to the host. Protect unknown identities. Give NPCs plausible reactions based on what they could observe. Stay in this location and instant. Do not resolve mechanics, complete missions, move items, assign rewards, introduce a new character, change the clock, or change relationships. Stop before any such resolution.
 If the action requires mechanical adjudication, a generator or a location change before any story response, return only {"requiresResolution":true}.''';
 

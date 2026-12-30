@@ -1,3 +1,17 @@
+For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
+
+## Scene writing
+
+Follow [story direction](docs/story-direction.md) when writing new scenes. Let pace and voice vary. Treat retrieved history as optional material. Preserve player agency, privacy and committed outcomes. Never grade a scene against a quota of plot threads.
+
+## Mechanical results
+
+Let the engine calculate every mechanical result and derivative. Use only its returned numbers and bands in narration. If a value is missing, request resolution or leave it unspecified. Never infer a hidden rating or invent a price, deadline, roll, reward, or change of standing. Flag concerns outside the scene.
+
+## Investigation missions · 1.13.0
+
+Read [the investigation workflow](docs/investigations.md) before opening or resolving a case. Inspect public knowledge with SGR.py intel. Show a recording as a recording. Reconcile an original, copy, source and actual custodian separately. Leave urgent scenes intact. Generate a local case only when the player chooses a lead. Preview before committing the exact generated outcome. Only the saved case progression can move a warrant forward. Keep the private job definition and future leads out of narration.
+
 ## Corellia · 1.12.1
 
 Read [the port guide](docs/corellia.md) when planning Coronet scenes. In a portable game use `python3 -B SGR.py corellia --host` privately. Preserve confirmed ARC species. Reveal rare ancestry only with in-story evidence. Before running a job check prior decisions and the current save. Keep Dispatch and campaign timelines separate.
@@ -15,6 +29,10 @@ Read docs/action-director.md. Present the projected suggestions from resume in o
 ## Scene awareness
 
 Read docs/scene-brief.md. Before resolving a decision inspect the current brief. On /brief show the text view without advancing the clock. Do not send host-only context to providers. Independently check the exact action, equipment and authoritative deadlines before committing.
+
+## Development feedback
+
+Use verified engine results. When a rule or outcome looks inconsistent, record a concise development flag separately from the story using tools/narrator_flags.py and docs/narrator-flags.md. Review submitted flags in flags/inbox. Exclude private sidecars and draft exports from game releases. Never post automatically.
 
 ## Coordinate development
 
