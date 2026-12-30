@@ -7,7 +7,7 @@ import shutil
 def command(name):
     folder = Path(__file__).resolve().parent
     binary = folder/'sgr-host-linux-x64'
-    if not shutil.which('dart') and platform.system()=='Linux' and platform.machine()=='x86_64' and binary.is_file():
+    if platform.system()=='Linux' and platform.machine()=='x86_64' and binary.is_file():
         if not os.access(binary,os.X_OK):
             binary.chmod(0o700)
         return [str(binary),name]

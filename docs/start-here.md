@@ -1,4 +1,4 @@
-# Star Gate Runner 1.9.1
+# Star Gate Runner 1.10.0
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
 
@@ -19,6 +19,10 @@ Read `gamesave/SGR-Core/AGENTS.md` and `gamesave/SGR-Core/docs/campaign-persiste
 
 Show the saved scene at the current decision in the approved layout. Preserve its header, stats, known images, collapsible menus and six distinct suggestions in order. Offer **7. Write your own action**. Keep secrets and unobserved relationships out of public views. Open Contacts and Loadout from exports for this checkpoint. Their buttons draft requests. Review and resolve only the player's confirmed choices through the live folder. Menu inspection and /editui do not spend turns.
 
+## Scene awareness
+
+Resume includes a read-only decision brief. On /brief run `python3 -B SGR.py brief --text`. Read gamesave/SGR-Core/docs/scene-brief.md before resolving actions. Keep host-only data private. Treat the original departure window as an estimate. Verify unconfirmed equipment before use. Never change saved suggestions merely by loading.
+
 ## Play and transfer
 
 Use `python3 -B SGR.py ship` to inspect the freighter. See the installed docs/flight.md. For play follow the installed proposal protocol. Use one unique action ID and the current revision. Run the following with the same reviewed proposal, committing only once for an authorized action.
@@ -33,7 +37,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.9.1-turn-006.zip
+python3 -B SGR.py pack SGR-1.10.0-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.

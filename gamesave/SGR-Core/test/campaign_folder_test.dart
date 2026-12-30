@@ -47,6 +47,15 @@ void main() {
       'locationId': savedScene(checkpoint)['locationId']
     };
   });
+  test('Linked brief and narrator share a read-only public decision', () {
+    final before = jsonEncode(checkpoint);
+    final data = narratorContext(checkpoint, 'listen')['decisionBrief'];
+    expect(data['location'], savedScene(checkpoint)['locationId']);
+    expect(data.containsKey('hostOnly'), isFalse);
+    expect(campaignMenu(folder, '/brief'), contains(data['location']));
+    expect(jsonEncode(checkpoint), before);
+    expect(folder.load(), checkpoint);
+  });
   test('Python start, Dart commit, Python verify, retry and late conflict',
       () async {
     final next = await continueCampaign(
@@ -85,6 +94,7 @@ void main() {
       'update game',
       '/editui change spacing',
       '/menu',
+      '/brief',
       '/save'
     ]) {
       await expectLater(continueCampaign(folder, fake, checkpoint, cmd),

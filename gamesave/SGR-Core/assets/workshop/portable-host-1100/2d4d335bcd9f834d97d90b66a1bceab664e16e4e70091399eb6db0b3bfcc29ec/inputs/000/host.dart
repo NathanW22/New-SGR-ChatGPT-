@@ -1,0 +1,36 @@
+/// Portable command dispatcher. Uses the same entry points as the engine.
+import 'brief.dart' as brief;
+import 'generate.dart' as generate;
+import 'story_forge.dart' as story;
+import 'campaign_check.dart' as campaign;
+import 'contacts.dart' as contacts;
+import 'contact_network.dart' as network;
+import 'contact_web.dart' as web;
+import 'relay.dart' as relay;
+import 'verify_update.dart' as update;
+
+Future<void> main(List<String> args) async {
+  final rest = args.skip(1).toList();
+  switch (args.isEmpty ? '' : args.first) {
+    case 'brief':
+      brief.main(rest);
+    case 'generate':
+      await generate.main(rest);
+    case 'story_forge':
+      await story.main(rest);
+    case 'campaign_check':
+      campaign.main(rest);
+    case 'contacts':
+      contacts.main(rest);
+    case 'contact_network':
+      network.main();
+    case 'contact_web':
+      await web.main();
+    case 'relay':
+      relay.main(rest);
+    case 'verify_update':
+      await update.main();
+    default:
+      throw ArgumentError('Unknown SGR host command');
+  }
+}

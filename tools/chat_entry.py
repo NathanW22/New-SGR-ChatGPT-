@@ -43,8 +43,21 @@ def main():
         require(index['checkpoint']==snap['sha256'] and read(ROOT/'RESUME.json')==resume(SAVE),
                 'The original package and this checkpoint differ')
         data={'verified':len(index['files']),'checkpoint':snap['sha256'],'version':index['version']}
-    elif cmd=='resume':
+    elif cmd in ('resume','brief'):
+        require(not args or cmd=='brief' and args in (['--host'],['--text']), 'Use brief [--host or --text]')
+        from local_host import command
+        invocation=command('brief')+[str(SAVE)]
+        result=json.loads(subprocess.check_output(invocation+(['--host'] if '--host' in args else [])))
+        require(result['checkpoint']==snap['sha256'],'Checkpoint changed during inspection')
+        if cmd=='brief':
+            if '--text' in args:
+                print(result['text'])
+            else:
+                print(json.dumps(result,indent=2,ensure_ascii=False))
+            return
         data=resume(SAVE)
+        require(data['checkpoint']==result['checkpoint'],'Campaign changed during resume')
+        data['brief']=result['player']
         data['layout']=layout(SAVE/'ui')['layout']
     elif cmd=='ship':
         data=inspect(snap['records'])
@@ -72,7 +85,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, resume, brief, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

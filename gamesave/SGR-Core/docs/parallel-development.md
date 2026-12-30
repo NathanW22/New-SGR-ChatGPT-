@@ -25,7 +25,7 @@ Use `--exclude-pr 12` to omit your own PR when its number is 12. Use `--base FUL
 
 The GitHub Actions summary for a PR reports changed work, later milestones and other open PRs with shared files or a shared work ID. A direct match deserves review before editing. Two branches can affect one interface without sharing a file. A downstream dependency alone does not mean two branches conflict. The report is advisory. It does not reserve work, close PRs or grant merge permission. A missing or incomplete snapshot is marked explicitly. Check live PRs again before merging.
 
-## How to split the next milestone
+## How the director fits the release plan
 
 | Work | Reuse | Extend here | Regression to prevent |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ The GitHub Actions summary for a PR reports changed work, later milestones and o
 | Resolution | Campaign writer, action IDs and existing system receipts | Submit one confirmed proposal with a checkpoint | Paying a second reward after retry or reconnect |
 | Transfer | Portable exporter, native campaign reader and locked UI | Compare player-visible decisions on both hosts | Reload selects a fresh scene or advances the clock |
 
-A contributor can prepare a masked-contact fixture or a shared-site case while someone else builds the scene brief. Agree on example inputs and outputs in the PR. Keep provisional data in a test fixture until the receiving code exists. For a new persisted field, record the owner, the old-save default, the migration test and the last consumer of the previous field. Retire the old field only once both hosts can read the migration.
+The 1.10.0 scene brief is available. Contributors can prepare a masked-contact fixture or a shared-site case while the next team develops pressure ranking. Agree on example inputs and outputs in the PR. Keep provisional data in a test fixture until the receiving code exists. For a new persisted field, record the owner, the old-save default, the migration test and the last consumer of the previous field. Retire the old field only once both hosts can read the migration.
 
 ## Handoff for an unfinished branch
 
