@@ -5,7 +5,8 @@ seed NPCs/locations, faction catalog/doctrine/names, gate sites, civic
 polities, faction gear, the generated gear registry and gate loot
 pools, generic STOCK, faction kits, crate themes/skills/beats
 vocabularies, and the
-story bank (including environment() inference and actor bridges). It
+story bank (including environment() inference and actor bridges),
+gate variety pools, location lore depth, and narrator flavour cards. It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -190,6 +191,30 @@ def check(root):
         if lid not in loc_ids:
             rep.error('location.undefined', lid,
                       f'{lid} has a site/civic row but no seed location')
+    # Location lore is narrator-fed for every seed location, so a thin
+    # or duplicated note is a content hole, not a style choice.
+    lore_seen = {}
+    for row in locations:
+        lore = row.get('key_lore_notes', '').strip()
+        if len(lore) < 150:
+            rep.error('location.lore', row['location_id'],
+                      f"{row['location_id']} key_lore_notes is "
+                      f'{len(lore)} chars, want at least 150')
+        if lore in lore_seen:
+            rep.error('location.lore', row['location_id'],
+                      f"{row['location_id']} lore duplicates "
+                      f'{lore_seen[lore]}')
+        lore_seen.setdefault(lore, row['location_id'])
+        if re.search(r'(?i)\bmagic\b|\bvader\b', lore):
+            rep.error('location.lore', row['location_id'],
+                      f"{row['location_id']} lore breaks canon locks "
+                      f'(the Force, never magic; no Vader labels)')
+    for lid in ('LOC032', 'LOC033'):
+        row = next((r for r in locations if r['location_id'] == lid), None)
+        if row is not None and 'Do not teleport' not in \
+                row.get('key_lore_notes', ''):
+            rep.error('location.secrecy', lid,
+                      f'{lid} lore lost its do-not-teleport secrecy note')
 
     # --- sites / civic -------------------------------------------------
     if site_keys != civic_keys:
@@ -646,12 +671,149 @@ def check(root):
                       f'NONE catalog class and has no actorClass/'
                       f'actorFaction split')
 
+
+    # --- gate variety pools ----------------------------------------------
+    # Laws/traits/forms are pure data pools consumed by Gate.generate and
+    # the narrator options list. Presence-aware: a tree without the pool
+    # files (or without the named trait/form pools) skips, so unmerged
+    # branches do not false-red; a present pool must stay at or above
+    # the shipped variety floor with distinct, well-shaped entries.
+    inhabitants_src = _read(root, 'lib/core/inhabitants.dart')
+    gate_src = _read(root, 'lib/core/gate.dart')
+    generation_src = _read(root, 'lib/core/generation.dart')
+    law_match = re.search(r'const gateLaws = \{(.*?)\n\};',
+                          inhabitants_src, re.S)
+    if not law_match:
+        rep.skipped.append('gate pools (gateLaws absent)')
+    else:
+        laws = re.findall(r"'([^']+)': '([^']+)'", law_match.group(1))
+        if len(laws) < 18:
+            rep.error('gate.laws', 'gateLaws',
+                      f'gateLaws has {len(laws)} laws, want at least 18')
+        if len({k for k, _ in laws}) != len(laws) or \
+                len({v for _, v in laws}) != len(laws):
+            rep.error('gate.laws', 'gateLaws',
+                      'gateLaws keys and law texts must be distinct')
+        for key, text in laws:
+            if not re.fullmatch(r'[A-Z][a-z]+', key) or len(text) < 12:
+                rep.error('gate.laws', key,
+                          f'gate law {key!r}: {text!r} is malformed')
+        # Laws with engine mechanics must stay in the pool, and every
+        # law must stay reachable from the narrator options list.
+        for key in re.findall(r"classification == '([^']+)'", gate_src):
+            if key not in {k for k, _ in laws}:
+                rep.error('gate.laws', key,
+                          f'gate.dart special-cases classification '
+                          f'{key}, which is not a gateLaws key')
+        if generation_src and 'gateLaws.keys' not in generation_src:
+            rep.error('gate.laws', 'generation',
+                      'generation.dart no longer offers gateLaws.keys '
+                      'as classifications; new laws would be unreachable')
+    for pool_name, floor in (('guardianTraits', 12), ('relicForms', 10)):
+        pool_match = re.search(
+            rf'const {pool_name} = \[(.*?)\n\];', gate_src, re.S)
+        if not pool_match:
+            rep.skipped.append(f'gate pools ({pool_name} absent)')
+            continue
+        entries = re.findall(r"'([^']+)'", pool_match.group(1))
+        if len(entries) < floor:
+            rep.error('gate.pool', pool_name,
+                      f'{pool_name} has {len(entries)} entries, '
+                      f'want at least {floor}')
+        if len(set(entries)) != len(entries):
+            rep.error('gate.pool', pool_name,
+                      f'{pool_name} repeats an entry')
+        for entry in entries:
+            shape = (r'[A-Z][A-Za-z-]+( [a-z-]+)*'
+                     if pool_name == 'guardianTraits'
+                     else r'[a-z]+( [a-z]+)*')
+            if not re.fullmatch(shape, entry):
+                rep.error('gate.pool', pool_name,
+                          f'{pool_name} entry {entry!r} is malformed')
+        if gate_src.count(pool_name) < 2:
+            rep.error('gate.pool', pool_name,
+                      f'{pool_name} is defined but never drawn from '
+                      f'in gate.dart')
+
+    # --- narrator flavour cards -------------------------------------------
+    # factionCards/locationCards in narrative_context.dart, selected by
+    # narratorCards() and wired into generateScene. Presence-aware: a
+    # tree without the cards skips; present cards must cover exactly
+    # the catalog factions (except NONE) and the seed locations, stay
+    # substantive, and keep hidden places narrator-only.
+    narrative_src = _read(root, 'lib/core/narrative_context.dart')
+    faction_match = re.search(
+        r'const factionCards = <String, String>\{(.*?)\n\};',
+        narrative_src, re.S)
+    location_match = re.search(
+        r'const locationCards = <String, String>\{(.*?)\n\};',
+        narrative_src, re.S)
+    if not faction_match and not location_match:
+        rep.skipped.append('narrator cards (absent)')
+    else:
+        if bool(faction_match) != bool(location_match):
+            rep.error('cards.pair', 'narrative_context',
+                      'factionCards and locationCards must ship together')
+        faction_cards = dict(re.findall(
+            r"'([A-Z]{4})': '([^']+)'",
+            faction_match.group(1) if faction_match else ''))
+        location_cards = dict(re.findall(
+            r"'(LOC\d{3})': '([^']+)'",
+            location_match.group(1) if location_match else ''))
+        for code in sorted((catalog - {'NONE'}) - set(faction_cards)):
+            rep.error('cards.faction', code,
+                      f'{code} has no narrator faction card')
+        for code in sorted(set(faction_cards) - catalog):
+            rep.error('cards.faction', code,
+                      f'narrator card for {code}, not in the catalog')
+        if 'NONE' in faction_cards:
+            rep.error('cards.faction', 'NONE',
+                      'NONE is deliberately uncarded; the unaffiliated '
+                      'speak as individuals')
+        for lid in sorted(set(loc_ids) - set(location_cards)):
+            rep.error('cards.location', lid,
+                      f'{lid} has no narrator location card')
+        for lid in sorted(set(location_cards) - set(loc_ids)):
+            rep.error('cards.location', lid,
+                      f'narrator card for {lid}, not a seed location')
+        for kind, cards in (('faction', faction_cards),
+                            ('location', location_cards)):
+            for key, text in sorted(cards.items()):
+                if len(text) < 100:
+                    rep.error('cards.thin', key,
+                              f'{kind} card {key} is {len(text)} chars, '
+                              f'want at least 100')
+                if re.search(r'(?i)\bmagic\b|\bvader\b', text):
+                    rep.error('cards.canon', key,
+                              f'{kind} card {key} breaks canon locks '
+                              f'(the Force, never magic; no Vader labels)')
+        for lid in ('LOC027', 'LOC028', 'LOC032', 'LOC033'):
+            text = location_cards.get(lid, '')
+            if text and 'never' not in text.lower():
+                rep.error('cards.secrecy', lid,
+                          f'{lid} card must carry narrator-only secrecy '
+                          f'guidance')
+            if re.search(r'(?i)password|door-sentence|well-door', text):
+                rep.error('cards.secrecy', lid,
+                          f'{lid} card leaks a door secret; cards guide '
+                          f'voice, never routing')
+        if generation_src and 'narratorCards(' not in generation_src:
+            rep.error('cards.wiring', 'generation',
+                      'narrator cards exist but generateScene never '
+                      'selects them')
+
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
                      ('lib/core/sites.dart', sites_src),
                      ('lib/core/civic.dart', civic_src),
                      ('lib/core/story_bank.dart', bank_src),
-                     ('tools/faction_gear.py', gear_src)):
+                     ('tools/faction_gear.py', gear_src),
+                     ('lib/core/narrative_context.dart',
+                      _read(root, 'lib/core/narrative_context.dart')),
+                     ('lib/core/inhabitants.dart',
+                      _read(root, 'lib/core/inhabitants.dart')),
+                     ('lib/core/gate.dart',
+                      _read(root, 'lib/core/gate.dart'))):
         for token in PLACEHOLDERS:
             for m in re.finditer(re.escape(token), src):
                 line = src[src.rfind('\n', 0, m.start()) + 1:

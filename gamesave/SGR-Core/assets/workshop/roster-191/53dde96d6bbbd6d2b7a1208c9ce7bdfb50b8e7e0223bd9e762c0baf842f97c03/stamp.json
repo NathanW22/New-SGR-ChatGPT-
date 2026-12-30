@@ -1,0 +1,34 @@
+{
+  "inputs": [],
+  "output": {
+    "path": "output/seed.json",
+    "sha256": "1ef6ca389e4168eeec12b097a0f8859c105ceb949f0d16b722c1277c12a87daf",
+    "size": 88288
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/integration-191.md",
+    "sha256": "ebe43760007d3764a08a796622be904db570cdfdf2504e67d25695658009f89f",
+    "size": 704
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Archive the supplied JSON from the reviewed roster revision.",
+    "name": "roster-191",
+    "provenance": "imported",
+    "roles": {
+      "data": "Expanded roster and stable character IDs."
+    },
+    "settings": {
+      "commit": "0e94d6bde91bd6ddbb0dfe1b5faa6b53b9bf90d9"
+    },
+    "tool": "Reviewed SGR location lore PR 7",
+    "uses": [
+      {
+        "how": "Retain the earlier roster lineage.",
+        "role": "data",
+        "skill": "roster-190@795b0d4243eb1e845221cf11a3d01bc13eed99b68de2b5144df1ee87cb416052"
+      }
+    ]
+  }
+}

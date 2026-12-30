@@ -21,9 +21,9 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
     if 'tools/appearance.py' in files:
         files = list(dict.fromkeys([*files,'tools/portrait_brief.py','tools/asset_bridge.py',
                                    'tools/asset_skills.py','tools/world_sim.py','tools/social.py']))
-    spec = dict(name=name+'-190', kind=kind, tool='Dart 3.14.4 and Python 3',
+    spec = dict(name=name+'-191', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.9.0'))
+                settings=dict(paths=files, source=source, target=target, release='1.9.1'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
@@ -37,15 +37,15 @@ for table in ('gear_registry', 'gate_loot_pools'):
            pair(root/'assets'/(table+'.json')),pair(root/'docs/gear-import.md'))
 
 for name, pin, page, files in [
-        ('gate-dispatch','11e9ca','SGR-Gate-Dispatch.html',['web.dart','page.html']),
-        ('portrait-studio','e5e43a','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
-        ('story-forge','6fb4f4','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
+        ('gate-dispatch','3d1f00','SGR-Gate-Dispatch.html',['web.dart','page.html']),
+        ('portrait-studio','4fe983','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
+        ('story-forge','b48207','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
     inputs = ['tools/preview/'+f for f in files] + core
     if name == 'portrait-studio':
         inputs.extend(['assets/concept/style.json','assets/concept/portrait-direction.png'])
     if name == 'story-forge':
         inputs.extend(['tools/story_forge.dart','assets/concept/night-freight.png'])
-    ancestor = parent(name+'-181@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
+    ancestor = parent(name+'-190@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
     freeze(name, page, 'tools/preview/build.py', inputs,
            'Run python3 tools/preview/build.py against the tracked source and referenced master art.',
            {'workflow':'Offline browser build.'},[ancestor])
@@ -59,12 +59,12 @@ web = freeze('npc-web','docs/SGR-NPC-Compiler.html','tools/preview/build_contact
              ['tools/preview/'+f for f in ['npc-original.html','web_contacts.dart','npc-web.js','factions.dart']]+core,
              'Run python3 tools/preview/build_contacts.py to include additive faction choices and the existing network generator.',
              {'mechanics':'Seed-compatible locked NPC generation.'},
-             [parent('npc-web-181@','mechanics','Preserve age-scaled networks and contextual inventories.')])
+             [parent('npc-web-190@','mechanics','Preserve age-scaled networks and contextual inventories.')])
 screen = freeze('contact-screen','tools/preview/contacts.html','tools/contacts.dart',
                 ['lib/contacts.dart','tools/relay.dart',*core],
                 'Export through dart tools/contacts.dart using a verified campaign.',
                 {'layout':'Dossier and relay review.'},
-                [parent('contact-screen-181@','layout','Keep the layered dossier and player-visible network.'),
+                [parent('contact-screen-190@','layout','Keep the layered dossier and player-visible network.'),
                  dict(skill=web,role='mechanics',how='Use only discovered contacts and visible links.')])
 local = freeze('seamless-contacts','tools/preview/seamless_contacts.html','tools/seamless_contacts.py',
                ['tools/preview/contact-index.json','tools/preview/contact_index.dart','lib/core/contact_book.dart',
@@ -92,12 +92,12 @@ ninth_pin=freeze('ninth-berth','docs/SGR-Ninth-Berth.html','tools/ninth_berth.py
        {'layout':'Compact offline decision deck.','story':'Six rival berth claims and their consequences.','mechanics':'Faction ledger settlement and desk transactions.'},
        [dict(skill=trial,role='layout',how='Reuse six choices and the custom narrator handoff.'),
         dict(skill=faction_list,role='data',how='Resolve both signatories by NPC compiler ID.')])
-record(vault,dict(name='roster-190',kind='data',tool='Reviewed SGR roster PRs 2 and 5',
+record(vault,dict(name='roster-191',kind='data',tool='Reviewed SGR location lore PR 7',
        method='Archive the supplied JSON from the reviewed roster revision.',
        roles={'data':'Expanded roster and stable character IDs.'},
-       uses=[parent('arc-roster-154@','data','Retain the earlier roster lineage.')],
-       provenance='imported',settings=dict(commit='b00e48442c7c668a754d67903b9a28a8519a73f8')),
-       pair(root/'assets/seed.json'),pair(root/'docs/integration-190.md'))
+       uses=[parent('roster-190@','data','Retain the earlier roster lineage.')],
+       provenance='imported',settings=dict(commit='0e94d6bde91bd6ddbb0dfe1b5faa6b53b9bf90d9')),
+       pair(root/'assets/seed.json'),pair(root/'docs/integration-191.md'))
 freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
        ['tools/host.dart','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
         'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',

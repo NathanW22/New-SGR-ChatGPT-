@@ -305,6 +305,30 @@ class GenerationBatch {
   }
 }
 
+/// Factions with a flavour card in this scene: seed residents of the
+/// location plus the gate site's local factions. Cover and hidden factions
+/// are included only as narrator guidance; cards carry their own
+/// secrecy taboos and grant no public knowledge.
+List<String> _sceneFactions(RecordMap context, String? location) {
+  // Roaming actors omit loc_id. They do not establish a scene at an unknown site.
+  if (location == null) return const [];
+  final ids = <String>[];
+  void add(Object? id) {
+    if (id is String && !ids.contains(id)) ids.add(id);
+  }
+
+  for (final row in context['npcDirectory'] ?? const []) {
+    if (row is Map && row['loc_id'] == location) add(row['faction_id']);
+  }
+  final site = sites[location];
+  if (site != null) {
+    for (final id in site.locals) {
+      add(id);
+    }
+  }
+  return ids;
+}
+
 /// One optional request round, then a final scene at exactly the same location.
 Future<(Opening, GenerationBatch)> generateScene(
     Narrator narrator,
@@ -313,7 +337,13 @@ Future<(Opening, GenerationBatch)> generateScene(
     Iterable<String> knownNames,
     {List<RecordMap> residents = const []}) async {
   final previous = context['previousScene'] as RecordMap?;
-  final raw = await narrator.generate(narrativePolicy + requestPolicy,
+  final previousLocation = previous?['locationId'] as String?;
+  final raw = await narrator.generate(
+      narrativePolicy +
+          narratorCards(
+              locationId: previousLocation,
+              factionIds: _sceneFactions(context, previousLocation)) +
+          requestPolicy,
       {...context, 'generatorOptions': options(previous?['locationId'])});
   final req = jsonDecode(raw);
   if (req is! RecordMap) throw const FormatException('Scene JSON expected');
@@ -342,7 +372,7 @@ Future<(Opening, GenerationBatch)> generateScene(
         hasGate: (context['localGates'] as List).any(
             (g) => g['locationId'] == location && g['status'] != 'cleared'));
     result = await narrator.generate(
-        '$narrativePolicy\nReturn the final scene at $location using only compiled public records. Compare repairCandidates to the committed story, location, faction, role, injuries and possessions. Include approvedRepairs with only verified IDs. Do not use rejected additions or reveal unobserved history. No further generation. Respect Gate visibility and lastResult. Never reveal unobserved facts.',
+        '$narrativePolicy${narratorCards(locationId: location as String, factionIds: _sceneFactions(context, location))}\nReturn the final scene at $location using only compiled public records. Compare repairCandidates to the committed story, location, faction, role, injuries and possessions. Include approvedRepairs with only verified IDs. Do not use rejected additions or reveal unobserved history. No further generation. Respect Gate visibility and lastResult. Never reveal unobserved facts.',
         {...context, ...batch.publicView});
     final finalJson = jsonDecode(result);
     if (finalJson is! Map ||

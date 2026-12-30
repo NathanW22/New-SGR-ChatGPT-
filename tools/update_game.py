@@ -15,11 +15,11 @@ import tempfile
 import uuid
 import zipfile
 
-VERSION = "1.9.0"
+VERSION = "1.9.1"
 MANIFEST = "sgr-update.json"
 CORE = "SGR-Core"
 RESUME = "SGR-RESUME.json"
-LIMIT = 160 * 1024 * 1024
+LIMIT = 192 * 1024 * 1024
 
 
 def require(ok, why):
@@ -62,7 +62,7 @@ def release(archive):
             members=[item for item in members if item.filename.startswith(prefix)]
         else:
             prefix=''
-        require(len(members) <= 3000 and sum(i.file_size for i in members) <= LIMIT,
+        require(len(members) <= 3400 and sum(i.file_size for i in members) <= LIMIT,
                 "Release exceeds the supported package size")
         for i in members:
             n = i.filename[len(prefix):]

@@ -4,6 +4,9 @@
 - Base commit, shared files and related open PRs
 - Downstream milestones from `python3 -B tools/roadmap.py --files <paths>`
 - Existing interface reused, migration strategy and acceptance check
+- Overlaps from the [parallel development guide](docs/parallel-development.md) and Actions summary
+- Owner of each changed field, compatibility fallback and last consumer of the old format
+- Remaining work another contributor can safely take on
 - [ ] Refreshed the roadmap and checked for overlapping branches.
 
 ## SGR compatibility

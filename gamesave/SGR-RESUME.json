@@ -1,7 +1,7 @@
 {
   "owner": "SGR",
-  "version": "1.9.0",
-  "release": "352bf34396a4862e433d6dcc59d18244ead3343850ed480816ff2497568e0141",
+  "version": "1.9.1",
+  "release": "65933cb9a33470143528f48a38d70ad24e6249849fffa528460719520ea2e6e3",
   "format": "folder",
   "checkpoint": {
     "day": 2,
@@ -78,10 +78,7 @@
     "openGates": [],
     "ignoreUntilRefreshed": []
   },
-  "fixes": [
-    "Initialized flight records from owned assets. No berth, hires or journeys inferred.",
-    "Rebuilt projections from verified snapshot: flight"
-  ],
-  "backup": "gamesave.before-SGR-1.9.0-17f5da9bd1",
-  "backupFingerprint": "ad7dd8c8781f27245b04254f38cf22cf2af048d3d544919e9797ff7dd756ba2b"
+  "fixes": [],
+  "backup": "gamesave.before-SGR-1.9.1-67f0e79c10",
+  "backupFingerprint": "71f1fb2df7ea25389db74d60953000e48e7319774312b2a6b536873b9a27641e"
 }

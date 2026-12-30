@@ -1,8 +1,14 @@
 # SGR roadmap
 
-**Baseline 1.9.0** · **Next milestone 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.9.1** · **Next milestone 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
+
+## Start here
+
+[Parallel development guide](docs/parallel-development.md) · [PR summaries](https://github.com/NathanW22/New-SGR-ChatGPT-/actions) · [Live plan](https://github.com/NathanW22/New-SGR-ChatGPT-/blob/main/ROADMAP.md)
+
+Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped dependencies. Check the PR queue for an owner. Use `--task SGR-CONTEXT --json` to inspect shared code. Each PR gets an advisory impact summary in its Actions run. This also works locally with a PR snapshot. A downloaded ZIP stores the plan as of its release.
 
 ## The path to 2.0
 
@@ -13,6 +19,7 @@ Read this file from the latest main branch before planning a change. A downloade
 | 1.7.0 | Advancement, loadouts and combat decisions |
 | 1.8.0–1.8.1 | Faction standing, contracts, equipment registry and weighted Gate loot |
 | 1.9.0 | Ship and crew, expanded roster, gear and story bank, complete cross-chat releases |
+| 1.9.1 | Gate variety, location and faction guidance, automatic PR impact reports |
 | 2.0.0 planned | A story director that connects existing systems at the next real player decision |
 
 **Example of the intended experience.** A crew member recognizes a name in a port rumor. The director checks what the crew member actually heard, whether the contact can still be reached, and how much time remains on the contract. It can offer the player a chance to call, investigate, bargain or keep moving. Checking the rumor spends nothing. Choosing to travel uses the same flight quote and settlement as /ship. A missed deadline remains missed when the game moves to another chat.
@@ -26,7 +33,9 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-SAVE | 1.9.0 | shipped | - | One independently loadable archive | tools/portable.py, tools/chat_entry.py, tools/campaign_save.py, tools/update_game.py, tools/backfill.py, tools/drift_check.py |
 | SGR-FLIGHT | 1.9.0 | shipped | - | Crew, fuel, costs and interceptions | tools/flight.py, lib/core/flight.dart, tools/campaign_save.py, tools/flight_deck.py |
 | SGR-BANK | 1.9.0 | shipped | - | Roster, all 24 faction kits and story references | lib/core/npc_compiler.dart, lib/core/npc_catalog.dart, lib/core/factions.dart, assets/seed.json, lib/core/story_bank.dart, lib/core/story_forge.dart, tools/cross_reference.py |
-| SGR-CONTEXT | 2.0.0 | planned | SGR-SAVE, SGR-BANK | Assemble a read-only scene brief | lib/core/narrative_context.dart, lib/core/story_forge.dart, tools/campaign_handoff.py, tools/social.py, tools/world_sim.py |
+| SGR-WORLD | 1.9.1 | shipped | SGR-BANK | Site lore, narrator cards and Gate variety | lib/core/gate.dart, lib/core/inhabitants.dart, lib/core/narrative_context.dart, lib/core/generation.dart, assets/seed.json, tools/cross_reference.py |
+| SGR-PLAN | 1.9.1 | shipped | - | Coordinate active and downstream work | ROADMAP.md, tools/roadmap.py, tools/test_roadmap.py, docs/parallel-development.md, .github/workflows/check.yml |
+| SGR-CONTEXT | 2.0.0 | planned | SGR-SAVE, SGR-BANK, SGR-WORLD | Assemble a read-only scene brief | lib/core/narrative_context.dart, lib/core/story_forge.dart, tools/campaign_handoff.py, tools/social.py, tools/world_sim.py |
 | SGR-PRESSURE | 2.0.0 | planned | SGR-CONTEXT, SGR-FLIGHT | Rank current opportunities and deadlines | tools/factions.py, tools/world_sim.py, tools/social.py, tools/flight.py, lib/core/story_forge.dart |
 | SGR-CHOICES | 2.0.0 | planned | SGR-PRESSURE | Offer six viable actions and a write-in | lib/core/story_forge.dart, lib/core/story_bank.dart, lib/core/campaign_play.dart, tools/campaign_handoff.py |
 | SGR-RESOLVE | 2.0.0 | planned | SGR-CHOICES | Settle a confirmed outcome exactly once | tools/campaign_save.py, tools/progression.py, tools/flight.py, tools/factions.py, lib/core/campaign_folder.dart |
@@ -39,6 +48,8 @@ The IDs below are stable across versions. This table drives the read-only planni
 - **SGR-SAVE** — Verify a clean extraction, replay a fixed seed and transfer another turn without a prior chat or an earlier ZIP. Always package the full game.
 - **SGR-FLIGHT** — Quote, preview, intercept and settle on an isolated campaign. Confirm no duplicate wages on retry. Preserve unknown berths and empty crew.
 - **SGR-BANK** — Keep named actors on stable IDs. Validate case references and equipment alongside the original class generator. Record waivers explicitly.
+- **SGR-WORLD** — Check card coverage, isolate narrator knowledge, preserve existing Gate records and replay new draws at a fixed seed.
+- **SGR-PLAN** — Resolve a source or installed path, show direct and downstream effects, distinguish missing PR data from an empty queue, and skip the current PR.
 - **SGR-CONTEXT** — From one checkpoint produce separate host and player views. Use observed identities, not private names. Reading the same snapshot twice leaves every record unchanged. Prove it with a masked contact and a pending interception.
 - **SGR-PRESSURE** — Rank unresolved decisions before deadlines, then relevant promises, faction consequences and local opportunities. Record the supporting event IDs privately. Test ties, expired offers, unavailable actors and a ship without a verified berth.
 - **SGR-CHOICES** — Build six distinct legal actions and one free action. Verify costs and locations before offering them. Keep the approved layout and saved choices on reload. Test a blocked route and a free action outside the list.
