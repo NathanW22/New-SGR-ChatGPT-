@@ -233,6 +233,90 @@ Wiring (ChatGPT): `campaign_save.commit` accepts `deltas` beside
 lock, and runs every existing validator/resolver unchanged on the
 expanded result. The save format does not change.
 
+
+## Engine computes every derivative (Nathan, 2026-12-30)
+
+> All calculations, formulas, for derivative need to be handled by the
+> engine and the AI use the results.
+
+Batch A carries the narrator-facing rule in the unified core policy
+(never calculate/derive/estimate; narrate around a missing number or
+request resolution; never invent or reverse-engineer hidden inputs).
+This batch carries the inventory and the tables. Fixture
+`formula_inventory` is the machine-readable version of this table
+(evidence paths included per row); `anchoring.derived_tables` holds
+the worked-example contracts for the domains the original anchoring
+tables did not cover.
+
+| Domain | Was AI computing? | Engine owns now via | Status | AI receives | Withheld |
+|---|---|---|---|---|---|
+| damage_health | partly: foe rating/vitality/attack invented ('assign plausible values'); damage itself engine-rolled | engine: progression.duel + foe_bands table (this fixture) | formula exists; foe inputs now tabled; brief totals added | damage dealt/taken, vitality current/max + band, foe condition band | foe rating/vitality/attack, accuracy, dice, defense total |
+| skill_checks_difficulty | yes: host picked difficulty tier, which picks pass/fail and XP tier | engine: score/target/XP; difficulty from rubric table (this fixture) | formula exists; difficulty selection now tabled | success/failure + margin band, Force cost, XP gained | score, target, attribute pair, perk/gear bonus breakdown |
+| prices_fees_pay | yes: contract fee, crew pay, ordinary prices invented within wide bounds | engine: factions.settle/STOCK, flight wages; fee/pay/price bands tabled (this fixture) | settlement formulas exist; input bands now tabled (commerce schema stays 1.14) | price paid, fee due/paid, wages total, credits delta | standing bonus %, tier band edges, desk minimums |
+| travel_time_fuel | no for interstellar (flight.quote); yes for local travel time/cost | engine: flight.quote BANDS x LANES; local travel in reason_ops | formula exists; result-only contract + worked examples added | minutes, fuel burn, fare+wages total, arrival clock | band/lane multipliers, drive class, crew skill inputs |
+| xp_progression_leveling | no: awards and level curve engine-owned; host chose difficulty/mission kind feeding them | engine: progression.award/target; award tables documented here | formula exists; award inventory + level targets added; gate XP ladder divergence flagged | XP gained, level, XP-to-next, AP pool, crate/skill unlocks | level-target recurrence, duel XP gap formula |
+| disposition_deltas | yes: trust/respect/loyalty/attraction are display metrics no op moves; only promise reliability moves | Batch C #8 (cross-reference, not duplicated here) | deferred to Batch C; this fixture only projects the band | disposition band + one earned callback (Batch C) | reliability score and delta table (Batch C) |
+| faction_standing | partly: host set fee/risk; standing/IP/adjusted fee engine-settled | engine: factions.settle/adjustment/TIERS | formula exists; brief carries tier + points-away | tier name, points away, rep/IP delta, adjusted fee | tier thresholds table, reward % derivation |
+| economy_market_movement | no in sandbox sim (network.dart); yes for ordinary shop prices in folder play | engine: Galaxy.nextDay/Market.quote; folder prices via reason-op bands | formula exists sandbox-side; result-only contract + price band added; folder commerce schema stays 1.14 | price + cheap/fair/dear band, wage, stock band | galactic index, stock/supply, corruption, tax, kickbacks |
+| time_passage_deadlines | yes: host set every ordinary action's minutes and deadline arithmetic | engine: clock advance + countdowns; action minutes tabled (this fixture) | clock formula exists; action costs now tabled | new day/time, minutes until deadline, overdue band | absolute minute arithmetic, o66 internals |
+| loot_rarity_rolls | no for crates/gate pools (seeded draws); yes for ad-hoc loot grants | engine: GearTables.drawLoot weighted pools; progression.crate; reason-op loot guard | formula exists; weight/quality contract documented here | item names + rarity/tier band, material yield count | weights, roll, seed, pool composition |
+| crafting_yields | n/a: no craft op exists; AI could be tempted to invent yields/times | spec here + crafting fixture (399 recipes); wiring ChatGPT/station system later | spec-only: weakest-link tier, fixed yield, minutes by tier; no roll | result item + tier, materials consumed, minutes | recipe material list beyond the chosen craft, substitution math |
+| ship_crew_stats | partly: crew pay/skills/loyalty host-established; derived ship stats engine | engine: flight capacity/drive/refuel/repair/upgrade/incident formulas; crew pay tabled | formulas exist; derived-stat contract + examples added | hull/fuel current+capacity, drive, quote totals, repair/refuel price | upgrade levels, crew skill/loyalty inputs, incident risk % |
+| gate_scaling | no: Gate.generate compiles population/scaling; AI only requests locks | engine: Gate.generate + gate_actions target; foe bands align ranks E-EX | formula exists; scaling inventory added; E-S vs E-EX rank drift flagged | rank, room count, cleared/held result, XP/yield/material | pressure, target, inhabitant level/hp, trait draws |
+| warrant_bounty_amounts | yes: no warrant record type; bounty/fine amounts invented (fine band tabled here) | Batch C #10 records + Aegis Accord fixture; bounty-by-class spec here | spec-only amounts; record/lifecycle deferred to Batch C | warrant stage, custody class, bounty amount due/paid | evaluation subscores, injury-dock arithmetic |
+| prison_classification_scores | n/a yet: five-score evaluation exists only in Aegis fixture; AI must never score | engine (future): Aegis classification bands; spec cross-referenced here | spec-only; scoring wiring with 1.12 SOCIAL/1.13 INTEL + Batch C warrants | custody class + housing/restraint/review-days result | five subscores and total (secrecy: class only) |
+
+Derived-table notes (fixture `anchoring.derived_tables`, validator
+recomputes every worked example):
+
+- **Travel/fuel** already had a formula (`flight.quote` BANDS ×
+  LANES); it is now a result-only contract with examples. Local travel
+  was the AI-invented part and is in reason ops.
+- **XP/progression**: check/mission/duel/gate award tables and the
+  level-target recurrence are inventoried; brief v2 now carries
+  XP-to-next so nobody subtracts. **Flag:** Dispatch gate XP
+  (`gate.dart`, E 300 … EX 30,000 with night/bleeding multipliers)
+  and folder `GATE_XP` (E 350 … EX 25,000) disagree — Nathan/ChatGPT
+  pick the canonical ladder; the AI receives XP gained either way.
+- **Market movement** already runs engine-side in the sandbox
+  (`network.dart` quote/index/nextDay); the AI gets price + a
+  cheap/fair/dear band, never index/stock/corruption. Folder shop
+  prices stay reason-op guard bands until the 1.14 commerce schema.
+- **Loot/rarity**: weighted gate pools and crate quality edges are
+  seeded engine draws; weights/rolls/seeds are withheld, item +
+  rarity band is the result. Ad-hoc loot grants go through the
+  reason-op guard.
+- **Crafting yields** are spec-only (no craft op yet): deterministic
+  yield of 1, weakest-link result tier from the crafting fixture,
+  minutes by result tier, named items loot-only. No success roll for
+  the AI to adjudicate.
+- **Ship/crew derived stats**: capacity, drive, refuel/repair/upgrade
+  prices, wages and crew growth are existing `flight.py` formulas,
+  now contracted with examples; crew pay itself is tabled above.
+- **Gate scaling**: rooms, extra jobs, inhabitant level/HP/pressure,
+  room target and material yield are `Gate.generate`/`gate_actions`
+  formulas; the AI receives rank and result. Rank drift E–S
+  (`gate.dart`) vs E–EX (pools/foe bands) remains scan item #31.
+- **Warrant/bounty + prison classification**: amounts by custody
+  class and injury-dock bands are specified here against the Aegis
+  Accord fixture's classification bands and capture doctrine
+  (paid on live remand, docked for injuries, voided for a corpse
+  without a lethal-threat finding). Warrant records/lifecycle and
+  disposition movement are Batch C (#10/#8) — cross-referenced, not
+  duplicated. The five evaluation subscores and their total are
+  withheld; the AI receives class, stage and bounty amount only.
+- **Damage/health in brief v2**: `character_derived` adds credits,
+  vitality/Force current+max+engine-computed percent+band, level,
+  XP, XP-to-next and AP to the golden brief, so the narrator quotes
+  results instead of deriving percentages or remainders.
+
+Wiring (ChatGPT): brief/receipt projections emit result+band fields
+and drop formula inputs from provider payloads; host proposal
+validation rejects AI-supplied derived values (ratings, targets,
+totals, countdowns) the same way reason ops reject direct state
+deltas. No new save fields are required for the result-only
+contracts; crafting/bounty amounts land with their systems.
+
 ## Token impact
 
 Measured = counted chars in this PR's simulation (tok ≈ chars/4);
@@ -260,7 +344,7 @@ for coverage, band ordering and overlap-free skill bands; choice
 pools checked for domain coverage, op vocabulary, minutes matching
 the action table and unique ids; reason-op bands checked against the
 gear bonus ladder, desk STOCK prices and the consumables heal line;
-brief golden recomputed from the registry; delta example checked
+brief golden recomputed from the registry; formula inventory covers all 15 domains with evidence and withheld inputs; every derived-table worked example (travel quote, level targets, market quote/band, loot weights, crafting weakest-link, ship prices, gate target/yield, Aegis class/bounty) recomputed; brief character-derived percents/bands/XP-to-next recomputed; delta example checked
 against the op vocabulary, patch allow/forbid lists and receipt
 totals; canon locks (Force vocabulary, no hidden-place routing in
 templates). Waivers stay 0.
@@ -280,3 +364,8 @@ templates). Waivers stay 0.
 4. **Disposition band words** (hostile/wary/neutral/warm/trusted)
    project existing reliability scores only; Batch C #8 decides how
    scores move.
+
+5. **Gate XP ladder divergence** (Dispatch `gate.dart` vs folder
+   `GATE_XP`) and **bounty-by-class amounts** (500/1,500/4,000/10,000)
+   are calibration/canonical calls for Nathan before wiring; crafting
+   minutes by tier likewise.

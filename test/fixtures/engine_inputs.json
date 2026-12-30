@@ -4,7 +4,8 @@
   "status": "fixture",
   "spec": "docs/engine-inputs.md",
   "note": "Provisional: no engine code reads this file. Tables anchor numbers the host AI currently invents; wiring is ChatGPT-owned per the division of labor.",
-  "base_main": "99a83ada (1.12.1+29)"
+  "base_main": "99a83ada (1.12.1+29)",
+  "engine_computes_rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The host/narrator chooses which row, tag, lane or kind applies (story judgment) and never supplies, derives or estimates the number. Briefs and receipts carry the result and its band; formula inputs stay engine-side. (Nathan, 2026-12-30.)"
  },
  "anchoring": {
   "foe_bands": {
@@ -880,6 +881,448 @@
      "minutes": 30
     }
    ]
+  },
+  "derived_tables": {
+   "travel_fuel": {
+    "owner": "tools/flight.py quote() (existing); AI receives minutes/fuel/paid only",
+    "bands_existing": {
+     "system": {
+      "base_minutes": 180,
+      "fuel": 6,
+      "tariff": 60
+     },
+     "region": {
+      "base_minutes": 2880,
+      "fuel": 22,
+      "tariff": 280
+     },
+     "galaxy": {
+      "base_minutes": 20160,
+      "fuel": 55,
+      "tariff": 850
+     }
+    },
+    "lanes_existing": {
+     "standard": {
+      "fare_pct": 100,
+      "burn_pct": 100,
+      "time_pct": 100,
+      "risk": 20
+     },
+     "express": {
+      "fare_pct": 200,
+      "burn_pct": 145,
+      "time_pct": 50,
+      "risk": 12
+     },
+     "smuggler": {
+      "fare_pct": 40,
+      "burn_pct": 90,
+      "time_pct": 50,
+      "risk": 40
+     }
+    },
+    "formula": "minutes=ceil(base*drive*time_pct*(100-navigator_effective)/30000); fuel=ceil(burn*burn_pct*(100-engineer_effective)/10000); paid=tariff*fare_pct//100+wages; effective skill = 0 uncrewed else 1+skill (0-20)",
+    "examples": [
+     {
+      "band": "system",
+      "lane": "standard",
+      "drive": 4,
+      "navigator_effective": 0,
+      "engineer_effective": 0,
+      "result": {
+       "minutes": 240,
+       "fuel": 6,
+       "paid": 60,
+       "wages": 0
+      }
+     },
+     {
+      "band": "region",
+      "lane": "express",
+      "drive": 3,
+      "navigator_effective": 11,
+      "engineer_effective": 6,
+      "result": {
+       "minutes": 1282,
+       "fuel": 30,
+       "paid": 860,
+       "wages": 300
+      }
+     },
+     {
+      "band": "galaxy",
+      "lane": "smuggler",
+      "drive": 1,
+      "navigator_effective": 21,
+      "engineer_effective": 21,
+      "result": {
+       "minutes": 2655,
+       "fuel": 40,
+       "paid": 340,
+       "wages": 0
+      }
+     }
+    ]
+   },
+   "xp_progression": {
+    "owner": "tools/progression.py award()/target() (existing)",
+    "check_xp_existing": {
+     "routine": 250,
+     "challenging": 750,
+     "extreme": 2000
+    },
+    "mission_xp_existing": {
+     "main": 3000,
+     "faction": 1500,
+     "side": 750
+    },
+    "gate_xp_progression_existing": {
+     "E": 350,
+     "D": 850,
+     "C": 1700,
+     "B": 3500,
+     "A": 7500,
+     "S": 15000,
+     "EX": 25000
+    },
+    "gate_xp_dispatch_existing": {
+     "base_by_tier": [
+      300,
+      800,
+      1600,
+      3500,
+      7500,
+      15000,
+      30000
+     ],
+     "formula": "base[tier]*(2 if night else 1)*(3 if bleeding else 2)//2 (lib/core/gate.dart)",
+     "divergence_flag": "Dispatch gate XP and progression GATE_XP disagree (e.g. E 300 vs 350, EX 30000 vs 25000); Nathan/ChatGPT pick the canonical ladder. Either way the AI receives only XP gained."
+    },
+    "duel_xp_existing": "min(10000, (250+5*rating+50*max(0,rating-strength)) * (2 if rating>=2*strength else 1))",
+    "level_targets": {
+     "1": 1000,
+     "2": 1200,
+     "3": 1440,
+     "4": 1728,
+     "5": 2074,
+     "10": 5161,
+     "25": 79512,
+     "50": 7585087
+    },
+    "ap_per_level": {
+     "normal": 3,
+     "every_5th": 4,
+     "level50_bonus": 10,
+     "gates50_bonus": 5
+    },
+    "milestones": {
+     "crate_every_5_levels": true,
+     "skill_choice_every_10_levels": true
+    }
+   },
+   "market_movement": {
+    "owner": "lib/core/network.dart Market.quote/Galaxy.nextDay (existing, sandbox); folder prices use reason-op bands until 1.14",
+    "quote_formula": "price=max(3, base*(index+34-clamp(stock,0,60)+damage*5)//100)",
+    "index_formula": "index=clamp(100+mean(32-stock+damage*4),65,180) after freight/production/sales/wages/tithe",
+    "price_band_for_ai": {
+     "cheap": "price <= 85% of base",
+     "fair": "86-115% of base",
+     "dear": ">115% of base"
+    },
+    "examples": [
+     {
+      "base": 30,
+      "index": 100,
+      "stock": 30,
+      "damage": 0,
+      "price": 31,
+      "band": "fair"
+     },
+     {
+      "base": 30,
+      "index": 120,
+      "stock": 60,
+      "damage": 2,
+      "price": 31,
+      "band": "fair"
+     },
+     {
+      "base": 16,
+      "index": 65,
+      "stock": 60,
+      "damage": 0,
+      "price": 6,
+      "band": "cheap"
+     },
+     {
+      "base": 16,
+      "index": 180,
+      "stock": 0,
+      "damage": 9,
+      "price": 41,
+      "band": "dear"
+     }
+    ]
+   },
+   "loot_rolls": {
+    "owner": "lib/core/gear_tables.dart drawLoot + assets/gate_loot_pools.json (existing); crates tools/progression.py crate()",
+    "weight_rule_existing": "tier distance (same 10, -1 tier 5, -2 tiers 2) x rarity (E-C gates: common3/uncommon2/rare1; B-EX: common1/uncommon2/rare3); named items excluded",
+    "weight_examples": [
+     {
+      "gate_band": "E-C",
+      "tier_distance": 0,
+      "rarity": "common",
+      "weight": 30
+     },
+     {
+      "gate_band": "E-C",
+      "tier_distance": 2,
+      "rarity": "rare",
+      "weight": 2
+     },
+     {
+      "gate_band": "B-EX",
+      "tier_distance": 0,
+      "rarity": "rare",
+      "weight": 30
+     },
+     {
+      "gate_band": "B-EX",
+      "tier_distance": 1,
+      "rarity": "uncommon",
+      "weight": 10
+     }
+    ],
+    "crate_quality_edges_existing": {
+     "Common": [
+      0,
+      60,
+      2
+     ],
+     "Uncommon": [
+      60,
+      85,
+      4
+     ],
+     "Rare": [
+      85,
+      95,
+      7
+     ],
+     "Epic": [
+      95,
+      99,
+      10
+     ],
+     "Legendary": [
+      99,
+      100,
+      15
+     ]
+    },
+    "crate_items_existing": "2 + roll%4 items, seeded by character+level; AI receives names/rarity only"
+   },
+   "crafting_yields": {
+    "owner": "spec only: no craft op/station system yet; recipes in test/fixtures/crafting.json (399)",
+    "tier_rule_existing": "result_tier = lowest tier among materials consumed (weakest link); substitute higher-tier materials to raise it",
+    "yield_rule": "deterministic, no roll: 1 finished item per craft (gear/mod/consumable); legendary/named items are loot-only, never crafted",
+    "minutes_by_result_tier": {
+     "E": 30,
+     "D": 45,
+     "C": 60,
+     "B": 90,
+     "A": 120,
+     "S": 180
+    },
+    "examples": [
+     {
+      "material_tiers": [
+       "C",
+       "B",
+       "C"
+      ],
+      "result_tier": "C",
+      "yield_qty": 1,
+      "minutes": 60
+     },
+     {
+      "material_tiers": [
+       "S",
+       "A"
+      ],
+      "result_tier": "A",
+      "yield_qty": 1,
+      "minutes": 120
+     },
+     {
+      "material_tiers": [
+       "E"
+      ],
+      "result_tier": "E",
+      "yield_qty": 1,
+      "minutes": 30
+     }
+    ]
+   },
+   "ship_crew_derived": {
+    "owner": "tools/flight.py (existing); crew pay bands in anchoring.crew_pay",
+    "formulas_existing": {
+     "fuel_capacity": "100+25*tank_upgrades",
+     "drive": "4-drive_upgrades",
+     "refuel_paid": "8*(capacity-fuel), 15 minutes",
+     "repair_paid": "(100-hull)*(35-engineer_effective), 30 minutes, hull to 100",
+     "upgrade_paid": "base_price*(current_level+1), 120 minutes",
+     "wages": "sum of crew pay per leg, added to fare",
+     "crew_growth": "navigator/engineer/pilot +1 skill (cap 20) on use; loyalty +1 per arrival (cap 100), -10 if incident damage >=10"
+    },
+    "upgrade_base_existing": {
+     "drive": [
+      3,
+      5000
+     ],
+     "shields": [
+      2,
+      5000
+     ],
+     "plating": [
+      2,
+      3000
+     ],
+     "tank": [
+      2,
+      2000
+     ]
+    },
+    "examples": [
+     {
+      "tank_upgrades": 2,
+      "fuel_capacity": 150,
+      "fuel": 40,
+      "refuel_paid": 880
+     },
+     {
+      "hull": 55,
+      "engineer_effective": 11,
+      "repair_paid": 1080
+     },
+     {
+      "part": "drive",
+      "current_level": 1,
+      "upgrade_paid": 10000
+     }
+    ]
+   },
+   "gate_scaling": {
+    "owner": "lib/core/gate.dart Gate.generate + lib/core/gate_actions.dart (existing)",
+    "rooms_existing": {
+     "Small": 4,
+     "Medium": 5,
+     "Large": 6,
+     "auto": "4+draw%3"
+    },
+    "extra_jobs_existing": "tier//2 + (1 if night) + (1 if bleeding) beyond Anchor/Hunter/Control (+Elite penultimate, Guardian last)",
+    "inhabitant_existing": {
+     "level": "1+tier*6+bonus+draw(0..3)",
+     "hp": "VIT*2+level*10",
+     "pressure": "1+(tactic stat>=22)+(tier>=4)+(black)"
+    },
+    "room_target_existing": "32+6*tier+3*pressure+(6 if boss)+(5 if phase two)+(5 if Chronos clock over); score=power+(10 if advantage domain)+insight; insight +8 per held attempt",
+    "yield_existing": "yieldCount=(tier+1)*(2 if night else 1) material units",
+    "rank_drift_flag": "gate.dart ranks E-S vs E-EX in loot pools/foe bands; validator agreement is scan item #31. AI receives rank + result only.",
+    "examples": [
+     {
+      "rank": "C",
+      "tier": 2,
+      "pressure": 2,
+      "boss": false,
+      "target": 50,
+      "yield_day": 3,
+      "yield_night": 6
+     },
+     {
+      "rank": "S",
+      "tier": 5,
+      "pressure": 3,
+      "boss": true,
+      "target": 77,
+      "yield_day": 6,
+      "yield_night": 12
+     }
+    ]
+   },
+   "bounty_prison": {
+    "owner": "spec amounts here; warrant records/lifecycle Batch C #10; classification test/fixtures/aegis_accord.json",
+    "classification_bands_existing": {
+     "Cresh": "total <=9 and no score above 3; review 90d",
+     "Besh": "total 10-16 or capability 4; review 60d",
+     "Aurek": "total 17-21 or capability 5 with harm 4+ or bleed-linked; review 30d",
+     "Aurek-Sealed": "total >=22 or escape with outside help or bleed-linked capability; review 14d"
+    },
+    "bounty_by_class": {
+     "Cresh": 500,
+     "Besh": 1500,
+     "Aurek": 4000,
+     "Aurek-Sealed": 10000
+    },
+    "bounty_rule_existing": "Paid on live remand, docked for injuries, voided for a corpse without a lethal-threat finding (Aegis capture doctrine). Engine computes dock from medic chart; AI receives amount due/paid only.",
+    "injury_dock_bands": {
+     "unhurt": 0,
+     "minor": 10,
+     "serious": 25,
+     "critical": 50
+    },
+    "examples": [
+     {
+      "scores": [
+       2,
+       2,
+       1,
+       2,
+       1
+      ],
+      "total": 8,
+      "class": "Cresh",
+      "bounty": 500
+     },
+     {
+      "scores": [
+       4,
+       3,
+       2,
+       3,
+       2
+      ],
+      "total": 14,
+      "class": "Besh",
+      "bounty": 1500
+     },
+     {
+      "scores": [
+       5,
+       4,
+       4,
+       3,
+       3
+      ],
+      "total": 19,
+      "class": "Aurek",
+      "bounty": 4000
+     },
+     {
+      "scores": [
+       5,
+       5,
+       5,
+       4,
+       4
+      ],
+      "total": 23,
+      "class": "Aurek-Sealed",
+      "bounty": 10000
+     }
+    ]
+   }
   }
  },
  "choice_metadata": {
@@ -1625,6 +2068,7 @@
  },
  "brief_v2": {
   "fields": [
+   "character_derived",
    "equipped_totals",
    "equipped_items",
    "inventory",
@@ -1710,7 +2154,13 @@
      "reliability": 2,
      "open_promise": "Return her borrowed comlink by Day 5"
     }
-   ]
+   ],
+   "progression": {
+    "level": 3,
+    "xp": 400,
+    "level_target": 1440,
+    "ap_pool": 5
+   }
   },
   "golden_brief": {
    "location": "LOC023",
@@ -1801,8 +2251,28 @@
      "disposition": "warm",
      "open_promise": "Return her borrowed comlink by Day 5"
     }
-   ]
-  }
+   ],
+   "character_derived": {
+    "credits": 640,
+    "vitality": {
+     "current": 62,
+     "max": 90,
+     "percent": 68,
+     "band": "hurt"
+    },
+    "force": {
+     "current": 40,
+     "max": 60,
+     "percent": 66,
+     "band": "strained"
+    },
+    "level": 3,
+    "xp": 400,
+    "xp_to_next": 1040,
+    "ap_pool": 5
+   }
+  },
+  "derived_band_rule": "Engine computes percent and band; AI narrates the band and may quote current/max and credits/XP-to-next as given, never recomputes them. Vitality bands steady/hurt/badly hurt/critical at 75/50/25%; Force full/strained/low/spent."
  },
  "delta_proposal": {
   "ops": [
@@ -1907,5 +2377,154 @@
    "full_snapshot_preview_chars": 83145,
    "compact_receipt_chars": 490
   }
+ },
+ "formula_inventory": {
+  "rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The host/narrator chooses which row, tag, lane or kind applies (story judgment) and never supplies, derives or estimates the number. Briefs and receipts carry the result and its band; formula inputs stay engine-side.",
+  "columns": [
+   "domain",
+   "was_ai_computing",
+   "engine_owns_now_via",
+   "evidence",
+   "formula_table_status",
+   "ai_receives_result_band_only",
+   "inputs_withheld"
+  ],
+  "rows": [
+   {
+    "domain": "damage_health",
+    "was_ai_computing": "partly: foe rating/vitality/attack invented ('assign plausible values'); damage itself engine-rolled",
+    "engine_owns_now_via": "engine: progression.duel + foe_bands table (this fixture)",
+    "evidence": "tools/progression.py duel(); docs/progression.md:64; lib/core/gate_actions.dart",
+    "formula_table_status": "formula exists; foe inputs now tabled; brief totals added",
+    "ai_receives_result_band_only": "damage dealt/taken, vitality current/max + band, foe condition band",
+    "inputs_withheld": "foe rating/vitality/attack, accuracy, dice, defense total"
+   },
+   {
+    "domain": "skill_checks_difficulty",
+    "was_ai_computing": "yes: host picked difficulty tier, which picks pass/fail and XP tier",
+    "engine_owns_now_via": "engine: score/target/XP; difficulty from rubric table (this fixture)",
+    "evidence": "tools/progression.py TIER/score(); lib/core/action_resolution.dart; lib/core/character_mechanics.dart score()",
+    "formula_table_status": "formula exists; difficulty selection now tabled",
+    "ai_receives_result_band_only": "success/failure + margin band, Force cost, XP gained",
+    "inputs_withheld": "score, target, attribute pair, perk/gear bonus breakdown"
+   },
+   {
+    "domain": "prices_fees_pay",
+    "was_ai_computing": "yes: contract fee, crew pay, ordinary prices invented within wide bounds",
+    "engine_owns_now_via": "engine: factions.settle/STOCK, flight wages; fee/pay/price bands tabled (this fixture)",
+    "evidence": "tools/factions.py settle/STOCK/TERMS; tools/flight.py quote(); reason_ops bands",
+    "formula_table_status": "settlement formulas exist; input bands now tabled (commerce schema stays 1.14)",
+    "ai_receives_result_band_only": "price paid, fee due/paid, wages total, credits delta",
+    "inputs_withheld": "standing bonus %, tier band edges, desk minimums"
+   },
+   {
+    "domain": "travel_time_fuel",
+    "was_ai_computing": "no for interstellar (flight.quote); yes for local travel time/cost",
+    "engine_owns_now_via": "engine: flight.quote BANDS x LANES; local travel in reason_ops",
+    "evidence": "tools/flight.py BANDS/LANES/quote(); lib/core/flight.dart",
+    "formula_table_status": "formula exists; result-only contract + worked examples added",
+    "ai_receives_result_band_only": "minutes, fuel burn, fare+wages total, arrival clock",
+    "inputs_withheld": "band/lane multipliers, drive class, crew skill inputs"
+   },
+   {
+    "domain": "xp_progression_leveling",
+    "was_ai_computing": "no: awards and level curve engine-owned; host chose difficulty/mission kind feeding them",
+    "engine_owns_now_via": "engine: progression.award/target; award tables documented here",
+    "evidence": "tools/progression.py TIER/GATE_XP/target()/award()/duel() XP",
+    "formula_table_status": "formula exists; award inventory + level targets added; gate XP ladder divergence flagged",
+    "ai_receives_result_band_only": "XP gained, level, XP-to-next, AP pool, crate/skill unlocks",
+    "inputs_withheld": "level-target recurrence, duel XP gap formula"
+   },
+   {
+    "domain": "disposition_deltas",
+    "was_ai_computing": "yes: trust/respect/loyalty/attraction are display metrics no op moves; only promise reliability moves",
+    "engine_owns_now_via": "Batch C #8 (cross-reference, not duplicated here)",
+    "evidence": "tools/social.py reliability; lib/core/social.dart; brief_v2 disposition band words",
+    "formula_table_status": "deferred to Batch C; this fixture only projects the band",
+    "ai_receives_result_band_only": "disposition band + one earned callback (Batch C)",
+    "inputs_withheld": "reliability score and delta table (Batch C)"
+   },
+   {
+    "domain": "faction_standing",
+    "was_ai_computing": "partly: host set fee/risk; standing/IP/adjusted fee engine-settled",
+    "engine_owns_now_via": "engine: factions.settle/adjustment/TIERS",
+    "evidence": "tools/factions.py TIERS/TERMS/settle(); lib/core/faction_ledger.dart",
+    "formula_table_status": "formula exists; brief carries tier + points-away",
+    "ai_receives_result_band_only": "tier name, points away, rep/IP delta, adjusted fee",
+    "inputs_withheld": "tier thresholds table, reward % derivation"
+   },
+   {
+    "domain": "economy_market_movement",
+    "was_ai_computing": "no in sandbox sim (network.dart); yes for ordinary shop prices in folder play",
+    "engine_owns_now_via": "engine: Galaxy.nextDay/Market.quote; folder prices via reason-op bands",
+    "evidence": "lib/core/network.dart Market.quote/nextDay; lib/core/front.dart",
+    "formula_table_status": "formula exists sandbox-side; result-only contract + price band added; folder commerce schema stays 1.14",
+    "ai_receives_result_band_only": "price + cheap/fair/dear band, wage, stock band",
+    "inputs_withheld": "galactic index, stock/supply, corruption, tax, kickbacks"
+   },
+   {
+    "domain": "time_passage_deadlines",
+    "was_ai_computing": "yes: host set every ordinary action's minutes and deadline arithmetic",
+    "engine_owns_now_via": "engine: clock advance + countdowns; action minutes tabled (this fixture)",
+    "evidence": "tools/world_sim.py minute(); tools/decision.py; lib/core/scene_brief.dart countdowns",
+    "formula_table_status": "clock formula exists; action costs now tabled",
+    "ai_receives_result_band_only": "new day/time, minutes until deadline, overdue band",
+    "inputs_withheld": "absolute minute arithmetic, o66 internals"
+   },
+   {
+    "domain": "loot_rarity_rolls",
+    "was_ai_computing": "no for crates/gate pools (seeded draws); yes for ad-hoc loot grants",
+    "engine_owns_now_via": "engine: GearTables.drawLoot weighted pools; progression.crate; reason-op loot guard",
+    "evidence": "assets/gate_loot_pools.json weight_rule; lib/core/gear_tables.dart; tools/progression.py crate()",
+    "formula_table_status": "formula exists; weight/quality contract documented here",
+    "ai_receives_result_band_only": "item names + rarity/tier band, material yield count",
+    "inputs_withheld": "weights, roll, seed, pool composition"
+   },
+   {
+    "domain": "crafting_yields",
+    "was_ai_computing": "n/a: no craft op exists; AI could be tempted to invent yields/times",
+    "engine_owns_now_via": "spec here + crafting fixture (399 recipes); wiring ChatGPT/station system later",
+    "evidence": "test/fixtures/crafting.json tier_rule; docs/data-authoring.md",
+    "formula_table_status": "spec-only: weakest-link tier, fixed yield, minutes by tier; no roll",
+    "ai_receives_result_band_only": "result item + tier, materials consumed, minutes",
+    "inputs_withheld": "recipe material list beyond the chosen craft, substitution math"
+   },
+   {
+    "domain": "ship_crew_stats",
+    "was_ai_computing": "partly: crew pay/skills/loyalty host-established; derived ship stats engine",
+    "engine_owns_now_via": "engine: flight capacity/drive/refuel/repair/upgrade/incident formulas; crew pay tabled",
+    "evidence": "tools/flight.py capacity()/quote()/responses()/apply(); lib/core/flight.dart",
+    "formula_table_status": "formulas exist; derived-stat contract + examples added",
+    "ai_receives_result_band_only": "hull/fuel current+capacity, drive, quote totals, repair/refuel price",
+    "inputs_withheld": "upgrade levels, crew skill/loyalty inputs, incident risk %"
+   },
+   {
+    "domain": "gate_scaling",
+    "was_ai_computing": "no: Gate.generate compiles population/scaling; AI only requests locks",
+    "engine_owns_now_via": "engine: Gate.generate + gate_actions target; foe bands align ranks E-EX",
+    "evidence": "lib/core/gate.dart xp/yieldCount/generate; lib/core/gate_actions.dart target; lib/core/inhabitants.dart hp/pressure",
+    "formula_table_status": "formula exists; scaling inventory added; E-S vs E-EX rank drift flagged",
+    "ai_receives_result_band_only": "rank, room count, cleared/held result, XP/yield/material",
+    "inputs_withheld": "pressure, target, inhabitant level/hp, trait draws"
+   },
+   {
+    "domain": "warrant_bounty_amounts",
+    "was_ai_computing": "yes: no warrant record type; bounty/fine amounts invented (fine band tabled here)",
+    "engine_owns_now_via": "Batch C #10 records + Aegis Accord fixture; bounty-by-class spec here",
+    "evidence": "test/fixtures/aegis_accord.json capture_doctrine; reason_ops fine_band; contract bounty kind",
+    "formula_table_status": "spec-only amounts; record/lifecycle deferred to Batch C",
+    "ai_receives_result_band_only": "warrant stage, custody class, bounty amount due/paid",
+    "inputs_withheld": "evaluation subscores, injury-dock arithmetic"
+   },
+   {
+    "domain": "prison_classification_scores",
+    "was_ai_computing": "n/a yet: five-score evaluation exists only in Aegis fixture; AI must never score",
+    "engine_owns_now_via": "engine (future): Aegis classification bands; spec cross-referenced here",
+    "evidence": "test/fixtures/aegis_accord.json classification/mandate.evaluation_scores",
+    "formula_table_status": "spec-only; scoring wiring with 1.12 SOCIAL/1.13 INTEL + Batch C warrants",
+    "ai_receives_result_band_only": "custody class + housing/restraint/review-days result",
+    "inputs_withheld": "five subscores and total (secrecy: class only)"
+   }
+  ]
  }
 }

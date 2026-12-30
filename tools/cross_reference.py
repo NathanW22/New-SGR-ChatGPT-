@@ -1686,6 +1686,146 @@ def check(root):
                 < measured.get('whole_record_echo_chars', 0) // 10):
             rep.error('inputs.delta_size', 'delta_proposal',
                       'measured delta must be under a tenth of the echo')
+        # Engine-computes rule (Nathan, 2026-12-30): inventory covers
+        # every formula domain; derived-table examples recompute.
+        inv_rows = inputs.get('formula_inventory', {}).get('rows', [])
+        inv_domains = [r.get('domain') for r in inv_rows]
+        if inv_domains != ['damage_health', 'skill_checks_difficulty',
+                           'prices_fees_pay', 'travel_time_fuel',
+                           'xp_progression_leveling', 'disposition_deltas',
+                           'faction_standing', 'economy_market_movement',
+                           'time_passage_deadlines', 'loot_rarity_rolls',
+                           'crafting_yields', 'ship_crew_stats',
+                           'gate_scaling', 'warrant_bounty_amounts',
+                           'prison_classification_scores'] or any(
+                not all(r.get(k) for k in (
+                    'was_ai_computing', 'engine_owns_now_via', 'evidence',
+                    'formula_table_status',
+                    'ai_receives_result_band_only', 'inputs_withheld'))
+                for r in inv_rows):
+            rep.error('inputs.inventory', 'formula_inventory',
+                      'inventory must cover all 15 domains with owner, '
+                      'evidence, status, result and withheld inputs')
+        derived = anchoring.get('derived_tables', {})
+        travel = derived.get('travel_fuel', {})
+        for ex in travel.get('examples', []):
+            band = travel.get('bands_existing', {}).get(ex.get('band'), {})
+            lane = travel.get('lanes_existing', {}).get(ex.get('lane'), {})
+            expect = {
+                'minutes': max(1, -(-band.get('base_minutes', 0)
+                    * ex.get('drive', 0) * lane.get('time_pct', 0)
+                    * (100 - ex.get('navigator_effective', 0)) // 30000)),
+                'fuel': -(-band.get('fuel', 0) * lane.get('burn_pct', 0)
+                    * (100 - ex.get('engineer_effective', 0)) // 10000),
+                'paid': band.get('tariff', 0) * lane.get('fare_pct', 0)
+                    // 100 + ex.get('result', {}).get('wages', 0),
+                'wages': ex.get('result', {}).get('wages', 0)}
+            if ex.get('result') != expect:
+                rep.error('inputs.derived_travel', str(ex.get('band')),
+                          f"travel example {ex.get('result')} != {expect}")
+        xp = derived.get('xp_progression', {})
+        n, targets_ok = 1000, True
+        level_targets = {}
+        for level in range(1, 51):
+            level_targets[level] = n
+            n = (n * 6 + 2) // 5
+        for level, value in xp.get('level_targets', {}).items():
+            if level_targets.get(int(level)) != value:
+                targets_ok = False
+        if not targets_ok or xp.get('check_xp_existing') != {
+                'routine': 250, 'challenging': 750, 'extreme': 2000}:
+            rep.error('inputs.derived_xp', 'xp_progression',
+                      'level targets or check XP drifted from '
+                      'progression.py')
+        for ex in derived.get('market_movement', {}).get('examples', []):
+            price = max(3, ex['base'] * (ex['index'] + 34
+                        - min(60, max(0, ex['stock']))
+                        + ex['damage'] * 5) // 100)
+            band = ('cheap' if price * 100 <= 85 * ex['base'] else
+                    'fair' if price * 100 <= 115 * ex['base'] else 'dear')
+            if (price, band) != (ex.get('price'), ex.get('band')):
+                rep.error('inputs.derived_market', str(ex),
+                          'market quote/band example does not recompute')
+        dist_w = {0: 10, 1: 5, 2: 2}
+        rarity_w = {'E-C': {'common': 3, 'uncommon': 2, 'rare': 1},
+                    'B-EX': {'common': 1, 'uncommon': 2, 'rare': 3}}
+        for ex in derived.get('loot_rolls', {}).get('weight_examples', []):
+            if ex.get('weight') != dist_w[ex['tier_distance']] * \
+                    rarity_w[ex['gate_band']][ex['rarity']]:
+                rep.error('inputs.derived_loot', str(ex),
+                          'loot weight example breaks the pool rule')
+        craft = derived.get('crafting_yields', {})
+        tier_order = 'EDCBAS'
+        craft_minutes = [craft.get('minutes_by_result_tier', {}).get(t, 0)
+                         for t in tier_order]
+        if craft_minutes != sorted(craft_minutes) or not all(craft_minutes):
+            rep.error('inputs.derived_craft', 'crafting_yields',
+                      'craft minutes must rise with result tier')
+        for ex in craft.get('examples', []):
+            weakest = min(ex['material_tiers'], key=tier_order.index)
+            if (ex.get('result_tier'), ex.get('yield_qty'),
+                    ex.get('minutes')) != (
+                    weakest, 1,
+                    craft['minutes_by_result_tier'][weakest]):
+                rep.error('inputs.derived_craft', str(ex),
+                          'craft example breaks weakest-link/yield/minutes')
+        for ex in derived.get('ship_crew_derived', {}).get('examples', []):
+            if 'fuel_capacity' in ex and (
+                    ex['fuel_capacity'] != 100 + 25 * ex['tank_upgrades']
+                    or ex['refuel_paid']
+                    != 8 * (ex['fuel_capacity'] - ex['fuel'])):
+                rep.error('inputs.derived_ship', str(ex),
+                          'ship capacity/refuel example does not recompute')
+            if 'repair_paid' in ex and ex['repair_paid'] != \
+                    (100 - ex['hull']) * (35 - ex['engineer_effective']):
+                rep.error('inputs.derived_ship', str(ex),
+                          'repair price example does not recompute')
+        for ex in derived.get('gate_scaling', {}).get('examples', []):
+            if ex.get('target') != 32 + 6 * ex['tier'] \
+                    + 3 * ex['pressure'] + (6 if ex['boss'] else 0) or \
+                    ex.get('yield_day') != ex['tier'] + 1 or \
+                    ex.get('yield_night') != 2 * (ex['tier'] + 1):
+                rep.error('inputs.derived_gate', str(ex),
+                          'gate target/yield example does not recompute')
+        bounty = derived.get('bounty_prison', {})
+        amounts = [bounty.get('bounty_by_class', {}).get(c, 0) for c in
+                   ('Cresh', 'Besh', 'Aurek', 'Aurek-Sealed')]
+        if amounts != sorted(amounts) or not all(amounts):
+            rep.error('inputs.derived_bounty', 'bounty_prison',
+                      'bounty must rise with custody class')
+        for ex in bounty.get('examples', []):
+            total = sum(ex['scores'])
+            cls = ('Cresh' if total <= 9 else 'Besh' if total <= 16
+                   else 'Aurek' if total <= 21 else 'Aurek-Sealed')
+            if (ex.get('total'), ex.get('class'), ex.get('bounty')) != (
+                    total, cls, bounty['bounty_by_class'][cls]):
+                rep.error('inputs.derived_bounty', str(ex),
+                          'classification/bounty example does not '
+                          'recompute from Aegis bands')
+        char = golden.get('character_derived', {})
+        snap_char = snapshot.get('character', {})
+        snap_prog = snapshot.get('progression', {})
+        def _band(cur, mx, words):
+            pct = cur * 100 // mx
+            return pct, (words[0] if pct >= 75 else words[1]
+                         if pct >= 50 else words[2] if pct >= 25
+                         else words[3])
+        vp, vb = _band(snap_char.get('vitality', 0),
+                       snap_char.get('max_vitality', 1),
+                       ('steady', 'hurt', 'badly hurt', 'critical'))
+        fp, fb = _band(snap_char.get('force', 0),
+                       snap_char.get('max_force', 1),
+                       ('full', 'strained', 'low', 'spent'))
+        if char.get('vitality', {}).get('percent') != vp or \
+                char.get('vitality', {}).get('band') != vb or \
+                char.get('force', {}).get('percent') != fp or \
+                char.get('force', {}).get('band') != fb or \
+                char.get('xp_to_next') != snap_prog.get('level_target', 0) \
+                - snap_prog.get('xp', 0) or \
+                'character_derived' not in brief.get('fields', []):
+            rep.error('inputs.brief_derived', 'brief_v2',
+                      'character-derived totals do not recompute from '
+                      'the golden snapshot')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
