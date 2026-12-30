@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.15.0** · **Next milestone 1.16.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.16.0** · **Next milestone 1.17.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -10,7 +10,7 @@ Follow [engine review](docs/engine-review.md) for every milestone. Check the [sc
 
 [Parallel development guide](docs/parallel-development.md) · [PR summaries](https://github.com/NathanW22/New-SGR-ChatGPT-/actions) · [Live plan](https://github.com/NathanW22/New-SGR-ChatGPT-/blob/main/ROADMAP.md)
 
-Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped dependencies. Check the PR queue for an owner. Use `--task SGR-PORTRAITS --json` to inspect shared code. Each PR gets an advisory impact summary in its Actions run. This also works locally with a PR snapshot. A downloaded ZIP stores the plan as of its release.
+Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped dependencies. Check the PR queue for an owner. Use `--task SGR-PARITY --json` to inspect shared code. Each PR gets an advisory impact summary in its Actions run. This also works locally with a PR snapshot. A downloaded ZIP stores the plan as of its release.
 
 ## The path to 2.0
 
@@ -29,7 +29,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | **1.13.0** | **[Intelligence, investigations and mission generation](docs/investigations.md)** · evidence custody, reliability and competing leads |
 | **1.14.0** | [Living factions](docs/regions.md), local supply, [NPC journeys and focused scenes](docs/simulation.md), and engine review |
 | **1.15.0** | [NPC ambitions](docs/ambitions.md), contested jobs, personal advancement and career ties |
-| 1.16.0 | Living portraits, equipment and interface integration · visual continuity across approved views |
+| **1.16.0** | [Living portraits](docs/portrait-continuity.md), observed equipment, recovery and [release verification](docs/merge-policy.md) |
 | 1.17.0 | Native gameplay parity and campaign transfers · same decisions and mechanical outcomes on both hosts |
 | 1.18.0 | Integrated simulation tests and campaign rebuilding · long campaigns, interrupts and migration |
 | **2.0.0** | **The Living Galaxy** · release the integrated director after end-to-end compatibility checks |
@@ -59,7 +59,7 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-INTEL | 1.13.0 | shipped | SGR-SOCIAL | Investigations, evidence and missions | lib/core/story_forge.dart, tools/social.py, lib/core/contact_book.dart, tools/campaign_save.py, tools/intel.py, tools/decision.py, tools/chat_entry.py, tools/casebook.py, tools/preview/casebook.html, lib/core/action_director.dart, lib/core/campaign_play.dart, lib/core/scene_brief.dart, skills/investigation_bank.py, assets/intel_cases.json, tools/test_intel.py, test/intelligence_test.dart, docs/investigations.md |
 | SGR-REGIONS | 1.14.0 | shipped | SGR-INTEL | Regional supply, faction operations and pricing | lib/core/faction_ledger.dart, tools/factions.py, tools/world_sim.py, tools/faction_gear.py, tools/regions.py, tools/test_regions.py, docs/regions.md, tools/capabilities.py, tools/test_capabilities.py, docs/engine/1.14.0.json, docs/engine-review.md, docs/simulation.md, tools/journeys.py, tools/test_journeys.py, tools/spotlight.py, lib/core/spotlight.dart, tools/population_trial.py |
 | SGR-GENERATORS | 1.15.0 | shipped | SGR-REGIONS | NPC ambitions, career progress and hiring | tools/ambitions.py, tools/journeys.py, tools/world_sim.py, tools/spotlight.py, tools/test_ambitions.py, docs/ambitions.md, docs/engine/1.15.0.json,  lib/core/generation.dart, lib/core/npc_compiler.dart, lib/core/story_bank.dart, tools/asset_skills.py, tools/gear_import.py, tools/test_gear_import.py, test/fixtures/README.md |
-| SGR-PORTRAITS | 1.16.0 | planned | SGR-GENERATORS | Appearance, equipment and existing UI | tools/appearance.py, lib/core/portrait.dart, tools/seamless_contacts.py, tools/ui_edit.py, tools/loadout.py |
+| SGR-PORTRAITS | 1.16.0 | shipped | SGR-GENERATORS | Appearance, equipment and existing UI | docs/portrait-continuity.md, docs/engine/1.16.0.json, tools/release_check.py, tools/check_integration.py, tools/test_release_check.py, tools/test_portrait_view.py, tools/portrait_view.py, tools/portrait_brief.py, tools/asset_bridge.py, lib/core/contact_book.dart,  tools/appearance.py, lib/core/portrait.dart, tools/seamless_contacts.py, tools/ui_edit.py, tools/loadout.py |
 | SGR-PARITY | 1.17.0 | planned | SGR-RESOLVE, SGR-PORTRAITS | Native gameplay and cross-host transfer | docs/consequences.md, tools/consequences.py, tools/test_consequences.py, docs/story-direction.md, lib/core/story_focus.dart, test/story_focus_test.dart,docs/context-diet.md, test/fixtures/context_diet.json, docs/polish-pack.md, test/fixtures/polish_pack.json, docs/state-engine.md, tools/prose_lint.py, test/fixtures/state_engine.json, docs/engine-inputs.md, test/fixtures/engine_inputs.json, docs/narrator-flags.md, tools/narrator_flags.py, tools/test_narrator_flags.py, test/fixtures/narrator_flags.json, lib/core/sandbox_context.dart, test/sandbox_context_test.dart, lib/play.dart, lib/core/campaign_play.dart, tools/portable.py, tools/chat_entry.py, tools/backfill.py, tools/test_handoff.py, test/campaign_folder_test.dart |
 | SGR-REBUILD | 1.18.0 | planned | SGR-PARITY | Simulation, migration and compatibility trials | tools/soak.dart, tools/update_game.py, tools/backfill.py, tools/test_update.py, tools/check_integration.py |
 | SGR-GALAXY | 2.0.0 | planned | SGR-REBUILD | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |
@@ -82,9 +82,9 @@ The IDs below are stable across versions. This table drives the read-only planni
 - **SGR-GENERATORS** — First generate bounded personal goals with real prerequisites, interruption rules and evidence of completion. Test competing workers, earned point allocation, repeated short turns and a two-person scene in a large save. Verify locked ambition inputs, overlapping work, coverage of all compiler motives, reversible pauses, bounded AP spending and private career ties.
 - **SGR-REBUILD** — Extend cross-generator tests to locations, missions, intelligence, organizations, merchants, relationships, events, companions, ships, investigations, dialogue and consequences. Test formal promotion decisions separately from eligibility. Preserve seed replay, context locks and archived provenance. Run long, seeded campaigns across host changes and interruptions. Test restoration, repeated updates and rollback. Report any drift in relationships, equipment, appearance, decisions or time.
 - **SGR-GALAXY** — Follow one investigation across a journey, a faction deadline and a later reunion. Verify independent world changes, witnesses, costs and six contextual choices plus a write-in. Repeat in a fresh chat and the native client from the same complete game archive.
-- **SGR-PARITY** — Run a fixed campaign through a decision, interruption, export and fresh import. Compare clock, resources, actors, known facts, pending choices and UI. Exercise both hosts and report unsupported differences. Require two consecutive migration passes without drift.
+- **SGR-PARITY** — Extend the approved Intel, Galaxy, Missions, Ship and History views with the same observation limits. Run a fixed campaign through a decision, interruption, export and fresh import. Compare clock, resources, actors, known facts, pending choices and UI. Exercise both hosts and report unsupported differences. Require two consecutive migration passes without drift.
 - **SGR-ATLAS** — Close a specific validator waiver with reviewed records and a regression test. Keep deliberately ambiguous identities distinct. Three generic place labels now have reviewed records. Corellia is LOC034. All three ARC species are resolved. Keep the six witnessed jobs replayable, the local stock restricted and the four former waivers closed. SGR-INTEL uses the Coronet setting and the Aegis Accord warrant stages. Four Accord cases are playable in Story Forge. Autonomous enforcement is pending.
-- **SGR-PORTRAITS** — Reuse the stored art when unchanged. A genuine appearance event must create a traceable revision without changing gameplay facts. Verify equipped items, injuries and recovery across character and contact views. Preserve the approved layout while enriching Intel, Galaxy, Missions, Ship and History.
+- **SGR-PORTRAITS** — Reuse the stored art when unchanged. A genuine appearance event must create a traceable revision without changing gameplay facts. Verify equipped items, injuries and recovery across character and contact views. Preserve the approved layout. Match dossier state across Python, Dart and the offline contacts view.
 
 ## Working alongside another contributor
 

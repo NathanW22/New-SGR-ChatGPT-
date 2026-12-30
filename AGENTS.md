@@ -1,5 +1,11 @@
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## Release ownership and living portraits · 1.16.0
+
+On every update review every open PR against main, integrate pending work, resolve conflicts, validate the combined save and run all required suites. Merge reviewed updates into main. Repeat the queue scan after every merge. Confirm the exact published files, successful main checks and an empty queue before reporting a clean release. Follow [the closeout procedure](docs/merge-policy.md). Report any remaining blocker explicitly.
+
+Read [portrait continuity](docs/portrait-continuity.md) before showing changed equipment, healing or a new appearance. Use the latest observed portrait. Keep unseen revisions and internal image references private.
+
 ## NPC decisions · 1.15.0
 
 Follow [NPC ambitions](docs/ambitions.md). Check the private spotlight before an entrance. Inspect a career only when relevant. Preserve earned XP, attribute investment, active boundaries and direction of workplace ties. The engine settles registered work. A practice goal cannot resolve a plot, and review eligibility cannot change rank. Do not post invented vacancies or count a previous residence as current presence.

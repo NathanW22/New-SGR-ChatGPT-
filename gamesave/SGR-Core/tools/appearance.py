@@ -5,6 +5,7 @@ import copy
 import hashlib
 from pathlib import Path
 from portrait_brief import profile, recipe
+from portrait_view import stock, visible
 from asset_bridge import archive_portrait, plan_source
 from campaign_save import digest, require, atomic, read
 
@@ -40,9 +41,11 @@ def resolve(records, previous=None, action=None, updates=None):
             items=(p.get('dossier') or {}).get('Inventory')
             if 'equipped' in p:
                 visual['equipment']=p['equipped']
-            elif not old and isinstance(items,list):
-                worn=[i['name'] for i in items if i.get('storage')=='Equipped' and i.get('confirmed',True) and i.get('name')]
-                if worn: visual['equipment']=worn
+            elif isinstance(items,list) and (not old or any(isinstance(i,dict) and 'storage' in i for i in items)):
+                worn=[i['name'] for i in items if isinstance(i,dict) and visible(i)
+                      and i.get('storage')=='Equipped' and i.get('confirmed',True) and i.get('name')]
+                if worn or 'equipment' in visual:
+                    visual['equipment']=worn
         patch=change.get('visual',{})
         require(set(patch)<=FIELDS,'Unknown appearance field')
         require(not patch or action,'Appearance changes require committed event')
@@ -57,6 +60,14 @@ def resolve(records, previous=None, action=None, updates=None):
                     if item['id'] in prior: require(item['origin_action']==prior[item['id']]['origin_action'],'Cannot rewrite origin')
                     else: require(item['origin_action']==action,'New modification must link to current action')
                 require(set(prior)<=seen,'Retain historical modifications; mark healed or removed instead')
+        if 'equipment' in patch:
+            require(isinstance(patch['equipment'],(dict,list)),'Use observed equipment slots or items')
+            if cid==pc['id'] and 'equipped' in records['inventory']:
+                require(patch['equipment']==records['inventory']['equipped'],'Equipment disagrees with inventory')
+        if 'disguise' in patch:
+            mask=patch['disguise']
+            require(mask is None or type(mask) is bool or isinstance(mask,dict) or
+                    (isinstance(mask,str) and mask.strip()),'Use a visible disguise or clear it')
         visual.update(copy.deepcopy(patch))
         if 'corruption' in visual: require(type(visual['corruption']) is int and 0<=visual['corruption']<=5,'Invalid manifestation stage')
         fingerprint=digest({'identity':entry['identity'],'visual':visual})
@@ -64,6 +75,16 @@ def resolve(records, previous=None, action=None, updates=None):
             rev={'fingerprint':fingerprint,'visual':visual,'turn':records['clock_state']['turn'],'action':action}
             entry['history'].append(rev); entry['current']=rev
         if cid==pc['id'] or change.get('observed') is True or (old is None and change.get('observed',True) and p.get('known',True) and not p.get('hidden') and not p.get('private')):
+            previous_fp=entry.get('known')
+            if previous_fp!=fingerprint:
+                entry['observed_count']=entry.get('observed_count',int(bool(previous_fp)))+1
+                entry['observed_turn']=records['clock_state']['turn']
+                if previous_fp:
+                    seen=entry.setdefault('observed_references',[])
+                    if previous_fp not in seen:
+                        seen.append(previous_fp)
+            elif change.get('observed') is True:
+                entry['observed_turn']=records['clock_state']['turn']
             entry['known']=entry['current']['fingerprint']
             entry['known_turn']=entry['current']['turn']
     return state
@@ -74,9 +95,12 @@ def public(state,cid):
 
 def prior_art(entry,folder,known):
     # Restrict references to archived, verified artwork for this character.
+    if known['visual'].get('disguise'):
+        return None
+    observed=set(entry.get('observed_references',[]))
     for old in reversed(entry['history']):
         fp=old['fingerprint']
-        if old['turn']>=known['turn'] or fp==known['fingerprint'] or old['visual'].get('disguise'):
+        if fp not in observed or fp==known['fingerprint'] or old['visual'].get('disguise'):
             continue
         image=folder/(fp+'.png')
         meta=folder/(fp+'.json')
@@ -85,6 +109,9 @@ def prior_art(entry,folder,known):
             require(info.get('fingerprint')==fp and info.get('sha256')==hashlib.sha256(image.read_bytes()).hexdigest(),
                     'Historical artwork checksum mismatch')
             return image.resolve()
+        bundled=stock(entry['identity']['id'],fp)
+        if bundled:
+            return bundled[0]
     return None
 
 
@@ -100,6 +127,9 @@ def request(root,cid,palette='auto'):
     if path.exists() and meta.exists():
         require(read(meta).get('fingerprint')==fp and read(meta)['sha256']==hashlib.sha256(path.read_bytes()).hexdigest(),'Artwork checksum mismatch')
         return {**result,'status':'cached','asset':str(path),'asset_skill':read(meta).get('asset_skill')}
+    bundled=stock(cid,fp)
+    if bundled:
+        return {**result,'status':'cached','asset':str(bundled[0]),'asset_skill':bundled[1]}
     return {**result,'status':'pending','asset':None}
 
 def attach(root,cid,source,expected,palette='auto',*,code=None,composition=None):

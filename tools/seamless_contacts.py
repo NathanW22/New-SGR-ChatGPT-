@@ -8,6 +8,7 @@ from pathlib import Path
 
 from campaign_save import load, require
 from portrait_brief import KEYS
+from portrait_view import details as appearance_details
 from social import contact_rows
 from social_life import limits, scores
 from world_sim import active
@@ -209,9 +210,13 @@ def project(save, with_art=True):
         if fp and rev and not masked:
             visual = rev.get('visual', {})
             traits = {} if visual.get('disguise') else visual.get('physical_traits') or {}
+            traits = traits if isinstance(traits,dict) else {}
             species = species or text(traits.get('species'))
-            add('appearance', 'Last observed turn', str(rev['turn']))
-            add('appearance', 'Appearance revision', str(known['history'].index(rev)+1))
+            add('appearance', 'Last observed turn', str(known.get('observed_turn',rev['turn'])))
+            add('appearance', 'Appearance revision', str(known.get('observed_count',1)))
+            if identified or visual.get('disguise'):
+                for label,value in appearance_details(visual):
+                    add('appearance',label,value)
             if identified:
                 for k in KEYS:
                     val = traits.get(k)

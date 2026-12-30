@@ -1,0 +1,51 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/seed.json",
+      "sha256": "1680282b2238944cc776679bead127c315fd16d75dd53992cb1a3297a0f5ac0b",
+      "size": 88290
+    },
+    {
+      "path": "inputs/001/accord_roster.json",
+      "sha256": "b40448a8bab29eebe7e7b464eed0ecbb08370e259732efaf81e70a19f4eb841a",
+      "size": 14382
+    }
+  ],
+  "output": {
+    "path": "output/seed.json",
+    "sha256": "9a6836ae95d40d3865cbb33a6c2fe95462166759b15a41751545d1eb96ec4193",
+    "size": 103166
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/corellia.py",
+    "sha256": "0b6dfa99d78dbc408fd18a7fce77a839b2bc1196ed25ab3e3be056bc9ce0fc41",
+    "size": 3489
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B skills/corellia.py to reproduce the four canon decisions, PR 15 Accord roster and Coronet residents from the archived roster. Compare with --verify.",
+    "name": "roster-1160",
+    "provenance": "source",
+    "roles": {
+      "data": "Reviewed species labels and stable NPC and location IDs."
+    },
+    "settings": {
+      "paths": [
+        "assets/workshop/roster-1120/15df620a76173a3beb49b5692464d49a4a41598975f786170d465dd131cc6afd/output/seed.json",
+        "skills/accord_roster.json"
+      ],
+      "release": "1.16.0",
+      "source": "skills/corellia.py",
+      "target": "assets/seed.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Keep the prior roster and location lore.",
+        "role": "data",
+        "skill": "roster-1120@15df620a76173a3beb49b5692464d49a4a41598975f786170d465dd131cc6afd"
+      }
+    ]
+  }
+}

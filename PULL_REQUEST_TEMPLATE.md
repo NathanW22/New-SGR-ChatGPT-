@@ -11,6 +11,9 @@
 
 - [ ] Updated the [engine review](docs/engine-review.md) against the base manifest, including limits, host coverage, player visibility and tests.
 
+- [ ] Compared the current base and PR head with the tested merge tree.
+- [ ] After merge, verified main checks and rescanned every open PR. Record unresolved items if any.
+
 ## SGR compatibility
 
 Describe the addition, the existing behavior it touches and how conflicts were resolved.

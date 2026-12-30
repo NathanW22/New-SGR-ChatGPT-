@@ -1,0 +1,50 @@
+{
+  "network": {
+    "1deb4fa4f71ebaad36d1343673ce8375b521edf504a35b5d0322d994887e9123": 4,
+    "79a92873a71215be048cc00ea5cdd3ccca1b17e0dff45554c904600dc540fd80": 5,
+    "873ec97b9e63fe62872b1a35323e718ad41b5a981e327620cfe0af330292c22e": 6,
+    "06c824069a94e005873016e5a2c4b2ccc039c49754505367f201f463af97b437": 7,
+    "810c11885b6dc0393839fd598cf208e5986777910189683a890dd4050f0d8122": 8,
+    "6728be948e96ce091d4ac9c11f3f13d1983972143045dfc635ca5eab3a181ccd": 9,
+    "16f74cf451dd522eb0880589423078cd53552966ec51f431e1ad708e28c4df17": 10,
+    "a9b5c543c65c8bc354dcf324bc71b414cda59a6f8bedbefbe7fb7806254eaaf9": 11,
+    "5f0cb4d29b2cf446a237aa7bfcc3ff274d3db5dbd9ec668ae72b14becdbec299": 12,
+    "116bb65e17018bde017235f90cfd01426fdde49465f1fe0583208f5bd67f2b28": 13,
+    "42dce8f56e33dc79e0e38a55f1f9ed8a642f7ce5abedd9ea6557f1c2a5dac0ab": 14,
+    "b2f279655a55c2b094e3ddb5e5141a53a36477753c6cb910764ccf041ea64262": 15,
+    "898b6ddd56a4f92aedae3aa5c6e8deb4778bd280b1eb0f74743d8a94082500ea": 16,
+    "487288accbe72746fabc517c216019080dd4c104b4674c1929bd08c8cc5380b1": 17,
+    "8b9a70f58f80bec82b4ab49cbdb83f8e1176ef7b6208540e2718e2e2f5c5765e": 18,
+    "b9d00048ab54bb71b8bd48301fb38b83bc6b66279f88aaa781690f4b7ad8ad2b": 19,
+    "ead87c39a326f9087952014e2a62b8fe932b31cc07ef0349451fef2027f27f13": 20,
+    "a5818e97880a3c86dd7f2787ac166db29f760bfb2ce2e804944ae6e99ef619ee": 21,
+    "7e6bc7d544589fbdf3905e7fa4e8f38a6c244e374b6b260646d018a0e3f22618": 22,
+    "f24111be328e0b2a72f2f4c16a01adf7256625149109a256b911cffd469f7bae": 23
+  },
+  "legacy": {
+    "veyra_senn": [
+      "Veyra Senn",
+      "Intelligence broker",
+      0,
+      "6406206f9f2ed397bc83d4e66cc72ad4f49870b90d18e5233e6c58bf256bdccf"
+    ],
+    "mace_windu": [
+      "Mace Windu",
+      "Former master",
+      1,
+      "26083414067489743605fd0f14ccd2d5066b3a6b654bf8f68c0cfc1d53e91607"
+    ],
+    "san_hill": [
+      "San Hill",
+      "Banking Clan chairman",
+      2,
+      "0f4858e97575d469cef69488588d9bbc0ab65c131fd0abb2505d572460d8d1b3"
+    ],
+    "unknown_woman_92": [
+      "Unidentified woman",
+      "Suspected Sith intermediary",
+      3,
+      "ed2a6713e8dc8ff8e4f3f2bd80a46093c86db31baba4c526bba30330ef813072"
+    ]
+  }
+}

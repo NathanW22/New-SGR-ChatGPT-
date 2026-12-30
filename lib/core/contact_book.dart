@@ -372,10 +372,41 @@ JsonMap contactBook(JsonMap snapshot,
     final species = _str(c['species']) ?? _str(traits['species']);
     final appearance = <JsonMap>[];
     if (observedOK) {
-      add(appearance, 'Last observed turn', revision['turn']?.toString());
+      add(appearance, 'Last observed turn',
+          (known['observed_turn'] ?? revision['turn'])?.toString());
       add(appearance, 'Appearance revision',
-          (revisions.indexOf(revision) + 1).toString());
-      if (identified) {
+          (known['observed_count'] ?? 1).toString());
+      final mask = observed['disguise'];
+      if (mask != null && mask != false) {
+        add(
+            appearance,
+            'Disguise',
+            _str(mask) ??
+                _str(_map(mask)['visible_description']) ??
+                'Concealing attire');
+      } else if (identified) {
+        final kit = observed['equipment'];
+        final pieces =
+            kit is Map ? kit.values.toList() : (kit is List ? kit : [kit]);
+        for (final piece in pieces) {
+          if (piece is Map && (!_visible(piece) || piece['visible'] == false))
+            continue;
+          add(appearance, 'Equipped', _str(piece) ?? _str(_map(piece)['name']));
+        }
+        for (final field in ['injuries', 'cybernetics']) {
+          for (final mark in _list(observed[field]).whereType<Map>()) {
+            if (!_visible(mark) ||
+                mark['visible'] == false ||
+                ['removed', 'healed'].contains(mark['status'])) continue;
+            final line = [
+              _str(mark['location']),
+              _str(mark['visible_description'])
+            ].whereType<String>().join(' · ');
+            add(appearance, field == 'injuries' ? 'Injury' : 'Cybernetic',
+                line);
+          }
+        }
+        add(appearance, 'Condition', _str(observed['condition']));
         for (final k in [
           'species',
           'physique',

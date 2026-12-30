@@ -66,4 +66,9 @@ def inspect_tree(base=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--base',help='Full main commit SHA for a maintenance PR')
-    inspect_tree(parser.parse_args().base)
+    from release_check import event_base
+    import os
+    supplied=parser.parse_args().base
+    observed=event_base(os.environ)
+    require(not observed or not supplied or supplied==observed,'CI base mismatch')
+    inspect_tree(observed or supplied)
