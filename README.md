@@ -97,9 +97,9 @@ Play [Last Call](docs/SGR-Last-Call.html) to try an isolated encounter with six 
 
 The root holds the game source. In the full project checkout, `gamesave/` holds the rebuilt checkpoint with its matching core, `exports/` holds the standalone Contacts snapshot, and `reference/` holds the DeepSeek comparison material. The complete portable ZIP keeps one copy of the engine inside gamesave/SGR-Core. Treat the saved world as the source of truth. Regenerate the snapshot after gameplay changes.
 
-## Next milestone
+## Next milestone (historical, superseded)
 
-The integrated story director is planned for 2.0.0.
+At 1.5.4 the integrated story director was planned for 2.0.0. That is no longer the next milestone: see [ROADMAP.md](ROADMAP.md) for the current path (1.17.0 native gameplay parity next at the 1.16.0 stamp).
 
 ## New in 1.5.2
 
@@ -139,7 +139,7 @@ Read the [AI generator guide](docs/SGR-AI-Generator-Guide.md) before narrating o
 * **Offline Dispatch** works immediately in the included HTML. Land on Dathomir, cycle Enemy type to Force-altered entity, approach the Gate, enter and select Inspect the enemy formation. Use a counter or exploit the formation. After the guardian falls, recover the material once before choosing the expedition outcome. Reports list salvage. The browser and Flutter Dispatch replay their own local command histories. Keep the same build for reproducible replay.
 * **Flutter AI Play** uses the same Dart NPC and Gate compilers, with SQLite persistence and on-demand narrator requests. Open a Gate panel to enter and choose duel, engineering or Force. Failures reveal patterns, adding 8 to the next attempt in that phase. Force costs 10 per attempt. The next narrative turn receives the committed result. The room checks are an abstract resolution model. Individual turns, unrestricted travel, full economies and synchronization between modes remain outside this release.
 * **Character creation** preserves custom attributes, paths, backstory and perks. Descriptive gaps can use the NPC compiler for ages 21–120. It awards no inventory, credits or powers. Canon roster records remain authored. Unpromoted local Dispatch contacts retain the separate civic simulation.
-* **Compatibility** combines the 0.5.4 character and action work with a native Dart port of the 0.5.3 expanded NPC compiler. The engine supports 26 authored Gate sites, 7 entity types, 10 classifications and E through EX. EX is an explicit generator option. Dispatch keeps its original E through S rank cycle. Chronos tracks attempts, Nexus records links and Nemesis records a target. Other classification effects appear in encounter data and tactics. The 35-section dossier is available from the local tool.
+* **Compatibility** combines the 0.5.4 character and action work with a native Dart port of the 0.5.3 expanded NPC compiler. The engine supports 27 authored Gate sites, 7 entity types, 10 classifications and E through EX. EX is an explicit generator option. Dispatch keeps its original E through S rank cycle. Chronos tracks attempts, Nexus records links and Nemesis records a target. Other classification effects appear in encounter data and tactics. The 35-section dossier is available from the local tool.
 * **Saves** use SQLite schema 3. On launch the game creates the generated tables if absent and retains existing generated NPC rows. Back up any older production save before an upgrade. The bundled preview and examples contain no campaign database or API keys.
 
 ## Browser demo
@@ -174,7 +174,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.13.0 release verification
+## SGR 1.16.0 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

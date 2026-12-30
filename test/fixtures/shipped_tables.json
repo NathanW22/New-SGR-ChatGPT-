@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "purpose": "Golden snapshot of shipped 1.13/1.14 tables (intel cases, region lanes, journey projects). Owning tables stay canonical; tools/cross_reference.py recomputes this shape from them and fails on drift, so a content fill updates fixture and table together.",
+    "stamp": "last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30",
+    "counts": {
+      "intel_cases": 9,
+      "intel_officers": 8,
+      "region_lanes": 3,
+      "region_stages": 4,
+      "journey_projects": 6
+    }
+  },
+  "intel": {
+    "recipe": "investigation-bank-1130",
+    "cases": {
+      "debt": {
+        "zone": "any",
+        "title": "A price on the wrong door"
+      },
+      "freight": {
+        "zone": "any",
+        "title": "The second seal"
+      },
+      "intake": {
+        "zone": "Kaelor",
+        "title": "A cell with two shadows"
+      },
+      "lease": {
+        "zone": "Corellia",
+        "title": "The hour before bidding"
+      },
+      "payroll": {
+        "zone": "any",
+        "title": "A dead shift draws pay"
+      },
+      "pylon": {
+        "zone": "Corellia",
+        "title": "A lap before dawn"
+      },
+      "relay": {
+        "zone": "any",
+        "title": "Seven seconds of silence"
+      },
+      "relief": {
+        "zone": "any",
+        "title": "The empty ward"
+      },
+      "warrant": {
+        "zone": "any",
+        "title": "The borrowed badge"
+      }
+    },
+    "officers": {
+      "closed": "AEGI012",
+      "cornered": "assigned hunter",
+      "evaluated": "AEGI011",
+      "referred": "AEGI019",
+      "remanded": "AEGI020",
+      "taken": "assigned hunter",
+      "tracked": "assigned hunter",
+      "warranted": "AEGI012"
+    }
+  },
+  "regions": {
+    "lanes": {
+      "freight": {
+        "tool": "Repair kit",
+        "goods": [
+          "Repair kit",
+          "Engineering toolkit",
+          "Utility Belt"
+        ]
+      },
+      "safety": {
+        "tool": "Reinforced Work Gloves",
+        "goods": [
+          "Padded Work Vest",
+          "Reinforced Work Gloves",
+          "Armored civilian clothing"
+        ]
+      },
+      "signal": {
+        "tool": "Comlink",
+        "goods": [
+          "Comlink",
+          "Secure communicator",
+          "Encrypted datapad"
+        ]
+      }
+    },
+    "stages": [
+      {
+        "elapsed": 0,
+        "stage": "warning",
+        "markup": 0,
+        "fee": 120
+      },
+      {
+        "elapsed": 10,
+        "stage": "shortage",
+        "markup": 25,
+        "fee": 200
+      },
+      {
+        "elapsed": 40,
+        "stage": "critical",
+        "markup": 50,
+        "fee": 320
+      },
+      {
+        "elapsed": 70,
+        "stage": "restored",
+        "markup": 0,
+        "fee": 0
+      }
+    ],
+    "methods": {
+      "crew": {
+        "minutes": 12,
+        "percent": 100
+      },
+      "express": {
+        "minutes": 5,
+        "percent": 75
+      }
+    }
+  },
+  "journeys": {
+    "projects": [
+      {
+        "keywords": [
+          "pilot",
+          "courier",
+          "transport",
+          "captain"
+        ],
+        "project": "Rehearse a diversion on a simulator",
+        "title": "Route specialist"
+      },
+      {
+        "keywords": [
+          "medic",
+          "healer",
+          "physician"
+        ],
+        "project": "Practice emergency triage",
+        "title": "Triage specialist"
+      },
+      {
+        "keywords": [
+          "broker",
+          "agent",
+          "analyst",
+          "slicer"
+        ],
+        "project": "Reconcile a practice dossier",
+        "title": "Source analyst"
+      },
+      {
+        "keywords": [
+          "engineer",
+          "mechanic",
+          "technician"
+        ],
+        "project": "Rebuild a training assembly",
+        "title": "Workshop specialist"
+      },
+      {
+        "keywords": [
+          "soldier",
+          "guard",
+          "security",
+          "hunter"
+        ],
+        "project": "Run a protection drill",
+        "title": "Watch leader"
+      },
+      {
+        "keywords": [],
+        "project": "Complete a vocational exercise",
+        "title": "Skilled practitioner"
+      }
+    ]
+  }
+}
