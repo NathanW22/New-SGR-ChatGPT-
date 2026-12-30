@@ -3,7 +3,8 @@
 One read-only checker over the tables every system joins against:
 seed NPCs/locations, faction catalog/doctrine/names, gate sites, civic
 polities, faction gear, the generated gear registry and gate loot
-pools, generic STOCK, crate themes/skills/beats vocabularies, and the
+pools, generic STOCK, faction kits, crate themes/skills/beats
+vocabularies, and the
 story bank (including environment() inference and actor bridges). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
@@ -30,27 +31,11 @@ WAIVERS = {
     ('seed.species', 'ARC-SV'): 'Arc rival; species deliberately unstated.',
     ('seed.species', 'ARC-ZV'): 'Arc seer; species deliberately unstated.',
     ('seed.species', 'ARC-DV'): 'Arc adversary; species deliberately unstated.',
-    ('faction.coverage', 'NOCT'):
-        'Hollow Veil has doctrine/catalog/signature but no seed NPCs yet.',
-    ('faction.coverage', 'MERG'): 'Expansion faction; no seed NPCs yet.',
-    ('faction.coverage', 'EXIL'): 'Expansion faction; no seed NPCs yet.',
-    ('faction.coverage', 'SHBR'): 'Expansion faction; no seed NPCs yet.',
-    ('faction.coverage', 'WAYF'): 'Expansion faction; no seed NPCs yet.',
-    ('faction.coverage', 'SHCO'): 'Expansion faction; no seed NPCs yet.',
     ('story.place', 'Corellia'):
         'Used by story cases and faction homes; has no LOC ID yet.',
     ('story.place', 'Outer Rim'): 'Region label, not a seed location.',
     ('story.place', 'Forgotten moon'): 'Deliberately unlisted place.',
     ('story.place', 'Gate perimeter'): 'Generic gate approach, not a LOC.',
-    # Doctrine coverage: the expansion five are in the catalog, names,
-    # signatures and catalog desks but have no Doctrine row yet, so
-    # bids() never iterates them. Waived until doctrine rows land
-    # (faction-completion build); delete each waiver with its row.
-    ('faction.doctrine', 'MERG'): 'Expansion faction; no Doctrine row yet.',
-    ('faction.doctrine', 'EXIL'): 'Expansion faction; no Doctrine row yet.',
-    ('faction.doctrine', 'SHBR'): 'Expansion faction; no Doctrine row yet.',
-    ('faction.doctrine', 'WAYF'): 'Expansion faction; no Doctrine row yet.',
-    ('faction.doctrine', 'SHCO'): 'Expansion faction; no Doctrine row yet.',
 }
 
 TIERS = {'E', 'D', 'C', 'B', 'A', 'S'}
@@ -237,8 +222,7 @@ def check(root):
             rep.error('faction.names', code,
                       f'{code} in faction_names.json but not the catalog')
     # Doctrine coverage: bids()/gate orders iterate Doctrine keys only,
-    # so a catalog faction without a Doctrine row never bids. The
-    # expansion five are waived above until their rows land.
+    # so a catalog faction without a Doctrine row never bids.
     for code in sorted(catalog - {'NONE'}):
         if code not in doctrine:
             rep.error('faction.doctrine', code,
@@ -453,6 +437,47 @@ def check(root):
             rep.error('stock.standing', name,
                       f'STOCK {name} standing gate {minimum!r} is not a '
                       f'faction tier threshold')
+
+
+    # --- faction kits ----------------------------------------------------
+    # npc_catalog.dart factionKits: every catalog faction except NONE
+    # carries an origin + five-item pool the compiler draws three from.
+    # Kit names must resolve in GEAR/signatures/catalog/registry or they
+    # grant nothing, and registry kit items stay generic tier E-C --
+    # named canon and desk rewards are never issue gear.
+    kit_match = re.search(
+        r'const factionKits = <String, \(String, String\)>\{(.*?)\n\};',
+        catalog_src, re.S)
+    kits = {}
+    if kit_match:
+        kits = {code: pool.split('|') for code, _origin, pool in re.findall(
+            r"'([A-Z]{4})': \('([^']+)', '([^']+)'\)", kit_match.group(1))}
+    for code in sorted((catalog - {'NONE'}) - set(kits)):
+        rep.error('kit.coverage', code,
+                  f'{code} has no faction kit in npc_catalog.dart')
+    for code in sorted(set(kits) - catalog):
+        rep.error('kit.coverage', code,
+                  f'faction kit for {code}, which is not in the catalog')
+    for code, pool in sorted(kits.items()):
+        if len(pool) != 5:
+            rep.error('kit.pool', code,
+                      f'{code} kit pool has {len(pool)} items, want 5')
+        if len(set(pool)) != len(pool):
+            rep.error('kit.pool', code, f'{code} kit pool repeats an item')
+        for name in pool:
+            if registry and name not in resolvable:
+                rep.error('kit.reference', name,
+                          f'{code} kit item {name!r} has no GEAR/'
+                          f'signature/catalog/registry entry (it would '
+                          f'be carried but grant nothing)')
+            row = registry.get(name)
+            if row is not None and (row.get('named')
+                                    or row.get('tier') not in {'E', 'D', 'C'}):
+                rep.error('kit.tier', name,
+                          f"{code} kit item {name} is registry tier "
+                          f"{row.get('tier')}"
+                          f"{' named' if row.get('named') else ''}; kits "
+                          f'stay generic tier E-C')
 
     # --- crate themes / skills / beats / perks vocabularies ---------------
     stats = _py_literal(progression_src, 'STATS') or ()

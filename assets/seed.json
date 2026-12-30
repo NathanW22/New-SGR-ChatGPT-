@@ -1349,6 +1349,306 @@
       "faction_id": "SEPA",
       "dialogue_voice": "Short military orders give way to personal challenges.",
       "key_traits": "Command and trophy collecting. Check era, survival and campaign divergence before use."
+    },
+    {
+      "npc_id": "NOCT001",
+      "name": "Maren Ilvoss",
+      "species": "Human",
+      "role": "Strategist, Nocturne operatives — plans anchor placements from the Unknown Regions",
+      "loc_id": "LOC024",
+      "faction_id": "NOCT",
+      "dialogue_voice": "Level, unhurried, exact. Speaks in contingencies and never in absolutes. Answers a question with the condition that would change it.",
+      "key_traits": "Hollow Veil strategist who treats every gate as a fixture to be seated, not a fire to be fought. Patience is her weapon; disorder offends her more than opposition."
+    },
+    {
+      "npc_id": "NOCT002",
+      "name": "Tovin Ashkar",
+      "species": "Zabrak",
+      "role": "Anchor Specialist, Nocturne operatives — seats and tunes split-circle seals",
+      "loc_id": "LOC024",
+      "faction_id": "NOCT",
+      "dialogue_voice": "Terse and technical. Counts under his breath when he works. Dislikes being watched and says so once, plainly.",
+      "key_traits": "Field engineer of the Veil's anchor doctrine. Trusts measurements over omens and keeps a private log of every seal that held."
+    },
+    {
+      "npc_id": "NOCT003",
+      "name": "Selka Morvain",
+      "species": "Pantoran",
+      "role": "Covert Operative, Cover detail — Senate logistics aide (cover)",
+      "loc_id": "LOC001",
+      "faction_id": "NOCT",
+      "dialogue_voice": "Bright, helpful, forgettable on purpose. Remembers everyone's schedule and offers it back as small talk.",
+      "key_traits": "Cover operative inside Coruscant logistics. Her helpfulness is real; so is the manifest she quietly copies each tenday."
+    },
+    {
+      "npc_id": "NOCT004",
+      "name": "Dain Orellis",
+      "species": "Human",
+      "role": "Anchor Agent, Cover detail — station maintenance inspector (cover)",
+      "loc_id": "LOC013",
+      "faction_id": "NOCT",
+      "dialogue_voice": "Dry, procedural, faintly bored. Quotes inspection codes from memory and sighs at shortcuts.",
+      "key_traits": "Veil anchor agent posted to Centerpoint under a maintenance cover. He maps the station's old anchor points the way other men collect debts."
+    },
+    {
+      "npc_id": "NOCT005",
+      "name": "Vessa Kordane",
+      "species": "Mirialan",
+      "role": "Operative, Cover detail — prison records clerk (cover)",
+      "loc_id": "LOC026",
+      "faction_id": "NOCT",
+      "dialogue_voice": "Soft-spoken and precise. Files things while she talks. Never repeats a name she has only read.",
+      "key_traits": "Records clerk at the Aegis prison who notices which prisoners the Concord stops asking about. What she does with that list is Veil business."
+    },
+    {
+      "npc_id": "MERG001",
+      "name": "Ondine Farr",
+      "species": "Human",
+      "role": "Bonded Merchant, Charter Court — argues Guild charter cases on Coruscant",
+      "loc_id": "LOC001",
+      "faction_id": "MERG",
+      "dialogue_voice": "Formal, courteous, relentless. Concedes small points gracefully and never the clause that matters.",
+      "key_traits": "Charter Court advocate for the Merchants' Guild. Believes a free port is a promise written down, and she collects on promises."
+    },
+    {
+      "npc_id": "MERG002",
+      "name": "Brennic Tal",
+      "species": "Duros",
+      "role": "Cargo Auditor, Free Port Factors — inspects bonded cargo at the Naboo free port",
+      "loc_id": "LOC015",
+      "faction_id": "MERG",
+      "dialogue_voice": "Cheerful and meticulous. Reads manifests aloud like poetry and spots a wrong digit by ear.",
+      "key_traits": "Guild cargo auditor who has never signed a false tally. Smugglers route around Naboo because of him, which the Guild counts as advertising."
+    },
+    {
+      "npc_id": "MERG003",
+      "name": "Ysolt Marren",
+      "species": "Human",
+      "role": "Escrow Broker, Charter Court — holds gate-salvage escrow on Etti IV",
+      "loc_id": "LOC029",
+      "faction_id": "MERG",
+      "dialogue_voice": "Calm, numerate, unshockable. States terms once, in full, and waits.",
+      "key_traits": "Escrow broker trusted by parties who trust no one else. Her ledger has ended more feuds than most courts."
+    },
+    {
+      "npc_id": "MERG004",
+      "name": "Kassim Dro",
+      "species": "Rodian",
+      "role": "Caravan Captain, Caravan Office — runs bonded caravans out of Tatooine",
+      "loc_id": "LOC002",
+      "faction_id": "MERG",
+      "dialogue_voice": "Loud, warm, theatrical about weather and prices. Goes quiet and exact the moment cargo is at risk.",
+      "key_traits": "Caravan captain who has never lost a bonded load to the Dune Sea. His crews would follow him into a sandstorm and complain the whole way."
+    },
+    {
+      "npc_id": "MERG005",
+      "name": "Althea Roon",
+      "species": "Twi'lek",
+      "role": "Bonded Merchant, Free Port Factors — Guild factor for the Naboo free port",
+      "loc_id": "LOC015",
+      "faction_id": "MERG",
+      "dialogue_voice": "Warm, shrewd, and funny about everyone except defaulters. Negotiates like she is doing you a favor, because usually she is.",
+      "key_traits": "Free Port factor who keeps Naboo supplied without surrendering its charter to Corporate Sector terms. Keeps a second ledger of favors owed."
+    },
+    {
+      "npc_id": "EXIL001",
+      "name": "Tamsin Ardo",
+      "species": "Human",
+      "role": "Haven Scout, Haven Council — keeps the Endor refuge and speaks for the Council",
+      "loc_id": "LOC019",
+      "faction_id": "EXIL",
+      "dialogue_voice": "Quiet, steady, practical. Talks about the displaced by name, never as numbers.",
+      "key_traits": "Haven keeper who built a refuge out of wreckage and stubbornness. The Council trusts her because she has buried too many of their dead to lie to them."
+    },
+    {
+      "npc_id": "EXIL002",
+      "name": "Jorun Pell",
+      "species": "Human",
+      "role": "Shipyard Mechanic, Lost Fleet — keeps exile hulls flying from the Jakku yards",
+      "loc_id": "LOC022",
+      "faction_id": "EXIL",
+      "dialogue_voice": "Gruff, funny, and tender with machinery. Swears at engines like family and apologizes to them after.",
+      "key_traits": "Lost Fleet mechanic who can coax one more jump out of any hull. Keeps a wall of nameplates from ships that did not make it."
+    },
+    {
+      "npc_id": "EXIL003",
+      "name": "Nadia Sorrel",
+      "species": "Human",
+      "role": "Diaspora Medic, Haven Council — runs a free clinic for displaced families in Mos Eisley",
+      "loc_id": "LOC023",
+      "faction_id": "EXIL",
+      "dialogue_voice": "Gentle, direct, impossible to rush. Asks where it hurts and where home was, in that order.",
+      "key_traits": "Diaspora medic who treats whoever the cantinas spit out. Her clinic doubles as the Exiled's listening post, though she would deny the second part."
+    },
+    {
+      "npc_id": "EXIL004",
+      "name": "Emric Tann",
+      "species": "Human",
+      "role": "Exile Archivist, Haven Council — keeps the registry of displaced names on Nar Shaddaa",
+      "loc_id": "LOC007",
+      "faction_id": "EXIL",
+      "dialogue_voice": "Precise, soft, and stubborn about spelling. Corrects a name the way other men draw a weapon.",
+      "key_traits": "Archivist of the displaced. Every recovered name is a small return; he guards the registry like a grave and a seed vault at once."
+    },
+    {
+      "npc_id": "EXIL005",
+      "name": "Sefina Lark",
+      "species": "Togruta",
+      "role": "Haven Scout, Returners — scouts routes home for exile families",
+      "loc_id": "LOC002",
+      "faction_id": "EXIL",
+      "dialogue_voice": "Bright, restless, optimistic against the evidence. Plans reunions the way pilots plan landings.",
+      "key_traits": "Returner scout who maps safe passage for families going home. She has walked three routes nobody else believed still existed."
+    },
+    {
+      "npc_id": "SHBR001",
+      "name": "Corin Vask",
+      "species": "Human",
+      "role": "Intelligence Broker, Dead Letters — verifies contested reports on Nar Shaddaa",
+      "loc_id": "LOC007",
+      "faction_id": "SHBR",
+      "dialogue_voice": "Pleasant, vague, and exact only about price. Never confirms a source, even to the source.",
+      "key_traits": "Shadow Broker who sells verified truth and burns the path it traveled. His sources stay alive because he is boring about tradecraft."
+    },
+    {
+      "npc_id": "SHBR002",
+      "name": "Ilya Sorn",
+      "species": "Chiss",
+      "role": "Cipher Technician, Dead Letters — breaks and builds ciphers under a Coruscant cover",
+      "loc_id": "LOC001",
+      "faction_id": "SHBR",
+      "dialogue_voice": "Cool, literal, quietly amused by other people's encryption. Speaks in short, complete sentences.",
+      "key_traits": "Cipher technician who treats every code as a confession waiting for grammar. The Brokers pay her to be unreachable and she earns it."
+    },
+    {
+      "npc_id": "SHBR003",
+      "name": "Petta Rill",
+      "species": "Rodian",
+      "role": "Dead Drop Courier, Quiet Exchange — moves sealed packets through Mos Eisley",
+      "loc_id": "LOC023",
+      "faction_id": "SHBR",
+      "dialogue_voice": "Chatty, harmless, always mid-errand. Remembers every face and pretends to remember none.",
+      "key_traits": "Dead drop courier who has never opened a packet or missed a window. The Exchange trusts her because curiosity would have killed her years ago."
+    },
+    {
+      "npc_id": "SHBR004",
+      "name": "Anselm Quire",
+      "species": "Human",
+      "role": "Evidence Archivist, Witness Vault — keeps sealed testimony under a corporate records cover",
+      "loc_id": "LOC029",
+      "faction_id": "SHBR",
+      "dialogue_voice": "Dry, archival, unhurried. Dates everything. Answers questions about the Vault with questions about filing.",
+      "key_traits": "Witness Vault archivist holding testimony that could hang syndicate factors and senators alike. He has never read past the seals."
+    },
+    {
+      "npc_id": "SHBR005",
+      "name": "Odessa Cho",
+      "species": "Human",
+      "role": "Intelligence Broker, Quiet Exchange — prices information at the Nar Shaddaa exchange",
+      "loc_id": "LOC007",
+      "faction_id": "SHBR",
+      "dialogue_voice": "Warm, quick, and transactional. Laughs easily and gives away nothing, including the laugh's reason.",
+      "key_traits": "Quiet Exchange broker who can price a rumor before it finishes crossing the room. Protects sources the way misers protect vaults."
+    },
+    {
+      "npc_id": "WAYF001",
+      "name": "Hollis Brandt",
+      "species": "Human",
+      "role": "Beacon Engineer, Beacon Keepers — maintains the Hoth route beacons",
+      "loc_id": "LOC018",
+      "faction_id": "WAYF",
+      "dialogue_voice": "Cheerful in bad weather, terse in good. Talks to beacons like old colleagues and trusts them more.",
+      "key_traits": "Beacon keeper who winters on Hoth so strangers do not die in the white. His beacons have brought home crews who never learned his name."
+    },
+    {
+      "npc_id": "WAYF002",
+      "name": "Rhea Solace",
+      "species": "Human",
+      "role": "Rescue Pilot, Rescue Flotilla — flies extraction runs on the Outer Rim Fronts",
+      "loc_id": "LOC025",
+      "faction_id": "WAYF",
+      "dialogue_voice": "Calm on comms, funny under fire, silent after. Counts souls aloud when she lands.",
+      "key_traits": "Rescue pilot who has pulled crews out of burning hulls on three fronts. She keeps a list of the ones she reached in time, and flies like it is unfinished."
+    },
+    {
+      "npc_id": "WAYF003",
+      "name": "Fenwick Arlo",
+      "species": "Duros",
+      "role": "Route Scout, Chart House — charts lost routes through the Kashyyyk approaches",
+      "loc_id": "LOC020",
+      "faction_id": "WAYF",
+      "dialogue_voice": "Dreamy about star charts, exact about hazards. Describes a route the way poets describe weather.",
+      "key_traits": "Route scout reopening lanes the war forgot. Wookiee guides tolerate him because he asks permission and writes down the answers."
+    },
+    {
+      "npc_id": "WAYF004",
+      "name": "Ines Marovo",
+      "species": "Human",
+      "role": "Passage Broker, Chart House — arranges safe passage from Naboo",
+      "loc_id": "LOC015",
+      "faction_id": "WAYF",
+      "dialogue_voice": "Organized, kind, and immovable about manifests. Knows every stranded crew by name and debt.",
+      "key_traits": "Passage broker who matches stranded crews to hulls going their way. Her fees slide; her word does not."
+    },
+    {
+      "npc_id": "WAYF005",
+      "name": "Tobias Rennick",
+      "species": "Human",
+      "role": "Route Scout, Chart House — keeps the Exchange route atlas at Centerpoint",
+      "loc_id": "LOC013",
+      "faction_id": "WAYF",
+      "dialogue_voice": "Precise, wry, and homesick for places he has only charted. Corrects maps in pencil, never ink.",
+      "key_traits": "Chart House cartographer whose atlas is the Exchange's memory. He believes a lost route is just a promise nobody kept."
+    },
+    {
+      "npc_id": "SHCO001",
+      "name": "Kargath Mol",
+      "species": "Zabrak",
+      "role": "Tribute Enforcer, Tribute Office — collects syndicate tribute on Dathomir",
+      "loc_id": "LOC005",
+      "faction_id": "SHCO",
+      "dialogue_voice": "Low, patient, and terrifyingly polite. States the amount once and waits like weather.",
+      "key_traits": "Shadow Collective tribute enforcer. He has never raised his voice on collection; the bargain does the shouting for him."
+    },
+    {
+      "npc_id": "SHCO002",
+      "name": "Serafina Dross",
+      "species": "Human",
+      "role": "Syndicate Broker, Syndicate Liaisons — negotiates the Collective's bargain at the Hutt court",
+      "loc_id": "LOC010",
+      "faction_id": "SHCO",
+      "dialogue_voice": "Silken, amused, and exact about terms. Compliments her counterparts while she corners them.",
+      "key_traits": "Syndicate liaison who keeps Hutt factors and Collective enforcers at the same table. The fragile bargain holds partly because she enjoys holding it."
+    },
+    {
+      "npc_id": "SHCO003",
+      "name": "Duroc Hask",
+      "species": "Human",
+      "role": "Convoy Captain, Night Convoys — runs unmarked convoys out of Mos Eisley",
+      "loc_id": "LOC023",
+      "faction_id": "SHCO",
+      "dialogue_voice": "Gruff, superstitious about schedules, tender with his crews. Never says what the cargo is, even to himself.",
+      "key_traits": "Night Convoy captain who moves Collective freight under honest manifests. His convoys arrive; that is the whole of his reputation and he guards it."
+    },
+    {
+      "npc_id": "SHCO004",
+      "name": "Threnna Morne",
+      "species": "Dathomirian",
+      "role": "Vault Security, Tribute Office — guards the Collective tribute vault on Nar Shaddaa",
+      "loc_id": "LOC007",
+      "faction_id": "SHCO",
+      "dialogue_voice": "Still, watchful, economical with words. Notices hands before faces.",
+      "key_traits": "Vault security chief who has foiled three inside jobs by knowing her own people's tells. What the vault holds matters less to her than that it holds."
+    },
+    {
+      "npc_id": "SHCO005",
+      "name": "Orlan Pyke",
+      "species": "Human",
+      "role": "Syndicate Broker, Syndicate Liaisons — Collective liaison to the Mandalorian clans",
+      "loc_id": "LOC006",
+      "faction_id": "SHCO",
+      "dialogue_voice": "Respectful, formal, and careful with clan custom. Never touches a weapon that is not his.",
+      "key_traits": "Collective liaison on Mandalore who survives by honoring forms other syndicates mock. The clans tolerate him; the Collective profits from it."
     }
   ],
   "locations": [
