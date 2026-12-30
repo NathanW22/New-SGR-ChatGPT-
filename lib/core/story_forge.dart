@@ -2,7 +2,12 @@ import 'npc_compiler.dart';
 import 'story_bank.dart';
 
 const storyLocks = {
-  'case': ['port', 'frontier', 'court', 'ruins', 'underworld', 'gate'],
+  'case': [
+    'port', 'frontier', 'court', 'ruins', 'underworld', 'gate',
+    'choir', 'till', 'prison', 'vault', 'cathedral', 'cantina',
+    'desk', 'forge', 'temple', 'clan', 'boardroom', 'archive',
+    'front', 'foundry', 'ice', 'jungle', 'station', 'shrine'
+  ],
   'pace': ['immediate', 'tight', 'patient', 'slow'],
   'voice': ['terse', 'courteous', 'wry', 'guarded'],
   'motive': ['protect', 'repay', 'expose', 'escape'],
@@ -157,7 +162,7 @@ RecordMap forge(RecordMap request, {RecordMap? snapshot}) {
     'schema': 1,
     'recipe': {
       'generator': 'story-forge',
-      'version': '1.8.1',
+      'version': '1.8.0',
       'request': request,
       'source': ['lib/core/story_forge.dart', 'lib/core/story_bank.dart'],
       'method':
