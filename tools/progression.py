@@ -181,12 +181,16 @@ def equipment(p,item):
         return GEAR[item]
     entry=REGISTRY.get(item)
     if entry:
-        return entry['slot'],entry['effect'],entry['bonus']
+        # Either-hand items (sheet EquipSlot either_hand) may equip to
+        # main or off; compatible() treats 'either' as both.
+        slot='either' if entry.get('off_eligible') else entry['slot']
+        return slot,entry['effect'],entry['bonus']
     return None
 
 
 def compatible(slot,group):
-    return slot==group or (group in ('ring','utility') and slot.startswith(group) and slot in SLOTS)
+    return slot==group or (group=='either' and slot in ('main','off')) or \
+        (group in ('ring','utility') and slot.startswith(group) and slot in SLOTS)
 
 
 def effects(p,inv):
