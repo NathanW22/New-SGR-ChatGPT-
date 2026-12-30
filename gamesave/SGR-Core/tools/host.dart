@@ -1,4 +1,5 @@
 /// Portable command dispatcher. Uses the same entry points as the engine.
+import 'brief.dart' as brief;
 import 'generate.dart' as generate;
 import 'story_forge.dart' as story;
 import 'campaign_check.dart' as campaign;
@@ -11,6 +12,8 @@ import 'verify_update.dart' as update;
 Future<void> main(List<String> args) async {
   final rest = args.skip(1).toList();
   switch (args.isEmpty ? '' : args.first) {
+    case 'brief':
+      brief.main(rest);
     case 'generate':
       await generate.main(rest);
     case 'story_forge':

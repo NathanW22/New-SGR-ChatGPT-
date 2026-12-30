@@ -1,0 +1,93 @@
+"""SGR portable launcher. Run from an extracted trusted game ZIP. Python 3.11+."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+
+sys.dont_write_bytecode=True
+ROOT=Path(__file__).resolve().parent
+SAVE=ROOT/'gamesave'
+CORE=SAVE/'SGR-Core'
+TOOLS=CORE/'tools'
+
+
+def verify(files,base):
+    for name,expected in files.items():
+        path=base/name
+        if not path.resolve().is_relative_to(base) or path.is_symlink() or not path.is_file():
+            raise SystemExit('Missing or linked file: '+name)
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+            raise SystemExit('File differs from its recorded version: '+name)
+
+
+def main():
+    cmd,*args=sys.argv[1:] or ['resume']
+    index=json.loads((ROOT/'CONTENTS.json').read_bytes())
+    manifest='gamesave/SGR-Core/sgr-update.json'
+    verify({manifest:index['files'][manifest]},ROOT)
+    verify(json.loads((CORE/'sgr-update.json').read_bytes())['files'],CORE)
+    sys.path.insert(0,str(TOOLS))
+    from campaign_save import load, read, commit, require
+    from campaign_handoff import resume
+    from ui_edit import load as layout
+    from flight import inspect
+    from portable import package
+    snap=load(SAVE)
+    require(read(SAVE/'pending_save_flush.json')==[], 'Pending save writes')
+    if cmd=='verify':
+        verify(index['files'],ROOT)
+        require(index['checkpoint']==snap['sha256'] and read(ROOT/'RESUME.json')==resume(SAVE),
+                'The original package and this checkpoint differ')
+        data={'verified':len(index['files']),'checkpoint':snap['sha256'],'version':index['version']}
+    elif cmd in ('resume','brief'):
+        require(not args or cmd=='brief' and args in (['--host'],['--text']), 'Use brief [--host or --text]')
+        from local_host import command
+        invocation=command('brief')+[str(SAVE)]
+        result=json.loads(subprocess.check_output(invocation+(['--host'] if '--host' in args else [])))
+        require(result['checkpoint']==snap['sha256'],'Checkpoint changed during inspection')
+        if cmd=='brief':
+            if '--text' in args:
+                print(result['text'])
+            else:
+                print(json.dumps(result,indent=2,ensure_ascii=False))
+            return
+        data=resume(SAVE)
+        require(data['checkpoint']==result['checkpoint'],'Campaign changed during resume')
+        data['brief']=result['player']
+        data['layout']=layout(SAVE/'ui')['layout']
+    elif cmd=='ship':
+        data=inspect(snap['records'])
+    elif cmd=='pack':
+        require(len(args)==1,'Use pack NEW_FILE.zip')
+        data=package(SAVE,Path(args[0]))
+    elif cmd in ('preview','commit'):
+        require(len(args)==1,'Supply a proposal file')
+        result=commit(SAVE,read(Path(args[0])),preview=cmd=='preview')
+        data={'revision':result['revision'],'checkpoint':result['sha256'],
+              'clock':result['records']['clock_state'],'ship':inspect(result['records'])['ship'],
+              'event':result['records']['history']['events'][-1]}
+    elif cmd in ('generate','story_forge','relay','contacts','campaign_check','contact_web','contact_network'):
+        if cmd in ('contacts','relay','story_forge'):
+            args=['--save',str(SAVE),*args]
+        if cmd=='campaign_check':
+            args=[str(SAVE)]
+        if platform.system()=='Linux' and platform.machine()=='x86_64':
+            binary=TOOLS/'sgr-host-linux-x64'
+            if not os.access(binary,os.X_OK):
+                binary.chmod(0o700)
+            call=[str(binary),cmd]
+        else:
+            require(shutil.which('dart'),'Use a Linux x64 file host or install Dart with package dependencies')
+            call=['dart',str(TOOLS/(cmd+'.dart'))]
+        raise SystemExit(subprocess.run([*call,*args]).returncode)
+    else:
+        raise SystemExit('Use verify, resume, brief, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+    print(json.dumps(data,indent=2,ensure_ascii=False))
+
+
+if __name__=='__main__':
+    main()

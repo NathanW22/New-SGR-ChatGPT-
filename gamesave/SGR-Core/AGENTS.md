@@ -1,3 +1,7 @@
+## Scene awareness
+
+Read docs/scene-brief.md. Before resolving a decision inspect the current brief. On /brief show the text view without advancing the clock. Do not send host-only context to providers. Independently check the exact action, equipment and authoritative deadlines before committing.
+
 ## Coordinate development
 
 Before changing code read ROADMAP.md and docs/parallel-development.md from current main. Run python3 -B tools/roadmap.py --ready. Look for draft work before choosing a task. Check the Actions summary and recheck live PRs before merge. Check open and draft PRs for the same work ID and interfaces. Run python3 -B tools/roadmap.py --files followed by your planned source paths. Mention overlaps, interface changes and planned compatibility in the PR. Update milestones, dependencies, status and acceptance checks alongside relevant changes. Verify again before merging. Treat future items as plans only.
