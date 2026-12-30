@@ -1,0 +1,45 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/sheet_export.json",
+      "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+      "size": 230427
+    },
+    {
+      "path": "inputs/001/sheet_export.stamp.json",
+      "sha256": "dd10e9c67f816c627fc1248afc4fb03938441b91997c652e89807f76f0abfe44",
+      "size": 592
+    }
+  ],
+  "output": {
+    "path": "output/materials_loc_join.json",
+    "sha256": "833fdbce0a237e223dee81ea7db61fd78aa87fb3a458b8a234e7fd5a734c6185",
+    "size": 12716
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/gear_import.py",
+    "sha256": "3938f8b40f5efd206291586e0edb286b4523a6b1a4d7466dafce0abd2cce7c54",
+    "size": 31791
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B tools/gear_import.py with the pinned export, then repeat with --check. Keep conversion fixtures out of runtime equipment.",
+    "name": "materials-loc-join-1130",
+    "provenance": "source",
+    "roles": {
+      "data": "Provisional conversion fixture for review."
+    },
+    "settings": {
+      "paths": [
+        "test/fixtures/sheet_export.json",
+        "test/fixtures/sheet_export.stamp.json"
+      ],
+      "release": "1.13.0",
+      "source": "tools/gear_import.py",
+      "target": "test/fixtures/materials_loc_join.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

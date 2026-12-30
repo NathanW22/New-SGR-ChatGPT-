@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<!-- SGR 1.13.0 | loadout-1130@344cc26a3d57487869474b0462e60cad9e1150561405b068e4da285a9bf754de | tools/loadout.py projects carried items and progression from a verified checkpoint. -->
+<title>SGR · Loadout planner</title><style>
+*{box-sizing:border-box}body{color-scheme:dark;margin:0;background:#0b131a;color:#f1f2ef;font:16px/1.5 system-ui}
+main{max-width:760px;margin:auto;padding:20px clamp(14px,4vw,32px) 48px}header,.row,nav,.bar,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:30px;margin:16px 0 0}h2,header{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:#f4bd7c}
+section,.hero{border-radius:14px;border:1px solid #314551;background:#121f29;margin:14px 0;padding:14px}
+h2{margin:0 0 8px}small{display:block;color:#adc2cd;font-size:14px}b{color:#8edbc8}progress{accent-color:#8edbc8;width:100%;height:10px}
+button,select,textarea{font:inherit;color:inherit;background:#192b36;border:1px solid #405664;border-radius:9px;padding:10px;max-width:100%;cursor:pointer}
+button:disabled{opacity:.48;cursor:default}:focus-visible{outline:2px solid #f4bd7c}select{width:100%;margin:6px 0}
+.row{padding:10px 0;border-top:1px solid #273e4b}.row>span{overflow-wrap:anywhere}.row:first-child{border:0}.controls{flex-shrink:0}.controls button{width:40px}
+nav{flex-wrap:wrap}#review{background:#efbc80;color:#182128;font-weight:650;flex-grow:1}textarea{display:block;width:100%;font-size:13px;margin:10px 0;cursor:text}
+#message{color:#f2c88e;margin:10px 0}#summary{position:sticky;top:0;z-index:1;padding:10px 0;background:#0b131af7}.label{margin:10px 0 0}
+#equipment{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px 14px}
+#summary small{margin:4px 0}label{display:block}ul{padding-left:20px}#copy{margin-right:6px}[hidden]{display:none!important}
+</style></head><body><main><header>SGR　/　1.13.0<span id="turn"></span></header>
+<h1 id="name"></h1><small id="role"></small>
+<div class="hero"><div class="bar"><strong id="level"></strong><span id="xp"></span></div><progress id="meter"></progress><small>Loadout planner · Preview only</small></div>
+<div id="summary"><div class="bar"><b id="ap"></b><span id="count"></span></div><small id="effects"></small></div>
+<section><h2>Equipment</h2><div id="equipment"></div><small id="other"></small></section>
+<section id="milestones" hidden><h2>Milestones</h2><div id="rewards"></div></section>
+<section><h2>Attributes</h2><div id="stats"></div></section>
+<nav><button id="reset">Reset</button><button id="review">Review changes</button></nav><div id="message" role="status"></div>
+<section id="result" hidden><h2>Proposed changes</h2><ul id="list"></ul><small>Copy or save this proposal for the SGR host to validate and apply. Reviewing the plan spends no turns or AP.</small><textarea readonly rows="7" aria-label="Proposal" id="proposal"></textarea>
+<button id="copy">Copy</button><button id="download">Save JSON</button></section>
+<small>Only the game host can change your save. Reopen a fresh planner after any committed change.</small>
+</main><script>
+const s={"name": "Rick Skywalker", "role": "Chosen One", "clock": 5, "checkpoint": "e66a6b9827611103e6efa7436f4a4a8e2f030bcb4ff96c8cfa9132120ef221e9", "revision": 0, "items": ["Personal lightsaber", "Concealed blaster", "Encrypted datapad", "Engineering toolkit", "Armored civilian clothing", "Secure communicator", "Encrypted meeting recording"], "current": {}, "stats": {"strength": 90, "agility": 95, "endurance": 90, "reflexes": 98, "intelligence": 98, "perception": 95, "willpower": 98, "charisma": 98, "engineering": 99, "force_sensitivity": 100, "force_control": 95, "combat_aptitude": 99}, "allowed": {"Personal lightsaber": {"slots": ["main"], "effect": "saber", "value": 6, "two_handed": false}, "Concealed blaster": {"slots": ["off"], "effect": "blaster", "value": 3, "two_handed": false}, "Encrypted datapad": {"slots": ["utility1", "utility2", "utility3"], "effect": "engineering", "value": 3, "two_handed": false}, "Engineering toolkit": {"slots": ["utility1", "utility2", "utility3"], "effect": "engineering", "value": 6, "two_handed": false}, "Armored civilian clothing": {"slots": ["chest"], "effect": "armor", "value": 4, "two_handed": false}, "Secure communicator": {"slots": ["utility1", "utility2", "utility3"], "effect": "social", "value": 2, "two_handed": false}}, "available": true, "slots": ["head", "chest", "legs", "feet", "main", "off", "back", "neck", "ring1", "ring2", "utility1", "utility2", "utility3"], "skills": {"Field calibration": ["engineering", 6], "Quiet authority": ["social", 6], "Measured focus": ["force", 6], "Counterstep": ["duel", 6], "Steady aim": ["aim", 6], "Brace for impact": ["armor", 3], "Warm introduction": ["social", 6], "Jury-rigged fix": ["engineering", 6], "Quiet center": ["force", 6], "Closing distance": ["duel", 6]}, "level": 1, "xp": 0, "level_target": 1000, "ap_pool": 0, "total_ap_spent": 0, "skills_unlocked": {}, "pending_skills": {}, "unopened": [], "effects": {}, "encounter": null},q=id=>document.getElementById(id);
+function el(tag,t){const n=document.createElement(tag);n.textContent=t;return n}
+const title=k=>k.replaceAll('_',' ').replace(/^[a-z]/,c=>c.toUpperCase());
+q('turn').textContent='Turn '+s.clock;q('name').textContent=s.name;q('role').textContent=s.role||'Runner';q('level').textContent='Level '+s.level;
+q('xp').textContent=s.level===50?'Level cap':s.xp.toLocaleString()+' / '+s.level_target.toLocaleString()+' XP';
+q('meter').max=s.level_target;q('meter').value=s.xp;
+const slots={},stats={},crates={},skills={};let ops=[];
+function pick(label,items,first){
+ const box=el('label',label),select=document.createElement('select');
+ for(const [v,t] of [['',first],...items]){const opt=el('option',t);opt.value=v;select.append(opt)}
+ select.onchange=refresh;box.append(select);select.box=box;return select
+}
+for(const slot of s.slots){
+ const items=Object.entries(s.allowed).filter(([k,v])=>v.slots.includes(slot)).map(([k,v])=>[k,k+'  +'+v.value+' '+v.effect+(v.two_handed?' · two hands':'')]);
+ if(!items.length&&!s.current[slot])continue;
+ if(s.current[slot]&&!items.some(([k])=>k===s.current[slot]))items.push([s.current[slot],s.current[slot]+' · saved']);
+ const n=pick(title(slot).replace(/(\d)/,' $1'),items,'Empty');
+ q('equipment').append(n.box);slots[slot]=n
+}
+const other=s.items.filter(x=>!s.allowed[x]);q('other').textContent=other.length?'Carried without a slot · '+other.join(', '):'';
+for(const level of s.unopened){
+ q('milestones').hidden=false;const label=el('label',' Open level '+level+' crate'),n=document.createElement('input');n.type='checkbox';n.onchange=refresh;label.prepend(n);crates[level]=n;q('rewards').append(label)
+}
+for(const [level,choices] of Object.entries(s.pending_skills)){
+ q('milestones').hidden=false;const n=pick('Level '+level+' skill',choices.map(k=>[k,k+' · +'+s.skills[k][1]+' '+s.skills[k][0]]),'Decide later');
+ skills[level]=n;q('rewards').append(n.box)
+}
+for(const [k,v] of Object.entries(s.stats)){
+ const row=el('div',''),controls=el('div',''),minus=el('button','−'),plus=el('button','+'),value=el('strong',v);
+ row.className='row';controls.className='controls';row.append(el('span',title(k)),controls);controls.append(minus,value,plus);
+ stats[k]={n:0,plus,minus,value};minus.onclick=()=>{stats[k].n--;refresh()};plus.onclick=()=>{stats[k].n++;refresh()};
+ for(const btn of [plus,minus])btn.setAttribute('aria-label',title(k)+' '+btn.textContent);
+ q('stats').append(row)
+}
+function refresh(){
+ q('result').hidden=true;ops=[];const wear=[],effects={},selected=new Set();let error='',pool=s.ap_pool;
+ for(const [slot,n] of Object.entries(slots)){
+  const item=n.value,prior=s.current[slot]||'';
+  if(prior!==item){if(prior)ops.push({op:'stow',slot});if(item)wear.push({op:'equip',slot,item})}
+  if(item&&selected.has(item))error='Assign each item to one slot only.';
+  if(item)selected.add(item);
+  const g=s.allowed[item];if(g&&g.slots.includes(slot))effects[g.effect]=(effects[g.effect]||0)+g.value
+ }
+ if(slots.off?.value && s.allowed[slots.main?.value]?.two_handed)
+  error='Stow your off-hand item to equip a two-handed weapon.';
+ ops.push(...wear);
+ for(const [level,v] of Object.entries(crates))if(v.checked)ops.push({op:'open',level:Number(level)});
+ const trained=new Set(Object.values(s.skills_unlocked));
+ for(const [level,v] of Object.entries(skills))if(v.value){
+  if(trained.has(v.value))error='Choose a different skill at each milestone.';
+  trained.add(v.value);ops.push({op:'skill',level:Number(level),name:v.value})
+ }
+ for(const name of trained){const [key,n]=s.skills[name];effects[key]=(effects[key]||0)+n}
+ for(const [stat,row] of Object.entries(stats))if(row.n){pool-=row.n;ops.push({op:'spend',stat,amount:row.n})}
+ for(const [k,row] of Object.entries(stats)){
+  row.value.textContent=s.stats[k]+row.n;row.minus.disabled=!row.n;row.plus.disabled=!pool||s.stats[k]+row.n>=100
+ }
+ if(!s.available)error='Finish the current encounter, pending action or UI edit first.';
+ if(ops.length>24)error='Review up to 24 changes at once.';
+ q('message').textContent=error;q('ap').textContent=pool+' AP banked';q('count').textContent=selected.size+' equipped';
+ q('effects').textContent=Object.entries(effects).map(([k,v])=>'+'+v+' '+k).join('  ·  ')||'No active bonuses';
+ q('review').disabled=!!error||!ops.length
+}
+q('review').onclick=()=>{
+ const plan={action_id:'loadout-'+s.checkpoint,checkpoint:s.checkpoint,expected_revision:s.revision,management:ops};
+ q('list').replaceChildren(...ops.map(x=>el('li',[title(x.op),x.slot,x.item,x.stat,x.amount,x.level,x.name].filter(Boolean).join(' · '))));
+ q('proposal').value=JSON.stringify(plan,null,2);q('result').hidden=false;q('result').scrollIntoView()
+};
+q('download').onclick=()=>{const link=el('a','');link.href=URL.createObjectURL(new Blob([q('proposal').value],{type:'application/json'}));link.download='SGR-loadout.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)};
+q('copy').onclick=async()=>{q('proposal').select();try{await navigator.clipboard.writeText(q('proposal').value);q('copy').textContent='Copied'}catch{q('copy').textContent='Select and copy above'}};
+function reset(){for(const [k,n] of Object.entries(slots))n.value=s.current[k]||'';for(const row of Object.values(stats))row.n=0;for(const n of Object.values(crates))n.checked=false;for(const n of Object.values(skills))n.value='';refresh()}
+q('reset').onclick=reset;reset();
+</script></body></html>

@@ -59,6 +59,16 @@ def main():
         require(data['checkpoint']==result['checkpoint'],'Campaign changed during resume')
         data['brief']=result['player']
         data['layout']=layout(SAVE/'ui')['layout']
+    elif cmd=='intel':
+        from intel import view, themes, BANK
+        require(args in ([],['--host']), 'Use intel [--host]')
+        data=view(snap['records'])
+        if args:
+            data['host_only']={'available':{k:BANK['cases'][k]['title'] for k in themes(snap['records'])}}
+    elif cmd=='investigate':
+        from intel import draft
+        require(len(args) in (1,2),'Use investigate SEED [THEME] or investigate CASE_ID')
+        data=draft(snap,*args)
     elif cmd=='corellia':
         from corellia import guide
         require(args in ([],['--host']), 'Use corellia [--host]')
@@ -110,7 +120,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, brief, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, resume, brief, intel, investigate, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

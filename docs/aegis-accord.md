@@ -7,7 +7,7 @@ the people named in them, and holds the worst of them on Kaelor
 machine-readable tables live in
 [`test/fixtures/aegis_accord.json`](../test/fixtures/aegis_accord.json)
 as provisional data for the 1.12 SOCIAL and 1.13 INTEL interfaces:
-nothing in the engine reads them yet, and
+the 1.13 investigation bank imports the warrant stage owners, and
 `tools/cross_reference.py` checks that every person, gang and class
 in the fixture joins the seed.
 
@@ -129,9 +129,4 @@ traded for information. Every hook names what would expose it, so
 Wired now: seed NPCs (staff, liaison, 14 inmates with crimes of
 record), LOC009/LOC026 lore, doctrine and catalog mandate text,
 narrator cards, four story cases (`referral`, `warrant`,
-`shotcaller`, `audit`), and validator coverage. Fixture only:
-classification bands, warrant stages, prison structure, gang table
-and states, inmate scores, corruption hooks. When a crime or
-warrant interface lands, it should consume the fixture shapes —
-seed IDs and faction codes already join — and retire the fixture
-deliberately, per the parallel-development rules.
+`shotcaller`, `audit`), and validator coverage. The [investigation generator](investigations.md) uses the warrant stages for new local files. Classification bands, prison structure, gang states, inmate scores, automatic enforcement and corruption hooks remain provisional.

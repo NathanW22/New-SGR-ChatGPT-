@@ -1,7 +1,7 @@
 {
   "note": "After rebuilding Dispatch with tools/preview/build.py, run python3 tools/refresh_dispatch.py and register the release.",
   "dispatch": "SGR-Gate-Dispatch.html",
-  "dispatch_sha256": "4772c1171ee246297dabe65df727a6c3ca5ae550b7454a7985e5642320b4ba07",
+  "dispatch_sha256": "3e7378fd33cb3cb43754aa66434cb74297ad37c3520e58db704781c9f7954df8",
   "sources": [
     "lib/core/civic.dart",
     "lib/core/contact_web.dart",
@@ -21,5 +21,5 @@
     "tools/preview/page.html",
     "tools/preview/web.dart"
   ],
-  "closure_fingerprint": "948013cec271e89802922ce22db44f24a48a4274b98f1a0e88ec0f02037943bf"
+  "closure_fingerprint": "5b3a143865932ce70d12d128dc3246c83ef1e5d9e7c7f2f7e74ab8dc07795b93"
 }

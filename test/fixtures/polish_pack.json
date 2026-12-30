@@ -1,0 +1,1914 @@
+{
+ "meta": {
+  "table": "polish_pack",
+  "status": "fixture",
+  "batch": "C2",
+  "base": "main 99a83ada (1.12.1+29)",
+  "hard_rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The AI never calculates, derives or estimates a number.",
+  "note": "Tier-3 polish as provisional fixture rows in owning-table shape. Pool widenings shift seeded draws: land with a version bump, never silently (scan caveat). No engine code reads this file yet."
+ },
+ "validator_pack2": [
+  {
+   "check": "polish.commerce_stock",
+   "covers": "STOCK names join gear/CATALOG; supplier lookup cannot crash on a bad row"
+  },
+  {
+   "check": "polish.routes_duties",
+   "covers": "duties npc_ids join seed; places join seed locations"
+  },
+  {
+   "check": "polish.contact_circles",
+   "covers": "circle pools/origins cover existing circles, no class dropped"
+  },
+  {
+   "check": "polish.life_pools",
+   "covers": "goal/aspiration pools widen without dropping existing strings"
+  },
+  {
+   "check": "polish.crate_themes",
+   "covers": "theme items slot/effect vocabulary; names unique vs registry"
+  },
+  {
+   "check": "polish.gate_palettes",
+   "covers": "palette additions join sites; hazard tell/counter shape"
+  },
+  {
+   "check": "polish.forge_approach",
+   "covers": "approach pool additions unique, siblings parity"
+  },
+  {
+   "check": "polish.registry_fills",
+   "covers": "every empty buff/description has exactly one fill"
+  },
+  {
+   "check": "polish.story_vocab",
+   "covers": "non-faction story labels carry reviewed records"
+  },
+  {
+   "check": "polish.vocab_drift",
+   "covers": "rank/slot/attribute vocabularies recorded; drift is an error, renames are not proposed"
+  },
+  {
+   "check": "polish.examples",
+   "covers": "example shapes carry required keys"
+  },
+  {
+   "check": "polish.flight_responses",
+   "covers": "incident responses join INCIDENTS keys"
+  },
+  {
+   "check": "polish.catalog_additions",
+   "covers": "wing/path/home additions join catalog factions"
+  }
+ ],
+ "life": {
+  "daily_goals": [
+   {
+    "text": "Check on an overdue contact",
+    "tag": "any"
+   },
+   {
+    "text": "Secure supplies for the next shift",
+    "tag": "any"
+   },
+   {
+    "text": "Follow up a disputed report",
+    "tag": "any"
+   },
+   {
+    "text": "Find someone willing to cover tomorrow",
+    "tag": "any"
+   },
+   {
+    "text": "Practice a weak skill",
+    "tag": "any"
+   },
+   {
+    "text": "Pay back an old favor",
+    "tag": "any"
+   },
+   {
+    "text": "Walk the perimeter before the light changes",
+    "tag": "guard"
+   },
+   {
+    "text": "Audit the seal ledger twice",
+    "tag": "accord"
+   },
+   {
+    "text": "Copy the disputed inscription before it is sealed",
+    "tag": "archive"
+   },
+   {
+    "text": "Price the cargo before customs clocks it",
+    "tag": "trade"
+   },
+   {
+    "text": "Chart an exit nobody else has marked",
+    "tag": "runner"
+   },
+   {
+    "text": "Feed the crew before the next crossing",
+    "tag": "pilot"
+   },
+   {
+    "text": "Sit with the wounded until the medic returns",
+    "tag": "medic"
+   },
+   {
+    "text": "Reconcile the tribute count aloud",
+    "tag": "court"
+   },
+   {
+    "text": "Test the beacon and log the drift",
+    "tag": "wayfarer"
+   },
+   {
+    "text": "Hide the registry copy where only family looks",
+    "tag": "exile"
+   },
+   {
+    "text": "Verify the report by a second road",
+    "tag": "broker"
+   },
+   {
+    "text": "Mend armour where the dent faces out",
+    "tag": "mandalorian"
+   },
+   {
+    "text": "Leave an offering without witnesses",
+    "tag": "keeper"
+   },
+   {
+    "text": "Check fuel and faces in one glance",
+    "tag": "pilot"
+   },
+   {
+    "text": "Prove the charter fee was accounted",
+    "tag": "guild"
+   },
+   {
+    "text": "Name who is missing, then search",
+    "tag": "exile"
+   },
+   {
+    "text": "Sharpen the blade the clan issued",
+    "tag": "warrior"
+   },
+   {
+    "text": "Write the letter that cannot be sent",
+    "tag": "any"
+   }
+  ],
+  "aspirations": [
+   "Keep a ship of my own flying without guild debt",
+   "Prove a disputed reading before the archive is sealed",
+   "Build a coalition that can survive a change of government",
+   "Preserve a working network through the next rupture",
+   "Bring every member of my team home",
+   "Build a reputation beyond my superiors",
+   "Save enough for an independent posting",
+   "Train a successor I can trust",
+   "Find the source of the missing reports",
+   "Keep my home out of the war",
+   "Close one warrant without a body",
+   "Hold a charter no syndicate can buy",
+   "Reopen a route the charts gave up on",
+   "Bring the displaced home by name"
+  ],
+  "existing_note": "first 6 goals / first 10 aspirations include existing life.dart strings verbatim; widening shifts seeded draws"
+ },
+ "gate_palettes": [
+  {
+   "loc_id": "LOC001",
+   "site": "Coruscant",
+   "foes_before": 4,
+   "hazards_before": 2,
+   "add_foe": "transit-hall ambush wraiths",
+   "add_hazard": "Signal ghost|Departure boards list a train that never arrives|Do not board by the board; count the cars"
+  },
+  {
+   "loc_id": "LOC004",
+   "site": "Ilum",
+   "foes_before": 3,
+   "hazards_before": 2,
+   "add_foe": "shard-singing ice predators",
+   "add_hazard": "Kyber feedback|The note climbs past hearing|Cover ears; strike no crystal"
+  },
+  {
+   "loc_id": "LOC006",
+   "site": "Mandalore",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "forge-fire clan revenants",
+   "add_hazard": "Beskar channel surge|The channel glows without a fire|Step off the channel line"
+  },
+  {
+   "loc_id": "LOC007",
+   "site": "Nar Shaddaa",
+   "foes_before": 3,
+   "hazards_before": 2,
+   "add_foe": "tribute-vault sentry shades",
+   "add_hazard": "Freight-lift drop|The lift counter skips a floor|Ride with a hand on the rail"
+  },
+  {
+   "loc_id": "LOC008",
+   "site": "Felucia",
+   "foes_before": 3,
+   "hazards_before": 2,
+   "add_foe": "mask-stealing spore mimics",
+   "add_hazard": "Spore bloom|Sweetness thickens suddenly|Seal masks; breathe shallow"
+  },
+  {
+   "loc_id": "LOC009",
+   "site": "Kaelor",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "classification-block escape phantoms",
+   "add_hazard": "Lockdown cascade|Doors double-click in sequence|Freeze between locks; hands visible"
+  },
+  {
+   "loc_id": "LOC010",
+   "site": "Nal Hutta",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "tribute-gong resonance beasts",
+   "add_hazard": "Mud court collapse|Flagstones tilt toward the scales|Move to the gong posts"
+  },
+  {
+   "loc_id": "LOC011",
+   "site": "Ahch-To",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "swell-drowned stair guardians",
+   "add_hazard": "Stair surge|Foam climbs against the tide|Climb above the lintels"
+  },
+  {
+   "loc_id": "LOC012",
+   "site": "Lehon (Rakata Prime)",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "glyph-copying archive wraiths",
+   "add_hazard": "Glyph rewrite|A copied line changes itself|Burn the copy; keep the original"
+  },
+  {
+   "loc_id": "LOC013",
+   "site": "Centerpoint Station",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "orbit-sick maintenance constructs",
+   "add_hazard": "Gravity shear|Bolts circle faster, then stop|Anchor to the deck ring"
+  },
+  {
+   "loc_id": "LOC014",
+   "site": "Kamino",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "rain-blind contract troopers",
+   "add_hazard": "Corridor flood|Water rises in perfect time|Take the white ramp up"
+  },
+  {
+   "loc_id": "LOC015",
+   "site": "Naboo",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "bonded-cargo audit phantoms",
+   "add_hazard": "Seal audit|Every seal faces the wrong way|Break no seal; call the factor"
+  },
+  {
+   "loc_id": "LOC016",
+   "site": "Geonosis",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "foundry-swarm legion husks",
+   "add_hazard": "Swarm tick|The ticking synchronises|Go still; let it pass overhead"
+  },
+  {
+   "loc_id": "LOC017",
+   "site": "Yavin 4",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "canopy-dream temple stalkers",
+   "add_hazard": "Dream pool|Reflections move first|Do not look down; follow the vines"
+  },
+  {
+   "loc_id": "LOC018",
+   "site": "Hoth",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "whiteout perimeter hunters",
+   "add_hazard": "Beacon lie|A second blink answers wrong|Trust the trench line, not the light"
+  },
+  {
+   "loc_id": "LOC019",
+   "site": "Endor",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "rope-bridge ambush shadows",
+   "add_hazard": "Bridge sway|Ropes creak in no wind|Cross one at a time, low"
+  },
+  {
+   "loc_id": "LOC020",
+   "site": "Kashyyyk",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "shadowlands climbers",
+   "add_hazard": "Platform sway|The city sways against the wind|Grip the sap rails; do not descend"
+  },
+  {
+   "loc_id": "LOC021",
+   "site": "Alderaan",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "upward-dust treaty shades",
+   "add_hazard": "Chime inversion|Chimes sound below, then above|Cover the ledger; wait for silence"
+  },
+  {
+   "loc_id": "LOC022",
+   "site": "Jakku",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "hull-rib salvage claimants",
+   "add_hazard": "Hull tick|Cooling ticks speed up|Clear the rib shadow"
+  },
+  {
+   "loc_id": "LOC024",
+   "site": "Unknown Regions",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "skipped-word signal entities",
+   "add_hazard": "Distress skip|A word vanishes from every sentence|Write it down; do not speak it"
+  },
+  {
+   "loc_id": "LOC025",
+   "site": "Outer Rim Fronts",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "stretcher-line battle echoes",
+   "add_hazard": "Artillery echo|The barrage repeats exactly|Move on the third repeat, not the first"
+  },
+  {
+   "loc_id": "LOC029",
+   "site": "Etti IV",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "escrow-vault patent sentries",
+   "add_hazard": "Badge loop|Doors read the same badge twice|Stop; call the charter desk"
+  },
+  {
+   "loc_id": "LOC030",
+   "site": "Raxus Prime",
+   "foes_before": 2,
+   "hazards_before": 2,
+   "add_foe": "roll-call droid assemblies",
+   "add_hazard": "Speaker surge|The roll call names the living|Answer nothing; leave the stairs"
+  }
+ ],
+ "contact_circles": {
+  "Freight": {
+   "pool": [
+    "Pilot",
+    "Freighter Captain",
+    "Dockworker",
+    "Courier",
+    "Mechanic",
+    "Loadmaster",
+    "Fuel Tech",
+    "Manifest Clerk"
+   ],
+   "origins": [
+    "Worked the same freight route",
+    "Shared a berth during a dock strike",
+    "Split a salvage claim fairly",
+    "Covered a shift during an inspection"
+   ]
+  },
+  "Workshop": {
+   "pool": [
+    "Engineer",
+    "Technician",
+    "Merchant",
+    "Mechanic",
+    "Rigger",
+    "Armourer",
+    "Droidwright",
+    "Inspector"
+   ],
+   "origins": [
+    "Shared a repair contract",
+    "Apprenticed under the same master",
+    "Rebuilt a wreck together",
+    "Traded tools during a shortage"
+   ]
+  },
+  "Intelligence": {
+   "pool": [
+    "Investigator",
+    "Translator",
+    "Courier",
+    "Journalist",
+    "Cipher Tech",
+    "Archivist",
+    "Fixer",
+    "Watcher"
+   ],
+   "origins": [
+    "Exchanged tips through a mutual source",
+    "Verified the same report twice",
+    "Burned a source to save each other",
+    "Met at a dead drop that went wrong"
+   ]
+  },
+  "Archives": {
+   "pool": [
+    "Researcher",
+    "Teacher",
+    "Translator",
+    "Journalist",
+    "Copyist",
+    "Librarian",
+    "Surveyor",
+    "Antiquarian"
+   ],
+   "origins": [
+    "Used the same research collection",
+    "Disputed the same inscription",
+    "Copied a sealed text together",
+    "Shared a reading-room exile"
+   ]
+  },
+  "Clinic": {
+   "pool": [
+    "Physician",
+    "Researcher",
+    "Technician",
+    "Courier",
+    "Surgeon",
+    "Orderly",
+    "Herbalist",
+    "Quartermaster"
+   ],
+   "origins": [
+    "Coordinated a clinic supply run",
+    "Worked the same disaster shift",
+    "Kept a patient list secret",
+    "Traded bacta during a blockade"
+   ]
+  },
+  "Trade": {
+   "pool": [
+    "Merchant",
+    "Shopkeeper",
+    "Freighter Captain",
+    "Investigator",
+    "Escrow Clerk",
+    "Factor",
+    "Auditor",
+    "Broker"
+   ],
+   "origins": [
+    "Met through a trade counter",
+    "Survived the same audit",
+    "Split a bonded cargo fairly",
+    "Owed the same creditor once"
+   ]
+  },
+  "Home": {
+   "pool": [
+    "Teacher",
+    "Chef",
+    "Artist",
+    "Musician",
+    "Shopkeeper",
+    "Neighbour",
+    "Cousin",
+    "Old Friend"
+   ],
+   "origins": [
+    "Knew each other through a local gathering",
+    "Grew up on the same street",
+    "Shared a festival crew",
+    "Looked after the same elder"
+   ]
+  }
+ },
+ "crate_themes": [
+  {
+   "theme": "medic",
+   "items": [
+    {
+     "name": "Trauma scanner",
+     "slot": "utility",
+     "effect": "engineering"
+    },
+    {
+     "name": "Sterile weave",
+     "slot": "chest",
+     "effect": "armor"
+    },
+    {
+     "name": "Triage visor",
+     "slot": "head",
+     "effect": "aim"
+    },
+    {
+     "name": "Calm ring",
+     "slot": "ring",
+     "effect": "social"
+    },
+    {
+     "name": "Swift boots",
+     "slot": "feet",
+     "effect": "duel"
+    }
+   ],
+   "selection_keywords": [
+    "medic",
+    "healer",
+    "physician",
+    "doctor"
+   ]
+  },
+  {
+   "theme": "slicer",
+   "items": [
+    {
+     "name": "Cipher deck",
+     "slot": "utility",
+     "effect": "engineering"
+    },
+    {
+     "name": "Ghost weave",
+     "slot": "chest",
+     "effect": "armor"
+    },
+    {
+     "name": "Signal visor",
+     "slot": "head",
+     "effect": "aim"
+    },
+    {
+     "name": "Dead-drop ring",
+     "slot": "ring",
+     "effect": "social"
+    },
+    {
+     "name": "Soft-step boots",
+     "slot": "feet",
+     "effect": "duel"
+    }
+   ],
+   "selection_keywords": [
+    "slicer",
+    "cipher",
+    "hacker",
+    "broker"
+   ]
+  },
+  {
+   "theme": "duelist",
+   "items": [
+    {
+     "name": "Dueling bracer",
+     "slot": "off",
+     "effect": "duel"
+    },
+    {
+     "name": "Echani weave",
+     "slot": "chest",
+     "effect": "armor"
+    },
+    {
+     "name": "Focus visor",
+     "slot": "head",
+     "effect": "aim"
+    },
+    {
+     "name": "Oath ring",
+     "slot": "ring",
+     "effect": "force"
+    },
+    {
+     "name": "Pivot boots",
+     "slot": "feet",
+     "effect": "duel"
+    }
+   ],
+   "selection_keywords": [
+    "duelist",
+    "echani",
+    "blade",
+    "guardian"
+   ]
+  },
+  {
+   "theme": "smuggler",
+   "items": [
+    {
+     "name": "False-bottom pack",
+     "slot": "back",
+     "effect": "social"
+    },
+    {
+     "name": "Smuggler vest",
+     "slot": "chest",
+     "effect": "armor"
+    },
+    {
+     "name": "Customs visor",
+     "slot": "head",
+     "effect": "aim"
+    },
+    {
+     "name": "Bribe ring",
+     "slot": "ring",
+     "effect": "social"
+    },
+    {
+     "name": "Runner boots",
+     "slot": "feet",
+     "effect": "duel"
+    }
+   ],
+   "selection_keywords": [
+    "smuggler",
+    "courier",
+    "runner",
+    "fixer"
+   ]
+  }
+ ],
+ "compiler": {
+  "pools": {
+   "wardrobe": [
+    "Professional clothing",
+    "Travel coat",
+    "Formal attire",
+    "Work coveralls",
+    "Casual clothing",
+    "Weatherproof jacket",
+    "Utility vest",
+    "Ceremonial sash",
+    "Dockside layers",
+    "Temple robes",
+    "Flight suit",
+    "Market finery"
+   ],
+   "conviction": [
+    "Strong",
+    "Developing",
+    "Questioning",
+    "Principled",
+    "Conflicted",
+    "Quietly certain",
+    "Inherited",
+    "Tested"
+   ],
+   "skin_tones": [
+    "Pearl gray",
+    "Cool lavender",
+    "Pale ash",
+    "Silver gray",
+    "Slate blue",
+    "Warm bronze"
+   ],
+   "markings": [
+    "Charcoal cheek chevrons",
+    "Fine black temple arcs",
+    "Obsidian brow diamonds",
+    "Twin chin lines",
+    "Silver brow dots",
+    "Ashen jaw lines",
+    "Copper ear marks",
+    "No markings"
+   ],
+   "privacy": [
+    "Highly private",
+    "Discreet",
+    "Selectively open",
+    "Open with family",
+    "Public by trade",
+    "Guarded until trusted"
+   ],
+   "life_events": [
+    "Changed mentors",
+    "Survived a difficult journey",
+    "Completed a major project",
+    "Lost a business partner",
+    "Moved away from family",
+    "Earned a hard promotion",
+    "Buried a friend",
+    "Escaped a debt"
+   ],
+   "medic_roles": [
+    "Medic",
+    "Healer",
+    "Physician",
+    "Herbalist",
+    "Surgeon",
+    "Orderly",
+    "Triage Tech",
+    "Field Nurse"
+   ],
+   "pilot_roles": [
+    "Pilot",
+    "Transport",
+    "Captain",
+    "Courier",
+    "Navigator",
+    "Loadmaster",
+    "Ferry Hand",
+    "Scout Pilot"
+   ],
+   "romance_pace": [
+    "Casual",
+    "Long-term",
+    "Undecided",
+    "Marriage-oriented",
+    "Slow and deliberate",
+    "No labels"
+   ],
+   "attraction_openness": [
+    "Curious",
+    "Selective",
+    "Interested",
+    "Uninterested",
+    "Private",
+    "Undecided"
+   ]
+  },
+  "schedules": [
+   {
+    "template": "duty_day",
+    "blocks": [
+     "Preparing for duty",
+     "Working",
+     "Meal break",
+     "Working",
+     "Handing over the shift",
+     "Personal time",
+     "Resting off duty"
+    ]
+   },
+   {
+    "template": "night_shift",
+    "blocks": [
+     "Resting off duty",
+     "Preparing for duty",
+     "Working the night desk",
+     "Meal break",
+     "Working",
+     "Handing over at dawn",
+     "Personal time"
+    ]
+   },
+   {
+    "template": "field_rotation",
+    "blocks": [
+     "Perimeter walk",
+     "Working",
+     "Field meal",
+     "Working",
+     "Report writing",
+     "Personal time",
+     "Resting off duty"
+    ]
+   },
+   {
+    "template": "temple_day",
+    "blocks": [
+     "Meditation",
+     "Teaching",
+     "Meal break",
+     "Study",
+     "Council duties",
+     "Personal time",
+     "Resting off duty"
+    ]
+   },
+   {
+    "template": "port_day",
+    "blocks": [
+     "Berth checks",
+     "Loading",
+     "Meal break",
+     "Manifest work",
+     "Departure watch",
+     "Personal time",
+     "Resting off duty"
+    ]
+   },
+   {
+    "template": "custody_day",
+    "blocks": [
+     "Count and classification",
+     "Pod rotation",
+     "Meal break",
+     "Reviews",
+     "Lockdown checks",
+     "Personal time",
+     "Resting off duty"
+    ]
+   }
+  ],
+  "filler_derivation": [
+   {
+    "field": "languages",
+    "rule": "Galactic Basic + home-location language from seed loc; never \"local language pending\" in host context"
+   },
+   {
+    "field": "citizenship",
+    "rule": "home polity from civic table by loc_id; \"Registry validation pending\" stays host-private, never narrated as fact"
+   },
+   {
+    "field": "property",
+    "rule": "derived from class/home or omitted; pending strings are not facts"
+   }
+  ]
+ },
+ "qol_display": [
+  {
+   "id": "menu_complete",
+   "fix": "/menu lists all 13 readCommands (adds /brief /factions /ship /crew), not 8"
+  },
+  {
+   "id": "inventory_dedupe",
+   "fix": "/inventory lists equipped once, marked equipped, not again in items"
+  },
+  {
+   "id": "history_stamped",
+   "fix": "/history lines carry day/turn stamps from the ledger"
+  },
+  {
+   "id": "unknown_menu",
+   "fix": "unknown command error lists valid commands instead of a bare failure"
+  },
+  {
+   "id": "derived_display",
+   "fix": "display shows engine-derived totals (tier, countdowns, balances); UI never recomputes"
+  }
+ ],
+ "armor_ceiling": {
+  "measured_best_per_slot": {
+   "feet": 6,
+   "chest": 12,
+   "head": 6,
+   "utility": 6,
+   "off": 12,
+   "legs": 6,
+   "back": 3
+  },
+  "measured_stack_sum": 51,
+  "attack_cap_reference": 100,
+  "note": "Recomputed from gear_registry.json armor-effect best per slot (scan said 61 incl. other sources; registry-only stack is 51). Cap is a Nathan/ChatGPT tuning decision; fixture records the measurement and options.",
+  "options": [
+   {
+    "cap": 30,
+    "effect": "armor roughly halves incoming pressure"
+   },
+   {
+    "cap": 40,
+    "effect": "heavy investment still rewarded"
+   },
+   {
+    "cap": null,
+    "effect": "status quo; invulnerability risk at full stack"
+   }
+  ],
+  "starved_slots": {
+   "feet": 2,
+   "legs": 3,
+   "back": 3,
+   "off": 6,
+   "utility": 7,
+   "main": 212
+  }
+ },
+ "flight_incident_responses": [
+  {
+   "incident": "Pirates",
+   "responses": [
+    {
+     "id": "pay_toll",
+     "label": "Pay the painted toll",
+     "credits": 300,
+     "minutes": 15
+    },
+    {
+     "id": "run_blockade",
+     "label": "Run the blockade",
+     "hull_risk": "high",
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "incident": "Patrol",
+   "responses": [
+    {
+     "id": "submit_scan",
+     "label": "Submit to the scan",
+     "minutes": 30
+    },
+    {
+     "id": "spoof_reply",
+     "label": "Answer with the duplicate transponder",
+     "risk": "exposure"
+    }
+   ]
+  },
+  {
+   "incident": "Debris",
+   "responses": [
+    {
+     "id": "thread_field",
+     "label": "Thread the pod field",
+     "minutes": 25
+    },
+    {
+     "id": "salvage_pod",
+     "label": "Tractor one pod aboard",
+     "minutes": 40
+    }
+   ]
+  },
+  {
+   "incident": "Derelict",
+   "responses": [
+    {
+     "id": "dock_suit",
+     "label": "Dock in suits, airlock first",
+     "minutes": 60
+    },
+    {
+     "id": "mark_report",
+     "label": "Mark and report it",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "incident": "Beacon",
+   "responses": [
+    {
+     "id": "trust_first",
+     "label": "Trust the first beacon",
+     "risk": "mines"
+    },
+    {
+     "id": "probe_route",
+     "label": "Probe with a sensor sweep",
+     "minutes": 35
+    }
+   ]
+  },
+  {
+   "incident": "Customs",
+   "responses": [
+    {
+     "id": "open_hold",
+     "label": "Open the hold for inspection",
+     "minutes": 45
+    },
+    {
+     "id": "bonded_papers",
+     "label": "Present bonded papers",
+     "credits": 150
+    }
+   ]
+  },
+  {
+   "incident": "Signal",
+   "responses": [
+    {
+     "id": "answer_old",
+     "label": "Answer the eleven-year-old call",
+     "minutes": 20
+    },
+    {
+     "id": "log_silent",
+     "label": "Log it and stay silent",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "incident": "Storm",
+   "responses": [
+    {
+     "id": "ride_front",
+     "label": "Ride the ion front",
+     "hull_risk": "medium"
+    },
+    {
+     "id": "shelter_shadow",
+     "label": "Shelter in a planet shadow",
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "incident": "Traffic",
+   "responses": [
+    {
+     "id": "match_convoy",
+     "label": "Match convoy speed, no transponder",
+     "minutes": 30
+    },
+    {
+     "id": "hail_escort",
+     "label": "Hail the escort",
+     "risk": "attention"
+    }
+   ]
+  },
+  {
+   "incident": "Tug",
+   "responses": [
+    {
+     "id": "contest_claim",
+     "label": "Contest tow rights on record",
+     "minutes": 25
+    },
+    {
+     "id": "pay_release",
+     "label": "Pay the release fee",
+     "credits": 400
+    }
+   ]
+  },
+  {
+   "incident": "Quarantine",
+   "responses": [
+    {
+     "id": "hold_screen",
+     "label": "Hold for screening",
+     "minutes": 90
+    },
+    {
+     "id": "medical_papers",
+     "label": "Present clinic papers",
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "incident": "Echo",
+   "responses": [
+    {
+     "id": "change_course",
+     "label": "Change course off your own echo",
+     "minutes": 30
+    },
+    {
+     "id": "answer_self",
+     "label": "Answer yourself, eleven seconds early",
+     "risk": "unknown"
+    }
+   ]
+  }
+ ],
+ "forge_approach_additions": [
+  "negotiation",
+  "misdirection",
+  "endurance",
+  "sacrifice"
+ ],
+ "catalog_additions": [
+  {
+   "faction": "REPU",
+   "add_wings": [
+    "Cordon Command"
+   ],
+   "add_paths": [
+    "Civic Order"
+   ],
+   "add_homes": []
+  },
+  {
+   "faction": "SEPA",
+   "add_wings": [
+    "Foundry Command"
+   ],
+   "add_paths": [
+    "Industrial Independence"
+   ],
+   "add_homes": []
+  },
+  {
+   "faction": "HUTT",
+   "add_wings": [
+    "Tribute Court"
+   ],
+   "add_paths": [
+    "Kajidic Tribute"
+   ],
+   "add_homes": [
+    "Tatooine"
+   ]
+  },
+  {
+   "faction": "BLAC",
+   "add_wings": [
+    "Name Market"
+   ],
+   "add_paths": [
+    "Leverage"
+   ],
+   "add_homes": []
+  },
+  {
+   "faction": "CORP",
+   "add_wings": [
+    "Patent Vault"
+   ],
+   "add_paths": [
+    "Licensed Containment"
+   ],
+   "add_homes": [
+    "Etti IV"
+   ]
+  },
+  {
+   "faction": "NIGH",
+   "add_wings": [
+    "Ichor Circle"
+   ],
+   "add_paths": [
+    "Clan Prophecy"
+   ],
+   "add_homes": []
+  },
+  {
+   "faction": "NOCT",
+   "add_wings": [
+    "Cover Office"
+   ],
+   "add_paths": [
+    "Controlled Wounds"
+   ],
+   "add_homes": []
+  },
+  {
+   "faction": "FORB",
+   "add_wings": [
+    "Threshold Family"
+   ],
+   "add_paths": [
+    "Door Keeping"
+   ],
+   "add_homes": []
+  },
+  {
+   "faction": "CRIM",
+   "add_wings": [
+    "Artifact Division"
+   ],
+   "add_paths": [
+    "Priced Cargo"
+   ],
+   "add_homes": [
+    "Nar Shaddaa"
+   ]
+  },
+  {
+   "faction": "PREC",
+   "add_wings": [
+    "Fragment Archive"
+   ],
+   "add_paths": [
+    "Sequence Breaking"
+   ],
+   "add_homes": []
+  }
+ ],
+ "registry_fills": [
+  {
+   "name": "Braided Shockwhip",
+   "field": "buff",
+   "value": "shock+1|herding",
+   "tier": "E"
+  },
+  {
+   "name": "Fire Axe",
+   "field": "buff",
+   "value": "breach+1",
+   "tier": "E"
+  },
+  {
+   "name": "Jury-Rigged Launcher",
+   "field": "buff",
+   "value": "unstable|blast+1",
+   "tier": "E"
+  },
+  {
+   "name": "Pipe Club",
+   "field": "buff",
+   "value": "brawl+1",
+   "tier": "E"
+  },
+  {
+   "name": "Rusty Slug Pistol",
+   "field": "buff",
+   "value": "slug|unreliable",
+   "tier": "E"
+  },
+  {
+   "name": "Salvage Machete",
+   "field": "buff",
+   "value": "cutting+1",
+   "tier": "E"
+  },
+  {
+   "name": "Scrap Blaster Rifle",
+   "field": "buff",
+   "value": "unreliable",
+   "tier": "E"
+  },
+  {
+   "name": "Scrap Pike",
+   "field": "buff",
+   "value": "reach+1",
+   "tier": "E"
+  },
+  {
+   "name": "Surplus Scout Rifle",
+   "field": "buff",
+   "value": "accuracy+1|worn",
+   "tier": "E"
+  },
+  {
+   "name": "Czerka Security Armor",
+   "field": "description",
+   "value": "Corporate-issue plate in Czerka colours, built for checkpoint duty.",
+   "tier": "D"
+  },
+  {
+   "name": "Durasteel Chest Plate",
+   "field": "description",
+   "value": "A mercenary staple: heavy durasteel over a padded gambeson.",
+   "tier": "C"
+  },
+  {
+   "name": "Durasteel Gauntlets",
+   "field": "description",
+   "value": "Knuckle-plated gauntlets that double as a statement.",
+   "tier": "C"
+  },
+  {
+   "name": "Durasteel Helmet",
+   "field": "description",
+   "value": "A bounty hunter bucket with a narrow, mean visor slit.",
+   "tier": "C"
+  },
+  {
+   "name": "Durasteel Leg Plates",
+   "field": "description",
+   "value": "Heavy leg plates that trade speed for certainty.",
+   "tier": "C"
+  },
+  {
+   "name": "Echani Fiber Armor",
+   "field": "description",
+   "value": "Light Echani weave that moves like cloth and stops like plate.",
+   "tier": "C"
+  },
+  {
+   "name": "Mandalorian Chest Plate (Durasteel)",
+   "field": "description",
+   "value": "Neo-Crusader standard chest plate, clan-marked.",
+   "tier": "C"
+  },
+  {
+   "name": "Mandalorian Helmet (Durasteel)",
+   "field": "description",
+   "value": "The T-visor helm of the Mandalorian Wars, durasteel cast.",
+   "tier": "C"
+  },
+  {
+   "name": "Republic Officer Armor",
+   "field": "description",
+   "value": "Old Republic officer plate, authority built into the silhouette.",
+   "tier": "C"
+  },
+  {
+   "name": "Trandoshan Scale Vest",
+   "field": "description",
+   "value": "Overlapping scale vest favoured by Trandoshan hunters.",
+   "tier": "C"
+  },
+  {
+   "name": "Zabrak Battle Armor",
+   "field": "description",
+   "value": "Zabrak-forged battle armor, horn-clear and unyielding.",
+   "tier": "C"
+  },
+  {
+   "name": "Cortosis Helmet Liner",
+   "field": "description",
+   "value": "A cortosis-woven liner that deadens a lightsaber’s bite.",
+   "tier": "B"
+  },
+  {
+   "name": "Deflector Shield Gauntlet",
+   "field": "description",
+   "value": "A compact personal deflector on a duelist’s gauntlet.",
+   "tier": "B"
+  },
+  {
+   "name": "Echani Light Armor",
+   "field": "description",
+   "value": "Ritual light armor of the Echani, dueling-cut.",
+   "tier": "B"
+  },
+  {
+   "name": "Katarn-Class Commando Chest",
+   "field": "description",
+   "value": "Katarn-class commando plate with a backpack hardpoint.",
+   "tier": "B"
+  },
+  {
+   "name": "Katarn-Class Commando Helmet",
+   "field": "description",
+   "value": "Commando helm with full HUD and sealed visor.",
+   "tier": "B"
+  },
+  {
+   "name": "Mandalorian Neo-Crusader Chest",
+   "field": "description",
+   "value": "Brutal Neo-Crusader chest plate from the Mandalorian Wars.",
+   "tier": "B"
+  },
+  {
+   "name": "Mandalorian Neo-Crusader Helm",
+   "field": "description",
+   "value": "Intimidation cast in durasteel; the Wars in one silhouette.",
+   "tier": "B"
+  },
+  {
+   "name": "Sith Officer Armor",
+   "field": "description",
+   "value": "Sith officer plate, dark-synergy weave under the rank marks.",
+   "tier": "B"
+  },
+  {
+   "name": "Sith Trooper Armor",
+   "field": "description",
+   "value": "Old Republic Sith trooper plate, heavy and anonymous.",
+   "tier": "B"
+  },
+  {
+   "name": "Vibro-Shield",
+   "field": "description",
+   "value": "A shield that hums; bashing with it is a weapon strike.",
+   "tier": "B"
+  }
+ ],
+ "story_faction_vocab": [
+  {
+   "label": "Transit control",
+   "kind": "local_authority",
+   "faction_code": null
+  },
+  {
+   "label": "Water council",
+   "kind": "local_authority",
+   "faction_code": null
+  },
+  {
+   "label": "Council ushers",
+   "kind": "local_authority",
+   "faction_code": null
+  },
+  {
+   "label": "Sanctuary keepers",
+   "kind": "local_authority",
+   "faction_code": null
+  },
+  {
+   "label": "Market collectors",
+   "kind": "local_authority",
+   "faction_code": "HUTT"
+  },
+  {
+   "label": "Perimeter watch",
+   "kind": "local_authority",
+   "faction_code": null
+  }
+ ],
+ "vocab_drift": {
+  "ranks": {
+   "gate.dart": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S"
+   ],
+   "inhabitants.dart": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S",
+    "EX"
+   ],
+   "rule": "EX exists only above S in inhabitants/pools; gate ranks cap at S by design — recorded, not renamed"
+  },
+  "slots": {
+   "registry": [
+    "main",
+    "off",
+    "head",
+    "chest",
+    "legs",
+    "feet",
+    "back",
+    "neck",
+    "ring",
+    "utility"
+   ],
+   "aliases": {
+    "ring1": "ring",
+    "ring2": "ring",
+    "utility1": "utility",
+    "utility2": "utility",
+    "utility3": "utility",
+    "either_hand": "main|off",
+    "two_handed": "main+off"
+   }
+  },
+  "attributes": {
+   "game": [
+    "VIT",
+    "STR",
+    "AGI",
+    "SEN",
+    "STM",
+    "INT",
+    "FRC",
+    "CRP"
+   ],
+   "sheet_affinity": [
+    "STR",
+    "AGI",
+    "VIT",
+    "INT",
+    "FRC",
+    "SEN"
+   ],
+   "hidden": [
+    "CHA",
+    "EMP",
+    "LUK",
+    "WIL",
+    "DEX",
+    "ENG",
+    "TRAUMA"
+   ],
+   "rule": "EMP is sheet/hidden only, never a game check attribute; CRP provenance-based"
+  }
+ },
+ "routes_duties": [
+  {
+   "npc_id": "AEGI001",
+   "faction": "AEGI",
+   "place": "Kaelor",
+   "duties": [
+    "Hold the AEGI brief at Kaelor",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "AEGI002",
+   "faction": "AEGI",
+   "place": "Coruscant",
+   "duties": [
+    "Hold the AEGI brief at Coruscant",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "ARCA006",
+   "faction": "ARCA",
+   "place": "Lehon (Rakata Prime)",
+   "duties": [
+    "Hold the ARCA brief at Lehon (Rakata Prime)",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "ARCA001",
+   "faction": "ARCA",
+   "place": "Coruscant",
+   "duties": [
+    "Hold the ARCA brief at Coruscant",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "CORP002",
+   "faction": "CORP",
+   "place": "Etti IV",
+   "duties": [
+    "Hold the CORP brief at Etti IV",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "CRIM001",
+   "faction": "CRIM",
+   "place": "Nar Shaddaa",
+   "duties": [
+    "Hold the CRIM brief at Nar Shaddaa",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "CRIM002",
+   "faction": "CRIM",
+   "place": "Nar Shaddaa",
+   "duties": [
+    "Hold the CRIM brief at Nar Shaddaa",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "EXIL001",
+   "faction": "EXIL",
+   "place": "Endor",
+   "duties": [
+    "Hold the EXIL brief at Endor",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "EXIL002",
+   "faction": "EXIL",
+   "place": "Jakku",
+   "duties": [
+    "Hold the EXIL brief at Jakku",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "FORB001",
+   "faction": "FORB",
+   "place": "The Ear’s Temple",
+   "duties": [
+    "Hold the FORB brief at The Ear’s Temple",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "FORB002",
+   "faction": "FORB",
+   "place": "The Sooted Till",
+   "duties": [
+    "Hold the FORB brief at The Sooted Till",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "HUNT001",
+   "faction": "HUNT",
+   "place": "Jakku",
+   "duties": [
+    "Hold the HUNT brief at Jakku",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "HUNT002",
+   "faction": "HUNT",
+   "place": "Felucia",
+   "duties": [
+    "Hold the HUNT brief at Felucia",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "MAND002",
+   "faction": "MAND",
+   "place": "Mandalore",
+   "duties": [
+    "Hold the MAND brief at Mandalore",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "MERG001",
+   "faction": "MERG",
+   "place": "Coruscant",
+   "duties": [
+    "Hold the MERG brief at Coruscant",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "MERG002",
+   "faction": "MERG",
+   "place": "Naboo",
+   "duties": [
+    "Hold the MERG brief at Naboo",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "NIGH001",
+   "faction": "NIGH",
+   "place": "Dathomir",
+   "duties": [
+    "Hold the NIGH brief at Dathomir",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "NIGH002",
+   "faction": "NIGH",
+   "place": "Nar Shaddaa",
+   "duties": [
+    "Hold the NIGH brief at Nar Shaddaa",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "NOCT001",
+   "faction": "NOCT",
+   "place": "Unknown Regions",
+   "duties": [
+    "Hold the NOCT brief at Unknown Regions",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "NOCT002",
+   "faction": "NOCT",
+   "place": "Unknown Regions",
+   "duties": [
+    "Hold the NOCT brief at Unknown Regions",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "PREC001",
+   "faction": "PREC",
+   "place": "Lehon (Rakata Prime)",
+   "duties": [
+    "Hold the PREC brief at Lehon (Rakata Prime)",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "PREC002",
+   "faction": "PREC",
+   "place": "Nar Shaddaa",
+   "duties": [
+    "Hold the PREC brief at Nar Shaddaa",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "REDR001",
+   "faction": "REDR",
+   "place": "Etti IV",
+   "duties": [
+    "Hold the REDR brief at Etti IV",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "REDR002",
+   "faction": "REDR",
+   "place": "Coruscant",
+   "duties": [
+    "Hold the REDR brief at Coruscant",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "RUNR001",
+   "faction": "RUNR",
+   "place": "Nar Shaddaa",
+   "duties": [
+    "Hold the RUNR brief at Nar Shaddaa",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "RUNR002",
+   "faction": "RUNR",
+   "place": "Tatooine",
+   "duties": [
+    "Hold the RUNR brief at Tatooine",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "SHBR001",
+   "faction": "SHBR",
+   "place": "Nar Shaddaa",
+   "duties": [
+    "Hold the SHBR brief at Nar Shaddaa",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "SHBR002",
+   "faction": "SHBR",
+   "place": "Coruscant",
+   "duties": [
+    "Hold the SHBR brief at Coruscant",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "SHCO001",
+   "faction": "SHCO",
+   "place": "Dathomir",
+   "duties": [
+    "Hold the SHCO brief at Dathomir",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "SHCO002",
+   "faction": "SHCO",
+   "place": "Nal Hutta",
+   "duties": [
+    "Hold the SHCO brief at Nal Hutta",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "VAGA001",
+   "faction": "VAGA",
+   "place": "Nar Shaddaa",
+   "duties": [
+    "Hold the VAGA brief at Nar Shaddaa",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "VAGA002",
+   "faction": "VAGA",
+   "place": "The Sooted Till",
+   "duties": [
+    "Hold the VAGA brief at The Sooted Till",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "WAYF001",
+   "faction": "WAYF",
+   "place": "Hoth",
+   "duties": [
+    "Hold the WAYF brief at Hoth",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  },
+  {
+   "npc_id": "WAYF002",
+   "faction": "WAYF",
+   "place": "Outer Rim Fronts",
+   "duties": [
+    "Hold the WAYF brief at Outer Rim Fronts",
+    "Review reports and commitments",
+    "Report to faction lead"
+   ]
+  }
+ ],
+ "doc_fossils": [
+  {
+   "file": "docs/next-milestone.md",
+   "status": "fixed in this PR",
+   "was": "playable opening (pre-1.5 plan)",
+   "now": "pointer to ROADMAP.md baseline/next milestone"
+  },
+  {
+   "file": "docs/dispatch.md",
+   "status": "flagged, not edited",
+   "note": "\"28 named roster\" timeline-lab line: roster is 196 seed NPCs; lab subset size needs ChatGPT confirmation before editing — do not falsify"
+  }
+ ],
+ "examples": [
+  {
+   "shape": "social_observe",
+   "example": {
+    "op": "observe",
+    "code": "WITNESSED_RESCUE",
+    "text": "The runner pulled the clerk from the lift shaft.",
+    "witnesses": [
+     "CIV003"
+    ]
+   }
+  },
+  {
+   "shape": "social_promise",
+   "example": {
+    "op": "promise",
+    "by": "PC",
+    "to": "CIV003",
+    "terms": "Return the clinic ledger",
+    "due_turn": 12
+   }
+  },
+  {
+   "shape": "disposition_event",
+   "example": {
+    "op": "interaction",
+    "actor": "CIV003",
+    "other": "PC",
+    "response": "PROMISE_KEPT",
+    "shared": true
+   }
+  },
+  {
+   "shape": "mission_record",
+   "example": {
+    "id": "MSN-EXAMPLE-1",
+    "kind": "investigation",
+    "stage": "active",
+    "fee_credits": 900
+   }
+  },
+  {
+   "shape": "warrant_record",
+   "example": {
+    "id": "WRT-EXAMPLE-1",
+    "issuer": "AEGI",
+    "stage": "warranted",
+    "class": "Besh",
+    "bounty_credits": 2902
+   }
+  },
+  {
+   "shape": "debt_record",
+   "example": {
+    "id": "DBT-EXAMPLE-1",
+    "creditor_kind": "cartel",
+    "principal_credits": 2000,
+    "stage": "current"
+   }
+  },
+  {
+   "shape": "condition_record",
+   "example": {
+    "code": "laceration",
+    "applied_minute": 12960,
+    "effective_recovery_minutes": 270
+   }
+  },
+  {
+   "shape": "reason_op_buy",
+   "example": {
+    "op": "buy",
+    "item": "Medkit",
+    "price_credits": 324,
+    "reason": "stamped scene price"
+   }
+  }
+ ],
+ "deferred": [
+  "Commerce/network/world_sim/portrait validator internals beyond STOCK join (needs owning-interface shapes, 1.14)",
+  "Catalog wings/paths for the 14 non-thin factions (paths=2 everywhere; widening all shifts draws — batch with 1.15)",
+  "Dispatch HTML stamps / fingerprint (Dispatch closure; ChatGPT rebuild)",
+  "Armor cap decision itself (Nathan/ChatGPT tuning; measurement shipped)",
+  "Sheet-side fills for registry empties (sheets canonical; fixture fills await sheet sync)"
+ ]
+}

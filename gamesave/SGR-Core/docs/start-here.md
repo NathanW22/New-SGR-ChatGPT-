@@ -1,6 +1,10 @@
-# Star Gate Runner 1.12.1
+# Star Gate Runner 1.13.0
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
+
+## Intelligence
+
+Read the current casebook with `python3 -B SGR.py intel`. Open the Casebook HTML in exports for the saved snapshot. The separate SGR-Casebook.html under gamesave/SGR-Core/docs is a practice file. For new missions follow gamesave/SGR-Core/docs/investigations.md. Do not open a case or spend a turn during load.
 
 ## Development
 
@@ -41,7 +45,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.12.1-turn-006.zip
+python3 -B SGR.py pack SGR-1.13.0-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.

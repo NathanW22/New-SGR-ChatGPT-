@@ -1,0 +1,2530 @@
+{
+ "meta": {
+  "table": "SGR engine-inputs contract (Batch B)",
+  "status": "fixture",
+  "spec": "docs/engine-inputs.md",
+  "note": "Provisional: no engine code reads this file. Tables anchor numbers the host AI currently invents; wiring is ChatGPT-owned per the division of labor.",
+  "base_main": "99a83ada (1.12.1+29)",
+  "engine_computes_rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The host/narrator chooses which row, tag, lane or kind applies (story judgment) and never supplies, derives or estimates the number. Briefs and receipts carry the result and its band; formula inputs stay engine-side. (Nathan, 2026-12-30.)"
+ },
+ "anchoring": {
+  "foe_bands": {
+   "formula": {
+    "base_by_rank": {
+     "E": {
+      "rating": 35,
+      "vitality": 30,
+      "attack": 10
+     },
+     "D": {
+      "rating": 45,
+      "vitality": 40,
+      "attack": 13
+     },
+     "C": {
+      "rating": 55,
+      "vitality": 55,
+      "attack": 16
+     },
+     "B": {
+      "rating": 68,
+      "vitality": 75,
+      "attack": 20
+     },
+     "A": {
+      "rating": 82,
+      "vitality": 100,
+      "attack": 25
+     },
+     "S": {
+      "rating": 98,
+      "vitality": 140,
+      "attack": 31
+     },
+     "EX": {
+      "rating": 115,
+      "vitality": 190,
+      "attack": 38
+     }
+    },
+    "role_modifiers": {
+     "Anchor": {
+      "rating_delta": -4,
+      "vitality_multiplier": 1.4,
+      "attack_delta": -2,
+      "range": "near"
+     },
+     "Hunter": {
+      "rating_delta": 4,
+      "vitality_multiplier": 0.85,
+      "attack_delta": 3,
+      "range": "far"
+     },
+     "Control": {
+      "rating_delta": 0,
+      "vitality_multiplier": 0.75,
+      "attack_delta": -1,
+      "range": "far"
+     },
+     "Elite": {
+      "rating_delta": 8,
+      "vitality_multiplier": 1.2,
+      "attack_delta": 4,
+      "range": "near"
+     },
+     "Guardian": {
+      "rating_delta": 6,
+      "vitality_multiplier": 1.6,
+      "attack_delta": 2,
+      "range": "near"
+     }
+    }
+   },
+   "rows": [
+    {
+     "rank": "E",
+     "role": "Anchor",
+     "rating": 31,
+     "vitality": 42,
+     "attack": 8,
+     "range": "near"
+    },
+    {
+     "rank": "E",
+     "role": "Hunter",
+     "rating": 39,
+     "vitality": 26,
+     "attack": 13,
+     "range": "far"
+    },
+    {
+     "rank": "E",
+     "role": "Control",
+     "rating": 35,
+     "vitality": 22,
+     "attack": 9,
+     "range": "far"
+    },
+    {
+     "rank": "E",
+     "role": "Elite",
+     "rating": 43,
+     "vitality": 36,
+     "attack": 14,
+     "range": "near"
+    },
+    {
+     "rank": "E",
+     "role": "Guardian",
+     "rating": 41,
+     "vitality": 48,
+     "attack": 12,
+     "range": "near"
+    },
+    {
+     "rank": "D",
+     "role": "Anchor",
+     "rating": 41,
+     "vitality": 56,
+     "attack": 11,
+     "range": "near"
+    },
+    {
+     "rank": "D",
+     "role": "Hunter",
+     "rating": 49,
+     "vitality": 34,
+     "attack": 16,
+     "range": "far"
+    },
+    {
+     "rank": "D",
+     "role": "Control",
+     "rating": 45,
+     "vitality": 30,
+     "attack": 12,
+     "range": "far"
+    },
+    {
+     "rank": "D",
+     "role": "Elite",
+     "rating": 53,
+     "vitality": 48,
+     "attack": 17,
+     "range": "near"
+    },
+    {
+     "rank": "D",
+     "role": "Guardian",
+     "rating": 51,
+     "vitality": 64,
+     "attack": 15,
+     "range": "near"
+    },
+    {
+     "rank": "C",
+     "role": "Anchor",
+     "rating": 51,
+     "vitality": 77,
+     "attack": 14,
+     "range": "near"
+    },
+    {
+     "rank": "C",
+     "role": "Hunter",
+     "rating": 59,
+     "vitality": 47,
+     "attack": 19,
+     "range": "far"
+    },
+    {
+     "rank": "C",
+     "role": "Control",
+     "rating": 55,
+     "vitality": 41,
+     "attack": 15,
+     "range": "far"
+    },
+    {
+     "rank": "C",
+     "role": "Elite",
+     "rating": 63,
+     "vitality": 66,
+     "attack": 20,
+     "range": "near"
+    },
+    {
+     "rank": "C",
+     "role": "Guardian",
+     "rating": 61,
+     "vitality": 88,
+     "attack": 18,
+     "range": "near"
+    },
+    {
+     "rank": "B",
+     "role": "Anchor",
+     "rating": 64,
+     "vitality": 105,
+     "attack": 18,
+     "range": "near"
+    },
+    {
+     "rank": "B",
+     "role": "Hunter",
+     "rating": 72,
+     "vitality": 64,
+     "attack": 23,
+     "range": "far"
+    },
+    {
+     "rank": "B",
+     "role": "Control",
+     "rating": 68,
+     "vitality": 56,
+     "attack": 19,
+     "range": "far"
+    },
+    {
+     "rank": "B",
+     "role": "Elite",
+     "rating": 76,
+     "vitality": 90,
+     "attack": 24,
+     "range": "near"
+    },
+    {
+     "rank": "B",
+     "role": "Guardian",
+     "rating": 74,
+     "vitality": 120,
+     "attack": 22,
+     "range": "near"
+    },
+    {
+     "rank": "A",
+     "role": "Anchor",
+     "rating": 78,
+     "vitality": 140,
+     "attack": 23,
+     "range": "near"
+    },
+    {
+     "rank": "A",
+     "role": "Hunter",
+     "rating": 86,
+     "vitality": 85,
+     "attack": 28,
+     "range": "far"
+    },
+    {
+     "rank": "A",
+     "role": "Control",
+     "rating": 82,
+     "vitality": 75,
+     "attack": 24,
+     "range": "far"
+    },
+    {
+     "rank": "A",
+     "role": "Elite",
+     "rating": 90,
+     "vitality": 120,
+     "attack": 29,
+     "range": "near"
+    },
+    {
+     "rank": "A",
+     "role": "Guardian",
+     "rating": 88,
+     "vitality": 160,
+     "attack": 27,
+     "range": "near"
+    },
+    {
+     "rank": "S",
+     "role": "Anchor",
+     "rating": 94,
+     "vitality": 196,
+     "attack": 29,
+     "range": "near"
+    },
+    {
+     "rank": "S",
+     "role": "Hunter",
+     "rating": 102,
+     "vitality": 119,
+     "attack": 34,
+     "range": "far"
+    },
+    {
+     "rank": "S",
+     "role": "Control",
+     "rating": 98,
+     "vitality": 105,
+     "attack": 30,
+     "range": "far"
+    },
+    {
+     "rank": "S",
+     "role": "Elite",
+     "rating": 106,
+     "vitality": 168,
+     "attack": 35,
+     "range": "near"
+    },
+    {
+     "rank": "S",
+     "role": "Guardian",
+     "rating": 104,
+     "vitality": 224,
+     "attack": 33,
+     "range": "near"
+    },
+    {
+     "rank": "EX",
+     "role": "Anchor",
+     "rating": 111,
+     "vitality": 266,
+     "attack": 36,
+     "range": "near"
+    },
+    {
+     "rank": "EX",
+     "role": "Hunter",
+     "rating": 119,
+     "vitality": 162,
+     "attack": 41,
+     "range": "far"
+    },
+    {
+     "rank": "EX",
+     "role": "Control",
+     "rating": 115,
+     "vitality": 142,
+     "attack": 37,
+     "range": "far"
+    },
+    {
+     "rank": "EX",
+     "role": "Elite",
+     "rating": 123,
+     "vitality": 228,
+     "attack": 42,
+     "range": "near"
+    },
+    {
+     "rank": "EX",
+     "role": "Guardian",
+     "rating": 121,
+     "vitality": 304,
+     "attack": 40,
+     "range": "near"
+    }
+   ]
+  },
+  "contract_fees": {
+   "risk_terms_existing": {
+    "routine": {
+     "rep": 5,
+     "ip": 10
+    },
+    "sensitive": {
+     "rep": 10,
+     "ip": 20
+    },
+    "critical": {
+     "rep": 15,
+     "ip": 30
+    }
+   },
+   "rows": [
+    {
+     "kind": "courier",
+     "risk": "routine",
+     "fee_min": 80,
+     "fee_max": 200,
+     "deadline_days": 3
+    },
+    {
+     "kind": "courier",
+     "risk": "sensitive",
+     "fee_min": 200,
+     "fee_max": 500,
+     "deadline_days": 2
+    },
+    {
+     "kind": "courier",
+     "risk": "critical",
+     "fee_min": 500,
+     "fee_max": 1200,
+     "deadline_days": 1
+    },
+    {
+     "kind": "escort",
+     "risk": "routine",
+     "fee_min": 150,
+     "fee_max": 350,
+     "deadline_days": 4
+    },
+    {
+     "kind": "escort",
+     "risk": "sensitive",
+     "fee_min": 350,
+     "fee_max": 800,
+     "deadline_days": 3
+    },
+    {
+     "kind": "escort",
+     "risk": "critical",
+     "fee_min": 800,
+     "fee_max": 2000,
+     "deadline_days": 2
+    },
+    {
+     "kind": "retrieval",
+     "risk": "routine",
+     "fee_min": 120,
+     "fee_max": 300,
+     "deadline_days": 5
+    },
+    {
+     "kind": "retrieval",
+     "risk": "sensitive",
+     "fee_min": 300,
+     "fee_max": 750,
+     "deadline_days": 3
+    },
+    {
+     "kind": "retrieval",
+     "risk": "critical",
+     "fee_min": 750,
+     "fee_max": 1800,
+     "deadline_days": 2
+    },
+    {
+     "kind": "investigation",
+     "risk": "routine",
+     "fee_min": 100,
+     "fee_max": 250,
+     "deadline_days": 7
+    },
+    {
+     "kind": "investigation",
+     "risk": "sensitive",
+     "fee_min": 250,
+     "fee_max": 650,
+     "deadline_days": 5
+    },
+    {
+     "kind": "investigation",
+     "risk": "critical",
+     "fee_min": 650,
+     "fee_max": 1600,
+     "deadline_days": 3
+    },
+    {
+     "kind": "negotiation",
+     "risk": "routine",
+     "fee_min": 100,
+     "fee_max": 300,
+     "deadline_days": 5
+    },
+    {
+     "kind": "negotiation",
+     "risk": "sensitive",
+     "fee_min": 300,
+     "fee_max": 800,
+     "deadline_days": 3
+    },
+    {
+     "kind": "negotiation",
+     "risk": "critical",
+     "fee_min": 800,
+     "fee_max": 2200,
+     "deadline_days": 2
+    },
+    {
+     "kind": "rescue",
+     "risk": "routine",
+     "fee_min": 200,
+     "fee_max": 500,
+     "deadline_days": 3
+    },
+    {
+     "kind": "rescue",
+     "risk": "sensitive",
+     "fee_min": 500,
+     "fee_max": 1200,
+     "deadline_days": 2
+    },
+    {
+     "kind": "rescue",
+     "risk": "critical",
+     "fee_min": 1200,
+     "fee_max": 3000,
+     "deadline_days": 1
+    },
+    {
+     "kind": "sabotage",
+     "risk": "routine",
+     "fee_min": 250,
+     "fee_max": 600,
+     "deadline_days": 4
+    },
+    {
+     "kind": "sabotage",
+     "risk": "sensitive",
+     "fee_min": 600,
+     "fee_max": 1500,
+     "deadline_days": 2
+    },
+    {
+     "kind": "sabotage",
+     "risk": "critical",
+     "fee_min": 1500,
+     "fee_max": 4000,
+     "deadline_days": 1
+    },
+    {
+     "kind": "bounty",
+     "risk": "routine",
+     "fee_min": 200,
+     "fee_max": 500,
+     "deadline_days": 10
+    },
+    {
+     "kind": "bounty",
+     "risk": "sensitive",
+     "fee_min": 500,
+     "fee_max": 1400,
+     "deadline_days": 7
+    },
+    {
+     "kind": "bounty",
+     "risk": "critical",
+     "fee_min": 1400,
+     "fee_max": 4500,
+     "deadline_days": 5
+    }
+   ]
+  },
+  "crew_pay": {
+   "unit": "credits per voyage leg, added to fare as wages",
+   "rows": [
+    {
+     "role": "pilot",
+     "skill_min": 0,
+     "skill_max": 4,
+     "pay_per_leg": 80
+    },
+    {
+     "role": "pilot",
+     "skill_min": 5,
+     "skill_max": 9,
+     "pay_per_leg": 150
+    },
+    {
+     "role": "pilot",
+     "skill_min": 10,
+     "skill_max": 14,
+     "pay_per_leg": 260
+    },
+    {
+     "role": "pilot",
+     "skill_min": 15,
+     "skill_max": 20,
+     "pay_per_leg": 420
+    },
+    {
+     "role": "navigator",
+     "skill_min": 0,
+     "skill_max": 4,
+     "pay_per_leg": 70
+    },
+    {
+     "role": "navigator",
+     "skill_min": 5,
+     "skill_max": 9,
+     "pay_per_leg": 130
+    },
+    {
+     "role": "navigator",
+     "skill_min": 10,
+     "skill_max": 14,
+     "pay_per_leg": 230
+    },
+    {
+     "role": "navigator",
+     "skill_min": 15,
+     "skill_max": 20,
+     "pay_per_leg": 380
+    },
+    {
+     "role": "engineer",
+     "skill_min": 0,
+     "skill_max": 4,
+     "pay_per_leg": 75
+    },
+    {
+     "role": "engineer",
+     "skill_min": 5,
+     "skill_max": 9,
+     "pay_per_leg": 140
+    },
+    {
+     "role": "engineer",
+     "skill_min": 10,
+     "skill_max": 14,
+     "pay_per_leg": 250
+    },
+    {
+     "role": "engineer",
+     "skill_min": 15,
+     "skill_max": 20,
+     "pay_per_leg": 400
+    }
+   ]
+  },
+  "difficulty_rubric": {
+   "targets_existing": {
+    "routine": 40,
+    "challenging": 75,
+    "extreme": 110
+   },
+   "modifiers": [
+    {
+     "when": "witnessed_by_authority",
+     "steps": 1
+    },
+    {
+     "when": "deadline_pressure",
+     "steps": 1
+    },
+    {
+     "when": "target_alerted",
+     "steps": 1
+    },
+    {
+     "when": "prepared_with_evidence_or_gear",
+     "steps": -1
+    },
+    {
+     "when": "helper_present",
+     "steps": -1
+    }
+   ],
+   "clamp": [
+    "routine",
+    "extreme"
+   ],
+   "rows": [
+    {
+     "tag": "routine_conversation",
+     "domain": "social",
+     "difficulty": "routine"
+    },
+    {
+     "tag": "persuade_sympathetic",
+     "domain": "social",
+     "difficulty": "routine"
+    },
+    {
+     "tag": "persuade_neutral_official",
+     "domain": "social",
+     "difficulty": "challenging"
+    },
+    {
+     "tag": "talk_past_checkpoint",
+     "domain": "social",
+     "difficulty": "challenging"
+    },
+    {
+     "tag": "deceive_trained_inspector",
+     "domain": "social",
+     "difficulty": "extreme"
+    },
+    {
+     "tag": "intimidate_armed_group",
+     "domain": "social",
+     "difficulty": "extreme"
+    },
+    {
+     "tag": "field_repair",
+     "domain": "engineering",
+     "difficulty": "routine"
+    },
+    {
+     "tag": "slice_civilian_terminal",
+     "domain": "engineering",
+     "difficulty": "routine"
+    },
+    {
+     "tag": "slice_secured_system",
+     "domain": "engineering",
+     "difficulty": "challenging"
+    },
+    {
+     "tag": "bypass_military_lockdown",
+     "domain": "engineering",
+     "difficulty": "extreme"
+    },
+    {
+     "tag": "disable_live_ordnance",
+     "domain": "engineering",
+     "difficulty": "extreme"
+    },
+    {
+     "tag": "sense_emotion",
+     "domain": "force",
+     "difficulty": "routine"
+    },
+    {
+     "tag": "move_small_object",
+     "domain": "force",
+     "difficulty": "routine"
+    },
+    {
+     "tag": "influence_weak_mind",
+     "domain": "force",
+     "difficulty": "challenging"
+    },
+    {
+     "tag": "hold_back_collapse",
+     "domain": "force",
+     "difficulty": "challenging"
+    },
+    {
+     "tag": "influence_strong_mind",
+     "domain": "force",
+     "difficulty": "extreme"
+    },
+    {
+     "tag": "sparring_exchange",
+     "domain": "duel",
+     "difficulty": "routine"
+    },
+    {
+     "tag": "disarm_untrained",
+     "domain": "duel",
+     "difficulty": "routine"
+    },
+    {
+     "tag": "disarm_trained_fighter",
+     "domain": "duel",
+     "difficulty": "challenging"
+    },
+    {
+     "tag": "fight_outnumbered",
+     "domain": "duel",
+     "difficulty": "challenging"
+    },
+    {
+     "tag": "duel_master",
+     "domain": "duel",
+     "difficulty": "extreme"
+    }
+   ]
+  },
+  "action_minutes": {
+   "rows": [
+    {
+     "action": "look",
+     "minutes": 1
+    },
+    {
+     "action": "talk",
+     "minutes": 5
+    },
+    {
+     "action": "ask_directions",
+     "minutes": 2
+    },
+    {
+     "action": "search_person",
+     "minutes": 5
+    },
+    {
+     "action": "search_room",
+     "minutes": 15
+    },
+    {
+     "action": "search_building",
+     "minutes": 60
+    },
+    {
+     "action": "slice_terminal",
+     "minutes": 20
+    },
+    {
+     "action": "repair_minor",
+     "minutes": 30
+    },
+    {
+     "action": "repair_major",
+     "minutes": 240
+    },
+    {
+     "action": "buy",
+     "minutes": 10
+    },
+    {
+     "action": "sell",
+     "minutes": 10
+    },
+    {
+     "action": "loot",
+     "minutes": 5
+    },
+    {
+     "action": "field_dressing",
+     "minutes": 10
+    },
+    {
+     "action": "clinic_visit",
+     "minutes": 120
+    },
+    {
+     "action": "rest_short",
+     "minutes": 60
+    },
+    {
+     "action": "sleep",
+     "minutes": 480
+    },
+    {
+     "action": "eat_meal",
+     "minutes": 30
+    },
+    {
+     "action": "bribe",
+     "minutes": 5
+    },
+    {
+     "action": "pay_fine",
+     "minutes": 15
+    },
+    {
+     "action": "collect_reward",
+     "minutes": 15
+    },
+    {
+     "action": "travel_local_walk",
+     "minutes": 15
+    },
+    {
+     "action": "travel_local_speeder",
+     "minutes": 5
+    },
+    {
+     "action": "travel_local_transit",
+     "minutes": 25
+    },
+    {
+     "action": "stakeout_hour",
+     "minutes": 60
+    },
+    {
+     "action": "tail_target",
+     "minutes": 30
+    },
+    {
+     "action": "train_drill",
+     "minutes": 60
+    },
+    {
+     "action": "meditate",
+     "minutes": 30
+    },
+    {
+     "action": "wait",
+     "minutes": 30
+    }
+   ]
+  },
+  "derived_tables": {
+   "travel_fuel": {
+    "owner": "tools/flight.py quote() (existing); AI receives minutes/fuel/paid only",
+    "bands_existing": {
+     "system": {
+      "base_minutes": 180,
+      "fuel": 6,
+      "tariff": 60
+     },
+     "region": {
+      "base_minutes": 2880,
+      "fuel": 22,
+      "tariff": 280
+     },
+     "galaxy": {
+      "base_minutes": 20160,
+      "fuel": 55,
+      "tariff": 850
+     }
+    },
+    "lanes_existing": {
+     "standard": {
+      "fare_pct": 100,
+      "burn_pct": 100,
+      "time_pct": 100,
+      "risk": 20
+     },
+     "express": {
+      "fare_pct": 200,
+      "burn_pct": 145,
+      "time_pct": 50,
+      "risk": 12
+     },
+     "smuggler": {
+      "fare_pct": 40,
+      "burn_pct": 90,
+      "time_pct": 50,
+      "risk": 40
+     }
+    },
+    "formula": "minutes=ceil(base*drive*time_pct*(100-navigator_effective)/30000); fuel=ceil(burn*burn_pct*(100-engineer_effective)/10000); paid=tariff*fare_pct//100+wages; effective skill = 0 uncrewed else 1+skill (0-20)",
+    "examples": [
+     {
+      "band": "system",
+      "lane": "standard",
+      "drive": 4,
+      "navigator_effective": 0,
+      "engineer_effective": 0,
+      "result": {
+       "minutes": 240,
+       "fuel": 6,
+       "paid": 60,
+       "wages": 0
+      }
+     },
+     {
+      "band": "region",
+      "lane": "express",
+      "drive": 3,
+      "navigator_effective": 11,
+      "engineer_effective": 6,
+      "result": {
+       "minutes": 1282,
+       "fuel": 30,
+       "paid": 860,
+       "wages": 300
+      }
+     },
+     {
+      "band": "galaxy",
+      "lane": "smuggler",
+      "drive": 1,
+      "navigator_effective": 21,
+      "engineer_effective": 21,
+      "result": {
+       "minutes": 2655,
+       "fuel": 40,
+       "paid": 340,
+       "wages": 0
+      }
+     }
+    ]
+   },
+   "xp_progression": {
+    "owner": "tools/progression.py award()/target() (existing)",
+    "check_xp_existing": {
+     "routine": 250,
+     "challenging": 750,
+     "extreme": 2000
+    },
+    "mission_xp_existing": {
+     "main": 3000,
+     "faction": 1500,
+     "side": 750
+    },
+    "gate_xp_progression_existing": {
+     "E": 350,
+     "D": 850,
+     "C": 1700,
+     "B": 3500,
+     "A": 7500,
+     "S": 15000,
+     "EX": 25000
+    },
+    "gate_xp_dispatch_existing": {
+     "base_by_tier": [
+      300,
+      800,
+      1600,
+      3500,
+      7500,
+      15000,
+      30000
+     ],
+     "formula": "base[tier]*(2 if night else 1)*(3 if bleeding else 2)//2 (lib/core/gate.dart)",
+     "divergence_flag": "Dispatch gate XP and progression GATE_XP disagree (e.g. E 300 vs 350, EX 30000 vs 25000); Nathan/ChatGPT pick the canonical ladder. Either way the AI receives only XP gained."
+    },
+    "duel_xp_existing": "min(10000, (250+5*rating+50*max(0,rating-strength)) * (2 if rating>=2*strength else 1))",
+    "level_targets": {
+     "1": 1000,
+     "2": 1200,
+     "3": 1440,
+     "4": 1728,
+     "5": 2074,
+     "10": 5161,
+     "25": 79512,
+     "50": 7585087
+    },
+    "ap_per_level": {
+     "normal": 3,
+     "every_5th": 4,
+     "level50_bonus": 10,
+     "gates50_bonus": 5
+    },
+    "milestones": {
+     "crate_every_5_levels": true,
+     "skill_choice_every_10_levels": true
+    }
+   },
+   "market_movement": {
+    "owner": "lib/core/network.dart Market.quote/Galaxy.nextDay (existing, sandbox); folder prices use reason-op bands until 1.14",
+    "quote_formula": "price=max(3, base*(index+34-clamp(stock,0,60)+damage*5)//100)",
+    "index_formula": "index=clamp(100+mean(32-stock+damage*4),65,180) after freight/production/sales/wages/tithe",
+    "price_band_for_ai": {
+     "cheap": "price <= 85% of base",
+     "fair": "86-115% of base",
+     "dear": ">115% of base"
+    },
+    "examples": [
+     {
+      "base": 30,
+      "index": 100,
+      "stock": 30,
+      "damage": 0,
+      "price": 31,
+      "band": "fair"
+     },
+     {
+      "base": 30,
+      "index": 120,
+      "stock": 60,
+      "damage": 2,
+      "price": 31,
+      "band": "fair"
+     },
+     {
+      "base": 16,
+      "index": 65,
+      "stock": 60,
+      "damage": 0,
+      "price": 6,
+      "band": "cheap"
+     },
+     {
+      "base": 16,
+      "index": 180,
+      "stock": 0,
+      "damage": 9,
+      "price": 41,
+      "band": "dear"
+     }
+    ]
+   },
+   "loot_rolls": {
+    "owner": "lib/core/gear_tables.dart drawLoot + assets/gate_loot_pools.json (existing); crates tools/progression.py crate()",
+    "weight_rule_existing": "tier distance (same 10, -1 tier 5, -2 tiers 2) x rarity (E-C gates: common3/uncommon2/rare1; B-EX: common1/uncommon2/rare3); named items excluded",
+    "weight_examples": [
+     {
+      "gate_band": "E-C",
+      "tier_distance": 0,
+      "rarity": "common",
+      "weight": 30
+     },
+     {
+      "gate_band": "E-C",
+      "tier_distance": 2,
+      "rarity": "rare",
+      "weight": 2
+     },
+     {
+      "gate_band": "B-EX",
+      "tier_distance": 0,
+      "rarity": "rare",
+      "weight": 30
+     },
+     {
+      "gate_band": "B-EX",
+      "tier_distance": 1,
+      "rarity": "uncommon",
+      "weight": 10
+     }
+    ],
+    "crate_quality_edges_existing": {
+     "Common": [
+      0,
+      60,
+      2
+     ],
+     "Uncommon": [
+      60,
+      85,
+      4
+     ],
+     "Rare": [
+      85,
+      95,
+      7
+     ],
+     "Epic": [
+      95,
+      99,
+      10
+     ],
+     "Legendary": [
+      99,
+      100,
+      15
+     ]
+    },
+    "crate_items_existing": "2 + roll%4 items, seeded by character+level; AI receives names/rarity only"
+   },
+   "crafting_yields": {
+    "owner": "spec only: no craft op/station system yet; recipes in test/fixtures/crafting.json (399)",
+    "tier_rule_existing": "result_tier = lowest tier among materials consumed (weakest link); substitute higher-tier materials to raise it",
+    "yield_rule": "deterministic, no roll: 1 finished item per craft (gear/mod/consumable); legendary/named items are loot-only, never crafted",
+    "minutes_by_result_tier": {
+     "E": 30,
+     "D": 45,
+     "C": 60,
+     "B": 90,
+     "A": 120,
+     "S": 180
+    },
+    "examples": [
+     {
+      "material_tiers": [
+       "C",
+       "B",
+       "C"
+      ],
+      "result_tier": "C",
+      "yield_qty": 1,
+      "minutes": 60
+     },
+     {
+      "material_tiers": [
+       "S",
+       "A"
+      ],
+      "result_tier": "A",
+      "yield_qty": 1,
+      "minutes": 120
+     },
+     {
+      "material_tiers": [
+       "E"
+      ],
+      "result_tier": "E",
+      "yield_qty": 1,
+      "minutes": 30
+     }
+    ]
+   },
+   "ship_crew_derived": {
+    "owner": "tools/flight.py (existing); crew pay bands in anchoring.crew_pay",
+    "formulas_existing": {
+     "fuel_capacity": "100+25*tank_upgrades",
+     "drive": "4-drive_upgrades",
+     "refuel_paid": "8*(capacity-fuel), 15 minutes",
+     "repair_paid": "(100-hull)*(35-engineer_effective), 30 minutes, hull to 100",
+     "upgrade_paid": "base_price*(current_level+1), 120 minutes",
+     "wages": "sum of crew pay per leg, added to fare",
+     "crew_growth": "navigator/engineer/pilot +1 skill (cap 20) on use; loyalty +1 per arrival (cap 100), -10 if incident damage >=10"
+    },
+    "upgrade_base_existing": {
+     "drive": [
+      3,
+      5000
+     ],
+     "shields": [
+      2,
+      5000
+     ],
+     "plating": [
+      2,
+      3000
+     ],
+     "tank": [
+      2,
+      2000
+     ]
+    },
+    "examples": [
+     {
+      "tank_upgrades": 2,
+      "fuel_capacity": 150,
+      "fuel": 40,
+      "refuel_paid": 880
+     },
+     {
+      "hull": 55,
+      "engineer_effective": 11,
+      "repair_paid": 1080
+     },
+     {
+      "part": "drive",
+      "current_level": 1,
+      "upgrade_paid": 10000
+     }
+    ]
+   },
+   "gate_scaling": {
+    "owner": "lib/core/gate.dart Gate.generate + lib/core/gate_actions.dart (existing)",
+    "rooms_existing": {
+     "Small": 4,
+     "Medium": 5,
+     "Large": 6,
+     "auto": "4+draw%3"
+    },
+    "extra_jobs_existing": "tier//2 + (1 if night) + (1 if bleeding) beyond Anchor/Hunter/Control (+Elite penultimate, Guardian last)",
+    "inhabitant_existing": {
+     "level": "1+tier*6+bonus+draw(0..3)",
+     "hp": "VIT*2+level*10",
+     "pressure": "1+(tactic stat>=22)+(tier>=4)+(black)"
+    },
+    "room_target_existing": "32+6*tier+3*pressure+(6 if boss)+(5 if phase two)+(5 if Chronos clock over); score=power+(10 if advantage domain)+insight; insight +8 per held attempt",
+    "yield_existing": "yieldCount=(tier+1)*(2 if night else 1) material units",
+    "rank_drift_flag": "gate.dart ranks E-S vs E-EX in loot pools/foe bands; validator agreement is scan item #31. AI receives rank + result only.",
+    "examples": [
+     {
+      "rank": "C",
+      "tier": 2,
+      "pressure": 2,
+      "boss": false,
+      "target": 50,
+      "yield_day": 3,
+      "yield_night": 6
+     },
+     {
+      "rank": "S",
+      "tier": 5,
+      "pressure": 3,
+      "boss": true,
+      "target": 77,
+      "yield_day": 6,
+      "yield_night": 12
+     }
+    ]
+   },
+   "bounty_prison": {
+    "owner": "spec amounts here; warrant records/lifecycle Batch C #10; classification test/fixtures/aegis_accord.json",
+    "classification_bands_existing": {
+     "Cresh": "total <=9 and no score above 3; review 90d",
+     "Besh": "total 10-16 or capability 4; review 60d",
+     "Aurek": "total 17-21 or capability 5 with harm 4+ or bleed-linked; review 30d",
+     "Aurek-Sealed": "total >=22 or escape with outside help or bleed-linked capability; review 14d"
+    },
+    "bounty_by_class": {
+     "Cresh": 500,
+     "Besh": 1500,
+     "Aurek": 4000,
+     "Aurek-Sealed": 10000
+    },
+    "bounty_rule_existing": "Paid on live remand, docked for injuries, voided for a corpse without a lethal-threat finding (Aegis capture doctrine). Engine computes dock from medic chart; AI receives amount due/paid only.",
+    "injury_dock_bands": {
+     "unhurt": 0,
+     "minor": 10,
+     "serious": 25,
+     "critical": 50
+    },
+    "examples": [
+     {
+      "scores": [
+       2,
+       2,
+       1,
+       2,
+       1
+      ],
+      "total": 8,
+      "class": "Cresh",
+      "bounty": 500
+     },
+     {
+      "scores": [
+       4,
+       3,
+       2,
+       3,
+       2
+      ],
+      "total": 14,
+      "class": "Besh",
+      "bounty": 1500
+     },
+     {
+      "scores": [
+       5,
+       4,
+       4,
+       3,
+       3
+      ],
+      "total": 19,
+      "class": "Aurek",
+      "bounty": 4000
+     },
+     {
+      "scores": [
+       5,
+       5,
+       5,
+       4,
+       4
+      ],
+      "total": 23,
+      "class": "Aurek-Sealed",
+      "bounty": 10000
+     }
+    ]
+   }
+  }
+ },
+ "choice_metadata": {
+  "schema": {
+   "fields": [
+    "op",
+    "domain",
+    "difficulty",
+    "minutes",
+    "requires",
+    "targetId"
+   ],
+   "domains": [
+    "social",
+    "intel",
+    "travel",
+    "gate"
+   ],
+   "ops": [
+    "bribe",
+    "buy",
+    "check",
+    "fine",
+    "gate",
+    "heal",
+    "loot",
+    "rest",
+    "reward",
+    "sell",
+    "story",
+    "travel-local"
+   ]
+  },
+  "pools": {
+   "social": [
+    {
+     "id": "social.ask_about",
+     "op": "check",
+     "domain": "social",
+     "difficulty": "routine",
+     "minutes": 5,
+     "minutes_action": "talk",
+     "requires": [],
+     "target_kind": "npc",
+     "label_template": "Ask {target} what they saw"
+    },
+    {
+     "id": "social.persuade",
+     "op": "check",
+     "domain": "social",
+     "difficulty": "challenging",
+     "minutes": 5,
+     "minutes_action": "talk",
+     "requires": [],
+     "target_kind": "npc",
+     "label_template": "Persuade {target} to cooperate"
+    },
+    {
+     "id": "social.negotiate_terms",
+     "op": "check",
+     "domain": "social",
+     "difficulty": "challenging",
+     "minutes": 5,
+     "minutes_action": "talk",
+     "requires": [],
+     "target_kind": "npc",
+     "label_template": "Negotiate terms with {target}"
+    },
+    {
+     "id": "social.call_in_favor",
+     "op": "story",
+     "domain": "social",
+     "difficulty": null,
+     "minutes": 5,
+     "minutes_action": "talk",
+     "requires": [
+      "promise:open"
+     ],
+     "target_kind": "npc",
+     "label_template": "Remind {target} of the open promise"
+    },
+    {
+     "id": "social.offer_bribe",
+     "op": "bribe",
+     "domain": "social",
+     "difficulty": null,
+     "minutes": 5,
+     "minutes_action": "bribe",
+     "requires": [
+      "credits:bribe_band"
+     ],
+     "target_kind": "npc",
+     "label_template": "Offer {target} a discreet payment"
+    },
+    {
+     "id": "social.buy_from",
+     "op": "buy",
+     "domain": "social",
+     "difficulty": null,
+     "minutes": 10,
+     "minutes_action": "buy",
+     "requires": [
+      "credits:tier_price"
+     ],
+     "target_kind": "npc",
+     "label_template": "Buy supplies from {target}"
+    },
+    {
+     "id": "social.sell_to",
+     "op": "sell",
+     "domain": "social",
+     "difficulty": null,
+     "minutes": 10,
+     "minutes_action": "sell",
+     "requires": [
+      "item:owned"
+     ],
+     "target_kind": "npc",
+     "label_template": "Sell spare gear to {target}"
+    },
+    {
+     "id": "social.take_leave",
+     "op": "story",
+     "domain": "social",
+     "difficulty": null,
+     "minutes": 5,
+     "minutes_action": "talk",
+     "requires": [],
+     "target_kind": "npc",
+     "label_template": "Take your leave of {target}"
+    }
+   ],
+   "intel": [
+    {
+     "id": "intel.observe",
+     "op": "story",
+     "domain": "intel",
+     "difficulty": null,
+     "minutes": 1,
+     "minutes_action": "look",
+     "requires": [],
+     "target_kind": "place",
+     "label_template": "Watch {target} before approaching"
+    },
+    {
+     "id": "intel.search_area",
+     "op": "check",
+     "domain": "intel",
+     "difficulty": "routine",
+     "minutes": 15,
+     "minutes_action": "search_room",
+     "requires": [],
+     "target_kind": "place",
+     "label_template": "Search {target} methodically"
+    },
+    {
+     "id": "intel.slice_terminal",
+     "op": "check",
+     "domain": "intel",
+     "difficulty": "challenging",
+     "minutes": 20,
+     "minutes_action": "slice_terminal",
+     "requires": [
+      "item:datapad_or_toolkit"
+     ],
+     "target_kind": "place",
+     "label_template": "Slice the terminal at {target}"
+    },
+    {
+     "id": "intel.tail",
+     "op": "check",
+     "domain": "intel",
+     "difficulty": "challenging",
+     "minutes": 30,
+     "minutes_action": "tail_target",
+     "requires": [],
+     "target_kind": "npc",
+     "label_template": "Follow {target} without being seen"
+    },
+    {
+     "id": "intel.stakeout",
+     "op": "story",
+     "domain": "intel",
+     "difficulty": null,
+     "minutes": 60,
+     "minutes_action": "stakeout_hour",
+     "requires": [],
+     "target_kind": "place",
+     "label_template": "Keep watch on {target} for an hour"
+    },
+    {
+     "id": "intel.verify_records",
+     "op": "check",
+     "domain": "intel",
+     "difficulty": "routine",
+     "minutes": 15,
+     "minutes_action": "search_room",
+     "requires": [],
+     "target_kind": "place",
+     "label_template": "Cross-check the records at {target}"
+    },
+    {
+     "id": "intel.question_witness",
+     "op": "check",
+     "domain": "intel",
+     "difficulty": "routine",
+     "minutes": 5,
+     "minutes_action": "talk",
+     "requires": [],
+     "target_kind": "npc",
+     "label_template": "Question {target} about the timeline"
+    },
+    {
+     "id": "intel.plant_tracker",
+     "op": "story",
+     "domain": "intel",
+     "difficulty": null,
+     "minutes": 5,
+     "minutes_action": "search_person",
+     "requires": [
+      "item:tracking_device"
+     ],
+     "target_kind": "npc",
+     "label_template": "Plant a tracking device on {target}"
+    }
+   ],
+   "travel": [
+    {
+     "id": "travel.walk_to",
+     "op": "travel-local",
+     "domain": "travel",
+     "difficulty": null,
+     "minutes": 15,
+     "minutes_action": "travel_local_walk",
+     "requires": [],
+     "target_kind": "place",
+     "label_template": "Walk to {target}"
+    },
+    {
+     "id": "travel.speeder_to",
+     "op": "travel-local",
+     "domain": "travel",
+     "difficulty": null,
+     "minutes": 5,
+     "minutes_action": "travel_local_speeder",
+     "requires": [
+      "credits:local_travel"
+     ],
+     "target_kind": "place",
+     "label_template": "Take a speeder to {target}"
+    },
+    {
+     "id": "travel.transit_to",
+     "op": "travel-local",
+     "domain": "travel",
+     "difficulty": null,
+     "minutes": 25,
+     "minutes_action": "travel_local_transit",
+     "requires": [
+      "credits:local_travel"
+     ],
+     "target_kind": "place",
+     "label_template": "Ride transit to {target}"
+    },
+    {
+     "id": "travel.rest_here",
+     "op": "rest",
+     "domain": "travel",
+     "difficulty": null,
+     "minutes": 60,
+     "minutes_action": "rest_short",
+     "requires": [],
+     "target_kind": "place",
+     "label_template": "Rest briefly at {target}"
+    },
+    {
+     "id": "travel.sleep_here",
+     "op": "rest",
+     "domain": "travel",
+     "difficulty": null,
+     "minutes": 480,
+     "minutes_action": "sleep",
+     "requires": [],
+     "target_kind": "place",
+     "label_template": "Sleep at {target} and start fresh"
+    },
+    {
+     "id": "travel.eat_here",
+     "op": "buy",
+     "domain": "travel",
+     "difficulty": null,
+     "minutes": 30,
+     "minutes_action": "eat_meal",
+     "requires": [
+      "credits:consumable_price"
+     ],
+     "target_kind": "place",
+     "label_template": "Eat a proper meal at {target}"
+    },
+    {
+     "id": "travel.clinic",
+     "op": "heal",
+     "domain": "travel",
+     "difficulty": null,
+     "minutes": 120,
+     "minutes_action": "clinic_visit",
+     "requires": [
+      "credits:fine_band"
+     ],
+     "target_kind": "place",
+     "label_template": "Get treated at {target}"
+    },
+    {
+     "id": "travel.pay_fine_at",
+     "op": "fine",
+     "domain": "travel",
+     "difficulty": null,
+     "minutes": 15,
+     "minutes_action": "pay_fine",
+     "requires": [
+      "credits:fine_band"
+     ],
+     "target_kind": "place",
+     "label_template": "Settle the fine at {target}"
+    }
+   ],
+   "gate": [
+    {
+     "id": "gate.enter_gate",
+     "op": "gate",
+     "domain": "gate",
+     "difficulty": null,
+     "minutes": 15,
+     "minutes_action": "travel_local_walk",
+     "requires": [],
+     "target_kind": "gate",
+     "label_template": "Enter the Gate at {target}"
+    },
+    {
+     "id": "gate.scout_gate",
+     "op": "check",
+     "domain": "gate",
+     "difficulty": "routine",
+     "minutes": 60,
+     "minutes_action": "stakeout_hour",
+     "requires": [],
+     "target_kind": "gate",
+     "label_template": "Scout the Gate approach at {target}"
+    },
+    {
+     "id": "gate.gear_up",
+     "op": "buy",
+     "domain": "gate",
+     "difficulty": null,
+     "minutes": 10,
+     "minutes_action": "buy",
+     "requires": [
+      "credits:tier_price"
+     ],
+     "target_kind": "place",
+     "label_template": "Gear up at {target} before the run"
+    },
+    {
+     "id": "gate.heal_before",
+     "op": "heal",
+     "domain": "gate",
+     "difficulty": null,
+     "minutes": 10,
+     "minutes_action": "field_dressing",
+     "requires": [
+      "item:consumable_heal"
+     ],
+     "target_kind": "place",
+     "label_template": "Patch up at {target} before going in"
+    },
+    {
+     "id": "gate.hire_crew",
+     "op": "story",
+     "domain": "gate",
+     "difficulty": null,
+     "minutes": 5,
+     "minutes_action": "talk",
+     "requires": [
+      "credits:crew_pay"
+     ],
+     "target_kind": "npc",
+     "label_template": "Hire {target} for the next leg"
+    },
+    {
+     "id": "gate.take_contract",
+     "op": "reward",
+     "domain": "gate",
+     "difficulty": null,
+     "minutes": 15,
+     "minutes_action": "collect_reward",
+     "requires": [],
+     "target_kind": "npc",
+     "label_template": "Take the contract {target} is offering"
+    },
+    {
+     "id": "gate.loot_cache",
+     "op": "loot",
+     "domain": "gate",
+     "difficulty": null,
+     "minutes": 5,
+     "minutes_action": "loot",
+     "requires": [],
+     "target_kind": "place",
+     "label_template": "Loot the cache at {target}"
+    },
+    {
+     "id": "gate.report_back",
+     "op": "reward",
+     "domain": "gate",
+     "difficulty": null,
+     "minutes": 15,
+     "minutes_action": "collect_reward",
+     "requires": [
+      "mission:completed"
+     ],
+     "target_kind": "npc",
+     "label_template": "Report back to {target}"
+    }
+   ]
+  },
+  "overlap_check": "Story Forge approach pool (observation/dialogue/protection/exchange/intervention/patience) is a scene-approach draw, not a choice pool; story-bank actions are case prose; pressure fixtures pin the director. No pool row duplicates those surfaces."
+ },
+ "reason_ops": {
+  "ops": [
+   {
+    "op": "buy",
+    "fields": [
+     "item",
+     "qty",
+     "counterpartyId"
+    ],
+    "effects": [
+     "credits-",
+     "inventory+"
+    ],
+    "band": "tier_price",
+    "minutes_action": "buy"
+   },
+   {
+    "op": "sell",
+    "fields": [
+     "item",
+     "qty",
+     "counterpartyId"
+    ],
+    "effects": [
+     "credits+",
+     "inventory-"
+    ],
+    "band": "sell_fraction",
+    "minutes_action": "sell"
+   },
+   {
+    "op": "loot",
+    "fields": [
+     "item",
+     "qty",
+     "sourceId"
+    ],
+    "effects": [
+     "inventory+"
+    ],
+    "band": "loot_pool",
+    "minutes_action": "loot"
+   },
+   {
+    "op": "heal",
+    "fields": [
+     "item",
+     "targetId"
+    ],
+    "effects": [
+     "vitality+",
+     "inventory-"
+    ],
+    "band": "heal_dice",
+    "minutes_action": "field_dressing"
+   },
+   {
+    "op": "rest",
+    "fields": [
+     "kind"
+    ],
+    "effects": [
+     "vitality+",
+     "force+",
+     "clock+"
+    ],
+    "band": "rest_rate",
+    "minutes_action": "sleep"
+   },
+   {
+    "op": "bribe",
+    "fields": [
+     "targetId",
+     "amount"
+    ],
+    "effects": [
+     "credits-"
+    ],
+    "band": "bribe_band",
+    "minutes_action": "bribe"
+   },
+   {
+    "op": "fine",
+    "fields": [
+     "authorityId",
+     "severity"
+    ],
+    "effects": [
+     "credits-"
+    ],
+    "band": "fine_band",
+    "minutes_action": "pay_fine"
+   },
+   {
+    "op": "reward",
+    "fields": [
+     "missionId",
+     "kind",
+     "risk"
+    ],
+    "effects": [
+     "credits+"
+    ],
+    "band": "contract_fee",
+    "minutes_action": "collect_reward"
+   },
+   {
+    "op": "travel-local",
+    "fields": [
+     "toId",
+     "mode"
+    ],
+    "effects": [
+     "location",
+     "clock+",
+     "credits-"
+    ],
+    "band": "local_travel",
+    "minutes_action": "travel_local_walk"
+   }
+  ],
+  "tier_price": {
+   "E": [
+    80,
+    450
+   ],
+   "D": [
+    250,
+    1000
+   ],
+   "C": [
+    500,
+    1600
+   ],
+   "B": [
+    1000,
+    2600
+   ],
+   "A": [
+    2200,
+    5500
+   ],
+   "S": [
+    5000,
+    15000
+   ]
+  },
+  "consumable_price": {
+   "E": [
+    15,
+    60
+   ],
+   "D": [
+    40,
+    120
+   ],
+   "C": [
+    90,
+    280
+   ],
+   "B": [
+    200,
+    600
+   ],
+   "A": [
+    450,
+    1300
+   ],
+   "S": [
+    1000,
+    3000
+   ]
+  },
+  "sell_fraction": [
+   0.4,
+   0.6
+  ],
+  "named_multiplier": 2,
+  "heal_dice": [
+   {
+    "tier": "E",
+    "item": "Bacta Patch",
+    "dice": "2d6",
+    "heal_min": 2,
+    "heal_max": 12,
+    "heal_mean": 7.0
+   },
+   {
+    "tier": "D",
+    "item": "Field Dressing",
+    "dice": "3d6",
+    "heal_min": 3,
+    "heal_max": 18,
+    "heal_mean": 10.5
+   },
+   {
+    "tier": "C",
+    "item": "Medkit",
+    "dice": "4d6",
+    "heal_min": 4,
+    "heal_max": 24,
+    "heal_mean": 14.0
+   },
+   {
+    "tier": "B",
+    "item": "Advanced Medkit",
+    "dice": "6d6",
+    "heal_min": 6,
+    "heal_max": 36,
+    "heal_mean": 21.0
+   },
+   {
+    "tier": "A",
+    "item": "Trauma Kit",
+    "dice": "8d6",
+    "heal_min": 8,
+    "heal_max": 48,
+    "heal_mean": 28.0
+   },
+   {
+    "tier": "S",
+    "item": "Kolto Injector",
+    "dice": "10d6",
+    "heal_min": 10,
+    "heal_max": 60,
+    "heal_mean": 35.0
+   }
+  ],
+  "rest_rate": {
+   "rest_short": {
+    "minutes": 60,
+    "vitality": 5,
+    "force": 5
+   },
+   "sleep": {
+    "minutes": 480,
+    "vitality": "full",
+    "force": "full"
+   },
+   "clinic_visit": {
+    "minutes": 120,
+    "vitality": "full",
+    "fee_band": [
+     100,
+     400
+    ]
+   }
+  },
+  "bribe_band": {
+   "routine": [
+    20,
+    100
+   ],
+   "sensitive": [
+    100,
+    500
+   ],
+   "critical": [
+    500,
+    2500
+   ]
+  },
+  "fine_band": {
+   "minor": [
+    25,
+    100
+   ],
+   "major": [
+    100,
+    500
+   ],
+   "severe": [
+    500,
+    2500
+   ]
+  },
+  "local_travel": {
+   "walk": {
+    "minutes": 15,
+    "credits": 0
+   },
+   "speeder": {
+    "minutes": 5,
+    "credits": [
+     10,
+     40
+    ]
+   },
+   "transit": {
+    "minutes": 25,
+    "credits": [
+     5,
+     15
+    ]
+   }
+  },
+  "guard": {
+   "direct_delta_rejected": [
+    "character.credits",
+    "character.vitality",
+    "character.force",
+    "inventory",
+    "npcs.status",
+    "context_pack.loc"
+   ],
+   "existing_resolvers_exempt": [
+    "check",
+    "combat",
+    "mission",
+    "gate",
+    "faction",
+    "flight",
+    "management"
+   ]
+  }
+ },
+ "brief_v2": {
+  "fields": [
+   "character_derived",
+   "equipped_totals",
+   "equipped_items",
+   "inventory",
+   "missions",
+   "factions",
+   "present_npcs"
+  ],
+  "caps": {
+   "equipped_description_chars": 80,
+   "present_npcs": 8,
+   "inventory_rows": 24
+  },
+  "golden_snapshot": {
+   "clock": {
+    "day": 4,
+    "turn": 31,
+    "local_time": "14:20"
+   },
+   "location": "LOC023",
+   "character": {
+    "id": "pc",
+    "credits": 640,
+    "vitality": 62,
+    "max_vitality": 90,
+    "force": 40,
+    "max_force": 60
+   },
+   "equipped": {
+    "main": "Training Lightsaber Hilt",
+    "chest": "Alderaanian Diplomat Robe"
+   },
+   "skills": [
+    "Quiet authority"
+   ],
+   "inventory": [
+    {
+     "name": "Training Lightsaber Hilt",
+     "quantity": 1,
+     "condition": "worn"
+    },
+    {
+     "name": "Alderaanian Diplomat Robe",
+     "quantity": 1,
+     "condition": "good"
+    },
+    {
+     "name": "Bacta Patch",
+     "quantity": 3,
+     "condition": "good"
+    },
+    {
+     "name": "Comlink",
+     "quantity": 1,
+     "condition": "damaged"
+    },
+    "Ration Bar"
+   ],
+   "missions": [
+    {
+     "id": "m-berth",
+     "title": "Berth inspection",
+     "kind": "faction",
+     "status": "active",
+     "stage": "inspect",
+     "meeting": "Day 4 16:00",
+     "location": "LOC023"
+    }
+   ],
+   "factions": [
+    {
+     "key": "WAYF",
+     "rep": 22
+    },
+    {
+     "key": "AEGI",
+     "rep": 3
+    }
+   ],
+   "present_npcs": [
+    {
+     "id": "CIV003",
+     "name": "Nira Sol",
+     "reliability": 2,
+     "open_promise": "Return her borrowed comlink by Day 5"
+    }
+   ],
+   "progression": {
+    "level": 3,
+    "xp": 400,
+    "level_target": 1440,
+    "ap_pool": 5
+   }
+  },
+  "golden_brief": {
+   "location": "LOC023",
+   "day": 4,
+   "turn": 31,
+   "time": "14:20",
+   "equipped_totals": {
+    "saber": 3,
+    "social": 10
+   },
+   "equipped_items": [
+    {
+     "slot": "chest",
+     "name": "Alderaanian Diplomat Robe",
+     "effect": "social",
+     "bonus": 4,
+     "description": "Fine white robe, Alderaanian cut"
+    },
+    {
+     "slot": "main",
+     "name": "Training Lightsaber Hilt",
+     "effect": "saber",
+     "bonus": 3,
+     "description": "A low-power training hilt"
+    }
+   ],
+   "inventory": [
+    {
+     "name": "Training Lightsaber Hilt",
+     "quantity": 1,
+     "condition": "worn"
+    },
+    {
+     "name": "Alderaanian Diplomat Robe",
+     "quantity": 1,
+     "condition": "good"
+    },
+    {
+     "name": "Bacta Patch",
+     "quantity": 3,
+     "condition": "good"
+    },
+    {
+     "name": "Comlink",
+     "quantity": 1,
+     "condition": "damaged"
+    },
+    {
+     "name": "Ration Bar",
+     "quantity": 1,
+     "condition": "unknown"
+    }
+   ],
+   "missions": [
+    {
+     "id": "m-berth",
+     "title": "Berth inspection",
+     "stage": "inspect",
+     "minutes_until_deadline": 100
+    }
+   ],
+   "factions": [
+    {
+     "key": "WAYF",
+     "rep": 22,
+     "tier": "Member",
+     "next": {
+      "tier": "Veteran",
+      "at": 30,
+      "points_away": 8
+     }
+    },
+    {
+     "key": "AEGI",
+     "rep": 3,
+     "tier": "Neutral",
+     "next": {
+      "tier": "Initiate",
+      "at": 5,
+      "points_away": 2
+     }
+    }
+   ],
+   "present_npcs": [
+    {
+     "id": "CIV003",
+     "name": "Nira Sol",
+     "disposition": "warm",
+     "open_promise": "Return her borrowed comlink by Day 5"
+    }
+   ],
+   "character_derived": {
+    "credits": 640,
+    "vitality": {
+     "current": 62,
+     "max": 90,
+     "percent": 68,
+     "band": "hurt"
+    },
+    "force": {
+     "current": 40,
+     "max": 60,
+     "percent": 66,
+     "band": "strained"
+    },
+    "level": 3,
+    "xp": 400,
+    "xp_to_next": 1040,
+    "ap_pool": 5
+   }
+  },
+  "derived_band_rule": "Engine computes percent and band; AI narrates the band and may quote current/max and credits/XP-to-next as given, never recomputes them. Vitality bands steady/hurt/badly hurt/critical at 75/50/25%; Force full/strained/low/spent."
+ },
+ "delta_proposal": {
+  "ops": [
+   "append-event",
+   "patch-record",
+   "set-clock",
+   "move-item",
+   "reason-op"
+  ],
+  "patch_allowlist": [
+   "context_pack.objective",
+   "context_pack.prose",
+   "context_pack.choices",
+   "missions.stage",
+   "intelligence.observed",
+   "intelligence.unresolved"
+  ],
+  "patch_forbidden": [
+   "character.credits",
+   "character.vitality",
+   "character.force",
+   "history.events",
+   "clock_state",
+   "progression",
+   "factions",
+   "social",
+   "flight"
+  ],
+  "example": {
+   "action_id": "turn-32-market",
+   "expected_revision": 31,
+   "checkpoint": "sha256:example",
+   "deltas": [
+    {
+     "op": "append-event",
+     "event": {
+      "action": "Buy a bacta patch",
+      "event": "The stall keeper wraps the patch in flimsi."
+     }
+    },
+    {
+     "op": "move-item",
+     "item": "Bacta Patch",
+     "qty": 1,
+     "from": "market-stall",
+     "to": "inventory"
+    },
+    {
+     "op": "reason-op",
+     "reason": "buy",
+     "item": "Bacta Patch",
+     "qty": 1,
+     "counterpartyId": "stall-keeper",
+     "credits": -40
+    },
+    {
+     "op": "set-clock",
+     "minutes": 10
+    },
+    {
+     "op": "patch-record",
+     "record": "context_pack",
+     "path": "objective",
+     "value": "Reach the berth before the inspection."
+    }
+   ]
+  },
+  "receipt_example": {
+   "revision": 32,
+   "checkpoint": "sha256:example2",
+   "applied": [
+    "append-event history+1",
+    "move-item Bacta Patch x1 -> inventory",
+    "buy Bacta Patch -40cr",
+    "set-clock +10m",
+    "patch context_pack.objective"
+   ],
+   "diff": [
+    {
+     "path": "character.credits",
+     "from": 640,
+     "to": 600
+    },
+    {
+     "path": "clock_state.local_time",
+     "from": "14:20",
+     "to": "14:30"
+    },
+    {
+     "path": "context_pack.objective",
+     "from": "Find a medkit.",
+     "to": "Reach the berth before the inspection."
+    }
+   ],
+   "credits_delta": -40,
+   "minutes_delta": 10
+  },
+  "measured_size_simulation": {
+   "basis": "synthetic late campaign: 200 history events, 60 NPC records; chars of compact JSON, tok ~ chars/4",
+   "whole_record_echo_chars": 83067,
+   "delta_proposal_chars": 598,
+   "full_snapshot_preview_chars": 83145,
+   "compact_receipt_chars": 490
+  }
+ },
+ "formula_inventory": {
+  "rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The host/narrator chooses which row, tag, lane or kind applies (story judgment) and never supplies, derives or estimates the number. Briefs and receipts carry the result and its band; formula inputs stay engine-side.",
+  "columns": [
+   "domain",
+   "was_ai_computing",
+   "engine_owns_now_via",
+   "evidence",
+   "formula_table_status",
+   "ai_receives_result_band_only",
+   "inputs_withheld"
+  ],
+  "rows": [
+   {
+    "domain": "damage_health",
+    "was_ai_computing": "partly: foe rating/vitality/attack invented ('assign plausible values'); damage itself engine-rolled",
+    "engine_owns_now_via": "engine: progression.duel + foe_bands table (this fixture)",
+    "evidence": "tools/progression.py duel(); docs/progression.md:64; lib/core/gate_actions.dart",
+    "formula_table_status": "formula exists; foe inputs now tabled; brief totals added",
+    "ai_receives_result_band_only": "damage dealt/taken, vitality current/max + band, foe condition band",
+    "inputs_withheld": "foe rating/vitality/attack, accuracy, dice, defense total"
+   },
+   {
+    "domain": "skill_checks_difficulty",
+    "was_ai_computing": "yes: host picked difficulty tier, which picks pass/fail and XP tier",
+    "engine_owns_now_via": "engine: score/target/XP; difficulty from rubric table (this fixture)",
+    "evidence": "tools/progression.py TIER/score(); lib/core/action_resolution.dart; lib/core/character_mechanics.dart score()",
+    "formula_table_status": "formula exists; difficulty selection now tabled",
+    "ai_receives_result_band_only": "success/failure + margin band, Force cost, XP gained",
+    "inputs_withheld": "score, target, attribute pair, perk/gear bonus breakdown"
+   },
+   {
+    "domain": "prices_fees_pay",
+    "was_ai_computing": "yes: contract fee, crew pay, ordinary prices invented within wide bounds",
+    "engine_owns_now_via": "engine: factions.settle/STOCK, flight wages; fee/pay/price bands tabled (this fixture)",
+    "evidence": "tools/factions.py settle/STOCK/TERMS; tools/flight.py quote(); reason_ops bands",
+    "formula_table_status": "settlement formulas exist; input bands now tabled (commerce schema stays 1.14)",
+    "ai_receives_result_band_only": "price paid, fee due/paid, wages total, credits delta",
+    "inputs_withheld": "standing bonus %, tier band edges, desk minimums"
+   },
+   {
+    "domain": "travel_time_fuel",
+    "was_ai_computing": "no for interstellar (flight.quote); yes for local travel time/cost",
+    "engine_owns_now_via": "engine: flight.quote BANDS x LANES; local travel in reason_ops",
+    "evidence": "tools/flight.py BANDS/LANES/quote(); lib/core/flight.dart",
+    "formula_table_status": "formula exists; result-only contract + worked examples added",
+    "ai_receives_result_band_only": "minutes, fuel burn, fare+wages total, arrival clock",
+    "inputs_withheld": "band/lane multipliers, drive class, crew skill inputs"
+   },
+   {
+    "domain": "xp_progression_leveling",
+    "was_ai_computing": "no: awards and level curve engine-owned; host chose difficulty/mission kind feeding them",
+    "engine_owns_now_via": "engine: progression.award/target; award tables documented here",
+    "evidence": "tools/progression.py TIER/GATE_XP/target()/award()/duel() XP",
+    "formula_table_status": "formula exists; award inventory + level targets added; gate XP ladder divergence flagged",
+    "ai_receives_result_band_only": "XP gained, level, XP-to-next, AP pool, crate/skill unlocks",
+    "inputs_withheld": "level-target recurrence, duel XP gap formula"
+   },
+   {
+    "domain": "disposition_deltas",
+    "was_ai_computing": "yes: trust/respect/loyalty/attraction are display metrics no op moves; only promise reliability moves",
+    "engine_owns_now_via": "Batch C #8 (cross-reference, not duplicated here)",
+    "evidence": "tools/social.py reliability; lib/core/social.dart; brief_v2 disposition band words",
+    "formula_table_status": "deferred to Batch C; this fixture only projects the band",
+    "ai_receives_result_band_only": "disposition band + one earned callback (Batch C)",
+    "inputs_withheld": "reliability score and delta table (Batch C)"
+   },
+   {
+    "domain": "faction_standing",
+    "was_ai_computing": "partly: host set fee/risk; standing/IP/adjusted fee engine-settled",
+    "engine_owns_now_via": "engine: factions.settle/adjustment/TIERS",
+    "evidence": "tools/factions.py TIERS/TERMS/settle(); lib/core/faction_ledger.dart",
+    "formula_table_status": "formula exists; brief carries tier + points-away",
+    "ai_receives_result_band_only": "tier name, points away, rep/IP delta, adjusted fee",
+    "inputs_withheld": "tier thresholds table, reward % derivation"
+   },
+   {
+    "domain": "economy_market_movement",
+    "was_ai_computing": "no in sandbox sim (network.dart); yes for ordinary shop prices in folder play",
+    "engine_owns_now_via": "engine: Galaxy.nextDay/Market.quote; folder prices via reason-op bands",
+    "evidence": "lib/core/network.dart Market.quote/nextDay; lib/core/front.dart",
+    "formula_table_status": "formula exists sandbox-side; result-only contract + price band added; folder commerce schema stays 1.14",
+    "ai_receives_result_band_only": "price + cheap/fair/dear band, wage, stock band",
+    "inputs_withheld": "galactic index, stock/supply, corruption, tax, kickbacks"
+   },
+   {
+    "domain": "time_passage_deadlines",
+    "was_ai_computing": "yes: host set every ordinary action's minutes and deadline arithmetic",
+    "engine_owns_now_via": "engine: clock advance + countdowns; action minutes tabled (this fixture)",
+    "evidence": "tools/world_sim.py minute(); tools/decision.py; lib/core/scene_brief.dart countdowns",
+    "formula_table_status": "clock formula exists; action costs now tabled",
+    "ai_receives_result_band_only": "new day/time, minutes until deadline, overdue band",
+    "inputs_withheld": "absolute minute arithmetic, o66 internals"
+   },
+   {
+    "domain": "loot_rarity_rolls",
+    "was_ai_computing": "no for crates/gate pools (seeded draws); yes for ad-hoc loot grants",
+    "engine_owns_now_via": "engine: GearTables.drawLoot weighted pools; progression.crate; reason-op loot guard",
+    "evidence": "assets/gate_loot_pools.json weight_rule; lib/core/gear_tables.dart; tools/progression.py crate()",
+    "formula_table_status": "formula exists; weight/quality contract documented here",
+    "ai_receives_result_band_only": "item names + rarity/tier band, material yield count",
+    "inputs_withheld": "weights, roll, seed, pool composition"
+   },
+   {
+    "domain": "crafting_yields",
+    "was_ai_computing": "n/a: no craft op exists; AI could be tempted to invent yields/times",
+    "engine_owns_now_via": "spec here + crafting fixture (399 recipes); wiring ChatGPT/station system later",
+    "evidence": "test/fixtures/crafting.json tier_rule; docs/data-authoring.md",
+    "formula_table_status": "spec-only: weakest-link tier, fixed yield, minutes by tier; no roll",
+    "ai_receives_result_band_only": "result item + tier, materials consumed, minutes",
+    "inputs_withheld": "recipe material list beyond the chosen craft, substitution math"
+   },
+   {
+    "domain": "ship_crew_stats",
+    "was_ai_computing": "partly: crew pay/skills/loyalty host-established; derived ship stats engine",
+    "engine_owns_now_via": "engine: flight capacity/drive/refuel/repair/upgrade/incident formulas; crew pay tabled",
+    "evidence": "tools/flight.py capacity()/quote()/responses()/apply(); lib/core/flight.dart",
+    "formula_table_status": "formulas exist; derived-stat contract + examples added",
+    "ai_receives_result_band_only": "hull/fuel current+capacity, drive, quote totals, repair/refuel price",
+    "inputs_withheld": "upgrade levels, crew skill/loyalty inputs, incident risk %"
+   },
+   {
+    "domain": "gate_scaling",
+    "was_ai_computing": "no: Gate.generate compiles population/scaling; AI only requests locks",
+    "engine_owns_now_via": "engine: Gate.generate + gate_actions target; foe bands align ranks E-EX",
+    "evidence": "lib/core/gate.dart xp/yieldCount/generate; lib/core/gate_actions.dart target; lib/core/inhabitants.dart hp/pressure",
+    "formula_table_status": "formula exists; scaling inventory added; E-S vs E-EX rank drift flagged",
+    "ai_receives_result_band_only": "rank, room count, cleared/held result, XP/yield/material",
+    "inputs_withheld": "pressure, target, inhabitant level/hp, trait draws"
+   },
+   {
+    "domain": "warrant_bounty_amounts",
+    "was_ai_computing": "yes: no warrant record type; bounty/fine amounts invented (fine band tabled here)",
+    "engine_owns_now_via": "Batch C #10 records + Aegis Accord fixture; bounty-by-class spec here",
+    "evidence": "test/fixtures/aegis_accord.json capture_doctrine; reason_ops fine_band; contract bounty kind",
+    "formula_table_status": "spec-only amounts; record/lifecycle deferred to Batch C",
+    "ai_receives_result_band_only": "warrant stage, custody class, bounty amount due/paid",
+    "inputs_withheld": "evaluation subscores, injury-dock arithmetic"
+   },
+   {
+    "domain": "prison_classification_scores",
+    "was_ai_computing": "n/a yet: five-score evaluation exists only in Aegis fixture; AI must never score",
+    "engine_owns_now_via": "engine (future): Aegis classification bands; spec cross-referenced here",
+    "evidence": "test/fixtures/aegis_accord.json classification/mandate.evaluation_scores",
+    "formula_table_status": "spec-only; scoring wiring with 1.12 SOCIAL/1.13 INTEL + Batch C warrants",
+    "ai_receives_result_band_only": "custody class + housing/restraint/review-days result",
+    "inputs_withheld": "five subscores and total (secrecy: class only)"
+   }
+  ]
+ }
+}

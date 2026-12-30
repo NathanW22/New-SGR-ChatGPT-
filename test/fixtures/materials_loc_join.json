@@ -2,7 +2,7 @@
  "meta": {
   "table": "SGR Materials to LOC join fixture",
   "status": "fixture",
-  "game": "Star Gate Runner 1.12.1",
+  "game": "Star Gate Runner 1.13.0",
   "generator": "tools/gear_import.py",
   "generator_version": 1,
   "input": {

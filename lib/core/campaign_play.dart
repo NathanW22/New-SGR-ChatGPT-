@@ -64,8 +64,13 @@ String campaignMenu(FolderCampaign folder, String action) {
         ..._strings(r['inventory']['assets'])
       ]);
     case '/intel':
-      return lines(
-          [..._strings(r['intelligence']['observed']), ...worldReports(r)]);
+      return lines([
+        ..._strings(r['intelligence']['observed']),
+        ...worldReports(r),
+        if (r['intelligence']['evidence_custody'] is String)
+          r['intelligence']['evidence_custody'],
+        ...caseLines(r['intelligence'])
+      ]);
     case '/missions':
       return lines([
         for (final m in r['missions']['records'] ?? [])

@@ -86,6 +86,34 @@ List<Brief> gearChecks(Map scene, List<String> gear) {
   return checks;
 }
 
+/// Only discovered evidence crosses the narrator boundary. Never expose the job or seed.
+List<String> caseLines(Map intelligence) {
+  final books = intelligence['investigations'];
+  if (books is! Map) return [];
+  final lines = <String>[];
+  for (final book in books.values.whereType<Map>()) {
+    final v = book['public'];
+    if (v is! Map || !sceneVisible(v)) continue;
+    lines.add("${v['title']} · ${v['location']} · ${v['stage']}");
+    final evidence = v['evidence'];
+    if (evidence is Map) {
+      for (final clue in evidence.values.whereType<Map>()) {
+        if (sceneVisible(clue)) {
+          lines.add(
+              "${clue['form']} · ${clue['source']} · ${clue['reliability']} · held by ${clue['holder']} · ${clue['claim']}");
+        }
+      }
+    }
+    for (final item in v['disputes'] ?? []) {
+      if (item is Map && item['resolved_by'] == null) {
+        lines.add(
+            "Disputed · ${item['issue']} · ${item['sources'].join(' / ')}");
+      }
+    }
+  }
+  return lines;
+}
+
 Brief decisionBrief(Map snapshot) {
   final r = snapshot['records'] as Map;
   final scene = r['context_pack'] as Map, clock = r['clock_state'] as Map;
@@ -144,6 +172,8 @@ Brief decisionBrief(Map snapshot) {
     'resolveFirst': blocks,
     'missionNotes': missions,
     'openPromises': obligations,
+    if (intelligence['investigations'] is Map)
+      'caseNotes': caseLines(intelligence),
     'observations': _texts(intelligence['observed']),
     'openQuestions': _texts(intelligence['unresolved']),
     if (intelligence['evidence_custody'] is String)
@@ -197,6 +227,7 @@ String briefText(Brief view) {
     for (final check in view['gearChecks'])
       "Choice ${check['choice']} · ${check['requires']} ${check['inventory']} in inventory",
     if (view['custody'] != null) "Custody · ${view['custody']}",
+    for (final s in view['caseNotes'] ?? []) 'Case · $s',
     for (final s in view['observations']) 'Observed · $s',
     for (final s in view['openQuestions']) 'Unresolved · $s',
   ];

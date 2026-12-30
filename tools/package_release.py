@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from update_game import VERSION, MANIFEST, digest, release, require
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_FILES = {"ROADMAP.md","PULL_REQUEST_TEMPLATE.md","analysis_options.yaml","AGENTS.md","README.md","UPDATE-GAME.md","pubspec.yaml","pubspec.lock",
+ROOT_FILES = {"flags/inbox/README.md","ROADMAP.md","PULL_REQUEST_TEMPLATE.md","analysis_options.yaml","AGENTS.md","README.md","UPDATE-GAME.md","pubspec.yaml","pubspec.lock",
               ".metadata",".gitignore","SGR-Gate-Dispatch.html"}
 DIRS = {"skills",".agents","android","windows","tools","test","lib","assets","examples","docs",".github"}
 

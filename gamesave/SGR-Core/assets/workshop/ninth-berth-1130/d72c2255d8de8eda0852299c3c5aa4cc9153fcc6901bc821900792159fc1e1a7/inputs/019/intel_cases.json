@@ -1,0 +1,105 @@
+{
+  "cases": {
+    "debt": {
+      "entry": "the transfer of debt",
+      "hook": "A collector has posted a debt notice on a shelter. The embossed signature belongs to a trustee who never learned to write.",
+      "record": "debt instrument",
+      "subject": "collections officer",
+      "title": "A price on the wrong door",
+      "trace": "stamp press counter",
+      "witness": "shelter steward",
+      "zone": "any"
+    },
+    "freight": {
+      "entry": "the second release",
+      "hook": "Two different crews have signed for the same consignment. Inside the crate, loose bolts rattle against a false floor.",
+      "record": "dispatch ribbon",
+      "subject": "release agent",
+      "title": "The second seal",
+      "trace": "loader counter",
+      "witness": "freight porter",
+      "zone": "any"
+    },
+    "intake": {
+      "entry": "the second intake",
+      "hook": "On Kaelor one bunk receives two meals. The second tray comes back empty even on days the cell is sealed.",
+      "record": "intake register",
+      "subject": "transport officer",
+      "title": "A cell with two shadows",
+      "trace": "meal hatch counter",
+      "witness": "galley orderly",
+      "zone": "Kaelor"
+    },
+    "lease": {
+      "entry": "the reserve lease",
+      "hook": "At Coronet the reserve berth has an owner before the auction bell. A tug waits outside the fuel boom with its last engine running.",
+      "record": "sealed tender",
+      "subject": "lease officer",
+      "title": "The hour before bidding",
+      "trace": "auction clock",
+      "witness": "Coronet bid clerk",
+      "zone": "Corellia"
+    },
+    "payroll": {
+      "entry": "the wage withdrawal",
+      "hook": "Half a shift of missing workers collected pay today. The coins are still warm in a sealed counting tray.",
+      "record": "payroll strip",
+      "subject": "shift paymaster",
+      "title": "A dead shift draws pay",
+      "trace": "cash drawer journal",
+      "witness": "pay clerk",
+      "zone": "any"
+    },
+    "pylon": {
+      "entry": "the winning lap",
+      "hook": "The Nine Pylons race marshal has paid out two winners. Both pilots produce the same image of the finish line.",
+      "record": "finish strip",
+      "subject": "payout steward",
+      "title": "A lap before dawn",
+      "trace": "pylon timing drum",
+      "witness": "track marshal",
+      "zone": "Corellia"
+    },
+    "relay": {
+      "entry": "the cancellation",
+      "hook": "An emergency call ends in seven seconds of dead air. The response crew insists the caller withdrew the request.",
+      "record": "signal spool",
+      "subject": "relay supervisor",
+      "title": "Seven seconds of silence",
+      "trace": "repeater buffer",
+      "witness": "relay operator",
+      "zone": "any"
+    },
+    "relief": {
+      "entry": "the final admission",
+      "hook": "A clinic keeps billing for a ward that went dark last month. Tonight a delivery of fresh blankets turns up at its locked doors.",
+      "record": "ward register",
+      "subject": "billing agent",
+      "title": "The empty ward",
+      "trace": "bed pressure sensor",
+      "witness": "night orderly",
+      "zone": "any"
+    },
+    "warrant": {
+      "entry": "the custody authorization",
+      "hook": "An unmarked escort presents a custody order. The seal looks right, but the paper smells of fresh solvent.",
+      "record": "custody slate",
+      "subject": "escort captain",
+      "title": "The borrowed badge",
+      "trace": "seal reader",
+      "witness": "intake clerk",
+      "zone": "any"
+    }
+  },
+  "officers": {
+    "closed": "AEGI012",
+    "cornered": "assigned hunter",
+    "evaluated": "AEGI011",
+    "referred": "AEGI019",
+    "remanded": "AEGI020",
+    "taken": "assigned hunter",
+    "tracked": "assigned hunter",
+    "warranted": "AEGI012"
+  },
+  "recipe": "investigation-bank-1130"
+}

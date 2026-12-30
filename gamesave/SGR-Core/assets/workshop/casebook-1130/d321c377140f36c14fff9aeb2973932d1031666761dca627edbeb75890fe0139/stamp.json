@@ -1,0 +1,93 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/casebook.html",
+      "sha256": "2ca8eb5835de0340bc26f4e7aa39b375c8b2f3a4ed06f5fc9c1412697f008546",
+      "size": 6474
+    },
+    {
+      "path": "inputs/001/decision.py",
+      "sha256": "b6a1b45b66c2d26cad7b4fa3151743c4457e142394c89c973986030c68a0062b",
+      "size": 6410
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "24361a4bc30b5d1570f4e330a86a99e17947dca598616906b07bf70988c7f831",
+      "size": 11187
+    },
+    {
+      "path": "inputs/003/social.py",
+      "sha256": "2a9724cd9311f5cb444bc706565058e03a48abf1c8168e445288741339eeeb6e",
+      "size": 19394
+    },
+    {
+      "path": "inputs/004/social_life.py",
+      "sha256": "22a0f9cdb37462104e9e67c2138787aec80dd3bf11c7fc39453dbad25e6fc6df",
+      "size": 10284
+    },
+    {
+      "path": "inputs/005/world_sim.py",
+      "sha256": "3a81f8f47527f4d7513c0bc621bae1dec58d32011b827d81de331eb4e55cff26",
+      "size": 9868
+    },
+    {
+      "path": "inputs/006/corellia.py",
+      "sha256": "67b6dbf570968f1132aae70cd482a82c582ec64f3b7e862da1f16355b9a22d96",
+      "size": 5172
+    },
+    {
+      "path": "inputs/007/intel.py",
+      "sha256": "5cd527f9b2f7d0b3f4a3956655b1eccfee6baab63e914b92fbdf0785cf08e459",
+      "size": 16286
+    },
+    {
+      "path": "inputs/008/intel_cases.json",
+      "sha256": "4f0134ecacbfe26417f44f1e0a42cb4847c62fccf8a724243bef2eed6cae9e3d",
+      "size": 3843
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Casebook.html",
+    "sha256": "da74cdb4fb00bbce180c86e71f29daa0e5b9e75b55dee7704db447a5b4d2b1f2",
+    "size": 72193
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/casebook.py",
+    "sha256": "ddad21f2e9006a7dcf6c56e69f1361197b548b22db81162d0824b0f0045ad765",
+    "size": 2535
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 -B tools/casebook.py to build the public exercise. For a private projection pass --save DIRECTORY --html FILE.",
+    "name": "casebook-1130",
+    "provenance": "source",
+    "roles": {
+      "mechanics": "Replay original and recording routes on the same case."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/casebook.html",
+        "tools/decision.py",
+        "tools/campaign_save.py",
+        "tools/social.py",
+        "tools/social_life.py",
+        "tools/world_sim.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json"
+      ],
+      "release": "1.13.0",
+      "source": "tools/casebook.py",
+      "target": "docs/SGR-Casebook.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Read the pinned evidence definitions and stage owners.",
+        "role": "data",
+        "skill": "investigation-bank-1130@e42c64a89ad081c8eed625c74a1cfe793fc76d2ecf71725494f9976c9e399a6f"
+      }
+    ]
+  }
+}
