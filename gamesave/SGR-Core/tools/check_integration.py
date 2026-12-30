@@ -28,6 +28,9 @@ def continuity(previous, current):
 def inspect_tree(base=None):
     from roadmap import check
     check()
+    from capabilities import verify as verify_engine
+    assessment=verify_engine(json.loads(prior(base,MANIFEST)) if base else None)
+    print('Engine review',len(assessment['systems']),'areas,',len(assessment['reviewed']),'changed inputs')
     verify(audit(VAULT))
     manifest = read(ROOT/MANIFEST)
     require(manifest['version'] == VERSION, 'Stale release manifest')
@@ -55,7 +58,7 @@ def inspect_tree(base=None):
                 'Saved UI changed during a maintenance merge')
         earlier = json.loads(prior(base,MANIFEST))
         for name, digest in earlier['files'].items():
-            if name.startswith('assets/workshop/'):
+            if name.startswith(('assets/workshop/','docs/engine/')):
                 require(expected.get(name)==digest,'Archived recipe lost or rewritten')
     print('SGR',VERSION,'verified packaged source, archived assets and campaign projections')
 

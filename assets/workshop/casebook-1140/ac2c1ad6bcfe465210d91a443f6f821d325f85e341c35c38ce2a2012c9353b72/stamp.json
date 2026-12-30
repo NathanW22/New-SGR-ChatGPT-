@@ -1,0 +1,117 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/casebook.html",
+      "sha256": "e6542faa5e3b5b51d4a4e5529f49867ea980230596c72d1d5121036a2457ba70",
+      "size": 6474
+    },
+    {
+      "path": "inputs/001/decision.py",
+      "sha256": "0d9b7a0598ad6450e564d80da55f71fcf7544c5ea317268aa05589b517017260",
+      "size": 7268
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "5c431c8339605c68a99d06ad57b64e1d56e0e9dcb22e634b89d876570c092887",
+      "size": 12187
+    },
+    {
+      "path": "inputs/003/social.py",
+      "sha256": "46d82ac1e188317f728204865cf5efecce74aa9269fb9e5c385fc92c4e5443c1",
+      "size": 20533
+    },
+    {
+      "path": "inputs/004/social_life.py",
+      "sha256": "78abf16dbaeb277779c30b53fe47e56ccdf42fcc0f407119e6610eba9763ad31",
+      "size": 10485
+    },
+    {
+      "path": "inputs/005/consequences.py",
+      "sha256": "c85d2eeeaac625cecad7425a7c77cbfdf70bc73632193f19e436abd6181a8554",
+      "size": 11733
+    },
+    {
+      "path": "inputs/006/regions.py",
+      "sha256": "c41af1e498fa111f4aac8837400eaf7840d10009441b1b9e7b57ee97a932a0a4",
+      "size": 12813
+    },
+    {
+      "path": "inputs/007/journeys.py",
+      "sha256": "8ce7f82460ac106a60231de92c6971eb092033127626bab3e66fb9962689eb3b",
+      "size": 7332
+    },
+    {
+      "path": "inputs/008/spotlight.py",
+      "sha256": "0d595ee0704ba874e868dd301b56b973584392001f5ff414474226da670b40e8",
+      "size": 4334
+    },
+    {
+      "path": "inputs/009/world_sim.py",
+      "sha256": "132a7b4ebb944b537f7a8518bd32c6a2e6497da6a0271fc9c5ef0d7a826e1b6a",
+      "size": 11361
+    },
+    {
+      "path": "inputs/010/corellia.py",
+      "sha256": "63b206288ff5331e15ad68b67c3f125a05f36b203666c8fd10a897ca9a3c7737",
+      "size": 5172
+    },
+    {
+      "path": "inputs/011/intel.py",
+      "sha256": "5cd527f9b2f7d0b3f4a3956655b1eccfee6baab63e914b92fbdf0785cf08e459",
+      "size": 16286
+    },
+    {
+      "path": "inputs/012/intel_cases.json",
+      "sha256": "4f0134ecacbfe26417f44f1e0a42cb4847c62fccf8a724243bef2eed6cae9e3d",
+      "size": 3843
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Casebook.html",
+    "sha256": "cee33a06d8ca51e4edcff1a07305c6e81fcfa63ccc0c5866c9e3ff9aade788fc",
+    "size": 72193
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/casebook.py",
+    "sha256": "ddad21f2e9006a7dcf6c56e69f1361197b548b22db81162d0824b0f0045ad765",
+    "size": 2535
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 -B tools/casebook.py to build the public exercise. For a private projection pass --save DIRECTORY --html FILE.",
+    "name": "casebook-1140",
+    "provenance": "source",
+    "roles": {
+      "mechanics": "Replay original and recording routes on the same case."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/casebook.html",
+        "tools/decision.py",
+        "tools/campaign_save.py",
+        "tools/social.py",
+        "tools/social_life.py",
+        "tools/consequences.py",
+        "tools/regions.py",
+        "tools/journeys.py",
+        "tools/spotlight.py",
+        "tools/world_sim.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json"
+      ],
+      "release": "1.14.0",
+      "source": "tools/casebook.py",
+      "target": "docs/SGR-Casebook.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Read the pinned evidence definitions and stage owners.",
+        "role": "data",
+        "skill": "investigation-bank-1140@fad065b4bfc0fe4413e508a6a80b880321f540b302eaabdc1583aa718e06e28b"
+      }
+    ]
+  }
+}

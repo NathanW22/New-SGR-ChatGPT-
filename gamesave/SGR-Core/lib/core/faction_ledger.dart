@@ -65,6 +65,8 @@ List<Map<String, dynamic>> publicFactions(Map r) {
 }
 
 String factionLines(Map r) => [
+      for (final n in r['factions']?['local_supply'] ?? [])
+        "\n${n['lane']} · ${n['stage']} · ${n['message']} ${n['markup']}% local surcharge",
       for (final f in publicFactions(r))
         "\n${f['name']} · ${f['standing']} standing · ${f['influence']} IP"
     ].join();

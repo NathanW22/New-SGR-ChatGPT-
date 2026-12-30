@@ -178,6 +178,10 @@ def inspect(snapshot, who=None):
         if who is not None and who!=key:
             continue
         view = perspective(state,key)
+        from journeys import outlook
+        journey=outlook(r,key)
+        if journey:
+            view['journey']=journey
         view['shift'] = shift(npc,now) if active(npc) else {}
         view['plans'] = sorted([dict(id=k,**e) for k,e in state['events'].items()
             if e['kind']=='plan' and e['actor']==key and 'plan:'+k not in state['events']],key=lambda e:e['due'])

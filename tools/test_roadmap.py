@@ -22,10 +22,10 @@ class PlanningTests(unittest.TestCase):
     def test_ready_and_pending(self):
         from roadmap import report
         work=check()
-        self.assertEqual([w['id'] for w in report(work,ready=True)['work']],['SGR-REGIONS'])
-        work['SGR-REGIONS']['state']='blocked'
+        self.assertEqual([w['id'] for w in report(work,ready=True)['work']],['SGR-GENERATORS'])
+        work['SGR-GENERATORS']['state']='blocked'
         self.assertEqual(report(work,ready=True)['work'],[])
-        work['SGR-REGIONS']['state']='shipped'
+        work['SGR-GENERATORS']['state']='planned'
         self.assertEqual([w['id'] for w in report(work,ready=True)['work']],['SGR-GENERATORS'])
         with self.assertRaises(ValueError):
             report(work,task='SGR-MISSING')

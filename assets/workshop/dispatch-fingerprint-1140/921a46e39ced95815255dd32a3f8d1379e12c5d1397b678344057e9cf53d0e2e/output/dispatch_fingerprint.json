@@ -1,0 +1,25 @@
+{
+  "note": "After rebuilding Dispatch with tools/preview/build.py, run python3 tools/refresh_dispatch.py and register the release.",
+  "dispatch": "SGR-Gate-Dispatch.html",
+  "dispatch_sha256": "f0da734fcd574872a28c98807dddf197706e849e2c736e57462e5b66c86f519b",
+  "sources": [
+    "lib/core/civic.dart",
+    "lib/core/contact_web.dart",
+    "lib/core/corellia.dart",
+    "lib/core/factions.dart",
+    "lib/core/front.dart",
+    "lib/core/gate.dart",
+    "lib/core/gear_tables.dart",
+    "lib/core/inhabitants.dart",
+    "lib/core/life.dart",
+    "lib/core/network.dart",
+    "lib/core/npc_catalog.dart",
+    "lib/core/npc_compiler.dart",
+    "lib/core/portrait.dart",
+    "lib/core/routes.dart",
+    "lib/core/sites.dart",
+    "tools/preview/page.html",
+    "tools/preview/web.dart"
+  ],
+  "closure_fingerprint": "41c65383cedfcb049aa6157a1568d36b5f9744dbd2f92221f83bb1466e0a1a08"
+}

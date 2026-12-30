@@ -9,6 +9,8 @@
 - Remaining work another contributor can safely take on
 - [ ] Refreshed the roadmap and checked for overlapping branches.
 
+- [ ] Updated the [engine review](docs/engine-review.md) against the base manifest, including limits, host coverage, player visibility and tests.
+
 ## SGR compatibility
 
 Describe the addition, the existing behavior it touches and how conflicts were resolved.

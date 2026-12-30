@@ -21,6 +21,8 @@ def bump(previous, kind):
 def build(out):
     from roadmap import check
     check()
+    from capabilities import verify as check_engine
+    check_engine()
     from asset_skills import audit,sha
     index=audit(ROOT/'assets/workshop')
     from skill_index import verify
