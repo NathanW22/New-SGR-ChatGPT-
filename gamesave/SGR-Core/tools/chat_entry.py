@@ -59,17 +59,34 @@ def main():
         require(data['checkpoint']==result['checkpoint'],'Campaign changed during resume')
         data['brief']=result['player']
         data['layout']=layout(SAVE/'ui')['layout']
+    elif cmd=='choices':
+        from decision import plan
+        require(args in ([],['--host']), 'Use choices [--host]')
+        data=plan(snap,host=bool(args))
+    elif cmd=='choose':
+        from decision import choose
+        require(len(args) in (1,2) and args[0].isdigit(), 'Use choose NUMBER or choose 7 "your action"')
+        data=choose(snap,int(args[0]),args[1] if len(args)==2 else None)
     elif cmd=='ship':
         data=inspect(snap['records'])
     elif cmd=='pack':
         require(len(args)==1,'Use pack NEW_FILE.zip')
         data=package(SAVE,Path(args[0]))
     elif cmd in ('preview','commit'):
-        require(len(args)==1,'Supply a proposal file')
-        result=commit(SAVE,read(Path(args[0])),preview=cmd=='preview')
+        from campaign_save import digest
+        require(args,'Supply a proposal file')
+        proposal=read(Path(args[0]))
+        managed='decision' in proposal
+        if managed and cmd=='commit':
+            require(len(args)==2 and args[1]==digest(proposal),'Preview this exact decision before commit')
+        else:
+            require(len(args)==1,'Supply one proposal file')
+        result=commit(SAVE,proposal,preview=cmd=='preview')
         data={'revision':result['revision'],'checkpoint':result['sha256'],
               'clock':result['records']['clock_state'],'ship':inspect(result['records'])['ship'],
               'event':result['records']['history']['events'][-1]}
+        if managed:
+            data.update(preview_id=digest(proposal),credits=result['records']['character']['credits'])
     elif cmd in ('generate','story_forge','relay','contacts','campaign_check','contact_web','contact_network'):
         if cmd in ('contacts','relay','story_forge'):
             args=['--save',str(SAVE),*args]
@@ -85,7 +102,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, brief, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, resume, brief, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

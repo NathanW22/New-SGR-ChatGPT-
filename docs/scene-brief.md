@@ -22,4 +22,4 @@ The text view is for the player. The default JSON view pairs that text with stru
 
 ## Ownership
 
-The projection in lib/core/scene_brief.dart reads the verified folder snapshot. The portable dispatcher and linked Play use the same implementation. The existing campaign writer, world simulation and social ledger remain responsible for outcomes. The next milestone ranks pressures and validates choices before they are offered. This release leaves the saved list untouched.
+The projection in lib/core/scene_brief.dart reads the verified folder snapshot. The portable dispatcher and linked Play use the same implementation. The existing campaign writer, world simulation and social ledger remain responsible for outcomes. Since 1.11.0 the [action director](action-director.md) ranks opportunities and checks candidates before display. Visible gear checks match the projected slots. The raw list stays on disk.

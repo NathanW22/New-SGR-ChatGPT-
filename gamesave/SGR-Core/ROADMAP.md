@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.10.0** · **Next milestone 1.11.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.11.0** · **Next milestone 1.12.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -8,7 +8,7 @@ Read this file from the latest main branch before planning a change. A downloade
 
 [Parallel development guide](docs/parallel-development.md) · [PR summaries](https://github.com/NathanW22/New-SGR-ChatGPT-/actions) · [Live plan](https://github.com/NathanW22/New-SGR-ChatGPT-/blob/main/ROADMAP.md)
 
-Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped dependencies. Check the PR queue for an owner. Use `--task SGR-PRESSURE --json` to inspect shared code. Each PR gets an advisory impact summary in its Actions run. This also works locally with a PR snapshot. A downloaded ZIP stores the plan as of its release.
+Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped dependencies. Check the PR queue for an owner. Use `--task SGR-SOCIAL --json` to inspect shared code. Each PR gets an advisory impact summary in its Actions run. This also works locally with a PR snapshot. A downloaded ZIP stores the plan as of its release.
 
 ## The path to 2.0
 
@@ -21,7 +21,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | 1.9.0 | Ship and crew, expanded roster, gear and story bank, complete cross-chat releases |
 | 1.9.1 | Gate variety, location and faction guidance, automatic PR impact reports |
 | **1.10.0** | **[Integrated scene context and campaign awareness](docs/scene-brief.md)** · one read-only brief for the current decision |
-| 1.11.0 | Intelligent suggestions and universal action resolution · equipment, time, risk and a seventh free action |
+| **1.11.0** | **[Intelligent suggestions and action resolution](docs/action-director.md)** · equipment, time, risk and a seventh free action |
 | 1.12.0 | NPC autonomy, relationships and social networks · personal motives, schedules and witnessed consequences |
 | 1.13.0 | Intelligence, investigations and mission generation · evidence custody, reliability and competing leads |
 | 1.14.0 | Living factions, economy and regional simulation · local supply, contracts and operations |
@@ -49,9 +49,9 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-WORLD | 1.9.1 | shipped | SGR-BANK | Site lore, narrator cards and Gate variety | lib/core/gate.dart, lib/core/inhabitants.dart, lib/core/narrative_context.dart, lib/core/generation.dart, assets/seed.json, tools/cross_reference.py |
 | SGR-PLAN | 1.9.1 | shipped | - | Coordinate active and downstream work | ROADMAP.md, tools/roadmap.py, tools/test_roadmap.py, docs/parallel-development.md, .github/workflows/check.yml |
 | SGR-CONTEXT | 1.10.0 | shipped | SGR-SAVE, SGR-BANK, SGR-WORLD | Assemble a read-only scene brief | lib/core/scene_brief.dart, lib/core/campaign_play.dart, tools/brief.dart, tools/chat_entry.py, tools/story_forge.dart, test/scene_brief_test.dart |
-| SGR-PRESSURE | 1.11.0 | planned | SGR-CONTEXT, SGR-FLIGHT | Rank current opportunities and deadlines | lib/core/scene_brief.dart, tools/factions.py, tools/world_sim.py, tools/social.py, tools/flight.py, lib/core/story_forge.dart |
-| SGR-CHOICES | 1.11.0 | planned | SGR-PRESSURE | Offer six viable actions and a write-in | lib/core/story_forge.dart, lib/core/story_bank.dart, lib/core/campaign_play.dart, tools/campaign_handoff.py |
-| SGR-RESOLVE | 1.11.0 | planned | SGR-CHOICES | Settle a confirmed outcome exactly once | tools/campaign_save.py, tools/progression.py, tools/flight.py, tools/factions.py, lib/core/campaign_folder.dart |
+| SGR-PRESSURE | 1.11.0 | shipped | SGR-CONTEXT, SGR-FLIGHT | Rank current opportunities and deadlines | lib/core/scene_brief.dart, tools/factions.py, tools/world_sim.py, tools/social.py, tools/flight.py, lib/core/story_forge.dart, lib/core/action_director.dart, tools/decision.dart |
+| SGR-CHOICES | 1.11.0 | shipped | SGR-PRESSURE | Offer six viable actions and a write-in | lib/core/story_forge.dart, lib/core/story_bank.dart, lib/core/campaign_play.dart, tools/campaign_handoff.py, lib/core/action_director.dart, tools/decision.py, test/action_director_test.dart |
+| SGR-RESOLVE | 1.11.0 | shipped | SGR-CHOICES | Settle a confirmed outcome exactly once | tools/campaign_save.py, tools/progression.py, tools/flight.py, tools/factions.py, lib/core/campaign_folder.dart, tools/decision.py, tools/chat_entry.py, tools/test_decision.py, docs/action-director.md |
 | SGR-SOCIAL | 1.12.0 | planned | SGR-RESOLVE | Independent actors, relationships and witnessed memory | tools/social.py, tools/world_sim.py, lib/core/social.dart, lib/core/contact_web.dart, lib/core/relay.dart |
 | SGR-INTEL | 1.13.0 | planned | SGR-SOCIAL | Investigations, evidence and missions | lib/core/story_forge.dart, tools/social.py, lib/core/contact_book.dart, tools/campaign_save.py |
 | SGR-REGIONS | 1.14.0 | planned | SGR-INTEL | Regional supply, faction operations and pricing | lib/core/faction_ledger.dart, tools/factions.py, tools/world_sim.py, tools/faction_gear.py |

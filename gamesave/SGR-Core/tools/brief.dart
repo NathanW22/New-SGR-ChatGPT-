@@ -1,3 +1,4 @@
+import '../lib/core/action_director.dart';
 import 'dart:convert';
 import 'dart:io';
 import '../lib/core/campaign_folder.dart';
@@ -12,16 +13,16 @@ void main(List<String> args) {
   final root = Directory(args.first);
   final snap = FolderCampaign(root).load();
   if (args.contains('--text')) {
-    stdout.writeln(briefText(decisionBrief(snap)));
+    stdout.writeln(briefText(presentedBrief(snap)));
     return;
   }
   stdout.writeln(
       const JsonEncoder.withIndent('  ').convert(args.contains('--host')
-          ? localBrief(snap)
+          ? presentedBrief(snap, host: true)
           : {
               'checkpoint': snap['sha256'],
               'revision': snap['revision'],
-              'player': decisionBrief(snap),
-              'text': briefText(decisionBrief(snap))
+              'player': presentedBrief(snap),
+              'text': briefText(presentedBrief(snap))
             }));
 }

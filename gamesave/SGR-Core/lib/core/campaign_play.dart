@@ -1,3 +1,4 @@
+import 'action_director.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'campaign_folder.dart';
@@ -48,7 +49,7 @@ String campaignMenu(FolderCampaign folder, String action) {
       items.isEmpty ? 'No confirmed entries.' : items.join('\n');
   switch (cmd) {
     case '/brief':
-      return briefText(decisionBrief(s));
+      return briefText(presentedBrief(s));
     case '/menu':
       return lines(
           [for (final name in names) '/${name.toString().toLowerCase()}']);
@@ -138,15 +139,11 @@ JsonMap savedScene(JsonMap snapshot) {
       if (entry is Map && visibleEvent(entry)) entry['event'],
     scene['loc']
   ].whereType<String>().firstWhere((t) => t.trim().isNotEmpty);
-  final seen = <String>{};
   return {
     'prose': prose,
     'objective': scene['objective'] ?? scene['chapter'] ?? scene['loc'],
     'locationId': scene['loc'],
-    'choices': _strings(scene['choices'])
-        .where((c) => c.trim().isNotEmpty && seen.add(c.trim().toLowerCase()))
-        .take(6)
-        .toList()
+    'choices': actionPlan(snapshot)['choices']
   };
 }
 
@@ -157,7 +154,8 @@ JsonMap narratorContext(JsonMap snapshot, String action) {
   final events = history.whereType<Map>().where(visibleEvent).toList();
   return {
     'scene': savedScene(snapshot),
-    'decisionBrief': decisionBrief(snapshot),
+    'decisionBrief': presentedBrief(snapshot),
+    'priorities': actionPlan(snapshot)['priorities'],
     'clock': _pick(r['clock_state'], ['day', 'turn', 'local_time', 'o66']),
     'character': _pick(r['character'], [
       'name',
@@ -241,6 +239,14 @@ Future<JsonMap> continueCampaign(FolderCampaign folder, Narrator narrator,
       r['gate_run']['active'] == true) {
     throw StateError(
         'Resolve the outstanding state in the campaign host. No turn spent.');
+  }
+  final selected = actionPlan(current, writeIn: action)['writeIn'];
+  if (selected == null ||
+      selected['resolver'] != 'story' ||
+      selected['credits'] != 0 ||
+      selected['minutes'] != 0) {
+    throw StateError(
+        'Review this action with the campaign host. No turn spent.');
   }
   final raw =
       await narrator.generate(folderPolicy, narratorContext(current, action));

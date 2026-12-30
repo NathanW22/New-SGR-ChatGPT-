@@ -2,7 +2,7 @@
 /// No calendar, generator calls, writes or player decisions belong here.
 typedef Brief = Map<String, dynamic>;
 
-bool _visible(Map value) =>
+bool sceneVisible(Map value) =>
     value['known'] != false &&
     value['private'] != true &&
     value['hidden'] != true &&
@@ -12,7 +12,7 @@ List<String> _texts(dynamic entries) => entries is List
     ? entries.whereType<String>().where((s) => s.trim().isNotEmpty).toList()
     : [];
 
-int? _minute(dynamic day, dynamic time) {
+int? sceneMinute(dynamic day, dynamic time) {
   if (day is! int ||
       day < 1 ||
       time is! String ||
@@ -22,17 +22,17 @@ int? _minute(dynamic day, dynamic time) {
       int.parse(time.substring(3));
 }
 
-int? _meeting(String label) {
+int? sceneMeeting(String label) {
   final match =
       RegExp(r'^Day\s+([1-9]\d*)\s+(\d\d:\d\d)$', caseSensitive: false)
           .firstMatch(label.trim());
-  return match == null ? null : _minute(int.tryParse(match[1]!), match[2]);
+  return match == null ? null : sceneMinute(int.tryParse(match[1]!), match[2]);
 }
 
 String? _item(dynamic value) {
   if (value is String) return value;
   if (value is! Map ||
-      !_visible(value) ||
+      !sceneVisible(value) ||
       value['available'] == false ||
       value['consumed'] == true ||
       value['broken'] == true ||
@@ -54,7 +54,7 @@ const _trackers = {
 };
 
 /// Flag only recognized requirements. Unchecked actions never imply authorization.
-List<Brief> _gearChecks(Map scene, List<String> gear) {
+List<Brief> gearChecks(Map scene, List<String> gear) {
   final names = gear.map((s) => s.toLowerCase().trim()).toSet();
   final checks = <Brief>[];
   final seen = <String>{};
@@ -89,12 +89,12 @@ List<Brief> _gearChecks(Map scene, List<String> gear) {
 Brief decisionBrief(Map snapshot) {
   final r = snapshot['records'] as Map;
   final scene = r['context_pack'] as Map, clock = r['clock_state'] as Map;
-  final now = _minute(clock['day'], clock['local_time']);
+  final now = sceneMinute(clock['day'], clock['local_time']);
   final missions = <Brief>[], obligations = <Brief>[];
   for (final m in (r['missions']?['records'] ?? const [])) {
-    if (m is! Map || !_visible(m) || m['status'] != 'active') continue;
+    if (m is! Map || !sceneVisible(m) || m['status'] != 'active') continue;
     final meeting = m['meeting'];
-    final when = meeting is String ? _meeting(meeting) : null;
+    final when = meeting is String ? sceneMeeting(meeting) : null;
     final estimate = m['departure_window_seconds_estimate'];
     final row = <String, dynamic>{
       for (final k in ['title', 'objective', 'location', 'meeting'])
@@ -110,7 +110,7 @@ Brief decisionBrief(Map snapshot) {
   if (promises is Map) {
     for (final p in promises.values) {
       if (p is! Map ||
-          !_visible(p) ||
+          !sceneVisible(p) ||
           p['status'] != 'OPEN' ||
           pc == null ||
           (p['by'] != pc && p['to'] != pc)) continue;
@@ -124,10 +124,7 @@ Brief decisionBrief(Map snapshot) {
     }
   }
   final intelligence = r['intelligence'] ?? const {};
-  final items = <String>[
-    for (final v in r['inventory']?['items'] ?? const [])
-      if (_item(v) case final String name) name
-  ];
+  final items = availableItems(r);
   final pending = scene['pending_action'];
   final blocks = <String>[
     if (r['character']['alive'] == false) 'character inactive',
@@ -151,7 +148,7 @@ Brief decisionBrief(Map snapshot) {
     'openQuestions': _texts(intelligence['unresolved']),
     if (intelligence['evidence_custody'] is String)
       'custody': intelligence['evidence_custody'],
-    'gearChecks': _gearChecks(scene, items),
+    'gearChecks': gearChecks(scene, items),
   };
 }
 
@@ -214,3 +211,8 @@ String _relative(dynamic delta) {
       minutes >= 60 ? '${minutes ~/ 60}h ${minutes % 60}m' : '${minutes}m';
   return delta > 0 ? ' · in $span' : ' · $span past the stated time';
 }
+
+List<String> availableItems(Map r) => <String>[
+      for (final v in r['inventory']?['items'] ?? const [])
+        if (_item(v) case final String name) name
+    ];

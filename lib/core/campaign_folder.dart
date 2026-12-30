@@ -218,6 +218,10 @@ class FolderCampaign {
         'objective': objective,
         'choices': choices
       };
+      if (contactId == null) {
+        context.remove('action_rules');
+        context.remove('action_requirements');
+      }
       final history = records['history'] as JsonMap;
       final event = {
         'action_id': id,

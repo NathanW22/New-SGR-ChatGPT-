@@ -312,6 +312,8 @@ def prepare(snapshot,proposal):
     clock['turn']+=1
     scene['turn']=clock['turn']
     receipt=apply(r,action,proposal['flight'])
+    scene.pop('action_rules',None)
+    scene.pop('action_requirements',None)
     scene.update(copy.deepcopy(narration),prose_turn=clock['turn'])
     if scene.get('pending_action')==PENDING:
         problem=r['flight']['ship']['pending']['incident']

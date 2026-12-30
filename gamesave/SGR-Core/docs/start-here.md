@@ -1,4 +1,4 @@
-# Star Gate Runner 1.10.0
+# Star Gate Runner 1.11.0
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
 
@@ -17,7 +17,7 @@ python3 -B SGR.py resume
 
 Read `gamesave/SGR-Core/AGENTS.md` and `gamesave/SGR-Core/docs/campaign-persistence.md`. The current `gamesave/campaign_state.json` and committed `gamesave/ui/ui_state.json` govern play. CONTENTS.json and RESUME.json describe the exported instant. Verify these once on fresh extraction. After valid changes use resume against the living save. Stop on missing or contradictory state. Never silently start a new game or advance time to catch up. If file execution is unavailable, the resume card supports inspection only. Explain the limitation before taking an action.
 
-Show the saved scene at the current decision in the approved layout. Preserve its header, stats, known images, collapsible menus and six distinct suggestions in order. Offer **7. Write your own action**. Keep secrets and unobserved relationships out of public views. Open Contacts and Loadout from exports for this checkpoint. Their buttons draft requests. Review and resolve only the player's confirmed choices through the live folder. Menu inspection and /editui do not spend turns.
+Show the saved scene at the current decision in the approved layout. Preserve its header, stats, known images, collapsible menus and six projected suggestions in order. Offer **7. Write your own action**. Keep secrets and unobserved relationships out of public views. Open Contacts and Loadout from exports for this checkpoint. Their buttons draft requests. Review and resolve only the player's confirmed choices through the live folder. Menu inspection and /editui do not spend turns.
 
 ## Scene awareness
 
@@ -25,11 +25,11 @@ Resume includes a read-only decision brief. On /brief run `python3 -B SGR.py bri
 
 ## Play and transfer
 
-Use `python3 -B SGR.py ship` to inspect the freighter. See the installed docs/flight.md. For play follow the installed proposal protocol. Use one unique action ID and the current revision. Run the following with the same reviewed proposal, committing only once for an authorized action.
+Use `python3 -B SGR.py ship` to inspect the freighter. See the installed docs/flight.md. For play follow the installed proposal protocol. Read gamesave/SGR-Core/docs/action-director.md. Run `python3 -B SGR.py choices` and `python3 -B SGR.py choose 5` for a numbered selection or `python3 -B SGR.py choose 7 "your action"` for a write-in. Use the player’s actual selection. Add the reviewed outcome to the decision and include its preview ID after the proposal filename on commit. For older record proposals omit PREVIEW_ID. Use one unique action ID and the current revision. Run the following with the same reviewed proposal, committing only once for an authorized action.
 
 ```
 python3 -B SGR.py preview action.json
-python3 -B SGR.py commit action.json
+python3 -B SGR.py commit action.json PREVIEW_ID
 python3 -B SGR.py resume
 python3 -B SGR.py campaign_check
 ```
@@ -37,7 +37,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.10.0-turn-006.zip
+python3 -B SGR.py pack SGR-1.11.0-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.

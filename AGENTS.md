@@ -1,3 +1,7 @@
+## Choosing an action · 1.11.0
+
+Read docs/action-director.md. Present the projected suggestions from resume in order, plus option 7 for a write-in. Keep raw candidates, private reasons and actor IDs off player screens. Verify intent and owner before resolution. Use choose, preview and the same decision plus preview ID for commit. Follow the specialized procedures for relays and pending actions. Reload and validate after every commit.
+
 ## Scene awareness
 
 Read docs/scene-brief.md. Before resolving a decision inspect the current brief. On /brief show the text view without advancing the clock. Do not send host-only context to providers. Independently check the exact action, equipment and authoritative deadlines before committing.

@@ -1,9 +1,9 @@
+import '../lib/core/action_director.dart';
 import 'dart:convert';
 import 'dart:io';
 import '../lib/core/story_forge.dart';
 import '../lib/core/campaign_folder.dart';
 import '../lib/core/social.dart';
-import '../lib/core/scene_brief.dart';
 
 Future<void> main(List<String> args) async {
   try {
@@ -17,7 +17,8 @@ Future<void> main(List<String> args) async {
     final input = jsonDecode(await stdin.transform(utf8.decoder).join());
     final result = forge(input, snapshot: snap);
     if (snap != null && args.contains('--host')) {
-      result['private']['sceneBrief'] = localBrief(snap);
+      result['private']['actionPlan'] = actionPlan(snap, host: true);
+      result['private']['sceneBrief'] = presentedBrief(snap, host: true);
     }
     final actor = args.indexOf('--actor');
     if (actor >= 0) {
