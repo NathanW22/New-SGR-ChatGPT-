@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.11.0** · **Next milestone 1.12.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.12.0** · **Next milestone 1.13.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -8,7 +8,7 @@ Read this file from the latest main branch before planning a change. A downloade
 
 [Parallel development guide](docs/parallel-development.md) · [PR summaries](https://github.com/NathanW22/New-SGR-ChatGPT-/actions) · [Live plan](https://github.com/NathanW22/New-SGR-ChatGPT-/blob/main/ROADMAP.md)
 
-Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped dependencies. Check the PR queue for an owner. Use `--task SGR-SOCIAL --json` to inspect shared code. Each PR gets an advisory impact summary in its Actions run. This also works locally with a PR snapshot. A downloaded ZIP stores the plan as of its release.
+Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped dependencies. Check the PR queue for an owner. Use `--task SGR-INTEL --json` to inspect shared code. Each PR gets an advisory impact summary in its Actions run. This also works locally with a PR snapshot. A downloaded ZIP stores the plan as of its release.
 
 ## The path to 2.0
 
@@ -22,7 +22,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | 1.9.1 | Gate variety, location and faction guidance, automatic PR impact reports |
 | **1.10.0** | **[Integrated scene context and campaign awareness](docs/scene-brief.md)** · one read-only brief for the current decision |
 | **1.11.0** | **[Intelligent suggestions and action resolution](docs/action-director.md)** · equipment, time, risk and a seventh free action |
-| 1.12.0 | NPC autonomy, relationships and social networks · personal motives, schedules and witnessed consequences |
+| **1.12.0** | **[NPC autonomy, relationships and social networks](docs/actor-decisions.md)** · personal motives, schedules and witnessed consequences |
 | 1.13.0 | Intelligence, investigations and mission generation · evidence custody, reliability and competing leads |
 | 1.14.0 | Living factions, economy and regional simulation · local supply, contracts and operations |
 | 1.15.0 | Expanded procedural generators · compatible locks, stable IDs, source recipes and contextual inventory |
@@ -50,17 +50,17 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-PLAN | 1.9.1 | shipped | - | Coordinate active and downstream work | ROADMAP.md, tools/roadmap.py, tools/test_roadmap.py, docs/parallel-development.md, .github/workflows/check.yml |
 | SGR-CONTEXT | 1.10.0 | shipped | SGR-SAVE, SGR-BANK, SGR-WORLD | Assemble a read-only scene brief | lib/core/scene_brief.dart, lib/core/campaign_play.dart, tools/brief.dart, tools/chat_entry.py, tools/story_forge.dart, test/scene_brief_test.dart |
 | SGR-PRESSURE | 1.11.0 | shipped | SGR-CONTEXT, SGR-FLIGHT | Rank current opportunities and deadlines | lib/core/scene_brief.dart, tools/factions.py, tools/world_sim.py, tools/social.py, tools/flight.py, lib/core/story_forge.dart, lib/core/action_director.dart, tools/decision.dart |
-| SGR-CHOICES | 1.11.0 | shipped | SGR-PRESSURE | Offer six viable actions and a write-in | lib/core/story_forge.dart, lib/core/story_bank.dart, lib/core/campaign_play.dart, tools/campaign_handoff.py, lib/core/action_director.dart, tools/decision.py, test/action_director_test.dart |
+| SGR-CHOICES | 1.11.0 | shipped | SGR-PRESSURE | Offer six viable actions and a write-in | lib/core/story_forge.dart, lib/core/story_bank.dart, lib/core/campaign_play.dart, tools/campaign_handoff.py, lib/core/action_director.dart, tools/decision.py, test/action_director_test.dart, test/pressure_fixtures_test.dart, test/fixtures/pressure_cases.json |
 | SGR-RESOLVE | 1.11.0 | shipped | SGR-CHOICES | Settle a confirmed outcome exactly once | tools/campaign_save.py, tools/progression.py, tools/flight.py, tools/factions.py, lib/core/campaign_folder.dart, tools/decision.py, tools/chat_entry.py, tools/test_decision.py, docs/action-director.md |
-| SGR-SOCIAL | 1.12.0 | planned | SGR-RESOLVE | Independent actors, relationships and witnessed memory | tools/social.py, tools/world_sim.py, lib/core/social.dart, lib/core/contact_web.dart, lib/core/relay.dart |
+| SGR-SOCIAL | 1.12.0 | shipped | SGR-RESOLVE | Independent actors, relationships and witnessed memory | tools/social.py, tools/world_sim.py, lib/core/social.dart, lib/core/contact_web.dart, lib/core/relay.dart, lib/core/contact_book.dart, tools/social_life.py, tools/chat_entry.py, tools/seamless_contacts.py, tools/test_social_life.py, docs/actor-decisions.md |
 | SGR-INTEL | 1.13.0 | planned | SGR-SOCIAL | Investigations, evidence and missions | lib/core/story_forge.dart, tools/social.py, lib/core/contact_book.dart, tools/campaign_save.py |
 | SGR-REGIONS | 1.14.0 | planned | SGR-INTEL | Regional supply, faction operations and pricing | lib/core/faction_ledger.dart, tools/factions.py, tools/world_sim.py, tools/faction_gear.py |
-| SGR-GENERATORS | 1.15.0 | planned | SGR-REGIONS | Extend the generator catalog | lib/core/generation.dart, lib/core/npc_compiler.dart, lib/core/story_bank.dart, tools/asset_skills.py |
+| SGR-GENERATORS | 1.15.0 | planned | SGR-REGIONS | Extend the generator catalog | lib/core/generation.dart, lib/core/npc_compiler.dart, lib/core/story_bank.dart, tools/asset_skills.py, tools/gear_import.py, tools/test_gear_import.py, test/fixtures/README.md |
 | SGR-PORTRAITS | 1.16.0 | planned | SGR-GENERATORS | Appearance, equipment and existing UI | tools/appearance.py, lib/core/portrait.dart, tools/seamless_contacts.py, tools/ui_edit.py, tools/loadout.py |
 | SGR-PARITY | 1.17.0 | planned | SGR-RESOLVE, SGR-PORTRAITS | Native gameplay and cross-host transfer | lib/play.dart, lib/core/campaign_play.dart, tools/portable.py, tools/chat_entry.py, tools/backfill.py, tools/test_handoff.py, test/campaign_folder_test.dart |
 | SGR-REBUILD | 1.18.0 | planned | SGR-PARITY | Simulation, migration and compatibility trials | tools/soak.dart, tools/update_game.py, tools/backfill.py, tools/test_update.py, tools/check_integration.py |
 | SGR-GALAXY | 2.0.0 | planned | SGR-REBUILD | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |
-| SGR-ATLAS | later | proposed | SGR-BANK | Review remaining species and location gaps | assets/seed.json, tools/cross_reference.py, lib/core/sites.dart |
+| SGR-ATLAS | 1.12.0 | shipped | SGR-BANK | Validate species and distinguish regions from named locations | assets/seed.json, tools/cross_reference.py, lib/core/sites.dart, tools/test_cross_reference.py, docs/data-authoring.md |
 
 ## What counts as done
 
@@ -80,7 +80,7 @@ The IDs below are stable across versions. This table drives the read-only planni
 - **SGR-REBUILD** — Run long, seeded campaigns across host changes and interruptions. Test restoration, repeated updates and rollback. Report any drift in relationships, equipment, appearance, decisions or time.
 - **SGR-GALAXY** — Follow one investigation across a journey, a faction deadline and a later reunion. Verify independent world changes, witnesses, costs and six contextual choices plus a write-in. Repeat in a fresh chat and the native client from the same complete game archive.
 - **SGR-PARITY** — Run a fixed campaign through a decision, interruption, export and fresh import. Compare clock, resources, actors, known facts, pending choices and UI. Exercise both hosts and report unsupported differences. Require two consecutive migration passes without drift.
-- **SGR-ATLAS** — Close a specific validator waiver with reviewed records and a regression test. Keep deliberately ambiguous identities distinct.
+- **SGR-ATLAS** — Close a specific validator waiver with reviewed records and a regression test. Keep deliberately ambiguous identities distinct. Three generic place labels now have reviewed records. Corellia and the three unstated ARC species remain open for a future canon decision.
 - **SGR-PORTRAITS** — Reuse the stored art when unchanged. A genuine appearance event must create a traceable revision without changing gameplay facts. Verify equipped items, injuries and recovery across character and contact views. Preserve the approved layout while enriching Intel, Galaxy, Missions, Ship and History.
 
 ## Working alongside another contributor

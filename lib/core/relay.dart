@@ -47,6 +47,11 @@ JsonMap attemptRelay(FolderCampaign folder, JsonMap request,
   }
   final c = book['contacts'][i];
   if (c['blocked'] != null) throw StateError(c['blocked']);
+  final recipient = c['contact_id'] as String;
+  if (statedLimits(current['records'], recipient, shared: false)
+      .contains('CONTACT')) {
+    throw StateError('Channel unavailable');
+  }
   final name = c['name'], route = c['channel'];
   if (!commit)
     return {

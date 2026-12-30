@@ -19,6 +19,42 @@ void validateSocial(Map s, int turn) {
       'Invalid social ledger');
   final actors = s['actors'] as Map, events = s['events'] as Map;
   for (final e in events.values) {
+    if (e['kind'] == 'interaction') {
+      final source = events[e['because']];
+      _require(
+          source != null &&
+              ['observe', 'resolve'].contains(source['kind']) &&
+              source['turn'] == e['turn'] &&
+              source['action'] == e['action'] &&
+              e['actor'] != e['other'] &&
+              actors.containsKey(e['actor']) &&
+              actors.containsKey(e['other']) &&
+              source['witnesses'].contains(e['actor']) &&
+              source['witnesses'].contains(e['other']) &&
+              e['effects'] is Map &&
+              e['sequence'] is int &&
+              e['shared'] is bool &&
+              (e['shared'] == false ||
+                  source['shared'] == true ||
+                  source['kind'] == 'resolve'),
+          'Invalid interaction');
+    }
+    if (e['kind'] == 'plan') {
+      _require(
+          actors.containsKey(e['actor']) &&
+              e['due'] is int &&
+              events[e['because']]?['witnesses']?.contains(e['actor']) == true,
+          'Invalid NPC plan');
+    }
+    if (e['kind'] == 'decision') {
+      final origin = events[e['plan']];
+      _require(
+          origin?['kind'] == 'plan' &&
+              origin['actor'] == e['actor'] &&
+              origin['due'] == e['minute'],
+          'Invalid NPC decision');
+    }
+
     _require(e['turn'] is int && e['turn'] >= 0 && e['turn'] <= turn,
         'Invalid social event');
   }
@@ -153,11 +189,71 @@ SocialMap nativeSocial(Map r, String action, int turn, RelayOutcome? relay) {
 String _title(String s) => s[0] + s.substring(1).toLowerCase();
 String _two(int n) => n.toString().padLeft(2, '0');
 
+List<Map> reactions(Map r, String who, {bool shared = true}) {
+  final pc = r['character']['id'];
+  final rows = (r['social']?['events'] as Map? ?? {})
+      .values
+      .whereType<Map>()
+      .where((e) =>
+          e['kind'] == 'interaction' &&
+          e['actor'] == who &&
+          (!shared || e['shared'] == true && e['other'] == pc))
+      .toList();
+  rows.sort((a, b) {
+    final turns = (a['turn'] as int).compareTo(b['turn']);
+    return turns != 0 ? turns : (a['sequence'] as int).compareTo(b['sequence']);
+  });
+  return rows;
+}
+
+Set<String> statedLimits(Map r, String who, {bool shared = true}) {
+  final limits = <String>{};
+  for (final e in reactions(r, who, shared: shared)) {
+    if (e['other'] != r['character']['id']) continue;
+    if (e['response'] == 'SET_LIMIT') limits.add(e['scope']);
+    if (e['response'] == 'LIFT_LIMIT') limits.remove(e['scope']);
+  }
+  return limits;
+}
+
+bool contactActive(Map n) => _active(n) && n['available'] != false;
+
+int displayedScore(Map r, String who, String key, int base) {
+  var value = base;
+  for (final e in reactions(r, who)) {
+    final delta = e['effects'][key];
+    if (delta is int) value = (value + delta).clamp(0, 100);
+  }
+  return value;
+}
+
 /// A contact is already identified and visible before these rows are requested.
 Iterable<(String, String, String, String)> socialRows(Map r, String who) sync* {
   final s = r['social'];
   if (s == null) return;
   final pc = r['character']['id'];
+  for (final e in reactions(r, who)) {
+    final fields = (e['effects'] as Map)
+        .entries
+        .map((v) => "${_title(v.key)} ${v.value > 0 ? '+' : ''}${v.value}")
+        .join(', ');
+    yield (
+      'history',
+      _title(e['response'].replaceAll('_', ' ')),
+      fields.isEmpty
+          ? (e['scope'] as String).split('_').map(_title).join(' ')
+          : fields,
+      "Turn ${e['turn']}"
+    );
+  }
+  for (final scope in statedLimits(r, who).toList()..sort()) {
+    yield (
+      'operations',
+      'Stated boundary',
+      scope.split('_').map(_title).join(' '),
+      'Direct interaction'
+    );
+  }
   final promises = s['promises'] as Map;
   for (final key in promises.keys.toList()..sort()) {
     final p = promises[key];
@@ -223,6 +319,21 @@ SocialMap actorBrief(Map r, String who) {
   final events = s['events'];
   return {
     'goal': a['goal'],
+    if (r['world_sim']?['activities']?[who] != null)
+      'activity': r['world_sim']['activities'][who],
+    'responses': reactions(r, who, shared: false).reversed.take(8).toList(),
+    'limits': statedLimits(r, who, shared: false).toList()..sort(),
+    'plans': [
+      for (final entry in (events as Map).entries)
+        if (entry.value['kind'] == 'plan' &&
+            entry.value['actor'] == who &&
+            !events.containsKey('plan:${entry.key}'))
+          entry.value
+    ],
+    'decisions': [
+      for (final e in events.values)
+        if (e['kind'] == 'decision' && e['actor'] == who) e
+    ],
     if (a['goal'] == 'PURSUE_OBJECTIVE') 'objective': a['objective'],
     'reliability': a['reliability'],
     'memories': [
@@ -276,6 +387,12 @@ String conversationDirection(Map r, String who) {
     if (obligations.isNotEmpty)
       "Bring up the nearest commitment if relevant — ${obligations.first['terms']} (turn ${obligations.first['due_turn']}).",
     goal,
+    if (brief['activity'] != null)
+      "Respect the current shift · ${brief['activity']}.",
+    if ((brief['limits'] as List? ?? []).isNotEmpty)
+      "Honor stated limits · ${brief['limits'].join(', ')}.",
+    if ((brief['responses'] as List? ?? []).isNotEmpty)
+      'Let the latest relevant interaction influence the response. Keep each relationship directional.',
     if (score < 0) 'Ask for evidence before accepting the player’s word.',
     if (score > 0) 'Acknowledge prior follow-through if relevant.',
     if (memory.isNotEmpty && memory.first['basis'] == 'reported')

@@ -9,6 +9,8 @@ from pathlib import Path
 from campaign_save import load, require
 from portrait_brief import KEYS
 from social import contact_rows
+from social_life import limits, scores
+from world_sim import active
 from ui_edit import run
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,10 +120,14 @@ def project(save, with_art=True):
         if identified and type(months) is int and months >= 0:
             card['duration'] = ('New contact' if not months else
                                 f'Known for {months} month' + ('s' if months != 1 else ''))
-        for key in ('trust', 'respect', 'loyalty', 'attraction'):
+        pc = r['character']['id']
+        values = {}
+        for key in ('trust', 'respect', 'loyalty', 'attraction','rivalry'):
             v = (c.get('metrics') or {}).get(key, n.get(key) if tile == 0 else None)
             if type(v) is int and 0 <= v <= 100:
-                card['scores'][key.title()] = v
+                values[key] = v
+        if identified:
+            card['scores'] = {k.title():v for k,v in scores(r.get('social',{}),who,pc,values,True).items()}
         for key, label in [('affiliation', 'Affiliation'), ('relationship', 'Connection'),
                            ('location', 'Last known location'), ('last_seen', 'Last seen'),
                            ('status', 'Status'), ('equipment', 'Observed equipment'),
@@ -228,7 +234,8 @@ def project(save, with_art=True):
         if channel and visible(relay):
             card['channel'] = channel
         reason = ('No known comm channel' if not channel else
-                  'Channel unavailable' if not visible(relay) or relay.get('available') is False else
+                  'Contact paused' if identified and 'CONTACT' in limits(r.get('social',{}),who,pc,True) else
+                  'Channel unavailable' if not active(n) or n.get('available') is False or not visible(relay) or relay.get('available') is False else
                   'No communicator in inventory' if not gear else
                   'Resolve the pending scene first' if not can_act else None)
         if reason:

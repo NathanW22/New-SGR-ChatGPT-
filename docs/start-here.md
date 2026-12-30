@@ -1,4 +1,4 @@
-# Star Gate Runner 1.11.0
+# Star Gate Runner 1.12.0
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
 
@@ -23,6 +23,10 @@ Show the saved scene at the current decision in the approved layout. Preserve it
 
 Resume includes a read-only decision brief. On /brief run `python3 -B SGR.py brief --text`. Read gamesave/SGR-Core/docs/scene-brief.md before resolving actions. Keep host-only data private. Treat the original departure window as an estimate. Verify unconfirmed equipment before use. Never change saved suggestions merely by loading.
 
+## NPC decisions
+
+Read gamesave/SGR-Core/docs/actor-decisions.md. Privately review `python3 -B SGR.py actors --host` with an optional NPC ID before using someone's schedule or contacts. Keep internal actor IDs and all private plans off player screens. Only the campaign clock advances a recorded plan. Treat delivery and witnessed reactions as separate events.
+
 ## Play and transfer
 
 Use `python3 -B SGR.py ship` to inspect the freighter. See the installed docs/flight.md. For play follow the installed proposal protocol. Read gamesave/SGR-Core/docs/action-director.md. Run `python3 -B SGR.py choices` and `python3 -B SGR.py choose 5` for a numbered selection or `python3 -B SGR.py choose 7 "your action"` for a write-in. Use the player’s actual selection. Add the reviewed outcome to the decision and include its preview ID after the proposal filename on commit. For older record proposals omit PREVIEW_ID. Use one unique action ID and the current revision. Run the following with the same reviewed proposal, committing only once for an authorized action.
@@ -37,7 +41,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.11.0-turn-006.zip
+python3 -B SGR.py pack SGR-1.12.0-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.

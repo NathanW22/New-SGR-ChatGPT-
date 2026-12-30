@@ -1,0 +1,5066 @@
+{
+ "meta": {
+  "table": "SGR Gate Loot Pools",
+  "game": "Star Gate Runner 1.12.0",
+  "generator": "tools/gear_import.py",
+  "generator_version": 1,
+  "input": {
+   "path": "test/fixtures/sheet_export.json",
+   "revision": "clean8-v7-2026-09-30",
+   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "sheets": {
+    "SGR_Weapons": 215,
+    "SGR_Armor": 78,
+    "SGR_Accessories": 52,
+    "SGR_Consumables": 51,
+    "SGR_Materials": 21,
+    "SGR_Abilities": 5,
+    "SGR_Sith_Artifacts": 5,
+    "SGR_Mods": 95,
+    "SGR_Crafting": 399
+   }
+  },
+  "policy": "E-C gates/enemies: many generic items, broad pools. B-S: progressively fewer generics, more specialized. Named/legendary items excluded from all pools (unique loot, hand-placed).",
+  "ranks": [
+   "E",
+   "D",
+   "C",
+   "B",
+   "A",
+   "S",
+   "EX"
+  ],
+  "roles": [
+   "Anchor",
+   "Hunter",
+   "Control",
+   "Elite",
+   "Guardian"
+  ],
+  "tier_bands": {
+   "E": [
+    "E"
+   ],
+   "D": [
+    "E",
+    "D"
+   ],
+   "C": [
+    "E",
+    "D",
+    "C"
+   ],
+   "B": [
+    "C",
+    "B"
+   ],
+   "A": [
+    "B",
+    "A"
+   ],
+   "S": [
+    "B",
+    "A",
+    "S"
+   ],
+   "EX": [
+    "B",
+    "A",
+    "S"
+   ]
+  },
+  "weight_rule": "tier distance (same 10, -1 tier 5, -2 tiers 2) x rarity (E-C: common3/uncommon2/rare1; B-EX: common1/uncommon2/rare3)",
+  "draw": "weighted random by 'weight' within pools[rank][role]; every name resolves in gear_registry.json",
+  "entries": 1226
+ },
+ "pools": {
+  "E": {
+   "Anchor": [
+    {
+     "name": "Armored Dust Boots",
+     "weight": 30
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 30
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 30
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 30
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 30
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 30
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 30
+    },
+    {
+     "name": "Reinforced Work Gloves",
+     "weight": 30
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 30
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 30
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 30
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 30
+    },
+    {
+     "name": "Tusken War Club",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 30
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 30
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "Hutt Enforcer Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Imperial Surplus Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 30
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 30
+    },
+    {
+     "name": "Rebel Scavenged Blaster",
+     "weight": 30
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 30
+    },
+    {
+     "name": "Rusty Slug Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Scrap Blaster Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 30
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 30
+    }
+   ],
+   "Control": [
+    {
+     "name": "Braided Shockwhip",
+     "weight": 30
+    },
+    {
+     "name": "Cargo Pants",
+     "weight": 30
+    },
+    {
+     "name": "Dust Goggles",
+     "weight": 30
+    },
+    {
+     "name": "Fingerless Gloves",
+     "weight": 30
+    },
+    {
+     "name": "Hooded Poncho",
+     "weight": 30
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 30
+    },
+    {
+     "name": "Jedi Pathfinder Cloak",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Gun Belt",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Hunting Bow",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 30
+    },
+    {
+     "name": "Rebel Field Poncho",
+     "weight": 30
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 30
+    },
+    {
+     "name": "Spacer Jacket",
+     "weight": 30
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 30
+    },
+    {
+     "name": "Stun Club",
+     "weight": 30
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Thermal Scarf",
+     "weight": 30
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Training Knife",
+     "weight": 30
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 30
+    },
+    {
+     "name": "Utility Belt",
+     "weight": 30
+    },
+    {
+     "name": "Work Tunic",
+     "weight": 30
+    },
+    {
+     "name": "Grapple Launcher",
+     "weight": 20
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Cartel Knuckle Dusters",
+     "weight": 30
+    },
+    {
+     "name": "Fire Axe",
+     "weight": 30
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 30
+    },
+    {
+     "name": "Jury-Rigged Launcher",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 30
+    },
+    {
+     "name": "Pipe Club",
+     "weight": 30
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 30
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 30
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 30
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 30
+    },
+    {
+     "name": "Stun Club",
+     "weight": 30
+    },
+    {
+     "name": "Training Knife",
+     "weight": 30
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Knucklers",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Kama",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Tonfa",
+     "weight": 20
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 10
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 10
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Insulated Coveralls",
+     "weight": 30
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 30
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 30
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 30
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 30
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 30
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 30
+    },
+    {
+     "name": "Training Knife",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 20
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 10
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 10
+    }
+   ]
+  },
+  "D": {
+   "Anchor": [
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 30
+    },
+    {
+     "name": "Clone Trooper Helmet Phase I",
+     "weight": 30
+    },
+    {
+     "name": "Clone Trooper Helmet Phase II",
+     "weight": 30
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 30
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 30
+    },
+    {
+     "name": "Energy Shield Generator",
+     "weight": 30
+    },
+    {
+     "name": "Imperial Officer Cap",
+     "weight": 30
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 30
+    },
+    {
+     "name": "Rebel Trooper Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 30
+    },
+    {
+     "name": "Short Vibro-Spear",
+     "weight": 30
+    },
+    {
+     "name": "Stealth Cloak",
+     "weight": 30
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 30
+    },
+    {
+     "name": "Stormtrooper Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Robe",
+     "weight": 30
+    },
+    {
+     "name": "Armored Dust Boots",
+     "weight": 15
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 15
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 15
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 15
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 15
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 15
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 15
+    },
+    {
+     "name": "Reinforced Work Gloves",
+     "weight": 15
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 15
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 15
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 15
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 15
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 15
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 15
+    },
+    {
+     "name": "Tusken War Club",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 15
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 15
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "Clone Trooper Helmet Phase I",
+     "weight": 30
+    },
+    {
+     "name": "Clone Trooper Helmet Phase II",
+     "weight": 30
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 30
+    },
+    {
+     "name": "Holdout (Sleeve)",
+     "weight": 30
+    },
+    {
+     "name": "Imperial Officer Cap",
+     "weight": 30
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Q2 Holdout Blaster",
+     "weight": 30
+    },
+    {
+     "name": "Rebel Trooper Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 30
+    },
+    {
+     "name": "Stormtrooper Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 30
+    },
+    {
+     "name": "Hutt Enforcer Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Imperial Surplus Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 15
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 15
+    },
+    {
+     "name": "Rebel Scavenged Blaster",
+     "weight": 15
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 15
+    },
+    {
+     "name": "Rusty Slug Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Scrap Blaster Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 15
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 15
+    }
+   ],
+   "Control": [
+    {
+     "name": "Electro-Prod",
+     "weight": 30
+    },
+    {
+     "name": "Jawa Robe",
+     "weight": 30
+    },
+    {
+     "name": "Moisture Farmer Poncho",
+     "weight": 30
+    },
+    {
+     "name": "Pilot Jumpsuit",
+     "weight": 30
+    },
+    {
+     "name": "Braided Shockwhip",
+     "weight": 15
+    },
+    {
+     "name": "Cargo Pants",
+     "weight": 15
+    },
+    {
+     "name": "Dust Goggles",
+     "weight": 15
+    },
+    {
+     "name": "Fingerless Gloves",
+     "weight": 15
+    },
+    {
+     "name": "Hooded Poncho",
+     "weight": 15
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 15
+    },
+    {
+     "name": "Jedi Pathfinder Cloak",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Gun Belt",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Hunting Bow",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 15
+    },
+    {
+     "name": "Rebel Field Poncho",
+     "weight": 15
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 15
+    },
+    {
+     "name": "Spacer Jacket",
+     "weight": 15
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 15
+    },
+    {
+     "name": "Stun Club",
+     "weight": 15
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Thermal Scarf",
+     "weight": 15
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Training Knife",
+     "weight": 15
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 15
+    },
+    {
+     "name": "Utility Belt",
+     "weight": 15
+    },
+    {
+     "name": "Work Tunic",
+     "weight": 15
+    },
+    {
+     "name": "Grapple Launcher",
+     "weight": 10
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 30
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 30
+    },
+    {
+     "name": "Energy Shield Generator",
+     "weight": 30
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 30
+    },
+    {
+     "name": "Short Vibro-Spear",
+     "weight": 30
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Cleaver",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Machete",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Pick",
+     "weight": 30
+    },
+    {
+     "name": "Cartel Knuckle Dusters",
+     "weight": 15
+    },
+    {
+     "name": "Fire Axe",
+     "weight": 15
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 15
+    },
+    {
+     "name": "Jury-Rigged Launcher",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 15
+    },
+    {
+     "name": "Pipe Club",
+     "weight": 15
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 15
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 15
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 15
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 15
+    },
+    {
+     "name": "Stun Club",
+     "weight": 15
+    },
+    {
+     "name": "Training Knife",
+     "weight": 15
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Knucklers",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Kama",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Tonfa",
+     "weight": 10
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 5
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 5
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 30
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 30
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 30
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 30
+    },
+    {
+     "name": "Stealth Cloak",
+     "weight": 30
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 30
+    },
+    {
+     "name": "Training Lightsaber Hilt",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Machete",
+     "weight": 30
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 15
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 15
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 15
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 15
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 15
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 15
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 15
+    },
+    {
+     "name": "Training Knife",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 10
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 5
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 5
+    }
+   ]
+  },
+  "C": {
+   "Anchor": [
+    {
+     "name": "Vibro-Spear",
+     "weight": 30
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 20
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 20
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 20
+    },
+    {
+     "name": "Bounty Hunter Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 20
+    },
+    {
+     "name": "Durasteel Gauntlets",
+     "weight": 20
+    },
+    {
+     "name": "Durasteel Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Durasteel Leg Plates",
+     "weight": 20
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 20
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 20
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 20
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 20
+    },
+    {
+     "name": "Mandalorian Helmet (Durasteel)",
+     "weight": 20
+    },
+    {
+     "name": "Rebel Fatigues (Endor)",
+     "weight": 20
+    },
+    {
+     "name": "Rebel Flight Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 20
+    },
+    {
+     "name": "Rebel Hoth Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 20
+    },
+    {
+     "name": "Riot Baton",
+     "weight": 20
+    },
+    {
+     "name": "Riot Shield",
+     "weight": 20
+    },
+    {
+     "name": "Scout Trooper Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Shoretrooper Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Snowtrooper Helmet",
+     "weight": 20
+    },
+    {
+     "name": "TIE Pilot Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Bo Staff",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Glaive",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Naginata",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Nunchaku",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Trident",
+     "weight": 20
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 20
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 20
+    },
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 15
+    },
+    {
+     "name": "Clone Trooper Helmet Phase I",
+     "weight": 15
+    },
+    {
+     "name": "Clone Trooper Helmet Phase II",
+     "weight": 15
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 15
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 15
+    },
+    {
+     "name": "Energy Shield Generator",
+     "weight": 15
+    },
+    {
+     "name": "Imperial Officer Cap",
+     "weight": 15
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 15
+    },
+    {
+     "name": "Rebel Trooper Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 15
+    },
+    {
+     "name": "Short Vibro-Spear",
+     "weight": 15
+    },
+    {
+     "name": "Stealth Cloak",
+     "weight": 15
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 15
+    },
+    {
+     "name": "Stormtrooper Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 15
+    },
+    {
+     "name": "Tusken Robe",
+     "weight": 15
+    },
+    {
+     "name": "Armored Dust Boots",
+     "weight": 6
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 6
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 6
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 6
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 6
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 6
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 6
+    },
+    {
+     "name": "Reinforced Work Gloves",
+     "weight": 6
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 6
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 6
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 6
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 6
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 6
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 6
+    },
+    {
+     "name": "Tusken War Club",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 6
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 6
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "Aratech Pistol",
+     "weight": 30
+    },
+    {
+     "name": "BlasTech Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Czerka 320 Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "DC-15S Blaster Carbine",
+     "weight": 30
+    },
+    {
+     "name": "DH-17 Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "DL-18 Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "ELG-3A Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Light Blaster Pistol (Generic)",
+     "weight": 30
+    },
+    {
+     "name": "Merr-Sonn Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Military Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "SE-14C Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "SoroSuub Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Sporting Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Slugthrower Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Tusken Slugthrower Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 20
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 20
+    },
+    {
+     "name": "Bothan Blaster Pistol",
+     "weight": 20
+    },
+    {
+     "name": "Bounty Hunter Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Czerka Adventurer Pistol",
+     "weight": 20
+    },
+    {
+     "name": "DC-17 Hand Blaster",
+     "weight": 20
+    },
+    {
+     "name": "Durasteel Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 20
+    },
+    {
+     "name": "Echani Pistol",
+     "weight": 20
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 20
+    },
+    {
+     "name": "Ion Pistol (Droid Popper)",
+     "weight": 20
+    },
+    {
+     "name": "Jawa Ion Blaster",
+     "weight": 20
+    },
+    {
+     "name": "Jawa Ion Pistol",
+     "weight": 20
+    },
+    {
+     "name": "Mandalorian Helmet (Durasteel)",
+     "weight": 20
+    },
+    {
+     "name": "Rebel Flight Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 20
+    },
+    {
+     "name": "Rebel Hoth Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Relby-K23 Blaster Pistol",
+     "weight": 20
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 20
+    },
+    {
+     "name": "SE-14r Light Repeating Blaster",
+     "weight": 20
+    },
+    {
+     "name": "Scout Trooper Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Shoretrooper Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Sith Blaster Pistol",
+     "weight": 20
+    },
+    {
+     "name": "Snowtrooper Helmet",
+     "weight": 20
+    },
+    {
+     "name": "TIE Pilot Helmet",
+     "weight": 20
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 20
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 20
+    },
+    {
+     "name": "Wrist Blaster",
+     "weight": 20
+    },
+    {
+     "name": "Zabrak Blaster Pistol",
+     "weight": 20
+    },
+    {
+     "name": "Clone Trooper Helmet Phase I",
+     "weight": 15
+    },
+    {
+     "name": "Clone Trooper Helmet Phase II",
+     "weight": 15
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 15
+    },
+    {
+     "name": "Holdout (Sleeve)",
+     "weight": 15
+    },
+    {
+     "name": "Imperial Officer Cap",
+     "weight": 15
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Q2 Holdout Blaster",
+     "weight": 15
+    },
+    {
+     "name": "Rebel Trooper Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 15
+    },
+    {
+     "name": "Stormtrooper Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 15
+    },
+    {
+     "name": "Hutt Enforcer Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Imperial Surplus Rifle",
+     "weight": 6
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 6
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 6
+    },
+    {
+     "name": "Rebel Scavenged Blaster",
+     "weight": 6
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 6
+    },
+    {
+     "name": "Rusty Slug Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Scrap Blaster Rifle",
+     "weight": 6
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 6
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 6
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 6
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 6
+    }
+   ],
+   "Control": [
+    {
+     "name": "Alderaanian Diplomat Robe",
+     "weight": 20
+    },
+    {
+     "name": "Imperial Officer Uniform",
+     "weight": 20
+    },
+    {
+     "name": "Ion Pistol (Droid Popper)",
+     "weight": 20
+    },
+    {
+     "name": "Jawa Ion Blaster",
+     "weight": 20
+    },
+    {
+     "name": "Jawa Ion Pistol",
+     "weight": 20
+    },
+    {
+     "name": "Riot Baton",
+     "weight": 20
+    },
+    {
+     "name": "SE-14r Light Repeating Blaster",
+     "weight": 20
+    },
+    {
+     "name": "Shock Whip",
+     "weight": 20
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 15
+    },
+    {
+     "name": "Jawa Robe",
+     "weight": 15
+    },
+    {
+     "name": "Moisture Farmer Poncho",
+     "weight": 15
+    },
+    {
+     "name": "Pilot Jumpsuit",
+     "weight": 15
+    },
+    {
+     "name": "Braided Shockwhip",
+     "weight": 6
+    },
+    {
+     "name": "Cargo Pants",
+     "weight": 6
+    },
+    {
+     "name": "Dust Goggles",
+     "weight": 6
+    },
+    {
+     "name": "Fingerless Gloves",
+     "weight": 6
+    },
+    {
+     "name": "Hooded Poncho",
+     "weight": 6
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 6
+    },
+    {
+     "name": "Jedi Pathfinder Cloak",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Gun Belt",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Hunting Bow",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 6
+    },
+    {
+     "name": "Rebel Field Poncho",
+     "weight": 6
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 6
+    },
+    {
+     "name": "Spacer Jacket",
+     "weight": 6
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 6
+    },
+    {
+     "name": "Stun Club",
+     "weight": 6
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Thermal Scarf",
+     "weight": 6
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 6
+    },
+    {
+     "name": "Training Knife",
+     "weight": 6
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 6
+    },
+    {
+     "name": "Utility Belt",
+     "weight": 6
+    },
+    {
+     "name": "Work Tunic",
+     "weight": 6
+    },
+    {
+     "name": "Grapple Launcher",
+     "weight": 4
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Vibro-Spear",
+     "weight": 30
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 20
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 20
+    },
+    {
+     "name": "Echani Vibroblade",
+     "weight": 20
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 20
+    },
+    {
+     "name": "Gaffi Stick",
+     "weight": 20
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 20
+    },
+    {
+     "name": "Massassi War Sword",
+     "weight": 20
+    },
+    {
+     "name": "Riot Shield",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Bo Staff",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Cutlass",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Falchion",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Glaive",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Katar",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Naginata",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Rapier",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Sabre",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Scythe",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Trident",
+     "weight": 20
+    },
+    {
+     "name": "Vibroblade",
+     "weight": 20
+    },
+    {
+     "name": "Vibrosword",
+     "weight": 20
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 20
+    },
+    {
+     "name": "Zabrak Vibroblade",
+     "weight": 20
+    },
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 15
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 15
+    },
+    {
+     "name": "Energy Shield Generator",
+     "weight": 15
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 15
+    },
+    {
+     "name": "Short Vibro-Spear",
+     "weight": 15
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Cleaver",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Machete",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Pick",
+     "weight": 15
+    },
+    {
+     "name": "Cartel Knuckle Dusters",
+     "weight": 6
+    },
+    {
+     "name": "Fire Axe",
+     "weight": 6
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 6
+    },
+    {
+     "name": "Jury-Rigged Launcher",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 6
+    },
+    {
+     "name": "Pipe Club",
+     "weight": 6
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 6
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 6
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 6
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 6
+    },
+    {
+     "name": "Stun Club",
+     "weight": 6
+    },
+    {
+     "name": "Training Knife",
+     "weight": 6
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Knucklers",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Kama",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Tonfa",
+     "weight": 4
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 2
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 2
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Armorweave Jacket",
+     "weight": 20
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 20
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 20
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 20
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 20
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 20
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 20
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 20
+    },
+    {
+     "name": "Massassi War Sword",
+     "weight": 20
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 20
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 20
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Cutlass",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Falchion",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Rapier",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Sabre",
+     "weight": 20
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 20
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 20
+    },
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 15
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 15
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 15
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 15
+    },
+    {
+     "name": "Stealth Cloak",
+     "weight": 15
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 15
+    },
+    {
+     "name": "Training Lightsaber Hilt",
+     "weight": 15
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Machete",
+     "weight": 15
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 6
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 6
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 6
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 6
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 6
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 6
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 6
+    },
+    {
+     "name": "Training Knife",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 4
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 2
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 2
+    }
+   ]
+  },
+  "B": {
+   "Anchor": [
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 30
+    },
+    {
+     "name": "Beskar Greaves",
+     "weight": 30
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Beskar Vambraces",
+     "weight": 30
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 30
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 30
+    },
+    {
+     "name": "Death Trooper Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 30
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 30
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 30
+    },
+    {
+     "name": "Force Pike",
+     "weight": 30
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 30
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 30
+    },
+    {
+     "name": "Katarn-Class Commando Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Helm",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 30
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 30
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 30
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 30
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 30
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 20
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 10
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 10
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 10
+    },
+    {
+     "name": "Bounty Hunter Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 10
+    },
+    {
+     "name": "Durasteel Gauntlets",
+     "weight": 10
+    },
+    {
+     "name": "Durasteel Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Durasteel Leg Plates",
+     "weight": 10
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 10
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 10
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 10
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 10
+    },
+    {
+     "name": "Mandalorian Helmet (Durasteel)",
+     "weight": 10
+    },
+    {
+     "name": "Rebel Fatigues (Endor)",
+     "weight": 10
+    },
+    {
+     "name": "Rebel Flight Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 10
+    },
+    {
+     "name": "Rebel Hoth Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 10
+    },
+    {
+     "name": "Riot Baton",
+     "weight": 10
+    },
+    {
+     "name": "Riot Shield",
+     "weight": 10
+    },
+    {
+     "name": "Scout Trooper Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Shoretrooper Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Snowtrooper Helmet",
+     "weight": 10
+    },
+    {
+     "name": "TIE Pilot Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Bo Staff",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Glaive",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Naginata",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Nunchaku",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Trident",
+     "weight": 10
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 10
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Spear",
+     "weight": 5
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "A180 Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "A280-CFE Pistol/Rifle",
+     "weight": 30
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Bryar Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 30
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 30
+    },
+    {
+     "name": "DC-17m ICWS",
+     "weight": 30
+    },
+    {
+     "name": "DL-44 Heavy Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "EE-3 Carbine Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 30
+    },
+    {
+     "name": "K-16 Bryar Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 30
+    },
+    {
+     "name": "Relby-v10 Mortar Gun",
+     "weight": 30
+    },
+    {
+     "name": "Republic Prototype Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 30
+    },
+    {
+     "name": "Scatter Gun",
+     "weight": 30
+    },
+    {
+     "name": "Sith Prototype Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Verpine Shatter Pistol",
+     "weight": 30
+    },
+    {
+     "name": "WESTAR-34 Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "WESTAR-35 Blaster Pistol",
+     "weight": 30
+    },
+    {
+     "name": "WESTAR-M5 Blaster Rifle",
+     "weight": 30
+    },
+    {
+     "name": "A280 Blaster Rifle",
+     "weight": 20
+    },
+    {
+     "name": "A300 Blaster Rifle",
+     "weight": 20
+    },
+    {
+     "name": "Cycler Rifle",
+     "weight": 20
+    },
+    {
+     "name": "DT-12 Heavy Blaster Pistol",
+     "weight": 20
+    },
+    {
+     "name": "DT-29 Heavy Blaster Pistol",
+     "weight": 20
+    },
+    {
+     "name": "E-11D Blaster Rifle",
+     "weight": 20
+    },
+    {
+     "name": "EE-4 Carbine Rifle",
+     "weight": 20
+    },
+    {
+     "name": "Echani Rifle",
+     "weight": 20
+    },
+    {
+     "name": "Mandalorian Heavy Pistol",
+     "weight": 20
+    },
+    {
+     "name": "S-5 Heavy Blaster Pistol",
+     "weight": 20
+    },
+    {
+     "name": "Sith Blaster Rifle",
+     "weight": 20
+    },
+    {
+     "name": "Zabrak Blaster Rifle",
+     "weight": 20
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 10
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 10
+    },
+    {
+     "name": "Bothan Blaster Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Bounty Hunter Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Czerka Adventurer Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Czerka Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "DC-15A Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "DC-17 Hand Blaster",
+     "weight": 10
+    },
+    {
+     "name": "DLT-20A Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Durasteel Helmet",
+     "weight": 10
+    },
+    {
+     "name": "E-1 Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "E-11 Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "E-5 Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 10
+    },
+    {
+     "name": "Echani Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 10
+    },
+    {
+     "name": "Heavy Blaster Pistol (Generic)",
+     "weight": 10
+    },
+    {
+     "name": "Ion Pistol (Droid Popper)",
+     "weight": 10
+    },
+    {
+     "name": "Jawa Ion Blaster",
+     "weight": 10
+    },
+    {
+     "name": "Jawa Ion Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Mandalorian Helmet (Durasteel)",
+     "weight": 10
+    },
+    {
+     "name": "Rebel Flight Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 10
+    },
+    {
+     "name": "Rebel Hoth Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Relby-K23 Blaster Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Republic Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 10
+    },
+    {
+     "name": "SE-14r Light Repeating Blaster",
+     "weight": 10
+    },
+    {
+     "name": "Scout Trooper Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Shoretrooper Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Sith Blaster Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Snowtrooper Helmet",
+     "weight": 10
+    },
+    {
+     "name": "TIE Pilot Helmet",
+     "weight": 10
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 10
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 10
+    },
+    {
+     "name": "Wrist Blaster",
+     "weight": 10
+    },
+    {
+     "name": "Zabrak Blaster Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Aratech Pistol",
+     "weight": 5
+    },
+    {
+     "name": "BlasTech Pistol",
+     "weight": 5
+    },
+    {
+     "name": "Czerka 320 Blaster Pistol",
+     "weight": 5
+    },
+    {
+     "name": "DC-15S Blaster Carbine",
+     "weight": 5
+    },
+    {
+     "name": "DH-17 Blaster Pistol",
+     "weight": 5
+    },
+    {
+     "name": "DL-18 Blaster Pistol",
+     "weight": 5
+    },
+    {
+     "name": "ELG-3A Blaster Pistol",
+     "weight": 5
+    },
+    {
+     "name": "Light Blaster Pistol (Generic)",
+     "weight": 5
+    },
+    {
+     "name": "Merr-Sonn Pistol",
+     "weight": 5
+    },
+    {
+     "name": "Military Blaster Pistol",
+     "weight": 5
+    },
+    {
+     "name": "SE-14C Blaster Pistol",
+     "weight": 5
+    },
+    {
+     "name": "SoroSuub Pistol",
+     "weight": 5
+    },
+    {
+     "name": "Sporting Blaster Pistol",
+     "weight": 5
+    },
+    {
+     "name": "Tusken Slugthrower Pistol",
+     "weight": 5
+    },
+    {
+     "name": "Tusken Slugthrower Rifle",
+     "weight": 5
+    }
+   ],
+   "Control": [
+    {
+     "name": "Crushgaunt",
+     "weight": 30
+    },
+    {
+     "name": "Flamethrower Gauntlet",
+     "weight": 30
+    },
+    {
+     "name": "Geonosian Sonic Blaster",
+     "weight": 30
+    },
+    {
+     "name": "Neuronic Whip",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Energy Bow",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 30
+    },
+    {
+     "name": "Sonic Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 20
+    },
+    {
+     "name": "Alderaanian Diplomat Robe",
+     "weight": 10
+    },
+    {
+     "name": "Imperial Officer Uniform",
+     "weight": 10
+    },
+    {
+     "name": "Ion Pistol (Droid Popper)",
+     "weight": 10
+    },
+    {
+     "name": "Jawa Ion Blaster",
+     "weight": 10
+    },
+    {
+     "name": "Jawa Ion Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Riot Baton",
+     "weight": 10
+    },
+    {
+     "name": "SE-14r Light Repeating Blaster",
+     "weight": 10
+    },
+    {
+     "name": "Shock Whip",
+     "weight": 10
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Cortosis Weave Vibroblade",
+     "weight": 30
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 30
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 30
+    },
+    {
+     "name": "Double-Bladed Vibrosword",
+     "weight": 30
+    },
+    {
+     "name": "Echani Vibrosword",
+     "weight": 30
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 30
+    },
+    {
+     "name": "Force Pike",
+     "weight": 30
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 30
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 30
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Ripper Blade",
+     "weight": 30
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 30
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 30
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 30
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 30
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 30
+    },
+    {
+     "name": "Trandoshan Double Vibroblade",
+     "weight": 30
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 30
+    },
+    {
+     "name": "Whistling Bird Launcher",
+     "weight": 30
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 30
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 20
+    },
+    {
+     "name": "Gamorrean Vibro-Ax",
+     "weight": 20
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Ax",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Bardiche",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Hammer",
+     "weight": 20
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 20
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 10
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 10
+    },
+    {
+     "name": "Echani Vibroblade",
+     "weight": 10
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 10
+    },
+    {
+     "name": "Gaffi Stick",
+     "weight": 10
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 10
+    },
+    {
+     "name": "Massassi War Sword",
+     "weight": 10
+    },
+    {
+     "name": "Riot Shield",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Bo Staff",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Cutlass",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Falchion",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Glaive",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Katar",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Naginata",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Rapier",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Sabre",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Scythe",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Trident",
+     "weight": 10
+    },
+    {
+     "name": "Vibroblade",
+     "weight": 10
+    },
+    {
+     "name": "Vibrosword",
+     "weight": 10
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 10
+    },
+    {
+     "name": "Zabrak Vibroblade",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Spear",
+     "weight": 5
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 30
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 30
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 30
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 30
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 30
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 30
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 30
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 30
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 30
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 30
+    },
+    {
+     "name": "Standard Lightsaber Hilt",
+     "weight": 30
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 30
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 10
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 10
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 10
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 10
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 10
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 10
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 10
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 10
+    },
+    {
+     "name": "Massassi War Sword",
+     "weight": 10
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 10
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 10
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Cutlass",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Falchion",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Rapier",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Sabre",
+     "weight": 10
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 10
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 10
+    }
+   ]
+  },
+  "A": {
+   "Anchor": [
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 15
+    },
+    {
+     "name": "Beskar Greaves",
+     "weight": 15
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Beskar Vambraces",
+     "weight": 15
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 15
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 15
+    },
+    {
+     "name": "Death Trooper Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 15
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 15
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 15
+    },
+    {
+     "name": "Force Pike",
+     "weight": 15
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 15
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 15
+    },
+    {
+     "name": "Katarn-Class Commando Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Helm",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 15
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 15
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 15
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 15
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 15
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 10
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 30
+    },
+    {
+     "name": "DXR-6 Disruptor Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Disruptor Pistol",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Disruptor",
+     "weight": 30
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Verpine Shatter Gun",
+     "weight": 30
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 30
+    },
+    {
+     "name": "A180 Blaster Pistol",
+     "weight": 15
+    },
+    {
+     "name": "A280-CFE Pistol/Rifle",
+     "weight": 15
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Bryar Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 15
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 15
+    },
+    {
+     "name": "DC-17m ICWS",
+     "weight": 15
+    },
+    {
+     "name": "DL-44 Heavy Blaster Pistol",
+     "weight": 15
+    },
+    {
+     "name": "EE-3 Carbine Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 15
+    },
+    {
+     "name": "K-16 Bryar Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 15
+    },
+    {
+     "name": "Relby-v10 Mortar Gun",
+     "weight": 15
+    },
+    {
+     "name": "Republic Prototype Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 15
+    },
+    {
+     "name": "Scatter Gun",
+     "weight": 15
+    },
+    {
+     "name": "Sith Prototype Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Verpine Shatter Pistol",
+     "weight": 15
+    },
+    {
+     "name": "WESTAR-34 Blaster Pistol",
+     "weight": 15
+    },
+    {
+     "name": "WESTAR-35 Blaster Pistol",
+     "weight": 15
+    },
+    {
+     "name": "WESTAR-M5 Blaster Rifle",
+     "weight": 15
+    },
+    {
+     "name": "A280 Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "A300 Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Cycler Rifle",
+     "weight": 10
+    },
+    {
+     "name": "DT-12 Heavy Blaster Pistol",
+     "weight": 10
+    },
+    {
+     "name": "DT-29 Heavy Blaster Pistol",
+     "weight": 10
+    },
+    {
+     "name": "E-11D Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "EE-4 Carbine Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Echani Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Mandalorian Heavy Pistol",
+     "weight": 10
+    },
+    {
+     "name": "S-5 Heavy Blaster Pistol",
+     "weight": 10
+    },
+    {
+     "name": "Sith Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Zabrak Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Czerka Blaster Rifle",
+     "weight": 5
+    },
+    {
+     "name": "DC-15A Blaster Rifle",
+     "weight": 5
+    },
+    {
+     "name": "DLT-20A Blaster Rifle",
+     "weight": 5
+    },
+    {
+     "name": "E-1 Blaster Rifle",
+     "weight": 5
+    },
+    {
+     "name": "E-11 Blaster Rifle",
+     "weight": 5
+    },
+    {
+     "name": "E-5 Blaster Rifle",
+     "weight": 5
+    },
+    {
+     "name": "Heavy Blaster Pistol (Generic)",
+     "weight": 5
+    },
+    {
+     "name": "Republic Blaster Rifle",
+     "weight": 5
+    }
+   ],
+   "Control": [
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 30
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Wookiee Bowcaster",
+     "weight": 30
+    },
+    {
+     "name": "Light Repeating Blaster",
+     "weight": 20
+    },
+    {
+     "name": "T-21 Light Repeating Blaster",
+     "weight": 20
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 15
+    },
+    {
+     "name": "Flamethrower Gauntlet",
+     "weight": 15
+    },
+    {
+     "name": "Geonosian Sonic Blaster",
+     "weight": 15
+    },
+    {
+     "name": "Neuronic Whip",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Energy Bow",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 15
+    },
+    {
+     "name": "Sonic Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 10
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Concussion Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Firkrann Grenade Launcher",
+     "weight": 30
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 30
+    },
+    {
+     "name": "CR-2 Heavy Blaster",
+     "weight": 20
+    },
+    {
+     "name": "DLT-19 Heavy Blaster Rifle",
+     "weight": 20
+    },
+    {
+     "name": "Light Repeating Blaster",
+     "weight": 20
+    },
+    {
+     "name": "RT-97C Heavy Blaster Rifle",
+     "weight": 20
+    },
+    {
+     "name": "T-21 Light Repeating Blaster",
+     "weight": 20
+    },
+    {
+     "name": "Cortosis Weave Vibroblade",
+     "weight": 15
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 15
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 15
+    },
+    {
+     "name": "Double-Bladed Vibrosword",
+     "weight": 15
+    },
+    {
+     "name": "Echani Vibrosword",
+     "weight": 15
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 15
+    },
+    {
+     "name": "Force Pike",
+     "weight": 15
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 15
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 15
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Ripper Blade",
+     "weight": 15
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 15
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 15
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 15
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 15
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 15
+    },
+    {
+     "name": "Trandoshan Double Vibroblade",
+     "weight": 15
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 15
+    },
+    {
+     "name": "Whistling Bird Launcher",
+     "weight": 15
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 15
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 10
+    },
+    {
+     "name": "Gamorrean Vibro-Ax",
+     "weight": 10
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Ax",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Bardiche",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Hammer",
+     "weight": 10
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 10
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Heavy Training Saber",
+     "weight": 30
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 15
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 15
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 15
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 15
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 15
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 15
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 15
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 15
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 15
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 15
+    },
+    {
+     "name": "Standard Lightsaber Hilt",
+     "weight": 15
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 15
+    }
+   ]
+  },
+  "S": {
+   "Anchor": [
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Greaves",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Vambraces",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6
+    },
+    {
+     "name": "Death Trooper Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 6
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 6
+    },
+    {
+     "name": "Force Pike",
+     "weight": 6
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 6
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6
+    },
+    {
+     "name": "Katarn-Class Commando Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Helm",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 6
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 6
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 4
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "DC-15x Sniper Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Long-Range Sniper Rifle",
+     "weight": 30
+    },
+    {
+     "name": "NT-242 Long-Range Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Valken-38x Sniper Rifle",
+     "weight": 30
+    },
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 15
+    },
+    {
+     "name": "DXR-6 Disruptor Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Disruptor Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Disruptor",
+     "weight": 15
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Verpine Shatter Gun",
+     "weight": 15
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 15
+    },
+    {
+     "name": "A180 Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "A280-CFE Pistol/Rifle",
+     "weight": 6
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Bryar Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6
+    },
+    {
+     "name": "DC-17m ICWS",
+     "weight": 6
+    },
+    {
+     "name": "DL-44 Heavy Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "EE-3 Carbine Rifle",
+     "weight": 6
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6
+    },
+    {
+     "name": "K-16 Bryar Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 6
+    },
+    {
+     "name": "Relby-v10 Mortar Gun",
+     "weight": 6
+    },
+    {
+     "name": "Republic Prototype Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Scatter Gun",
+     "weight": 6
+    },
+    {
+     "name": "Sith Prototype Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Verpine Shatter Pistol",
+     "weight": 6
+    },
+    {
+     "name": "WESTAR-34 Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "WESTAR-35 Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "WESTAR-M5 Blaster Rifle",
+     "weight": 6
+    },
+    {
+     "name": "A280 Blaster Rifle",
+     "weight": 4
+    },
+    {
+     "name": "A300 Blaster Rifle",
+     "weight": 4
+    },
+    {
+     "name": "Cycler Rifle",
+     "weight": 4
+    },
+    {
+     "name": "DT-12 Heavy Blaster Pistol",
+     "weight": 4
+    },
+    {
+     "name": "DT-29 Heavy Blaster Pistol",
+     "weight": 4
+    },
+    {
+     "name": "E-11D Blaster Rifle",
+     "weight": 4
+    },
+    {
+     "name": "EE-4 Carbine Rifle",
+     "weight": 4
+    },
+    {
+     "name": "Echani Rifle",
+     "weight": 4
+    },
+    {
+     "name": "Mandalorian Heavy Pistol",
+     "weight": 4
+    },
+    {
+     "name": "S-5 Heavy Blaster Pistol",
+     "weight": 4
+    },
+    {
+     "name": "Sith Blaster Rifle",
+     "weight": 4
+    },
+    {
+     "name": "Zabrak Blaster Rifle",
+     "weight": 4
+    },
+    {
+     "name": "Czerka Blaster Rifle",
+     "weight": 2
+    },
+    {
+     "name": "DC-15A Blaster Rifle",
+     "weight": 2
+    },
+    {
+     "name": "DLT-20A Blaster Rifle",
+     "weight": 2
+    },
+    {
+     "name": "E-1 Blaster Rifle",
+     "weight": 2
+    },
+    {
+     "name": "E-11 Blaster Rifle",
+     "weight": 2
+    },
+    {
+     "name": "E-5 Blaster Rifle",
+     "weight": 2
+    },
+    {
+     "name": "Heavy Blaster Pistol (Generic)",
+     "weight": 2
+    },
+    {
+     "name": "Republic Blaster Rifle",
+     "weight": 2
+    }
+   ],
+   "Control": [
+    {
+     "name": "Heavy Repeating Blaster",
+     "weight": 30
+    },
+    {
+     "name": "Z-6 Rotary Blaster Cannon",
+     "weight": 30
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 15
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Wookiee Bowcaster",
+     "weight": 15
+    },
+    {
+     "name": "Light Repeating Blaster",
+     "weight": 10
+    },
+    {
+     "name": "T-21 Light Repeating Blaster",
+     "weight": 10
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 6
+    },
+    {
+     "name": "Flamethrower Gauntlet",
+     "weight": 6
+    },
+    {
+     "name": "Geonosian Sonic Blaster",
+     "weight": 6
+    },
+    {
+     "name": "Neuronic Whip",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Energy Bow",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 6
+    },
+    {
+     "name": "Sonic Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 4
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Baragwin Assault Gun",
+     "weight": 30
+    },
+    {
+     "name": "FWMB-10 Megablaster",
+     "weight": 30
+    },
+    {
+     "name": "HH-15 Projectile Launcher",
+     "weight": 30
+    },
+    {
+     "name": "Heavy Repeating Blaster",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Heavy Repeater",
+     "weight": 30
+    },
+    {
+     "name": "PLX-1 Portable Missile Launcher",
+     "weight": 30
+    },
+    {
+     "name": "Z-6 Rotary Blaster Cannon",
+     "weight": 30
+    },
+    {
+     "name": "Concussion Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Firkrann Grenade Launcher",
+     "weight": 15
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 15
+    },
+    {
+     "name": "CR-2 Heavy Blaster",
+     "weight": 10
+    },
+    {
+     "name": "DLT-19 Heavy Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "Light Repeating Blaster",
+     "weight": 10
+    },
+    {
+     "name": "RT-97C Heavy Blaster Rifle",
+     "weight": 10
+    },
+    {
+     "name": "T-21 Light Repeating Blaster",
+     "weight": 10
+    },
+    {
+     "name": "Cortosis Weave Vibroblade",
+     "weight": 6
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 6
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 6
+    },
+    {
+     "name": "Double-Bladed Vibrosword",
+     "weight": 6
+    },
+    {
+     "name": "Echani Vibrosword",
+     "weight": 6
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 6
+    },
+    {
+     "name": "Force Pike",
+     "weight": 6
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 6
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Ripper Blade",
+     "weight": 6
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 6
+    },
+    {
+     "name": "Trandoshan Double Vibroblade",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 6
+    },
+    {
+     "name": "Whistling Bird Launcher",
+     "weight": 6
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 6
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 4
+    },
+    {
+     "name": "Gamorrean Vibro-Ax",
+     "weight": 4
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Ax",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Bardiche",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Hammer",
+     "weight": 4
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 4
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Heavy Training Saber",
+     "weight": 15
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 6
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 6
+    },
+    {
+     "name": "Standard Lightsaber Hilt",
+     "weight": 6
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 6
+    }
+   ]
+  },
+  "EX": {
+   "Anchor": [
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Greaves",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Vambraces",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6
+    },
+    {
+     "name": "Death Trooper Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 6
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 6
+    },
+    {
+     "name": "Force Pike",
+     "weight": 6
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 6
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6
+    },
+    {
+     "name": "Katarn-Class Commando Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Helm",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 6
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 6
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "DC-15x Sniper Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Long-Range Sniper Rifle",
+     "weight": 30
+    },
+    {
+     "name": "NT-242 Long-Range Rifle",
+     "weight": 30
+    },
+    {
+     "name": "Valken-38x Sniper Rifle",
+     "weight": 30
+    },
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 15
+    },
+    {
+     "name": "DXR-6 Disruptor Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Disruptor Pistol",
+     "weight": 15
+    },
+    {
+     "name": "Mandalorian Disruptor",
+     "weight": 15
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Verpine Shatter Gun",
+     "weight": 15
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 15
+    },
+    {
+     "name": "A180 Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "A280-CFE Pistol/Rifle",
+     "weight": 6
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Bryar Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6
+    },
+    {
+     "name": "DC-17m ICWS",
+     "weight": 6
+    },
+    {
+     "name": "DL-44 Heavy Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "EE-3 Carbine Rifle",
+     "weight": 6
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6
+    },
+    {
+     "name": "K-16 Bryar Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 6
+    },
+    {
+     "name": "Relby-v10 Mortar Gun",
+     "weight": 6
+    },
+    {
+     "name": "Republic Prototype Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 6
+    },
+    {
+     "name": "Scatter Gun",
+     "weight": 6
+    },
+    {
+     "name": "Sith Prototype Pistol",
+     "weight": 6
+    },
+    {
+     "name": "Verpine Shatter Pistol",
+     "weight": 6
+    },
+    {
+     "name": "WESTAR-34 Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "WESTAR-35 Blaster Pistol",
+     "weight": 6
+    },
+    {
+     "name": "WESTAR-M5 Blaster Rifle",
+     "weight": 6
+    }
+   ],
+   "Control": [
+    {
+     "name": "Heavy Repeating Blaster",
+     "weight": 30
+    },
+    {
+     "name": "Z-6 Rotary Blaster Cannon",
+     "weight": 30
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 15
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Wookiee Bowcaster",
+     "weight": 15
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 6
+    },
+    {
+     "name": "Flamethrower Gauntlet",
+     "weight": 6
+    },
+    {
+     "name": "Geonosian Sonic Blaster",
+     "weight": 6
+    },
+    {
+     "name": "Neuronic Whip",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Energy Bow",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 6
+    },
+    {
+     "name": "Sonic Pistol",
+     "weight": 6
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Baragwin Assault Gun",
+     "weight": 30
+    },
+    {
+     "name": "FWMB-10 Megablaster",
+     "weight": 30
+    },
+    {
+     "name": "HH-15 Projectile Launcher",
+     "weight": 30
+    },
+    {
+     "name": "Heavy Repeating Blaster",
+     "weight": 30
+    },
+    {
+     "name": "Mandalorian Heavy Repeater",
+     "weight": 30
+    },
+    {
+     "name": "PLX-1 Portable Missile Launcher",
+     "weight": 30
+    },
+    {
+     "name": "Z-6 Rotary Blaster Cannon",
+     "weight": 30
+    },
+    {
+     "name": "Concussion Rifle",
+     "weight": 15
+    },
+    {
+     "name": "Firkrann Grenade Launcher",
+     "weight": 15
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 15
+    },
+    {
+     "name": "Cortosis Weave Vibroblade",
+     "weight": 6
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 6
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 6
+    },
+    {
+     "name": "Double-Bladed Vibrosword",
+     "weight": 6
+    },
+    {
+     "name": "Echani Vibrosword",
+     "weight": 6
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 6
+    },
+    {
+     "name": "Force Pike",
+     "weight": 6
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 6
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Ripper Blade",
+     "weight": 6
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 6
+    },
+    {
+     "name": "Trandoshan Double Vibroblade",
+     "weight": 6
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 6
+    },
+    {
+     "name": "Whistling Bird Launcher",
+     "weight": 6
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 6
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Heavy Training Saber",
+     "weight": 15
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 6
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 6
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 6
+    },
+    {
+     "name": "Standard Lightsaber Hilt",
+     "weight": 6
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 6
+    }
+   ]
+  }
+ }
+}

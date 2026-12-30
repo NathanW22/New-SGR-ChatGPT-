@@ -8,9 +8,18 @@ const storyLocks = {
     'desk', 'forge', 'temple', 'clan', 'boardroom', 'archive',
     'front', 'foundry', 'ice', 'jungle', 'station', 'shrine'
   ],
-  'pace': ['immediate', 'tight', 'patient', 'slow'],
-  'voice': ['terse', 'courteous', 'wry', 'guarded'],
-  'motive': ['protect', 'repay', 'expose', 'escape'],
+  'pace': [
+    'immediate', 'tight', 'patient', 'slow',
+    'instant', 'brief', 'measured', 'lingering'
+  ],
+  'voice': [
+    'terse', 'courteous', 'wry', 'guarded',
+    'formal', 'blunt', 'warm', 'solemn'
+  ],
+  'motive': [
+    'protect', 'repay', 'expose', 'escape',
+    'warn', 'recruit', 'conceal', 'atone'
+  ],
   'approach': [
     'observation',
     'dialogue',
@@ -21,7 +30,10 @@ const storyLocks = {
   ],
   'interpretation': ['first', 'second'],
   'detail': ['first', 'second', 'third'],
-  'complication': ['witness', 'custody', 'debt', 'publicity'],
+  'complication': [
+    'witness', 'custody', 'debt', 'publicity',
+    'delay', 'collateral', 'loyalty', 'access'
+  ],
 };
 
 // Keyed by story, never by display name. Some seeds use longer titles or aliases.
@@ -54,7 +66,15 @@ const motives = {
   'expose':
       'Get independent corroboration before speaking publicly. A second source matters more than money.',
   'escape':
-      'Leave before the next shift arrives. A safe exit is worth more than a promise.'
+      'Leave before the next shift arrives. A safe exit is worth more than a promise.',
+  'warn':
+      'Pass a warning without being named as its source. Proof that it arrived matters more than thanks.',
+  'recruit':
+      'Test whether a stranger can be trusted with a small task before offering a larger one.',
+  'conceal':
+      'Keep one fact out of every record. A plausible, boring explanation is the safest cover.',
+  'atone':
+      'Repair an old harm without asking for forgiveness. Let the work speak before any confession.'
 };
 const costs = {
   'witness':
@@ -64,7 +84,15 @@ const costs = {
   'debt':
       'A useful favor may create an obligation. State the price before an agreement.',
   'publicity':
-      'Public proof could endanger a source. Offer a quieter way to verify it.'
+      'Public proof could endanger a source. Offer a quieter way to verify it.',
+  'delay':
+      'Every hour spent verifying closes another door. Say what waiting will cost.',
+  'collateral':
+      'Something valued must stay behind as surety. Name who holds it and when it returns.',
+  'loyalty':
+      'Helping here means refusing someone else. Do not pretend both promises can stand.',
+  'access':
+      'The way in is open once, under one name. A second visit will be remembered.'
 };
 const voices = {
   'terse':
@@ -74,7 +102,15 @@ const voices = {
   'wry':
       'Make one dry observation about the situation. Drop the humor when danger becomes personal.',
   'guarded':
-      'Answer the literal question. Volunteer one precise detail only after trust is earned.'
+      'Answer the literal question. Volunteer one precise detail only after trust is earned.',
+  'formal':
+      'Use full titles and complete sentences. Let protocol carry the threat.',
+  'blunt':
+      'State the price and the deadline first. Soften nothing, threaten nothing.',
+  'warm':
+      'Ask after people by name before business. Remember one kindness and repay it plainly.',
+  'solemn':
+      'Speak as if the words will be recorded. Pause before names of the dead.'
 };
 
 String? environment(String location) {
@@ -186,7 +222,16 @@ RecordMap forge(RecordMap request, {RecordMap? snapshot}) {
   final location = loc ?? roll.pick('location', list('locations'));
   final phase = fields['pace']!;
   final minutes =
-      const {'immediate': 3, 'tight': 15, 'patient': 60, 'slow': 240}[phase]!;
+      const {
+        'immediate': 3,
+        'tight': 15,
+        'patient': 60,
+        'slow': 240,
+        'instant': 1,
+        'brief': 8,
+        'measured': 30,
+        'lingering': 120
+      }[phase]!;
   final detail =
       list('details')[storyLocks['detail']!.indexOf(fields['detail']!)];
   final picks = storyLocks['approach']!;

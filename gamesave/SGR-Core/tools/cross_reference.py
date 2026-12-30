@@ -5,7 +5,9 @@ seed NPCs/locations, faction catalog/doctrine/names, gate sites, civic
 polities, faction gear, the generated gear registry and gate loot
 pools, generic STOCK, faction kits, crate themes/skills/beats
 vocabularies, and the
-story bank (including environment() inference and actor bridges),
+story bank (including environment() inference, actor bridges and
+forge pool lockstep), flight incidents, pressure fixtures,
+gear-import provenance and the sheet conversion fixtures,
 gate variety pools, location lore depth, and narrator flavour cards. It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
@@ -22,6 +24,7 @@ only suppressed when its (check, key) pair is listed there, and the
 test suite fails if a waiver stops being used (stale waiver).
 """
 import ast
+import hashlib
 import json
 import re
 import sys
@@ -33,10 +36,70 @@ WAIVERS = {
     ('seed.species', 'ARC-ZV'): 'Arc seer; species deliberately unstated.',
     ('seed.species', 'ARC-DV'): 'Arc adversary; species deliberately unstated.',
     ('story.place', 'Corellia'):
-        'Used by story cases and faction homes; has no LOC ID yet.',
-    ('story.place', 'Outer Rim'): 'Region label, not a seed location.',
-    ('story.place', 'Forgotten moon'): 'Deliberately unlisted place.',
-    ('story.place', 'Gate perimeter'): 'Generic gate approach, not a LOC.',
+        'Used by story cases and faction homes; has no LOC ID yet. '
+        'Promotion to a LOC (with site/civic/commerce/card rows) is a '
+        'reviewed canon call, not a validator edit.',
+}
+
+# Reviewed story-place labels that are deliberately not seed locations.
+# Unlike a waiver (a suppressed error), a label here is a checked record:
+# its kind must be known, it must not shadow a LOC name, and an unused
+# label is a stale-record error. Corellia is NOT here: it is a named
+# world with faction homes, so it stays waived until its LOC call is made.
+PLACE_LABELS = {
+    'Outer Rim': ('region',
+                  'Regional label for the frontier case; the military '
+                  'fronts are LOC025 Outer Rim Fronts, a different, '
+                  'narrower place.'),
+    'Forgotten moon': ('unlisted',
+                       'Deliberately unlisted sanctuary moon; naming or '
+                       'routing it would invent canon.'),
+    'Gate perimeter': ('generic',
+                       'Generic approach to any Gate, not one site.'),
+}
+PLACE_KINDS = {'region', 'unlisted', 'generic'}
+
+# Reviewed seed species strings that are not in the NPC compiler catalog
+# pool (lib/core/npc_catalog.dart `species`). The catalog pool is what the
+# generator may draw; adding a string there would claim body/appearance
+# assumptions and shift seeded draws, so seed-only identities are
+# reviewed here instead: every seed species must join the catalog pool or
+# carry a record below, records must stay in use, and deliberately
+# distinct identities (Dathomirian vs Dathomirian Zabrak, the Precursor
+# fragments vs the catalog construct) are never merged. The ARC trio's
+# empty species stays waived above: deliberately unstated.
+# value: (classification, reason)
+SPECIES_REVIEW = {
+    'Dathomirian': ('distinct',
+                    'Nightsister-clan identity in seed; not generatable '
+                    'until body/appearance assumptions are reviewed.'),
+    'Dathomirian (Rattataki appearance)':
+        ('distinct', 'Named-character appearance qualifier; kept '
+                     'distinct from both Dathomirian rows.'),
+    'Falleen': ('distinct', 'Named-character species, not in the '
+                            'generator pool.'),
+    'Hutt': ('distinct', 'Cartel species in seed; a generatable Hutt '
+                         'needs reviewed body/appearance assumptions.'),
+    'Weequay': ('distinct', 'Named-character species, not in the '
+                            'generator pool.'),
+    "Yoda's species": ('distinct', 'Deliberately unnamed in canon; '
+                                   'never give it a catalog name.'),
+    'Human (clone)': ('variant:Human', 'Clone provenance qualifier on '
+                                       'a Human row.'),
+    'Human (dark-side tainted)':
+        ('variant:Human', 'Provenance/taint qualifier, not a species '
+                          'change; corruption is by provenance.'),
+    'Human (former Nightsister)':
+        ('variant:Human', 'History qualifier on a Human row.'),
+    'Human-replica droid': ('construct', 'Replica droid, not Human.'),
+    'Kaleesh cyborg': ('distinct', 'Named-character cyborg identity.'),
+    'Precursor fragment (non-corporeal)':
+        ('construct', 'Fragment identity, distinct from the catalog '
+                      'Precursor construct the generator draws.'),
+    'Pure Precursor fragment (non-corporeal)':
+        ('construct', 'Purest fragment identity; kept distinct from '
+                      'the other fragment row.'),
+    'Various': ('group', 'Group entry, not one body or species.'),
 }
 
 TIERS = {'E', 'D', 'C', 'B', 'A', 'S'}
@@ -146,6 +209,11 @@ def check(root):
     forge_src = _read(root, 'lib/core/story_forge.dart')
 
     # --- seed NPCs -----------------------------------------------------
+    species_match = re.search(r'const species = \[(.*?)\];',
+                              catalog_src, re.S)
+    catalog_species = set(re.findall(r'"([^"]+)"', species_match.group(1))) \
+        if species_match else set()
+    species_review_used = set()
     seen_ids, seen_names = set(), {}
     for npc in npcs:
         nid = npc['npc_id']
@@ -170,9 +238,26 @@ def check(root):
                       f'join the faction catalog')
         if not npc['species'].strip():
             rep.error('seed.species', nid, f'{nid} has empty species')
+        elif npc['species'] in catalog_species:
+            pass
+        elif npc['species'] in SPECIES_REVIEW:
+            species_review_used.add(npc['species'])
+        else:
+            rep.error('seed.species_join', nid,
+                      f"{nid} species {npc['species']!r} joins neither "
+                      f'the catalog pool nor SPECIES_REVIEW')
         voice = npc['dialogue_voice'].strip()
         if not voice or voice == '-':
             rep.error('seed.voice', nid, f'{nid} has no dialogue_voice')
+
+    for species_name in sorted(set(SPECIES_REVIEW) - species_review_used):
+        rep.error('seed.species_review', species_name,
+                  f'SPECIES_REVIEW record {species_name!r} is stale: no '
+                  f'seed NPC carries it')
+    for species_name in sorted(set(SPECIES_REVIEW) & catalog_species):
+        rep.error('seed.species_review', species_name,
+                  f'SPECIES_REVIEW record {species_name!r} duplicates '
+                  f'the catalog pool; remove the record')
 
     # --- locations -----------------------------------------------------
     if len(loc_ids) != len(set(loc_ids)):
@@ -266,6 +351,7 @@ def check(root):
     catalog_gear = _py_literal(gear_src, 'CATALOG') or {}
     base_gear = _py_literal(progression_src, 'GEAR') or {}
     item_names = {}
+    bonus_by_name = {}
     for source, rows in (('GEAR', [(None, (n,) + tuple(v))
                                    for n, v in base_gear.items()]),
                          ('SIGNATURES', [(f, tuple(v))
@@ -280,6 +366,7 @@ def check(root):
                           f'{name} defined in {item_names[name]} and '
                           f'{source}')
             item_names.setdefault(name, source)
+            bonus_by_name.setdefault(name, bonus)
             if slot not in SLOTS:
                 rep.error('gear.slot', name, f'{name} slot {slot!r} invalid')
             if effect not in EFFECTS:
@@ -335,6 +422,7 @@ def check(root):
                           f'{name} defined in {item_names[name]} and '
                           f'REGISTRY (name-keyed gear would shadow)')
             item_names.setdefault(name, 'REGISTRY')
+            bonus_by_name.setdefault(name, row.get('bonus'))
             iid = row.get('id', '')
             if iid in seen_item_ids:
                 rep.error('registry.duplicate_id', iid,
@@ -462,6 +550,26 @@ def check(root):
             rep.error('stock.standing', name,
                       f'STOCK {name} standing gate {minimum!r} is not a '
                       f'faction tier threshold')
+    # Generic goods are the any-desk shelf: keep it stocked (12-20), keep
+    # desk-exclusive names off it (the import-time merge would overwrite
+    # the generic price and leak exclusivity), and keep prices anchored
+    # to the bonus the good actually grants.
+    if not 12 <= len(stock) <= 20:
+        rep.error('stock.generic_count', 'STOCK',
+                  f'generic STOCK has {len(stock)} goods, want 12-20')
+    exclusive_names = {row[0] for row in signatures.values()} | {
+        row[0] for items in catalog_gear.values() for row in items}
+    for name, (price, _minimum) in stock.items():
+        if name in exclusive_names:
+            rep.error('stock.exclusive', name,
+                      f'generic STOCK good {name!r} is a desk-exclusive '
+                      f'item; generic listing would leak the desk')
+        bonus = bonus_by_name.get(name)
+        if isinstance(bonus, int) and isinstance(price, int) and \
+                not 75 * bonus <= price <= 500 * bonus:
+            rep.error('stock.price_anchor', name,
+                      f'STOCK {name} price {price} is outside the '
+                      f'75-500 credits-per-bonus band for bonus {bonus}')
 
 
     # --- faction kits ----------------------------------------------------
@@ -511,9 +619,28 @@ def check(root):
         if effect not in EFFECTS:
             rep.error('skills.effect', name,
                       f'skill {name} effect {effect!r} invalid')
-        if not isinstance(value, int) or value <= 0:
+        # effects() sums skills into the totals duel() reads as the
+        # equipped-weapon gate, so a saber/blaster skill would arm a
+        # character who carries no weapon.
+        if effect in ('saber', 'blaster'):
+            rep.error('skills.weapon_gate', name,
+                      f'skill {name} grants {effect!r}, which duel() '
+                      f'reads as carrying that weapon')
+        if not isinstance(value, int) or not 1 <= value <= 6:
             rep.error('skills.value', name,
-                      f'skill {name} value {value!r} not positive')
+                      f'skill {name} value {value!r} outside 1-6 '
+                      f'(the shipped skill anchor)')
+    # Five unlock slots (levels 10-50) need real choice depth, and every
+    # check domain plus aim/armor needs at least one skill.
+    if len(skills) < 10:
+        rep.error('skills.count', 'SKILLS',
+                  f'SKILLS has {len(skills)} entries, want at least 10 '
+                  f'for the five unlock slots')
+    skill_effects = {effect for effect, _ in skills.values()}
+    for domain in sorted({'social', 'engineering', 'force', 'duel',
+                          'aim', 'armor'} - skill_effects):
+        rep.error('skills.coverage', domain,
+                  f'no skill grants {domain!r}')
     themes = _py_literal(progression_src, 'THEMES') or {}
     theme_fn = re.search(r'def theme\(pc\):(.*?)\n\n\n', progression_src,
                          re.S)
@@ -546,6 +673,14 @@ def check(root):
         if stat not in stats:
             rep.error('beats.stat', stat,
                       f'BEATS key {stat!r} is not a progression stat')
+    # Every stat has an authored beat; the generic fallback in manage()
+    # is a safety net, not a substitute for a missing row.
+    if beats and set(beats) != set(stats):
+        rep.error('beats.coverage', 'BEATS',
+                  f'BEATS covers {sorted(beats)}, want every stat '
+                  f'{sorted(stats)}')
+    if len(set(beats.values())) != len(beats):
+        rep.error('beats.coverage', 'BEATS', 'BEATS repeats a beat text')
     checks_vocab = _py_literal(progression_src, 'CHECKS') or {}
     perks = _py_literal(progression_src, 'PERKS') or {}
     for domain in perks:
@@ -571,6 +706,7 @@ def check(root):
         rep.error('story.locks', 'cases',
                   f'story_bank cases {sorted(case_keys)} != storyLocks '
                   f'{sorted(lock_keys)}')
+    place_labels_used = set()
     blocks = re.split(r"^  '(?=[a-z_]+': \{)", bank_src, flags=re.M)[1:]
     for key, block in zip(case_keys, blocks):
         for field in CASE_FIELDS:
@@ -596,10 +732,15 @@ def check(root):
         if locs:
             for place in re.findall(r"'([^']+)'", locs.group(1)):
                 head = place.split(' · ')[0].strip()
-                if head not in loc_names:
+                if head in loc_names:
+                    pass
+                elif head in PLACE_LABELS:
+                    place_labels_used.add(head)
+                else:
                     rep.error('story.place', head,
                               f'case {key} place {head!r} is not a seed '
-                              f'location')
+                              f'location or a reviewed PLACE_LABELS '
+                              f'record')
 
     # environment() inference must cover exactly the case set: a case
     # with no environment pattern is unreachable by location, and a
@@ -671,6 +812,179 @@ def check(root):
                       f'NONE catalog class and has no actorClass/'
                       f'actorFaction split')
 
+
+    # --- story forge pools ---------------------------------------------
+    # storyLocks values are drawn by index and then looked up in the
+    # motives/voices/costs maps (and the pace stage-clock map) with no
+    # fallback: a lock value without its map row ships a null motive,
+    # voice or stake, and a pace without minutes crashes forge().
+    # Approach is a schema width (six case actions, six checks), not a
+    # flavour pool, so it stays exactly six.
+    def _lock_pool(name):
+        m = re.search(rf"'{name}': \[([^\]]*)\]", forge_src)
+        return re.findall(r"'([a-z_]+)'", m.group(1)) if m else []
+
+    def _forge_map(name):
+        m = re.search(rf"const {name} = \{{(.*?)\n\}};", forge_src, re.S)
+        return re.findall(r"^  '([a-z_]+)':", m.group(1), re.M) \
+            if m else []
+
+    for pool, map_name in (('motive', 'motives'), ('voice', 'voices'),
+                           ('complication', 'costs')):
+        values, rows = _lock_pool(pool), _forge_map(map_name)
+        if len(values) < 8:
+            rep.error('story.pool', pool,
+                      f'storyLocks {pool} has {len(values)} values, '
+                      f'want at least 8')
+        if len(set(values)) != len(values):
+            rep.error('story.pool', pool,
+                      f'storyLocks {pool} repeats a value')
+        if sorted(values) != sorted(rows):
+            rep.error('story.pool', pool,
+                      f'storyLocks {pool} {sorted(values)} != {map_name} '
+                      f'rows {sorted(rows)} (lockstep required)')
+    pace_values = _lock_pool('pace')
+    clock_match = re.search(r"const \{(.*?)\}\[phase\]!;", forge_src, re.S)
+    clock_rows = re.findall(r"'([a-z_]+)': (\d+)", clock_match.group(1)) \
+        if clock_match else []
+    if len(pace_values) < 8 or sorted(pace_values) != \
+            sorted(k for k, _ in clock_rows):
+        rep.error('story.pool', 'pace',
+                  f'storyLocks pace {sorted(pace_values)} != stage-clock '
+                  f'rows {sorted(k for k, _ in clock_rows)}')
+    if any(int(minutes) <= 0 for _, minutes in clock_rows):
+        rep.error('story.pool', 'pace',
+                  'a pace stage clock is not positive')
+    if len(_lock_pool('approach')) != 6:
+        rep.error('story.pool', 'approach',
+                  'storyLocks approach must stay six: it indexes each '
+                  "case's six actions and the six resolution checks")
+
+    # --- flight incidents ------------------------------------------------
+    # incident() zips cumulative edges against INCIDENTS keys: an
+    # incident past the last edge is validated but never drawn, and an
+    # edge list that does not end at 100 strands some rolls.
+    flight_src = _read(root, 'tools/flight.py')
+    if not flight_src:
+        rep.skipped.append('flight incidents (tools/flight.py absent)')
+    else:
+        incidents = _py_literal(flight_src, 'INCIDENTS') or {}
+        responses = _py_literal(flight_src, 'RESPONSES') or {}
+        if len(incidents) < 12:
+            rep.error('flight.incidents', 'INCIDENTS',
+                      f'INCIDENTS has {len(incidents)} rows, want at '
+                      f'least 12')
+        if len(set(incidents.values())) != len(incidents) or \
+                any(len(text) < 30 for text in incidents.values()):
+            rep.error('flight.incidents', 'INCIDENTS',
+                      'incident prose must be distinct and substantive')
+        edge_match = re.search(r'zip\(\(([0-9,]+)\),INCIDENTS\)',
+                               flight_src)
+        edges = [int(e) for e in edge_match.group(1).split(',')] \
+            if edge_match else []
+        if len(edges) != len(incidents) or not edges or \
+                edges[-1] != 100 or \
+                any(b <= a for a, b in zip(edges, edges[1:])):
+            rep.error('flight.incidents', 'edges',
+                      f'incident draw edges {edges} do not cover '
+                      f'{len(incidents)} incidents up to 100')
+        for code, row in responses.items():
+            if len(row) != 5 or not all(
+                    isinstance(v, int) and v >= 0 for v in row[1:]):
+                rep.error('flight.responses', code,
+                          f'response {code} row {row!r} is malformed')
+
+    # --- pressure fixtures ---------------------------------------------
+    # test/fixtures/pressure_cases.json is the 1.11 fixture pack the
+    # parallel-development guide invites. Presence-aware: a tree
+    # without the pack skips; a present pack must cover the required
+    # kinds, keep masked identities out of public labels, and point
+    # its shared site at a place two story cases actually author.
+    fixture_src = _read(root, 'test/fixtures/pressure_cases.json')
+    if not fixture_src:
+        rep.skipped.append('pressure fixtures (absent)')
+    else:
+        try:
+            pack, dupes = _json_no_dupes(fixture_src)
+        except ValueError:
+            pack, dupes = {}, ['unparseable']
+        if dupes:
+            rep.error('fixture.schema', 'pressure_cases',
+                      f'fixture pack has duplicate keys {dupes}')
+        fixture_cases = pack.get('cases') or []
+        kinds = [c.get('kind') for c in fixture_cases
+                 if isinstance(c, dict)]
+        for kind in ('masked-contact', 'shared-site', 'expired-offer',
+                     'unavailable-actor', 'tie', 'no-verified-berth'):
+            if kind not in kinds:
+                rep.error('fixture.coverage', kind,
+                          f'pressure fixture pack has no {kind} case')
+        ids = [c.get('id') for c in fixture_cases if isinstance(c, dict)]
+        if len(set(ids)) != len(ids):
+            rep.error('fixture.schema', 'ids',
+                      'pressure fixture ids repeat')
+        for case in fixture_cases:
+            if not isinstance(case, dict):
+                continue
+            cid, expect = case.get('id'), case.get('expect') or {}
+            include = set(expect.get('choices_include') or [])
+            exclude = set(expect.get('choices_exclude') or [])
+            if include & exclude:
+                rep.error('fixture.schema', cid,
+                          f'{cid} both includes and excludes '
+                          f'{sorted(include & exclude)}')
+            snapshot = case.get('snapshot')
+            if snapshot is not None:
+                records = snapshot.get('records') or {}
+                scene = records.get('context_pack') or {}
+                labels = scene.get('choices') or []
+                for secret in expect.get('private_absent') or []:
+                    if any(secret in label for label in labels):
+                        rep.error('fixture.masked', cid,
+                                  f'{cid} public choice label leaks '
+                                  f'private identity {secret!r}')
+                if case.get('kind') == 'masked-contact':
+                    people = (records.get('npcs') or {}).get(
+                        'records') or []
+                    if not any(n.get('identity_known') is False
+                               for n in people):
+                        rep.error('fixture.masked', cid,
+                                  'masked-contact case has no actor '
+                                  'with identity_known false')
+                if case.get('kind') == 'expired-offer':
+                    rules = scene.get('action_rules') or {}
+                    if not any(isinstance(r, dict) and 'expires' in r
+                               for r in rules.values()):
+                        rep.error('fixture.schema', cid,
+                                  'expired-offer case has no expires '
+                                  'rule')
+            for request in case.get('forge_requests') or []:
+                place = request.get('location')
+                authors = [k for k, places in authored.items()
+                           if place in places]
+                if len(authors) < 2:
+                    rep.error('fixture.shared_site', cid,
+                              f'shared-site place {place!r} is authored '
+                              f'by {authors}, want at least two cases')
+                locked = (request.get('locks') or {}).get('case')
+                if locked not in authors:
+                    rep.error('fixture.shared_site', cid,
+                              f'shared-site lock {locked!r} does not '
+                              f'author {place!r}')
+
+    for label, (kind, _reason) in sorted(PLACE_LABELS.items()):
+        if kind not in PLACE_KINDS:
+            rep.error('story.place_label', label,
+                      f'PLACE_LABELS {label!r} kind {kind!r} is not '
+                      f'one of {sorted(PLACE_KINDS)}')
+        if label in loc_names:
+            rep.error('story.place_label', label,
+                      f'PLACE_LABELS {label!r} shadows a seed location '
+                      f'name; remove the label record')
+        if label not in place_labels_used:
+            rep.error('story.place_label', label,
+                      f'PLACE_LABELS record {label!r} is stale: no '
+                      f'story case uses it')
 
     # --- gate variety pools ----------------------------------------------
     # Laws/traits/forms are pure data pools consumed by Gate.generate and
@@ -801,6 +1115,187 @@ def check(root):
             rep.error('cards.wiring', 'generation',
                       'narrator cards exist but generateScene never '
                       'selects them')
+
+
+    # --- gear-import provenance + conversion fixtures ------------------
+    # Provisional sheet conversions live in test/fixtures until a
+    # receiving system exists; they must never become live truth by
+    # accident, so they are shape/reference-checked here and kept out
+    # of the pubspec asset bundle. Presence-aware like the registry:
+    # absent on a branch is skipped, half-present is an error.
+    fixture_files = ('consumables', 'crafting', 'materials_loc_join',
+                     'relic_traits')
+    fixture_texts = {name: _read(root, f'test/fixtures/{name}.json')
+                     for name in fixture_files}
+    export_path = root / 'test/fixtures/sheet_export.json'
+    stamp_text = _read(root, 'test/fixtures/sheet_export.stamp.json')
+    if not any(fixture_texts.values()) and not stamp_text:
+        rep.skipped.append('sheet conversion fixtures (absent)')
+    elif not all(fixture_texts.values()) or not stamp_text \
+            or not export_path.exists():
+        rep.error('fixtures.pair', 'test/fixtures',
+                  'conversion fixtures, sheet export and stamp must '
+                  'ship together; only some are present')
+    else:
+        stamp = json.loads(stamp_text)
+        digest = hashlib.sha256(export_path.read_bytes()).hexdigest()
+        if digest != stamp.get('sha256'):
+            rep.error('fixtures.stamp', 'sheet_export.json',
+                      'sheet export does not hash to its stamp; create '
+                      'a new input revision and update the pin')
+        export = json.loads(export_path.read_text(encoding='utf-8'))
+        sheet_rows = {name: [dict(zip(hdr, row)) for row in rows]
+                      for name, _tab, hdr, rows in export['sheets']}
+        if stamp.get('sheets') != {n: len(r) for n, r in
+                                   sheet_rows.items()}:
+            rep.error('fixtures.stamp', 'sheets',
+                      'stamp sheet counts disagree with the export')
+        reg_meta = {}
+        if reg_text:
+            reg_meta = json.loads(reg_text).get('meta', {})
+        for where, meta in (('gear_registry.json', reg_meta),):
+            if meta.get('generator') != 'tools/gear_import.py' \
+                    or meta.get('input', {}).get('sha256') \
+                    != stamp.get('sha256'):
+                rep.error('registry.provenance', where,
+                          f'{where} meta lacks compiler/input '
+                          'provenance matching the pinned sheet export')
+            dropped = {d.get('id') for d in
+                       meta.get('dropped_duplicates', [])}
+            if meta.get('source_items', 0) - meta.get('entries', 0) \
+                    != len(dropped):
+                rep.error('registry.provenance', where,
+                          'dropped_duplicates do not account for '
+                          'source_items - entries')
+            registry_ids = {row.get('id') for row in registry.values()}
+            if dropped & registry_ids:
+                rep.error('registry.provenance', where,
+                          f'dropped duplicate IDs {sorted(dropped & registry_ids)} '
+                          'also appear in the registry')
+        if 'test/fixtures' in _read(root, 'pubspec.yaml'):
+            rep.error('fixtures.bundled', 'pubspec.yaml',
+                      'conversion fixtures must not be bundled as '
+                      'live assets until a receiving system exists')
+        docs = {}
+        for name, text in fixture_texts.items():
+            doc, dupes = _json_no_dupes(text)
+            docs[name] = doc
+            for key in dupes:
+                rep.error('fixtures.duplicate_key', name,
+                          f'duplicate JSON key {key!r} in {name}.json')
+            meta = doc.get('meta', {})
+            if meta.get('status') != 'fixture' \
+                    or meta.get('input', {}).get('sha256') \
+                    != stamp.get('sha256'):
+                rep.error('fixtures.provenance', name,
+                          f'{name}.json meta is not a stamped fixture')
+            if re.search(r'(?i)\bmagic\b|\bvader\b', text):
+                rep.error('fixtures.canon', name,
+                          f'{name}.json breaks canon locks (the Force, '
+                          'never magic; no Vader labels)')
+        token_re = re.compile(
+            r'^[a-z_]+(:[a-z0-9_]+)*([+-](\d+d\d+|\d+))?$')
+        consumables = docs['consumables'].get('consumables', [])
+        sheet_csm = {r['ID']: r for r in sheet_rows['SGR_Consumables']}
+        if len(consumables) != len(sheet_csm):
+            rep.error('fixtures.count', 'consumables',
+                      f'{len(consumables)} consumables != '
+                      f'{len(sheet_csm)} sheet rows')
+        for row in consumables:
+            src = sheet_csm.get(row.get('id'))
+            if src is None or row.get('sheet_effect') != src['Effect'] \
+                    or row.get('sheet_duration') != src['Duration']:
+                rep.error('fixtures.traceability', row.get('id'),
+                          'consumable does not trace to its sheet row')
+            for tok in row.get('effect_tokens', []):
+                if not token_re.match(tok):
+                    rep.error('fixtures.effect_token', row.get('id'),
+                              f'effect token {tok!r} is not a uniform '
+                              'engine token')
+            if not re.fullmatch(r'instant|thrown|\d+[mh]',
+                                row.get('duration', '')):
+                rep.error('fixtures.duration', row.get('id'),
+                          f"duration {row.get('duration')!r} is not "
+                          'normalized')
+        materials = docs['materials_loc_join'].get('materials', [])
+        material_ids = {r.get('id') for r in materials}
+        sheet_mat = {r['ID']: r for r in sheet_rows['SGR_Materials']}
+        if len(materials) != len(sheet_mat) \
+                or material_ids != set(sheet_mat):
+            rep.error('fixtures.count', 'materials',
+                      'materials join does not cover the sheet rows')
+        for row in materials:
+            if row.get('sheet_found_at') \
+                    != sheet_mat.get(row.get('id'), {}).get('FoundAt'):
+                rep.error('fixtures.traceability', row.get('id'),
+                          'material FoundAt does not trace to sheet')
+            for lid in row.get('loc_ids', []):
+                if lid not in loc_ids:
+                    rep.error('fixtures.reference', row.get('id'),
+                              f'material maps to unknown {lid}')
+        site_mats = docs['materials_loc_join'].get('site_materials', [])
+        if {r.get('loc_id') for r in site_mats} != site_keys:
+            rep.error('fixtures.count', 'site_materials',
+                      'site materials do not cover the 26 gate sites')
+        for row in site_mats:
+            if row.get('site_material') not in sites_src:
+                rep.error('fixtures.reference', row.get('loc_id'),
+                          'site material string not in sites.dart')
+            cand = row.get('candidate_sheet_material_id')
+            if cand is not None and cand not in material_ids:
+                rep.error('fixtures.reference', row.get('loc_id'),
+                          f'candidate material {cand} does not resolve')
+        recipes = docs['crafting'].get('recipes', [])
+        sheet_rcp = {r['RecipeID']: r for r in sheet_rows['SGR_Crafting']}
+        if len(recipes) != len(sheet_rcp):
+            rep.error('fixtures.count', 'crafting',
+                      f'{len(recipes)} recipes != {len(sheet_rcp)} '
+                      'sheet rows')
+        gear_subset = sum(bool(r.get('gear_subset')) for r in recipes)
+        if docs['crafting'].get('counts', {}).get('gear_subset') \
+                != gear_subset:
+            rep.error('fixtures.count', 'crafting',
+                      'crafting gear_subset count disagrees with rows')
+        sheet_item_ids = {r['ID'] for rows in sheet_rows.values()
+                          for r in rows if 'ID' in r}
+        for row in recipes:
+            src = sheet_rcp.get(row.get('recipe_id'))
+            if src is None or row.get('item_id') != src['ItemID'] \
+                    or row.get('sheet_materials') != src['Materials']:
+                rep.error('fixtures.traceability', row.get('recipe_id'),
+                          'recipe does not trace to its sheet row')
+            if row.get('item_id') not in sheet_item_ids:
+                rep.error('fixtures.reference', row.get('recipe_id'),
+                          f"item {row.get('item_id')} does not resolve "
+                          'to a sheet ID')
+            if row.get('base_tier') != 'E' or not row.get('tier_rule') \
+                    or not row.get('station'):
+                rep.error('fixtures.shape', row.get('recipe_id'),
+                          'recipe lacks BaseTier E, TierRule or station')
+            for mat in row.get('materials', []):
+                if mat.get('id') not in material_ids \
+                        or not isinstance(mat.get('qty'), int) \
+                        or mat['qty'] <= 0:
+                    rep.error('fixtures.reference', row.get('recipe_id'),
+                              f"material {mat} does not resolve to a "
+                              'sheet material with positive qty')
+        relics = docs['relic_traits'].get('relics', [])
+        if {r.get('loc_id') for r in relics} != site_keys:
+            rep.error('fixtures.count', 'relic_traits',
+                      'relic traits do not cover the 26 gate sites')
+        for row in relics:
+            if row.get('relic_name') not in sites_src \
+                    or row.get('site_material') not in sites_src:
+                rep.error('fixtures.reference', row.get('loc_id'),
+                          'relic/site-material string not in sites.dart')
+            for key in row:
+                if re.search(r'crp|corrupt|label|alignment', key, re.I):
+                    rep.error('fixtures.relic_field', row.get('loc_id'),
+                              f'relic field {key!r} is excluded pending '
+                              'the provenance call')
+            if not row.get('trait') or not row.get('protection_flavour'):
+                rep.error('fixtures.shape', row.get('loc_id'),
+                          'relic row lacks trait/protection flavour')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),

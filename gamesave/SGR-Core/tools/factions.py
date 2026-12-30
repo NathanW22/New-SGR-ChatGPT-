@@ -11,8 +11,21 @@ TIERS = [(80, 'Master', 30), (55, 'Elite', 30), (30, 'Veteran', 20),
          (15, 'Member', 10), (5, 'Initiate', 0), (-9, 'Neutral', 0),
          (-29, 'Rival', -10), (-100, 'Hostile', -20)]
 # Only goods with real slot bonuses. Prices use the standing before this action.
+# Generic goods: registered names only (GEAR/registry), neutral kit any
+# desk may sell. No saber/Force goods here; those stay desk/canon items.
+# Prices anchor to bonus (roughly 75-500 credits per bonus point, the
+# band the original four goods already sat in); standing gates match
+# TIERS thresholds.
 STOCK = {'Repair kit': (250, 0), 'Secure communicator': (600, 5),
-         'Engineering toolkit': (1200, 30), 'Armored civilian clothing': (1800, 55)}
+         'Engineering toolkit': (1200, 30),
+         'Armored civilian clothing': (1800, 55),
+         'Comlink': (150, 0), 'Flight jacket': (200, 0),
+         'Utility Belt': (250, 0), 'Padded Work Vest': (300, 0),
+         'Reinforced Work Gloves': (220, 0), 'Stun Pistol': (400, 5),
+         'Vibro-Dagger': (380, 5), 'Concealed blaster': (650, 5),
+         'Encrypted datapad': (700, 15),
+         'Energy Shield Generator': (950, 15),
+         'Blaster pistol': (1100, 15), 'Bounty Hunter Helmet': (1500, 30)}
 EXCLUSIVE = {v[0]: key for key, v in SIGNATURES.items()}
 STOCK.update({name: (2000, 30) for name in EXCLUSIVE})
 for _faction, _items in CATALOG.items():

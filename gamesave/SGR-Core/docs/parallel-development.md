@@ -35,7 +35,7 @@ The GitHub Actions summary for a PR reports changed work, later milestones and o
 | Resolution | Campaign writer, action IDs and existing system receipts | Submit one confirmed proposal with a checkpoint | Paying a second reward after retry or reconnect |
 | Transfer | Portable exporter, native campaign reader and locked UI | Compare player-visible decisions on both hosts | Reload selects a fresh scene or advances the clock |
 
-The 1.10.0 scene brief is available. Contributors can prepare a masked-contact fixture or a shared-site case while the next team develops pressure ranking. Agree on example inputs and outputs in the PR. Keep provisional data in a test fixture until the receiving code exists. For a new persisted field, record the owner, the old-save default, the migration test and the last consumer of the previous field. Retire the old field only once both hosts can read the migration.
+The [actor ledger](actor-decisions.md) and [pressure cases](../test/fixtures/pressure_cases.json) are available. SGR-INTEL should reuse delivery receipts and witness references before generating new leads. See [data authoring](data-authoring.md) for pool and fixture checks. Agree on example inputs and outputs in the PR. Keep provisional data in a test fixture until the receiving code exists. For a new persisted field, record the owner, the old-save default, the migration test and the last consumer of the previous field. Retire the old field only once both hosts can read the migration.
 
 ## Handoff for an unfinished branch
 

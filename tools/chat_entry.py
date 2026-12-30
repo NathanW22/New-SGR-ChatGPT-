@@ -59,6 +59,10 @@ def main():
         require(data['checkpoint']==result['checkpoint'],'Campaign changed during resume')
         data['brief']=result['player']
         data['layout']=layout(SAVE/'ui')['layout']
+    elif cmd=='actors':
+        from social_life import inspect as actors
+        require(len(args) in (1,2) and args[0]=='--host','Private review only. Use actors --host [NPC_ID]')
+        data=actors(snap,args[1] if len(args)==2 else None)
     elif cmd=='choices':
         from decision import plan
         require(args in ([],['--host']), 'Use choices [--host]')
@@ -102,7 +106,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, brief, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, resume, brief, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

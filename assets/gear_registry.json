@@ -1,8 +1,26 @@
 {
  "meta": {
   "table": "SGR Gear Registry",
-  "generated_from": "clean8.json (SGR_Weapons/SGR_Armor/SGR_Accessories)",
-  "game": "Star Gate Runner 1.7.0",
+  "generated_from": "sheet_export.json (SGR_Weapons/SGR_Armor/SGR_Accessories)",
+  "game": "Star Gate Runner 1.12.0",
+  "generator": "tools/gear_import.py",
+  "generator_version": 1,
+  "input": {
+   "path": "test/fixtures/sheet_export.json",
+   "revision": "clean8-v7-2026-09-30",
+   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "sheets": {
+    "SGR_Weapons": 215,
+    "SGR_Armor": 78,
+    "SGR_Accessories": 52,
+    "SGR_Consumables": 51,
+    "SGR_Materials": 21,
+    "SGR_Abilities": 5,
+    "SGR_Sith_Artifacts": 5,
+    "SGR_Mods": 95,
+    "SGR_Crafting": 399
+   }
+  },
   "shape": "name -> {slot, effect, bonus, ...}; slot/effect/bonus are the engine fields (tools/progression.py GEAR), the rest is traceability + narrator context",
   "bonus_ladder": {
    "E": 2,
@@ -31,7 +49,8 @@
     "name": "E-11 Blaster Rifle",
     "tier": "B"
    }
-  ]
+  ],
+  "dropped_duplicates_note": "name-keyed registry keeps the more complete entry per pair; merge/rename in the sheets is Nathan's pending call"
  },
  "gear": {
   "Armored Dust Boots": {
