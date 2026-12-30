@@ -1677,6 +1677,13 @@
       "pending_action": null,
       "turn": 5
     },
+    "factions": {
+      "balances": {},
+      "origin": {},
+      "owner": "rick_skywalker",
+      "receipts": [],
+      "schema": 1
+    },
     "gate_run": {
       "active": false
     },
@@ -161172,5 +161179,5 @@
   },
   "revision": 0,
   "schema": 1,
-  "sha256": "c425be28e806a42ded66aee31df9fd0e458b09847e2fefc588dee15ba700df71"
+  "sha256": "95da5e3fe4be9d1062cea056f3b00d31b234d38eda383d91259f7d1e2847f452"
 }

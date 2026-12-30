@@ -1,6 +1,14 @@
-# Star Gate Runner · 1.7.0
+# Star Gate Runner · 1.8.0
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.8.0
+
+Play [The Ninth Berth](docs/SGR-Ninth-Berth.html). Six captains hold valid claims on one surviving berth. Choose a contract, see who paid and who lost standing, then decide what to do at the faction desk. Open the HTML in a browser after downloading it. The exercise leaves the campaign alone.
+
+[Faction contracts](docs/factions.md) bring 24 sponsor identities, influence, public rivalries, tier-based fees, introductions and signature equipment to linked campaigns. Use `/factions` for confirmed standings. The file-enabled host resolves offers and purchases through the existing campaign transaction.
+
+The [generation catalog](docs/SKILLS.md) links every archived recipe to its exact source, inputs, output and contribution record. The two [project packages](.agents/skills) are bundled with releases. Run `python3 tools/skill_index.py` before publishing.
 
 ## New in 1.7.0
 
@@ -29,7 +37,7 @@ The root holds the game source. In the full project checkout, `gamesave/` holds 
 
 ## Next milestone
 
-1.8.0 will connect faction influence, standing and economic consequences to verified gameplay outcomes. Ship and crew progression follows before the integrated story director in 2.0.0.
+1.9.0 will connect ship condition, crew roles and voyage costs to the campaign. The integrated story director is planned for 2.0.0.
 
 ## New in 1.5.2
 
@@ -104,7 +112,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.7.0 release verification
+## SGR 1.8.0 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

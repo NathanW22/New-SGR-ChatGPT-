@@ -1,4 +1,6 @@
-# Shared campaign folders · SGR 1.7.0
+# Shared campaign folders · SGR 1.8.0
+
+Use [faction contracts](factions.md) for public sponsorship, fees, influence and desk transactions.
 
 Use [advancement](progression.md) for mechanical resolutions and separate no-turn management proposals.
 

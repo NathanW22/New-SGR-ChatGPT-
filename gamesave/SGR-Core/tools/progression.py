@@ -2,6 +2,7 @@
 import copy
 import hashlib
 from campaign_save import require
+from faction_gear import SIGNATURES
 
 STATS = ('strength','agility','endurance','reflexes','intelligence','perception',
          'willpower','charisma','engineering','force_sensitivity','force_control','combat_aptitude')
@@ -22,6 +23,7 @@ GEAR = {
     'Engineering toolkit':('utility','engineering',6),'Repair kit':('utility','engineering',3),
     'Encrypted datapad':('utility','engineering',3)
 }
+GEAR.update({item: (slot, effect, value) for item, slot, effect, value in SIGNATURES.values()})
 THEMES = {
     'sentinel':[('Resonance crystal','neck','force'),('Deflection bracer','off','duel'),
                 ('Temple weave','chest','armor'),('Watcher visor','head','aim'),('Focus band','ring','force')],

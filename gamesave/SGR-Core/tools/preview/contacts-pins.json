@@ -1,6 +1,6 @@
 {
-  "layout": "contact-screen-170@dcfe284819847a3cf30e4d9e090f0581c40208345800d22ab1370002cc4c240e",
-  "seamless": "seamless-contacts-170@2e195ad33f305f1ac3fcacf90507b6d55d0f4dbb68539b725f56eebd01e5e4a1",
+  "layout": "contact-screen-180@da18a20394c4c8c14481ec2679792982f1b1922f05b61d58686ec29b9b626c0f",
+  "seamless": "seamless-contacts-180@39bad7c47d625a9f1032bab0bb521d037dd669627a9799e942151e9561418b76",
   "tiles": [
     "contact-thumbnail@9d9e618fb4d44180e044758c03602b7c6d631ad7d33431c4c1dcba6e956fba85",
     "contact-thumbnail@1a6ee3eede2377d6f61461bc0d77d6fa5544b9680ff99ee16d5f19cc45d4f141",

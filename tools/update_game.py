@@ -15,11 +15,11 @@ import tempfile
 import uuid
 import zipfile
 
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 MANIFEST = "sgr-update.json"
 CORE = "SGR-Core"
 RESUME = "SGR-RESUME.json"
-LIMIT = 96 * 1024 * 1024
+LIMIT = 128 * 1024 * 1024
 
 
 def require(ok, why):
@@ -81,7 +81,7 @@ def release(archive):
             "File list or checksum mismatch")
     require({"lib/store.dart","lib/core/gate.dart","tools/update_game.py","AGENTS.md",
              "assets/seed.json","docs/SGR-AI-Generator-Guide.md","pubspec.yaml",
-             "tools/verify_update.dart","tools/social.py","lib/core/social.dart","tools/progression.py","lib/core/progression.dart","UPDATE-GAME.md"} <= data.keys(), "Incomplete update")
+             "tools/verify_update.dart","tools/social.py","lib/core/social.dart","tools/progression.py","lib/core/progression.dart","lib/core/faction_ledger.dart","tools/factions.py","tools/faction_gear.py","tools/faction_names.json","docs/SKILLS.md","UPDATE-GAME.md"} <= data.keys(), "Incomplete update")
     require(f"version: {VERSION}+" in data["pubspec.yaml"].decode(), "Version mismatch")
     return data
 
@@ -221,7 +221,7 @@ def rebuild_folder(base, fixes):
                 return read(base/(key+".json"))!=snapshot["records"][key]
             except (FileNotFoundError, json.JSONDecodeError,UnicodeDecodeError):
                 return True
-        stale_keys=[k for k in (*RECORDS,'appearance','world_sim','social','progression') if k in snapshot['records'] and outdated(k)]
+        stale_keys=[k for k in (*RECORDS,'appearance','world_sim','social','progression','factions') if k in snapshot['records'] and outdated(k)]
         if stale_keys:
             project(base,snapshot)
             fixes.append("Rebuilt projections from verified snapshot: "+", ".join(stale_keys))

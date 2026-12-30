@@ -1,0 +1,249 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/story.dart",
+      "sha256": "aeac87c95305a9c39256a0abef669150404d8cd52f2d54872edb8cedc16dd48f",
+      "size": 419
+    },
+    {
+      "path": "inputs/001/story.html",
+      "sha256": "083f86232eb2d57170f0471f012903b4c5f8f0984a75eb10d29dd3f757f73861",
+      "size": 7455
+    },
+    {
+      "path": "inputs/002/action_resolution.dart",
+      "sha256": "b85c37516f5db66555d0dc893495e9995af65d7d5962e227f4c67b870545b360",
+      "size": 1168
+    },
+    {
+      "path": "inputs/003/campaign_folder.dart",
+      "sha256": "6aa4ed89d5c03a2a0bf3bfcf8c2add82125d18293a83f8ca590c9c548c190d42",
+      "size": 9476
+    },
+    {
+      "path": "inputs/004/campaign_play.dart",
+      "sha256": "df1286e3dd71eb42aa5688df7828dfb693080c64d5de1c8508baeed04a59a731",
+      "size": 10381
+    },
+    {
+      "path": "inputs/005/character_mechanics.dart",
+      "sha256": "120540d93a6b3de2672fd2bac5021e5479c5e38c8219a587ce5258874f5dc178",
+      "size": 1918
+    },
+    {
+      "path": "inputs/006/civic.dart",
+      "sha256": "9dfb5f5366f587755ada7bde1fb40731260a9e14344916ddee16ed196e79a5e1",
+      "size": 9122
+    },
+    {
+      "path": "inputs/007/contact_book.dart",
+      "sha256": "1588c3ef6e80e91fea86fc04d0511fbcc4c4ad993fe4a5d65582f41e626409cb",
+      "size": 19663
+    },
+    {
+      "path": "inputs/008/contact_web.dart",
+      "sha256": "551bfeadccc5feb07c3b476d28fba58a184a8a398be74668e2c2efaffbc6d1d2",
+      "size": 9267
+    },
+    {
+      "path": "inputs/009/expedition.dart",
+      "sha256": "6a7f789058a4612f6f792fa5c73079441f58ce4b82e1cadb1f2b5c5ced55963c",
+      "size": 3797
+    },
+    {
+      "path": "inputs/010/faction_ledger.dart",
+      "sha256": "593d22966bc892f90347d30ddb38e7da8645135fe589cce8476162a4e2e56006",
+      "size": 2306
+    },
+    {
+      "path": "inputs/011/factions.dart",
+      "sha256": "74031094407cb03587c12e36c15b33d7cd8ebd72a9efc05060fc208d9d684979",
+      "size": 10807
+    },
+    {
+      "path": "inputs/012/front.dart",
+      "sha256": "281780df71f77aa68d0a4cf48bec7e8f7ead86b7e70701806e1884f2d84556d2",
+      "size": 27636
+    },
+    {
+      "path": "inputs/013/gate.dart",
+      "sha256": "18e2724a2d7d44434573fa8455955c87abcd4ea5273623a3b6cc430c7597aa0d",
+      "size": 8857
+    },
+    {
+      "path": "inputs/014/gate_actions.dart",
+      "sha256": "6ac33bc3fe2117af8de5b65c835d0b3d617a7a301b46878c11ea189065db42bf",
+      "size": 3559
+    },
+    {
+      "path": "inputs/015/gate_dossier.dart",
+      "sha256": "78a12f0942da6e4430fe4baf174fb3582260b7d92c1d0cdbea7f423ff12c2465",
+      "size": 5128
+    },
+    {
+      "path": "inputs/016/generation.dart",
+      "sha256": "d32efb56d0e96e2cde4009ab5832152c7d64c01db22be9d15a92e94f9ff16f4d",
+      "size": 15667
+    },
+    {
+      "path": "inputs/017/inhabitants.dart",
+      "sha256": "e3336c163ad8e485b0f5c61dea4f58764abe356a223a8e68034648fd83b41675",
+      "size": 13423
+    },
+    {
+      "path": "inputs/018/life.dart",
+      "sha256": "8f0b0f41ff55bbf8095897ba39e8af9146b51d43f2492e909776a8ebdc87962e",
+      "size": 6213
+    },
+    {
+      "path": "inputs/019/narrative_context.dart",
+      "sha256": "5ba9e1ee7226c5aa5d3d0cef35493a528113cfb74d57d43669bc051d003e5287",
+      "size": 3179
+    },
+    {
+      "path": "inputs/020/network.dart",
+      "sha256": "6c7e6d17bc0afd05dffbb0607aea73943dadbbccef78cb610e956e98942c3b49",
+      "size": 11412
+    },
+    {
+      "path": "inputs/021/npc_catalog.dart",
+      "sha256": "17fe0082d2edc717ed5a79c1b54e9837ba427ce480f082fcf07ccfbfbdcb47f7",
+      "size": 15630
+    },
+    {
+      "path": "inputs/022/npc_compiler.dart",
+      "sha256": "a3acf0e27201c9a6ab58d3fcfe18db921be5de791da2568aab5c0fa8c8b7d252",
+      "size": 25400
+    },
+    {
+      "path": "inputs/023/portrait.dart",
+      "sha256": "4c3fe43d1cc6862f57aeb17e36441defd50a094f45a7f16fe46b6fd8d2c2c64c",
+      "size": 11896
+    },
+    {
+      "path": "inputs/024/progression.dart",
+      "sha256": "ab85bb4ce84a6ae34f34fe7fe0e78fe916c5a15c0b8ac703c40325d9b9984f7f",
+      "size": 3747
+    },
+    {
+      "path": "inputs/025/relay.dart",
+      "sha256": "65f09b24a97f760ba8bcd6426ff1cf896c806341b2e06bdbd39810ffa6918d7a",
+      "size": 4570
+    },
+    {
+      "path": "inputs/026/release.dart",
+      "sha256": "b29d677f34e0bbc7a3e7b530ac4b57f9cc5240d7fee5f519bcd1622443597e08",
+      "size": 373
+    },
+    {
+      "path": "inputs/027/repair.dart",
+      "sha256": "7bdbe23b6fa3b60783ea54ea9defa5fa00dc3c91fe24a8bb310a7b5e01ce2139",
+      "size": 9719
+    },
+    {
+      "path": "inputs/028/routes.dart",
+      "sha256": "7d9f02a8b0a8ef16c1a6d096d079184c38a0a9c6720e4c20108f91527c5b316f",
+      "size": 11144
+    },
+    {
+      "path": "inputs/029/sites.dart",
+      "sha256": "b668867bdad69b46a6157db0e1d62b1091f33b735e9f03158f4df3fbc5f3fe41",
+      "size": 15023
+    },
+    {
+      "path": "inputs/030/social.dart",
+      "sha256": "ee5acbec8bd2e7a782fb7bfe79d8952c6daab705e649a49ca46bdfdc42f57c47",
+      "size": 9723
+    },
+    {
+      "path": "inputs/031/story_bank.dart",
+      "sha256": "4da59e57840265d951290e366d4cdbaf4e364eda1b7354e58bbcd6a9fb1904c6",
+      "size": 12166
+    },
+    {
+      "path": "inputs/032/story_forge.dart",
+      "sha256": "7e4c316d32fff491306ca1b9bdabc31c0761b2b6942935c48ab388c0c5c12cba",
+      "size": 9916
+    },
+    {
+      "path": "inputs/033/story_forge.dart",
+      "sha256": "31473db0c6df250eb489e45f6539a971c22ef14e558b6142b95e0653a3677f30",
+      "size": 1746
+    },
+    {
+      "path": "inputs/034/night-freight.png",
+      "sha256": "ea4526024d30f34f36eaf1749e9c87acfb7f7757d2a03d873b80cb62b8eda13c",
+      "size": 2523451
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Story-Forge.html",
+    "sha256": "44281a31a350859f6f21edc5c82dac62c72e40c6948d97d0f537e6eb61881663",
+    "size": 3461861
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/build.py",
+    "sha256": "902aeeb320822b269f92b8d8d31f9934b1b4ac2b5ad14d9d0e53a5695dcffa42",
+    "size": 1792
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 tools/preview/build.py against the tracked source and referenced master art.",
+    "name": "story-forge-180",
+    "provenance": "source",
+    "roles": {
+      "workflow": "Offline browser build."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/story.dart",
+        "tools/preview/story.html",
+        "lib/core/action_resolution.dart",
+        "lib/core/campaign_folder.dart",
+        "lib/core/campaign_play.dart",
+        "lib/core/character_mechanics.dart",
+        "lib/core/civic.dart",
+        "lib/core/contact_book.dart",
+        "lib/core/contact_web.dart",
+        "lib/core/expedition.dart",
+        "lib/core/faction_ledger.dart",
+        "lib/core/factions.dart",
+        "lib/core/front.dart",
+        "lib/core/gate.dart",
+        "lib/core/gate_actions.dart",
+        "lib/core/gate_dossier.dart",
+        "lib/core/generation.dart",
+        "lib/core/inhabitants.dart",
+        "lib/core/life.dart",
+        "lib/core/narrative_context.dart",
+        "lib/core/network.dart",
+        "lib/core/npc_catalog.dart",
+        "lib/core/npc_compiler.dart",
+        "lib/core/portrait.dart",
+        "lib/core/progression.dart",
+        "lib/core/relay.dart",
+        "lib/core/release.dart",
+        "lib/core/repair.dart",
+        "lib/core/routes.dart",
+        "lib/core/sites.dart",
+        "lib/core/social.dart",
+        "lib/core/story_bank.dart",
+        "lib/core/story_forge.dart",
+        "tools/story_forge.dart",
+        "assets/concept/night-freight.png"
+      ],
+      "release": "1.8.0",
+      "source": "tools/preview/build.py",
+      "target": "docs/SGR-Story-Forge.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Reuse the compiler workflow and its original art references.",
+        "role": "workflow",
+        "skill": "story-forge-170@6de88a505a5bc7238d8c026cac1cee83b14a972fd3d2fd5a348a96b6f50e47bf"
+      }
+    ]
+  }
+}

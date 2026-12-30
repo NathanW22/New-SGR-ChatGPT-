@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tools/skill_index.py
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

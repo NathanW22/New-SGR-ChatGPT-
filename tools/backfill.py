@@ -89,6 +89,10 @@ def migrate(snapshot):
         from progression import seed as seed_progression
         r['progression']=seed_progression(r)
         changes.append('Initialized progression from recorded level, XP and AP where available. No historical rewards or equipment inferred.')
+    if 'factions' not in r:
+        from factions import seed as seed_factions
+        r['factions']=seed_factions(r)
+        changes.append('Initialized verified faction balances. No retroactive payouts or assumed allegiances.')
     if not changes:
         return snapshot, []
     verify_preserved(snapshot['records'], r)
