@@ -75,7 +75,7 @@
       "name": "Veyra Kael",
       "species": "Human",
       "role": "Ear of the Unvoiced Bride — supreme of the Keepers; the only living mouth the Bride uses",
-      "loc_id": "LOC032",
+      "loc_id": "LOC033",
       "faction_id": "FORB",
       "dialogue_voice": "Regal, unhurried. Few words. She names things once. Does not explain the Keepings. A kindness from her should feel like the floor dropping.",
       "key_traits": "Supreme of the Keepers. Speaks for the Bride and no one else; mercy from her is a debt instrument."
@@ -85,7 +85,7 @@
       "name": "Mira Kael",
       "species": "Human",
       "role": "Mouth of the Closed Hand — recruiter; writes contracts the Ear names",
-      "loc_id": "LOC032",
+      "loc_id": "LOC031",
       "faction_id": "FORB",
       "dialogue_voice": "Warm, specific compliments, questions that already know the answer. The warmth never reaches her eyes when she is working. She does not say “contract” to a recruit.",
       "key_traits": "Recruiter who writes the contracts the Ear names. Warmth is a tool; she never wastes it."
@@ -95,7 +95,7 @@
       "name": "Lirael Voss",
       "species": "Human",
       "role": "Mouth of the Closed Hand — field rites; does not hear the Bride",
-      "loc_id": "LOC032",
+      "loc_id": "LOC031",
       "faction_id": "FORB",
       "dialogue_voice": "Vivid, almost drunk on the sentence. Laughs in intensity. Will not debate the Bride. Will pull a recruit into the heat mid-argument.",
       "key_traits": "Field rites and true belief. Intensity as devotion; the Bride is not a topic for debate."
@@ -105,7 +105,7 @@
       "name": "Kael Renn",
       "species": "Human",
       "role": "Nail of the Closed Hand — unsayable work; dead drops after a Cleansing",
-      "loc_id": "LOC032",
+      "loc_id": "LOC031",
       "faction_id": "FORB",
       "dialogue_voice": "Clear, measured, few contractions. Sounds like a report even in a rite. Does not joke about the Bride. Does not comfort.",
       "key_traits": "The unsayable work, done quietly. Reports, dead drops, no comfort offered or wanted."
@@ -115,7 +115,7 @@
       "name": "Renna Tahl",
       "species": "Human (former Nightsister)",
       "role": "Born-Kept / cell Warden-in-practice — guards Bride-matter in the main temple",
-      "loc_id": "LOC032",
+      "loc_id": "LOC033",
       "faction_id": "FORB",
       "dialogue_voice": "Passionate, poetic, Nightsister cadence under Keeper words. Will name spirits Veyra does not. Stops when the Ear is in the room.",
       "key_traits": "Born-Kept warden with Nightsister roots. Guards Bride-matter; torn between two kinds of reverence."
@@ -1543,6 +1543,12 @@
       "name": "The Low Choir",
       "type": "Site (unlisted)",
       "key_lore_notes": "Member-only house. Name and door-sentence learned only after three FORB quests in that save. Cap 6 bodies: FORB006 Sable Quinn, FORB007 Jora Venn, FORB008 Nim Tahl, plus up to 3 unnamed Devoted. Willing specialists in toy-mode inside this door only. Password: “The choir keeps the mouth.” Not the Till. Not the Ear’s temple. Kiss not stored here. Default is a house, not a gate; if a bleed opens after membership, theme: “Room that will not clock out.” Do not print performer names. Do not teleport a PC here."
+    },
+    {
+      "location_id": "LOC033",
+      "name": "The Ear’s Temple",
+      "type": "Site (unlisted)",
+      "key_lore_notes": "Main temple of the Keepers. Seat of the Ear, supreme of the Keepers and the only living mouth the Bride uses. Bride-matter is guarded here by the Born-Kept. Not public. Not the Till. Not the Low Choir. Name and door learned only through FORB trust in that save. No gate. Do not teleport a PC here."
     }
   ]
 }
