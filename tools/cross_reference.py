@@ -6,6 +6,7 @@ polities, faction gear, the generated gear registry and gate loot
 pools, generic STOCK, faction kits, crate themes/skills/beats
 vocabularies, and the
 story bank (including environment() inference and actor bridges),
+gear-import provenance and the sheet conversion fixtures,
 gate variety pools, location lore depth, and narrator flavour cards. It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
@@ -22,6 +23,7 @@ only suppressed when its (check, key) pair is listed there, and the
 test suite fails if a waiver stops being used (stale waiver).
 """
 import ast
+import hashlib
 import json
 import re
 import sys
@@ -801,6 +803,187 @@ def check(root):
             rep.error('cards.wiring', 'generation',
                       'narrator cards exist but generateScene never '
                       'selects them')
+
+
+    # --- gear-import provenance + conversion fixtures ------------------
+    # Provisional sheet conversions live in test/fixtures until a
+    # receiving system exists; they must never become live truth by
+    # accident, so they are shape/reference-checked here and kept out
+    # of the pubspec asset bundle. Presence-aware like the registry:
+    # absent on a branch is skipped, half-present is an error.
+    fixture_files = ('consumables', 'crafting', 'materials_loc_join',
+                     'relic_traits')
+    fixture_texts = {name: _read(root, f'test/fixtures/{name}.json')
+                     for name in fixture_files}
+    export_path = root / 'test/fixtures/sheet_export.json'
+    stamp_text = _read(root, 'test/fixtures/sheet_export.stamp.json')
+    if not any(fixture_texts.values()) and not stamp_text:
+        rep.skipped.append('sheet conversion fixtures (absent)')
+    elif not all(fixture_texts.values()) or not stamp_text \
+            or not export_path.exists():
+        rep.error('fixtures.pair', 'test/fixtures',
+                  'conversion fixtures, sheet export and stamp must '
+                  'ship together; only some are present')
+    else:
+        stamp = json.loads(stamp_text)
+        digest = hashlib.sha256(export_path.read_bytes()).hexdigest()
+        if digest != stamp.get('sha256'):
+            rep.error('fixtures.stamp', 'sheet_export.json',
+                      'sheet export does not hash to its stamp; create '
+                      'a new input revision and update the pin')
+        export = json.loads(export_path.read_text(encoding='utf-8'))
+        sheet_rows = {name: [dict(zip(hdr, row)) for row in rows]
+                      for name, _tab, hdr, rows in export['sheets']}
+        if stamp.get('sheets') != {n: len(r) for n, r in
+                                   sheet_rows.items()}:
+            rep.error('fixtures.stamp', 'sheets',
+                      'stamp sheet counts disagree with the export')
+        reg_meta = {}
+        if reg_text:
+            reg_meta = json.loads(reg_text).get('meta', {})
+        for where, meta in (('gear_registry.json', reg_meta),):
+            if meta.get('generator') != 'tools/gear_import.py' \
+                    or meta.get('input', {}).get('sha256') \
+                    != stamp.get('sha256'):
+                rep.error('registry.provenance', where,
+                          f'{where} meta lacks compiler/input '
+                          'provenance matching the pinned sheet export')
+            dropped = {d.get('id') for d in
+                       meta.get('dropped_duplicates', [])}
+            if meta.get('source_items', 0) - meta.get('entries', 0) \
+                    != len(dropped):
+                rep.error('registry.provenance', where,
+                          'dropped_duplicates do not account for '
+                          'source_items - entries')
+            registry_ids = {row.get('id') for row in registry.values()}
+            if dropped & registry_ids:
+                rep.error('registry.provenance', where,
+                          f'dropped duplicate IDs {sorted(dropped & registry_ids)} '
+                          'also appear in the registry')
+        if 'test/fixtures' in _read(root, 'pubspec.yaml'):
+            rep.error('fixtures.bundled', 'pubspec.yaml',
+                      'conversion fixtures must not be bundled as '
+                      'live assets until a receiving system exists')
+        docs = {}
+        for name, text in fixture_texts.items():
+            doc, dupes = _json_no_dupes(text)
+            docs[name] = doc
+            for key in dupes:
+                rep.error('fixtures.duplicate_key', name,
+                          f'duplicate JSON key {key!r} in {name}.json')
+            meta = doc.get('meta', {})
+            if meta.get('status') != 'fixture' \
+                    or meta.get('input', {}).get('sha256') \
+                    != stamp.get('sha256'):
+                rep.error('fixtures.provenance', name,
+                          f'{name}.json meta is not a stamped fixture')
+            if re.search(r'(?i)\bmagic\b|\bvader\b', text):
+                rep.error('fixtures.canon', name,
+                          f'{name}.json breaks canon locks (the Force, '
+                          'never magic; no Vader labels)')
+        token_re = re.compile(
+            r'^[a-z_]+(:[a-z0-9_]+)*([+-](\d+d\d+|\d+))?$')
+        consumables = docs['consumables'].get('consumables', [])
+        sheet_csm = {r['ID']: r for r in sheet_rows['SGR_Consumables']}
+        if len(consumables) != len(sheet_csm):
+            rep.error('fixtures.count', 'consumables',
+                      f'{len(consumables)} consumables != '
+                      f'{len(sheet_csm)} sheet rows')
+        for row in consumables:
+            src = sheet_csm.get(row.get('id'))
+            if src is None or row.get('sheet_effect') != src['Effect'] \
+                    or row.get('sheet_duration') != src['Duration']:
+                rep.error('fixtures.traceability', row.get('id'),
+                          'consumable does not trace to its sheet row')
+            for tok in row.get('effect_tokens', []):
+                if not token_re.match(tok):
+                    rep.error('fixtures.effect_token', row.get('id'),
+                              f'effect token {tok!r} is not a uniform '
+                              'engine token')
+            if not re.fullmatch(r'instant|thrown|\d+[mh]',
+                                row.get('duration', '')):
+                rep.error('fixtures.duration', row.get('id'),
+                          f"duration {row.get('duration')!r} is not "
+                          'normalized')
+        materials = docs['materials_loc_join'].get('materials', [])
+        material_ids = {r.get('id') for r in materials}
+        sheet_mat = {r['ID']: r for r in sheet_rows['SGR_Materials']}
+        if len(materials) != len(sheet_mat) \
+                or material_ids != set(sheet_mat):
+            rep.error('fixtures.count', 'materials',
+                      'materials join does not cover the sheet rows')
+        for row in materials:
+            if row.get('sheet_found_at') \
+                    != sheet_mat.get(row.get('id'), {}).get('FoundAt'):
+                rep.error('fixtures.traceability', row.get('id'),
+                          'material FoundAt does not trace to sheet')
+            for lid in row.get('loc_ids', []):
+                if lid not in loc_ids:
+                    rep.error('fixtures.reference', row.get('id'),
+                              f'material maps to unknown {lid}')
+        site_mats = docs['materials_loc_join'].get('site_materials', [])
+        if {r.get('loc_id') for r in site_mats} != site_keys:
+            rep.error('fixtures.count', 'site_materials',
+                      'site materials do not cover the 26 gate sites')
+        for row in site_mats:
+            if row.get('site_material') not in sites_src:
+                rep.error('fixtures.reference', row.get('loc_id'),
+                          'site material string not in sites.dart')
+            cand = row.get('candidate_sheet_material_id')
+            if cand is not None and cand not in material_ids:
+                rep.error('fixtures.reference', row.get('loc_id'),
+                          f'candidate material {cand} does not resolve')
+        recipes = docs['crafting'].get('recipes', [])
+        sheet_rcp = {r['RecipeID']: r for r in sheet_rows['SGR_Crafting']}
+        if len(recipes) != len(sheet_rcp):
+            rep.error('fixtures.count', 'crafting',
+                      f'{len(recipes)} recipes != {len(sheet_rcp)} '
+                      'sheet rows')
+        gear_subset = sum(bool(r.get('gear_subset')) for r in recipes)
+        if docs['crafting'].get('counts', {}).get('gear_subset') \
+                != gear_subset:
+            rep.error('fixtures.count', 'crafting',
+                      'crafting gear_subset count disagrees with rows')
+        sheet_item_ids = {r['ID'] for rows in sheet_rows.values()
+                          for r in rows if 'ID' in r}
+        for row in recipes:
+            src = sheet_rcp.get(row.get('recipe_id'))
+            if src is None or row.get('item_id') != src['ItemID'] \
+                    or row.get('sheet_materials') != src['Materials']:
+                rep.error('fixtures.traceability', row.get('recipe_id'),
+                          'recipe does not trace to its sheet row')
+            if row.get('item_id') not in sheet_item_ids:
+                rep.error('fixtures.reference', row.get('recipe_id'),
+                          f"item {row.get('item_id')} does not resolve "
+                          'to a sheet ID')
+            if row.get('base_tier') != 'E' or not row.get('tier_rule') \
+                    or not row.get('station'):
+                rep.error('fixtures.shape', row.get('recipe_id'),
+                          'recipe lacks BaseTier E, TierRule or station')
+            for mat in row.get('materials', []):
+                if mat.get('id') not in material_ids \
+                        or not isinstance(mat.get('qty'), int) \
+                        or mat['qty'] <= 0:
+                    rep.error('fixtures.reference', row.get('recipe_id'),
+                              f"material {mat} does not resolve to a "
+                              'sheet material with positive qty')
+        relics = docs['relic_traits'].get('relics', [])
+        if {r.get('loc_id') for r in relics} != site_keys:
+            rep.error('fixtures.count', 'relic_traits',
+                      'relic traits do not cover the 26 gate sites')
+        for row in relics:
+            if row.get('relic_name') not in sites_src \
+                    or row.get('site_material') not in sites_src:
+                rep.error('fixtures.reference', row.get('loc_id'),
+                          'relic/site-material string not in sites.dart')
+            for key in row:
+                if re.search(r'crp|corrupt|label|alignment', key, re.I):
+                    rep.error('fixtures.relic_field', row.get('loc_id'),
+                              f'relic field {key!r} is excluded pending '
+                              'the provenance call')
+            if not row.get('trait') or not row.get('protection_flavour'):
+                rep.error('fixtures.shape', row.get('loc_id'),
+                          'relic row lacks trait/protection flavour')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
