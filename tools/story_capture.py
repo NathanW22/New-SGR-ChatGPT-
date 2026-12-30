@@ -21,11 +21,13 @@ def capture(save,path):
         args=['dart','tools/story_forge.dart','--host']
         if expected is not None:
             args+=['--save',str(save.resolve())]
+        if 'actor' in draft['recipe']:
+            args+=['--actor',draft['recipe']['actor']]
         replay=subprocess.check_output(args,input=json.dumps(inputs).encode(),cwd=ROOT)
         check(json.loads(replay)==draft,'The stored request does not reproduce the draft. Archive edited work separately.')
-        revisions=list((BASE/'story-forge').iterdir())
+        revisions=list((BASE/'story-forge-160').iterdir())
         check(len(revisions)==1,'Select the appropriate Story Forge revision')
-        pin='story-forge@'+revisions[0].name
+        pin='story-forge-160@'+revisions[0].name
         verify(BASE,pin)
         uses=[dict(skill=pin,role='workflow',how='Compile the linked scene from the recorded seed and locks.')]
         vault=save/'asset-skills'
@@ -35,7 +37,7 @@ def capture(save,path):
                   roles={'setting':draft['preview']['location'],'story':draft['preview']['opening']})
         return record(vault,spec,('scene.json',path.read_bytes()),pair(ROOT/'tools/story_forge.dart'),
                       [pair(ROOT/k) for k in ['lib/core/story_forge.dart','lib/core/story_bank.dart',
-                                               'lib/core/npc_compiler.dart','lib/core/campaign_folder.dart']])
+                                               'lib/core/npc_compiler.dart','lib/core/campaign_folder.dart','lib/core/social.dart']])
     return locked(save,work)
 
 

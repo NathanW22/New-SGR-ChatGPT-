@@ -160894,6 +160894,247 @@
       "origin": "Reconstructed from conversational gameplay, not native runtime export",
       "turn_note": "Turn 5 is a provisional migration counter; original engine turn unavailable. History includes pre-checkpoint events."
     },
+    "social": {
+      "actors": {
+        "circle-anja-brell": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Pay off a debt",
+          "reliability": {}
+        },
+        "circle-bex-dallo": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Retire peacefully",
+          "reliability": {}
+        },
+        "circle-corren-vale": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Discover lost knowledge",
+          "reliability": {}
+        },
+        "circle-daro-ess": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Master a discipline",
+          "reliability": {}
+        },
+        "circle-den-orro": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Find a missing friend",
+          "reliability": {}
+        },
+        "circle-halen-drex": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Mentor a successor",
+          "reliability": {}
+        },
+        "circle-ilen-marr": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Secure a home",
+          "reliability": {}
+        },
+        "circle-jorad-fenn": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Master a discipline",
+          "reliability": {}
+        },
+        "circle-kesa-rinn": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Build a business",
+          "reliability": {}
+        },
+        "circle-lio-sen": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Master a discipline",
+          "reliability": {}
+        },
+        "circle-mira-quell": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Find a missing friend",
+          "reliability": {}
+        },
+        "circle-neris-korr": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Protect family",
+          "reliability": {}
+        },
+        "circle-nima-voss": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Pay off a debt",
+          "reliability": {}
+        },
+        "circle-orris-kel": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Pay off a debt",
+          "reliability": {}
+        },
+        "circle-pava-tir": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Discover lost knowledge",
+          "reliability": {}
+        },
+        "circle-sera-dain": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Mentor a successor",
+          "reliability": {}
+        },
+        "circle-siva-thale": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Protect family",
+          "reliability": {}
+        },
+        "circle-tal-renna": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Expose corruption",
+          "reliability": {}
+        },
+        "circle-tovan-jett": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Find a missing friend",
+          "reliability": {}
+        },
+        "circle-varo-pell": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [],
+          "objective": "Master a discipline",
+          "reliability": {}
+        },
+        "mace_windu": {
+          "goal": "NO_AGENDA",
+          "memory": [],
+          "reliability": {}
+        },
+        "rick_skywalker": {
+          "goal": "NO_AGENDA",
+          "memory": [],
+          "reliability": {}
+        },
+        "san_hill": {
+          "goal": "NO_AGENDA",
+          "memory": [],
+          "reliability": {}
+        },
+        "unknown_woman_92": {
+          "goal": "NO_AGENDA",
+          "memory": [],
+          "reliability": {}
+        },
+        "veyra_senn": {
+          "goal": "PURSUE_OBJECTIVE",
+          "memory": [
+            {
+              "code": "PRIOR_0",
+              "ref": "prior:veyra_senn:0"
+            },
+            {
+              "code": "PRIOR_1",
+              "ref": "prior:veyra_senn:1"
+            },
+            {
+              "code": "PRIOR_2",
+              "ref": "prior:veyra_senn:2"
+            },
+            {
+              "code": "PRIOR_3",
+              "ref": "prior:veyra_senn:3"
+            },
+            {
+              "code": "PRIOR_4",
+              "ref": "prior:veyra_senn:4"
+            },
+            {
+              "code": "PRIOR_5",
+              "ref": "prior:veyra_senn:5"
+            }
+          ],
+          "objective": "Refinery reconnaissance",
+          "reliability": {}
+        }
+      },
+      "events": {
+        "prior:veyra_senn:0": {
+          "action": null,
+          "code": "PRIOR_0",
+          "kind": "prior",
+          "text": "Rick is a Jedi",
+          "turn": 5,
+          "witnesses": [
+            "veyra_senn"
+          ]
+        },
+        "prior:veyra_senn:1": {
+          "action": null,
+          "code": "PRIOR_1",
+          "kind": "prior",
+          "text": "Undercover Sith investigation",
+          "turn": 5,
+          "witnesses": [
+            "veyra_senn"
+          ]
+        },
+        "prior:veyra_senn:2": {
+          "action": null,
+          "code": "PRIOR_2",
+          "kind": "prior",
+          "text": "Shell corporation established six months ago",
+          "turn": 5,
+          "witnesses": [
+            "veyra_senn"
+          ]
+        },
+        "prior:veyra_senn:3": {
+          "action": null,
+          "code": "PRIOR_3",
+          "kind": "prior",
+          "text": "Republic communications relay",
+          "turn": 5,
+          "witnesses": [
+            "veyra_senn"
+          ]
+        },
+        "prior:veyra_senn:4": {
+          "action": null,
+          "code": "PRIOR_4",
+          "kind": "prior",
+          "text": "Armed personnel",
+          "turn": 5,
+          "witnesses": [
+            "veyra_senn"
+          ]
+        },
+        "prior:veyra_senn:5": {
+          "action": null,
+          "code": "PRIOR_5",
+          "kind": "prior",
+          "text": "Secured underground level",
+          "turn": 5,
+          "witnesses": [
+            "veyra_senn"
+          ]
+        }
+      },
+      "motifs": [],
+      "promises": {},
+      "reports": {},
+      "schema": 1
+    },
     "world_sim": {
       "activities": {},
       "cursor": 2919,
@@ -160906,5 +161147,5 @@
   },
   "revision": 0,
   "schema": 1,
-  "sha256": "d392d27bcb4b94b771c92391372fa5e69c012d00bdd8a8c70ebcf736391d7aef"
+  "sha256": "22241efce22645c3aec9dafff80e52d98f333c997747309731e0f53252ce0e7c"
 }

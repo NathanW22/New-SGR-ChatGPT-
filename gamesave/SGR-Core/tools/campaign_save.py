@@ -51,6 +51,9 @@ def validate(records):
     for k in ('vitality','force'):
         require(type(pc.get('max_'+k)) is int and pc[k]<=pc['max_'+k], 'Resource exceeds maximum')
     require(isinstance(records['history'].get('events'),list), 'Missing event ledger')
+    if 'social' in records:
+        from social import validate as validate_social
+        validate_social(records['social'],clock['turn'])
     if 'world_sim' in records:
         from world_sim import minute
         w=records['world_sim']
@@ -75,7 +78,7 @@ def load(root):
 def project(root,obj):
     require(not (root/'pending_save_flush.json').exists() or read(root/'pending_save_flush.json')==[],'Pending campaign writes')
     for k,v in obj['records'].items():
-        if k in RECORDS or k in ('appearance','world_sim'): atomic(root/(k+'.json'),v)
+        if k in RECORDS or k in ('appearance','world_sim','social'): atomic(root/(k+'.json'),v)
     atomic(root/'pending_save_flush.json',[])
 
 def locked(root, fn):
@@ -94,6 +97,8 @@ def initialize(root,world_seed=None):
         from world_sim import advance
         if records['clock_state'].get('local_time') is not None or world_seed:
             records['world_sim']=advance(records,updates=world_seed)
+        from social import seed
+        records['social']=seed(records)
         obj=envelope(records,0,{})
         atomic(root/SNAPSHOT,obj); project(root,obj); return load(root)
     return locked(root,work)
@@ -113,6 +118,7 @@ def commit(root, proposal, *, preview=False):
         require(proposal['expected_revision']==old['revision'],'Stale revision')
         changes=proposal['records']; require(set(changes)<=set(RECORDS),'Unknown record')
         records=copy.deepcopy({**old['records'],**changes})
+        records.pop('social',None)
         records.pop('world_sim',None)
         validate(records)
         ctx=records['context_pack']
@@ -129,6 +135,8 @@ def commit(root, proposal, *, preview=False):
         if before.get('local_time') is not None or 'world_sim' in old['records'] or 'world_updates' in proposal:
             records['world_sim']=advance(records,old['records'].get('world_sim'),before,
                 updates=proposal.get('world_updates'),prior_npcs=old['records']['npcs'],action=action)
+        from social import advance as social_step
+        records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]))
         validate(records)
         obj=envelope(records,old['revision']+1,{**old['actions'],action:fingerprint})
         if preview: return obj

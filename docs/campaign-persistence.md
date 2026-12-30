@@ -1,4 +1,6 @@
-# Shared campaign folders · SGR 1.5.0
+# Shared campaign folders · SGR 1.6.0
+
+Use [social memory](social.md) to include witnessed events, promises, reports and goals in the same gameplay transaction.
 
 See [living world](living-world.md) for timed changes, the read-only preview command and the private world_sim record.
 

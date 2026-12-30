@@ -1,4 +1,4 @@
-# SGR 1.5.4 · Update game
+# SGR 1.6.0 · Update game
 
 **Trigger** — When the player says **update game** and attaches an SGR release ZIP, pause narration and perform maintenance. This is an out-of-story command. Spend no turn, advance no clock and make no player decisions. The file-enabled AI host performs the update. The in-game narrator cannot install an attachment.
 
@@ -9,8 +9,8 @@
 3. Use Python 3.11 or later. Existing SQLite Gates and Dispatch replays also use Dart on PATH. From the trusted matching release, run the check and then apply on success. Replace the two paths with the actual files.
 
 ```sh
-python3 tools/update_game.py --zip /path/SGR-1.5.4.zip --save /path/current-save --check
-python3 tools/update_game.py --zip /path/SGR-1.5.4.zip --save /path/current-save
+python3 tools/update_game.py --zip /path/SGR-1.6.0.zip --save /path/current-save --check
+python3 tools/update_game.py --zip /path/SGR-1.6.0.zip --save /path/current-save
 ```
 
 4. Confirm the success result and read `SGR-RESUME.json`. Use the complete new `SGR-Core/` inside the current save for game rules, generation and tools. Save state takes precedence over example and seed data. Retain the sibling backup. For an uploaded copy, return a new private ZIP of the updated campaign and keep the original upload intact. For a writable local campaign, report the saved path and backup.
@@ -27,17 +27,17 @@ The tool verifies the complete manifest, stages a separate copy, installs every 
 
 ## Campaign checks on every update
 
-Follow [the rebuild procedure](docs/rebuild.md). Read the installation receipt and compare its checkpoint with the verified save. Regenerate any exported Contacts file after a checkpoint change. Discard older unsubmitted relay drafts. Never advance the simulation to catch up to wall time.
+Follow [the rebuild procedure](docs/rebuild.md). Verify the [social ledger](docs/social.md) after migration. Existing knowledge and assigned reports can be indexed. Do not infer past promises from a meeting, order or rumor. Read the installation receipt and compare its checkpoint with the verified save. Regenerate any exported Contacts file after a checkpoint change. Discard older unsubmitted relay drafts. Never advance the simulation to catch up to wall time.
 
 ## Recovery and release policy
 
 For an explicitly requested rollback, close the app and run `python3 tools/update_game.py --save /path/current-save --rollback`. It checks the backup fingerprint and retains the later campaign separately.
 
-| Change | Next version from 1.5.4 |
+| Change | Next version from 1.6.0 |
 | --- | --- |
-| Small fix, data expansion or polish | 1.5.5 |
-| Substantial feature within one system | 1.6.0 |
+| Small fix, data expansion or polish | 1.6.1 |
+| Substantial feature within one system | 1.7.0 |
 | Major change affecting the whole game | 2.0.0 |
 
-Increment only the relevant number and reset the numbers to its right. Run `python3 tools/package_release.py --next small`, `--next feature` or `--next major` to calculate the number. Update the package, updater, runtime and preview version together. Rebuild the preview, run python3 tools/preview/build_contacts.py and python3 tools/register_release.py, verify the asset archive, run tests and package with `python3 tools/package_release.py`. Never reuse a version for different release contents.
+Increment only the relevant number and reset the numbers to its right. Run `python3 tools/package_release.py --next small`, `--next feature` or `--next major` to calculate the number. Update the package, updater, runtime and preview version together. Rebuild the preview, run python3 tools/preview/build_contacts.py, python3 tools/last_call.py and python3 tools/register_release.py, verify the asset archive, run tests and package with `python3 tools/package_release.py`. Never reuse a version for different release contents.
 

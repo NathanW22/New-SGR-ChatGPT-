@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'social.dart';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as path;
 
@@ -108,6 +109,8 @@ void validateCampaign(JsonMap data) {
           pc['max_$k'] is int && pc[k] <= pc['max_$k'], '$k exceeds maximum');
   }
   _check(records['history']['events'] is List, 'Missing event history');
+  if (records.containsKey('social'))
+    validateSocial(records['social'], clock['turn']);
   final gate = records['gate_run'], status = scene['gate'] ?? {};
   _check(gate['active'] == status['active'], 'Inconsistent Gate state');
   if (gate['active'] == true) {
@@ -150,7 +153,12 @@ class FolderCampaign {
 
   void _project(JsonMap snapshot) {
     final records = snapshot['records'];
-    for (final key in [...campaignRecords, 'appearance', 'world_sim']) {
+    for (final key in [
+      ...campaignRecords,
+      'appearance',
+      'world_sim',
+      'social'
+    ]) {
       if (records.containsKey(key)) _write('$key.json', records[key]);
     }
     _write('pending_save_flush.json', []);
@@ -164,7 +172,8 @@ class FolderCampaign {
       required String prose,
       required String objective,
       required List<String> choices,
-      String? contactId}) {
+      String? contactId,
+      RelayOutcome? relay}) {
     _check(
         action.trim().isNotEmpty &&
             prose.trim().isNotEmpty &&
@@ -202,12 +211,19 @@ class FolderCampaign {
         'action_id': id,
         'action': action,
         if (contactId != null) 'contact_id': contactId,
+        if (relay != null) 'relay_status': relay.status,
         'event': prose,
         'turn': clock['turn'],
         'day': clock['day'],
         'time': clock['local_time']
       };
+      if (relay != null) {
+        _check(records['social'] != null && relay.recipient == contactId,
+            'Update the linked campaign before attempting a relay.');
+      }
       final changes = {
+        if (records['social'] != null)
+          'social': nativeSocial(records, id, clock['turn'], relay),
         'clock_state': clock,
         'context_pack': context,
         'history': {

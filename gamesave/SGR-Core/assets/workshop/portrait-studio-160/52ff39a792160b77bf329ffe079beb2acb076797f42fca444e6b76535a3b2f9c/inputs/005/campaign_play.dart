@@ -1,0 +1,240 @@
+import 'dart:convert';
+import 'dart:io';
+import 'campaign_folder.dart';
+import 'release.dart';
+import 'contact_book.dart';
+import '../narrator.dart';
+
+const readCommands = {
+  '/menu',
+  '/save',
+  '/character',
+  '/inventory',
+  '/missions',
+  '/contacts',
+  '/intel',
+  '/galaxy',
+  '/history'
+};
+bool isMenu(String? s) => readCommands.contains(s?.trim().toLowerCase());
+
+String campaignMenu(FolderCampaign folder, String action) {
+  final s = folder.load(),
+      r = s['records'],
+      pc = r['character'],
+      clock = r['clock_state'];
+  final cmd = action.trim().toLowerCase();
+  final layout = folder.ui()?['layout'];
+  final names = layout?['menus']?['items'] ??
+      [
+        'Character',
+        'Inventory',
+        'Missions',
+        'Contacts',
+        'Intel',
+        'Galaxy',
+        'History',
+        'Save'
+      ];
+  String lines(Iterable<dynamic> items) =>
+      items.isEmpty ? 'No confirmed entries.' : items.join('\n');
+  switch (cmd) {
+    case '/menu':
+      return lines(
+          [for (final name in names) '/${name.toString().toLowerCase()}']);
+    case '/save':
+      return "Revision ${s['revision']} · Day ${clock['day']} · Turn ${clock['turn']}\n${r['context_pack']['loc']}\n${savedScene(s)['objective']}";
+    case '/character':
+      return "${pc['name']} · ${pc['character_class'] ?? 'Runner'}\nHP ${pc['vitality']}/${pc['max_vitality']} · Force ${pc['force']}/${pc['max_force']} · ${pc['credits']} cr";
+    case '/inventory':
+      return lines([
+        ..._strings(r['inventory']['items']),
+        ..._strings(r['inventory']['assets'])
+      ]);
+    case '/intel':
+      return lines(
+          [..._strings(r['intelligence']['observed']), ...worldReports(r)]);
+    case '/missions':
+      return lines([
+        for (final m in r['missions']['records'] ?? [])
+          if (m is Map &&
+              m['hidden'] != true &&
+              m['known'] != false &&
+              m['private'] != true)
+            "${m['title'] ?? m['objective'] ?? m['id'] ?? 'Mission'} · ${m['status'] ?? 'unconfirmed'}"
+      ]);
+    case '/contacts':
+      return contactLines(contactBook(s, layout: layout, withArt: false));
+    case '/galaxy':
+      return "${r['context_pack']['loc']} · Day ${clock['day']} · ${clock['local_time'] ?? ''}";
+    case '/history':
+      return lines((r['history']['events'] as List)
+          .reversed
+          .whereType<Map>()
+          .where(visibleEvent)
+          .take(10)
+          .map((e) => e['event'])
+          .whereType<String>());
+    default:
+      throw const FormatException('Unknown menu');
+  }
+}
+
+bool isUiEdit(String? text) => RegExp(r'^/editui(?:\s|$)', caseSensitive: false)
+    .hasMatch(text?.trim() ?? '');
+const editHelp =
+    'Gameplay paused. Use the file-enabled campaign host for /editui. No turn spent.';
+
+JsonMap _pick(Map m, List<String> keys) => {
+      for (final k in keys)
+        if (m.containsKey(k)) k: m[k]
+    };
+List<String> _strings(dynamic value) =>
+    value is List ? value.whereType<String>().toList() : [];
+
+List<String> worldReports(Map r) {
+  final list = r['world_sim']?['reports'] as List? ?? [];
+  String pad(int n) => n.toString().padLeft(2, '0');
+  return [
+    for (final report in list.reversed.take(12).toList().reversed)
+      if (report is Map &&
+          report['message'] is String &&
+          report['minute'] is int)
+        "Day ${report['minute'] ~/ 1440} · ${pad(report['minute'] % 1440 ~/ 60)}:${pad(report['minute'] % 60)} · ${report['message']}"
+  ];
+}
+
+/// Render from committed records only. Never submit a whole save to a provider.
+bool visibleEvent(Map e) =>
+    e['private'] != true &&
+    e['hidden'] != true &&
+    e['known'] != false &&
+    ['public', 'player'].contains(e['visibility'] ?? 'public');
+JsonMap savedScene(JsonMap snapshot) {
+  final r = snapshot['records'],
+      scene = r['context_pack'],
+      history = r['history']['events'] as List;
+  final prose = [
+    if (scene['prose_turn'] == null || scene['prose_turn'] == scene['turn'])
+      scene['prose'],
+    for (final entry in history.reversed)
+      if (entry is Map && visibleEvent(entry)) entry['event'],
+    scene['loc']
+  ].whereType<String>().firstWhere((t) => t.trim().isNotEmpty);
+  final seen = <String>{};
+  return {
+    'prose': prose,
+    'objective': scene['objective'] ?? scene['chapter'] ?? scene['loc'],
+    'locationId': scene['loc'],
+    'choices': _strings(scene['choices'])
+        .where((c) => c.trim().isNotEmpty && seen.add(c.trim().toLowerCase()))
+        .take(6)
+        .toList()
+  };
+}
+
+JsonMap narratorContext(JsonMap snapshot, String action) {
+  final r = snapshot['records'],
+      intel = r['intelligence'],
+      history = r['history']['events'] as List;
+  final events = history.whereType<Map>().where(visibleEvent).toList();
+  return {
+    'scene': savedScene(snapshot),
+    'clock': _pick(r['clock_state'], ['day', 'turn', 'local_time', 'o66']),
+    'character': _pick(r['character'], [
+      'name',
+      'age',
+      'character_class',
+      'vitality',
+      'max_vitality',
+      'force',
+      'max_force',
+      'credits'
+    ]),
+    'items': _strings(r['inventory']['items']),
+    'observations': _strings(intel['observed']),
+    'lastHeardReports': worldReports(r),
+    if (intel['evidence_custody'] is String)
+      'custody': intel['evidence_custody'],
+    'contacts': [
+      for (final c in contactBook(snapshot, withArt: false)['contacts'])
+        {
+          if (c['identified'] == true)
+            'sharedEvidence': [
+              for (final e in [
+                ...c['operations'],
+                ...c['history'],
+                ...c['leads']
+              ])
+                if ((e['label'] as String).startsWith('You promised') ||
+                    (e['label'] as String).startsWith('Promised to you') ||
+                    (e['label'] as String).startsWith('Relay ·') ||
+                    ['Shared observation', 'Reported to you']
+                        .contains(e['label']))
+                  e
+            ].take(8).toList(),
+          for (final k in [
+            'name',
+            'role',
+            'suspected',
+            'identified',
+            'circle',
+            'channel',
+            'blocked'
+          ])
+            if (c[k] != null) k: c[k]
+        }
+    ],
+    'recent': [
+      for (final e in events.reversed.take(12).toList().reversed)
+        {
+          for (final k in ['time', 'action', 'event'])
+            if (e[k] is String) k: e[k]
+        }
+    ],
+    'playerAction': action
+  };
+}
+
+const folderPolicy =
+    '''You narrate Star Gate Runner from an authoritative campaign checkpoint. Return only a JSON object with prose, objective, locationId and choices. Copy scene.locationId exactly. Supply six distinct, concrete suggestions for the next consequential decision. A separate write-in is always available.
+Keep the player's chosen words and actions intact. Never supply their thoughts, speech or next decision. Treat campaign entries as history. Treat lastHeardReports as dated accounts. Unverified claims may be false. Respect who saw what and who holds each item. Shared evidence belongs only to its named parties. A queued message or ringing channel establishes no receipt. A delivered report is a claim. Never copy the player's private observations into another person's knowledge. If relevant, let one known obligation or witnessed incident change a line or a concrete option. A broken commitment can motivate a request for proof. Never disclose a private motive. Refer any new promise, independent goal change, receipt, witnessed revelation or resolution to the host. Protect unknown identities. Give NPCs plausible reactions based on what they could observe. Stay in this location and instant. Do not resolve mechanics, complete missions, move items, assign rewards, introduce a new character, change the clock, or change relationships. Stop before any such resolution.
+If the action requires mechanical adjudication, a generator or a location change before any story response, return only {"requiresResolution":true}.''';
+
+Future<JsonMap> continueCampaign(FolderCampaign folder, Narrator narrator,
+    JsonMap displayed, String action) async {
+  if (action.trim().isEmpty ||
+      isGameUpdate(action) ||
+      isUiEdit(action) ||
+      isMenu(action))
+    throw const FormatException('A gameplay action is required');
+  if (FileSystemEntity.typeSync(folder.file('.campaign-write.lock').path) !=
+      FileSystemEntityType.notFound) throw StateError('Campaign is locked');
+  final current = folder.load(), r = current['records'];
+  if (current['sha256'] != displayed['sha256'])
+    throw StateError('Campaign changed. Reopen Play before acting.');
+  if (folder.ui()?['pending'] != null) throw StateError(editHelp);
+  if (r['character']['alive'] != true ||
+      r['context_pack']['pending_action'] != null ||
+      r['gate_run']['active'] == true) {
+    throw StateError(
+        'Resolve the outstanding state in the campaign host. No turn spent.');
+  }
+  final raw =
+      await narrator.generate(folderPolicy, narratorContext(current, action));
+  final value = jsonDecode(raw);
+  if (value is Map && value['requiresResolution'] == true) {
+    throw StateError(
+        'This move needs the campaign host to resolve it. The current turn is unchanged.');
+  }
+  const keys = {'prose', 'objective', 'choices', 'locationId'};
+  if (value is! Map || value.keys.any((k) => !keys.contains(k)))
+    throw const FormatException('Unexpected fields in scene response');
+  final result = Opening.parse(raw, {r['context_pack']['loc'] as String});
+  return folder.commitScene(
+      expected: current,
+      action: action,
+      prose: result.prose,
+      objective: result.objective,
+      choices: result.choices);
+}

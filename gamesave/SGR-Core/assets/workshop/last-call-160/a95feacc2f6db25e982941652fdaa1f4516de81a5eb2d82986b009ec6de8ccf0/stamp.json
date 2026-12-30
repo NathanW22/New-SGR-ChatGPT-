@@ -1,0 +1,57 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/last-call.html",
+      "sha256": "0b162e8e0f5dbce31b283d66c2331f8f1fd7357ccaef2df4ad4ff4fca0e19e95",
+      "size": 7776
+    },
+    {
+      "path": "inputs/001/social.py",
+      "sha256": "04ad4e92943e243835883f2a1f3dfcc8f9ccb6b65ada33f13741d076970a9f60",
+      "size": 16152
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "c3891fbf122da8a899d91837d2c07334cfb05d6d4caf89e908916e858179ce69",
+      "size": 8224
+    },
+    {
+      "path": "inputs/003/world_sim.py",
+      "sha256": "3a81f8f47527f4d7513c0bc621bae1dec58d32011b827d81de331eb4e55cff26",
+      "size": 9868
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Last-Call.html",
+    "sha256": "9043caed223dd1ba7e6b68612a6fb87201e112a6b7de57e136e100375261121e",
+    "size": 15496
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/last_call.py",
+    "sha256": "6d7f6d594363f2a1ff8d35b7e8a832159c9d65a50a5edba35cc5994117150380",
+    "size": 4796
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 tools/last_call.py. Resolve each path from an independent copy of the same opening. Keep custom actions pending for a narrator.",
+    "name": "last-call-160",
+    "provenance": "source",
+    "roles": {
+      "layout": "Inline harbor illustration and a local two-perspective inspection panel.",
+      "mechanics": "Six outcomes generated from the social resolver.",
+      "story": "A ferry, an obligation and a warning with uncertain delivery."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/last-call.html",
+        "tools/social.py",
+        "tools/campaign_save.py",
+        "tools/world_sim.py"
+      ],
+      "release": "1.6.0"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

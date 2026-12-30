@@ -10,7 +10,7 @@ from ui_edit import load as load_ui
 
 
 def visible(event):
-    return isinstance(event,dict) and event.get('private') is not True and event.get('visibility','public') in ('public','player')
+    return isinstance(event,dict) and event.get('private') is not True and event.get('hidden') is not True and event.get('known') is not False and event.get('visibility','public') in ('public','player')
 
 
 def resume(root):
@@ -53,7 +53,7 @@ def export(root, target):
         require(not (root/'ui').is_symlink() and not (root/'appearance').is_symlink(),'Linked save directory')
         keep={SNAPSHOT:encode(snap),'pending_save_flush.json':encode([])}
         records=snap['records']
-        for key in (*RECORDS,'appearance','world_sim'):
+        for key in (*RECORDS,'appearance','world_sim','social'):
             if key in records:
                 keep[key+'.json']=encode(records[key])
         for name in ('campaign_previous.json','ui/ui_state.json'):

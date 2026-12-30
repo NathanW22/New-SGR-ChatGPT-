@@ -135,6 +135,43 @@ void main() {
     expect(r['context_pack']['choices'], hasLength(7));
   });
 
+  test(
+      'separate private observations and motives from the visible contact brief',
+      () {
+    final r = checkpoint['records'];
+    final s = r['social'];
+    final a = s['actors']['dispatcher'];
+    a['goal'] = 'SECRET_GOAL';
+    a['memory'] = [
+      {'code': 'PRIVATE', 'ref': 'hidden'},
+      {'code': 'BELL', 'ref': 'bell'}
+    ];
+    s['events']['hidden'] = {
+      'code': 'PRIVATE',
+      'kind': 'observe',
+      'turn': 0,
+      'witnesses': ['dispatcher', 'pilot'],
+      'text': 'SECRET_CARGO',
+      'shared': false
+    };
+    s['events']['bell'] = {
+      'code': 'BELL',
+      'kind': 'observe',
+      'turn': 0,
+      'witnesses': ['dispatcher', 'pilot'],
+      'text': 'Second bell',
+      'shared': true
+    };
+    s['motifs'].add('MOT_SECRET');
+    r['history']['events'].add({'hidden': true, 'event': 'SECRET_SHIP'});
+    final view = jsonEncode(narratorContext(checkpoint, 'Listen'));
+    expect(view, contains('Second bell'));
+    expect(view, isNot(contains('SECRET')));
+    expect(campaignMenu(folder, '/history'), isNot(contains('SECRET')));
+    a['memory'].add({'code': 'FALSE', 'ref': 'bell'});
+    expect(() => validateCampaign(checkpoint), throwsFormatException);
+  });
+
   testWidgets(
       'Play links the adjacent gamesave and reopens the exact decision on a phone',
       (tester) async {

@@ -1,6 +1,12 @@
-# Star Gate Runner · 1.5.4
+# Star Gate Runner · 1.6.0
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.6.0
+
+Play [Last Call](docs/SGR-Last-Call.html) to try an isolated encounter with six paths and a seventh custom action for a narrator. Inspect both NPC perspectives after each decision. In one branch the dispatcher owes you a favor, but the guard never heard your warning.
+
+[Social memory](docs/social.md) adds a 32-entry memory per character, one active goal, attributed reports, explicit receipt, deadlines, promises, directional reliability and recurring motifs. Story Forge can read the selected NPC's private perspective. Contacts shows only the player's side of shared evidence and obligations. Linked Play saves relay outcomes and expires turn-based commitments. The file-enabled campaign host handles new social decisions and elapsed time. The separate SQLite simulation is unchanged.
 
 ## New in 1.5.4
 
@@ -15,7 +21,7 @@ The root holds the game source. In the full project checkout, `gamesave/` holds 
 
 ## Next milestone
 
-1.6.0 will focus on witness-specific memory, promises, report delivery and changes of agenda. Preserve the distinction between a relay attempt and a confirmed receipt. Future milestones will connect choices to those memories, unify progression and consequences, then integrate the full campaign loop for 2.0.0.
+1.7.0 will connect earned XP, spendable advancement points and equipment consequences to the same verified turn. Later releases will expand faction and ship progression before the integrated story director in 2.0.0.
 
 ## New in 1.5.2
 
@@ -90,7 +96,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.5.4 release verification
+## SGR 1.6.0 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

@@ -2,7 +2,9 @@
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
 
-**Contacts · 1.5.4** — Read docs/contacts.md. On /contacts open the current player-only roster. Selecting a person opens their local overview. Only a confirmed comm relay attempt spends a turn. Validate the request against the current save with tools/relay.dart and verify the result. Never transmit real messages. Keep proposed background expansions separate from the active campaign.
+**Social memory · 1.6.0** — Read docs/social.md before adjudicating linked gameplay. Consult the relevant actor privately, establish actual witnesses and check deadlines. Include any earned social_updates in the same preview and commit as the story action. A queued or ringing relay establishes no receipt. Never give a bystander privileged information. Never send private actor briefs to a provider or display them on public screens. Use the motive and nearest relevant obligation to shape one specific reaction or suggestion. Keep six meaningful suggestions and a seventh free action. The Last Call demo is separate from a live save.
+
+**Contacts · 1.6.0** — Read docs/contacts.md. On /contacts open the current player-only roster. Selecting a person opens their local overview. Only a confirmed comm relay attempt spends a turn. Validate the request against the current save with tools/relay.dart and verify the result. Never transmit real messages. Keep proposed background expansions separate from the active campaign.
 
 After the backstory is provided, realize Known contacts through ContactWeb using existing sheets, locked ties and stable IDs. Use tools/contact_web.dart for existing generator sheets. Keep every unobserved link private. Preserve the frontier until the peer is needed. Do not assign a new identity to an existing contact or create a second record when promoting a linked person.
 

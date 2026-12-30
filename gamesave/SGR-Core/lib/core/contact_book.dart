@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'campaign_folder.dart';
+import 'social.dart';
 
 const _networkArt = {
   '1deb4fa4f71ebaad36d1343673ce8375b521edf504a35b5d0322d994887e9123': 4,
@@ -337,6 +338,19 @@ JsonMap contactBook(JsonMap snapshot,
               item['text'],
               source: item['source']);
         }
+      }
+    }
+    if (identified && details) {
+      for (final (group, label, value, source) in socialRows(r, id)) {
+        add(
+            group == 'leads'
+                ? leads
+                : group == 'history'
+                    ? events
+                    : work,
+            label,
+            value,
+            source: source);
       }
     }
     final known = _map(_map(_map(r['appearance'])['characters'])[id]);

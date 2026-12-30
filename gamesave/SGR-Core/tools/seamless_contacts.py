@@ -8,6 +8,7 @@ from pathlib import Path
 
 from campaign_save import load, require
 from portrait_brief import KEYS
+from social import contact_rows
 from ui_edit import run
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -190,6 +191,9 @@ def project(save, with_art=True):
                 elif visible(e):
                     add('leads' if e.get('confirmed') is False else group,
                         text(e.get('label')) or text(e.get('time')) or 'Recorded', e.get('text'), e.get('source'))
+        if identified:
+            for row in contact_rows(r.get('social',{}),r['character']['id'],who):
+                add(*row)
         card['history'].reverse()
         known = r.get('appearance', {}).get('characters', {}).get(who, {})
         fp = text(known.get('known'))

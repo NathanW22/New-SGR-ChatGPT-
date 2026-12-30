@@ -76,6 +76,15 @@ def migrate(snapshot):
         r['world_sim'] = dict(schema=1, cursor=minute(r['clock_state']), activities={},
                               events=[], threads={}, trust={}, reports=[])
         changes.append('Initialized world ledger at the saved minute without replaying time')
+    from social import seed
+    if 'social' not in r:
+        r['social'] = seed(r)
+        changes.append('Indexed existing knowledge and goals for '+str(len(people))+' contacts without advancing the campaign')
+    else:
+        count = len(r['social']['actors'])
+        seed(r, r['social'])
+        if len(r['social']['actors']) != count:
+            changes.append('Restored missing social index entries')
     if not changes:
         return snapshot, []
     verify_preserved(snapshot['records'], r)

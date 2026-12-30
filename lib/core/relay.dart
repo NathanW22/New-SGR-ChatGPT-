@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'campaign_folder.dart';
 import 'contact_book.dart';
+import 'social.dart';
 
 const relayModes = [
   'Request a callback',
@@ -67,6 +68,15 @@ JsonMap attemptRelay(FolderCampaign folder, JsonMap request,
       RegExp('inbox|mailbox|desk|terminal|beacon', caseSensitive: false)
           .hasMatch(route);
   final live = mode == relayModes[2];
+  final status = roll < 15
+      ? 'failed'
+      : roll < 35
+          ? 'busy'
+          : live && desk
+              ? 'unanswered'
+              : live
+                  ? 'ringing'
+                  : 'queued';
   final result = roll < 15
       ? 'The signal breaks before the relay can confirm a connection.'
       : roll < 35
@@ -103,9 +113,12 @@ JsonMap attemptRelay(FolderCampaign folder, JsonMap request,
       objective: scene['objective'] ?? scene['loc'],
       choices:
           next.where((s) => used.add(s.trim().toLowerCase())).take(6).toList(),
+      relay: RelayOutcome(
+          c['contact_id'], route, status, message.isEmpty ? mode : message),
       contactId: c['contact_id']);
   return {
     'result': prose,
+    'status': status,
     'revision': saved['revision'],
     'checkpoint': saved['sha256']
   };
