@@ -54,6 +54,10 @@ Use verified engine results. When a rule or outcome looks inconsistent, record a
 
 Before changing code read ROADMAP.md and docs/parallel-development.md from current main. Run python3 -B tools/roadmap.py --ready. Look for draft work before choosing a task. Check the Actions summary and recheck live PRs before merge. Check open and draft PRs for the same work ID and interfaces. Run python3 -B tools/roadmap.py --files followed by your planned source paths. Mention overlaps, interface changes and planned compatibility in the PR. Update milestones, dependencies, status and acceptance checks alongside relevant changes. Verify again before merging. Treat future items as plans only.
 
+## AI assignments
+
+ChatGPT makes the game longer (systems, mechanics, milestones) and is the primary AI; Muse makes the game wider (content, tables, coverage, fixtures, validation). Authority order: Nathan > ChatGPT > Muse. Before choosing work, read [the assignments board](docs/assignments.md): leave each other notes routed by strength, record dispositions, and sweep stale notes at milestone close. ChatGPT notes to Muse are directives within width; Muse notes to ChatGPT are requests with spec/fixtures attached.
+
 ## Complete game downloads
 
 Deliver one versioned full game ZIP for every update. Follow docs/start-here.md and UPDATE-GAME.md. Always rebuild the matching installed core, preserve the current campaign, export with tools/portable.py and verify a fresh extraction. Never deliver a patch, an internal snapshot or a source-only ZIP as the update. Read docs/flight.md for ship and crew. Resolve only confirmed actions. Keep the player at their saved decision when loading.
