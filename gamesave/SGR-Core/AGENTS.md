@@ -1,3 +1,11 @@
+## Coordinate development
+
+Before changing code read ROADMAP.md from current main. Check open and draft PRs for the same work ID and interfaces. Run python3 -B tools/roadmap.py --files followed by your planned source paths. Mention overlaps, interface changes and planned compatibility in the PR. Update milestones, dependencies, status and acceptance checks alongside relevant changes. Verify again before merging. Treat future items as plans only.
+
+## Complete game downloads
+
+Deliver one versioned full game ZIP for every update. Follow docs/start-here.md and UPDATE-GAME.md. Always rebuild the matching installed core, preserve the current campaign, export with tools/portable.py and verify a fresh extraction. Never deliver a patch, an internal snapshot or a source-only ZIP as the update. Read docs/flight.md for ship and crew. Resolve only confirmed actions. Keep the player at their saved decision when loading.
+
 # SGR generation and continuity
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.

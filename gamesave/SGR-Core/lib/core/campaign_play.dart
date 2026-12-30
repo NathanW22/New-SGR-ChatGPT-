@@ -4,6 +4,7 @@ import 'campaign_folder.dart';
 import 'release.dart';
 import 'progression.dart';
 import 'faction_ledger.dart';
+import 'flight.dart';
 import 'contact_book.dart';
 import '../narrator.dart';
 
@@ -17,6 +18,8 @@ const readCommands = {
   '/intel',
   '/galaxy',
   '/factions',
+  '/ship',
+  '/crew',
   '/history'
 };
 bool isMenu(String? s) => readCommands.contains(s?.trim().toLowerCase());
@@ -69,6 +72,9 @@ String campaignMenu(FolderCampaign folder, String action) {
       ]);
     case '/contacts':
       return contactLines(contactBook(s, layout: layout, withArt: false));
+    case '/ship':
+    case '/crew':
+      return flightLines(r);
     case '/factions':
       final view = factionLines(r).trim();
       return view.isEmpty ? 'No confirmed faction standing.' : view;
@@ -159,6 +165,7 @@ JsonMap narratorContext(JsonMap snapshot, String action) {
       'credits'
     ]),
     if (r['progression'] != null) 'progression': publicProgression(r),
+    if (r['flight']?['ship'] != null) 'ship': publicShip(r),
     if (r['factions'] != null) 'factions': publicFactions(r),
     'items': _strings(r['inventory']['items']),
     'observations': _strings(intel['observed']),

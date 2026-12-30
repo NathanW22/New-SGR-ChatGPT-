@@ -1,4 +1,4 @@
-# Shared campaign folders · SGR 1.8.1
+# Shared campaign folders · SGR 1.9.0
 
 Use [faction contracts](factions.md) for public sponsorship, fees, influence and desk transactions.
 
@@ -13,7 +13,7 @@ Use the same extracted campaign directory for a file-enabled chat and Flutter Pl
 
 ## Start or resume
 
-A player who supplies an existing campaign should resume the saved decision. Keep every campaign in its own directory. A source ZIP is a game release. It does not contain the player's campaign.
+A player who supplies an existing campaign should resume the saved decision. Keep every campaign in its own directory. Load the complete game ZIP using [the startup guide](start-here.md).
 
 From a trusted extracted SGR release, use Python 3.11 or later. These commands run from the release root, or from the installed SGR-Core directory.
 
@@ -61,5 +61,6 @@ python3 tools/campaign_handoff.py --save /path/gamesave export --output /path/ne
 dart tools/campaign_check.dart /path/gamesave
 ```
 
-Export creates a new ZIP outside the save. It reopens and validates a temporary extraction before publishing it. It includes the current and previous snapshots, regenerated projections, committed UI file including any pending preview, and cached portrait pairs. Keep the archive private. Executable game files, installation receipts, unrelated files and custom loose sidecars are excluded. Keep independent backups of those. Supply the matching release and exported ZIP to a fresh host. Extract to a new directory and verify the revision and checksum. The Dart check is read-only and requires the project dependencies.
+The export command uses the matching installed core and builds a single game ZIP with the current campaign, UI, regenerated exports and archived assets. Resolve pending UI edits before exporting. Internal snapshots are temporary. Keep independent backups of unrelated files. Verify the finished ZIP in a new folder using SGR.py verify and SGR.py resume.
+
 

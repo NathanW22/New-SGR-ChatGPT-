@@ -15,11 +15,11 @@ import tempfile
 import uuid
 import zipfile
 
-VERSION = "1.8.1"
+VERSION = "1.9.0"
 MANIFEST = "sgr-update.json"
 CORE = "SGR-Core"
 RESUME = "SGR-RESUME.json"
-LIMIT = 128 * 1024 * 1024
+LIMIT = 160 * 1024 * 1024
 
 
 def require(ok, why):
@@ -56,10 +56,16 @@ def release(archive):
     data, seen = {}, set()
     with zipfile.ZipFile(archive) as z:
         members = z.infolist()
+        # A complete game can update a different campaign. Never import its save.
+        if 'START-HERE.md' in z.namelist() and 'gamesave/SGR-Core/sgr-update.json' in z.namelist():
+            prefix='gamesave/SGR-Core/'
+            members=[item for item in members if item.filename.startswith(prefix)]
+        else:
+            prefix=''
         require(len(members) <= 3000 and sum(i.file_size for i in members) <= LIMIT,
                 "Release exceeds the supported package size")
         for i in members:
-            n = i.filename
+            n = i.filename[len(prefix):]
             parts = n.split("/")
             require(all(re.fullmatch(r"[A-Za-z0-9_.+-]+", s) and s not in (".", "..")
                         and not s.endswith(".") and s.split(".")[0].upper() not in
@@ -81,7 +87,7 @@ def release(archive):
             "File list or checksum mismatch")
     require({"lib/store.dart","lib/core/gate.dart","tools/update_game.py","AGENTS.md",
              "assets/seed.json","assets/gear_registry.json","assets/gate_loot_pools.json","docs/SGR-AI-Generator-Guide.md","pubspec.yaml",
-             "tools/verify_update.dart","tools/social.py","lib/core/social.dart","tools/progression.py","lib/core/progression.dart","lib/core/faction_ledger.dart","tools/factions.py","tools/faction_gear.py","tools/faction_names.json","docs/SKILLS.md","UPDATE-GAME.md"} <= data.keys(), "Incomplete update")
+             "tools/verify_update.dart","tools/social.py","lib/core/social.dart","tools/progression.py","lib/core/progression.dart","lib/core/faction_ledger.dart","lib/core/flight.dart","tools/flight.py","tools/factions.py","tools/faction_gear.py","tools/faction_names.json","docs/SKILLS.md","UPDATE-GAME.md"} <= data.keys(), "Incomplete update")
     require(f"version: {VERSION}+" in data["pubspec.yaml"].decode(), "Version mismatch")
     return data
 
@@ -89,12 +95,11 @@ def release(archive):
 def verify_runtime(data, payload):
     # Use only the operator's local Dart verifier, matched to the incoming build.
     root = Path(__file__).resolve().parents[1]
-    dart = shutil.which("dart")
-    require(dart, "Dart is needed to validate existing Gate or Dispatch records")
+    from local_host import command
     for n, b in data.items():
         if n.startswith("lib/core/") or n == "tools/verify_update.dart":
             require((root/n).read_bytes() == b, "Verifier and update are different builds")
-    p = subprocess.run([dart, str(root/"tools/verify_update.dart")],
+    p = subprocess.run(command("verify_update"),
                        input=json.dumps(payload), text=True, capture_output=True, timeout=90)
     require(p.returncode == 0, "Gate or Dispatch did not pass native replay. Save unchanged.")
     return json.loads(p.stdout)
@@ -221,7 +226,7 @@ def rebuild_folder(base, fixes):
                 return read(base/(key+".json"))!=snapshot["records"][key]
             except (FileNotFoundError, json.JSONDecodeError,UnicodeDecodeError):
                 return True
-        stale_keys=[k for k in (*RECORDS,'appearance','world_sim','social','progression','factions') if k in snapshot['records'] and outdated(k)]
+        stale_keys=[k for k in (*RECORDS,'appearance','world_sim','social','progression','factions','flight') if k in snapshot['records'] and outdated(k)]
         if stale_keys:
             project(base,snapshot)
             fixes.append("Rebuilt projections from verified snapshot: "+", ".join(stale_keys))

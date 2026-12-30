@@ -1,7 +1,7 @@
 {
   "owner": "SGR",
-  "version": "1.8.1",
-  "release": "cbc4bb61a4b8da0ebd0f44104baff318a20a7f340179672785b0f7c9bf52fde4",
+  "version": "1.9.0",
+  "release": "352bf34396a4862e433d6dcc59d18244ead3343850ed480816ff2497568e0141",
   "format": "folder",
   "checkpoint": {
     "day": 2,
@@ -72,13 +72,16 @@
         "rule": "Preserve unidentified subject. Wait for an earned reveal."
       }
     ],
-    "campaignDigest": "95da5e3fe4be9d1062cea056f3b00d31b234d38eda383d91259f7d1e2847f452",
+    "campaignDigest": "e66a6b9827611103e6efa7436f4a4a8e2f030bcb4ff96c8cfa9132120ef221e9",
     "localTime": "00:39",
     "location": "Nar Shaddaa — Docking platform 92",
     "openGates": [],
     "ignoreUntilRefreshed": []
   },
-  "fixes": [],
-  "backup": "gamesave.before-SGR-1.8.1-256a68e438",
-  "backupFingerprint": "f1687940339827dd87dae708e1e4027e7a26ea059994a2a3f903ee7317c0df8f"
+  "fixes": [
+    "Initialized flight records from owned assets. No berth, hires or journeys inferred.",
+    "Rebuilt projections from verified snapshot: flight"
+  ],
+  "backup": "gamesave.before-SGR-1.9.0-17f5da9bd1",
+  "backupFingerprint": "ad7dd8c8781f27245b04254f38cf22cf2af048d3d544919e9797ff7dd756ba2b"
 }

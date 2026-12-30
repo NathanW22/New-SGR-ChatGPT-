@@ -1,0 +1,45 @@
+# Star Gate Runner 1.9.0
+
+Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
+
+## Development
+
+For development read ROADMAP.md in this ZIP and check the [live roadmap](https://github.com/NathanW22/New-SGR-ChatGPT-/blob/main/ROADMAP.md) and open PRs for later changes. Run the planning command from gamesave/SGR-Core. Gameplay requires no network access.
+
+## First load
+
+Use a fresh directory. Inspect the archive and run only trusted code. A Linux x86-64 file workspace with Python 3.11+ and permission to execute the bundled host supports the included generators offline. No GitHub login, earlier chat or second download is needed. From the extracted root run
+
+```
+python3 -B SGR.py verify
+python3 -B SGR.py resume
+```
+
+Read `gamesave/SGR-Core/AGENTS.md` and `gamesave/SGR-Core/docs/campaign-persistence.md`. The current `gamesave/campaign_state.json` and committed `gamesave/ui/ui_state.json` govern play. CONTENTS.json and RESUME.json describe the exported instant. Verify these once on fresh extraction. After valid changes use resume against the living save. Stop on missing or contradictory state. Never silently start a new game or advance time to catch up. If file execution is unavailable, the resume card supports inspection only. Explain the limitation before taking an action.
+
+Show the saved scene at the current decision in the approved layout. Preserve its header, stats, known images, collapsible menus and six distinct suggestions in order. Offer **7. Write your own action**. Keep secrets and unobserved relationships out of public views. Open Contacts and Loadout from exports for this checkpoint. Their buttons draft requests. Review and resolve only the player's confirmed choices through the live folder. Menu inspection and /editui do not spend turns.
+
+## Play and transfer
+
+Use `python3 -B SGR.py ship` to inspect the freighter. See the installed docs/flight.md. For play follow the installed proposal protocol. Use one unique action ID and the current revision. Run the following with the same reviewed proposal, committing only once for an authorized action.
+
+```
+python3 -B SGR.py preview action.json
+python3 -B SGR.py commit action.json
+python3 -B SGR.py resume
+python3 -B SGR.py campaign_check
+```
+
+Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
+
+```
+python3 -B SGR.py pack SGR-1.9.0-turn-006.zip
+```
+
+Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.
+
+## Tools and reproducibility
+
+The core includes source, tests, references, linked mechanics, generator catalogs, historical recipes, art, portable host and offline HTML tools. Try `python3 -B SGR.py generate --engine < gamesave/SGR-Core/examples/dathomir.json` for a standalone example. The launcher also supports contacts, relay, contact_web, contact_network and story_forge. Use the same arguments and JSON inputs as the corresponding Dart tools. The launcher supplies the save for contacts, relay and story_forge. Keep host output private. Use docs/SGR-Flight-Deck.html inside the core for a disposable exercise.
+
+Replay saved images and stored prose directly. The same checkpoint, seed and inputs reproduce mechanical results. New model narration, new art and chat rendering may vary. Image synthesis and rebuilding native Flutter applications require their own tools. No provider credentials or chat history are bundled.

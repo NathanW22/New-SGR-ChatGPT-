@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from campaign_save import require
 from progression import owned
-from faction_gear import SIGNATURES
+from faction_gear import CATALOG, SIGNATURES
 
 NAMES = json.loads(Path(__file__).with_name('faction_names.json').read_text())
 TIERS = [(80, 'Master', 30), (55, 'Elite', 30), (30, 'Veteran', 20),
@@ -15,6 +15,10 @@ STOCK = {'Repair kit': (250, 0), 'Secure communicator': (600, 5),
          'Engineering toolkit': (1200, 30), 'Armored civilian clothing': (1800, 55)}
 EXCLUSIVE = {v[0]: key for key, v in SIGNATURES.items()}
 STOCK.update({name: (2000, 30) for name in EXCLUSIVE})
+for _faction, _items in CATALOG.items():
+    for _name, _slot, _effect, _bonus, _price, _minimum in _items:
+        STOCK[_name] = (_price, _minimum)
+        EXCLUSIVE[_name] = _faction
 TERMS = {'routine': (5, 10), 'sensitive': (10, 20), 'critical': (15, 30)}
 GATES = {'E': 2, 'D': 2, 'C': 3, 'B': 3, 'A': 4, 'S': 5, 'EX': 5}
 

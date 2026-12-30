@@ -1,3 +1,11 @@
+## Roadmap and coordination
+
+- Work ID from [ROADMAP.md](ROADMAP.md) or reason for an independent fix
+- Base commit, shared files and related open PRs
+- Downstream milestones from `python3 -B tools/roadmap.py --files <paths>`
+- Existing interface reused, migration strategy and acceptance check
+- [ ] Refreshed the roadmap and checked for overlapping branches.
+
 ## SGR compatibility
 
 Describe the addition, the existing behavior it touches and how conflicts were resolved.

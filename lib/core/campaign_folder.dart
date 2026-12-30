@@ -3,6 +3,7 @@ import 'dart:io';
 import 'social.dart';
 import 'progression.dart';
 import 'faction_ledger.dart';
+import 'flight.dart';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as path;
 
@@ -111,6 +112,7 @@ void validateCampaign(JsonMap data) {
           pc['max_$k'] is int && pc[k] <= pc['max_$k'], '$k exceeds maximum');
   }
   _check(records['history']['events'] is List, 'Missing event history');
+  validateFlight(records);
   if (records.containsKey('factions')) {
     validateFactions(records['factions'], pc);
   }
@@ -166,7 +168,8 @@ class FolderCampaign {
       'world_sim',
       'social',
       'progression',
-      'factions'
+      'factions',
+      'flight'
     ]) {
       if (records.containsKey(key)) _write('$key.json', records[key]);
     }

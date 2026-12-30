@@ -1,6 +1,14 @@
-# Star Gate Runner · 1.8.1
+# Star Gate Runner · 1.9.0
+
+**[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.9.0
+
+[Start with the complete game](docs/start-here.md). Each player ZIP includes the updated game, current campaign, saved UI, offline tools, art, source, generation recipes and refreshed exports. From a project checkout run `python3 -B tools/portable.py --save gamesave --output SGR-1.9.0.zip` after updating the matching core.
+
+[Ship and crew](docs/flight.md) adds paid crew, voyage planning, upgrades and mid-flight decisions to linked campaigns. Try [Last Light](docs/SGR-Flight-Deck.html) without changing your save. [Roster, faction equipment and Story Forge](docs/integration-190.md) expand together.
 
 ## New in 1.8.1
 
@@ -37,11 +45,11 @@ Play [Last Call](docs/SGR-Last-Call.html) to try an isolated encounter with six 
 
 ### Repository layout
 
-The root holds the game source. In the full project checkout, `gamesave/` holds the rebuilt checkpoint with its matching core, `exports/` holds the standalone Contacts snapshot, and `reference/` holds the DeepSeek comparison material. The portable engine ZIP excludes these campaign and reference directories. Treat the saved world as the source of truth. Regenerate the snapshot after gameplay changes.
+The root holds the game source. In the full project checkout, `gamesave/` holds the rebuilt checkpoint with its matching core, `exports/` holds the standalone Contacts snapshot, and `reference/` holds the DeepSeek comparison material. The complete portable ZIP keeps one copy of the engine inside gamesave/SGR-Core. Treat the saved world as the source of truth. Regenerate the snapshot after gameplay changes.
 
 ## Next milestone
 
-1.9.0 will connect ship condition, crew roles and voyage costs to the campaign. The integrated story director is planned for 2.0.0.
+The integrated story director is planned for 2.0.0.
 
 ## New in 1.5.2
 
@@ -116,7 +124,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.8.1 release verification
+## SGR 1.9.0 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

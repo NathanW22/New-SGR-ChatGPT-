@@ -54,6 +54,9 @@ def validate(records):
     if 'progression' in records:
         from progression import validate as validate_progression
         validate_progression(records['progression'],pc)
+    if 'flight' in records:
+        from flight import validate as validate_flight
+        validate_flight(records['flight'],records)
     if 'factions' in records:
         from factions import validate as validate_factions
         validate_factions(records['factions'],pc)
@@ -84,7 +87,7 @@ def load(root):
 def project(root,obj):
     require(not (root/'pending_save_flush.json').exists() or read(root/'pending_save_flush.json')==[],'Pending campaign writes')
     for k,v in obj['records'].items():
-        if k in RECORDS or k in ('appearance','world_sim','social','progression','factions'): atomic(root/(k+'.json'),v)
+        if k in RECORDS or k in ('appearance','world_sim','social','progression','factions','flight'): atomic(root/(k+'.json'),v)
     atomic(root/'pending_save_flush.json',[])
 
 def locked(root, fn):
@@ -109,6 +112,8 @@ def initialize(root,world_seed=None):
         records['progression']=initial_progression(records)
         from factions import seed as initial_factions
         records['factions']=initial_factions(records)
+        from flight import seed as initial_flight
+        records['flight']=initial_flight(records)
         obj=envelope(records,0,{})
         atomic(root/SNAPSHOT,obj); project(root,obj); return load(root)
     return locked(root,work)
@@ -139,8 +144,13 @@ def commit(root, proposal, *, preview=False):
             if records['inventory']!=old['records']['inventory']:
                 records['appearance']=resolve(records,old['records'].get('appearance'),action)
             return finalize(root,old,records,action,fingerprint,preview)
-        changes=proposal['records']; require(set(changes)<=set(RECORDS),'Unknown record')
-        records=copy.deepcopy({**old['records'],**changes})
+        from flight import prepare, PENDING
+        if 'flight' in proposal:
+            records=prepare(old,proposal)
+        else:
+            require(old['records']['context_pack'].get('pending_action')!=PENDING,'Resolve the flight decision')
+            changes=proposal['records']; require(set(changes)<=set(RECORDS),'Unknown record')
+            records=copy.deepcopy({**old['records'],**changes})
         records.pop('social',None)
         records.pop('world_sim',None)
         validate(records)

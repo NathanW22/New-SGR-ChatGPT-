@@ -58,13 +58,13 @@ def verify(index):
         for path, ref in [(settings['source'],info['source']),(settings['target'],info['output']),
                           *zip(settings['paths'], info['inputs'], strict=True)]:
             check(sha(read(ROOT/path)) == ref['sha256'], 'Rebuild and record '+pin+' after changing '+path)
-    needed = {'tools/faction_names.json', 'tools/preview/loadout.html','tools/preview/contacts.html',
+    needed = {'tools/sgr-host-linux-x64','tools/faction_names.json', 'tools/preview/loadout.html','tools/preview/contacts.html',
               'tools/preview/seamless_contacts.html','SGR-Gate-Dispatch.html',
               *(f'docs/SGR-{name}.html' for name in
-                ('Field-Trial','Ninth-Berth','NPC-Compiler','Story-Forge','Portrait-Studio'))}
+                ('Flight-Deck','Field-Trial','Ninth-Berth','NPC-Compiler','Story-Forge','Portrait-Studio'))}
     check(needed <= outputs, 'Missing release recipes '+str(needed - outputs))
     tracked = {entry['output']['sha256'] for entry in index.values()}
-    for name in ('gear_registry','gate_loot_pools'):
+    for name in ('gear_registry','gate_loot_pools','seed'):
         check(sha(read(ROOT/'assets'/(name+'.json'))) in tracked, 'Archive the current '+name)
     for folder in ('docs','assets/concept','assets/contacts'):
         for item in (ROOT/folder).rglob('*'):

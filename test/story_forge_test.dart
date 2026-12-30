@@ -1,9 +1,25 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_gate_runner/core/story_forge.dart';
 import 'package:star_gate_runner/core/generation.dart';
 
 void main() {
+  test(
+      'A shared site respects the explicit story and specific places beat generic keywords',
+      () {
+    for (final key in ['vault', 'archive']) {
+      final story = forge({
+        'seed': 'overlap',
+        'location': 'Lehon (Rakata Prime) · Kwa ruin steps',
+        'locks': {'case': key}
+      });
+      expect(story['fields']['case'], key);
+    }
+    expect(environment('Mos Eisley cantina booth'), 'cantina');
+    expect(environment('transfer dock'), 'prison');
+    expect(environment('dock'), 'port');
+  });
   test('All sites compile real contacts and keep spoilers private', () {
     for (final site in storyLocks['case']!) {
       final q = {
@@ -18,6 +34,17 @@ void main() {
       expect(jsonEncode(view), isNot(contains(host['evidence']['hypothesis'])));
       expect(host['resolution'].length, 6);
       final npc = draft['bridges']['npc'];
+      if (storyRoster.containsKey(site)) {
+        final roster =
+            jsonDecode(File('assets/seed.json').readAsStringSync())['npcs']
+                as List;
+        expect(npc['kind'], 'roster');
+        expect(npc['request']['npcRequests'][0]['locks']['name'], npc['actor']);
+        expect(roster.where((n) => n['npc_id'] == npc['npc_id']), hasLength(1));
+        expect(npc['actor'], host['contact']['role']);
+      } else {
+        expect(npc['kind'], 'generate');
+      }
       final n = GenerationBatch.compile(npc['request'],
           location: view['location'],
           locationName: view['location'],
@@ -27,7 +54,7 @@ void main() {
           knownNames: const [],
           hasGate: false);
       expect(n.npcs.single['dossier']['Progression']['class'],
-          host['contact']['role']);
+          npc['request']['npcRequests'][0]['locks']['class']);
     }
   });
   test('Rerolls are local and cannot disturb locks', () {

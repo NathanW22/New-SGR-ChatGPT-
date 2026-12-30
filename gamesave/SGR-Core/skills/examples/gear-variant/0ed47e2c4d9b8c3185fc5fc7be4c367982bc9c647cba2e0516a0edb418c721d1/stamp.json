@@ -1,0 +1,46 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/brief.json",
+      "sha256": "dbd737fd93db42a6b14afa5eb6560832c4a461b012541f44da80e2bbe3d21ba4",
+      "size": 285
+    },
+    {
+      "path": "inputs/001/gate_loot_pools.json",
+      "sha256": "65438c415428db0575aec7e37ae50d7eb2ca574287525e241c4015fdada73a64",
+      "size": 82977
+    }
+  ],
+  "output": {
+    "path": "output/item.json",
+    "sha256": "587891dd3d0a4ccb8c2c1d57d630d6ff4b4f8cff0b5486a9673537e2f4aa1b0a",
+    "size": 973
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/gear_variant.py",
+    "sha256": "33c0ba44c260d65ef8161c81e79ba64ffdd4cb09e4815b9f6d2a1bd075b4460e",
+    "size": 3827
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B skills/gear_variant.py BRIEF --out NEW_DIRECTORY from the reviewed project.",
+    "name": "gear-variant",
+    "provenance": "source",
+    "roles": {
+      "data": "Template-compatible item and proposed Gate placements."
+    },
+    "settings": {
+      "loot_revision": "gate-loot-pools-181@af87b986140cc2e1c1a051c9d8eb1d58d404f0acef6bf171360c12bf6a379db3",
+      "loot_use": "Copy the exact existing rank, role and weight of the template."
+    },
+    "tool": "Python 3.11+",
+    "uses": [
+      {
+        "how": "Keep all mechanics from the selected unnamed entry.",
+        "role": "data",
+        "skill": "gear-registry-181@7121f6386ce55c41340f7043fb3543de61fabe710fd4f69203ffb0808f4437ea"
+      }
+    ]
+  }
+}

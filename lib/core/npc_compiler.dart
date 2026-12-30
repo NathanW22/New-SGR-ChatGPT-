@@ -579,7 +579,7 @@ class NpcCompiler {
       choose('role', role, num('rolecount', 3, 5), issue, 'Carried', owner);
       if (['JEDI', 'SITH'].contains(faction) && !former)
         add(
-          novice ? 'Training lightsaber' : 'Lightsaber',
+          novice ? 'Training Lightsaber Hilt' : 'Lightsaber',
           1,
           novice ? 'Mentor loan' : 'Personal construction',
           'Equipped',
@@ -587,12 +587,14 @@ class NpcCompiler {
         );
       if (faction == 'MAND' && !former)
         add(
-          novice ? 'Training armor' : 'Clan armor',
+          novice ? 'Mandalorian Field Plate'
+              : 'Mandalorian Chest Plate (Durasteel)',
           1,
           novice ? 'Clan loan' : 'Clan issue',
           'Equipped',
           (r['name'] as String),
         );
+      // Preserve personal ritual and field supplies alongside registered faction issue.
       if (faction == 'NIGH' && !former)
         choose(
           'ritual',
@@ -608,6 +610,16 @@ class NpcCompiler {
           'Gate mapping device|Emergency beacon|Environmental scanner|Salvage container|Expedition journal',
           3,
           'Guild issue',
+          'Carried',
+          (r['name'] as String),
+        );
+      final kit = factionKits[faction];
+      if (kit != null && !former)
+        choose(
+          'factionkit',
+          kit.$2,
+          3,
+          kit.$1,
           'Carried',
           (r['name'] as String),
         );

@@ -26,6 +26,8 @@ def continuity(previous, current):
 
 
 def inspect_tree(base=None):
+    from roadmap import check
+    check()
     verify(audit(VAULT))
     manifest = read(ROOT/MANIFEST)
     require(manifest['version'] == VERSION, 'Stale release manifest')

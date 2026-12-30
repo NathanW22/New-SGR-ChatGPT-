@@ -18,16 +18,17 @@ def capture(save,path):
         expected=draft['basis'].get('checkpoint')
         check(expected is None or expected==snap['sha256'],'Draft belongs to a different checkpoint')
         inputs=draft['recipe']['request']
-        args=['dart','tools/story_forge.dart','--host']
+        from local_host import command
+        args=command('story_forge')+['--host']
         if expected is not None:
             args+=['--save',str(save.resolve())]
         if 'actor' in draft['recipe']:
             args+=['--actor',draft['recipe']['actor']]
         replay=subprocess.check_output(args,input=json.dumps(inputs).encode(),cwd=ROOT)
         check(json.loads(replay)==draft,'The stored request does not reproduce the draft. Archive edited work separately.')
-        revisions=list((BASE/'story-forge-181').iterdir())
+        revisions=list((BASE/'story-forge-190').iterdir())
         check(len(revisions)==1,'Select the appropriate Story Forge revision')
-        pin='story-forge-181@'+revisions[0].name
+        pin='story-forge-190@'+revisions[0].name
         verify(BASE,pin)
         uses=[dict(skill=pin,role='workflow',how='Compile the linked scene from the recorded seed and locks.')]
         vault=save/'asset-skills'

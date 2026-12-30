@@ -1684,6 +1684,27 @@
       "receipts": [],
       "schema": 1
     },
+    "flight": {
+      "careers": {},
+      "log": [],
+      "owner": "rick_skywalker",
+      "schema": 1,
+      "ship": {
+        "berth": null,
+        "crew": {},
+        "drive": 4,
+        "fuel": 100,
+        "hull": 100,
+        "name": "Modified light freighter",
+        "pending": null,
+        "upgrades": {
+          "drive": 0,
+          "plating": 0,
+          "shields": 0,
+          "tank": 0
+        }
+      }
+    },
     "gate_run": {
       "active": false
     },
@@ -161179,5 +161200,5 @@
   },
   "revision": 0,
   "schema": 1,
-  "sha256": "95da5e3fe4be9d1062cea056f3b00d31b234d38eda383d91259f7d1e2847f452"
+  "sha256": "e66a6b9827611103e6efa7436f4a4a8e2f030bcb4ff96c8cfa9132120ef221e9"
 }

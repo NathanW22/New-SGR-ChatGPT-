@@ -17,13 +17,13 @@ def parent(prefix, role, how):
 
 def freeze(name, target, source, files, method, roles, uses=(), kind='interface'):
     if 'tools/progression.py' in files:
-        files = [*files,'assets/gear_registry.json','tools/faction_gear.py','tools/factions.py','tools/faction_names.json']
+        files = [*files,'tools/flight.py','assets/gear_registry.json','tools/faction_gear.py','tools/factions.py','tools/faction_names.json']
     if 'tools/appearance.py' in files:
         files = list(dict.fromkeys([*files,'tools/portrait_brief.py','tools/asset_bridge.py',
                                    'tools/asset_skills.py','tools/world_sim.py','tools/social.py']))
-    spec = dict(name=name+'-181', kind=kind, tool='Dart 3.14.4 and Python 3',
+    spec = dict(name=name+'-190', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.8.1'))
+                settings=dict(paths=files, source=source, target=target, release='1.9.0'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
@@ -37,29 +37,34 @@ for table in ('gear_registry', 'gate_loot_pools'):
            pair(root/'assets'/(table+'.json')),pair(root/'docs/gear-import.md'))
 
 for name, pin, page, files in [
-        ('gate-dispatch','ef2cce','SGR-Gate-Dispatch.html',['web.dart','page.html']),
-        ('portrait-studio','3d08fe','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
-        ('story-forge','36f4f8','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
+        ('gate-dispatch','11e9ca','SGR-Gate-Dispatch.html',['web.dart','page.html']),
+        ('portrait-studio','e5e43a','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
+        ('story-forge','6fb4f4','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
     inputs = ['tools/preview/'+f for f in files] + core
     if name == 'portrait-studio':
         inputs.extend(['assets/concept/style.json','assets/concept/portrait-direction.png'])
     if name == 'story-forge':
         inputs.extend(['tools/story_forge.dart','assets/concept/night-freight.png'])
-    ancestor = parent(name+'-180@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
+    ancestor = parent(name+'-181@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
     freeze(name, page, 'tools/preview/build.py', inputs,
            'Run python3 tools/preview/build.py against the tracked source and referenced master art.',
            {'workflow':'Offline browser build.'},[ancestor])
+
+freeze('dispatch-fingerprint','tools/dispatch_fingerprint.json','tools/refresh_dispatch.py',
+       ['tools/drift_check.py','SGR-Gate-Dispatch.html','tools/preview/build.py','tools/preview/page.html','tools/preview/web.dart',*core],
+       'Run python3 tools/refresh_dispatch.py immediately after the offline build. Verify with tools/drift_check.py.',
+       {'data':'Dispatch output and transitive source fingerprints.'},kind='data')
 
 web = freeze('npc-web','docs/SGR-NPC-Compiler.html','tools/preview/build_contacts.py',
              ['tools/preview/'+f for f in ['npc-original.html','web_contacts.dart','npc-web.js','factions.dart']]+core,
              'Run python3 tools/preview/build_contacts.py to include additive faction choices and the existing network generator.',
              {'mechanics':'Seed-compatible locked NPC generation.'},
-             [parent('npc-web-180@','mechanics','Preserve age-scaled networks and contextual inventories.')])
+             [parent('npc-web-181@','mechanics','Preserve age-scaled networks and contextual inventories.')])
 screen = freeze('contact-screen','tools/preview/contacts.html','tools/contacts.dart',
                 ['lib/contacts.dart','tools/relay.dart',*core],
                 'Export through dart tools/contacts.dart using a verified campaign.',
                 {'layout':'Dossier and relay review.'},
-                [parent('contact-screen-180@','layout','Keep the layered dossier and player-visible network.'),
+                [parent('contact-screen-181@','layout','Keep the layered dossier and player-visible network.'),
                  dict(skill=web,role='mechanics',how='Use only discovered contacts and visible links.')])
 local = freeze('seamless-contacts','tools/preview/seamless_contacts.html','tools/seamless_contacts.py',
                ['tools/preview/contact-index.json','tools/preview/contact_index.dart','lib/core/contact_book.dart',
@@ -80,13 +85,32 @@ planner=freeze('loadout','tools/preview/loadout.html','tools/loadout.py',
 faction_list=freeze('faction-list','tools/faction_names.json','tools/preview/political_index.dart',core,
        'Run dart tools/preview/political_index.dart > tools/faction_names.json to extract named NPC factions.',
        {'data':'Stable compiler IDs and public names.'},kind='data')
-freeze('ninth-berth','docs/SGR-Ninth-Berth.html','tools/ninth_berth.py',
+ninth_pin=freeze('ninth-berth','docs/SGR-Ninth-Berth.html','tools/ninth_berth.py',
        ['tools/preview/ninth-berth.html','tools/progression.py','tools/campaign_save.py','tools/world_sim.py',
         'tools/demo_campaign.py','tools/appearance.py','tools/ui_edit.py','tools/social.py'],
        'Run python3 tools/ninth_berth.py. Each route signs a public contract, commits it and previews six follow-ups in isolation.',
-       {'story':'Six rival berth claims and their consequences.','mechanics':'Faction ledger settlement and desk transactions.'},
+       {'layout':'Compact offline decision deck.','story':'Six rival berth claims and their consequences.','mechanics':'Faction ledger settlement and desk transactions.'},
        [dict(skill=trial,role='layout',how='Reuse six choices and the custom narrator handoff.'),
         dict(skill=faction_list,role='data',how='Resolve both signatories by NPC compiler ID.')])
+record(vault,dict(name='roster-190',kind='data',tool='Reviewed SGR roster PRs 2 and 5',
+       method='Archive the supplied JSON from the reviewed roster revision.',
+       roles={'data':'Expanded roster and stable character IDs.'},
+       uses=[parent('arc-roster-154@','data','Retain the earlier roster lineage.')],
+       provenance='imported',settings=dict(commit='b00e48442c7c668a754d67903b9a28a8519a73f8')),
+       pair(root/'assets/seed.json'),pair(root/'docs/integration-190.md'))
+freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
+       ['tools/host.dart','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
+        'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',
+        'pubspec.yaml','pubspec.lock','tools/HOST-LICENSES.txt','lib/narrator.dart',*core],
+       'On Linux x64 run flutter pub get with the locked packages and python3 tools/build_host.py using Dart 3.14.4. Retain original binary for byte identity.',
+       {'workflow':'Dispatch native generators and replay checks without the SDK.'},kind='runtime')
+freeze('flight-deck','docs/SGR-Flight-Deck.html','tools/flight_deck.py',
+       ['tools/preview/flight-deck.html','tools/preview/ninth-berth.html','tools/progression.py','tools/campaign_save.py',
+        'tools/world_sim.py','tools/demo_campaign.py','tools/appearance.py','tools/ui_edit.py','tools/social.py'],
+       'Run python3 tools/flight_deck.py to assemble both crews, six routes and every interception branch from isolated previews.',
+       {'story':'Last Light delivery exercise.','mechanics':'Verified voyage quotes, incidents and settlements.'},
+       [dict(skill=ninth_pin,role='layout',how='Reuse the offline deck layout.'),
+        dict(skill=trial,role='mechanics',how='Preview each decision on isolated state.')])
 (preview/'loadout-pin.json').write_bytes(dump(dict(layout=planner)))
 pins = json.loads(read(preview/'contacts-pins.json'))
 (preview/'contacts-pins.json').write_bytes(dump(dict(layout=screen,seamless=local,tiles=pins['tiles'])))

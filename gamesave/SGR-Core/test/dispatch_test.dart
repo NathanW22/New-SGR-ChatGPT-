@@ -69,7 +69,9 @@ void main() {
   test(
       'special story site, fallen government, paid bleeders and hidden operational orders',
       () {
-    expect(factions.length, 19);
+    expect(factions.length, 24);
+    expect(
+        factions.keys, containsAll(['MERG', 'EXIL', 'SHBR', 'WAYF', 'SHCO']));
     final g = Gate.generate(12, 'S',
         bleeding: true, hour: 22, day: 100, location: loc(3), black: true);
     expect(bids(g), isEmpty);

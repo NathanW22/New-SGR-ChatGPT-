@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -12,6 +13,14 @@ from package_release import build, bump, ROOT
 
 
 class UpdateTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Freeze one release for the suite. Each test mutates an independent copy.
+        temp=tempfile.TemporaryDirectory()
+        cls.addClassCleanup(temp.cleanup)
+        cls.baseline=Path(temp.name)/'baseline.zip'
+        build(cls.baseline)
+
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -19,7 +28,7 @@ class UpdateTest(unittest.TestCase):
         self.save=self.root/"campaign"
         self.save.mkdir()
         self.package=self.root/"release.zip"
-        build(self.package)
+        shutil.copyfile(self.baseline,self.package)
         (self.save/"story.txt").write_text("Do not disturb.")
     def folder(self):
         write(self.save/"clock_state.json",{"day":112,"turn":719})
