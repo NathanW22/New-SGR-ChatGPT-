@@ -1,3 +1,9 @@
+For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
+
+## Scene writing
+
+Follow [story direction](docs/story-direction.md) when writing new scenes. Let pace and voice vary. Treat retrieved history as optional material. Preserve player agency, privacy and committed outcomes. Never grade a scene against a quota of plot threads.
+
 ## Mechanical results
 
 Let the engine calculate every mechanical result and derivative. Use only its returned numbers and bands in narration. If a value is missing, request resolution or leave it unspecified. Never infer a hidden rating or invent a price, deadline, roll, reward, or change of standing. Flag concerns outside the scene.

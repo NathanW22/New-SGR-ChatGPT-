@@ -21,16 +21,29 @@ void validateSocial(Map s, int turn) {
   for (final e in events.values) {
     if (e['kind'] == 'interaction') {
       final source = events[e['because']];
+      final origin = events[e['incident']];
+      final hearsay = e.containsKey('incident') && source?['kind'] == 'receipt';
+      if (e.containsKey('incident')) {
+        _require(
+            origin?['offender'] == e['other'] &&
+                e['shared'] == !hearsay &&
+                (hearsay
+                    ? source['root'] == e['incident'] &&
+                        source['status'] == 'delivered' &&
+                        (events[source['report']]?['recipient']) == e['actor']
+                    : e['because'] == e['incident']),
+            'Invalid reputation source');
+      }
       _require(
           source != null &&
-              ['observe', 'resolve'].contains(source['kind']) &&
+              (hearsay || ['observe', 'resolve'].contains(source['kind'])) &&
               source['turn'] == e['turn'] &&
               source['action'] == e['action'] &&
               e['actor'] != e['other'] &&
               actors.containsKey(e['actor']) &&
               actors.containsKey(e['other']) &&
               source['witnesses'].contains(e['actor']) &&
-              source['witnesses'].contains(e['other']) &&
+              (hearsay || source['witnesses'].contains(e['other'])) &&
               e['effects'] is Map &&
               e['sequence'] is int &&
               e['shared'] is bool &&
@@ -239,7 +252,12 @@ Iterable<(String, String, String, String)> socialRows(Map r, String who) sync* {
         .join(', ');
     yield (
       'history',
-      _title(e['response'].replaceAll('_', ' ')),
+      switch (e['response']) {
+        'PC_BETRAYED_ME' => 'Betrayed by you',
+        'SAW_BETRAYAL' => 'Witnessed betrayal',
+        'SAW_ALLY_BETRAYED' => 'Witnessed betrayal of an ally',
+        _ => _title(e['response'].replaceAll('_', ' ')),
+      },
       fields.isEmpty
           ? (e['scope'] as String).split('_').map(_title).join(' ')
           : fields,

@@ -87,7 +87,7 @@ def release(archive):
             "File list or checksum mismatch")
     require({"lib/store.dart","lib/core/gate.dart","tools/update_game.py","AGENTS.md",
              "assets/seed.json","assets/gear_registry.json","assets/gate_loot_pools.json","docs/SGR-AI-Generator-Guide.md","pubspec.yaml",
-             "tools/verify_update.dart","tools/social.py","lib/core/social.dart","tools/progression.py","lib/core/progression.dart","lib/core/faction_ledger.dart","lib/core/flight.dart","tools/flight.py","tools/factions.py","tools/corellia.py","tools/intel.py","tools/casebook.py","assets/intel_cases.json","tools/faction_gear.py","tools/faction_names.json","docs/SKILLS.md","UPDATE-GAME.md"} <= data.keys(), "Incomplete update")
+             "tools/verify_update.dart","tools/social.py","tools/consequences.py","lib/core/social.dart","tools/progression.py","lib/core/progression.dart","lib/core/faction_ledger.dart","lib/core/flight.dart","tools/flight.py","tools/factions.py","tools/corellia.py","tools/intel.py","tools/casebook.py","assets/intel_cases.json","tools/faction_gear.py","tools/faction_names.json","docs/SKILLS.md","UPDATE-GAME.md"} <= data.keys(), "Incomplete update")
     require(f"version: {VERSION}+" in data["pubspec.yaml"].decode(), "Version mismatch")
     return data
 

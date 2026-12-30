@@ -6,6 +6,10 @@
 
 ## New in 1.13.0
 
+[Social consequences](docs/consequences.md) now resolve a confirmed betrayal through firsthand witnesses and timed NPC reports. Preview an affected speaker's reaction before drafting their dialogue.
+
+[Story direction](docs/story-direction.md) brings back up to two relevant moments from public history when writing a scene. Dialogue and pacing remain flexible. The same selector runs in native play and through `SGR.py story "player action"` in a portable chat.
+
 [Investigation missions](docs/investigations.md) now follow evidence from its source to a public correction or sealed Accord referral. Nine scenario templates support two routes, contradictory testimony and a full live-custody warrant sequence. Try [The Hour Before Bidding](docs/SGR-Casebook.html) offline. Your separate casebook export contains only the saved public view. Mechanical case turns use the portable host.
 
 [Sandbox context](docs/context-diet.md) now sends the local cast and public locations, with a smaller follow-up after generation. Hidden opening destinations and private routine goals stay out of that request.

@@ -23,6 +23,14 @@ Read `gamesave/SGR-Core/AGENTS.md` and `gamesave/SGR-Core/docs/campaign-persiste
 
 Show the saved scene at the current decision in the approved layout. Preserve its header, stats, known images, collapsible menus and six projected suggestions in order. Offer **7. Write your own action**. Keep secrets and unobserved relationships out of public views. Open Contacts and Loadout from exports for this checkpoint. Their buttons draft requests. Review and resolve only the player's confirmed choices through the live folder. Menu inspection and /editui do not spend turns.
 
+## Consequences before prose
+
+Read [the engine workflow](gamesave/SGR-Core/docs/consequences.md). For a confirmed PC betrayal use the betrayal draft with the harmed party and actual witnesses only. Request effects for the relevant actor before writing. The engine handles the web, penalties and subsequent deliveries. Never calculate them yourself or expose private reactions.
+
+## Before writing a new scene
+
+Use the [writing guide](gamesave/SGR-Core/docs/story-direction.md). Run `python3 -B SGR.py story "player action"` privately for optional memories. Let dialogue, pace and local detail grow from the player's move. Use only relevant systems. Keep all mechanics and visibility checks. No callback is required. Resume existing scenes verbatim.
+
 ## Scene awareness
 
 Resume includes a read-only decision brief. On /brief run `python3 -B SGR.py brief --text`. Read gamesave/SGR-Core/docs/scene-brief.md before resolving actions. Keep host-only data private. Treat the original departure window as an estimate. Verify unconfirmed equipment before use. Never change saved suggestions merely by loading.

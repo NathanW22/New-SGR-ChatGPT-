@@ -1,3 +1,4 @@
+import 'story_focus.dart';
 import 'dart:convert';
 import 'gate.dart';
 import 'repair.dart';
@@ -344,7 +345,13 @@ Future<(Opening, GenerationBatch)> generateScene(
   final previous = context['previousScene'] as RecordMap?;
   final previousLocation = previous?['locationId'] as String?;
   final history = context['committedHistory'] as List? ?? const [];
-  final first = <String, dynamic>{...context};
+  final memories = storyMemories(
+      context['playerAction'] is String ? context['playerAction'] : '',
+      history);
+  final first = <String, dynamic>{
+    ...context,
+    if (memories.isNotEmpty) 'optionalMemories': memories
+  };
   if (sandbox != null) {
     first.addAll(sandbox.select(previousLocation, history));
     first['committedHistory'] = lightweightHistory(history);
@@ -362,7 +369,8 @@ Future<(Opening, GenerationBatch)> generateScene(
     (locks['factions'] as Map).removeWhere((k, v) => !keep.contains(k));
   }
   final raw = await narrator.generate(
-      narrativePolicy +
+      storyDirection +
+          narrativePolicy +
           narratorCards(locationId: previousLocation, factionIds: factions) +
           requestPolicy +
           (sandbox == null
@@ -402,6 +410,7 @@ Future<(Opening, GenerationBatch)> generateScene(
       for (final key in ['day', 'turn', 'playerAction', 'localGates'])
         if (context.containsKey(key)) key: context[key],
       'locationId': location,
+      if (memories.isNotEmpty) 'optionalMemories': memories,
       if (previous != null)
         'previousSceneStub': {
           'locationId': previousLocation,
@@ -415,7 +424,7 @@ Future<(Opening, GenerationBatch)> generateScene(
       ...batch.publicView
     };
     result = await narrator.generate(
-        '$narrativePolicy${narratorCards(locationId: location as String, factionIds: _sceneFactions(local, location))}\nReturn the final scene at $location using only compiled public records. Compare repairCandidates to the committed story, location, faction, role, injuries and possessions. Include approvedRepairs with only verified IDs. Do not use rejected additions or reveal unobserved history. No further generation. Respect Gate visibility and lastResult. Never reveal unobserved facts.',
+        '$storyDirection$narrativePolicy${narratorCards(locationId: location as String, factionIds: _sceneFactions(local, location))}\nReturn the final scene at $location using only compiled public records. Compare repairCandidates to the committed story, location, faction, role, injuries and possessions. Include approvedRepairs with only verified IDs. Do not use rejected additions or reveal unobserved history. No further generation. Respect Gate visibility and lastResult. Never reveal unobserved facts.',
         sandbox == null ? {...context, ...batch.publicView} : delta);
     final finalJson = jsonDecode(result);
     if (finalJson is! Map ||

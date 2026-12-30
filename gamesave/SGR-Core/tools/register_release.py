@@ -22,7 +22,7 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
         files = list(dict.fromkeys([*files,'tools/portrait_brief.py','tools/asset_bridge.py',
                                    'tools/asset_skills.py','tools/world_sim.py','tools/social.py']))
     if 'tools/campaign_save.py' in files or 'tools/social.py' in files:
-        files=list(dict.fromkeys([*files,'tools/social.py','tools/social_life.py','tools/world_sim.py','tools/corellia.py','tools/intel.py','assets/intel_cases.json']))
+        files=list(dict.fromkeys([*files,'tools/social.py','tools/social_life.py','tools/consequences.py','tools/world_sim.py','tools/corellia.py','tools/intel.py','assets/intel_cases.json']))
     spec = dict(name=name+'-1130', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
                 settings=dict(paths=files, source=source, target=target, release='1.13.0'))

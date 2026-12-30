@@ -69,6 +69,7 @@ def interact(state, people, pc, op, turn, action, sequence):
             and cause['turn']==turn
             and cause['action']==action and {actor,other} <= set(cause['witnesses']),
             'A reaction requires a direct interaction recorded in this turn')
+    require('offender' not in cause,'Betrayal reactions are engine-managed')
     require(response in EFFECTS and type(op['shared']) is bool, 'Unknown reaction or visibility')
     require(not op['shared'] or (pc==other and (cause.get('shared') or cause['kind']=='resolve')),
             'Disclose only explicitly shared reactions involving the player')

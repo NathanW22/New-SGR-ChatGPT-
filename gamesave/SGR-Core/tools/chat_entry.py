@@ -59,6 +59,22 @@ def main():
         require(data['checkpoint']==result['checkpoint'],'Campaign changed during resume')
         data['brief']=result['player']
         data['layout']=layout(SAVE/'ui')['layout']
+    elif cmd=='betrayal':
+        from consequences import draft
+        require(len(args)>=3,'Use betrayal INTENT.json TARGET "established act" [ACTUAL_WITNESSES...]')
+        data=draft(snap,read(Path(args[0])),args[1],args[2],args[3:])
+    elif cmd=='effects':
+        from consequences import project
+        require(len(args) in (1,2),'Use effects INTENT.json [ACTOR]')
+        data=project(SAVE,snap,read(Path(args[0])),args[1] if len(args)==2 else None)
+    elif cmd=='story':
+        from local_host import command
+        require(len(args) in (1,2) and args[0].strip(), 'Use story "player action" [ACTOR]')
+        data=json.loads(subprocess.check_output(command('brief')+[str(SAVE),'--story',args[0]]))
+        require(data['checkpoint']==snap['sha256'],'Checkpoint changed during inspection')
+        if len(args)==2:
+            from consequences import cues
+            data['actorPerspective']=cues(snap['records']['social'],args[1])
     elif cmd=='intel':
         from intel import view, themes, BANK
         require(args in ([],['--host']), 'Use intel [--host]')
@@ -120,7 +136,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, brief, intel, investigate, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, resume, brief, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 
