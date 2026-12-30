@@ -23,3 +23,7 @@ Example combined brief, after registering port-dawn and the SGR master study:
 ```json
 {"subject":"The same loading dock at dawn","shared":{"time":"05:30"},"uses":[{"skill":"port-dawn","role":"palette","how":"Match the previous dock scene."},{"skill":"portrait-study","role":"style","how":"Carry over brushwork only."}],"items":{"portrait":"Show the pilot on duty.","prop":"Show the sealed cargo in isolation."}}
 ```
+
+## Length/width handoff
+
+This recorder is the shared provenance layer for both builders. ChatGPT (length) records system-generated assets and release recipes; Muse (width) records table/content generations and conversion fixtures with the same stamp discipline: exact source, ordered inputs, settings, output hash, contribution roles. Width method guides live in `skills/width-*.md` in the repository (table generation, validator extension, content completion, context audit); when a width generation ships, record its revision here rather than inventing a parallel archive. Invariants that travel with every record: engine calculates and AI uses results; disagreement becomes a narrator flag, never an override; provisional data stays fixture-only until receiving code exists; canon locks and secret-location secrecy hold in generated content; private campaign inputs never enter a public stamp. If a record would need a new system to consume its output, label it a fixture and flag the seam for length instead of wiring it.
