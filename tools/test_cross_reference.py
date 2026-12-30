@@ -20,6 +20,8 @@ class CrossReferenceTests(unittest.TestCase):
         self.assertEqual(
             used, set(WAIVERS),
             'waiver list drifted; remove fixed waivers, review new ones')
+        for reason in WAIVERS.values():
+            self.assertTrue(reason.strip(), 'waiver without a reason')
 
 
 if __name__ == '__main__':

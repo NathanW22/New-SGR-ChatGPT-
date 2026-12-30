@@ -1,0 +1,24 @@
+{
+  "note": "Fingerprint of SGR-Gate-Dispatch.html and its source closure (tools/preview/build.py compiles web.dart into page.html). Refresh after every Dispatch rebuild: recompute dispatch_sha256, sources and closure_fingerprint with tools/drift_check.py helpers. drift_check.py fails CI when a closure source or the HTML changes without this record moving.",
+  "dispatch": "SGR-Gate-Dispatch.html",
+  "dispatch_sha256": "a4fabe378066b9536e78c3e8d8ae4eafa98be1038789f51c7ff02091096ccd3f",
+  "sources": [
+    "lib/core/civic.dart",
+    "lib/core/contact_web.dart",
+    "lib/core/factions.dart",
+    "lib/core/front.dart",
+    "lib/core/gate.dart",
+    "lib/core/gear_tables.dart",
+    "lib/core/inhabitants.dart",
+    "lib/core/life.dart",
+    "lib/core/network.dart",
+    "lib/core/npc_catalog.dart",
+    "lib/core/npc_compiler.dart",
+    "lib/core/portrait.dart",
+    "lib/core/routes.dart",
+    "lib/core/sites.dart",
+    "tools/preview/page.html",
+    "tools/preview/web.dart"
+  ],
+  "closure_fingerprint": "666b95eeea74dee6c83314a822a87646e2f7012424c9761bddd575b9eb466848"
+}

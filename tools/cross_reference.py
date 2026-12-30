@@ -2,12 +2,22 @@
 
 One read-only checker over the tables every system joins against:
 seed NPCs/locations, faction catalog/doctrine/names, gate sites, civic
-polities, faction gear, and the story bank. It parses Dart/Python data
-files as text (no imports of game code) so it can run anywhere.
+polities, faction gear, the generated gear registry and gate loot
+pools, generic STOCK, crate themes/skills/beats vocabularies, and the
+story bank (including environment() inference and actor bridges). It
+parses Dart/Python/JSON data files as text (no imports of game code)
+so it can run anywhere.
+
+Checks are presence-aware: a table that is absent on this branch (for
+example the gear registry before its PR merges) is reported as skipped
+rather than failing CI for an unmerged PR, while a half-present pair
+(registry without loot pools, catalog without STOCK wiring) is an
+error. On a combined tree every check runs.
 
 Run directly for a report; tools/test_cross_reference.py wraps it for CI.
 Known, deliberate exceptions live in WAIVERS with reasons — an error is
-only suppressed when its (check, key) pair is listed there.
+only suppressed when its (check, key) pair is listed there, and the
+test suite fails if a waiver stops being used (stale waiver).
 """
 import ast
 import json
@@ -32,7 +42,24 @@ WAIVERS = {
     ('story.place', 'Outer Rim'): 'Region label, not a seed location.',
     ('story.place', 'Forgotten moon'): 'Deliberately unlisted place.',
     ('story.place', 'Gate perimeter'): 'Generic gate approach, not a LOC.',
+    # Doctrine coverage: the expansion five are in the catalog, names,
+    # signatures and catalog desks but have no Doctrine row yet, so
+    # bids() never iterates them. Waived until doctrine rows land
+    # (faction-completion build); delete each waiver with its row.
+    ('faction.doctrine', 'MERG'): 'Expansion faction; no Doctrine row yet.',
+    ('faction.doctrine', 'EXIL'): 'Expansion faction; no Doctrine row yet.',
+    ('faction.doctrine', 'SHBR'): 'Expansion faction; no Doctrine row yet.',
+    ('faction.doctrine', 'WAYF'): 'Expansion faction; no Doctrine row yet.',
+    ('faction.doctrine', 'SHCO'): 'Expansion faction; no Doctrine row yet.',
 }
+
+TIERS = {'E', 'D', 'C', 'B', 'A', 'S'}
+RARITIES = {'common', 'uncommon', 'rare', 'legendary'}
+GRADES = {'Worn', 'Serviceable', 'Reinforced', 'Precision', 'Masterwork',
+          'Ascendant', 'Singular'}
+# perkEffects domains: the four check domains plus 'growth', which is
+# deliberately not a gear/check effect (limitless force potential).
+PERK_DOMAINS = {'social', 'duel', 'force', 'engineering', 'growth'}
 
 EFFECTS = {'saber', 'blaster', 'armor', 'aim', 'duel', 'force', 'social',
            'engineering'}
@@ -50,6 +77,7 @@ class Report:
     def __init__(self):
         self.errors = []   # (check, key, message)
         self.waived = []   # (check, key, message, reason)
+        self.skipped = []  # check families absent on this branch
 
     def error(self, check, key, message):
         reason = WAIVERS.get((check, key))
@@ -79,6 +107,36 @@ def _py_literal(src, name):
 
 def _dart_map_keys(src, pattern):
     return re.findall(pattern, src, re.M)
+
+
+def _json_no_dupes(text):
+    """json.loads that also reports duplicate object keys.
+
+    Item tables are name-keyed, so a duplicated name in the JSON text
+    would silently overwrite the earlier entry at load time.
+    """
+    dupes = []
+
+    def hook(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                dupes.append(key)
+            obj[key] = value
+        return obj
+
+    return json.loads(text, object_pairs_hook=hook), dupes
+
+
+def _catalog_classes(catalog_src):
+    """Faction code -> class list, parsed from npc_catalog.dart text."""
+    classes = {}
+    for m in re.finditer(r'"([A-Z]{4})": \{', catalog_src):
+        seg = catalog_src[m.start():m.start() + 4000]
+        cm = re.search(r'"classes": \[(.*?)\]', seg, re.S)
+        if cm:
+            classes[m.group(1)] = re.findall(r'"([^"]+)"', cm.group(1))
+    return classes
 
 
 def check(root):
@@ -178,6 +236,21 @@ def check(root):
         if code not in catalog:
             rep.error('faction.names', code,
                       f'{code} in faction_names.json but not the catalog')
+    # Doctrine coverage: bids()/gate orders iterate Doctrine keys only,
+    # so a catalog faction without a Doctrine row never bids. The
+    # expansion five are waived above until their rows land.
+    for code in sorted(catalog - {'NONE'}):
+        if code not in doctrine:
+            rep.error('faction.doctrine', code,
+                      f'{code} is in the catalog but has no Doctrine row '
+                      f'(it can never bid or receive gate orders)')
+    for code in sorted(doctrine):
+        if code not in catalog:
+            rep.error('faction.doctrine', code,
+                      f'{code} has a Doctrine row but no catalog entry')
+        if code not in names:
+            rep.error('faction.doctrine', code,
+                      f'{code} has a Doctrine row but no faction name')
 
     # --- gear ----------------------------------------------------------
     signatures = _py_literal(gear_src, 'SIGNATURES') or {}
@@ -222,6 +295,223 @@ def check(root):
         if code not in signatures and code not in catalog_gear:
             rep.error('gear.desk', code, f'{code} desk sells nothing')
 
+    # --- gear registry + gate loot pools (presence-aware) ----------------
+    registry = {}
+    reg_text = _read(root, 'assets/gear_registry.json')
+    pool_text = _read(root, 'assets/gate_loot_pools.json')
+    if not reg_text and not pool_text:
+        rep.skipped.append('gear registry/loot pools (assets absent)')
+    elif not reg_text or not pool_text:
+        rep.error('registry.pair', 'assets',
+                  'gear_registry.json and gate_loot_pools.json must '
+                  'ship together; only one is present')
+    else:
+        reg_doc, reg_dupes = _json_no_dupes(reg_text)
+        for key in reg_dupes:
+            rep.error('registry.duplicate_key', key,
+                      f'duplicate JSON key {key!r} in gear_registry.json '
+                      f'(name-keyed table would silently overwrite)')
+        registry = reg_doc.get('gear', {})
+        meta = reg_doc.get('meta', {})
+        if meta.get('entries') not in (None, len(registry)):
+            rep.error('registry.count', 'meta',
+                      f"meta.entries {meta.get('entries')} != "
+                      f'{len(registry)} registry items')
+        ladder = meta.get('bonus_ladder', {})
+        bump = meta.get('named_bonus_bump', 0)
+        seen_item_ids = {}
+        for name, row in registry.items():
+            if name in item_names:
+                rep.error('gear.duplicate_name', name,
+                          f'{name} defined in {item_names[name]} and '
+                          f'REGISTRY (name-keyed gear would shadow)')
+            item_names.setdefault(name, 'REGISTRY')
+            iid = row.get('id', '')
+            if iid in seen_item_ids:
+                rep.error('registry.duplicate_id', iid,
+                          f'registry id {iid} used by '
+                          f'{seen_item_ids[iid]} and {name}')
+            seen_item_ids.setdefault(iid, name)
+            if row.get('slot') not in SLOTS | {'either'}:
+                rep.error('registry.slot', name,
+                          f"{name} slot {row.get('slot')!r} invalid")
+            if row.get('effect') not in EFFECTS:
+                rep.error('registry.effect', name,
+                          f"{name} effect {row.get('effect')!r} invalid")
+            if row.get('tier') not in TIERS:
+                rep.error('registry.tier', name,
+                          f"{name} tier {row.get('tier')!r} not in E-S")
+            if row.get('rarity') not in RARITIES:
+                rep.error('registry.rarity', name,
+                          f"{name} rarity {row.get('rarity')!r} invalid")
+            if row.get('grade') not in GRADES:
+                rep.error('registry.grade', name,
+                          f"{name} grade {row.get('grade')!r} invalid")
+            bonus = row.get('bonus')
+            if not isinstance(bonus, int) or not 1 <= bonus <= 15:
+                rep.error('registry.bonus', name,
+                          f'{name} bonus {bonus!r} outside 1..15')
+            elif row.get('tier') in ladder:
+                want = ladder[row['tier']] + (bump if row.get('named')
+                                              else 0)
+                if bonus != want:
+                    rep.error('registry.bonus', name,
+                              f'{name} bonus {bonus} != ladder '
+                              f"{row['tier']}={ladder[row['tier']]}"
+                              f"{' + named bump' if row.get('named') else ''}")
+            if row.get('named') and (row.get('rarity') != 'legendary'
+                                     or row.get('grade') != 'Singular'):
+                rep.error('registry.named', name,
+                          f'named item {name} must be legendary/Singular, '
+                          f"got {row.get('rarity')}/{row.get('grade')}")
+        if not re.search(r'\bgear_registry\b', progression_src):
+            rep.error('registry.wiring', 'tools/progression.py',
+                      'registry asset present but progression.py never '
+                      'loads it (bonuses would not resolve)')
+        pool_doc, pool_dupes = _json_no_dupes(pool_text)
+        for key in pool_dupes:
+            rep.error('pools.duplicate_key', key,
+                      f'duplicate JSON key {key!r} in gate_loot_pools.json')
+        pools = pool_doc.get('pools', {})
+        pool_meta = pool_doc.get('meta', {})
+        ranks = pool_meta.get('ranks', [])
+        roles = pool_meta.get('roles', [])
+        bands = pool_meta.get('tier_bands', {})
+        if sorted(pools) != sorted(ranks):
+            rep.error('pools.ranks', 'pools',
+                      f'pool ranks {sorted(pools)} != meta ranks '
+                      f'{sorted(ranks)}')
+        for rank, by_role in pools.items():
+            if sorted(by_role) != sorted(roles):
+                rep.error('pools.roles', rank,
+                          f'pool {rank} roles {sorted(by_role)} != '
+                          f'meta roles {sorted(roles)}')
+            for role, entries in by_role.items():
+                seen_pool = set()
+                if not entries:
+                    rep.error('pools.empty', f'{rank}/{role}',
+                              f'loot pool {rank}/{role} is empty')
+                for entry in entries:
+                    pname = entry.get('name')
+                    if pname in seen_pool:
+                        rep.error('pools.duplicate', f'{rank}/{role}',
+                                  f'{pname} appears twice in pool '
+                                  f'{rank}/{role}')
+                    seen_pool.add(pname)
+                    weight = entry.get('weight')
+                    if not isinstance(weight, int) or weight <= 0:
+                        rep.error('pools.weight', f'{rank}/{role}',
+                                  f'{pname} weight {weight!r} not a '
+                                  f'positive integer')
+                    item = registry.get(pname)
+                    if item is None:
+                        rep.error('pools.reference', f'{rank}/{role}',
+                                  f'pool {rank}/{role} name {pname!r} '
+                                  f'does not resolve in the registry')
+                        continue
+                    if item.get('named'):
+                        rep.error('pools.named', f'{rank}/{role}',
+                                  f'named item {pname} in pool '
+                                  f'{rank}/{role}; named canon is '
+                                  f'hand-placed loot, never pooled')
+                    if rank in bands and item.get('tier') not in bands[rank]:
+                        rep.error('pools.tier_band', f'{rank}/{role}',
+                                  f"{pname} tier {item.get('tier')} "
+                                  f'outside {rank} band {bands[rank]}')
+
+    # --- generic STOCK ----------------------------------------------------
+    factions_src = _read(root, 'tools/factions.py')
+    stock = _py_literal(factions_src, 'STOCK') or {}
+    # STOCK is built at import time: literal goods + signature names +
+    # (when wired) catalog names. Model that union from text.
+    stock_names = dict(stock)
+    for row in signatures.values():
+        stock_names.setdefault(row[0], (2000, 30))
+    if catalog_gear:
+        if not re.search(r'\bCATALOG\b', factions_src):
+            rep.error('stock.wiring', 'tools/factions.py',
+                      'faction CATALOG exists but factions.py never '
+                      'merges it into STOCK (desks cannot sell it)')
+        if not re.search(r'\bCATALOG\b', progression_src):
+            rep.error('stock.wiring', 'tools/progression.py',
+                      'faction CATALOG exists but progression.py never '
+                      'merges it into GEAR (bonuses would not resolve)')
+        for items in catalog_gear.values():
+            for row in items:
+                stock_names.setdefault(row[0], (row[4], row[5]))
+    resolvable = set(item_names)  # GEAR + SIGNATURES + CATALOG + REGISTRY
+    for name, terms in stock_names.items():
+        if name not in resolvable:
+            rep.error('stock.reference', name,
+                      f'STOCK item {name!r} has no GEAR/registry entry '
+                      f'(it would sell but grant nothing)')
+        price, minimum = terms
+        if not isinstance(price, int) or price <= 0:
+            rep.error('stock.price', name,
+                      f'STOCK {name} price {price!r} not positive')
+        if minimum not in STANDING_GATES:
+            rep.error('stock.standing', name,
+                      f'STOCK {name} standing gate {minimum!r} is not a '
+                      f'faction tier threshold')
+
+    # --- crate themes / skills / beats / perks vocabularies ---------------
+    stats = _py_literal(progression_src, 'STATS') or ()
+    skills = _py_literal(progression_src, 'SKILLS') or {}
+    for name, (effect, value) in skills.items():
+        if effect not in EFFECTS:
+            rep.error('skills.effect', name,
+                      f'skill {name} effect {effect!r} invalid')
+        if not isinstance(value, int) or value <= 0:
+            rep.error('skills.value', name,
+                      f'skill {name} value {value!r} not positive')
+    themes = _py_literal(progression_src, 'THEMES') or {}
+    theme_fn = re.search(r'def theme\(pc\):(.*?)\n\n\n', progression_src,
+                         re.S)
+    theme_returns = set(re.findall(r"'([a-z_]+)'", theme_fn.group(1))) \
+        if theme_fn else set()
+    # theme() keyword labels ('jedi', 'pilot', ...) share the literal
+    # pool with family names; only family-shaped returns matter here:
+    # every THEMES family must be returnable, and no returned family
+    # may lack a pool (crate() would KeyError).
+    for family in themes:
+        if theme_returns and family not in theme_returns:
+            rep.error('themes.unreachable', family,
+                      f'crate theme {family} is never returned by '
+                      f'theme()')
+    for family, items in themes.items():
+        seen_theme = set()
+        for name, slot, effect in items:
+            if name in seen_theme:
+                rep.error('themes.duplicate', family,
+                          f'{name} appears twice in theme {family}')
+            seen_theme.add(name)
+            if slot not in SLOTS:
+                rep.error('themes.slot', name,
+                          f'theme item {name} slot {slot!r} invalid')
+            if effect not in EFFECTS:
+                rep.error('themes.effect', name,
+                          f'theme item {name} effect {effect!r} invalid')
+    beats = _py_literal(progression_src, 'BEATS') or {}
+    for stat in beats:
+        if stat not in stats:
+            rep.error('beats.stat', stat,
+                      f'BEATS key {stat!r} is not a progression stat')
+    checks_vocab = _py_literal(progression_src, 'CHECKS') or {}
+    perks = _py_literal(progression_src, 'PERKS') or {}
+    for domain in perks:
+        if domain not in checks_vocab:
+            rep.error('perks.domain', domain,
+                      f'PERKS domain {domain!r} has no CHECKS pair')
+    mechanics_src = _read(root, 'lib/core/character_mechanics.dart')
+    perk_match = re.search(r'perkEffects = <String,String>\{(.*?)\}',
+                           mechanics_src, re.S)
+    if perk_match:
+        for perk, domain in re.findall(r"'([^']+)':'([^']+)'",
+                                       perk_match.group(1)):
+            if domain not in PERK_DOMAINS:
+                rep.error('perks.effect', perk,
+                          f'perk {perk!r} domain {domain!r} invalid')
+
     # --- story bank ------------------------------------------------------
     case_keys = re.findall(r"^  '([a-z_]+)': \{", bank_src, re.M)
     lock_match = re.search(r"'case': \[([^\]]*)\]", forge_src)
@@ -261,6 +551,76 @@ def check(root):
                               f'case {key} place {head!r} is not a seed '
                               f'location')
 
+    # environment() inference must cover exactly the case set: a case
+    # with no environment pattern is unreachable by location, and a
+    # pattern naming a non-case would force an invalid lock. (This is
+    # the defect class where the bank grew but environment() did not.)
+    env_match = re.search(
+        r'String\? environment\(String location\) \{.*?'
+        r'for \(final e in \{(.*?)\}\.entries\)', forge_src, re.S)
+    env_patterns = re.findall(r"'([a-z_]+)':\s*'([^']+)'",
+                              env_match.group(1)) if env_match else []
+    env_keys = [key for key, _ in env_patterns]
+    if sorted(env_keys) != sorted(case_keys):
+        rep.error('story.environment', 'environment',
+                  f'environment() keys {sorted(env_keys)} != story '
+                  f'cases {sorted(case_keys)}')
+
+    def environment(location):
+        lowered = location.lower()
+        for key, pattern in env_patterns:
+            if re.search(pattern, lowered):
+                return key
+        return None
+
+    authored = {}
+    for key, block in zip(case_keys, blocks):
+        locs = re.search(r"'locations': \[([^\]]*)\]", block, re.S)
+        authored[key] = re.findall(r"'([^']+)'", locs.group(1)) \
+            if locs else []
+    for key, places in authored.items():
+        for place in places:
+            inferred = environment(place)
+            # A place authored for two cases (shared site) may infer
+            # either; inferring a third case would force the wrong
+            # scene or throw 'Case incompatible with location'.
+            if inferred is not None and inferred != key \
+                    and place not in authored.get(inferred, []):
+                rep.error('story.environment', key,
+                          f'case {key} place {place!r} infers '
+                          f'{inferred}, which does not author it')
+    # Actor bridges: forge() locks {class, faction} for the NPC
+    # compiler. Class-actors must be NONE catalog classes; named
+    # actors must carry an actorClass/actorFaction split naming a
+    # real class of that faction, or no eligible NPC can be compiled.
+    classes = _catalog_classes(catalog_src)
+    for key, block in zip(case_keys, blocks):
+        actor = re.search(r"'actor': '([^']+)'", block)
+        actor_class = re.search(r"'actorClass': '([^']+)'", block)
+        actor_faction = re.search(r"'actorFaction': '([^']+)'", block)
+        if not actor:
+            continue
+        if bool(actor_class) != bool(actor_faction):
+            rep.error('story.actor', key,
+                      f'case {key} actor {actor.group(1)!r} has only '
+                      f'one of actorClass/actorFaction')
+        elif actor_class:
+            faction = actor_faction.group(1)
+            if faction not in classes:
+                rep.error('story.actor', key,
+                          f'case {key} actorFaction {faction} is not a '
+                          f'catalog faction')
+            elif actor_class.group(1) not in classes[faction]:
+                rep.error('story.actor', key,
+                          f"case {key} actorClass "
+                          f"{actor_class.group(1)!r} is not a {faction} "
+                          f'catalog class')
+        elif actor.group(1) not in classes.get('NONE', []):
+            rep.error('story.actor', key,
+                      f'case {key} actor {actor.group(1)!r} is not a '
+                      f'NONE catalog class and has no actorClass/'
+                      f'actorFaction split')
+
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
                      ('lib/core/sites.dart', sites_src),
@@ -286,6 +646,8 @@ def main(argv=None):
         print(f'ERROR [{check_name}] {message}')
     for check_name, key, message, reason in rep.waived:
         print(f'WAIVED [{check_name}] {message} -- {reason}')
+    for family in rep.skipped:
+        print(f'SKIPPED {family}')
     print(f'{len(rep.errors)} error(s), {len(rep.waived)} waived')
     return 1 if rep.errors else 0
 
