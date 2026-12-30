@@ -29,6 +29,36 @@ class Draw {
 
 const ranks = ['E', 'D', 'C', 'B', 'A', 'S'];
 
+/// Guardian trait pool; Gate.generate draws three per guardian.
+const guardianTraits = [
+  'Adaptive predator',
+  'Domain sovereign',
+  'Perfected instinct',
+  'Soulbound guardian',
+  'Ancient mastery',
+  'Threshold keeper',
+  'Wound listener',
+  'Patient ambusher',
+  'Oath-bound warden',
+  'Memory thief',
+  'Signal hunter',
+  'Territory incarnate',
+];
+
+/// Relic form pool; appended to the site relic name at generation.
+const relicForms = [
+  'focus',
+  'bracer',
+  'talisman',
+  'hilt core',
+  'circlet',
+  'signet',
+  'lattice',
+  'mantle clasp',
+  'vial',
+  'keystone',
+];
+
 class Chamber {
   final String place;
   final Hazard hazard;
@@ -263,20 +293,11 @@ class Gate {
       }
       rooms.add(Chamber(stages[i], hazard, labels, elite, roster));
     }
-    final traits = r
-        .order([
-          'Adaptive predator',
-          'Domain sovereign',
-          'Perfected instinct',
-          'Soulbound guardian',
-          'Ancient mastery',
-        ])
-        .take(3)
-        .toList();
+    final traits = r.order(guardianTraits).take(3).toList();
     final guardian = rooms.last.inhabitants.single['dossier']['Encounter'];
     guardian['traits'] = [...traits, ...guardian['traits']];
     final abilities = List<String>.from(guardian['abilities']);
-    final form = ['focus', 'bracer', 'talisman', 'hilt core'][r.next(4)];
+    final form = relicForms[r.next(relicForms.length)];
     return Gate._(
       seed,
       rank,
