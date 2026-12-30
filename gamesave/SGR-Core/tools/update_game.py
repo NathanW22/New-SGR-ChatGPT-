@@ -15,11 +15,11 @@ import tempfile
 import uuid
 import zipfile
 
-VERSION = "1.14.0"
+VERSION = "1.15.0"
 MANIFEST = "sgr-update.json"
 CORE = "SGR-Core"
 RESUME = "SGR-RESUME.json"
-LIMIT = 384 * 1024 * 1024
+LIMIT = 448 * 1024 * 1024
 
 
 def require(ok, why):
@@ -62,7 +62,7 @@ def release(archive):
             members=[item for item in members if item.filename.startswith(prefix)]
         else:
             prefix=''
-        require(len(members) <= 6400 and sum(i.file_size for i in members) <= LIMIT,
+        require(len(members) <= 8000 and sum(i.file_size for i in members) <= LIMIT,
                 "Release exceeds the supported package size")
         for i in members:
             n = i.filename[len(prefix):]
@@ -85,7 +85,7 @@ def release(archive):
             "Use the trusted updater matching this release")
     require(manifest["files"] == {n:digest(b) for n,b in data.items() if n != MANIFEST},
             "File list or checksum mismatch")
-    require({"lib/store.dart","lib/core/gate.dart","tools/update_game.py","AGENTS.md",
+    require({"lib/store.dart","lib/core/gate.dart","tools/update_game.py","tools/ambitions.py","AGENTS.md",
              "assets/seed.json","assets/gear_registry.json","assets/gate_loot_pools.json","docs/SGR-AI-Generator-Guide.md","pubspec.yaml",
              "tools/verify_update.dart","tools/social.py","tools/consequences.py","tools/regions.py","tools/journeys.py","tools/spotlight.py","tools/capabilities.py",f"docs/engine/{VERSION}.json","lib/core/social.dart","tools/progression.py","lib/core/progression.dart","lib/core/faction_ledger.dart","lib/core/flight.dart","tools/flight.py","tools/factions.py","tools/corellia.py","tools/intel.py","tools/casebook.py","assets/intel_cases.json","tools/faction_gear.py","tools/faction_names.json","docs/SKILLS.md","UPDATE-GAME.md"} <= data.keys(), "Incomplete update")
     require(f"version: {VERSION}+" in data["pubspec.yaml"].decode(), "Version mismatch")

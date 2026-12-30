@@ -195,6 +195,7 @@ def commit(root, proposal, *, preview=False):
             records['world_sim']=advance(records,old['records'].get('world_sim'),before,
                 updates=proposal.get('world_updates'),prior_npcs=old['records']['npcs'],action=action,
                 actors=old['records'].get('social',{}).get('actors',{}),
+                prior_social=old['records'].get('social',{}),
                 excluded={who for source in (old['records'],records)
                           for who in [*source['context_pack'].get('scene_cast',[]),
                                       *((source.get('flight',{}).get('ship') or {}).get('crew',{})).values()]})

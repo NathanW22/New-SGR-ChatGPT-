@@ -1,5 +1,9 @@
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## NPC decisions · 1.15.0
+
+Follow [NPC ambitions](docs/ambitions.md). Check the private spotlight before an entrance. Inspect a career only when relevant. Preserve earned XP, attribute investment, active boundaries and direction of workplace ties. The engine settles registered work. A practice goal cannot resolve a plot, and review eligibility cannot change rank. Do not post invented vacancies or count a previous residence as current presence.
+
 ## Scene entry and development · 1.14.0
 
 Read [the simulation guide](docs/simulation.md). Run SGR.py story for the action and SGR.py spotlight --host with specific saved IDs before an entrance. Check links to the player and the other participants locally. Treat private motives and shared experiences as characterization. Confirm presence and actual witnesses separately. Let committed time resolve work and XP. Keep off-screen bookkeeping out of the scene. Follow [regional supply](docs/regions.md) for local notices and relief.

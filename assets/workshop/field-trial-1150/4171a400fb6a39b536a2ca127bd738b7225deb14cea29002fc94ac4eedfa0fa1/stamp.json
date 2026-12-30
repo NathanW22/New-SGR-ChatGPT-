@@ -1,0 +1,149 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/field-trial.html",
+      "sha256": "4b1a22e188b514ec15edb88621b9822bada28bb92e01e7f7277717ab68b98002",
+      "size": 10570
+    },
+    {
+      "path": "inputs/001/progression.py",
+      "sha256": "cfa7e0e91c35a9b76eae88025af160c2362f204ed4fcbd42ebca34b040cf8caa",
+      "size": 26016
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "0ef41282807a0f4d3d344c310b9f20bbcd085131171f264cb6896be58624ea12",
+      "size": 12249
+    },
+    {
+      "path": "inputs/003/world_sim.py",
+      "sha256": "83d56a35978aba966bc3ec96337815a7feca9a0555e5511f3d597ee16f0a0cda",
+      "size": 9788
+    },
+    {
+      "path": "inputs/004/flight.py",
+      "sha256": "78ac52f9cfe516d82439a70f1a1f567c6d7b4f8a5def9ddb1437ae2789d53f32",
+      "size": 16669
+    },
+    {
+      "path": "inputs/005/gear_registry.json",
+      "sha256": "cf03de06e0c51626f9524918261094711d0871a41f0551f63bab1111cd4d6172",
+      "size": 174897
+    },
+    {
+      "path": "inputs/006/faction_gear.py",
+      "sha256": "c2f0587e998fb6b0c322e37037fd0dbc4b75830faf9d73dc595e31077c5ec1aa",
+      "size": 8558
+    },
+    {
+      "path": "inputs/007/factions.py",
+      "sha256": "2c6477ed63e3069f1534d387efa949e8a50a22cd35396592f692eb9072c39420",
+      "size": 14860
+    },
+    {
+      "path": "inputs/008/faction_names.json",
+      "sha256": "b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214",
+      "size": 709
+    },
+    {
+      "path": "inputs/009/social.py",
+      "sha256": "46d82ac1e188317f728204865cf5efecce74aa9269fb9e5c385fc92c4e5443c1",
+      "size": 20533
+    },
+    {
+      "path": "inputs/010/social_life.py",
+      "sha256": "78abf16dbaeb277779c30b53fe47e56ccdf42fcc0f407119e6610eba9763ad31",
+      "size": 10485
+    },
+    {
+      "path": "inputs/011/consequences.py",
+      "sha256": "c85d2eeeaac625cecad7425a7c77cbfdf70bc73632193f19e436abd6181a8554",
+      "size": 11733
+    },
+    {
+      "path": "inputs/012/regions.py",
+      "sha256": "c41af1e498fa111f4aac8837400eaf7840d10009441b1b9e7b57ee97a932a0a4",
+      "size": 12813
+    },
+    {
+      "path": "inputs/013/journeys.py",
+      "sha256": "b36e173416ee9811978e95381ed8b8c97534b84c7851241f5790af98111edd06",
+      "size": 8454
+    },
+    {
+      "path": "inputs/014/spotlight.py",
+      "sha256": "cb28b58063ba190abbe053b41210aab226f66fb52c194be21646b50f03401e3b",
+      "size": 4497
+    },
+    {
+      "path": "inputs/015/corellia.py",
+      "sha256": "02e0ea2ac7a6400ce86757a3eb4bdd34c3b4ac5c345c8dba0ebb54bb03b181a6",
+      "size": 5172
+    },
+    {
+      "path": "inputs/016/intel.py",
+      "sha256": "5cd527f9b2f7d0b3f4a3956655b1eccfee6baab63e914b92fbdf0785cf08e459",
+      "size": 16286
+    },
+    {
+      "path": "inputs/017/intel_cases.json",
+      "sha256": "4f0134ecacbfe26417f44f1e0a42cb4847c62fccf8a724243bef2eed6cae9e3d",
+      "size": 3843
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Field-Trial.html",
+    "sha256": "ae90738537ba1697b308885a8df1fb010b04ba4ee716bdcd888f60385a266192",
+    "size": 160228
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/field_trial.py",
+    "sha256": "5fc317b521392a226515ace7558b5a651609220e975359543f7f504d7a42b8b6",
+    "size": 3794
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Build both equipment branches with python3 tools/field_trial.py using the linked combat resolver.",
+    "name": "field-trial-1150",
+    "provenance": "source",
+    "roles": {
+      "layout": "Offline decisions and custom action.",
+      "mechanics": "Resolve rounds, crates and AP with fixed inputs.",
+      "story": "An isolated three-round deadline on a launch dock."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/field-trial.html",
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/world_sim.py",
+        "tools/flight.py",
+        "assets/gear_registry.json",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json",
+        "tools/social.py",
+        "tools/social_life.py",
+        "tools/consequences.py",
+        "tools/regions.py",
+        "tools/journeys.py",
+        "tools/spotlight.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json"
+      ],
+      "release": "1.15.0",
+      "source": "tools/field_trial.py",
+      "target": "docs/SGR-Field-Trial.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Retain the local six choices, seventh narrator handoff and mobile presentation.",
+        "role": "layout",
+        "skill": "last-call-160@a95feacc2f6db25e982941652fdaa1f4516de81a5eb2d82986b009ec6de8ccf0"
+      }
+    ]
+  }
+}

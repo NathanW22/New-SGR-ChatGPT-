@@ -29,7 +29,7 @@ class EngineReviewTests(unittest.TestCase):
                             ('decision','assume'),('roadmap','SGR-MISSING')]:
             with self.subTest(field=field):
                 data=copy.deepcopy(original)
-                data['systems']['supply'][field]=value
+                data['systems']['journeys'][field]=value
                 with self.assertRaises(ValueError):
                     check(data,original['sources'])
 

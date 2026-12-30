@@ -2,6 +2,8 @@
 
 Use the current [roadmap](../ROADMAP.md) and the [1.14.0 review](engine/1.14.0.json) as the first baseline. The current version of tools/update_game.py selects the active review. Earlier reviews describe the versions in which they shipped.
 
+The [1.15.0 review](engine/1.15.0.json) adds private advancement and competition for overlapping work. The portable-host archive preserves the resolver and the population trial.
+
 ## Before implementation
 
 1. Read the saved campaign, the relevant generators, simulation and projection code, and related tests. Inspect open branches. Record the baseline manifest outside the project before editing. Revisit affected upstream and downstream systems as the scope changes.
