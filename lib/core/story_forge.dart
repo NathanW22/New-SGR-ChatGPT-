@@ -57,9 +57,31 @@ const voices = {
 
 String? environment(String location) {
   final l = location.toLowerCase();
+  // Specific authored places first, so e.g. a cantina booth or transfer
+  // dock reaches its own case instead of the generic keyword below.
+  // The original six generic patterns keep their keywords and order.
   for (final e in {
     'gate': 'gate perimeter|breach perimeter',
-    'port': 'customs|dock|gantry|quay|transit|spaceport|hangar|boarding',
+    'choir': 'low choir|choir|service lift',
+    'till': 'sooted till|fuel annex|undercity stair',
+    'prison': 'aegis concord prison|intake gallery|transfer dock',
+    'vault': 'precursor vault|archive throat',
+    'cathedral': 'bleeding cathedral|frozen nave|kyber throat',
+    'cantina': 'mos eisley|cantina booth|docking bay 94',
+    'boardroom': 'charter desk|patent vault|boardroom',
+    'desk': 'faction desk|desk row|vertical city',
+    'forge': 'forge row|clan landing|sundari',
+    'temple': 'jedi temple|senate transit',
+    'clan': 'rancor rim|ichor pool',
+    'archive': 'temple archive|kwa ruin',
+    'front': 'field hospital|supply trench|outer rim fronts',
+    'foundry': 'droid foundry|foundry floor|scrap exchange',
+    'ice': 'ice shelf|perimeter trench|hoth',
+    'jungle': 'fungus field|landing scar|felucia',
+    'station': 'centerpoint|docking spine|gravity gallery',
+    'shrine': 'first temple|caretaker village|ahch-to',
+    'port':
+        'transfer concourse|customs|dock|gantry|quay|transit|spaceport|hangar|boarding',
     'ruins': 'ruin|shrine|sanctuary|tomb',
     'court': 'delegat|embassy|treaty|senate|council|diplomat',
     'frontier': 'settlement|farm|reservoir|outpost|cistern',
@@ -107,9 +129,18 @@ RecordMap forge(RecordMap request, {RecordMap? snapshot}) {
     throw const FormatException(
         'Use the current Gate room dossier and resolver. No competing encounter can be inserted.');
   final inferred = loc == null ? null : environment(loc);
+  // A case locked at one of its own authored locations is always
+  // compatible, even where two cases share a place (Kwa ruin steps)
+  // and the keyword map can only name one of them.
+  final lockedCase = locks['case'];
+  final authored = lockedCase != null &&
+      loc is String &&
+      (cases[lockedCase]!['locations'] as List)
+          .any((l) => (l as String).toLowerCase() == loc.trim().toLowerCase());
   if (inferred != null &&
-      locks.containsKey('case') &&
-      locks['case'] != inferred)
+      lockedCase != null &&
+      lockedCase != inferred &&
+      !authored)
     throw const FormatException('Case incompatible with location');
   if (loc != null && inferred == null && !locks.containsKey('case'))
     throw const FormatException(
@@ -124,7 +155,9 @@ RecordMap forge(RecordMap request, {RecordMap? snapshot}) {
 
   final fields = {
     for (final key in storyLocks.keys)
-      key: key == 'case' && inferred != null ? inferred : draw(key)
+      key: key == 'case' && inferred != null && !locks.containsKey('case')
+          ? inferred
+          : draw(key)
   };
   final key = fields['case']!, c = cases[key]!;
   List<String> list(String k) => List<String>.from(c[k] as List);
@@ -260,7 +293,14 @@ RecordMap forge(RecordMap request, {RecordMap? snapshot}) {
           {
             'reason':
                 'Identify ${c["object"]} in the proposed ${c["title"]} encounter.',
-            'locks': {'class': c['actor'], 'faction': 'NONE'}
+            // Named actors carry an actorClass/actorFaction split so
+            // the compiler resolves them through an eligible catalog
+            // class; class-actors keep the original NONE bridge.
+            'locks': {
+              if (c['actorClass'] != null) 'name': c['actor'],
+              'class': c['actorClass'] ?? c['actor'],
+              'faction': c['actorFaction'] ?? 'NONE'
+            }
           }
         ]
       }

@@ -262,6 +262,8 @@ const cases = {
         'The antechamber door opens for a sentence no one has spoken aloud. Mira Kael insists the door-sentence is taught only after three completed quests.',
     'object': 'the keeper cord of silence',
     'actor': 'Nim Tahl',
+    'actorClass': 'Ritualist',
+    'actorFaction': 'FORB',
     'line': 'Do not answer the third note. It is learning which of us will.',
     'goal': 'Learn who taught the door a sentence it should not know.',
     'tests': [
@@ -305,6 +307,8 @@ const cases = {
         'The abandoned fuel-and-parts annex drew power three minutes ago. Its meter is counting down, not up.',
     'object': 'the scorched salvager harness',
     'actor': 'Luna “Spark” Spears',
+    'actorClass': 'Mechanic',
+    'actorFaction': 'VAGA',
     'line':
         'That harness was cut from the inside. Whoever wore it wanted out fast.',
     'goal': 'Find who reopened a condemned annex and what they removed.',
@@ -349,6 +353,8 @@ const cases = {
         'Intake has processed a prisoner who never arrived. The record carries Harlan Davis’s seal and a release time already past.',
     'object': 'the unmarked restraint cuffs',
     'actor': 'Riley Malkova',
+    'actorClass': 'Intelligence Officer',
+    'actorFaction': 'AEGI',
     'line':
         'Wex says the gallery was empty. The cuffs disagree, and cuffs do not improvise.',
     'goal': 'Learn whose transfer was erased between the dock and intake.',
@@ -393,6 +399,8 @@ const cases = {
         'The archive throat has opened for a key that was never cut. Sera Veylan recognizes the hum from a chamber she was extracted from, sealed.',
     'object': 'the vault resonance key',
     'actor': 'Thal Veyron',
+    'actorClass': 'Ancient Guardian',
+    'actorFaction': 'PREC',
     'line':
         'Thou bearest a question shaped as a key. The vault shall decide whether it is also an answer.',
     'goal': 'Learn what the resonance key was made to open, and by whom.',
@@ -437,6 +445,8 @@ const cases = {
         'An A-rank signature gate is manifesting through the frozen nave. At its center, a dark lord war mantle stands upright with no one wearing it.',
     'object': 'the dark lord war mantle',
     'actor': 'Lirael Host',
+    'actorClass': 'Beacon',
+    'actorFaction': 'PREC',
     'line':
         'He is not calling through it. He built it to call whether he is here or not.',
     'goal': 'Learn how Darth Noctis anchored the gate and what it answers to.',
@@ -481,6 +491,8 @@ const cases = {
         'The booth is reserved under a name buried last season. Cad Bane and Hondo Ohnaka have both come to collect the same debt from it.',
     'object': 'the cartel enforcer knuckles',
     'actor': 'Salla Venn',
+    'actorClass': 'Investigator',
+    'actorFaction': 'NONE',
     'line':
         'Two hunters, one booth, no debtor. Someone is selling the same chair twice, and I intend to know who.',
     'goal': 'Learn who sold the same cartel debt to two collectors.',
@@ -522,6 +534,8 @@ const cases = {
         'A quartermaster files a fresh requisition, but the syndicate master ledger already marks it collected under Vex Renn’s seal.',
     'object': 'the collected requisition chit',
     'actor': 'Vex Renn',
+    'actorClass': 'Broker',
+    'actorFaction': 'CRIM',
     'line': 'I sell information, not signatures. Someone is borrowing mine.',
     'goal': 'Find who collected the requisition before it existed.',
     'tests': [
@@ -561,6 +575,8 @@ const cases = {
         'A beskar war helm arrives for repair bearing Tor Vizsla’s clan mark, yet its inner lining carries Duchess Satine Kryze’s household seal.',
     'object': 'the beskar war helm',
     'actor': 'Tor Vizsla',
+    'actorClass': 'Clan Warrior',
+    'actorFaction': 'MAND',
     'line': 'Beskar does not lie. Men do, when they claim what they did not earn.',
     'goal': 'Learn whose hands the helm passed through before it reached the forge.',
     'tests': [
@@ -600,6 +616,8 @@ const cases = {
         'The Temple guard rotation lists a Jedi for dawn duty, but the temple guard pike assigned to that post has not left its rack in three days.',
     'object': 'the untouched temple guard pike',
     'actor': 'Mace Windu',
+    'actorClass': 'Jedi Guardian',
+    'actorFaction': 'JEDI',
     'line': 'A name on a roster is not a presence. Find where the record breaks.',
     'goal': 'Discover why the rotation names a Jedi who never reported.',
     'tests': [
@@ -639,6 +657,8 @@ const cases = {
         'Rina Boone draws an ichor war bow at the pool, and the string answers with a note Talia Kael says only Mother Talzin has ever drawn from it.',
     'object': 'the ichor war bow',
     'actor': 'Talia Kael',
+    'actorClass': 'Nightsister Witch',
+    'actorFaction': 'NIGH',
     'line': 'The ichor remembers every hand. It does not choose lightly.',
     'goal': 'Learn why the bow answered Rina Boone at the pool.',
     'tests': [
@@ -678,6 +698,8 @@ const cases = {
         'Elara Vrenn presents a patent charter bearing her seal, but the vault copy names Hal Ashford as owner and both documents validate.',
     'object': 'the duplicated patent charter',
     'actor': 'Elara Vrenn',
+    'actorClass': 'Corporate Executive',
+    'actorFaction': 'CORP',
     'line': 'A charter with two owners is either a merger or a theft. I did not agree to a merger.',
     'goal': 'Determine how one patent came to carry two lawful owners.',
     'tests': [
@@ -717,6 +739,8 @@ const cases = {
         'A precursor cipher wheel recovered on Lehon turns against its gears whenever Torin Steele reads its outer ring aloud.',
     'object': 'the precursor cipher wheel',
     'actor': 'Solen Rell',
+    'actorClass': 'Memory Custodian',
+    'actorFaction': 'PREC',
     'line': 'We remember the hand that locked it. We do not remember agreeing to open it.',
     'goal': 'Learn what the cipher wheel is keeping closed.',
     'tests': [
@@ -759,6 +783,8 @@ const cases = {
         'The casualty list updates with a trooper’s number, time, and cause of death. The trooper named is standing in the room, helmet under one arm, reading it over the medic’s shoulder.',
     'object': 'the casualty list',
     'actor': 'Captain Rex',
+    'actorClass': 'Military Officer',
+    'actorFaction': 'REPU',
     'line': 'Nobody tells him yet. First we find out who wrote him dead.',
     'goal': 'Trace the entry before the list reaches the supply trench.',
     'tests': [
@@ -802,6 +828,8 @@ const cases = {
         'The foundry line produces one electrostaff beyond its order count, stamped with a trophy mark no Geonosian die should carry. An identical staff is already tagged for sale on Raxus Prime.',
     'object': 'the uncounted electrostaff',
     'actor': 'Jace Briggs',
+    'actorClass': 'Auditor',
+    'actorFaction': 'CORP',
     'line': 'Grievous collects trophies. He does not usually let the foundry mint them.',
     'goal': 'Learn which staff came first without drawing the General’s attention.',
     'tests': [
@@ -842,6 +870,8 @@ const cases = {
         'Vorn Frost returns from the ice shelf speaking in two tones at once, one his own and one a breath behind. The spikes he carried through the gate are warm, and the frost on them forms patterns like writing.',
     'object': 'the warm anchor spikes',
     'actor': 'Reid East',
+    'actorClass': 'Expedition Vanguard',
+    'actorFaction': 'RUNR',
     'line': 'It is not who he serves. Ask what he brought back with him.',
     'goal': 'Separate Vorn from whatever crossed with him before the relay hears it.',
     'tests': [
@@ -885,6 +915,8 @@ const cases = {
         'A distress signal repeats from the fungus field in a pattern too regular for a failing transmitter. Half the patrol hears words in it; the other half hears only sporesong.',
     'object': 'the repeating signal',
     'actor': 'Kara Nash',
+    'actorClass': 'Tracker',
+    'actorFaction': 'HUNT',
     'line': 'Laric pays for certainty. Out here, certainty gets people killed.',
     'goal': 'Prove whether the signal is real before Black Sun moves on it.',
     'tests': [
@@ -928,6 +960,8 @@ const cases = {
         'Centerpoint Station begins aligning its docking spine for an arrival that is not on any schedule. The gravity gallery tilts along a route older than the Corporate Sector’s charts, as if the construct remembers a course.',
     'object': 'the turning master key',
     'actor': 'Sandra Lewis',
+    'actorClass': 'Mechanic',
+    'actorFaction': 'VAGA',
     'line': 'I maintain this station. I did not teach it that route.',
     'goal': 'Learn where the station thinks it is going before it commits.',
     'tests': [
@@ -971,6 +1005,8 @@ const cases = {
         'At the First Temple steps, a vision arrives as sound before meaning: a tone like a struck bell, then a texture of rain on cloth. Only afterward does it begin to resemble a warning.',
     'object': 'the tuning crown',
     'actor': 'Zara Ven',
+    'actorClass': 'Beacon',
+    'actorFaction': 'PREC',
     'line': 'First it is a bell under water. Then it is rain. The meaning comes last, if it comes.',
     'goal': 'Hold the vision in its raw form long enough to read it truly.',
     'tests': [
