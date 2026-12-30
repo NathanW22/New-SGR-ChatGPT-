@@ -8,7 +8,8 @@ vocabularies, and the
 story bank (including environment() inference, actor bridges and
 forge pool lockstep), flight incidents, pressure fixtures,
 gear-import provenance and the sheet conversion fixtures,
-gate variety pools, location lore depth, and narrator flavour cards. It
+gate variety pools, location lore depth, narrator flavour cards,
+and the Aegis Accord crime/warrant/prison fixture. It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -1296,6 +1297,162 @@ def check(root):
             if not row.get('trait') or not row.get('protection_flavour'):
                 rep.error('fixtures.shape', row.get('loc_id'),
                           'relic row lacks trait/protection flavour')
+
+    # --- Aegis Accord fixture -------------------------------------------
+    # test/fixtures/aegis_accord.json is provisional crime/warrant/
+    # prison data for the 1.12 SOCIAL / 1.13 INTEL interfaces. It is
+    # not wired into the engine; this checks that its people, gangs
+    # and classes join the seed so the receiving system lands on
+    # resolved references. The rename guard keeps the faction's old
+    # name (Aegis Concord, renamed Accord 2026-12-30) out of shipped
+    # sources; Concordia, the Mandalorian moon, is unrelated.
+    for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
+                     ('lib/core/factions.dart', doctrine_src),
+                     ('lib/core/npc_catalog.dart', catalog_src),
+                     ('lib/core/civic.dart', civic_src),
+                     ('lib/core/story_bank.dart', bank_src),
+                     ('lib/core/narrative_context.dart',
+                      _read(root, 'lib/core/narrative_context.dart')),
+                     ('tools/faction_gear.py', gear_src),
+                     ('tools/faction_names.json',
+                      _read(root, 'tools/faction_names.json'))):
+        if re.search(r'\bConcord\b', src):
+            rep.error('aegis.rename', rel,
+                      f'{rel} still carries the old faction name '
+                      f'(Concord, renamed Accord)')
+    aegis_src = _read(root, 'test/fixtures/aegis_accord.json')
+    if not aegis_src:
+        rep.skipped.append('aegis accord fixture (absent)')
+    else:
+        aegis, aegis_dupes = _json_no_dupes(aegis_src)
+        if aegis_dupes:
+            rep.error('aegis.schema', 'aegis_accord',
+                      f'fixture has duplicate keys {aegis_dupes}')
+        if re.search(r'(?i)\bmagic\b|\bvader\b', aegis_src):
+            rep.error('aegis.canon', 'aegis_accord',
+                      'fixture breaks canon locks (the Force, never '
+                      'magic; no Vader labels)')
+        seed_by_id = {npc['npc_id']: npc for npc in npcs}
+        classes = {row.get('class')
+                   for row in aegis.get('classification', [])}
+        if classes != {'Cresh', 'Besh', 'Aurek', 'Aurek-Sealed'}:
+            rep.error('aegis.classification', 'classification',
+                      f'custody classes {sorted(c for c in classes if c)} '
+                      f'!= Cresh/Besh/Aurek/Aurek-Sealed')
+        score_keys = set(aegis.get('mandate', {})
+                         .get('evaluation_scores', {}))
+        gangs = {g.get('id'): g for g in aegis.get('gangs', [])}
+        if len(gangs) != len(aegis.get('gangs', [])):
+            rep.error('aegis.gang', 'gangs', 'gang ids repeat')
+        for gid, gang in gangs.items():
+            for field in ('name', 'territory', 'racket',
+                          'outside_channel'):
+                if not str(gang.get(field, '')).strip():
+                    rep.error('aegis.gang', gid,
+                              f'gang {gid} has empty {field}')
+            if gang.get('strength') not in range(1, 6):
+                rep.error('aegis.gang', gid,
+                          f'gang {gid} strength '
+                          f'{gang.get("strength")!r} outside 1..5')
+            for member in gang.get('members', []):
+                if member not in seed_by_id:
+                    rep.error('aegis.gang', gid,
+                              f'gang {gid} member {member} is not '
+                              f'a seed NPC')
+                elif seed_by_id[member]['loc_id'] != 'LOC026':
+                    rep.error('aegis.gang', gid,
+                              f'gang {gid} member {member} is not '
+                              f'housed at LOC026')
+            caller = gang.get('shot_caller')
+            if caller is not None and caller not in \
+                    gang.get('members', []):
+                rep.error('aegis.gang', gid,
+                          f'gang {gid} shot-caller {caller} is not '
+                          f'a member')
+            for rel in ('rivals', 'allies'):
+                for other in gang.get(rel, []):
+                    if other not in gangs:
+                        rep.error('aegis.gang', gid,
+                                  f'gang {gid} {rel} names unknown '
+                                  f'gang {other}')
+            collusion = gang.get('staff_collusion')
+            if collusion is not None and collusion not in seed_by_id:
+                rep.error('aegis.gang', gid,
+                          f'gang {gid} staff collusion {collusion} '
+                          f'is not a seed NPC')
+        roster = aegis.get('inmate_roster', [])
+        roster_ids = [row.get('npc_id') for row in roster]
+        if len(roster_ids) != len(set(roster_ids)):
+            rep.error('aegis.roster', 'inmate_roster',
+                      'inmate roster ids repeat')
+        for row in roster:
+            nid = row.get('npc_id')
+            if nid not in seed_by_id:
+                rep.error('aegis.roster', str(nid),
+                          f'inmate {nid} is not a seed NPC')
+                continue
+            if seed_by_id[nid]['loc_id'] != 'LOC026':
+                rep.error('aegis.roster', nid,
+                          f'inmate {nid} is not housed at LOC026')
+            if row.get('class') not in classes:
+                rep.error('aegis.roster', nid,
+                          f'inmate {nid} class {row.get("class")!r} '
+                          f'is not a custody class')
+            gang = gangs.get(row.get('gang'))
+            if gang is None:
+                rep.error('aegis.roster', nid,
+                          f'inmate {nid} gang {row.get("gang")!r} '
+                          f'is unknown')
+            elif nid not in gang.get('members', []):
+                rep.error('aegis.roster', nid,
+                          f'inmate {nid} is rostered to '
+                          f'{row.get("gang")} but not a member')
+            if not str(row.get('crime_of_record', '')).strip():
+                rep.error('aegis.roster', nid,
+                          f'inmate {nid} has no crime of record')
+            scores = row.get('scores', {})
+            if set(scores) != score_keys:
+                rep.error('aegis.roster', nid,
+                          f'inmate {nid} scores {sorted(scores)} != '
+                          f'evaluation scores {sorted(score_keys)}')
+            for key, value in scores.items():
+                if value not in range(0, 6):
+                    rep.error('aegis.roster', nid,
+                              f'inmate {nid} score {key}={value!r} '
+                              f'outside 0..5')
+        stages = [row.get('stage')
+                  for row in aegis.get('warrant_lifecycle', [])]
+        if stages != ['referred', 'evaluated', 'warranted',
+                      'tracked', 'cornered', 'taken', 'remanded',
+                      'closed']:
+            rep.error('aegis.warrant', 'warrant_lifecycle',
+                      f'warrant stages {stages} drifted from the '
+                      f'referred-to-closed lifecycle')
+        for row in aegis.get('warrant_lifecycle', []):
+            owner = row.get('owner', '')
+            if owner != 'assigned hunter' and owner not in seed_by_id:
+                rep.error('aegis.warrant', row.get('stage', '?'),
+                          f'warrant stage owner {owner!r} is not a '
+                          f'seed NPC')
+        for hook in aegis.get('corruption_hooks', []):
+            if hook.get('who') not in seed_by_id:
+                rep.error('aegis.corruption', hook.get('id', '?'),
+                          f'corruption hook {hook.get("id")} who '
+                          f'{hook.get("who")!r} is not a seed NPC')
+            if not str(hook.get('audit_trigger', '')).strip():
+                rep.error('aegis.corruption', hook.get('id', '?'),
+                          f'corruption hook {hook.get("id")} has no '
+                          f'audit trigger')
+        prison = aegis.get('prison', {})
+        if prison.get('loc_id') not in loc_ids:
+            rep.error('aegis.prison', 'prison',
+                      'prison loc_id is not a seed location')
+        for wing in prison.get('structure', []):
+            for member in wing.get('staff', []):
+                if member not in seed_by_id:
+                    rep.error('aegis.prison', wing.get('wing', '?'),
+                              f'wing staff {member} is not a seed '
+                              f'NPC')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),

@@ -341,7 +341,7 @@ const cases = {
   'prison': {
     'title': 'The empty intake',
     'locations': [
-      'Aegis Concord Prison (Kaelor Moon) · Intake gallery',
+      'Aegis Accord Prison (Kaelor Moon) · Intake gallery',
       'Kaelor · Transfer dock'
     ],
     'details': [
@@ -366,7 +366,7 @@ const cases = {
       'Brett Wex moved a black-site prisoner off the manifest before the judge could see the name.',
       'A clerk forged the seal to sell a clean transfer slot to an outside buyer.'
     ],
-    'faction': 'Aegis Concord',
+    'faction': 'Aegis Accord',
     'stages': [
       'The intake record begins its automatic purge.',
       'A transfer shuttle requests immediate departure clearance.',
@@ -378,7 +378,7 @@ const cases = {
     'actions': [
       '🔎 Examine the cuff locks for fresh tool marks.|Handling them may contaminate the only physical record.',
       '💬 Ask Riley which name she expected on the manifest.|She will ask what you are willing to put on record.',
-      '🛡️ Keep the gallery crew clear of the purging terminal.|Concord security may treat it as obstruction.',
+      '🛡️ Keep the gallery crew clear of the purging terminal.|Accord security may treat it as obstruction.',
       '🤝 Offer Harlan Davis a sealed account in exchange for the original warrant.|The judge may demand the source as well.',
       '⚡ Halt the shuttle at the transfer dock.|An innocent crew may be caught in a prison lockdown.',
       '👁️ Let the count proceed and watch which cell answers empty.|The purge may finish before the count does.'
@@ -1033,6 +1033,190 @@ const cases = {
       '🤝 Offer Lyra Jett a copy of the sequence for her records.|Records have a way of travelling.',
       '⚡ Touch the crown to sharpen the tone.|A sharper tone may cut both ways.',
       '👁️ Sit with the sound until it fades on its own.|Fading may take the warning with it.'
+    ]
+  },
+  'referral': {
+    'title': 'The case nobody signs',
+    'locations': [
+      'Coruscant · Republic liaison annex',
+      'Coruscant · Referral docket office'
+    ],
+    'details': [
+      'A referral file arrives with the suspect name already redacted by two different hands.',
+      'The annex caf machine has been broken for a year; nobody with clearance drinks here.',
+      'A Senate aide leaves by the service lift, carrying nothing, carefully.'
+    ],
+    'beat':
+        'The Republic wants a Force-using arsonist taken quietly before the trial becomes a recruitment sermon. Liora Fen carries the referral; Sella Marr will only accept it if the evidence survives daylight.',
+    'object': 'the double-redacted referral file',
+    'actor': 'Liora Fen',
+    'actorClass': 'Intelligence Agent',
+    'actorFaction': 'REPU',
+    'line':
+        'My office wants him gone, not tried. I want him tried, not gone. The Accord is where those two sentences meet.',
+    'goal': 'Decide what the referral really asks for, and what accepting it would make you part of.',
+    'tests': [
+      'Compare the two redaction hands against the annex sign-in ledger.',
+      'Ask which court issued the original warrant, and watch who answers.'
+    ],
+    'truths': [
+      'The suspect burned an empty warehouse and surrendered; the sermon risk was invented to move him off-world.',
+      'The suspect is guilty and connected; a public trial would name a senator who paid for the fire.'
+    ],
+    'faction': 'Aegis Accord',
+    'stages': [
+      'The docket office begins its nightly shredding cycle.',
+      'A warrant hunter is quietly assigned before the referral is signed.',
+      'The Senate aide returns with a cleaner copy of the file.'
+    ],
+    'fallback':
+        'The annex lift log still shows who visited the docket office after hours.',
+    'reward': 'A standing introduction to the liaison annex and its unsigned cases.',
+    'actions': [
+      '🔎 Read the redactions by their edges, not their centres.|Handling the file puts your prints in an Accord audit.',
+      '💬 Ask Liora which sentence she signed.|She will answer the question you did not ask.',
+      '🛡️ Insist the suspect gets a named charge before any transfer.|The annex may route the case around you.',
+      '🤝 Offer Sella a witness the Republic cannot redact.|Witnesses become referrals too.',
+      '⚡ Confront the aide at the service lift.|A scene here becomes the story the referral was built to avoid.',
+      '👁️ Let the shredder run and memorise what it eats.|Memory is not evidence, and the Accord knows it.'
+    ]
+  },
+  'warrant': {
+    'title': 'Alive is the contract',
+    'locations': [
+      'Nar Shaddaa · Warrant board alcove',
+      'Nar Shaddaa · Bounty posting row'
+    ],
+    'details': [
+      'A warrant board refreshes; one face stays pinned through every cycle.',
+      'Restraint cuffs hang from a hunter belt, polished by use, never by display.',
+      'A street kid is paid to watch the alcove and is watching the wrong door.'
+    ],
+    'beat':
+        'Tamsin Rook has tracked a Force-using debt collector who breaks bones with the Force and pays his mother’s rent on time. The warrant says alive. The neighbourhood says otherwise.',
+    'object': 'the pinned warrant',
+    'actor': 'Tamsin Rook',
+    'actorClass': 'Containment Specialist',
+    'actorFaction': 'AEGI',
+    'line':
+        'Everyone here wants him dead or gone. My contract only pays for breathing. Help me keep him that way.',
+    'goal': 'Bring the subject in alive, or learn why the warrant was written to fail.',
+    'tests': [
+      'Check the warrant bounty against the injury deductions already filed.',
+      'Ask the street kid who pays him, and in what currency.'
+    ],
+    'truths': [
+      'The subject is ready to surrender; a rival hunter is being paid to make sure he cannot.',
+      'The subject is bait: the Accord wants the gang that protects him to show itself.'
+    ],
+    'faction': 'Aegis Accord',
+    'stages': [
+      'The subject changes bolt-holes an hour early.',
+      'A second hunter takes position across the posting row.',
+      'The neighbourhood goes quiet in the way that precedes a crowd.'
+    ],
+    'fallback':
+        'The rent receipts still lead to the one door he never skips.',
+    'reward': 'A warrant hunter who owes you a live one.',
+    'actions': [
+      '🔎 Read the warrant deductions before the name.|The warrant office notices who reads the small print.',
+      '💬 Ask Tamsin who profits if he arrives injured.|She may name her own warrant master.',
+      '🛡️ Offer the subject surrender terms on record, witnesses present.|A recorded offer binds you as well as him.',
+      '🤝 Pay the street kid for the right door.|Kids sell the same door twice.',
+      '⚡ Move on the bolt-hole before the second hunter does.|Alive gets harder in a crossfire.',
+      '👁️ Watch the crowd instead of the subject.|Crowds telegraph, and telegraphs get read.'
+    ]
+  },
+  'shotcaller': {
+    'title': 'The ledger and the table',
+    'locations': [
+      'Aegis Accord Prison (Kaelor Moon) · Yard cages',
+      'Aegis Accord Prison (Kaelor Moon) · Pod gallery'
+    ],
+    'details': [
+      'Two yard cages face each other; the space between them belongs to whoever is owed.',
+      'A commissary chit changes hands three times without being spent.',
+      'Guards watch the yard through glass that only reflects one way, mostly.'
+    ],
+    'beat':
+        'The Sun Remnant and the Kajidic Table are in a tax war over contraband, and a witness the Republic needs alive is sleeping in the wrong pod. Marek Voss will trade the witness safety for a price nobody wants to write down.',
+    'object': 'the contraband ledger',
+    'actor': 'Marek Voss',
+    'actorClass': 'Intelligence Broker',
+    'actorFaction': 'BLAC',
+    'line':
+        'I do not sell people. I sell the absence of accidents. The witness is currently very accident-prone.',
+    'goal': 'Keep the witness alive through the tax war without buying the prison.',
+    'tests': [
+      'Trace the commissary chit back to the quartermaster ledger.',
+      'Ask the Penitents which pod they refuse to enter, and why.'
+    ],
+    'truths': [
+      'The tax war is real, and the witness is leverage both sides want intact.',
+      'The war is theatre: both shot-callers are raising prices while the quartermaster takes his cut.'
+    ],
+    'faction': 'Aegis Accord',
+    'stages': [
+      'Yard rotations are redrawn an hour before the bell.',
+      'A debt is called in on the witness pod.',
+      'The Quiet Tier takes a name nobody expected.'
+    ],
+    'fallback':
+        'The Penitents still keep a cot empty for anyone who asks properly.',
+    'reward': 'A shot-caller’s word, which on Kaelor is a kind of currency.',
+    'actions': [
+      '🔎 Follow the chit, not the contraband.|Ledgers remember what people deny.',
+      '💬 Ask Marek what the absence of accidents costs this week.|Prices quoted to you become prices owed by you.',
+      '🛡️ Move the witness under Penitent protection.|The Penitents will ask what he did, and believe the answer.',
+      '🤝 Offer the Table a debt settlement instead of a war.|Settlements need a guarantor, and guarantors get collected.',
+      '⚡ Call the quartermaster’s cut out in front of both cages.|Accusations here are a kind of currency too.',
+      '👁️ Let the rotation bell ring and see who does not move.|Stillness is information, and information is taxed.'
+    ]
+  },
+  'audit': {
+    'title': 'Scores that pay',
+    'locations': [
+      'Kaelor · Classification block',
+      'Kaelor · Audit gallery'
+    ],
+    'details': [
+      'Classification scores glow on a wall chart; two names changed colour overnight.',
+      'A medic chart and a bounty filing disagree about the same broken arm.',
+      'The audit gallery coffee is real, which means someone important is expected.'
+    ],
+    'beat':
+        'Classification reviews on Kaelor have started following money instead of risk. Petra Lin signs the scores; Liora Fen audits them; the medic keeps a second set of notes.',
+    'object': 'the wall chart of scores',
+    'actor': 'Petra Lin',
+    'actorClass': 'Security Analyst',
+    'actorFaction': 'AEGI',
+    'line':
+        'My scores are defensible. Every one of them. That is exactly what should worry you.',
+    'goal': 'Prove whether classification is for sale, and decide who gets told.',
+    'tests': [
+      'Match score changes against yard-rotation dates and incident reports.',
+      'Compare the medic injury charts with the bounty deductions filed.'
+    ],
+    'truths': [
+      'Scores are being nudged for shot-callers who pay through outside accounts.',
+      'The scores are honest and the prison is worse than the chart admits; the audit is the cover story.'
+    ],
+    'faction': 'Aegis Accord',
+    'stages': [
+      'The wall chart refreshes and a third name changes colour.',
+      'The auditor’s shuttle is delayed by weather that is not happening.',
+      'A Quiet Tier review is moved up without a signature.'
+    ],
+    'fallback':
+        'The medic second notes still exist, if she trusts you with them.',
+    'reward': 'An auditor’s private channel and a classification chief who knows your name.',
+    'actions': [
+      '🔎 Photograph the chart before the next refresh.|Images of sealed records are contraband here.',
+      '💬 Ask Petra which score she would defend last.|She will remember being asked.',
+      '🛡️ Shield the medic notes from the audit sweep.|Protecting evidence can look like hiding it.',
+      '🤝 Offer Liora the pattern in exchange for the witness pod.|Auditors trade in findings, not favours, officially.',
+      '⚡ Confront the quartermaster with the commissary ledger.|He has survived worse rooms than this one.',
+      '👁️ Watch who visits the chart after lights-out.|Night visitors get classified too.'
     ]
   }
 };

@@ -15,6 +15,7 @@ shape, references and provenance.
 | `consumables.json` | 51 | Consumables with effect tokens and durations normalized; sheet strings preserved verbatim. No use/consume op exists yet, and none is implied by the tokens |
 | `crafting.json` | 399 | Recipes with `MAT-id:qty` materials parsed; 288 gear-subset recipes flagged `gear_subset` (the rest are 51 consumable and 60 mod recipes carried for completeness). Every recipe starts at BaseTier E; result tier is the lowest material tier consumed |
 | `materials_loc_join.json` | 21 + 26 | Materials joined to LOC IDs only where `FoundAt` names that place; generic source kinds (trade, salvage, …) and places with no LOC ID (jedha, thyferra, verpine) are listed explicitly, never invented. Site materials are the 26 gate-site strings, with lexical candidate sheet IDs where one matches |
+| `aegis_accord.json` | 4 classes, 7 gangs, 14 inmates | Aegis Accord crime classification, warrant lifecycle, Kaelor prison structure, gang ecosystem and corruption hooks, shaped for 1.12 SOCIAL / 1.13 INTEL. No crime or warrant interface exists yet |
 | `relic_traits.json` | 26 | Trait/protection flavour per gate site. Alignment label and corruption fields are excluded pending Nathan's provenance call — corruption is assigned by provenance, never as a template stat. The 5 sheet artifact samples are traceability only, not merged into site rows |
 
 Mods, enhancements and enhancement currency are explicitly excluded

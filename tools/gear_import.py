@@ -567,7 +567,7 @@ RELIC_TRAITS = [
     ('LOC009', 'Kaelor', 'Mercy shackle', 'restraint contacts',
      'opens for a calm pulse and locks against a panicked one',
      'a restraint that cushions the wrist it binds',
-     'Concord issue marks are filed off; the serial ghost remains'),
+     'Accord issue marks are filed off; the serial ghost remains'),
     ('LOC010', 'Nal Hutta', 'Tribute weight', 'sump pearls',
      'weighs exactly what the last bargain said it should',
      'dense enough to anchor a cloak against swamp wind',

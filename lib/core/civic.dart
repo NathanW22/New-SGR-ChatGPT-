@@ -113,7 +113,7 @@ const civic = <int, Polity>{
       'Growers see a second harvest that leaves no tracks in the soil.',
       'spore scout'),
   9: Polity(
-      'Concord security protectorate',
+      'Accord security protectorate',
       'Detention review panel',
       'AEGI REDR',
       'HUNT BLAC',
