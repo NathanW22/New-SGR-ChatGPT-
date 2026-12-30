@@ -14,9 +14,15 @@ CHECKS = {'social':('charisma','willpower'), 'engineering':('engineering','intel
           'force':('force_control','force_sensitivity'),'duel':('combat_aptitude','reflexes')}
 PERKS = {'social':'Dominating Presence','engineering':'Technological Savant',
          'duel':'Apex Duelist','force':'Force Prodigy'}
+# Ten skills for the five unlock slots (levels 10-50). No saber/blaster
+# skill: effects() sums skills into the same totals duel() reads as the
+# equipped-weapon gate, so a weapon-effect skill would let a character
+# strike with a weapon they do not carry.
 SKILLS = {'Field calibration':('engineering',6),'Quiet authority':('social',6),
           'Measured focus':('force',6),'Counterstep':('duel',6),'Steady aim':('aim',6),
-          'Brace for impact':('armor',3)}
+          'Brace for impact':('armor',3),'Warm introduction':('social',6),
+          'Jury-rigged fix':('engineering',6),'Quiet center':('force',6),
+          'Closing distance':('duel',6)}
 GEAR = {
     'Personal lightsaber':('main','saber',6),'Lightsaber':('main','saber',6),
     'Concealed blaster':('off','blaster',3),'Blaster pistol':('main','blaster',4),

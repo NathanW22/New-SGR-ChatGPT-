@@ -33,10 +33,70 @@ WAIVERS = {
     ('seed.species', 'ARC-ZV'): 'Arc seer; species deliberately unstated.',
     ('seed.species', 'ARC-DV'): 'Arc adversary; species deliberately unstated.',
     ('story.place', 'Corellia'):
-        'Used by story cases and faction homes; has no LOC ID yet.',
-    ('story.place', 'Outer Rim'): 'Region label, not a seed location.',
-    ('story.place', 'Forgotten moon'): 'Deliberately unlisted place.',
-    ('story.place', 'Gate perimeter'): 'Generic gate approach, not a LOC.',
+        'Used by story cases and faction homes; has no LOC ID yet. '
+        'Promotion to a LOC (with site/civic/commerce/card rows) is a '
+        'reviewed canon call, not a validator edit.',
+}
+
+# Reviewed story-place labels that are deliberately not seed locations.
+# Unlike a waiver (a suppressed error), a label here is a checked record:
+# its kind must be known, it must not shadow a LOC name, and an unused
+# label is a stale-record error. Corellia is NOT here: it is a named
+# world with faction homes, so it stays waived until its LOC call is made.
+PLACE_LABELS = {
+    'Outer Rim': ('region',
+                  'Regional label for the frontier case; the military '
+                  'fronts are LOC025 Outer Rim Fronts, a different, '
+                  'narrower place.'),
+    'Forgotten moon': ('unlisted',
+                       'Deliberately unlisted sanctuary moon; naming or '
+                       'routing it would invent canon.'),
+    'Gate perimeter': ('generic',
+                       'Generic approach to any Gate, not one site.'),
+}
+PLACE_KINDS = {'region', 'unlisted', 'generic'}
+
+# Reviewed seed species strings that are not in the NPC compiler catalog
+# pool (lib/core/npc_catalog.dart `species`). The catalog pool is what the
+# generator may draw; adding a string there would claim body/appearance
+# assumptions and shift seeded draws, so seed-only identities are
+# reviewed here instead: every seed species must join the catalog pool or
+# carry a record below, records must stay in use, and deliberately
+# distinct identities (Dathomirian vs Dathomirian Zabrak, the Precursor
+# fragments vs the catalog construct) are never merged. The ARC trio's
+# empty species stays waived above: deliberately unstated.
+# value: (classification, reason)
+SPECIES_REVIEW = {
+    'Dathomirian': ('distinct',
+                    'Nightsister-clan identity in seed; not generatable '
+                    'until body/appearance assumptions are reviewed.'),
+    'Dathomirian (Rattataki appearance)':
+        ('distinct', 'Named-character appearance qualifier; kept '
+                     'distinct from both Dathomirian rows.'),
+    'Falleen': ('distinct', 'Named-character species, not in the '
+                            'generator pool.'),
+    'Hutt': ('distinct', 'Cartel species in seed; a generatable Hutt '
+                         'needs reviewed body/appearance assumptions.'),
+    'Weequay': ('distinct', 'Named-character species, not in the '
+                            'generator pool.'),
+    "Yoda's species": ('distinct', 'Deliberately unnamed in canon; '
+                                   'never give it a catalog name.'),
+    'Human (clone)': ('variant:Human', 'Clone provenance qualifier on '
+                                       'a Human row.'),
+    'Human (dark-side tainted)':
+        ('variant:Human', 'Provenance/taint qualifier, not a species '
+                          'change; corruption is by provenance.'),
+    'Human (former Nightsister)':
+        ('variant:Human', 'History qualifier on a Human row.'),
+    'Human-replica droid': ('construct', 'Replica droid, not Human.'),
+    'Kaleesh cyborg': ('distinct', 'Named-character cyborg identity.'),
+    'Precursor fragment (non-corporeal)':
+        ('construct', 'Fragment identity, distinct from the catalog '
+                      'Precursor construct the generator draws.'),
+    'Pure Precursor fragment (non-corporeal)':
+        ('construct', 'Purest fragment identity; kept distinct from '
+                      'the other fragment row.'),
+    'Various': ('group', 'Group entry, not one body or species.'),
 }
 
 TIERS = {'E', 'D', 'C', 'B', 'A', 'S'}
@@ -146,6 +206,11 @@ def check(root):
     forge_src = _read(root, 'lib/core/story_forge.dart')
 
     # --- seed NPCs -----------------------------------------------------
+    species_match = re.search(r'const species = \[(.*?)\];',
+                              catalog_src, re.S)
+    catalog_species = set(re.findall(r'"([^"]+)"', species_match.group(1))) \
+        if species_match else set()
+    species_review_used = set()
     seen_ids, seen_names = set(), {}
     for npc in npcs:
         nid = npc['npc_id']
@@ -170,9 +235,26 @@ def check(root):
                       f'join the faction catalog')
         if not npc['species'].strip():
             rep.error('seed.species', nid, f'{nid} has empty species')
+        elif npc['species'] in catalog_species:
+            pass
+        elif npc['species'] in SPECIES_REVIEW:
+            species_review_used.add(npc['species'])
+        else:
+            rep.error('seed.species_join', nid,
+                      f"{nid} species {npc['species']!r} joins neither "
+                      f'the catalog pool nor SPECIES_REVIEW')
         voice = npc['dialogue_voice'].strip()
         if not voice or voice == '-':
             rep.error('seed.voice', nid, f'{nid} has no dialogue_voice')
+
+    for species_name in sorted(set(SPECIES_REVIEW) - species_review_used):
+        rep.error('seed.species_review', species_name,
+                  f'SPECIES_REVIEW record {species_name!r} is stale: no '
+                  f'seed NPC carries it')
+    for species_name in sorted(set(SPECIES_REVIEW) & catalog_species):
+        rep.error('seed.species_review', species_name,
+                  f'SPECIES_REVIEW record {species_name!r} duplicates '
+                  f'the catalog pool; remove the record')
 
     # --- locations -----------------------------------------------------
     if len(loc_ids) != len(set(loc_ids)):
@@ -266,6 +348,7 @@ def check(root):
     catalog_gear = _py_literal(gear_src, 'CATALOG') or {}
     base_gear = _py_literal(progression_src, 'GEAR') or {}
     item_names = {}
+    bonus_by_name = {}
     for source, rows in (('GEAR', [(None, (n,) + tuple(v))
                                    for n, v in base_gear.items()]),
                          ('SIGNATURES', [(f, tuple(v))
@@ -280,6 +363,7 @@ def check(root):
                           f'{name} defined in {item_names[name]} and '
                           f'{source}')
             item_names.setdefault(name, source)
+            bonus_by_name.setdefault(name, bonus)
             if slot not in SLOTS:
                 rep.error('gear.slot', name, f'{name} slot {slot!r} invalid')
             if effect not in EFFECTS:
@@ -335,6 +419,7 @@ def check(root):
                           f'{name} defined in {item_names[name]} and '
                           f'REGISTRY (name-keyed gear would shadow)')
             item_names.setdefault(name, 'REGISTRY')
+            bonus_by_name.setdefault(name, row.get('bonus'))
             iid = row.get('id', '')
             if iid in seen_item_ids:
                 rep.error('registry.duplicate_id', iid,
@@ -462,6 +547,26 @@ def check(root):
             rep.error('stock.standing', name,
                       f'STOCK {name} standing gate {minimum!r} is not a '
                       f'faction tier threshold')
+    # Generic goods are the any-desk shelf: keep it stocked (12-20), keep
+    # desk-exclusive names off it (the import-time merge would overwrite
+    # the generic price and leak exclusivity), and keep prices anchored
+    # to the bonus the good actually grants.
+    if not 12 <= len(stock) <= 20:
+        rep.error('stock.generic_count', 'STOCK',
+                  f'generic STOCK has {len(stock)} goods, want 12-20')
+    exclusive_names = {row[0] for row in signatures.values()} | {
+        row[0] for items in catalog_gear.values() for row in items}
+    for name, (price, _minimum) in stock.items():
+        if name in exclusive_names:
+            rep.error('stock.exclusive', name,
+                      f'generic STOCK good {name!r} is a desk-exclusive '
+                      f'item; generic listing would leak the desk')
+        bonus = bonus_by_name.get(name)
+        if isinstance(bonus, int) and isinstance(price, int) and \
+                not 75 * bonus <= price <= 500 * bonus:
+            rep.error('stock.price_anchor', name,
+                      f'STOCK {name} price {price} is outside the '
+                      f'75-500 credits-per-bonus band for bonus {bonus}')
 
 
     # --- faction kits ----------------------------------------------------
@@ -511,9 +616,28 @@ def check(root):
         if effect not in EFFECTS:
             rep.error('skills.effect', name,
                       f'skill {name} effect {effect!r} invalid')
-        if not isinstance(value, int) or value <= 0:
+        # effects() sums skills into the totals duel() reads as the
+        # equipped-weapon gate, so a saber/blaster skill would arm a
+        # character who carries no weapon.
+        if effect in ('saber', 'blaster'):
+            rep.error('skills.weapon_gate', name,
+                      f'skill {name} grants {effect!r}, which duel() '
+                      f'reads as carrying that weapon')
+        if not isinstance(value, int) or not 1 <= value <= 6:
             rep.error('skills.value', name,
-                      f'skill {name} value {value!r} not positive')
+                      f'skill {name} value {value!r} outside 1-6 '
+                      f'(the shipped skill anchor)')
+    # Five unlock slots (levels 10-50) need real choice depth, and every
+    # check domain plus aim/armor needs at least one skill.
+    if len(skills) < 10:
+        rep.error('skills.count', 'SKILLS',
+                  f'SKILLS has {len(skills)} entries, want at least 10 '
+                  f'for the five unlock slots')
+    skill_effects = {effect for effect, _ in skills.values()}
+    for domain in sorted({'social', 'engineering', 'force', 'duel',
+                          'aim', 'armor'} - skill_effects):
+        rep.error('skills.coverage', domain,
+                  f'no skill grants {domain!r}')
     themes = _py_literal(progression_src, 'THEMES') or {}
     theme_fn = re.search(r'def theme\(pc\):(.*?)\n\n\n', progression_src,
                          re.S)
@@ -571,6 +695,7 @@ def check(root):
         rep.error('story.locks', 'cases',
                   f'story_bank cases {sorted(case_keys)} != storyLocks '
                   f'{sorted(lock_keys)}')
+    place_labels_used = set()
     blocks = re.split(r"^  '(?=[a-z_]+': \{)", bank_src, flags=re.M)[1:]
     for key, block in zip(case_keys, blocks):
         for field in CASE_FIELDS:
@@ -596,10 +721,15 @@ def check(root):
         if locs:
             for place in re.findall(r"'([^']+)'", locs.group(1)):
                 head = place.split(' · ')[0].strip()
-                if head not in loc_names:
+                if head in loc_names:
+                    pass
+                elif head in PLACE_LABELS:
+                    place_labels_used.add(head)
+                else:
                     rep.error('story.place', head,
                               f'case {key} place {head!r} is not a seed '
-                              f'location')
+                              f'location or a reviewed PLACE_LABELS '
+                              f'record')
 
     # environment() inference must cover exactly the case set: a case
     # with no environment pattern is unreachable by location, and a
@@ -671,6 +801,20 @@ def check(root):
                       f'NONE catalog class and has no actorClass/'
                       f'actorFaction split')
 
+
+    for label, (kind, _reason) in sorted(PLACE_LABELS.items()):
+        if kind not in PLACE_KINDS:
+            rep.error('story.place_label', label,
+                      f'PLACE_LABELS {label!r} kind {kind!r} is not '
+                      f'one of {sorted(PLACE_KINDS)}')
+        if label in loc_names:
+            rep.error('story.place_label', label,
+                      f'PLACE_LABELS {label!r} shadows a seed location '
+                      f'name; remove the label record')
+        if label not in place_labels_used:
+            rep.error('story.place_label', label,
+                      f'PLACE_LABELS record {label!r} is stale: no '
+                      f'story case uses it')
 
     # --- gate variety pools ----------------------------------------------
     # Laws/traits/forms are pure data pools consumed by Gate.generate and
