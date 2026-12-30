@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'social.dart';
+import 'progression.dart';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as path;
 
@@ -109,6 +110,8 @@ void validateCampaign(JsonMap data) {
           pc['max_$k'] is int && pc[k] <= pc['max_$k'], '$k exceeds maximum');
   }
   _check(records['history']['events'] is List, 'Missing event history');
+  if (records.containsKey('progression'))
+    validateProgression(records['progression'], pc);
   if (records.containsKey('social'))
     validateSocial(records['social'], clock['turn']);
   final gate = records['gate_run'], status = scene['gate'] ?? {};
@@ -157,7 +160,8 @@ class FolderCampaign {
       ...campaignRecords,
       'appearance',
       'world_sim',
-      'social'
+      'social',
+      'progression'
     ]) {
       if (records.containsKey(key)) _write('$key.json', records[key]);
     }
@@ -249,6 +253,7 @@ class FolderCampaign {
       _check(
           pc['alive'] == true &&
               context['pending_action'] == null &&
+              records['progression']?['combat'] == null &&
               records['gate_run']['active'] != true,
           'Resolve the existing action or Gate with the campaign host first.');
       _check(

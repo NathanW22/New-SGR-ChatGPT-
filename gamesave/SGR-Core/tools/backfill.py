@@ -85,6 +85,10 @@ def migrate(snapshot):
         seed(r, r['social'])
         if len(r['social']['actors']) != count:
             changes.append('Restored missing social index entries')
+    if 'progression' not in r:
+        from progression import seed as seed_progression
+        r['progression']=seed_progression(r)
+        changes.append('Initialized progression from recorded level, XP and AP where available. No historical rewards or equipment inferred.')
     if not changes:
         return snapshot, []
     verify_preserved(snapshot['records'], r)

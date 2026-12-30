@@ -172,6 +172,28 @@ void main() {
     expect(() => validateCampaign(checkpoint), throwsFormatException);
   });
 
+  test('advancement menu is read only and active duels stop ordinary play',
+      () async {
+    final before = folder.load();
+    expect(campaignMenu(folder, '/character'), contains('0/1000 XP'));
+    expect(campaignMenu(folder, '/inventory'), contains('Flight jacket'));
+    expect(folder.load(), before);
+    final r = before['records'];
+    final p = r['progression'];
+    p['combat'] = {'foe': 'dispatcher'};
+    p['encounters']['dispatcher'] = {'hp': 20};
+    before.remove('sha256');
+    before['sha256'] = campaignDigest(before);
+    folder.file('campaign_state.json').writeAsStringSync(jsonEncode(before));
+    final narrator = Reply(reply);
+    await expectLater(
+        continueCampaign(folder, narrator, before, 'Listen'), throwsStateError);
+    expect(narrator.calls, 0);
+    expect(folder.load(), before);
+    p['ap_pool'] = 99;
+    expect(() => validateCampaign(before), throwsFormatException);
+  });
+
   testWidgets(
       'Play links the adjacent gamesave and reopens the exact decision on a phone',
       (tester) async {

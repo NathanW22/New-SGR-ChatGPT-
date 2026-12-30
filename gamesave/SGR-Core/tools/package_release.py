@@ -22,7 +22,7 @@ def build(out):
     from asset_skills import audit,sha
     index=audit(ROOT/'assets/workshop')
     tracked={info['output']['sha256'] for info in index.values()}
-    for name in ['docs/SGR-Last-Call.html','docs/SGR-Story-Forge.html','SGR-Gate-Dispatch.html','docs/SGR-Portrait-Studio.html',
+    for name in ['docs/SGR-Last-Call.html','docs/SGR-Field-Trial.html','tools/preview/loadout.html','docs/SGR-Story-Forge.html','SGR-Gate-Dispatch.html','docs/SGR-Portrait-Studio.html',
                  'assets/concept/portrait-direction.png','assets/concept/night-freight.png','assets/concept/contact-network.png','tools/preview/contacts.html','tools/preview/seamless_contacts.html','assets/seed.json','docs/SGR-NPC-Compiler.html', *[f'assets/contacts/{i}.png' for i in range(24)]]:
         require(sha((ROOT/name).read_bytes()) in tracked,'Record the new asset revision before release: '+name)
     content = {}

@@ -74,7 +74,7 @@ def project(save, with_art=True):
     history = list(filter(visible, r['history']['events']))
     gear = any((text(v.get('name') if isinstance(v, dict) else v) or '').lower()
                in ('secure communicator', 'comlink', 'communicator') for v in r['inventory'].get('items', []))
-    can_act = r['character']['alive'] and not r['gate_run'].get('active') and scene.get('pending_action') is None
+    can_act = not r.get('progression',{}).get('combat') and r['character']['alive'] and not r['gate_run'].get('active') and scene.get('pending_action') is None
 
     for n in r['npcs'].get('records', []):
         if not visible(n) or not (who := text(n.get('id'))):

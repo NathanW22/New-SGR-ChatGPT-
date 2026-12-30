@@ -1,0 +1,61 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/progression.py",
+      "sha256": "a9a872b9a6889aeec971da19e4b9b8c436111385430420ecd7a6a1c5f48e5d62",
+      "size": 22459
+    },
+    {
+      "path": "inputs/001/campaign_save.py",
+      "sha256": "3d1f8383c61827b5638679580208756045be5bda7a81c894e7ab590a2c27c1db",
+      "size": 9765
+    },
+    {
+      "path": "inputs/002/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/003/appearance.py",
+      "sha256": "44aa5a934f2d56ceaea39363a51c39c6e679b92f334bafe7c2ffe578570bd8b8",
+      "size": 9808
+    }
+  ],
+  "output": {
+    "path": "output/loadout.html",
+    "sha256": "9d885822dd3558504b9ad66b88da80f00842e851207d968194cbfd5f195ab1b9",
+    "size": 8613
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/loadout.py",
+    "sha256": "0051916c51c787af2fd8e0eac9c25e90c59c7dea68691a1ca5c3dbcc5c2632f9",
+    "size": 2245
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Export with python3 tools/loadout.py using a verified save. Equipment changes are checkpoint-bound proposals.",
+    "name": "loadout-170",
+    "provenance": "source",
+    "roles": {
+      "layout": "Compact player loadout, milestone decisions and attribute planner."
+    },
+    "settings": {
+      "paths": [
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/ui_edit.py",
+        "tools/appearance.py"
+      ],
+      "release": "1.7.0"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Apply the same slots, earned equipment and point rules.",
+        "role": "mechanics",
+        "skill": "field-trial-170@109292ff0ddc2b0849dfa798366c7c49cba947bb3011e1fd24b27d9b914be159"
+      }
+    ]
+  }
+}

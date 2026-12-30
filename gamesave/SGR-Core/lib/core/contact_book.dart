@@ -154,6 +154,7 @@ JsonMap contactBook(JsonMap snapshot,
         'communicator'
       ].contains(_str(x is Map ? x['name'] : x)?.toLowerCase()));
   final canAct = _map(r['character'])['alive'] == true &&
+      _map(r['progression'])['combat'] == null &&
       _map(r['gate_run'])['active'] != true &&
       _map(r['context_pack'])['pending_action'] == null;
 

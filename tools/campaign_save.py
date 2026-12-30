@@ -51,6 +51,9 @@ def validate(records):
     for k in ('vitality','force'):
         require(type(pc.get('max_'+k)) is int and pc[k]<=pc['max_'+k], 'Resource exceeds maximum')
     require(isinstance(records['history'].get('events'),list), 'Missing event ledger')
+    if 'progression' in records:
+        from progression import validate as validate_progression
+        validate_progression(records['progression'],pc)
     if 'social' in records:
         from social import validate as validate_social
         validate_social(records['social'],clock['turn'])
@@ -78,7 +81,7 @@ def load(root):
 def project(root,obj):
     require(not (root/'pending_save_flush.json').exists() or read(root/'pending_save_flush.json')==[],'Pending campaign writes')
     for k,v in obj['records'].items():
-        if k in RECORDS or k in ('appearance','world_sim','social'): atomic(root/(k+'.json'),v)
+        if k in RECORDS or k in ('appearance','world_sim','social','progression'): atomic(root/(k+'.json'),v)
     atomic(root/'pending_save_flush.json',[])
 
 def locked(root, fn):
@@ -99,6 +102,8 @@ def initialize(root,world_seed=None):
             records['world_sim']=advance(records,updates=world_seed)
         from social import seed
         records['social']=seed(records)
+        from progression import seed as initial_progression
+        records['progression']=initial_progression(records)
         obj=envelope(records,0,{})
         atomic(root/SNAPSHOT,obj); project(root,obj); return load(root)
     return locked(root,work)
@@ -116,6 +121,19 @@ def commit(root, proposal, *, preview=False):
             from ui_edit import load as load_ui
             require(load_ui(root/'ui').get('pending') is None,'UI edit pending')
         require(proposal['expected_revision']==old['revision'],'Stale revision')
+        if 'management' in proposal:
+            require(set(proposal) in ({'action_id','expected_revision','management'},
+                    {'action_id','expected_revision','management','checkpoint'}),'Manage separately from gameplay')
+            require(proposal.get('checkpoint',old['sha256'])==old['sha256'],'Outdated equipment proposal')
+            from progression import manage,seed
+            from appearance import resolve
+            records=copy.deepcopy(old['records'])
+            if 'progression' not in records: records['progression']=seed(records)
+            messages=manage(records,proposal['management'],action)
+            records['progression']['last_management']=dict(action=action,messages=messages)
+            if records['inventory']!=old['records']['inventory']:
+                records['appearance']=resolve(records,old['records'].get('appearance'),action)
+            return finalize(root,old,records,action,fingerprint,preview)
         changes=proposal['records']; require(set(changes)<=set(RECORDS),'Unknown record')
         records=copy.deepcopy({**old['records'],**changes})
         records.pop('social',None)
@@ -129,6 +147,8 @@ def commit(root, proposal, *, preview=False):
         events=old['records']['history']['events']; new=records['history']['events']
         require(len(new)>len(events) and new[:len(events)]==events,'History must be append-only')
         require(new[-1].get('action_id')==action,'Missing committed action event')
+        from progression import run
+        run(records,old['records'],action,proposal.get('progression_updates',[]))
         from appearance import resolve
         records['appearance']=resolve(records,old['records'].get('appearance'),action,proposal.get('appearance_updates'))
         from world_sim import advance
@@ -137,13 +157,20 @@ def commit(root, proposal, *, preview=False):
                 updates=proposal.get('world_updates'),prior_npcs=old['records']['npcs'],action=action)
         from social import advance as social_step
         records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]))
-        validate(records)
-        obj=envelope(records,old['revision']+1,{**old['actions'],action:fingerprint})
-        if preview: return obj
-        atomic(root/'campaign_previous.json',old)
-        atomic(root/SNAPSHOT,obj) # commit point
-        verified=load(root); project(root,verified); return verified
+        return finalize(root,old,records,action,fingerprint,preview)
     return locked(root,work)
+
+
+def finalize(root,old,records,action,fingerprint,preview):
+    validate(records)
+    obj=envelope(records,old['revision']+1,{**old['actions'],action:fingerprint})
+    if preview: return obj
+    atomic(root/'campaign_previous.json',old)
+    atomic(root/SNAPSHOT,obj)
+    verified=load(root)
+    require(verified['sha256']==obj['sha256'],'Commit verification failed')
+    project(root,verified)
+    return verified
 
 def main():
     p=argparse.ArgumentParser(); p.add_argument('--save',type=Path,required=True)

@@ -160861,6 +160861,31 @@
         }
       ]
     },
+    "progression": {
+      "ap_pool": 0,
+      "ap_spends": [],
+      "bonus_ap": {},
+      "checks": [],
+      "combat": null,
+      "encounters": {},
+      "equipment_log": [],
+      "gear": {},
+      "level": 1,
+      "level_target": 1000,
+      "levels": [],
+      "lootbox_history": {},
+      "origin": {
+        "ap_pool": 0,
+        "level": 1,
+        "xp": 0
+      },
+      "owner": "rick_skywalker",
+      "schema": 1,
+      "skills_unlocked": {},
+      "total_ap_spent": 0,
+      "xp": 0,
+      "xp_history": []
+    },
     "save_metadata": {
       "custom_records": "character, inventory, npcs, missions, intelligence, history are conversational extensions, not verified native runtime schemas",
       "format": "SGR folder campaign",
@@ -161147,5 +161172,5 @@
   },
   "revision": 0,
   "schema": 1,
-  "sha256": "22241efce22645c3aec9dafff80e52d98f333c997747309731e0f53252ce0e7c"
+  "sha256": "c425be28e806a42ded66aee31df9fd0e458b09847e2fefc588dee15ba700df71"
 }

@@ -1,7 +1,7 @@
 {
   "owner": "SGR",
-  "version": "1.6.0",
-  "release": "675f702c59e57966ce8bc9035c654bb244c8255b164122fb18c44a26ff1c83ee",
+  "version": "1.7.0",
+  "release": "e77c7d0471bffb7154827c360cf65a202e8cef78cf2edb9dc39da82534333b36",
   "format": "folder",
   "checkpoint": {
     "day": 2,
@@ -72,16 +72,16 @@
         "rule": "Preserve unidentified subject. Wait for an earned reveal."
       }
     ],
-    "campaignDigest": "22241efce22645c3aec9dafff80e52d98f333c997747309731e0f53252ce0e7c",
+    "campaignDigest": "c425be28e806a42ded66aee31df9fd0e458b09847e2fefc588dee15ba700df71",
     "localTime": "00:39",
     "location": "Nar Shaddaa — Docking platform 92",
     "openGates": [],
     "ignoreUntilRefreshed": []
   },
   "fixes": [
-    "Indexed existing knowledge and goals for 24 contacts without advancing the campaign",
-    "Rebuilt projections from verified snapshot: social"
+    "Initialized progression from recorded level, XP and AP where available. No historical rewards or equipment inferred.",
+    "Rebuilt projections from verified snapshot: progression"
   ],
-  "backup": "gamesave.before-SGR-1.6.0-00ff9cbad0",
-  "backupFingerprint": "07c94debedad62e1375b971386cb6595a9a382207a2ace9f34643cffd8bbffc5"
+  "backup": "gamesave.before-SGR-1.7.0-7e1dd40880",
+  "backupFingerprint": "b4988636f3c9d196c495ce2786db80993ee45ac781b57e92aa2a007e460820c6"
 }

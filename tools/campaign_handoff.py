@@ -6,6 +6,7 @@ import zipfile
 from pathlib import Path
 from campaign_save import load, locked, encode, read, require, RECORDS, SNAPSHOT
 from world_sim import public_reports
+from progression import summary
 from ui_edit import load as load_ui
 
 
@@ -33,6 +34,7 @@ def resume(root):
         'location':scene['loc'], 'chapter':scene.get('chapter'),
         'character':{k:pc.get(k) for k in ('name','vitality','max_vitality','force','max_force','credits','alive')},
         'prose':prose,'objective':scene.get('objective') or scene.get('chapter') or scene['loc'],
+        'progression':summary(data),
         'reports':public_reports(data.get('world_sim',{})),
         'choices':suggestions[:6],'custom_input':ui.get('layout',{}).get('actions',{}).get('custom_input',True),
         'ui_revision':ui.get('revision'),'edit_pending':ui.get('pending') is not None,
@@ -53,7 +55,7 @@ def export(root, target):
         require(not (root/'ui').is_symlink() and not (root/'appearance').is_symlink(),'Linked save directory')
         keep={SNAPSHOT:encode(snap),'pending_save_flush.json':encode([])}
         records=snap['records']
-        for key in (*RECORDS,'appearance','world_sim','social'):
+        for key in (*RECORDS,'appearance','world_sim','social','progression'):
             if key in records:
                 keep[key+'.json']=encode(records[key])
         for name in ('campaign_previous.json','ui/ui_state.json'):

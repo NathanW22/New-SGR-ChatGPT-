@@ -1,0 +1,62 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/field-trial.html",
+      "sha256": "70c3e5be94dca8b5ee76982828ff6d1642597d0f4c2727e481c1a27ef25cbef2",
+      "size": 10567
+    },
+    {
+      "path": "inputs/001/progression.py",
+      "sha256": "a9a872b9a6889aeec971da19e4b9b8c436111385430420ecd7a6a1c5f48e5d62",
+      "size": 22459
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "3d1f8383c61827b5638679580208756045be5bda7a81c894e7ab590a2c27c1db",
+      "size": 9765
+    },
+    {
+      "path": "inputs/003/world_sim.py",
+      "sha256": "3a81f8f47527f4d7513c0bc621bae1dec58d32011b827d81de331eb4e55cff26",
+      "size": 9868
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Field-Trial.html",
+    "sha256": "b929c6bf83637b8467581cf575bca033ff7bd49b93d202111f1722e0bf3dc2f2",
+    "size": 160425
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/field_trial.py",
+    "sha256": "5fc317b521392a226515ace7558b5a651609220e975359543f7f504d7a42b8b6",
+    "size": 3794
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Build both equipment branches with python3 tools/field_trial.py using the linked combat resolver.",
+    "name": "field-trial-170",
+    "provenance": "source",
+    "roles": {
+      "mechanics": "Resolve rounds, crates and AP with fixed inputs.",
+      "story": "An isolated three-round deadline on a launch dock."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/field-trial.html",
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/world_sim.py"
+      ],
+      "release": "1.7.0"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Retain the local six choices, seventh narrator handoff and mobile presentation.",
+        "role": "layout",
+        "skill": "last-call-160@a95feacc2f6db25e982941652fdaa1f4516de81a5eb2d82986b009ec6de8ccf0"
+      }
+    ]
+  }
+}

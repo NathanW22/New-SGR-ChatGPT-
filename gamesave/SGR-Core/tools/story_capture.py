@@ -25,9 +25,9 @@ def capture(save,path):
             args+=['--actor',draft['recipe']['actor']]
         replay=subprocess.check_output(args,input=json.dumps(inputs).encode(),cwd=ROOT)
         check(json.loads(replay)==draft,'The stored request does not reproduce the draft. Archive edited work separately.')
-        revisions=list((BASE/'story-forge-160').iterdir())
+        revisions=list((BASE/'story-forge-170').iterdir())
         check(len(revisions)==1,'Select the appropriate Story Forge revision')
-        pin='story-forge-160@'+revisions[0].name
+        pin='story-forge-170@'+revisions[0].name
         verify(BASE,pin)
         uses=[dict(skill=pin,role='workflow',how='Compile the linked scene from the recorded seed and locks.')]
         vault=save/'asset-skills'

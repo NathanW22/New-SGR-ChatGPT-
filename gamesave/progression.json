@@ -1,0 +1,25 @@
+{
+  "ap_pool": 0,
+  "ap_spends": [],
+  "bonus_ap": {},
+  "checks": [],
+  "combat": null,
+  "encounters": {},
+  "equipment_log": [],
+  "gear": {},
+  "level": 1,
+  "level_target": 1000,
+  "levels": [],
+  "lootbox_history": {},
+  "origin": {
+    "ap_pool": 0,
+    "level": 1,
+    "xp": 0
+  },
+  "owner": "rick_skywalker",
+  "schema": 1,
+  "skills_unlocked": {},
+  "total_ap_spent": 0,
+  "xp": 0,
+  "xp_history": []
+}

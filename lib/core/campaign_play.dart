@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'campaign_folder.dart';
 import 'release.dart';
+import 'progression.dart';
 import 'contact_book.dart';
 import '../narrator.dart';
 
@@ -45,9 +46,10 @@ String campaignMenu(FolderCampaign folder, String action) {
     case '/save':
       return "Revision ${s['revision']} · Day ${clock['day']} · Turn ${clock['turn']}\n${r['context_pack']['loc']}\n${savedScene(s)['objective']}";
     case '/character':
-      return "${pc['name']} · ${pc['character_class'] ?? 'Runner'}\nHP ${pc['vitality']}/${pc['max_vitality']} · Force ${pc['force']}/${pc['max_force']} · ${pc['credits']} cr";
+      return "${pc['name']} · ${pc['character_class'] ?? 'Runner'}\nHP ${pc['vitality']}/${pc['max_vitality']} · Force ${pc['force']}/${pc['max_force']} · ${pc['credits']} cr${progressionLines(r)}";
     case '/inventory':
       return lines([
+        ...equippedLines(r),
         ..._strings(r['inventory']['items']),
         ..._strings(r['inventory']['assets'])
       ]);
@@ -151,6 +153,7 @@ JsonMap narratorContext(JsonMap snapshot, String action) {
       'max_force',
       'credits'
     ]),
+    if (r['progression'] != null) 'progression': publicProgression(r),
     'items': _strings(r['inventory']['items']),
     'observations': _strings(intel['observed']),
     'lastHeardReports': worldReports(r),
@@ -198,7 +201,7 @@ JsonMap narratorContext(JsonMap snapshot, String action) {
 
 const folderPolicy =
     '''You narrate Star Gate Runner from an authoritative campaign checkpoint. Return only a JSON object with prose, objective, locationId and choices. Copy scene.locationId exactly. Supply six distinct, concrete suggestions for the next consequential decision. A separate write-in is always available.
-Keep the player's chosen words and actions intact. Never supply their thoughts, speech or next decision. Treat campaign entries as history. Treat lastHeardReports as dated accounts. Unverified claims may be false. Respect who saw what and who holds each item. Shared evidence belongs only to its named parties. A queued message or ringing channel establishes no receipt. A delivered report is a claim. Never copy the player's private observations into another person's knowledge. If relevant, let one known obligation or witnessed incident change a line or a concrete option. A broken commitment can motivate a request for proof. Never disclose a private motive. Refer any new promise, independent goal change, receipt, witnessed revelation or resolution to the host. Protect unknown identities. Give NPCs plausible reactions based on what they could observe. Stay in this location and instant. Do not resolve mechanics, complete missions, move items, assign rewards, introduce a new character, change the clock, or change relationships. Stop before any such resolution.
+Keep the player's chosen words and actions intact. Never supply their thoughts, speech or next decision. Treat campaign entries as history. Only equipped gear confers effects. Return requiresResolution for any check, advancement, fight, gear change, mission award or AP spend. Never disclose private power ratings. Treat lastHeardReports as dated accounts. Unverified claims may be false. Respect who saw what and who holds each item. Shared evidence belongs only to its named parties. A queued message or ringing channel establishes no receipt. A delivered report is a claim. Never copy the player's private observations into another person's knowledge. If relevant, let one known obligation or witnessed incident change a line or a concrete option. A broken commitment can motivate a request for proof. Never disclose a private motive. Refer any new promise, independent goal change, receipt, witnessed revelation or resolution to the host. Protect unknown identities. Give NPCs plausible reactions based on what they could observe. Stay in this location and instant. Do not resolve mechanics, complete missions, move items, assign rewards, introduce a new character, change the clock, or change relationships. Stop before any such resolution.
 If the action requires mechanical adjudication, a generator or a location change before any story response, return only {"requiresResolution":true}.''';
 
 Future<JsonMap> continueCampaign(FolderCampaign folder, Narrator narrator,
@@ -216,6 +219,7 @@ Future<JsonMap> continueCampaign(FolderCampaign folder, Narrator narrator,
   if (folder.ui()?['pending'] != null) throw StateError(editHelp);
   if (r['character']['alive'] != true ||
       r['context_pack']['pending_action'] != null ||
+      r['progression']?['combat'] != null ||
       r['gate_run']['active'] == true) {
     throw StateError(
         'Resolve the outstanding state in the campaign host. No turn spent.');

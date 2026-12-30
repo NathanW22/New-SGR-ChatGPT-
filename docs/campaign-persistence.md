@@ -1,4 +1,6 @@
-# Shared campaign folders · SGR 1.6.0
+# Shared campaign folders · SGR 1.7.0
+
+Use [advancement](progression.md) for mechanical resolutions and separate no-turn management proposals.
 
 Use [social memory](social.md) to include witnessed events, promises, reports and goals in the same gameplay transaction.
 
