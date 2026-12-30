@@ -33,6 +33,9 @@ def choose(snapshot, slot, text=None):
     checkpoint = snapshot['sha256']
     proposal = dict(expected_revision=snapshot['revision'], checkpoint=checkpoint,
                 action_id='decision-'+digest([checkpoint, intent]), decision=intent)
+    if intent['resolver']=='region':
+        from regions import mapped
+        return mapped(snapshot,proposal)
     if intent['resolver']=='investigate':
         from intel import mapped
         return mapped(snapshot,proposal)
@@ -41,7 +44,7 @@ def choose(snapshot, slot, text=None):
 
 def narration(scene):
     require(isinstance(scene, dict) and {'prose','objective','choices'} <= set(scene)
-            and set(scene) <= {'prose','objective','choices','action_rules','action_requirements'},
+            and set(scene) <= {'prose','objective','choices','action_rules','action_requirements','scene_cast'},
             'Supply scene prose, objective and choices')
     choices = scene['choices']
     require(isinstance(choices, list) and len(choices) >= 6 and
@@ -71,6 +74,10 @@ def prepare(snapshot, proposal):
     require(owner != 'relay', 'Use relay --request with decision.relay and review before confirming')
     require(owner not in ('inspect','pending','gate','review'), 'Review the outstanding decision with its host')
     outcome = proposal['outcome']
+    if owner=='region' or isinstance(outcome,dict) and 'region' in outcome:
+        require(owner in ('story','region') and set(outcome)=={'scene','region'},'Separate the relief operation')
+        from regions import prepare as relief
+        return relief(snapshot,proposal)
     case_action = isinstance(outcome,dict) and 'investigation' in outcome
     if owner=='investigate':
         require(case_action,'Required investigation outcome missing')
@@ -100,17 +107,19 @@ def prepare(snapshot, proposal):
                for k in ('clock_state','context_pack','character','history')}
     clock, context = changes['clock_state'], changes['context_pack']
     clock['turn'] += 1
-    if intent['minutes']:
-        day, at = divmod(minute(clock)+intent['minutes'],1440)
-        if type(clock.get('o66')) is int and clock['o66']>0:
-            clock['o66'] -= day-clock['day']
-            require(clock['o66']>0,'Resolve the campaign deadline first')
-        clock.update(day=day,local_time=f'{at//60:02d}:{at%60:02d}')
+    elapse(clock,intent['minutes'])
     changes['character']['credits'] -= intent['credits']
     for key in ('action_rules','action_requirements'):
         context.pop(key,None)
     context.update({k:v for k,v in clock.items() if k in ('day','turn','local_time','o66')})
     context.update(scene,prose_turn=clock['turn'])
+    if 'scene_cast' in scene:
+        cast=scene['scene_cast']
+        from world_sim import active
+        require(isinstance(cast,list) and all(isinstance(k,str) for k in cast)
+                and len(cast)==len(set(cast)) and set(cast)<={p['id'] for p in snapshot['records']['npcs']['records'] if active(p)},
+                'Use distinct, existing participants')
+        context['cast_turn']=clock['turn']
     changes['history']['events'].append(dict(action_id=result['action_id'],action=intent['label'],
         turn=clock['turn'],day=clock['day'],time=clock.get('local_time'),event=scene['prose'],
         minutes=intent['minutes'],credits_spent=intent['credits']))
@@ -118,3 +127,12 @@ def prepare(snapshot, proposal):
         from intel import resolve
         result['progression_updates']=resolve(snapshot,proposal,changes)
     return dict(**result,records=changes)
+
+
+def elapse(clock,minutes):
+    if minutes:
+        day, at = divmod(minute(clock)+minutes,1440)
+        if type(clock.get('o66')) is int and clock['o66']>0:
+            clock['o66'] -= day-clock['day']
+            require(clock['o66']>0,'Resolve the campaign deadline first')
+        clock.update(day=day,local_time=f'{at//60:02d}:{at%60:02d}')

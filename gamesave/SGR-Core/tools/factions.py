@@ -110,6 +110,12 @@ def settle(accounts, source):
         effects.append(adjustment(accounts, key, gain, ip))
         if 'opponent' in terms:
             effects.append(adjustment(accounts, terms['opponent'], 3 if kind == 'betrayal' else -2, 0))
+    elif kind=='relief':
+        from regions import METHODS, STAGES, payout
+        require(source['method'] in METHODS and source['base'] in [s[3] for s in STAGES if s[3]]
+                and rep>=-9, 'Invalid faction offer')
+        credits=payout(source['base'],source['method'],bonus)
+        effects.append(adjustment(accounts,key,3,5))
     elif kind in ('buy','favor'):
         # Normalize only during receipt replay. Never sell a legacy alias.
         source = dict(source, item=issue_name(source['item']))
@@ -119,6 +125,10 @@ def settle(accounts, source):
             require(local(source.get('port')), 'Corellia yard issue only')
         price, minimum = STOCK[source['item']]
         require(rep >= minimum, 'Standing too low for this item')
+        if 'market' in source:
+            rate=source['market']['markup']
+            require(rate in (25,50),'Invalid surcharge')
+            price=price*(100+rate)//100
         credits = -(price * (100 - bonus) // 100)
         if kind == 'favor':
             credits = -((-credits + 1) // 2)
@@ -179,6 +189,10 @@ def exchange(r, before, action, op):
         if item in KIT:
             require(local(scene['loc']), 'Corellia yard issue only')
             source['port'] = scene['loc']
+        from regions import price_stamp
+        stamp=price_stamp(before,item)
+        if stamp:
+            source.update(market=stamp,port=scene['loc'])
         source['item'] = item
         items.append(item)
     return 'exchange:' + action, source
@@ -229,7 +243,14 @@ def run(r, before, action, proposal):
     if 'faction_exchange' in proposal:
         require(not pending and not proposal.get('progression_updates'), 'Exchange needs a separate turn')
         pending.append(exchange(r, before, action, proposal['faction_exchange']))
+    from regions import apply, refresh
+    if 'supply' in proposal:
+        require(not pending,'Separate relief and desk operations')
+        outcome=apply(r,proposal['supply'],action)
+        if outcome:
+            r['history']['events'][-1]['faction_results']=[outcome]
     if not pending:
+        refresh(r)
         return
     pc = r['character']
     require(pc['alive'] and pc['credits'] == before['character']['credits']
@@ -239,6 +260,7 @@ def run(r, before, action, proposal):
         pc['credits'] += result['credits']
         require(pc['credits'] >= 0, 'Insufficient credits')
         ledger['receipts'].append(dict(action=action, key=key, source=source, result=result))
+    refresh(r)
     r['history']['events'][-1]['faction_results'] = [v['result'] for v in ledger['receipts'][-len(pending):]]
 
 
@@ -258,7 +280,12 @@ def desk_view(records):
             for kind in ('buy','favor'):
                 if kind == 'favor' and row['ip'] < 20:
                     continue
-                cost = -settle(copy.deepcopy(ledger['balances']), dict(kind=kind, faction=key, item=item, port=records['context_pack']['loc']))['credits']
+                from regions import price_stamp
+                quote=dict(kind=kind,faction=key,item=item,port=records['context_pack']['loc'])
+                stamp=price_stamp(records,item)
+                if stamp:
+                    quote['market']=stamp
+                cost=-settle(copy.deepcopy(ledger['balances']),quote)['credits']
                 offers.append(dict(item=item, op=kind, credits=cost, ip=20 if kind == 'favor' else 0,
                                    affordable=cost <= records['character']['credits']))
         requested = any(m.get('id') == 'audience:'+key for m in records['missions']['records'])

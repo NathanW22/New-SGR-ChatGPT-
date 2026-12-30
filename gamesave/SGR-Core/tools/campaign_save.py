@@ -62,11 +62,15 @@ def validate(records):
     if 'factions' in records:
         from factions import validate as validate_factions
         validate_factions(records['factions'],pc)
+        from regions import validate as validate_market
+        validate_market(records)
     if 'social' in records:
         from social import validate as validate_social
         validate_social(records['social'],clock['turn'])
     if 'world_sim' in records:
         from world_sim import minute
+        from journeys import validate as validate_journeys
+        validate_journeys(records)
         w=records['world_sim']
         require(w['schema']==1 and w['cursor']<=minute(clock),'Invalid world cursor')
         require(isinstance(w['events'],list) and isinstance(w['activities'],dict),'Invalid world ledger')
@@ -135,6 +139,7 @@ def commit(root, proposal, *, preview=False):
             from ui_edit import load as load_ui
             require(load_ui(root/'ui').get('pending') is None,'UI edit pending')
         require(proposal['expected_revision']==old['revision'],'Stale revision')
+        require('supply' not in proposal,'Use a reviewed regional decision')
         if 'decision' in proposal:
             from decision import prepare as resolve_decision
             proposal = resolve_decision(old,proposal)
@@ -150,6 +155,8 @@ def commit(root, proposal, *, preview=False):
             records['progression']['last_management']=dict(action=action,messages=messages)
             if records['inventory']!=old['records']['inventory']:
                 records['appearance']=resolve(records,old['records'].get('appearance'),action)
+            from regions import refresh
+            refresh(records)
             return finalize(root,old,records,action,fingerprint,preview)
         from flight import prepare, PENDING
         if 'flight' in proposal:
@@ -162,6 +169,7 @@ def commit(root, proposal, *, preview=False):
             from intel import cases, marks
             require(cases(records)==cases(old['records']) and marks(records)==marks(old['records']),
                     'Investigation records require a reviewed decision')
+        records.pop('factions',None)  # Rebuilt from the trusted prior ledger after the clock advances.
         records.pop('social',None)
         records.pop('world_sim',None)
         validate(records)
@@ -180,9 +188,16 @@ def commit(root, proposal, *, preview=False):
         from appearance import resolve
         records['appearance']=resolve(records,old['records'].get('appearance'),action,proposal.get('appearance_updates'))
         from world_sim import advance
+        if 'scene_cast' in records['context_pack'] and records['context_pack'].get('cast_turn')!=after['turn']:
+            records['context_pack'].pop('scene_cast',None)
+            records['context_pack'].pop('cast_turn',None)
         if before.get('local_time') is not None or 'world_sim' in old['records'] or 'world_updates' in proposal:
             records['world_sim']=advance(records,old['records'].get('world_sim'),before,
-                updates=proposal.get('world_updates'),prior_npcs=old['records']['npcs'],action=action)
+                updates=proposal.get('world_updates'),prior_npcs=old['records']['npcs'],action=action,
+                actors=old['records'].get('social',{}).get('actors',{}),
+                excluded={who for source in (old['records'],records)
+                          for who in [*source['context_pack'].get('scene_cast',[]),
+                                      *((source.get('flight',{}).get('ship') or {}).get('crew',{})).values()]})
         from social import advance as social_step
         records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]),before=before)
         return finalize(root,old,records,action,fingerprint,preview)

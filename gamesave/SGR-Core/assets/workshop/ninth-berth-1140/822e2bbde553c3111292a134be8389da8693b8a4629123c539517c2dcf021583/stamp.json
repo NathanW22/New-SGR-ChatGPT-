@@ -1,0 +1,190 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/ninth-berth.html",
+      "sha256": "dce41dde19f25dde16abd51ebe0ad358f0300325a28f94712197184885fd306a",
+      "size": 7271
+    },
+    {
+      "path": "inputs/001/progression.py",
+      "sha256": "cfa7e0e91c35a9b76eae88025af160c2362f204ed4fcbd42ebca34b040cf8caa",
+      "size": 26016
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "5c431c8339605c68a99d06ad57b64e1d56e0e9dcb22e634b89d876570c092887",
+      "size": 12187
+    },
+    {
+      "path": "inputs/003/world_sim.py",
+      "sha256": "132a7b4ebb944b537f7a8518bd32c6a2e6497da6a0271fc9c5ef0d7a826e1b6a",
+      "size": 11361
+    },
+    {
+      "path": "inputs/004/demo_campaign.py",
+      "sha256": "8b316cbbd83bf598027b5114c6788476001f70672e2fd294100ad3b64ba0f254",
+      "size": 3333
+    },
+    {
+      "path": "inputs/005/appearance.py",
+      "sha256": "44aa5a934f2d56ceaea39363a51c39c6e679b92f334bafe7c2ffe578570bd8b8",
+      "size": 9808
+    },
+    {
+      "path": "inputs/006/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/007/social.py",
+      "sha256": "46d82ac1e188317f728204865cf5efecce74aa9269fb9e5c385fc92c4e5443c1",
+      "size": 20533
+    },
+    {
+      "path": "inputs/008/flight.py",
+      "sha256": "78ac52f9cfe516d82439a70f1a1f567c6d7b4f8a5def9ddb1437ae2789d53f32",
+      "size": 16669
+    },
+    {
+      "path": "inputs/009/gear_registry.json",
+      "sha256": "e09de627eb6fc89dbeba971bff0d0309899b5142bea6d7c40b9add4e5bdd51a0",
+      "size": 174897
+    },
+    {
+      "path": "inputs/010/faction_gear.py",
+      "sha256": "c2f0587e998fb6b0c322e37037fd0dbc4b75830faf9d73dc595e31077c5ec1aa",
+      "size": 8558
+    },
+    {
+      "path": "inputs/011/factions.py",
+      "sha256": "2c6477ed63e3069f1534d387efa949e8a50a22cd35396592f692eb9072c39420",
+      "size": 14860
+    },
+    {
+      "path": "inputs/012/faction_names.json",
+      "sha256": "b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214",
+      "size": 709
+    },
+    {
+      "path": "inputs/013/portrait_brief.py",
+      "sha256": "041ea11f62b58553c9a70b4d996d33d313dd1aa0eb0791ef36ddd1b99a4cff7a",
+      "size": 4452
+    },
+    {
+      "path": "inputs/014/asset_bridge.py",
+      "sha256": "3269b35b63f9b1aaae1379966814ba82d3d8fd574f214dc8698cdb584938197d",
+      "size": 3902
+    },
+    {
+      "path": "inputs/015/asset_skills.py",
+      "sha256": "9dbacf7d5f99c70d79ef4acd9a5f1107ce15d67c0c6dafcf12191f122502ac86",
+      "size": 12091
+    },
+    {
+      "path": "inputs/016/social_life.py",
+      "sha256": "78abf16dbaeb277779c30b53fe47e56ccdf42fcc0f407119e6610eba9763ad31",
+      "size": 10485
+    },
+    {
+      "path": "inputs/017/consequences.py",
+      "sha256": "c85d2eeeaac625cecad7425a7c77cbfdf70bc73632193f19e436abd6181a8554",
+      "size": 11733
+    },
+    {
+      "path": "inputs/018/regions.py",
+      "sha256": "c41af1e498fa111f4aac8837400eaf7840d10009441b1b9e7b57ee97a932a0a4",
+      "size": 12813
+    },
+    {
+      "path": "inputs/019/journeys.py",
+      "sha256": "8ce7f82460ac106a60231de92c6971eb092033127626bab3e66fb9962689eb3b",
+      "size": 7332
+    },
+    {
+      "path": "inputs/020/spotlight.py",
+      "sha256": "0d595ee0704ba874e868dd301b56b973584392001f5ff414474226da670b40e8",
+      "size": 4334
+    },
+    {
+      "path": "inputs/021/corellia.py",
+      "sha256": "63b206288ff5331e15ad68b67c3f125a05f36b203666c8fd10a897ca9a3c7737",
+      "size": 5172
+    },
+    {
+      "path": "inputs/022/intel.py",
+      "sha256": "5cd527f9b2f7d0b3f4a3956655b1eccfee6baab63e914b92fbdf0785cf08e459",
+      "size": 16286
+    },
+    {
+      "path": "inputs/023/intel_cases.json",
+      "sha256": "4f0134ecacbfe26417f44f1e0a42cb4847c62fccf8a724243bef2eed6cae9e3d",
+      "size": 3843
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Ninth-Berth.html",
+    "sha256": "516aba92cf0d855f746b8b0eac92519d888fef41c8542fe5f0fb14b09f6b675c",
+    "size": 17416
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/ninth_berth.py",
+    "sha256": "3ab0d153a1bd591d41ace78761b82fd396f49b3062b2a88589b336ff62c5c506",
+    "size": 5620
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 tools/ninth_berth.py. Each route signs a public contract, commits it and previews six follow-ups in isolation.",
+    "name": "ninth-berth-1140",
+    "provenance": "source",
+    "roles": {
+      "layout": "Compact offline decision deck.",
+      "mechanics": "Faction ledger settlement and desk transactions.",
+      "story": "Six rival berth claims and their consequences."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/ninth-berth.html",
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/world_sim.py",
+        "tools/demo_campaign.py",
+        "tools/appearance.py",
+        "tools/ui_edit.py",
+        "tools/social.py",
+        "tools/flight.py",
+        "assets/gear_registry.json",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json",
+        "tools/portrait_brief.py",
+        "tools/asset_bridge.py",
+        "tools/asset_skills.py",
+        "tools/social_life.py",
+        "tools/consequences.py",
+        "tools/regions.py",
+        "tools/journeys.py",
+        "tools/spotlight.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json"
+      ],
+      "release": "1.14.0",
+      "source": "tools/ninth_berth.py",
+      "target": "docs/SGR-Ninth-Berth.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Reuse six choices and the custom narrator handoff.",
+        "role": "layout",
+        "skill": "field-trial-1140@ca925b62974d7e634baa7594f7e54715b61a0e1102c6c1c0141cedc87d4fae7b"
+      },
+      {
+        "how": "Resolve both signatories by NPC compiler ID.",
+        "role": "data",
+        "skill": "faction-list-1140@9c4c0717fbbf8b565add96eca68f72929e470310a5214fbc9c0a059a6cc4e880"
+      }
+    ]
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "version": "1.14.0",
+  "base": "1.13.0",
+  "systems": {
+    "supply": {
+      "decision": "extend",
+      "hosts": [
+        "portable",
+        "linked"
+      ],
+      "roadmap": "SGR-REGIONS",
+      "owners": [
+        "tools/regions.py",
+        "tools/factions.py",
+        "lib/core/faction_ledger.dart"
+      ],
+      "tests": [
+        "tools/test_regions.py",
+        "tools/test_factions.py"
+      ],
+      "changes": [
+        "tools/regions.py",
+        "tools/factions.py",
+        "lib/core/faction_ledger.dart"
+      ],
+      "engine": "Resolve clocked shortages, local prices, office eligibility, relief and receipts. Linked Play reads the result.",
+      "writer": "Introduce only a credible local notice. Describe what the player observes.",
+      "gap": "Offices must already exist. No global trade or invisible market contagion.",
+      "reason": "Reuse the existing faction transaction so standing, discounts and settlements agree.",
+      "proof": "An invoice survives intervening relief. Replaying a delivery pays once.",
+      "next": "Add documented inter-port routes and reserve limits before linking markets."
+    },
+    "journeys": {
+      "decision": "add",
+      "hosts": [
+        "portable"
+      ],
+      "roadmap": "SGR-GENERATORS",
+      "owners": [
+        "tools/journeys.py",
+        "tools/world_sim.py",
+        "tools/progression.py"
+      ],
+      "tests": [
+        "tools/test_journeys.py",
+        "tools/test_living.py"
+      ],
+      "changes": [
+        "tools/journeys.py",
+        "tools/world_sim.py",
+        "tools/population_trial.py",
+        "tools/social_life.py"
+      ],
+      "engine": "Advance private vocational projects on elapsed windows. Resolve jobs, XP, levels, earned AP and distinctions.",
+      "writer": "Let earned changes affect later behavior when the character enters. Check who could know.",
+      "gap": "No off-screen AP spending, invented plot resolutions, canon advancement or universal roster import.",
+      "reason": "Simulate only eligible saved people, batch work by calendar and reuse the PC threshold curve.",
+      "proof": "Compare split and long turns. Test withheld progress and two different synthetic populations.",
+      "next": "Generate eligible projects and constrained long-term goals for additional professions."
+    },
+    "spotlight": {
+      "decision": "extend",
+      "hosts": [
+        "portable",
+        "linked"
+      ],
+      "roadmap": "SGR-PARITY",
+      "owners": [
+        "tools/spotlight.py",
+        "lib/core/spotlight.dart",
+        "lib/core/campaign_play.dart"
+      ],
+      "tests": [
+        "tools/test_journeys.py",
+        "test/campaign_folder_test.dart"
+      ],
+      "changes": [
+        "tools/spotlight.py",
+        "lib/core/spotlight.dart",
+        "lib/core/campaign_play.dart",
+        "tools/brief.dart",
+        "lib/core/campaign_folder.dart"
+      ],
+      "engine": "Select public character cards, connections and memories from the scene. Private perspective stays on the local host.",
+      "writer": "Confirm actual attendance and choose which connection, if any, changes the conversation.",
+      "gap": "Name matches suggest relevance only. A new actor needs a registered identity.",
+      "reason": "A model does not need the off-screen population in its prompt.",
+      "proof": "A private scene is absent in public output. A 500-person population yields two requested cards.",
+      "next": "Extend cast handoff across the sandbox and native time-advancing actions."
+    },
+    "story": {
+      "decision": "narrative",
+      "hosts": [
+        "portable",
+        "linked",
+        "sandbox"
+      ],
+      "roadmap": "SGR-PARITY",
+      "owners": [
+        "lib/core/story_focus.dart",
+        "tools/chat_entry.py"
+      ],
+      "tests": [
+        "test/story_focus_test.dart",
+        "tools/test_decision.py"
+      ],
+      "changes": [
+        "tools/chat_entry.py"
+      ],
+      "engine": "Retrieve up to two optional memories and provide committed results, costs and visible facts.",
+      "writer": "Write voice, subtext, surprise and pacing while leaving the next decision to the player.",
+      "gap": "Matching words cannot establish a causal link or compel a callback.",
+      "reason": "Turning emotional beats into mandatory templates would constrain storytelling.",
+      "proof": "Quiet inputs can yield no memory. Shared words never expose hidden events.",
+      "next": "Evaluate relevance on returning-character scenes and long quiet stretches."
+    },
+    "relationships": {
+      "decision": "reuse",
+      "hosts": [
+        "portable",
+        "linked"
+      ],
+      "roadmap": "SGR-SOCIAL",
+      "owners": [
+        "tools/social.py",
+        "tools/consequences.py",
+        "lib/core/social.dart"
+      ],
+      "tests": [
+        "tools/test_consequences.py",
+        "tools/test_social_life.py"
+      ],
+      "changes": [],
+      "engine": "Resolve confirmed betrayal, directed ties, plans, testimony and timed handoffs. Linked Play reads shared reactions.",
+      "writer": "Establish what actually occurred and who witnessed it. Use the affected speaker’s perspective.",
+      "gap": "Only betrayal has automatic multi-hop consequences. Other events retain their own rules.",
+      "reason": "Witness scope and credibility already have authoritative owners.",
+      "proof": "Unreliable, blocked and duplicate delivery tests keep recipients isolated.",
+      "next": "Review additional event families separately with visibility and repeat limits."
+    },
+    "progression": {
+      "decision": "reuse",
+      "hosts": [
+        "portable",
+        "linked"
+      ],
+      "roadmap": "SGR-RESOLVE",
+      "owners": [
+        "tools/progression.py",
+        "tools/decision.py",
+        "lib/core/action_director.dart"
+      ],
+      "tests": [
+        "tools/test_progression.py",
+        "tools/test_decision.py"
+      ],
+      "changes": [
+        "tools/decision.py",
+        "lib/core/action_director.dart"
+      ],
+      "engine": "Own turn costs, choices, XP thresholds, equipment, checks and authorized receipts.",
+      "writer": "Describe outcomes after preview. Offer six distinct options and a write-in.",
+      "gap": "Native linked play delegates consequential actions to the portable resolver.",
+      "reason": "Route regional choices through the existing checkpoint and time checks.",
+      "proof": "Replay a paid regional choice and reject edited or stale terms.",
+      "next": "Share action routing across hosts while preserving the selected input."
+    },
+    "intelligence": {
+      "decision": "reuse",
+      "hosts": [
+        "portable",
+        "linked"
+      ],
+      "roadmap": "SGR-INTEL",
+      "owners": [
+        "tools/intel.py",
+        "tools/casebook.py"
+      ],
+      "tests": [
+        "tools/test_intel.py"
+      ],
+      "changes": [
+        "tools/preview/casebook.html"
+      ],
+      "engine": "Track source, contradictions, custody and referrals from saved evidence.",
+      "writer": "Frame a clue or disagreement without assigning guilt.",
+      "gap": "Generated warrants cannot target arbitrary established people.",
+      "reason": "Original and copy custody already resolve separately. Preserve existing case IDs.",
+      "proof": "Reopen a saved recording after a complete repack.",
+      "next": "Add evidence-backed cross-case links when the source is shared."
+    },
+    "travel": {
+      "decision": "reuse",
+      "hosts": [
+        "portable",
+        "linked"
+      ],
+      "roadmap": "SGR-FLIGHT",
+      "owners": [
+        "tools/flight.py",
+        "lib/core/flight.dart"
+      ],
+      "tests": [
+        "tools/test_flight.py"
+      ],
+      "changes": [
+        "tools/preview/flight-deck.html"
+      ],
+      "engine": "Resolve route time, fuel, crew, wages and incidents. Crew cannot train elsewhere.",
+      "writer": "Describe a crossing and stop at the next consequential decision.",
+      "gap": "Crew role training and personal career advancement have different inputs.",
+      "reason": "Avoid paying one journey twice or placing crew in two jobs.",
+      "proof": "Flight replay and interrupted route tests retain their original results.",
+      "next": "Define shared crew task evidence before extending career awards."
+    },
+    "generation": {
+      "decision": "reuse",
+      "hosts": [
+        "portable",
+        "sandbox",
+        "offline"
+      ],
+      "roadmap": "SGR-GENERATORS",
+      "owners": [
+        "lib/core/npc_compiler.dart",
+        "lib/core/generation.dart",
+        "tools/gear_import.py"
+      ],
+      "tests": [
+        "test/generation_test.dart",
+        "tools/test_gear_import.py"
+      ],
+      "changes": [
+        "assets/gate_loot_pools.json",
+        "assets/gear_registry.json",
+        "tools/gear_import.py",
+        "tools/corellia.py",
+        "lib/core/corellia.dart",
+        "tools/preview/build_contacts.py",
+        "tools/preview/story.html",
+        "tools/preview/page.html",
+        "tools/preview/studio.html",
+        "tools/dispatch_fingerprint.json",
+        "tools/story_capture.py"
+      ],
+      "engine": "Compile locked character and Gate facts, roster, public traits, inventories and compatible imports.",
+      "writer": "Select the need for a new face, confirm continuity and explain their role in the scene.",
+      "gap": "Compiled content alone does not establish an encounter or career milestone.",
+      "reason": "Keep existing seed streams stable. Regenerate versioned interfaces with recorded inputs.",
+      "proof": "Compare deterministic generation and validate equipment and source joins.",
+      "next": "Add goal-compatible jobs, introductions and reputation-aware offers."
+    },
+    "release": {
+      "decision": "extend",
+      "hosts": [
+        "development",
+        "portable"
+      ],
+      "roadmap": "SGR-REBUILD",
+      "owners": [
+        "tools/capabilities.py",
+        "tools/check_integration.py",
+        "tools/campaign_save.py"
+      ],
+      "tests": [
+        "tools/test_capabilities.py",
+        "tools/test_update.py",
+        "tools/test_handoff.py"
+      ],
+      "changes": [
+        "tools/capabilities.py",
+        "tools/package_release.py",
+        "tools/register_release.py",
+        "tools/check_integration.py",
+        "tools/campaign_save.py",
+        "lib/core/release.dart",
+        "pubspec.yaml",
+        "tools/update_game.py",
+        "tools/preview/contacts.html",
+        "tools/preview/field-trial.html",
+        "tools/preview/loadout.html",
+        "tools/preview/ninth-berth.html",
+        "tools/preview/seamless_contacts.html"
+      ],
+      "engine": "Check the source inventory, ownership, test evidence, prior release, archived recipes and saved campaign.",
+      "writer": "Assess whether a mechanic is missing, expandable or appropriately creative. Record the reason.",
+      "gap": "The checker cannot judge the quality of a design decision or the artistic result.",
+      "reason": "Block stale reviews and mandate a human-readable assessment on each version.",
+      "proof": "Fail on missing owners, unknown hosts, absent tests or drift after review.",
+      "next": "Keep the baseline immutable and review the next diff against current main."
+    },
+    "galaxy": {
+      "decision": "defer",
+      "hosts": [
+        "development"
+      ],
+      "roadmap": "SGR-GALAXY",
+      "owners": [
+        "lib/core/life.dart",
+        "lib/core/routes.dart",
+        "tools/world_sim.py"
+      ],
+      "tests": [
+        "test/routes_test.dart",
+        "tools/test_world_sim.py"
+      ],
+      "changes": [],
+      "engine": "Maintain separate sandbox routines and saved-campaign time with explicit eligibility.",
+      "writer": "Use established travel, discovery and scene entry before introducing a person.",
+      "gap": "No unrestricted off-screen wars, named-character deaths, hereditary succession or global roster simulation.",
+      "reason": "The two populations do not yet share identity, authority and interruption semantics.",
+      "proof": "Check schedule boundaries, time gaps and hidden locations separately.",
+      "next": "Test persistent IDs and save migrations before expanding to the wider galaxy."
+    }
+  },
+  "sources": {
+    "assets/gate_loot_pools.json": "bb81339c4632b94a6de9b961221ad09a31b812364fe4f0edf32f725bf3482639",
+    "assets/gear_registry.json": "e09de627eb6fc89dbeba971bff0d0309899b5142bea6d7c40b9add4e5bdd51a0",
+    "assets/intel_cases.json": "4f0134ecacbfe26417f44f1e0a42cb4847c62fccf8a724243bef2eed6cae9e3d",
+    "assets/seed.json": "9a6836ae95d40d3865cbb33a6c2fe95462166759b15a41751545d1eb96ec4193",
+    "lib/character_profile.dart": "1a276b45343c8f2b85cd6065d495266aac5ce57e3a3f0314e94086b76463297a",
+    "lib/contacts.dart": "43751f0ce3373a556f5073f677107e7a1ce349e0d8d8df497cbf95ca3327f6d9",
+    "lib/core/action_director.dart": "c31010d8deeaadd0816917def9faa366a834f65cbd835727679aa0766234f890",
+    "lib/core/action_resolution.dart": "b85c37516f5db66555d0dc893495e9995af65d7d5962e227f4c67b870545b360",
+    "lib/core/campaign_folder.dart": "6b931766023e0b8063098e214a89bc50e9ed196154070fa6c5e3cfac319d8a6b",
+    "lib/core/campaign_play.dart": "22c012d47275d3af15a2d8275e89c78c43def0934b671affb95d52dbe679e56b",
+    "lib/core/character_mechanics.dart": "120540d93a6b3de2672fd2bac5021e5479c5e38c8219a587ce5258874f5dc178",
+    "lib/core/civic.dart": "018c80953afac89aaa9d5181b9d2c25e21808669938dd635911fe5e71364b165",
+    "lib/core/contact_book.dart": "6e2e84a36f16c0f6070526c021086e375eeb537b009f14b58db74702e1e31c41",
+    "lib/core/contact_web.dart": "551bfeadccc5feb07c3b476d28fba58a184a8a398be74668e2c2efaffbc6d1d2",
+    "lib/core/corellia.dart": "c7ad0d89f3dde92e390a7644c6554c4cc20c49b9d46f9e09bebb5fc357d4be4c",
+    "lib/core/expedition.dart": "6a7f789058a4612f6f792fa5c73079441f58ce4b82e1cadb1f2b5c5ced55963c",
+    "lib/core/faction_ledger.dart": "198370c0de2578bda255fa238cece2f904a188b250627bca0bec6367c6612d2e",
+    "lib/core/factions.dart": "3e96cb2cc7e6c2de83a423812c5b3813baace1c6f01112bb6b4b55754b63533d",
+    "lib/core/flight.dart": "d74132b005d75560c0294a410063dd8e18580e22a7e97be33e44ca31eebf129d",
+    "lib/core/front.dart": "d97e122f306ea18ee48762c80a630f8dd399cff1148a3c9e6b9a5528e63c640a",
+    "lib/core/gate.dart": "95ed078647726caf9f48bb2180768fcf303cda50331d9ca483b5a6aff5f7b7e4",
+    "lib/core/gate_actions.dart": "6ac33bc3fe2117af8de5b65c835d0b3d617a7a301b46878c11ea189065db42bf",
+    "lib/core/gate_dossier.dart": "78a12f0942da6e4430fe4baf174fb3582260b7d92c1d0cdbea7f423ff12c2465",
+    "lib/core/gear_tables.dart": "c8e3ea7c58788d2430260ce1fce29a98a3c56a4480ec06c09255c9744be43336",
+    "lib/core/generation.dart": "26d2a08a8a59b384bd83d3f9b7018ba58ad2bfb24cd057488b371e8661febf4a",
+    "lib/core/inhabitants.dart": "e0d55b00ff2e654758aa4f2e2efac8e4c2ee9b5787ae1dfc7bb10bf6417d636e",
+    "lib/core/life.dart": "8f0b0f41ff55bbf8095897ba39e8af9146b51d43f2492e909776a8ebdc87962e",
+    "lib/core/narrative_context.dart": "2d00d0f6d3bf70ee1e9bf0e112ddcc9901fda03ca69af75eaffdcdcad6a8e7ea",
+    "lib/core/network.dart": "42921a8842fe3f22ea7d175a5460135a04ca49d31f88cbf7705277e413d62624",
+    "lib/core/npc_catalog.dart": "6495447e16357dc0284b4973bf437dbb7bdaadbbc5ebb1b13c4f3e5c32396c32",
+    "lib/core/npc_compiler.dart": "a695e9978bcc19940c426f493c4e1f839670024f14321b251de1a6ed6fb0adce",
+    "lib/core/portrait.dart": "4c3fe43d1cc6862f57aeb17e36441defd50a094f45a7f16fe46b6fd8d2c2c64c",
+    "lib/core/progression.dart": "83ecd876984b5c11615e7df6b319024bf1c4f6f20fa0ac580b98aa07e01cc092",
+    "lib/core/relay.dart": "8683a88cde1b0de075bc5fd1b465c43687537fa16eab9e87efaeb7eae3437a7a",
+    "lib/core/release.dart": "463ff9c6c94940626e5927a035a5d4bbda5b3fbe95057262ebc6f4e963a8b67b",
+    "lib/core/repair.dart": "7bdbe23b6fa3b60783ea54ea9defa5fa00dc3c91fe24a8bb310a7b5e01ce2139",
+    "lib/core/routes.dart": "7d9f02a8b0a8ef16c1a6d096d079184c38a0a9c6720e4c20108f91527c5b316f",
+    "lib/core/sandbox_context.dart": "374768901d30a73b5cd0e905cf6442898b4ecb398ae164b158b58863e8315236",
+    "lib/core/scene_brief.dart": "0405875e477cfb34a74a4f9bcb63e765947afa09ff455e7b4a98c3910fe1a623",
+    "lib/core/sites.dart": "3d991e40001151f414d9b2a3cfc6a8720d9d2583dcee99f3e7e4aca5c402cff8",
+    "lib/core/social.dart": "c3f471931b67d541655c7e55dc6350ca41c73e4e892a74c13008c98d5722b9e1",
+    "lib/core/spotlight.dart": "69f2423005ee962110084ea1ec9b14cc300ab6b79251f4b501546dddeef2b4b6",
+    "lib/core/story_bank.dart": "4a91e6e1ee903d98e21ddefb75f7815282da3b3c6c073a49d9e55f8ed043af10",
+    "lib/core/story_focus.dart": "bab4c9d401c3bde764a40a202fb37b012476b75057481ca7a0e7b25160a6e605",
+    "lib/core/story_forge.dart": "1e214ade9e679a968a1c984fbf0448f365104b17f489c7af58f8493d0c457532",
+    "lib/creator.dart": "6a2e2d1387635b8a4f6bb2988250e187cb297a3a769680078cde38f00491a251",
+    "lib/dispatch.dart": "12530c7867b539414ae3e6a88446d271a1d46afa27b591d09bf43188fdb9d835",
+    "lib/expedition_lab.dart": "8de1cb12cecfeac424b6fc67996edb77b5a98bd755df92b156fb30fd23e81ad3",
+    "lib/intersections.dart": "3e02ff8d37af613c140e1ff27721468f032b8e9e9b88dcc6d695d33deb585d2c",
+    "lib/main.dart": "c2a752f534f9f1c98936364e3bc739f87c1b1bba1c873674deddc04af971cb9d",
+    "lib/narrator.dart": "5e54c95ae392c65f4d1ee4bc911d2cd48823108dc1295f4003e4e7677bdadbc4",
+    "lib/play.dart": "05b0c9665d67ff88bae439d29feff6a79521222f0f8dc2eb9d5eeefba3493602",
+    "lib/store.dart": "8fce10244d3d36f6f99c1d4c7d72d17b2419cd21649c6ca1b646e359763ba02e",
+    "lib/universe.dart": "d51c7ae4f24b5a87267dd082b3a2ff6a19f29dd06258e009ddbfd19583c5356e",
+    "pubspec.lock": "044057ba6056b22b2fddc3fd6401a2df4b133e6fe259a4acff107a2fb2e4a855",
+    "pubspec.yaml": "6c6946a7d43dee5bcff01008048b46d785d3eab2831386915913f178e70dfc33",
+    "skills/accord_roster.json": "b40448a8bab29eebe7e7b464eed0ecbb08370e259732efaf81e70a19f4eb841a",
+    "skills/brief.json": "dbd737fd93db42a6b14afa5eb6560832c4a461b012541f44da80e2bbe3d21ba4",
+    "skills/corellia.py": "0b6dfa99d78dbc408fd18a7fce77a839b2bc1196ed25ab3e3be056bc9ce0fc41",
+    "skills/examples/gear-variant/0ed47e2c4d9b8c3185fc5fc7be4c367982bc9c647cba2e0516a0edb418c721d1/annotated/gear_variant.py": "2e1de43441b433a4d2a7ef63eb5d95b54aa29a5db16d5fbd83ffa1e0cd9dc7e6",
+    "skills/examples/gear-variant/0ed47e2c4d9b8c3185fc5fc7be4c367982bc9c647cba2e0516a0edb418c721d1/inputs/000/brief.json": "dbd737fd93db42a6b14afa5eb6560832c4a461b012541f44da80e2bbe3d21ba4",
+    "skills/examples/gear-variant/0ed47e2c4d9b8c3185fc5fc7be4c367982bc9c647cba2e0516a0edb418c721d1/inputs/001/gate_loot_pools.json": "65438c415428db0575aec7e37ae50d7eb2ca574287525e241c4015fdada73a64",
+    "skills/examples/gear-variant/0ed47e2c4d9b8c3185fc5fc7be4c367982bc9c647cba2e0516a0edb418c721d1/output/item.json": "587891dd3d0a4ccb8c2c1d57d630d6ff4b4f8cff0b5486a9673537e2f4aa1b0a",
+    "skills/examples/gear-variant/0ed47e2c4d9b8c3185fc5fc7be4c367982bc9c647cba2e0516a0edb418c721d1/source/gear_variant.py": "33c0ba44c260d65ef8161c81e79ba64ffdd4cb09e4815b9f6d2a1bd075b4460e",
+    "skills/examples/gear-variant/0ed47e2c4d9b8c3185fc5fc7be4c367982bc9c647cba2e0516a0edb418c721d1/stamp.json": "0ed47e2c4d9b8c3185fc5fc7be4c367982bc9c647cba2e0516a0edb418c721d1",
+    "skills/gear_variant.py": "33c0ba44c260d65ef8161c81e79ba64ffdd4cb09e4815b9f6d2a1bd075b4460e",
+    "skills/investigation_bank.py": "32f793c66295b0cf946609889f240e60af2a93f0987b939aa852738921e1e43b",
+    "skills/roster_spelling.py": "0a55d52382adf1ef017f74d27f32f0b00af86c23fa106fb067886e53b9802526",
+    "tools/appearance.py": "44aa5a934f2d56ceaea39363a51c39c6e679b92f334bafe7c2ffe578570bd8b8",
+    "tools/arc_roster.json": "79022d1b5a043122dc20101e9843df55a8ebf3fcec3bbb8b9a96b27575141381",
+    "tools/asset_bridge.py": "3269b35b63f9b1aaae1379966814ba82d3d8fd574f214dc8698cdb584938197d",
+    "tools/asset_skills.py": "9dbacf7d5f99c70d79ef4acd9a5f1107ce15d67c0c6dafcf12191f122502ac86",
+    "tools/backfill.py": "911f1d01689c33b3480d40e2b2b85394365ba8d5c64bcd4bbd39f0eb306b60aa",
+    "tools/brief.dart": "7cd1d39bc0aeca9d3b6c10107d0fbec3535300bcc17d14e254e43349630ebea8",
+    "tools/build_host.py": "e793555eef634bfa97240857ccbccf45c5384969648597ee766bc3dde0857bae",
+    "tools/builtin_skills.py": "d1eb14d9ff1897c31ca88b6c67ed12c48d1f666562ab20ada08b904145125a41",
+    "tools/campaign_check.dart": "5c613c41d77778f6a95240e9a98b0547ef84fa4df4d4a10e74d8b87cc6282d59",
+    "tools/campaign_handoff.py": "2514219411fd6adcb8edf67422a5ebed984fd6a73409e1e96bf1c041dca0088d",
+    "tools/campaign_save.py": "5c431c8339605c68a99d06ad57b64e1d56e0e9dcb22e634b89d876570c092887",
+    "tools/capabilities.py": "ea4f46a7ee3fc58ea182d2d9eac83adcfc95a1a6f040d5564a323facdacb645e",
+    "tools/casebook.py": "ddad21f2e9006a7dcf6c56e69f1361197b548b22db81162d0824b0f0045ad765",
+    "tools/chat_entry.py": "42664e7b8654534b973e82348fa8fbe29066ba325543848cdf536a1829196109",
+    "tools/check_integration.py": "812b4a7b9a36e355788b40266742220ac6ce4f2d229b5081022fe30753d084d9",
+    "tools/consequences.py": "c85d2eeeaac625cecad7425a7c77cbfdf70bc73632193f19e436abd6181a8554",
+    "tools/contact_network.dart": "7e6c107ef0543c299d5947bb724342f549d79fc97fd597ba2758df4ef1d49909",
+    "tools/contact_web.dart": "f550305e750b90adb5a8ed000d34ca9c644f5b0dbd10f75b63279b63a719895c",
+    "tools/contacts.dart": "ad7f461e846a2d37f1f085eb3a27c3350c71fd33eb5d393d736c0a790a0b5c89",
+    "tools/corellia.py": "63b206288ff5331e15ad68b67c3f125a05f36b203666c8fd10a897ca9a3c7737",
+    "tools/cross_reference.py": "a6f842399de102fa303087e0c9752256d34abfa47bfd4f58419fe30719a60362",
+    "tools/decision.dart": "dbbe5cbc3832aa051e4f6d89e32da3022e0dd00eaeb2370d3625faa86290424d",
+    "tools/decision.py": "0d9b7a0598ad6450e564d80da55f71fcf7544c5ea317268aa05589b517017260",
+    "tools/demo_campaign.py": "8b316cbbd83bf598027b5114c6788476001f70672e2fd294100ad3b64ba0f254",
+    "tools/dispatch_fingerprint.json": "f81026064ff2760a84e6178c760d57bb8df930a0c78bb0a13598d7e8077ff85f",
+    "tools/drift_check.py": "2090ec26456ec9a31fafc7af5d3e5c6045d5e5a1f0ae496c254e4725ec261c2f",
+    "tools/faction_gear.py": "c2f0587e998fb6b0c322e37037fd0dbc4b75830faf9d73dc595e31077c5ec1aa",
+    "tools/faction_names.json": "b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214",
+    "tools/factions.py": "2c6477ed63e3069f1534d387efa949e8a50a22cd35396592f692eb9072c39420",
+    "tools/field_trial.py": "5fc317b521392a226515ace7558b5a651609220e975359543f7f504d7a42b8b6",
+    "tools/flight.py": "78ac52f9cfe516d82439a70f1a1f567c6d7b4f8a5def9ddb1437ae2789d53f32",
+    "tools/flight_deck.py": "4f0d5d3e92f475639d0d1c96195750223647101bcda19afb635b99a67c8d196a",
+    "tools/gear_import.py": "824cd74efa6e30591ac892ffb17fa5faa54476d0b725ffaf89afc5af5dd67363",
+    "tools/generate.dart": "44e909ac6ed59ccb2c025d2a9fe22bb25d769c0a1e8761b913f28880abc741f1",
+    "tools/host.dart": "f883269d520ba13ee23fed31c26e4ca2f7a404a5a8f44f16135d918f80c87971",
+    "tools/import_seed.py": "9ec108cfd402c40088a3e01b9dfc879292ac3db704a2a074e841f7351702297e",
+    "tools/intel.py": "5cd527f9b2f7d0b3f4a3956655b1eccfee6baab63e914b92fbdf0785cf08e459",
+    "tools/journeys.py": "8ce7f82460ac106a60231de92c6971eb092033127626bab3e66fb9962689eb3b",
+    "tools/last_call.py": "6d7f6d594363f2a1ff8d35b7e8a832159c9d65a50a5edba35cc5994117150380",
+    "tools/loadout.py": "89934dadaa300c8522efa3ed6b9ebfaf5a226097efe3a2b9a030ea770bb2a516",
+    "tools/local_host.py": "6515d30edf0ba2738de0dfdf3c2e4a1c074eda49a012f606bec0883ef1b564d1",
+    "tools/narrator_flags.py": "65fcf7e5626475487b721383b7fec95eea50993f0f04b89e4c89e2dc574e990f",
+    "tools/network_branch.py": "d6b25d913f6c57cc3341f232b81cbf1a71c57aebeaaec924170341327e082b3b",
+    "tools/ninth_berth.py": "3ab0d153a1bd591d41ace78761b82fd396f49b3062b2a88589b336ff62c5c506",
+    "tools/package_release.py": "84176202ff26ff6a5650ac74394760a2cfee9914a87ac16074743f78a8827260",
+    "tools/population_trial.py": "97e3b2c913b47d16416349921620b817963c8d2d3d35159db4e6798613181d5c",
+    "tools/portable.py": "4652dc5e9534f75e325626fd480737461432d7eec7278fa82cb33feff5940fa0",
+    "tools/portrait_brief.py": "041ea11f62b58553c9a70b4d996d33d313dd1aa0eb0791ef36ddd1b99a4cff7a",
+    "tools/preview/build.py": "902aeeb320822b269f92b8d8d31f9934b1b4ac2b5ad14d9d0e53a5695dcffa42",
+    "tools/preview/build_contacts.py": "d83e633d979bb7425df15ddb972f1e03fa2f0aa02bcbc3c5d65ac573a11cc66d",
+    "tools/preview/casebook.html": "e6542faa5e3b5b51d4a4e5529f49867ea980230596c72d1d5121036a2457ba70",
+    "tools/preview/contact-index.json": "466e8cc040620e9d59cc92ef0be3ac0e97b77d6fcec84d66e9a601d861e88bdc",
+    "tools/preview/contact_index.dart": "329aaa7e79a5e431c2a24ffd343b7c0881903e6be697b67b2a8710579494e6fa",
+    "tools/preview/contacts.html": "b6ae06ea23b234d6d1db51192e32ea68a2ff6ef74741d183e9aa2b04a2b404dc",
+    "tools/preview/factions.dart": "ad0585861d0eae9b60d231f865f3d087ffc2b5252cf12297e0e4b63848793bb4",
+    "tools/preview/field-trial.html": "d4daa9354b38b6aadc31d3a32033800e367be7c63c2625ad49ced726ab7dff63",
+    "tools/preview/flight-deck.html": "622c4673466a8af177d718606199c9ae88da3ab0246a8655aa8322fa02a5675d",
+    "tools/preview/last-call.html": "0b162e8e0f5dbce31b283d66c2331f8f1fd7357ccaef2df4ad4ff4fca0e19e95",
+    "tools/preview/loadout.html": "8a2d9b38a065768c3e1f8b96d11ad1820f625896957cdc4ed1a22d8b3c724395",
+    "tools/preview/network-art.js": "b1a70d2e5d537b5910b8d7d651695d1eff7f42463840c0bf6022aaa4d4439510",
+    "tools/preview/night-freight.js": "49f09027ba7b555e9d8d5d5ababed52dca1411a2b2b6b7427a50c40ff3222bf3",
+    "tools/preview/ninth-berth.html": "dce41dde19f25dde16abd51ebe0ad358f0300325a28f94712197184885fd306a",
+    "tools/preview/npc-original.html": "c67ce5730f54d80ff66933bf5295fce8408e562df7ee21872b44f1a14cfda946",
+    "tools/preview/npc-web.js": "0a68dea6babd7d6df3f43c508211ff1d9729db12f4a3af57e353cbe5a6be4b6e",
+    "tools/preview/original-triptych.js": "7c710801b56a60f6761188a927e3343025d8a99deecc001fabfe9ee22807bee5",
+    "tools/preview/page.html": "befa47a592f51844b67b726dc82e7389cf3c7880592b0bed432782115ee3bc07",
+    "tools/preview/political_index.dart": "c861e5e74fcaa25e54583e38e6c56bc62093df16c6fb2a64ac5b6ed2a414f55f",
+    "tools/preview/seamless_contacts.html": "06e6779a5f6c098bfbafdf38ed1e9633ea6ea3ececca53e589d81a886c607163",
+    "tools/preview/story.dart": "aeac87c95305a9c39256a0abef669150404d8cd52f2d54872edb8cedc16dd48f",
+    "tools/preview/story.html": "cd9a7fb428638e4d756a47b726c7cbcf2cfd57fc954ba14f83f2540cbce34b00",
+    "tools/preview/studio.dart": "5affae37ea4ae2074387e07f509218956ad81be36ed5f20b532b0c190490db49",
+    "tools/preview/studio.html": "c7e39cb2c0960c46e29b4ef29b67058d1d8888df89a97d58cb80dcdcbada6399",
+    "tools/preview/web.dart": "2b081f2fdb277cb5efa83a7592515068fea1690c2999392c2a36f4ddd2f3adaf",
+    "tools/preview/web_contacts.dart": "71e42728beb8b588ba12446694ede0808b835777f8c78238e99947566349c172",
+    "tools/progression.py": "cfa7e0e91c35a9b76eae88025af160c2362f204ed4fcbd42ebca34b040cf8caa",
+    "tools/prose_lint.py": "cf21d97ac7884f49abdf78cb6d534595b351fe2d4bf5ec356bcf77960c021831",
+    "tools/refresh_dispatch.py": "e8d734666869e94fbe90330ee7b591e321dd746d931237d5991b1030133d33bf",
+    "tools/regions.py": "c41af1e498fa111f4aac8837400eaf7840d10009441b1b9e7b57ee97a932a0a4",
+    "tools/register_contacts.py": "656a62875b6cf99603a0b41a6621fff866aa4929de66da01e55fa1fc98ffd430",
+    "tools/register_release.py": "e5ed9cb388b97a286ca79c5334dcd49d60bc002235cd7bf5c975f18706de7299",
+    "tools/relay.dart": "95b5ba1590075b59254da32ed1216e5c4ab57e43bf1fe1cbddcac91b6654e27e",
+    "tools/roadmap.py": "84b12671e4cd336348d4946f57ef8fe47644a6995d971ad94532c15c0d7663f9",
+    "tools/seamless_contacts.py": "9605648f8a1358e5934e14a24b854b7283cd3db912e97ab6d2c933e30b98b6c6",
+    "tools/skill_index.py": "73e7e0ecab9fdf68f9083c9b87160420cdde89254edb1a05dc8c7ee07b14d3af",
+    "tools/soak.dart": "9eb17c568452efdb1b4af8da512298d0643602e0d76f989395784278a3a0e6e0",
+    "tools/social.py": "46d82ac1e188317f728204865cf5efecce74aa9269fb9e5c385fc92c4e5443c1",
+    "tools/social_life.py": "78abf16dbaeb277779c30b53fe47e56ccdf42fcc0f407119e6610eba9763ad31",
+    "tools/spotlight.py": "0d595ee0704ba874e868dd301b56b973584392001f5ff414474226da670b40e8",
+    "tools/story_capture.py": "7540da85eee14a17c22d31878a7cd6d76c641bfa9a81f931d66fd8aa58acc5ec",
+    "tools/story_forge.dart": "51d8b3e70b0d220a4f090750b8aa97e5acc633097ce097757e0306a17bc3ed03",
+    "tools/ui_edit.py": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+    "tools/update_game.py": "584a6e81872f63e1689aca942b2934678ee6ed8193d46bb758d68bbd086d0a4c",
+    "tools/verify_update.dart": "2389e7acf92516b103492e997c7e8aea610476e0058ccbab20db034a6542f759",
+    "tools/world_sim.py": "132a7b4ebb944b537f7a8518bd32c6a2e6497da6a0271fc9c5ef0d7a826e1b6a"
+  },
+  "reviewed": [
+    "assets/gate_loot_pools.json",
+    "assets/gear_registry.json",
+    "lib/core/action_director.dart",
+    "lib/core/campaign_folder.dart",
+    "lib/core/campaign_play.dart",
+    "lib/core/corellia.dart",
+    "lib/core/faction_ledger.dart",
+    "lib/core/release.dart",
+    "lib/core/spotlight.dart",
+    "pubspec.yaml",
+    "tools/brief.dart",
+    "tools/campaign_save.py",
+    "tools/capabilities.py",
+    "tools/chat_entry.py",
+    "tools/check_integration.py",
+    "tools/corellia.py",
+    "tools/decision.py",
+    "tools/dispatch_fingerprint.json",
+    "tools/factions.py",
+    "tools/gear_import.py",
+    "tools/journeys.py",
+    "tools/package_release.py",
+    "tools/population_trial.py",
+    "tools/preview/build_contacts.py",
+    "tools/preview/casebook.html",
+    "tools/preview/contacts.html",
+    "tools/preview/field-trial.html",
+    "tools/preview/flight-deck.html",
+    "tools/preview/loadout.html",
+    "tools/preview/ninth-berth.html",
+    "tools/preview/page.html",
+    "tools/preview/seamless_contacts.html",
+    "tools/preview/story.html",
+    "tools/preview/studio.html",
+    "tools/regions.py",
+    "tools/register_release.py",
+    "tools/social_life.py",
+    "tools/spotlight.py",
+    "tools/story_capture.py",
+    "tools/update_game.py",
+    "tools/world_sim.py"
+  ]
+}

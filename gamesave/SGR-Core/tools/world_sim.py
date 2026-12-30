@@ -87,7 +87,7 @@ def accounts(npc):
     return fields
 
 
-def job(thread,when,state,profiles,old,occupied):
+def job(thread,when,state,profiles,old,occupied,local_ids,completed,actors):
     """Resolve a funded, local assignment once, using only pre-existing participants."""
     payer=thread['payer']
     def local(n):
@@ -100,20 +100,29 @@ def job(thread,when,state,profiles,old,occupied):
         thread['status']='unfunded'
         return 'unfunded'
     candidates=[]
-    for key,npc in profiles.items():
-        if key==payer or (key,when) in occupied or not eligible(key):
+    for key in local_ids:
+        if (key==payer or (key,when) in occupied or not eligible(key)
+                or profiles[key].get('available') is False or old[key].get('available') is False):
             continue
         if not all(any(a<=when%1440<b and task==thread['activity'] for a,b,task in schedule(n))
-                   for n in [old[key],npc]):
+                   for n in [old[key],profiles[key]]):
             continue
         traits=(old[key].get('dossier') or {}).get('Psychology',{}).get('traits',[])
         trust=state['trust'].get(payer,{}).get(key,0)
-        candidates.append((-(thread['trait'] in traits),-trust,key))
+        # The employer's preference and the worker's willingness are directional.
+        confidence=actors.get(key,{}).get('reliability',{}).get(payer,0)
+        if confidence<=-2:
+            continue
+        aim=(old[key].get('dossier') or {}).get('History',{}).get('objective')
+        eager=aim in ('Pay off a debt','Earn recognition','Build a business')
+        candidates.append((-(thread['trait'] in traits),-trust,-confidence,
+                           -min(3,completed.get(key,0)),-int(eager),key))
     if not candidates:
         thread['status']='unfilled'
         return 'unfilled'
-    worker=min(candidates)[2]
+    worker=min(candidates)[-1]
     occupied.add((worker,when))
+    completed[worker]=completed.get(worker,0)+1
     for cid,amount in ((payer,-pay),(worker,pay)):
         for wallet in accounts(profiles[cid]):
             wallet['credits']+=amount
@@ -137,7 +146,7 @@ def observation(t,loc):
     return t['outcome'] if kind=='job' else t['stages'][i-1]
 
 
-def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,action='start'):
+def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,action='start',excluded=(),actors=None):
     """Mutates only the proposal's private NPC copy for actual settled jobs."""
     now=minute(records['clock_state'])
     start=minute(before) if before else now
@@ -163,6 +172,9 @@ def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,act
         state['events'].append({'kind':'coverage_gap','from':state['cursor'],'to':start})
     profiles={n['id']:n for n in records['npcs'].get('records',[])}
     old={n['id']:n for n in (prior_npcs or {}).get('records',[])}
+    if state['cursor']<start:
+        for career in state.get('journeys',{}).values():
+            career.pop('since',None)
     pending=[]
     for key,t in threads.items():
         if t['status']!='active':
@@ -177,13 +189,23 @@ def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,act
             pending.append((due,key,stages[i],len(stages)))
         if expiration is not None and expiration<=now:
             pending.append((expiration,key,'expired',0))
-    occupied=set()
+    local_ids,completed={},{}
+    if any(threads[key]['kind']=='job' for _,key,_,_ in pending):
+        for who,npc in profiles.items():
+            place=npc.get('locationId',npc.get('location'))
+            if isinstance(place,str):
+                local_ids.setdefault(place,[]).append(who)
+        for t in threads.values():
+            if t['kind']=='job' and t['status']=='completed':
+                completed[t['worker']]=completed.get(t['worker'],0)+1
+    occupied={(who,due) for due,key,_,_ in pending if threads[key]['kind']=='job' for who in excluded}
     for due,key,result,total in sorted(pending):
         t=threads[key]
         if not total:
             t['status']='expired'
         elif t['kind']=='job':
-            result=job(t,due,state,profiles,old,occupied)
+            result=job(t,due,state,profiles,old,occupied,
+                       local_ids.get(t['location'],[]),completed,actors or {})
         else:
             t['step']+=1
             if t['step']==total and t['kind']!='rumor':
@@ -216,6 +238,8 @@ def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,act
                 if state['activities'].get(cid)!=task:
                     state['events'].append(dict(kind='scheduled_intention',npc=cid,minute=now,
                                                 activity=task,action=action))
+    from journeys import advance as careers
+    careers(records,state,old,start,now,action,set(excluded))
     state.update(cursor=now,activities=current)
     return state
 

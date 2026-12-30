@@ -218,6 +218,8 @@ class FolderCampaign {
         'objective': objective,
         'choices': choices
       };
+      context.remove('scene_cast');
+      context.remove('cast_turn');
       if (contactId == null) {
         context.remove('action_rules');
         context.remove('action_requirements');

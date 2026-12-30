@@ -1,0 +1,51 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/sheet_export.json",
+      "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+      "size": 230427
+    },
+    {
+      "path": "inputs/001/sheet_export.stamp.json",
+      "sha256": "dd10e9c67f816c627fc1248afc4fb03938441b91997c652e89807f76f0abfe44",
+      "size": 592
+    }
+  ],
+  "output": {
+    "path": "output/gear_registry.json",
+    "sha256": "e09de627eb6fc89dbeba971bff0d0309899b5142bea6d7c40b9add4e5bdd51a0",
+    "size": 174897
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/gear_import.py",
+    "sha256": "824cd74efa6e30591ac892ffb17fa5faa54476d0b725ffaf89afc5af5dd67363",
+    "size": 31791
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B tools/gear_import.py with the pinned export, then repeat with --check. Keep conversion fixtures out of runtime equipment.",
+    "name": "gear-registry-1140",
+    "provenance": "source",
+    "roles": {
+      "data": "Verified gear data."
+    },
+    "settings": {
+      "paths": [
+        "test/fixtures/sheet_export.json",
+        "test/fixtures/sheet_export.stamp.json"
+      ],
+      "release": "1.14.0",
+      "source": "tools/gear_import.py",
+      "target": "assets/gear_registry.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Preserve the reviewed game entries and regenerate metadata.",
+        "role": "data",
+        "skill": "gear-registry-181@7121f6386ce55c41340f7043fb3543de61fabe710fd4f69203ffb0808f4437ea"
+      }
+    ]
+  }
+}

@@ -1,6 +1,10 @@
-# Star Gate Runner 1.13.0
+# Star Gate Runner 1.14.0
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
+
+## When a character enters
+
+Read [NPC journeys and scene entry](gamesave/SGR-Core/docs/simulation.md). Use `python3 -B SGR.py spotlight --host "player action" actor_id` locally with real NPC IDs. A name in conversation does not establish that someone is present. Let the engine settle off-screen work and [regional supply](gamesave/SGR-Core/docs/regions.md) at commit. Keep private notes and unrelated people out of the story.
 
 ## Intelligence
 
@@ -37,7 +41,7 @@ Resume includes a read-only decision brief. On /brief run `python3 -B SGR.py bri
 
 ## NPC decisions
 
-Read gamesave/SGR-Core/docs/actor-decisions.md. Privately review `python3 -B SGR.py actors --host` with an optional NPC ID before using someone's schedule or contacts. Keep internal actor IDs and all private plans off player screens. Only the campaign clock advances a recorded plan. Treat delivery and witnessed reactions as separate events.
+Read gamesave/SGR-Core/docs/actor-decisions.md. Privately review `python3 -B SGR.py actors --host` with the specific NPC ID before using someone's schedule or contacts. Keep internal actor IDs and all private plans off player screens. Only the campaign clock advances a recorded plan. Treat delivery and witnessed reactions as separate events.
 
 ## Play and transfer
 
@@ -53,7 +57,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.13.0-turn-006.zip
+python3 -B SGR.py pack SGR-1.14.0-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.

@@ -1,8 +1,14 @@
-# Star Gate Runner · 1.13.0
+# Star Gate Runner · 1.14.0
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.14.0
+
+- [NPC journeys and scene entry](docs/simulation.md) covers off-screen work, earned progression, shared history and a reproducible 500-person test. Use `SGR.py spotlight` when someone enters.
+- [Regional supply](docs/regions.md) connects local incidents, prices, relief and faction work. Try `python3 -B SGR.py region demo` in the full ZIP.
+- [Engine review](docs/engine-review.md) records which decisions the game can resolve and what remains with the writer on every update.
 
 ## New in 1.13.0
 
