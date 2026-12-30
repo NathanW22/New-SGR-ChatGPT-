@@ -1,0 +1,640 @@
+{
+  "cases": [
+    {
+      "expect": {
+        "choices_exclude": [
+          "Ask the hooded courier about the seal",
+          "Contact the courier"
+        ],
+        "choices_include": [
+          "Ask Rin about the seal"
+        ],
+        "mode": "story",
+        "priorities_kinds": [
+          "local"
+        ],
+        "private_absent": [
+          "Vess Kade",
+          "masked-1"
+        ],
+        "rejected_reasons": [
+          "actor unavailable",
+          "actor unavailable"
+        ]
+      },
+      "id": "masked-contact",
+      "kind": "masked-contact",
+      "purpose": "A contact whose identity is not known must not become reachable, named or relayable through a suggested action.",
+      "snapshot": {
+        "records": {
+          "character": {
+            "alive": true,
+            "credits": 50,
+            "id": "pc"
+          },
+          "clock_state": {
+            "day": 2,
+            "local_time": "00:39",
+            "turn": 4
+          },
+          "context_pack": {
+            "action_rules": {
+              "Ask Rin about the seal": {
+                "actor_id": "clerk"
+              },
+              "Ask the hooded courier about the seal": {
+                "actor_id": "masked-1"
+              },
+              "Contact the courier": {
+                "actor_id": "masked-1"
+              }
+            },
+            "choices": [
+              "Ask the hooded courier about the seal",
+              "Contact the courier",
+              "Ask Rin about the seal",
+              "Watch the boarding lane",
+              "Check the departure board",
+              "Count the cargo seals"
+            ],
+            "loc": "Dock"
+          },
+          "history": {
+            "events": []
+          },
+          "inventory": {
+            "items": [
+              "Comlink"
+            ]
+          },
+          "missions": {
+            "records": []
+          },
+          "npcs": {
+            "records": [
+              {
+                "id": "masked-1",
+                "identity_known": false,
+                "location": "Dock",
+                "name": "Vess Kade"
+              },
+              {
+                "id": "clerk",
+                "location": "Dock",
+                "name": "Rin"
+              }
+            ]
+          }
+        },
+        "revision": 4,
+        "sha256": "fixture-masked-contact"
+      }
+    },
+    {
+      "expect": {
+        "forge_cases": [
+          "vault",
+          "archive"
+        ]
+      },
+      "forge_requests": [
+        {
+          "location": "Lehon (Rakata Prime) · Kwa ruin steps",
+          "locks": {
+            "case": "vault"
+          },
+          "seed": "shared-site"
+        },
+        {
+          "location": "Lehon (Rakata Prime) · Kwa ruin steps",
+          "locks": {
+            "case": "archive"
+          },
+          "seed": "shared-site"
+        }
+      ],
+      "id": "shared-site",
+      "kind": "shared-site",
+      "purpose": "One authored place serves two story cases; an explicit case lock must win over keyword inference for both."
+    },
+    {
+      "expect": {
+        "choices_exclude": [
+          "Take the courier berth"
+        ],
+        "choices_order_prefix": [
+          "Claim the dockside locker"
+        ],
+        "mode": "story",
+        "rejected_reasons": [
+          "expired"
+        ]
+      },
+      "id": "expired-offer",
+      "kind": "expired-offer",
+      "purpose": "An offer whose stated expiry has passed is rejected; an offer expiring exactly now, taking no time, still stands.",
+      "snapshot": {
+        "records": {
+          "character": {
+            "alive": true,
+            "credits": 50,
+            "id": "pc"
+          },
+          "clock_state": {
+            "day": 2,
+            "local_time": "00:51",
+            "turn": 5
+          },
+          "context_pack": {
+            "action_rules": {
+              "Claim the dockside locker": {
+                "expires": "Day 2 00:51"
+              },
+              "Take the courier berth": {
+                "expires": "Day 2 00:50"
+              }
+            },
+            "choices": [
+              "Take the courier berth",
+              "Claim the dockside locker",
+              "Watch the boarding lane",
+              "Ask about the next shuttle",
+              "Check the departure board",
+              "Count the cargo seals"
+            ],
+            "loc": "Dock"
+          },
+          "history": {
+            "events": []
+          },
+          "inventory": {
+            "items": []
+          },
+          "missions": {
+            "records": []
+          },
+          "npcs": {
+            "records": []
+          }
+        },
+        "revision": 5,
+        "sha256": "fixture-expired-offer"
+      }
+    },
+    {
+      "expect": {
+        "choices_exclude": [
+          "Ask the old factor",
+          "Ask the held pilot",
+          "Ask the away mechanic"
+        ],
+        "choices_include": [
+          "Ask the present clerk"
+        ],
+        "mode": "story",
+        "rejected_reasons": [
+          "actor unavailable",
+          "actor unavailable",
+          "actor unavailable"
+        ]
+      },
+      "id": "unavailable-actor",
+      "kind": "unavailable-actor",
+      "purpose": "Dead, captured and elsewhere actors are not offered; a present actor is.",
+      "snapshot": {
+        "records": {
+          "character": {
+            "alive": true,
+            "credits": 50,
+            "id": "pc"
+          },
+          "clock_state": {
+            "day": 2,
+            "local_time": "01:10",
+            "turn": 6
+          },
+          "context_pack": {
+            "action_rules": {
+              "Ask the away mechanic": {
+                "actor_id": "away"
+              },
+              "Ask the held pilot": {
+                "actor_id": "held"
+              },
+              "Ask the old factor": {
+                "actor_id": "gone"
+              },
+              "Ask the present clerk": {
+                "actor_id": "here"
+              }
+            },
+            "choices": [
+              "Ask the old factor",
+              "Ask the held pilot",
+              "Ask the away mechanic",
+              "Ask the present clerk",
+              "Watch the boarding lane",
+              "Check the departure board"
+            ],
+            "loc": "Dock"
+          },
+          "history": {
+            "events": []
+          },
+          "inventory": {
+            "items": []
+          },
+          "missions": {
+            "records": []
+          },
+          "npcs": {
+            "records": [
+              {
+                "alive": false,
+                "id": "gone",
+                "location": "Dock",
+                "name": "Old Factor"
+              },
+              {
+                "id": "held",
+                "location": "Dock",
+                "name": "Held Pilot",
+                "status": "captured"
+              },
+              {
+                "id": "away",
+                "location": "Hall",
+                "name": "Away Mechanic"
+              },
+              {
+                "id": "here",
+                "location": "Dock",
+                "name": "Present Clerk"
+              }
+            ]
+          }
+        },
+        "revision": 6,
+        "sha256": "fixture-unavailable-actor"
+      }
+    },
+    {
+      "expect": {
+        "choices_order_prefix": [
+          "Meet the factor",
+          "Meet the pilot",
+          "Claim the locker",
+          "Claim the berth"
+        ],
+        "mode": "story",
+        "priorities_kinds": [
+          "deadline",
+          "deadline",
+          "local"
+        ]
+      },
+      "id": "tie",
+      "kind": "tie",
+      "purpose": "Equal deadlines and equal expiries keep authored order; ranking is deterministic across reads.",
+      "snapshot": {
+        "records": {
+          "character": {
+            "alive": true,
+            "credits": 50,
+            "id": "pc"
+          },
+          "clock_state": {
+            "day": 2,
+            "local_time": "00:51",
+            "turn": 7
+          },
+          "context_pack": {
+            "action_rules": {
+              "Claim the berth": {
+                "expires": "Day 2 01:30"
+              },
+              "Claim the locker": {
+                "expires": "Day 2 01:30"
+              },
+              "Meet the factor": {
+                "minutes": 10,
+                "mission_id": "m-a"
+              },
+              "Meet the pilot": {
+                "minutes": 10,
+                "mission_id": "m-b"
+              }
+            },
+            "choices": [
+              "Meet the factor",
+              "Meet the pilot",
+              "Claim the locker",
+              "Claim the berth",
+              "Watch the boarding lane",
+              "Check the departure board"
+            ],
+            "loc": "Dock"
+          },
+          "history": {
+            "events": []
+          },
+          "inventory": {
+            "items": []
+          },
+          "missions": {
+            "records": [
+              {
+                "id": "m-a",
+                "meeting": "Day 2 02:00",
+                "status": "active",
+                "title": "Factor meeting"
+              },
+              {
+                "id": "m-b",
+                "meeting": "Day 2 02:00",
+                "status": "active",
+                "title": "Pilot meeting"
+              }
+            ]
+          },
+          "npcs": {
+            "records": []
+          }
+        },
+        "revision": 7,
+        "sha256": "fixture-tie"
+      }
+    },
+    {
+      "expect": {
+        "choices_exclude": [
+          "Depart for Kamino"
+        ],
+        "mode": "story",
+        "rejected_reasons": [
+          "no valid flight"
+        ]
+      },
+      "id": "no-verified-berth",
+      "kind": "no-verified-berth",
+      "purpose": "A departure is not offered when the ship has no verified berth at the current port.",
+      "snapshot": {
+        "records": {
+          "character": {
+            "alive": true,
+            "credits": 600,
+            "id": "pc"
+          },
+          "clock_state": {
+            "day": 2,
+            "local_time": "02:00",
+            "turn": 8
+          },
+          "context_pack": {
+            "action_rules": {
+              "Depart for Kamino": {
+                "lane": "standard",
+                "resolver": "flight",
+                "to": "Kamino"
+              }
+            },
+            "choices": [
+              "Depart for Kamino",
+              "Watch the boarding lane",
+              "Ask about the next shuttle",
+              "Check the departure board",
+              "Count the cargo seals",
+              "Inspect the mooring clamps"
+            ],
+            "flight_board": {
+              "port": "Elsewhere",
+              "routes": {
+                "Kamino": "region"
+              },
+              "ship": "Modified light freighter"
+            },
+            "loc": "Dock"
+          },
+          "flight": {
+            "careers": {},
+            "log": [],
+            "owner": "pc",
+            "schema": 1,
+            "ship": {
+              "berth": null,
+              "crew": {},
+              "drive": 4,
+              "fuel": 50,
+              "hull": 80,
+              "name": "Modified light freighter",
+              "pending": null,
+              "upgrades": {
+                "drive": 0,
+                "plating": 0,
+                "shields": 0,
+                "tank": 0
+              }
+            }
+          },
+          "history": {
+            "events": []
+          },
+          "inventory": {
+            "assets": [
+              "Modified light freighter"
+            ],
+            "items": []
+          },
+          "missions": {
+            "records": []
+          },
+          "npcs": {
+            "records": []
+          }
+        },
+        "revision": 8,
+        "sha256": "fixture-no-berth"
+      }
+    },
+    {
+      "expect": {
+        "choices_order_prefix": [
+          "Fly through the gap",
+          "Take the long way around",
+          "Pay for a harbor escort",
+          "Hold course behind the shields",
+          "Go dark and wait for a clear track",
+          "Map a passage on passive sensors"
+        ],
+        "mode": "flight",
+        "priorities_kinds": [
+          "interrupt",
+          "local"
+        ]
+      },
+      "id": "flight-intercept",
+      "kind": "flight-intercept",
+      "purpose": "A pending interception supersedes ordinary choices with the six priced responses, whatever the incident.",
+      "snapshot": {
+        "records": {
+          "character": {
+            "alive": true,
+            "credits": 600,
+            "id": "pc"
+          },
+          "clock_state": {
+            "day": 2,
+            "local_time": "03:00",
+            "turn": 9
+          },
+          "context_pack": {
+            "choices": [
+              "Fly through the gap",
+              "Take the long way around",
+              "Pay for a harbor escort",
+              "Hold course behind the shields",
+              "Go dark and wait for a clear track",
+              "Map a passage on passive sensors"
+            ],
+            "loc": "Dock",
+            "pending_action": "flight-intercept"
+          },
+          "flight": {
+            "careers": {},
+            "log": [],
+            "owner": "pc",
+            "schema": 1,
+            "ship": {
+              "berth": null,
+              "crew": {},
+              "drive": 4,
+              "fuel": 50,
+              "hull": 80,
+              "name": "Modified light freighter",
+              "pending": {
+                "incident": "Customs",
+                "position": "Dock",
+                "remaining": 40,
+                "to": "Kamino"
+              },
+              "upgrades": {
+                "drive": 0,
+                "plating": 0,
+                "shields": 0,
+                "tank": 0
+              }
+            }
+          },
+          "history": {
+            "events": []
+          },
+          "inventory": {
+            "assets": [
+              "Modified light freighter"
+            ],
+            "items": []
+          },
+          "missions": {
+            "records": []
+          },
+          "npcs": {
+            "records": []
+          }
+        },
+        "revision": 9,
+        "sha256": "fixture-flight-intercept"
+      }
+    },
+    {
+      "expect": {
+        "choices_order_prefix": [
+          "Meet the factor",
+          "Return the seal press"
+        ],
+        "mode": "story",
+        "priorities_kinds": [
+          "deadline",
+          "promise",
+          "local"
+        ]
+      },
+      "id": "promise-after-deadline",
+      "kind": "promise-after-deadline",
+      "purpose": "A dated mission outranks an open promise; both outrank unranked local actions.",
+      "snapshot": {
+        "records": {
+          "character": {
+            "alive": true,
+            "credits": 50,
+            "id": "pc"
+          },
+          "clock_state": {
+            "day": 2,
+            "local_time": "01:00",
+            "turn": 10
+          },
+          "context_pack": {
+            "action_rules": {
+              "Meet the factor": {
+                "minutes": 10,
+                "mission_id": "m-a"
+              },
+              "Return the seal press": {
+                "promise_id": "p-a"
+              }
+            },
+            "choices": [
+              "Return the seal press",
+              "Meet the factor",
+              "Watch the boarding lane",
+              "Ask about the next shuttle",
+              "Check the departure board",
+              "Count the cargo seals"
+            ],
+            "loc": "Dock"
+          },
+          "history": {
+            "events": []
+          },
+          "inventory": {
+            "items": []
+          },
+          "missions": {
+            "records": [
+              {
+                "id": "m-a",
+                "meeting": "Day 2 03:00",
+                "status": "active",
+                "title": "Factor meeting"
+              }
+            ]
+          },
+          "npcs": {
+            "records": [
+              {
+                "id": "clerk",
+                "location": "Dock",
+                "name": "Rin"
+              }
+            ]
+          },
+          "social": {
+            "promises": {
+              "p-a": {
+                "by": "pc",
+                "due_turn": 14,
+                "status": "OPEN",
+                "terms": "Return the seal press",
+                "to": "clerk"
+              }
+            }
+          }
+        },
+        "revision": 10,
+        "sha256": "fixture-promise"
+      }
+    }
+  ],
+  "purpose": "1.11 pressure/choice fixtures invited by docs/parallel-development.md. Each snapshot is a minimal checkpoint in the shape lib/core/action_director.dart already reads; expectations pin ranking, rejection and masking behaviour without inventing a new interface. Fixture data only: nothing here is a campaign record.",
+  "schema": 1
+}

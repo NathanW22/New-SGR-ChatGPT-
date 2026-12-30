@@ -61,7 +61,14 @@ BEATS = {
     'force_sensitivity':'A second pulse emerges beneath the hum of the room.',
     'engineering':'Your fingers find the fault before you reach for the scanner.',
     'charisma':'You hear the opening in a silence and know exactly when to speak.',
-    'combat_aptitude':'Your guard settles into place a fraction sooner.'
+    'combat_aptitude':'Your guard settles into place a fraction sooner.',
+    'strength':'The crate that used to need both hands comes up with one.',
+    'agility':'Your footing finds the narrow ledge without a glance down.',
+    'reflexes':'Your hand is already moving when the alarm finishes sounding.',
+    'intelligence':'The pattern in the manifest resolves before you finish reading it.',
+    'perception':'A changed note in the engine hum reaches you through the deck.',
+    'willpower':'The urge to answer at once passes, and the silence holds.',
+    'force_control':'The lifted tool steadies, then settles exactly where you meant it to.'
 }
 
 

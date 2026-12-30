@@ -27,7 +27,7 @@ The [imported tables](../docs/gear-import.md) are pinned to the reviewed revisio
 
 ## Planning changes
 
-Consult [the shared roadmap](../ROADMAP.md) and related open PRs before creating another generator. Reuse recorded inputs and extension points.
+Consult [the shared roadmap](../ROADMAP.md) and related open PRs before creating another generator. Reuse recorded inputs and extension points. For data tables — owning-table map, row shapes, ID rules, sibling rows and validator usage — see [authoring SGR data](../docs/data-authoring.md).
 
 ## Complete game builds
 

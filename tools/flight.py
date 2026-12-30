@@ -19,7 +19,14 @@ INCIDENTS = {
     'Patrol':'A patrol flashes a stop signal. Its transponder repeats your registration.',
     'Debris':'A line of loose cargo pods spins out of the dark, straight through your approach.',
     'Derelict':'A drifting courier blinks a docking request. Its airlock is open to vacuum.',
-    'Beacon':'A second beacon answers the first. Each insists the other route is mined.'}
+    'Beacon':'A second beacon answers the first. Each insists the other route is mined.',
+    'Customs':'A customs drone matches your course and repeats an inspection order in three languages.',
+    'Signal':'A distress call loops from empty space. Its timestamp is eleven years old.',
+    'Storm':'An ion storm front folds across the lane, bright as a welding arc.',
+    'Traffic':'A ore convoy crosses the lane under escort, running without transponders.',
+    'Tug':'A salvage tug claims tow rights over your hull and starts matching velocity.',
+    'Quarantine':'A quarantine beacon orders every ship in the lane to hold position for screening.',
+    'Echo':'Your own transponder answers from ahead, eleven seconds early.'}
 RESPONSES = {
     'evade':('Fly through the gap', 10,4,0,9),
     'detour':('Take the long way around', 90,6,0,0),
@@ -142,7 +149,7 @@ def incident(f,plan):
     if int.from_bytes(bits[:4],'big')%100 >= plan['risk']:
         return None
     roll = int.from_bytes(bits[4:8],'big')%100
-    return next(name for edge,name in zip((40,65,80,90,100),INCIDENTS) if roll<edge)
+    return next(name for edge,name in zip((24,40,50,58,66,72,77,82,87,92,96,100),INCIDENTS) if roll<edge)
 
 
 def responses(f):

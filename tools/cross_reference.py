@@ -5,7 +5,8 @@ seed NPCs/locations, faction catalog/doctrine/names, gate sites, civic
 polities, faction gear, the generated gear registry and gate loot
 pools, generic STOCK, faction kits, crate themes/skills/beats
 vocabularies, and the
-story bank (including environment() inference and actor bridges),
+story bank (including environment() inference, actor bridges and
+forge pool lockstep), flight incidents, pressure fixtures,
 gate variety pools, location lore depth, and narrator flavour cards. It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
@@ -546,6 +547,14 @@ def check(root):
         if stat not in stats:
             rep.error('beats.stat', stat,
                       f'BEATS key {stat!r} is not a progression stat')
+    # Every stat has an authored beat; the generic fallback in manage()
+    # is a safety net, not a substitute for a missing row.
+    if beats and set(beats) != set(stats):
+        rep.error('beats.coverage', 'BEATS',
+                  f'BEATS covers {sorted(beats)}, want every stat '
+                  f'{sorted(stats)}')
+    if len(set(beats.values())) != len(beats):
+        rep.error('beats.coverage', 'BEATS', 'BEATS repeats a beat text')
     checks_vocab = _py_literal(progression_src, 'CHECKS') or {}
     perks = _py_literal(progression_src, 'PERKS') or {}
     for domain in perks:
@@ -671,6 +680,165 @@ def check(root):
                       f'NONE catalog class and has no actorClass/'
                       f'actorFaction split')
 
+
+    # --- story forge pools ---------------------------------------------
+    # storyLocks values are drawn by index and then looked up in the
+    # motives/voices/costs maps (and the pace stage-clock map) with no
+    # fallback: a lock value without its map row ships a null motive,
+    # voice or stake, and a pace without minutes crashes forge().
+    # Approach is a schema width (six case actions, six checks), not a
+    # flavour pool, so it stays exactly six.
+    def _lock_pool(name):
+        m = re.search(rf"'{name}': \[([^\]]*)\]", forge_src)
+        return re.findall(r"'([a-z_]+)'", m.group(1)) if m else []
+
+    def _forge_map(name):
+        m = re.search(rf"const {name} = \{{(.*?)\n\}};", forge_src, re.S)
+        return re.findall(r"^  '([a-z_]+)':", m.group(1), re.M) \
+            if m else []
+
+    for pool, map_name in (('motive', 'motives'), ('voice', 'voices'),
+                           ('complication', 'costs')):
+        values, rows = _lock_pool(pool), _forge_map(map_name)
+        if len(values) < 8:
+            rep.error('story.pool', pool,
+                      f'storyLocks {pool} has {len(values)} values, '
+                      f'want at least 8')
+        if len(set(values)) != len(values):
+            rep.error('story.pool', pool,
+                      f'storyLocks {pool} repeats a value')
+        if sorted(values) != sorted(rows):
+            rep.error('story.pool', pool,
+                      f'storyLocks {pool} {sorted(values)} != {map_name} '
+                      f'rows {sorted(rows)} (lockstep required)')
+    pace_values = _lock_pool('pace')
+    clock_match = re.search(r"const \{(.*?)\}\[phase\]!;", forge_src, re.S)
+    clock_rows = re.findall(r"'([a-z_]+)': (\d+)", clock_match.group(1)) \
+        if clock_match else []
+    if len(pace_values) < 8 or sorted(pace_values) != \
+            sorted(k for k, _ in clock_rows):
+        rep.error('story.pool', 'pace',
+                  f'storyLocks pace {sorted(pace_values)} != stage-clock '
+                  f'rows {sorted(k for k, _ in clock_rows)}')
+    if any(int(minutes) <= 0 for _, minutes in clock_rows):
+        rep.error('story.pool', 'pace',
+                  'a pace stage clock is not positive')
+    if len(_lock_pool('approach')) != 6:
+        rep.error('story.pool', 'approach',
+                  'storyLocks approach must stay six: it indexes each '
+                  "case's six actions and the six resolution checks")
+
+    # --- flight incidents ------------------------------------------------
+    # incident() zips cumulative edges against INCIDENTS keys: an
+    # incident past the last edge is validated but never drawn, and an
+    # edge list that does not end at 100 strands some rolls.
+    flight_src = _read(root, 'tools/flight.py')
+    if not flight_src:
+        rep.skipped.append('flight incidents (tools/flight.py absent)')
+    else:
+        incidents = _py_literal(flight_src, 'INCIDENTS') or {}
+        responses = _py_literal(flight_src, 'RESPONSES') or {}
+        if len(incidents) < 12:
+            rep.error('flight.incidents', 'INCIDENTS',
+                      f'INCIDENTS has {len(incidents)} rows, want at '
+                      f'least 12')
+        if len(set(incidents.values())) != len(incidents) or \
+                any(len(text) < 30 for text in incidents.values()):
+            rep.error('flight.incidents', 'INCIDENTS',
+                      'incident prose must be distinct and substantive')
+        edge_match = re.search(r'zip\(\(([0-9,]+)\),INCIDENTS\)',
+                               flight_src)
+        edges = [int(e) for e in edge_match.group(1).split(',')] \
+            if edge_match else []
+        if len(edges) != len(incidents) or not edges or \
+                edges[-1] != 100 or \
+                any(b <= a for a, b in zip(edges, edges[1:])):
+            rep.error('flight.incidents', 'edges',
+                      f'incident draw edges {edges} do not cover '
+                      f'{len(incidents)} incidents up to 100')
+        for code, row in responses.items():
+            if len(row) != 5 or not all(
+                    isinstance(v, int) and v >= 0 for v in row[1:]):
+                rep.error('flight.responses', code,
+                          f'response {code} row {row!r} is malformed')
+
+    # --- pressure fixtures ---------------------------------------------
+    # test/fixtures/pressure_cases.json is the 1.11 fixture pack the
+    # parallel-development guide invites. Presence-aware: a tree
+    # without the pack skips; a present pack must cover the required
+    # kinds, keep masked identities out of public labels, and point
+    # its shared site at a place two story cases actually author.
+    fixture_src = _read(root, 'test/fixtures/pressure_cases.json')
+    if not fixture_src:
+        rep.skipped.append('pressure fixtures (absent)')
+    else:
+        try:
+            pack, dupes = _json_no_dupes(fixture_src)
+        except ValueError:
+            pack, dupes = {}, ['unparseable']
+        if dupes:
+            rep.error('fixture.schema', 'pressure_cases',
+                      f'fixture pack has duplicate keys {dupes}')
+        fixture_cases = pack.get('cases') or []
+        kinds = [c.get('kind') for c in fixture_cases
+                 if isinstance(c, dict)]
+        for kind in ('masked-contact', 'shared-site', 'expired-offer',
+                     'unavailable-actor', 'tie', 'no-verified-berth'):
+            if kind not in kinds:
+                rep.error('fixture.coverage', kind,
+                          f'pressure fixture pack has no {kind} case')
+        ids = [c.get('id') for c in fixture_cases if isinstance(c, dict)]
+        if len(set(ids)) != len(ids):
+            rep.error('fixture.schema', 'ids',
+                      'pressure fixture ids repeat')
+        for case in fixture_cases:
+            if not isinstance(case, dict):
+                continue
+            cid, expect = case.get('id'), case.get('expect') or {}
+            include = set(expect.get('choices_include') or [])
+            exclude = set(expect.get('choices_exclude') or [])
+            if include & exclude:
+                rep.error('fixture.schema', cid,
+                          f'{cid} both includes and excludes '
+                          f'{sorted(include & exclude)}')
+            snapshot = case.get('snapshot')
+            if snapshot is not None:
+                records = snapshot.get('records') or {}
+                scene = records.get('context_pack') or {}
+                labels = scene.get('choices') or []
+                for secret in expect.get('private_absent') or []:
+                    if any(secret in label for label in labels):
+                        rep.error('fixture.masked', cid,
+                                  f'{cid} public choice label leaks '
+                                  f'private identity {secret!r}')
+                if case.get('kind') == 'masked-contact':
+                    people = (records.get('npcs') or {}).get(
+                        'records') or []
+                    if not any(n.get('identity_known') is False
+                               for n in people):
+                        rep.error('fixture.masked', cid,
+                                  'masked-contact case has no actor '
+                                  'with identity_known false')
+                if case.get('kind') == 'expired-offer':
+                    rules = scene.get('action_rules') or {}
+                    if not any(isinstance(r, dict) and 'expires' in r
+                               for r in rules.values()):
+                        rep.error('fixture.schema', cid,
+                                  'expired-offer case has no expires '
+                                  'rule')
+            for request in case.get('forge_requests') or []:
+                place = request.get('location')
+                authors = [k for k, places in authored.items()
+                           if place in places]
+                if len(authors) < 2:
+                    rep.error('fixture.shared_site', cid,
+                              f'shared-site place {place!r} is authored '
+                              f'by {authors}, want at least two cases')
+                locked = (request.get('locks') or {}).get('case')
+                if locked not in authors:
+                    rep.error('fixture.shared_site', cid,
+                              f'shared-site lock {locked!r} does not '
+                              f'author {place!r}')
 
     # --- gate variety pools ----------------------------------------------
     # Laws/traits/forms are pure data pools consumed by Gate.generate and
