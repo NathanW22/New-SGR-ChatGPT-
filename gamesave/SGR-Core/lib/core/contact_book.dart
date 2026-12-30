@@ -198,11 +198,13 @@ JsonMap contactBook(JsonMap snapshot,
     final months = c['relationship_months'] ??
         (legacy?.$3 == 0 ? person['relationship_months'] : null);
     final scores = <String, int>{};
-    for (final label in metrics) {
+    for (final label in [...metrics, 'Rivalry']) {
+      if (!identified) break;
       final key = label.toLowerCase();
       final value =
           _map(c['metrics'])[key] ?? (legacy?.$3 == 0 ? person[key] : null);
-      if (value is int && value >= 0 && value <= 100) scores[label] = value;
+      if (value is int && value >= 0 && value <= 100)
+        scores[label] = displayedScore(r, id, key, value);
     }
     final facts = <JsonMap>[],
         leads = <JsonMap>[],
@@ -431,13 +433,17 @@ JsonMap contactBook(JsonMap snapshot,
         c.containsKey('channel') ? _str(c['channel']) : legacyChannel;
     final blocked = channel == null
         ? 'No known comm channel'
-        : !_visible(relay) || relay['available'] == false
-            ? 'Channel unavailable'
-            : !gear
-                ? 'No communicator in inventory'
-                : !canAct
-                    ? 'Resolve the pending scene first'
-                    : null;
+        : identified && statedLimits(r, id).contains('CONTACT')
+            ? 'Contact paused'
+            : !contactActive(person) ||
+                    !_visible(relay) ||
+                    relay['available'] == false
+                ? 'Channel unavailable'
+                : !gear
+                    ? 'No communicator in inventory'
+                    : !canAct
+                        ? 'Resolve the pending scene first'
+                        : null;
     positions[id] = cards.length;
     connections.add(_list(c['connections']));
     cards.add({

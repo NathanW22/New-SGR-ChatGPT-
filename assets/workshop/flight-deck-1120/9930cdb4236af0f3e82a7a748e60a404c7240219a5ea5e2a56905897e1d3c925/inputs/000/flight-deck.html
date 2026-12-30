@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<!-- SGR flight-deck-1120. tools/flight_deck.py compiles voyage outcomes through the campaign host.
+Uses ninth-berth-1120 for visual layout and field-trial-1120 for local decision structure. See stamp.json. -->
+<title>Last Light · SGR Flight Deck</title><style>/*STYLE*/
+#map{border-bottom:1px solid #345059;background:radial-gradient(circle at 69% 50%,#15415077,transparent 35%);width:100%;display:block}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;color:var(--ice);font:16px monospace}
+#stats small{display:block;margin-bottom:6px;color:var(--mist);font-size:11px}
+#crew{font-size:14px;color:var(--mist);margin-bottom:12px}#mode{padding:10px 12px;font-size:14px}
+#story{margin-top:16px}#actions button{padding:14px}#actions em{font-style:normal}
+#custom{margin-top:18px}#hero{padding:19px 0 0}h1{margin-bottom:6px}#actions b{text-transform:capitalize}
+</style></head><body><main>
+<header>SGR 1.12.0　 /　 Flight deck <button id="reset">Restart</button></header>
+<section id="hero"><small id="kicker"></small><h1>Last Light</h1></section>
+<svg id="map" viewBox="0 0 600 152" role="img" aria-label="Two proposed routes from Nar Shaddaa, one to Kamino and one to Kashyyyk">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path stroke="#4b7f961f" fill="none" d="M26 0H0V26"/></pattern></defs>
+<rect width="600" height="152" fill="url(#grid)"/>
+<g fill="none" stroke-width="2" stroke-dasharray="5 5"><path id="a" stroke="#f2bb6c" d="M92 73 Q243 5 420 31"/><path id="b" stroke="#86cfc7" d="M92 73 Q277 135 420 115"/></g>
+<g fill="#b1eae2"><circle cx="92" cy="73" r="11"/><circle cx="420" cy="115" r="13"/></g>
+<circle cx="420" cy="31" r="13" fill="#efbb7e"/><circle cx="92" cy="73" r="23" fill="none" stroke="#81e6e6" stroke-opacity=".6"/>
+<g font-family="system-ui" font-size="20" fill="#e0e9eb"><text x="14" y="126">Nar Shaddaa</text><text x="450" y="38">Kamino</text><text x="450" y="122">Kashyyyk</text></g>
+<path id="marker" fill="white" d="M-9 -7 L12 0 L-9 7 L-4 0Z"/></svg>
+<div id="stats"></div><div class="rail"><div id="crew"></div><button id="mode">Fly solo</button></div>
+<div aria-live="polite"><p id="story"></p><div id="log"></div></div>
+<div class="rail"><h2 id="heading"></h2><button id="back">Back</button></div>
+<div id="actions"></div>
+<details id="custom"><summary>07　Write your own action</summary><textarea id="draft" rows="3" aria-label="Custom action"></textarea>
+<button id="copy">Prepare narrator handoff</button><textarea id="handoff" readonly hidden aria-label="Narrator handoff"></textarea></details>
+<footer>Isolated flight exercise　·　No live save changes</footer></main>
+<script>
+const games=/*DATA*/;
+const el=k=>document.getElementById(k);
+let mode=0,leg=null,choice=null;
+function draw(){
+ const game=games[mode],v=choice?.after||leg?.after||game.start,s=v.ship;
+ const arrived=leg&&!s.incident;
+ el('kicker').textContent='Day '+v.day+'　'+v.time+'　/　'+v.location;
+ el('stats').replaceChildren();
+ for(const [label,value] of Object.entries({Hull:s.hull+'%',Fuel:s.fuel+'/'+s.capacity,Drive:'Cl. '+s.drive,Credits:v.credits})){
+  const col=document.createElement('div'),title=document.createElement('small');title.textContent=label;col.append(title,String(value));el('stats').append(col)
+ }
+ el('crew').textContent=s.crew.map(c=>c.name+' · '+c.role+' +'+c.skill).join('　 /　 ')||'Solo flight · No wages';
+ el('mode').hidden=!!leg; el('mode').textContent=mode?'Bring the crew':'Fly solo';
+ el('back').hidden=!leg;el('custom').hidden=!!arrived;el('custom').open=false;el('draft').value='';el('handoff').hidden=true;
+ const line=el(leg?.to==='Kamino'?'a':'b'),p=line.getPointAtLength(line.getTotalLength()*(arrived?1:leg?.5:0));
+ el('marker').setAttribute('transform','translate('+p.x+' '+p.y+')');
+ el('story').textContent=!leg?'The courier left you two delivery receipts. Both carry the same thumbprint. The one for Kamino is still wet. The one for Kashyyyk is dated tomorrow. A voice on the short band says, “Whatever you do, keep the case out of the light.”':s.incident?v.story:leg.to==='Kamino'?'Rain hammers the cockpit glass. The woman waiting on the platform has the same missing thumb as the courier. She holds out a dry receipt.':'The beacon leads you beneath the canopy. A boy steps out of the roots, carrying a second case. Its hinges are warm.';
+ el('log').textContent=leg?((choice?choice.label+' · ':'')+(game.start.credits-v.credits)+' cr paid · '+(100-s.fuel)+' fuel spent · '+(100-s.hull)+' hull lost'):'Class 4 freighter · '+game.paths[0].wages+' cr crew pay included in fares';
+ el('heading').textContent=!leg?'Choose a destination and lane':s.incident?s.incident+' · Choose a response':'Docked at '+leg.to;
+ el('actions').replaceChildren();
+ if(arrived)return;
+ (leg?leg.decisions:game.paths).forEach((o,i)=>{
+  const b=document.createElement('button');b.innerHTML='<span class="num"></span><span><b></b><em></em><small></small></span>';
+  b.querySelector('.num').textContent='0'+(i+1);
+  b.querySelector('b').textContent=leg?o.label:o.to+' · '+o.lane;
+  b.querySelector('em').textContent=(leg?'+':'')+Math.floor(o.minutes/60)+'h '+o.minutes%60+'m · '+o.fuel+' fuel · '+o.paid+' cr';
+  b.querySelector('small').textContent=leg?o.damage+' hull loss':o.risk+'% encounter risk';
+  b.onclick=()=>{if(leg)choice=o;else leg=o;draw();scrollTo(0,0)};el('actions').append(b)
+ })
+}
+el('copy').onclick=()=>{const box=el('handoff');box.hidden=false;box.value=['Last Light · local exercise',el('kicker').textContent,el('crew').textContent,el('story').textContent,el('log').textContent,el('draft').value].join('\n');box.select()};
+el('mode').onclick=()=>{mode=1-mode;draw()};
+el('back').onclick=()=>{if(choice)choice=null;else leg=null;draw()};
+el('reset').onclick=()=>{leg=choice=null;mode=0;draw()};
+draw();
+</script></body></html>

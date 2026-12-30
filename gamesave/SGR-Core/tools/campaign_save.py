@@ -178,7 +178,7 @@ def commit(root, proposal, *, preview=False):
             records['world_sim']=advance(records,old['records'].get('world_sim'),before,
                 updates=proposal.get('world_updates'),prior_npcs=old['records']['npcs'],action=action)
         from social import advance as social_step
-        records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]))
+        records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]),before=before)
         return finalize(root,old,records,action,fingerprint,preview)
     return locked(root,work)
 

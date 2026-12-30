@@ -23,11 +23,11 @@ python3 -B skills/gear_variant.py skills/brief.json --out /tmp/sgr-gear-review
 
 Inspect the resulting output/item.json, stamp.json, inputs and annotated source. Check balance before adopting any proposal. The draft never changes a live inventory, registry or loot pool. Its placements are proposals. Adding an item to a pool changes the odds for the other items.
 
-The [imported tables](../docs/gear-import.md) are pinned to the reviewed revision. The original spreadsheet compiler was absent from PR #1. This example starts from its exported tables. For a new table version, create new input revisions, update the pins deliberately and preserve the prior example. Re-run the example to record its new stamp before updating the link.
+The [imported tables](../docs/gear-import.md) are pinned to the reviewed revision. The spreadsheet compiler absent from PR #1 landed with the 2026-12-30 provenance refresh as `tools/gear_import.py`, with its pinned input at `test/fixtures/sheet_export.json` and stamp beside it; regeneration reproduced the registry and pools exactly, meta aside. This example still starts from the exported tables. For a new table version, create new input revisions, update the pins deliberately and preserve the prior example. Re-run the example to record its new stamp before updating the link.
 
 ## Planning changes
 
-Consult [the shared roadmap](../ROADMAP.md) and related open PRs before creating another generator. Reuse recorded inputs and extension points.
+Consult [the shared roadmap](../ROADMAP.md) and related open PRs before creating another generator. Reuse recorded inputs and extension points. For data tables — owning-table map, row shapes, ID rules, sibling rows and validator usage — see [authoring SGR data](../docs/data-authoring.md).
 
 ## Complete game builds
 

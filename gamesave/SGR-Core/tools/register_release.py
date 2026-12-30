@@ -21,31 +21,35 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
     if 'tools/appearance.py' in files:
         files = list(dict.fromkeys([*files,'tools/portrait_brief.py','tools/asset_bridge.py',
                                    'tools/asset_skills.py','tools/world_sim.py','tools/social.py']))
-    spec = dict(name=name+'-1110', kind=kind, tool='Dart 3.14.4 and Python 3',
+    if 'tools/campaign_save.py' in files or 'tools/social.py' in files:
+        files=list(dict.fromkeys([*files,'tools/social.py','tools/social_life.py','tools/world_sim.py']))
+    spec = dict(name=name+'-1120', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.11.0'))
+                settings=dict(paths=files, source=source, target=target, release='1.12.0'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
-# External tables arrived as generated data. Archive the actual imports and their
-# attribution without presenting an unprovided spreadsheet generator as recovered.
-for table in ('gear_registry', 'gate_loot_pools'):
-    record(vault, dict(name=table.replace('_','-')+'-181', kind='data', tool='SGR sheets import',
-           method='Preserve the published JSON from pull request 1. The sheet compiler was not supplied.',
-           roles={'data':'Canonical equipment or weighted encounter data.'}, uses=[],
-           provenance='imported', settings=dict(commit='e2658c77c1d99b3949d18d9d78795706e571c46b')),
-           pair(root/'assets'/(table+'.json')),pair(root/'docs/gear-import.md'))
+# Preserve the 1.8.1 imports. Record the compiler, input and six generated outputs separately.
+for table in ('gear_registry','gate_loot_pools','consumables','crafting','materials_loc_join','relic_traits'):
+    name=table.replace('_','-')
+    live=table in ('gear_registry','gate_loot_pools')
+    location='assets/' if live else 'test/fixtures/'
+    ancestors=[parent(name+'-181@','data','Preserve the reviewed game entries and regenerate metadata.')] if live else []
+    freeze(name,location+table+'.json','tools/gear_import.py',
+           ['test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json'],
+           'Run python3 -B tools/gear_import.py with the pinned export, then repeat with --check. Keep conversion fixtures out of runtime equipment.',
+           {'data':'Verified gear data.' if live else 'Provisional conversion fixture for review.'},ancestors,kind='data')
 
 for name, pin, page, files in [
-        ('gate-dispatch','e48d85','SGR-Gate-Dispatch.html',['web.dart','page.html']),
-        ('portrait-studio','9d3e32','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
-        ('story-forge','28da34','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
+        ('gate-dispatch','7ab168','SGR-Gate-Dispatch.html',['web.dart','page.html']),
+        ('portrait-studio','a183dc','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
+        ('story-forge','9d5232','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
     inputs = ['tools/preview/'+f for f in files] + core
     if name == 'portrait-studio':
         inputs.extend(['assets/concept/style.json','assets/concept/portrait-direction.png'])
     if name == 'story-forge':
         inputs.extend(['tools/story_forge.dart','assets/concept/night-freight.png'])
-    ancestor = parent(name+'-1100@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
+    ancestor = parent(name+'-1110@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
     freeze(name, page, 'tools/preview/build.py', inputs,
            'Run python3 tools/preview/build.py against the tracked source and referenced master art.',
            {'workflow':'Offline browser build.'},[ancestor])
@@ -59,12 +63,12 @@ web = freeze('npc-web','docs/SGR-NPC-Compiler.html','tools/preview/build_contact
              ['tools/preview/'+f for f in ['npc-original.html','web_contacts.dart','npc-web.js','factions.dart']]+core,
              'Run python3 tools/preview/build_contacts.py to include additive faction choices and the existing network generator.',
              {'mechanics':'Seed-compatible locked NPC generation.'},
-             [parent('npc-web-1100@','mechanics','Preserve age-scaled networks and contextual inventories.')])
+             [parent('npc-web-1110@','mechanics','Preserve age-scaled networks and contextual inventories.')])
 screen = freeze('contact-screen','tools/preview/contacts.html','tools/contacts.dart',
                 ['lib/contacts.dart','tools/relay.dart',*core],
                 'Export through dart tools/contacts.dart using a verified campaign.',
                 {'layout':'Dossier and relay review.'},
-                [parent('contact-screen-1100@','layout','Keep the layered dossier and player-visible network.'),
+                [parent('contact-screen-1110@','layout','Keep the layered dossier and player-visible network.'),
                  dict(skill=web,role='mechanics',how='Use only discovered contacts and visible links.')])
 local = freeze('seamless-contacts','tools/preview/seamless_contacts.html','tools/seamless_contacts.py',
                ['tools/preview/contact-index.json','tools/preview/contact_index.dart','lib/core/contact_book.dart',
@@ -92,12 +96,12 @@ ninth_pin=freeze('ninth-berth','docs/SGR-Ninth-Berth.html','tools/ninth_berth.py
        {'layout':'Compact offline decision deck.','story':'Six rival berth claims and their consequences.','mechanics':'Faction ledger settlement and desk transactions.'},
        [dict(skill=trial,role='layout',how='Reuse six choices and the custom narrator handoff.'),
         dict(skill=faction_list,role='data',how='Resolve both signatories by NPC compiler ID.')])
-record(vault,dict(name='roster-191',kind='data',tool='Reviewed SGR location lore PR 7',
-       method='Archive the supplied JSON from the reviewed roster revision.',
-       roles={'data':'Expanded roster and stable character IDs.'},
-       uses=[parent('roster-190@','data','Retain the earlier roster lineage.')],
-       provenance='imported',settings=dict(commit='0e94d6bde91bd6ddbb0dfe1b5faa6b53b9bf90d9')),
-       pair(root/'assets/seed.json'),pair(root/'docs/integration-191.md'))
+roster_source, = (vault/'roster-191').glob('*/output/seed.json')
+freeze('roster','assets/seed.json','skills/roster_spelling.py',
+       [roster_source.relative_to(root).as_posix()],
+       'Run python3 -B skills/roster_spelling.py to reproduce PR 12 (788262fb) from the archived roster. Compare with --verify.',
+       {'data':'Reviewed species labels and stable NPC and location IDs.'},
+       [parent('roster-191@','data','Keep the prior roster and location lore.')],kind='data')
 freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
        ['tools/host.dart','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
         'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',

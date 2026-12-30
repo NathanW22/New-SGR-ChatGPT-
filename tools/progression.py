@@ -14,9 +14,15 @@ CHECKS = {'social':('charisma','willpower'), 'engineering':('engineering','intel
           'force':('force_control','force_sensitivity'),'duel':('combat_aptitude','reflexes')}
 PERKS = {'social':'Dominating Presence','engineering':'Technological Savant',
          'duel':'Apex Duelist','force':'Force Prodigy'}
+# Ten skills for the five unlock slots (levels 10-50). No saber/blaster
+# skill: effects() sums skills into the same totals duel() reads as the
+# equipped-weapon gate, so a weapon-effect skill would let a character
+# strike with a weapon they do not carry.
 SKILLS = {'Field calibration':('engineering',6),'Quiet authority':('social',6),
           'Measured focus':('force',6),'Counterstep':('duel',6),'Steady aim':('aim',6),
-          'Brace for impact':('armor',3)}
+          'Brace for impact':('armor',3),'Warm introduction':('social',6),
+          'Jury-rigged fix':('engineering',6),'Quiet center':('force',6),
+          'Closing distance':('duel',6)}
 GEAR = {
     'Personal lightsaber':('main','saber',6),'Lightsaber':('main','saber',6),
     'Concealed blaster':('off','blaster',3),'Blaster pistol':('main','blaster',4),
@@ -61,7 +67,14 @@ BEATS = {
     'force_sensitivity':'A second pulse emerges beneath the hum of the room.',
     'engineering':'Your fingers find the fault before you reach for the scanner.',
     'charisma':'You hear the opening in a silence and know exactly when to speak.',
-    'combat_aptitude':'Your guard settles into place a fraction sooner.'
+    'combat_aptitude':'Your guard settles into place a fraction sooner.',
+    'strength':'The crate that used to need both hands comes up with one.',
+    'agility':'Your footing finds the narrow ledge without a glance down.',
+    'reflexes':'Your hand is already moving when the alarm finishes sounding.',
+    'intelligence':'The pattern in the manifest resolves before you finish reading it.',
+    'perception':'A changed note in the engine hum reaches you through the deck.',
+    'willpower':'The urge to answer at once passes, and the silence holds.',
+    'force_control':'The lifted tool steadies, then settles exactly where you meant it to.'
 }
 
 

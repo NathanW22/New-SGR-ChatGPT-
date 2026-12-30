@@ -1,0 +1,45 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/seed.json",
+      "sha256": "1ef6ca389e4168eeec12b097a0f8859c105ceb949f0d16b722c1277c12a87daf",
+      "size": 88288
+    }
+  ],
+  "output": {
+    "path": "output/seed.json",
+    "sha256": "1680282b2238944cc776679bead127c315fd16d75dd53992cb1a3297a0f5ac0b",
+    "size": 88290
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/roster_spelling.py",
+    "sha256": "ac47deba60c5cf719ca9a8a008915747f8c6b892cb20abd7e4265d3c9d066268",
+    "size": 977
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B skills/roster_spelling.py to reproduce PR 12 (788262fb) from the archived roster. Compare with --verify.",
+    "name": "roster-1120",
+    "provenance": "source",
+    "roles": {
+      "data": "Reviewed species labels and stable NPC and location IDs."
+    },
+    "settings": {
+      "paths": [
+        "assets/workshop/roster-191/53dde96d6bbbd6d2b7a1208c9ce7bdfb50b8e7e0223bd9e762c0baf842f97c03/output/seed.json"
+      ],
+      "release": "1.12.0",
+      "source": "skills/roster_spelling.py",
+      "target": "assets/seed.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Keep the prior roster and location lore.",
+        "role": "data",
+        "skill": "roster-191@53dde96d6bbbd6d2b7a1208c9ce7bdfb50b8e7e0223bd9e762c0baf842f97c03"
+      }
+    ]
+  }
+}

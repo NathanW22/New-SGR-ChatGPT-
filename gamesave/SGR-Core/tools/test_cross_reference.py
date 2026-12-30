@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from cross_reference import WAIVERS, check
+from cross_reference import PLACE_KINDS, PLACE_LABELS, SPECIES_REVIEW, WAIVERS, check
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -22,6 +22,21 @@ class CrossReferenceTests(unittest.TestCase):
             'waiver list drifted; remove fixed waivers, review new ones')
         for reason in WAIVERS.values():
             self.assertTrue(reason.strip(), 'waiver without a reason')
+
+    def test_atlas_waivers_are_only_the_unresolved_calls(self):
+        # ARC trio species (deliberately unstated) + Corellia (LOC call
+        # still open). Outer Rim / Forgotten moon / Gate perimeter closed
+        # as reviewed PLACE_LABELS records, not waivers.
+        self.assertEqual(
+            set(WAIVERS),
+            {('seed.species', 'ARC-SV'), ('seed.species', 'ARC-ZV'),
+             ('seed.species', 'ARC-DV'), ('story.place', 'Corellia')})
+        for label, (kind, reason) in PLACE_LABELS.items():
+            self.assertIn(kind, PLACE_KINDS)
+            self.assertTrue(reason.strip())
+        for classification, reason in SPECIES_REVIEW.values():
+            self.assertTrue(classification.strip())
+            self.assertTrue(reason.strip())
 
 
 if __name__ == '__main__':

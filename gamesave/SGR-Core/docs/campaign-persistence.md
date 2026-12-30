@@ -1,4 +1,4 @@
-# Shared campaign folders · SGR 1.11.0
+# Shared campaign folders · SGR 1.12.0
 
 Use [faction contracts](factions.md) for public sponsorship, fees, influence and desk transactions.
 

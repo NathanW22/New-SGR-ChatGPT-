@@ -7,6 +7,7 @@ from pathlib import Path
 
 from campaign_save import load, require
 from world_sim import active, minute
+from social_life import EFFECTS, LIMITS, changes, due_plans, interact, limits, plan
 
 LIMIT = 32
 TERMINAL = ('KEPT', 'BROKEN', 'VOIDED', 'EXPIRED')
@@ -17,6 +18,8 @@ SHAPES = {
     'observe': 'code text witnesses', 'recall': 'actor memory',
     'report': 'sender recipient memory route', 'receipt': 'report status',
     'promise': 'by to terms due_turn', 'resolve': 'promise status reason',
+    'plan': 'actor goal because at activity',
+    'interaction': 'actor other because response shared',
     'agenda': 'actor goal because', 'motif': 'code enabled'
 }
 
@@ -103,7 +106,28 @@ def validate(state, turn):
     events, actors = state['events'], state['actors']
     for k,e in events.items():
         require(isinstance(e,dict) and type(e.get('turn')) is int and 0 <= e['turn'] <= turn
-                and e.get('kind') in {*SHAPES, 'prior', 'relay'}, 'Invalid social event')
+                and e.get('kind') in {*SHAPES, 'prior', 'relay', 'decision'}, 'Invalid social event')
+        if e['kind']=='interaction':
+            source = events.get(e.get('because'),{})
+            require(e.get('actor') in actors and e.get('other') in actors and e['actor']!=e['other']
+                    and source.get('kind') in ('observe','resolve')
+                    and {e['actor'],e['other']}<=set(source.get('witnesses',[]))
+                    and source['turn']==e['turn'] and source.get('action')==e.get('action')
+                    and e.get('response') in EFFECTS and e.get('effects')==EFFECTS[e['response']]
+                    and type(e.get('sequence')) is int and type(e.get('shared')) is bool
+                    and (not e['shared'] or source.get('shared') or source['kind']=='resolve')
+                    and ((e.get('scope') in LIMITS) if e['response'] in ('SET_LIMIT','LIFT_LIMIT')
+                         else 'scope' not in e),'Invalid interaction record')
+        if e['kind']=='plan':
+            require(e.get('actor') in actors and type(e.get('due')) is int and token(e.get('goal'))
+                    and short(e.get('activity')) and e['actor'] in events.get(e.get('because'),{}).get('witnesses',[])
+                    and ('recipient' not in e or e['recipient'] in actors),'Invalid plan record')
+        if e['kind']=='decision':
+            origin=events.get(e.get('plan'),{})
+            require(origin.get('kind')=='plan' and k=='plan:'+e['plan']
+                    and e.get('minute')==origin['due'] and e.get('actor')==origin['actor']
+                    and e.get('result') in ('adopted','queued','inactive','shift_changed','forgotten','superseded','unreachable'),
+                    'Invalid scheduled outcome')
     for who,a in actors.items():
         memory = a['memory']
         require(token(a['goal']) and len(memory) <= LIMIT and
@@ -127,7 +151,7 @@ def validate(state, turn):
                 'Invalid report')
 
 
-def advance(r, previous, action, updates):
+def advance(r, previous, action, updates, *, before=None):
     """Compute the private state on a detached copy. Deadline turns are inclusive."""
     require(isinstance(updates,list) and len(updates)<=64,'Use up to 64 social updates per turn')
     turn = r['clock_state']['turn']
@@ -168,26 +192,39 @@ def advance(r, previous, action, updates):
         if change:
             trust[giver] = min(5,max(-5,trust.get(giver,0)+change))
 
-    def expire(past_only):
+    def expire(past_only, at=None):
         for ref,p in sorted(state['promises'].items()):
             if p['status'] != 'OPEN':
                 continue
             delta = turn - p['due_turn']
             if 'due_minute' in p:
-                delta = max(delta, minute(r['clock_state'])-p['due_minute'])
+                delta = max(delta, (minute(r['clock_state']) if at is None else at)-p['due_minute'])
             if delta > 0 or (delta == 0 and not past_only):
                 settle('expiry:'+ref,ref,'EXPIRED','The agreed window closed without a recorded resolution.')
 
+    now = minute(r['clock_state']) if r['clock_state'].get('local_time') else None
+    start = minute(before) if before and before.get('local_time') else None
+    due_plans(state,people,start,now,action,turn,lambda at: expire(True,at))
     expire(True)
-    for u in updates:
+    for sequence,u in enumerate(updates):
         require(isinstance(u,dict) and isinstance(u.get('op'),str) and u.get('op') in SHAPES, 'Unknown social operation')
         op, key = u['op'],u.get('id')
         require(isinstance(key,str) and re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]{0,89}',key)
                 and key not in events, 'Missing, invalid or duplicate social ID')
         fields = set(SHAPES[op].split()) | {'op','id'}
-        optional = {'promise':'due_at', 'observe':'shared', 'receipt':'acknowledged'}.get(op)
+        optional = {'interaction':'scope','plan':'recipient','promise':'due_at', 'observe':'shared', 'receipt':'acknowledged'}.get(op)
         require(set(u)==fields or (optional and set(u)==fields|{optional}), 'Wrong fields for '+op)
-        if op=='observe':
+        if op=='interaction':
+            pair(u['actor'],u['other'])
+            require(isinstance(u['because'],str) and token(u['response']), 'Invalid response')
+            add(state,key,op,action,turn,**interact(state,people,pc,u,turn,action,sequence))
+        elif op=='plan':
+            who = u['actor']
+            recalled(who,u['because'])
+            if 'recipient' in u:
+                pair(who,u['recipient'])
+            add(state,key,op,action,turn,**plan(state,who,people[who],u,now,pc))
+        elif op=='observe':
             witnesses, code = u['witnesses'],u['code']
             require(token(code) and not code.startswith(('PROMISE_', 'PRIOR_', 'HEARD_'))
                     and len(code)<=58 and short(u['text']) and isinstance(witnesses,list) and witnesses
@@ -211,6 +248,7 @@ def advance(r, previous, action, updates):
         elif op=='report':
             sender, target = u['sender'],u['recipient']
             pair(sender,target)
+            require('CONTACT' not in limits(state,target,sender),'Contact boundary active')
             e = recalled(sender,u['memory'])
             require(short(u['route']), 'A report requires a route')
             add(state,key,op,action,turn,memory=u['memory'],sender=sender,recipient=target)
@@ -284,6 +322,12 @@ def perspective(state, who):
 
 def contact_rows(state, pc, who):
     """Return only shared, player-facing entries. Never expose private goals or IDs."""
+    for event in changes(state,who,pc,True):
+        label=event['response'].replace('_',' ').capitalize()
+        value=', '.join(f'{k} {v:+d}' for k,v in event['effects'].items())
+        yield ('history',label,value or event['scope'].replace('_',' ').title(),'Turn '+str(event['turn']))
+    for scope in limits(state,who,pc,True):
+        yield ('operations','Stated boundary',scope.replace('_',' ').title(),'Direct interaction')
     for ref,p in sorted(state.get('promises',{}).items()):
         if {pc,who}!={p['by'],p['to']}:
             continue

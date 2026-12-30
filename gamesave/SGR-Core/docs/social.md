@@ -64,7 +64,7 @@ A callback has to happen independently. Add a resolution only when earned, for e
 | agenda | Supply actor, goal and because. The supporting event must be in that actor’s own memory. A new goal replaces the active one. An absent goal is NO_AGENDA. |
 | motif | Use a MOT_ code and a Boolean enabled flag. Toggle only on an established change. A motif supplies a recurring detail to the host. It conveys no knowledge by itself. |
 
-Each actor holds 32 unique memory codes with event references in least-recently-used order. The event history retains original evidence, sender and action. Evicted entries cannot be forwarded without learning the information again. Open obligations persist independently. Keeping a commitment adds one to the recipient's assessment of the giver. Breaking it costs two, expiry costs one and voiding has no score effect. This directional measure ranges from −5 to +5. It helps the narrator decide whether to ask for proof. Existing Trust, Respect, Loyalty and Attraction scores are preserved.
+Each actor holds 32 unique memory codes with event references in least-recently-used order. The event history retains original evidence, sender and action. Evicted entries cannot be forwarded without learning the information again. Open obligations persist independently. Keeping a commitment adds one to the recipient's assessment of the giver. Breaking it costs two, expiry costs one and voiding has no score effect. This directional measure ranges from −5 to +5. It helps the narrator decide whether to ask for proof. The original scores remain the starting values. See [actor decisions](actor-decisions.md) for directional changes, witnessed reactions, stated boundaries and plans on the campaign clock.
 
 ## Scope and recovery
 
