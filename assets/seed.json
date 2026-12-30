@@ -257,7 +257,7 @@
       "role": "Captain of a mid-sized transport",
       "loc_id": "LOC007",
       "faction_id": "VAGA",
-      "dialogue_voice": "Short, direct sentences. Heavy use of spacer slang. Calm and professional with occasional dry sarcasm.",
+      "dialogue_voice": "Short, direct sentences salted with spacer slang. Calm on the comm even when the hull is not; dry sarcasm is his pressure valve.",
       "key_traits": "Transport captain, calm under fire. Spacer slang, dry wit, keeps his crew paid and alive in that order."
     },
     {
@@ -317,7 +317,7 @@
       "role": "Field team leader",
       "loc_id": "LOC001",
       "faction_id": "REDR",
-      "dialogue_voice": "Short, direct, and military in tone. Cold and professional.",
+      "dialogue_voice": "Clipped field orders, military cadence, no wasted words. Cold and professional; doubt, if it exists, never reaches his voice.",
       "key_traits": "Field team leader, cold and professional. Orders are orders; doubt is private."
     },
     {
@@ -327,7 +327,7 @@
       "role": "Field operative",
       "loc_id": "LOC007",
       "faction_id": "REDR",
-      "dialogue_voice": "Quiet and precise. Speaks only when necessary. Very reserved.",
+      "dialogue_voice": "Quiet and precise; speaks only when it changes the outcome. Very reserved, and the reserve is the weapon.",
       "key_traits": "Field operative, quiet and precise. Speaks only when it changes the outcome."
     },
     {
@@ -337,7 +337,7 @@
       "role": "Enforcer",
       "loc_id": "LOC009",
       "faction_id": "REDR",
-      "dialogue_voice": "Rough and threatening. Switches between friendly and violent. Unstable and dangerous.",
+      "dialogue_voice": "Rough and threatening, swinging between matey warmth and sudden violence. Unstable, dangerous, and aware of the effect.",
       "key_traits": "Enforcer, rough and unstable. Violence first, paperwork never."
     },
     {
@@ -347,7 +347,7 @@
       "role": "Data analyst",
       "loc_id": "LOC029",
       "faction_id": "REDR",
-      "dialogue_voice": "Precise and clinical. Heavy use of technical language. Extremely controlled.",
+      "dialogue_voice": "Precise and clinical, heavy on technical language. Extremely controlled; people are datasets with worse hygiene.",
       "key_traits": "Data analyst, clinical and controlled. People are datasets with worse hygiene."
     },
     {
@@ -567,7 +567,7 @@
       "role": "Corporate security director",
       "loc_id": "LOC029",
       "faction_id": "CORP",
-      "dialogue_voice": "Short, direct, and military in tone. Cold and professional.",
+      "dialogue_voice": "Boardroom-military: short directives, rank-and-file precision, zero small talk. Cold professionalism worn like a tailored uniform.",
       "key_traits": "Corporate security director. Military tone, cold professionalism, no small talk."
     },
     {
@@ -577,7 +577,7 @@
       "role": "Lead researcher",
       "loc_id": "LOC013",
       "faction_id": "CORP",
-      "dialogue_voice": "Precise and clinical. Heavy use of technical language. Extremely controlled.",
+      "dialogue_voice": "Laboratory precision: clinical terms, measured cadence, no sentiment. People are variables until proven otherwise.",
       "key_traits": "Lead researcher. Clinical precision; people are variables until proven otherwise."
     },
     {
@@ -587,7 +587,7 @@
       "role": "Corporate operative",
       "loc_id": "LOC016",
       "faction_id": "CORP",
-      "dialogue_voice": "Quiet and precise. Speaks only when necessary. Very reserved.",
+      "dialogue_voice": "Forgettable on purpose: quiet, precise, low-volume corporate diction. Answers the question asked and nothing beside it.",
       "key_traits": "Corporate operative. Quiet, precise, forgettable on purpose."
     },
     {
@@ -627,7 +627,7 @@
       "role": "Field enforcer",
       "loc_id": "LOC009",
       "faction_id": "AEGI",
-      "dialogue_voice": "Short, direct, and threatening. Cold and professional.",
+      "dialogue_voice": "Short, direct, and threatening. The Accord's fist: cold, professional, and finished talking before he starts.",
       "key_traits": "Field enforcer. Short, threatening, cold; the Accord’s fist."
     },
     {
@@ -657,7 +657,7 @@
       "role": "Field stabilizer",
       "loc_id": "LOC002",
       "faction_id": "RUNR",
-      "dialogue_voice": "Direct, fast-talking, and full of slang. Energetic and passionate.",
+      "dialogue_voice": "Direct, fast-talking, full of runner slang. Energetic and passionate; steadies a breach and a room in the same breath.",
       "key_traits": "Field stabilizer. Direct, fast, slang-heavy; steadies breaches and people alike."
     },
     {
@@ -667,7 +667,7 @@
       "role": "Gate researcher",
       "loc_id": "LOC017",
       "faction_id": "RUNR",
-      "dialogue_voice": "Fast, technical, and sometimes rambling. Heavy use of Precursor terminology. Obsessive and intense.",
+      "dialogue_voice": "Fast, technical, sometimes rambling. Heavy Precursor terminology; obsessive and intense, three tangents deep before the point lands.",
       "key_traits": "Gate researcher. Obsessive, rambling, brilliant; Precursor terminology is his first language."
     },
     {
@@ -677,7 +677,7 @@
       "role": "Guild mercenary",
       "loc_id": "LOC018",
       "faction_id": "RUNR",
-      "dialogue_voice": "Short, direct, and professional. Heavy use of military slang. Cold and professional.",
+      "dialogue_voice": "Short, direct, professional. Heavy military slang, cold delivery; violence as a solved equation.",
       "key_traits": "Guild mercenary. Military slang, cold professionalism, no wasted words."
     },
     {
@@ -917,7 +917,7 @@
       "role": "Scout Leader / Gate Runner",
       "loc_id": "LOC022",
       "faction_id": "RUNR",
-      "dialogue_voice": "Direct, fast-talking, and full of slang. Energetic and passionate.",
+      "dialogue_voice": "Scout-leader speed: direct, slang-heavy, first through and last out. Passionate about the route, impatient with the briefing.",
       "key_traits": "Scout leader. Direct, fast, slang-heavy; first through, last out."
     },
     {
@@ -927,7 +927,7 @@
       "role": "Archivist / Gate Runner",
       "loc_id": "LOC013",
       "faction_id": "RUNR",
-      "dialogue_voice": "Fast, technical, and sometimes rambling. Heavy use of Precursor terminology. Obsessive and intense.",
+      "dialogue_voice": "Archivist-obsessive: fast, technical, rambling in citations. Precursor terms are his first language and the record is his religion.",
       "key_traits": "Archivist. Obsessive, rambling, intense; the record matters more than comfort."
     },
     {
@@ -937,7 +937,7 @@
       "role": "Combat Specialist / Gate Runner",
       "loc_id": "LOC025",
       "faction_id": "RUNR",
-      "dialogue_voice": "Short, direct, and professional. Heavy use of military slang. Cold and professional.",
+      "dialogue_voice": "Combat-specialist economy: short, professional, cold, military slang worn smooth. No wasted words, no wasted shots.",
       "key_traits": "Combat specialist. Short, professional, cold; violence as a solved equation."
     },
     {
@@ -947,7 +947,7 @@
       "role": "Diplomat / Gate Runner",
       "loc_id": "LOC001",
       "faction_id": "RUNR",
-      "dialogue_voice": "Calm, measured, and professional. Controlled but capable of quiet passion.",
+      "dialogue_voice": "Diplomat-calm: measured, professional, controlled, with quiet passion underneath. Treaties as load-bearing structures.",
       "key_traits": "Diplomat. Calm, measured, quietly passionate; treaties as load-bearing structures."
     },
     {
@@ -957,7 +957,7 @@
       "role": "Veteran Smuggler Captain",
       "loc_id": "LOC023",
       "faction_id": "VAGA",
-      "dialogue_voice": "Short, direct sentences. Heavy use of spacer slang. Calm and professional with occasional dry sarcasm.",
+      "dialogue_voice": "Veteran smuggler patter: quick, slang-heavy, always half a joke ahead of trouble. Goes quiet and precise the moment a route turns real.",
       "key_traits": "Veteran smuggler captain. Dry sarcasm, spacer slang, calm in a chase."
     },
     {
@@ -977,7 +977,7 @@
       "role": "Information Broker & Scout",
       "loc_id": "LOC007",
       "faction_id": "VAGA",
-      "dialogue_voice": "Quiet and precise. Speaks only when necessary. Very reserved.",
+      "dialogue_voice": "Broker-soft and exact. Quiet, precise, reserved; every sentence priced, every pause deliberate.",
       "key_traits": "Information broker and scout. Quiet, precise, reserved; knows more than he sells."
     },
     {
@@ -1017,7 +1017,7 @@
       "role": "Elite Operative",
       "loc_id": "LOC025",
       "faction_id": "REDR",
-      "dialogue_voice": "Short, direct, and military in tone. Cold and professional.",
+      "dialogue_voice": "Front-line brevity. Short, direct, military in tone, with the flat calm of a man who has already priced the risk.",
       "key_traits": "Elite operative. Military tone, cold and professional; the front is home."
     },
     {
@@ -1027,7 +1027,7 @@
       "role": "Research Director",
       "loc_id": "LOC003",
       "faction_id": "REDR",
-      "dialogue_voice": "Precise and clinical. Heavy use of technical language. Extremely controlled.",
+      "dialogue_voice": "Clinical and controlled, research-director diction. Ethics are a variable she solves around, audibly.",
       "key_traits": "Research director. Clinical, controlled; ethics are a variable she solves around."
     },
     {
@@ -1037,7 +1037,7 @@
       "role": "Heavy Trooper / Enforcer",
       "loc_id": "LOC009",
       "faction_id": "REDR",
-      "dialogue_voice": "Short, direct, and threatening. Cold and professional.",
+      "dialogue_voice": "Heavy-trooper brevity: short, threatening, cold. A wall that shoots back, and sounds like it.",
       "key_traits": "Heavy trooper. Short, threatening, cold; a wall that shoots back."
     },
     {
@@ -1057,7 +1057,7 @@
       "role": "Master Navigator",
       "loc_id": "LOC013",
       "faction_id": "VAGA",
-      "dialogue_voice": "Calm, measured, and professional. Controlled but capable of quiet passion.",
+      "dialogue_voice": "Navigator-calm: measured, professional, quietly passionate about routes no one else sees. Controlled even when the chart is lying.",
       "key_traits": "Master navigator. Calm, measured, quietly passionate about routes no one else sees."
     },
     {
@@ -1247,7 +1247,7 @@
       "role": "Informal organization leadership",
       "loc_id": "LOC007",
       "faction_id": "RUNR",
-      "dialogue_voice": "Varies by member.",
+      "dialogue_voice": "Varies by member; the Guild leadership speaks in several registers, but the mission is the only constant.",
       "key_traits": "Guild leadership in aggregate. Varies by member; the mission is the only constant."
     },
     {
@@ -1257,7 +1257,7 @@
       "role": "Individual Gate Runners",
       "loc_id": "LOC024",
       "faction_id": "RUNR",
-      "dialogue_voice": "Varies by member.",
+      "dialogue_voice": "Varies by member; scattered runners share an obsession with the gates and little else, voice included.",
       "key_traits": "Scattered Gate Runners. Individual temperaments, shared obsession with the gates."
     },
     {
@@ -1267,7 +1267,7 @@
       "role": "Sith cultists and agents",
       "loc_id": "LOC003",
       "faction_id": "SITH",
-      "dialogue_voice": "Varies by member.",
+      "dialogue_voice": "Varies by member; cultists and agents in aggregate, devotion in many registers, obedience enforced in one.",
       "key_traits": "Cultists and agents in aggregate. Devotion varies; obedience is enforced."
     },
     {
@@ -1277,7 +1277,7 @@
       "role": "Black Sun enforcer",
       "loc_id": "LOC008",
       "faction_id": "BLAC",
-      "dialogue_voice": "Rough and threatening. Switches between friendly and violent. Unstable and dangerous.",
+      "dialogue_voice": "Friendly until he is not. Warm Black Sun charm over a violent edge; the switch, when it comes, is the point.",
       "key_traits": "Black Sun enforcer. Friendly until he is not; unstable and dangerous either way."
     },
     {
@@ -1959,6 +1959,156 @@
       "faction_id": "CRIM",
       "dialogue_voice": "Starts each offer with a true detail about the last buyer.",
       "key_traits": "Buys scrapped memory cores for blackmail. A former apprentice still has his signing die."
+    },
+    {
+      "npc_id": "SEPA001",
+      "name": "Orra Vant",
+      "species": "Duros",
+      "role": "Separatist logistics officer, Raxus parliament liaison",
+      "loc_id": "LOC030",
+      "faction_id": "SEPA",
+      "dialogue_voice": "Dry, procedural, faintly contemptuous of Republic paperwork. Counts everything twice and says so.",
+      "key_traits": "Keeps Dooku's alliance fed, fueled and plausibly deniable. Believes independence is a supply problem before it is a speech."
+    },
+    {
+      "npc_id": "SEPA002",
+      "name": "Kessig Rann",
+      "species": "Trandoshan",
+      "role": "Separatist foundry security chief, Geonosis",
+      "loc_id": "LOC016",
+      "faction_id": "SEPA",
+      "dialogue_voice": "Low, sibilant, economical. Names threats the way other people name prices.",
+      "key_traits": "Guards the droid foundries and hunts saboteurs for sport and salary, in that order on good days. Respects Grievous the way weather respects a mountain."
+    },
+    {
+      "npc_id": "SEPA003",
+      "name": "Miro Talvek",
+      "species": "Human",
+      "role": "Separatist envoy to the neutral ports",
+      "loc_id": "LOC030",
+      "faction_id": "SEPA",
+      "dialogue_voice": "Polished, reasonable, wounded on cue. Every sentence sounds like it was rehearsed in front of a mirror that agreed with him.",
+      "key_traits": "Sells the Confederacy as the reasonable alternative and believes most of it. Keeps a Republic pardon offer in a drawer he claims never to open."
+    },
+    {
+      "npc_id": "SEPA004",
+      "name": "Halla Jorun",
+      "species": "Sullustan",
+      "role": "Separatist courier quartermaster, Mustafar route",
+      "loc_id": "LOC003",
+      "faction_id": "SEPA",
+      "dialogue_voice": "Fast, cheerful, relentlessly logistical. Talks in departure windows and thermal margins.",
+      "key_traits": "Runs courier traffic through Mustafar's ash lanes and has never lost a sealed pouch. Losing people is a different ledger and she keeps it too."
+    },
+    {
+      "npc_id": "REPU002",
+      "name": "Senn Arvallo",
+      "species": "Human",
+      "role": "Republic relief coordinator, Alderaan posting",
+      "loc_id": "LOC021",
+      "faction_id": "REPU",
+      "dialogue_voice": "Warm, organized, unhurried. Names the dead and the displaced in full, never as figures.",
+      "key_traits": "Coordinates Republic relief through Alderaan's delegate networks. Alderaan's peace is her working tool and she guards it like one."
+    },
+    {
+      "npc_id": "REPU003",
+      "name": "Ilya Corvane",
+      "species": "Bothan",
+      "role": "Republic contract inspector, Kamino posting",
+      "loc_id": "LOC014",
+      "faction_id": "REPU",
+      "dialogue_voice": "Soft-spoken, exact, impossible to rush. Asks the same question three ways and writes down all three answers.",
+      "key_traits": "Audits clone contracts on Kamino for the Republic and trusts Kaminoan precision exactly as far as the invoice. Bothan networks hear about discrepancies before the Senate does."
+    },
+    {
+      "npc_id": "REPU004",
+      "name": "Nara Selwick",
+      "species": "Human",
+      "role": "Republic diplomatic attache, Naboo posting",
+      "loc_id": "LOC015",
+      "faction_id": "REPU",
+      "dialogue_voice": "Courteous, precise, quietly funny in private. Public sentences are built like Naboo stonework: no visible joins.",
+      "key_traits": "Works the Naboo court for the Republic and knows which ceremonies are negotiations in costume. Padme's homeworld politics are her native terrain."
+    },
+    {
+      "npc_id": "REPU005",
+      "name": "Sela Monn",
+      "species": "Mon Calamari",
+      "role": "Republic medical liaison, Outer Rim Fronts",
+      "loc_id": "LOC025",
+      "faction_id": "REPU",
+      "dialogue_voice": "Calm, clinical, kind under pressure. Triage voice: who can wait, who cannot, said plainly.",
+      "key_traits": "Runs Republic medical liaison at the front hospitals and negotiates bacta the way others negotiate ceasefires. Captain Rex's troopers ask for her by name."
+    },
+    {
+      "npc_id": "CIV005",
+      "name": "Tiu Lan",
+      "species": "Kaminoan",
+      "role": "Cloner, contract gestation oversight",
+      "loc_id": "LOC014",
+      "faction_id": "NONE",
+      "dialogue_voice": "Serene, precise, faintly puzzled by offworld urgency. Speaks of armies the way gardeners speak of seasons.",
+      "key_traits": "Oversees gestation contracts with Kaminoan discretion and Kaminoan prices. What the clones are for is, officially, not her department."
+    },
+    {
+      "npc_id": "MERG006",
+      "name": "Cassia Vell",
+      "species": "Human",
+      "role": "Bonded Merchant, Charter Court - Alderaan escrow factor",
+      "loc_id": "LOC021",
+      "faction_id": "MERG",
+      "dialogue_voice": "Measured, exact, dryly amused by delegate theatrics. Every promise comes with a clause and a smile.",
+      "key_traits": "Holds Guild escrow for Alderaan's treaty trade and crystal leases. The Charter Court trusts her because both sides have tried to buy her and failed in writing."
+    },
+    {
+      "npc_id": "CIV006",
+      "name": "Berrin Hale",
+      "species": "Human",
+      "role": "Crystal-cave guide and delegate aide",
+      "loc_id": "LOC021",
+      "faction_id": "NONE",
+      "dialogue_voice": "Soft, unhurried, reverent about the caves and irreverent about the delegates. Knows every chime by pitch.",
+      "key_traits": "Guides envoys through Alderaan's crystal galleries and hears more treaty truth underground than the hall ever records. Guards the peace like a weapon, quietly."
+    },
+    {
+      "npc_id": "HUNT006",
+      "name": "Rorvakk",
+      "species": "Wookiee",
+      "role": "Pack tracker, Shadowlands guide",
+      "loc_id": "LOC020",
+      "faction_id": "HUNT",
+      "dialogue_voice": "Shyriiwook, low and deliberate; the translator renders him shorter than he is. Honour debts are stated, never hinted.",
+      "key_traits": "Tracks for the Gate Hunters through Kashyyyk's canopy and Shadowlands approaches. Wookiee honour debts outlive the debtors, and Rorvakk keeps the ledger in memory."
+    },
+    {
+      "npc_id": "EXIL006",
+      "name": "Urrgha",
+      "species": "Gamorrean",
+      "role": "Refuge woodcutter and wall-keeper, Endor haven",
+      "loc_id": "LOC019",
+      "faction_id": "EXIL",
+      "dialogue_voice": "Short Gamorrean phrases through a battered translator; blunt, loyal, funnier than the translation admits.",
+      "key_traits": "Exiled from a Hutt guard roster for refusing an order he still will not describe. Keeps the Endor refuge walls standing and its people fed."
+    },
+    {
+      "npc_id": "JEDI009",
+      "name": "Renn Talos",
+      "species": "Kel Dor",
+      "role": "Jedi Knight, Ilum kyber guardian",
+      "loc_id": "LOC004",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Filtered, measured, patient. Speaks through the mask the way other Jedi speak through meditation: nothing wasted.",
+      "key_traits": "Guards Ilum's kyber throat and the younglings who come to listen to it. The Force pools in the ice here and Renn Talos keeps the paths honest."
+    },
+    {
+      "npc_id": "CIV007",
+      "name": "Thull Bren",
+      "species": "Ithorian",
+      "role": "Pilgrim caretaker, Ahch-To village",
+      "loc_id": "LOC011",
+      "faction_id": "NONE",
+      "dialogue_voice": "Two throats, one patience: stereo-soft, unhurried, amused by offworlders who mistake quiet for empty.",
+      "key_traits": "Tends the caretaker village lanes and the temple steps' lower shrines. Sweeps, listens, and pointedly does not look up when the tone sounds."
     }
   ],
   "locations": [
@@ -2056,31 +2206,31 @@
       "location_id": "LOC016",
       "name": "Geonosis",
       "type": "Planet",
-      "key_lore_notes": "Arid winds, insect swarms, Separatist droid factories. Foundries tick in swarms beneath hive spires and dry wind rasps across exposed teeth. Corporate operatives and Separatist commanders count droid output by the legion, while Geonosian workers read the rock better than any survey droid."
+      "key_lore_notes": "Arid winds, insect swarms, Separatist droid factories. Foundries tick in swarms beneath hive spires and dry wind rasps across exposed teeth. Corporate operatives and Separatist commanders count droid output by the legion, while Geonosian workers read the rock better than any survey droid. Foundry security counts droids, workers and visitors in the same ledger, and the hive spires hum at a pitch visitors feel in their teeth. A missed quota here is a political event on Raxus within the day."
     },
     {
       "location_id": "LOC017",
       "name": "Yavin 4",
       "type": "Moon",
-      "key_lore_notes": "Jungle vines, ancient temples, Force nexus. Wet vines tighten around landing pads and red stone knocks beneath boots in temple archives no living order built. Gate researchers and veteran mentors camp in the canopy shadow, where the Force pools in old Massassi stone and dreams arrive uninvited."
+      "key_lore_notes": "Jungle vines, ancient temples, Force nexus. Wet vines tighten around landing pads and red stone knocks beneath boots in temple archives no living order built. Gate researchers and veteran mentors camp in the canopy shadow, where the Force pools in old Massassi stone and dreams arrive uninvited. Temple archivists copy Massassi stone by hand because datapads dream here, and veteran mentors walk the canopy paths at dawn. The nexus does not answer questions; it repeats them in a deeper voice."
     },
     {
       "location_id": "LOC018",
       "name": "Hoth",
       "type": "Planet",
-      "key_lore_notes": "Blizzards, ice traps. Potential gate site. Lashes freeze together on perimeter trenches and cracks run ahead across blue ice. Route beacons blink through whiteouts for rescue crews and mercenaries alike; Hoth kills by patience, and anything warm here is either shelter, prey or a lie."
+      "key_lore_notes": "Blizzards, ice traps. Potential gate site. Lashes freeze together on perimeter trenches and cracks run ahead across blue ice. Route beacons blink through whiteouts for rescue crews and mercenaries alike; Hoth kills by patience, and anything warm here is either shelter, prey or a lie. Wayfarer beacon crews rotate through the trench stations and leave thermal scarves for whoever relieves them. Ice shelves groan under parked freighters, and rescue law here is simple: answer every beacon, log every debt."
     },
     {
       "location_id": "LOC019",
       "name": "Endor",
       "type": "Moon",
-      "key_lore_notes": "Forest canopy, Ewok ambushes. Bark bites into climbing hands while the canopy falls silent overhead. Ewok villages watch every trail from rope bridges, exile refuges hide under root and fern, and offworlders who mistake small for harmless rarely make the mistake twice."
+      "key_lore_notes": "Forest canopy, Ewok ambushes. Bark bites into climbing hands while the canopy falls silent overhead. Ewok villages watch every trail from rope bridges, exile refuges hide under root and fern, and offworlders who mistake small for harmless rarely make the mistake twice. Refuge smoke rises where Ewok drums say it may, and the exile wall-keepers trade labour for warning. Rain finds every roof seam, and the canopy keeps its own counsel about who passed below."
     },
     {
       "location_id": "LOC020",
       "name": "Kashyyyk",
       "type": "Planet",
-      "key_lore_notes": "Tree platforms, Wookiee territory. Warm sap coats ladder rungs between platform cities hung in wroshyr crowns, and the whole forest sways without wind. Wookiee honour debts outlive the debtors, route scouts chart lost approaches below the canopy, and the Shadowlands keep whatever falls."
+      "key_lore_notes": "Tree platforms, Wookiee territory. Warm sap coats ladder rungs between platform cities hung in wroshyr crowns, and the whole forest sways without wind. Wookiee honour debts outlive the debtors, route scouts chart lost approaches below the canopy, and the Shadowlands keep whatever falls. Pack trackers read broken canopy the way clerks read ledgers, and Wookiee guides set the price of every Shadowlands approach in honour, not credits. Sap, rain and old debts keep the platforms honest."
     },
     {
       "location_id": "LOC021",
@@ -2092,7 +2242,7 @@
       "location_id": "LOC022",
       "name": "Jakku",
       "type": "Planet",
-      "key_lore_notes": "Wreckage fields, scavenger events. Scorched insulation catches in the throat between capital-ship ribs half-buried in sand. Gate Hunters, scout leaders and exile mechanics strip hulls that still tick with old power, and every wreck on Jakku fights back a little before it gives up its salvage."
+      "key_lore_notes": "Wreckage fields, scavenger events. Scorched insulation catches in the throat between capital-ship ribs half-buried in sand. Gate Hunters, scout leaders and exile mechanics strip hulls that still tick with old power, and every wreck on Jakku fights back a little before it gives up its salvage. Scavenger exchanges price wreck provenance by hull stamp and old crew marks, and exile mechanics keep the Lost Fleet yard flying on salvage and spite. A fresh Gate scar on a hull raises every price on the row."
     },
     {
       "location_id": "LOC023",
@@ -2104,7 +2254,7 @@
       "location_id": "LOC024",
       "name": "Unknown Regions",
       "type": "Region",
-      "key_lore_notes": "Rift Breach events. Force Anomaly activity. Breath comes back a second early and distress calls skip the same word twice. Nocturne anchor teams and Precursor fragments drift beyond charted lanes where compasses argue; the Unknown Regions do not hide things, they simply decline to be known."
+      "key_lore_notes": "Rift Breach events. Force Anomaly activity. Breath comes back a second early and distress calls skip the same word twice. Nocturne anchor teams and Precursor fragments drift beyond charted lanes where compasses argue; the Unknown Regions do not hide things, they simply decline to be known. Anchor teams mark shoals no chart admits, and rescue beacons answer in the wrong order. What drifts here is logged twice: once for the Veil, once for whoever survives to ask."
     },
     {
       "location_id": "LOC025",
@@ -2140,7 +2290,7 @@
       "location_id": "LOC030",
       "name": "Raxus Prime",
       "type": "Planet",
-      "key_lore_notes": "Separatist political center. A roll call rattles from broken speakers over lava-lit foundry yards and parliament ruins. Count Dooku’s alliance argues independence in halls built by droid money, while assassins and envoys pass each other on the same ash-grey stairs."
+      "key_lore_notes": "Separatist political center. A roll call rattles from broken speakers over lava-lit foundry yards and parliament ruins. Count Dooku’s alliance argues independence in halls built by droid money, while assassins and envoys pass each other on the same ash-grey stairs. Scrap brokers price parliament stone by the kilo while Separatist clerks stamp travel writs in triplicate; a Gate rumour here moves foundry shifts, envoy schedules and assassination prices in the same hour."
     },
     {
       "location_id": "LOC031",

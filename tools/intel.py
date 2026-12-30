@@ -6,7 +6,22 @@ import re
 from campaign_save import require, digest
 
 BANK = json.loads((Path(__file__).resolve().parents[1]/'assets/intel_cases.json').read_bytes())
-PLACES = {'Corellia': ('Corellia','LOC034'), 'Kaelor': ('Kaelor','LOC009','LOC026','Aegis Accord Prison')}
+PLACES = {
+    'Corellia': ('Corellia','LOC034'),
+    'Kaelor': ('Kaelor','LOC009','LOC026','Aegis Accord Prison'),
+    'Coruscant': ('Coruscant', 'LOC001'),
+    'Nar Shaddaa': ('Nar Shaddaa', 'LOC007'),
+    'Mandalore': ('Mandalore', 'LOC006'),
+    'Naboo': ('Naboo', 'LOC015'),
+    'Kamino': ('Kamino', 'LOC014'),
+    'Alderaan': ('Alderaan', 'LOC021'),
+    'Kashyyyk': ('Kashyyyk', 'LOC020'),
+    'Nal Hutta': ('Nal Hutta', 'LOC010'),
+    'Raxus Prime': ('Raxus Prime', 'LOC030'),
+    'Geonosis': ('Geonosis', 'LOC016'),
+    'Jakku': ('Jakku', 'LOC022'),
+    'Etti IV': ('Etti IV', 'LOC029'),
+}
 OWNER = 'investigate'
 FIELD = 'investigations'
 TAG = 'case-1130'

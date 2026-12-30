@@ -9,7 +9,12 @@ story bank (including environment() inference, actor bridges and
 forge pool lockstep), flight incidents, pressure fixtures,
 gear-import provenance and the sheet conversion fixtures,
 gate variety pools, location lore depth, narrator flavour cards,
-the Aegis Accord crime/warrant/prison fixture, and the Batch A
+the Aegis Accord crime/warrant/prison fixture, the 1.13/1.14
+shipped tables (intel cases, regions, journeys, spotlight,
+commerce, routes, contact web, Corellia, faction ledger, story
+focus, capabilities, consequences, casebook, world sim,
+decision), crate-theme resolution, vocabulary/secrecy agreement,
+the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
 salvage corpus, unified policy), and the engine input fixtures. It
 parses Dart/Python/JSON data files as text (no imports of game code)
@@ -115,6 +120,85 @@ CASE_FIELDS = ['title', 'locations', 'details', 'beat', 'object', 'actor',
                'line', 'goal', 'tests', 'truths', 'faction', 'stages',
                'fallback', 'reward', 'actions']
 PLACEHOLDERS = ['<redacted>', 'TBD', 'TODO', 'FIXME', 'Lorem ipsum']
+
+# --- Batch 1 (truth + guardrails) reviewed records -------------------
+# Like PLACE_LABELS / SPECIES_REVIEW, these are checked records, not
+# waivers: each entry must stay in use and accurate, a stale entry is
+# an error, and anything outside the record fails. WAIVERS stays {}.
+
+# Crate THEMES (tools/progression.py) grant name-keyed items that
+# resolve in no gear table today: not the registry, GEAR, SIGNATURES
+# or the faction CATALOG (15/15 disjoint at 1.14.0). Whether crates
+# should grant registered gear is a game-side decision (Batch 3);
+# until then the exact unresolved set is recorded here so a NEW
+# unresolved theme name fails, and a name that starts resolving
+# makes its record stale instead of silently passing.
+CRATE_THEME_KNOWN_UNRESOLVED = {
+    'Resonance crystal', 'Deflection bracer', 'Temple weave',
+    'Watcher visor', 'Focus band',
+    'Flight computer', 'Pressure vest', 'Vector visor',
+    'Signal ring', 'Thruster boots',
+    'Field scanner', 'Padded greaves', 'Rangefinder',
+    'Courier cloak', 'Grip ring',
+}
+
+# Intel officers (assets/intel_cases.json): three warrant stages are
+# deliberately not a fixed seed NPC. The hunter is assigned per case
+# (tools/intel.py generate() draws AEGI013/AEGI014), so the bank
+# records the placeholder 'assigned hunter' for exactly these
+# stages. Inventing a fixed officer would be new canon; any other
+# placeholder, or this one at another stage, is an error, and a
+# stage that gains a real officer makes this record stale.
+INTEL_OFFICER_PLACEHOLDER = 'assigned hunter'
+INTEL_PLACEHOLDER_STAGES = {'cornered', 'taken', 'tracked'}
+
+# Vocabulary agreement (docs/vocabulary.md is the single source).
+# Two tier ladders coexist by design: Gate generation and gear cap
+# at S; inhabitants, loot pools, GATE_XP and world-sim gate threads
+# carry EX above S. EX is never a gear tier.
+TIER_LADDER_E_S = ['E', 'D', 'C', 'B', 'A', 'S']
+TIER_LADDER_E_EX = ['E', 'D', 'C', 'B', 'A', 'S', 'EX']
+# Seed NPC ID prefixes (28). A prefix is the faction code except
+# the recorded exceptions: SEN/CLONE serve REPU, CIV is unaffiliated
+# (NONE), and ARC-* identities keep their own factions.
+ID_PREFIX_FACTION = {
+    'AEGI': 'AEGI', 'ARC': None, 'ARCA': 'ARCA', 'BLAC': 'BLAC',
+    'CIV': 'NONE', 'CLONE': 'REPU', 'CORP': 'CORP', 'CRIM': 'CRIM',
+    'EXIL': 'EXIL', 'FORB': 'FORB', 'HUNT': 'HUNT', 'HUTT': 'HUTT',
+    'JEDI': 'JEDI', 'MAND': 'MAND', 'MERG': 'MERG', 'NIGH': 'NIGH',
+    'NOCT': 'NOCT', 'PREC': 'PREC', 'REDR': 'REDR', 'REPU': 'REPU',
+    'RUNR': 'RUNR', 'SEN': 'REPU', 'SEPA': 'SEPA', 'SHBR': 'SHBR',
+    'SHCO': 'SHCO',
+    'SITH': 'SITH', 'VAGA': 'VAGA', 'WAYF': 'WAYF',
+}
+# Location `type` is free text today; these are the 10 values in
+# use. A new value is a vocabulary change: record it here and in
+# docs/vocabulary.md in the same PR.
+LOCATION_TYPES = {
+    'Planet', 'Moon', 'Region', 'Station', 'Facility', 'Site',
+    'Gate Site', 'Site (unlisted)', 'City (Tatooine)',
+    'Site (Nar Shaddaa, under LOC007)',
+}
+# Hidden sites: narrator-only, never public routing (LOC032 Low
+# Choir, LOC033 Ear's Temple, plus LOC027/LOC028). The secrecy
+# surface table in docs/vocabulary.md states where the names may
+# and may not print; the checks below enforce the machine-readable
+# half (hidden set, cards, prose lint, password containment).
+HIDDEN_SITES = {'LOC027', 'LOC028', 'LOC032', 'LOC033'}
+SECRECY_SURFACES = [
+    'assets/seed.json', 'lib/core/narrative_context.dart',
+    'lib/core/sandbox_context.dart', 'lib/core/story_bank.dart',
+    'tools/prose_lint.py', 'player-facing choices',
+    'narrator guidance', 'docs/vocabulary.md',
+]
+# Doc stamp convention: contributor docs carry a stamp naming the
+# main version they were last reviewed against. A count without a
+# stamp is a fossil waiting to happen (see docs/vocabulary.md).
+DOC_STAMP_RE = (r'Stamp: last reviewed against main '
+                r'\d+\.\d+\.\d+\+\d+ \([0-9a-f]{7,40}\), '
+                r'\d{4}-\d{2}-\d{2}')
+STAMPED_DOCS = ['docs/data-authoring.md', 'docs/vocabulary.md',
+                'test/fixtures/README.md']
 
 
 class Report:
@@ -2365,6 +2449,882 @@ def check(root):
             rep.error('polish.qol_display', 'rows', 'QoL display spec thin')
         if re.search(r'Aegis Concord', polish_src):
             rep.error('polish.canon', 'aegis', 'fixture uses the old Aegis name')
+
+    # --- 1.13/1.14 shipped tables (Batch 1 guardrails) ------------------
+    # One section per shipped table that previously joined by
+    # convention only. Presence-aware like the rest: an absent table
+    # skips, a half-present pair errors. No pool sizes change here;
+    # these checks only make existing joins fail loudly.
+    seed_by_id = {n['npc_id']: n for n in npcs}
+
+    # Intel cases (assets/intel_cases.json + tools/intel.py).
+    intel_src = _read(root, 'tools/intel.py')
+    intel_bank_src = _read(root, 'assets/intel_cases.json')
+    intel_bank = {}
+    if not intel_bank_src and not intel_src:
+        rep.skipped.append('intel cases (absent)')
+    elif not intel_bank_src or not intel_src:
+        rep.error('intel.pair', 'intel',
+                  'intel_cases.json and tools/intel.py must ship '
+                  'together; only one is present')
+    else:
+        intel_bank, intel_dupes = _json_no_dupes(intel_bank_src)
+        for key in intel_dupes:
+            rep.error('intel.duplicate_key', key,
+                      f'duplicate JSON key {key!r} in intel_cases.json')
+        places = _py_literal(intel_src, 'PLACES') or {}
+        routes_map = _py_literal(intel_src, 'ROUTES') or {}
+        result_map = _py_literal(intel_src, 'RESULT') or {}
+        follow = _py_literal(intel_src, 'FOLLOW') or []
+        cases_map = intel_bank.get('cases', {})
+        officers = intel_bank.get('officers', {})
+        if intel_bank.get('recipe') != 'investigation-bank-1130':
+            rep.error('intel.recipe', 'recipe',
+                      f"intel recipe {intel_bank.get('recipe')!r} is "
+                      f'not investigation-bank-1130')
+        if _py_literal(intel_src, 'TAG') != 'case-1130':
+            rep.error('intel.recipe', 'TAG',
+                      'tools/intel.py TAG is not case-1130; bank and '
+                      'engine recipe stamps disagree')
+        case_fields = {'entry', 'hook', 'record', 'subject', 'title',
+                       'trace', 'witness', 'zone'}
+        titles = set()
+        for theme, row in sorted(cases_map.items()):
+            if set(row) != case_fields:
+                rep.error('intel.case_fields', theme,
+                          f'intel case {theme} fields {sorted(row)} '
+                          f'!= {sorted(case_fields)}')
+            for field, value in row.items():
+                if not isinstance(value, str) or not value.strip():
+                    rep.error('intel.case_fields', theme,
+                              f'intel case {theme} {field} is empty')
+            if row.get('zone') not in {'any'} | set(places):
+                rep.error('intel.zone', theme,
+                          f"intel case {theme} zone {row.get('zone')!r} "
+                          f'joins neither any nor PLACES {sorted(places)}')
+            if row.get('title') in titles:
+                rep.error('intel.title', theme,
+                          f"intel title {row.get('title')!r} repeats")
+            titles.add(row.get('title'))
+        for zone, aliases in sorted(places.items()):
+            for alias in aliases:
+                if re.fullmatch(r'LOC\d{3}', alias) and \
+                        alias not in loc_ids:
+                    rep.error('intel.places', zone,
+                              f'PLACES {zone} alias {alias} is not a '
+                              f'seed location')
+            if zone not in loc_names:
+                rep.error('intel.places', zone,
+                          f'PLACES zone {zone!r} is not a seed '
+                          f'location name')
+        # Warrant chain: referred -> ... -> closed, officers keyed by
+        # the same stages RESULT narrates.
+        stages_seen, stage = [], 'referred'
+        while stage in routes_map:
+            stages_seen.append(stage)
+            nxt, label, minutes = routes_map[stage]
+            if not label.strip() or not isinstance(minutes, int) \
+                    or minutes <= 0:
+                rep.error('intel.routes', stage,
+                          f'intel route {stage} label/minutes invalid')
+            stage = nxt
+        stages_seen.append(stage)
+        if stage != 'closed' or len(stages_seen) != len(routes_map) + 1:
+            rep.error('intel.routes', 'chain',
+                      f'intel warrant chain {stages_seen} does not '
+                      f'run referred..closed exactly once')
+        if set(officers) != set(result_map) or \
+                set(officers) != set(stages_seen):
+            rep.error('intel.officers', 'stages',
+                      f'officer stages {sorted(officers)} != warrant '
+                      f'stages {sorted(stages_seen)} / RESULT '
+                      f'{sorted(result_map)}')
+        placeholder_used = set()
+        for stage_name, officer in sorted(officers.items()):
+            if officer == INTEL_OFFICER_PLACEHOLDER:
+                placeholder_used.add(stage_name)
+                if stage_name not in INTEL_PLACEHOLDER_STAGES:
+                    rep.error('intel.officers', stage_name,
+                              f'{stage_name} officer is the assigned-'
+                              f'hunter placeholder outside the '
+                              f'recorded stages '
+                              f'{sorted(INTEL_PLACEHOLDER_STAGES)}')
+            elif officer not in seed_by_id:
+                rep.error('intel.officers', stage_name,
+                          f'{stage_name} officer {officer!r} is not a '
+                          f'seed NPC')
+            elif seed_by_id[officer]['faction_id'] != 'AEGI':
+                rep.error('intel.officers', stage_name,
+                          f'{stage_name} officer {officer} is not '
+                          f'Aegis Accord')
+        for stage_name in sorted(INTEL_PLACEHOLDER_STAGES
+                                 - placeholder_used):
+            rep.error('intel.officers', stage_name,
+                      f'INTEL_PLACEHOLDER_STAGES record {stage_name} '
+                      f'is stale: the stage has a named officer now')
+        for hunter in sorted(set(re.findall(r"AEGI\d+", intel_src))):
+            if hunter not in seed_by_id:
+                rep.error('intel.hunter', hunter,
+                          f'intel.py hunter {hunter} is not a seed NPC')
+        if len(follow) != len(set(follow)) or \
+                any(not str(f).strip() for f in follow):
+            rep.error('intel.follow', 'FOLLOW',
+                      'intel FOLLOW lines repeat or are empty')
+
+    # Regional supply (tools/regions.py). Lane goods must resolve to
+    # real gear or the price stamp marks items nobody can own.
+    regions_src = _read(root, 'tools/regions.py')
+    lanes = {}
+    if not regions_src:
+        rep.skipped.append('regions (absent)')
+    else:
+        lanes = _py_literal(regions_src, 'LANES') or {}
+        region_stages = _py_literal(regions_src, 'STAGES') or []
+        methods = _py_literal(regions_src, 'METHODS') or {}
+        quiet = _py_literal(regions_src, 'QUIET') or []
+        for lane, row in sorted(lanes.items()):
+            tool, goods, warning, resolved = row
+            if tool not in goods:
+                rep.error('regions.lane', lane,
+                          f'lane {lane} tool {tool!r} is not in its '
+                          f'goods {list(goods)}')
+            for good in goods:
+                if good not in resolvable:
+                    rep.error('regions.goods', good,
+                              f'lane {lane} good {good!r} resolves '
+                              f'in no gear table')
+            if not warning.strip() or not resolved.strip():
+                rep.error('regions.lane', lane,
+                          f'lane {lane} warning/resolved text empty')
+        elapsed = [s[0] for s in region_stages]
+        if elapsed != sorted(elapsed) or not elapsed or elapsed[0] != 0:
+            rep.error('regions.stages', 'STAGES',
+                      f'region stage elapsed {elapsed} must start at '
+                      f'0 and increase')
+        stage_names = [s[1] for s in region_stages]
+        if len(stage_names) != len(set(stage_names)):
+            rep.error('regions.stages', 'STAGES',
+                      'region stage names repeat')
+        for at, name, markup, fee, message in region_stages:
+            if markup < 0 or fee < 0 or not message.strip():
+                rep.error('regions.stages', name,
+                          f'region stage {name} markup/fee/message '
+                          f'invalid')
+        if region_stages and (region_stages[-1][1] != 'restored'
+                              or region_stages[-1][2] != 0
+                              or region_stages[-1][3] != 0):
+            rep.error('regions.stages', 'restored',
+                      'last region stage must be restored at 0 '
+                      'markup and 0 fee')
+        for method, (minutes, percent) in sorted(methods.items()):
+            if minutes <= 0 or percent <= 0:
+                rep.error('regions.methods', method,
+                          f'relief method {method} minutes/percent '
+                          f'invalid')
+        if len(quiet) != len(set(quiet)) or \
+                any(not str(q).strip() for q in quiet):
+            rep.error('regions.quiet', 'QUIET',
+                      'region QUIET lines repeat or are empty')
+
+    # NPC journeys (tools/journeys.py): keyword tracks join role
+    # text by substring, so keywords must stay lowercase, unique
+    # across tracks, and the empty-keyword fallback must stay last.
+    journeys_src = _read(root, 'tools/journeys.py')
+    projects = ()
+    if not journeys_src:
+        rep.skipped.append('journeys (absent)')
+    else:
+        projects = _py_literal(journeys_src, 'PROJECTS') or ()
+        seen_keywords, seen_titles = set(), set()
+        for index, (keywords, project, title) in enumerate(projects):
+            if not keywords and index != len(projects) - 1:
+                rep.error('journeys.projects', title,
+                          'empty-keyword journey fallback is not last; '
+                          'later tracks would be unreachable')
+            for keyword in keywords:
+                if keyword != keyword.lower() or not keyword.strip():
+                    rep.error('journeys.keywords', keyword,
+                              f'journey keyword {keyword!r} is not '
+                              f'lowercase role text')
+                if keyword in seen_keywords:
+                    rep.error('journeys.keywords', keyword,
+                              f'journey keyword {keyword!r} appears '
+                              f'in two tracks; first match wins '
+                              f'silently')
+                seen_keywords.add(keyword)
+            if title in seen_titles or not project.strip():
+                rep.error('journeys.projects', title,
+                          f'journey title {title!r} repeats or '
+                          f'project text empty')
+            seen_titles.add(title)
+        focus = re.findall(r"'([A-Z][^']+)':'([^']+)'", journeys_src)
+        if len(focus) != len({a for a, _ in focus}) or not focus:
+            rep.error('journeys.focus', 'aims',
+                      'journey focus aims repeat or are absent')
+
+    # Spotlight (tools/spotlight.py + lib/core/spotlight.dart): the
+    # host-only projection and the public selector cap the cast the
+    # same way; private notes never become player knowledge.
+    spotlight_py = _read(root, 'tools/spotlight.py')
+    spotlight_dart = _read(root, 'lib/core/spotlight.dart')
+    if not spotlight_py and not spotlight_dart:
+        rep.skipped.append('spotlight (absent)')
+    elif not spotlight_py or not spotlight_dart:
+        rep.error('spotlight.pair', 'spotlight',
+                  'spotlight.py and spotlight.dart must ship together')
+    else:
+        for token in ('hostOnly', "status='unavailable'",
+                      "status='unidentified'", '[:6]'):
+            if token not in spotlight_py:
+                rep.error('spotlight.vocab', token,
+                          f'spotlight.py lost {token!r}')
+        for token in ('scene_cast', 'take(6)', 'arrivals'):
+            if token not in spotlight_dart:
+                rep.error('spotlight.vocab', token,
+                          f'spotlight.dart lost {token!r}')
+
+    # Commerce network (lib/core/network.dart): every civic polity
+    # trades one good sourced from another polity. Keys must agree
+    # with sites/civic exactly or Market(n) crashes on commerce[n]!.
+    network_src = _read(root, 'lib/core/network.dart')
+    if not network_src:
+        rep.skipped.append('commerce network (absent)')
+    else:
+        commerce = {int(k): (goods, int(supplier)) for k, goods,
+                    supplier in re.findall(
+                        r"^  (\d+): \('([^']+)', (\d+)\),",
+                        network_src, re.M)}
+        commerce_keys = {f'LOC{n:03d}' for n in commerce}
+        if commerce_keys != civic_keys or commerce_keys != site_keys:
+            rep.error('commerce.keys', 'commerce',
+                      f'commerce keys {sorted(commerce_keys)} != '
+                      f'civic/site keys {sorted(civic_keys)}')
+        goods_seen = set()
+        for n, (goods, supplier) in sorted(commerce.items()):
+            if supplier not in commerce:
+                rep.error('commerce.supplier', f'LOC{n:03d}',
+                          f'LOC{n:03d} supplier {supplier} has no '
+                          f'commerce row')
+            if supplier == n:
+                rep.error('commerce.supplier', f'LOC{n:03d}',
+                          f'LOC{n:03d} supplies itself')
+            if goods in goods_seen or not goods.strip():
+                rep.error('commerce.goods', goods,
+                          f'commerce good {goods!r} repeats or empty')
+            goods_seen.add(goods)
+
+    # Routes (lib/core/routes.dart): duties/retired/baseline/
+    # castNames join seed NPCs and seed place names; unverified is
+    # a whereabouts label, never a spawn location.
+    routes_src = _read(root, 'lib/core/routes.dart')
+    if not routes_src:
+        rep.skipped.append('routes (absent)')
+    else:
+        def _dart_table(name):
+            m = re.search(rf'const {name} = <[^>]+>\{{(.*?)\n\}};',
+                          routes_src, re.S)
+            return m.group(1) if m else ''
+        duties_keys = re.findall(r"^  '([A-Z]+[0-9]+)':",
+                                 _dart_table('duties'), re.M)
+        retired_keys = re.findall(r"^  '([A-Z]+[0-9]+)':",
+                                  _dart_table('retired'), re.M)
+        baseline_keys = re.findall(r"^  '([A-Z]+[0-9]+)':",
+                                   _dart_table('baseline'), re.M)
+        cast = dict(re.findall(r'^  "([A-Z0-9]+)": "([^"]+)",?',
+                               _dart_table('castNames'), re.M))
+        for table, keys in (('duties', duties_keys),
+                            ('retired', retired_keys),
+                            ('baseline', baseline_keys),
+                            ('castNames', list(cast))):
+            for key in keys:
+                if key not in seed_by_id:
+                    rep.error('routes.join', key,
+                              f'routes {table} key {key} is not a '
+                              f'seed NPC')
+            if len(keys) != len(set(keys)):
+                rep.error('routes.join', table,
+                          f'routes {table} keys repeat')
+        if set(cast) != set(duties_keys) | set(retired_keys):
+            rep.error('routes.cast', 'castNames',
+                      'castNames must name exactly the duties + '
+                      'retired cast')
+        if set(duties_keys) & set(retired_keys):
+            rep.error('routes.cast', 'retired',
+                      'an NPC is both on duties and retired')
+        if not set(baseline_keys) <= set(duties_keys):
+            rep.error('routes.baseline', 'baseline',
+                      'baseline keys must be a subset of duties')
+        for key, display in sorted(cast.items()):
+            if key in seed_by_id and seed_by_id[key]['name'] != display:
+                rep.error('routes.cast', key,
+                          f'castNames {key} {display!r} != seed name '
+                          f"{seed_by_id[key]['name']!r}")
+        place_consts = dict(re.findall(
+            r"const (unknown|ship|capital) = '([^']+)'", routes_src))
+        place_consts.update(dict(re.findall(
+            r",\n    (ship|capital) = '([^']+)'", routes_src)))
+        allowed_places = loc_names | set(place_consts.values())
+        for key, quoted, const_name in re.findall(
+                r"'([A-Z]+[0-9]+)': \(\s*(?:'([^']+)'|(\w+))",
+                _dart_table('duties')):
+            place = quoted or place_consts.get(const_name, const_name)
+            if place not in allowed_places:
+                rep.error('routes.place', key,
+                          f'duties place {place!r} for {key} is not '
+                          f'a seed location or recorded constant')
+
+    # Contact web (lib/core/contact_web.dart): circle pools draw
+    # catalog classes; motifs select circles, origins explain them.
+    contact_web_src = _read(root, 'lib/core/contact_web.dart')
+    if not contact_web_src:
+        rep.skipped.append('contact web (absent)')
+    else:
+        catalog_classes = set()
+        for m in re.finditer(r'"classes": \[(.*?)\]', catalog_src,
+                             re.S):
+            catalog_classes.update(re.findall(r'"([^"]+)"', m.group(1)))
+
+        def _circle_table(name):
+            m = re.search(rf'static const {name} = '
+                          rf'(?:<String, List<String>>)?\{{(.*?)\n  \}};',
+                          contact_web_src, re.S)
+            return m.group(1) if m else ''
+        pools_body = _circle_table('pools')
+        circles = re.findall(r"^    '(\w+)':", pools_body, re.M)
+        motifs_body = _circle_table('motifs')
+        origins_body = _circle_table('origins')
+        motif_circles = re.findall(r"^    '(\w+)':", motifs_body, re.M)
+        origin_circles = re.findall(r"^    '(\w+)':", origins_body,
+                                    re.M)
+        if set(origin_circles) != set(circles):
+            rep.error('contact_web.circles', 'origins',
+                      f'origins {sorted(origin_circles)} != pools '
+                      f'{sorted(circles)}')
+        if set(motif_circles) != set(circles) - {'Home'}:
+            rep.error('contact_web.circles', 'motifs',
+                      'motifs must cover every pool circle except '
+                      'the always-added Home circle')
+        for role in sorted(set(re.findall(r"'([A-Z][A-Za-z ]+)'",
+                                          pools_body))
+                           - set(circles)):
+            if role not in catalog_classes:
+                rep.error('contact_web.role', role,
+                          f'contact pool role {role!r} is not a '
+                          f'catalog class')
+        for pattern in re.findall(r"'([a-z|]+)'", motifs_body):
+            try:
+                re.compile(pattern)
+            except re.error:
+                rep.error('contact_web.motif', pattern,
+                          f'contact motif {pattern!r} is not a '
+                          f'valid pattern')
+        if "'Known contacts'" not in contact_web_src:
+            rep.error('contact_web.key', 'key',
+                      "contact web key is not 'Known contacts'")
+
+    # Corellia (tools/corellia.py + lib/core/corellia.dart): the
+    # Dart board is generated from JOBS; witnesses are the LOC034
+    # residents, option factions are catalog factions.
+    corellia_py = _read(root, 'tools/corellia.py')
+    corellia_dart = _read(root, 'lib/core/corellia.dart')
+    if not corellia_py and not corellia_dart:
+        rep.skipped.append('corellia (absent)')
+    elif not corellia_py or not corellia_dart:
+        rep.error('corellia.pair', 'corellia',
+                  'corellia.py and corellia.dart must ship together')
+    else:
+        offices = _py_literal(corellia_py, 'OFFICES') or ()
+        kit = _py_literal(corellia_py, 'KIT') or {}
+        jobs = _py_literal(corellia_py, 'JOBS') or {}
+        for office in offices:
+            if office not in catalog:
+                rep.error('corellia.offices', office,
+                          f'Corellia office {office} is not a '
+                          f'catalog faction')
+        for name, (faction, slot, effect, bonus, price,
+                   minimum) in sorted(kit.items()):
+            if faction not in catalog or slot not in SLOTS \
+                    or effect not in EFFECTS \
+                    or not 1 <= bonus <= 15 or price <= 0 \
+                    or minimum not in STANDING_GATES:
+                rep.error('corellia.kit', name,
+                          f'Corellia kit {name} row outside '
+                          f'vocabulary')
+            if name in registry:
+                rep.error('corellia.kit', name,
+                          f'Corellia kit {name} collides with a '
+                          f'registry item')
+        residents = {n['name'] for n in npcs if n['loc_id'] == 'LOC034'}
+        dart_jobs = re.findall(r"^  '([a-z]+)': \(", corellia_dart,
+                               re.M)
+        if sorted(dart_jobs) != sorted(jobs):
+            rep.error('corellia.board', 'portJobs',
+                      f'Dart board jobs {sorted(dart_jobs)} != '
+                      f'JOBS {sorted(jobs)}; regenerate the board')
+        if 'generated by tools/corellia.py' not in corellia_dart:
+            rep.error('corellia.board', 'header',
+                      'corellia.dart lost its generated-by header')
+        for job_key, row in sorted(jobs.items()):
+            title, witness, hook, *options = row
+            if witness not in residents:
+                rep.error('corellia.witness', job_key,
+                          f'job {job_key} witness {witness!r} is '
+                          f'not a LOC034 resident')
+            if len(options) != 2:
+                rep.error('corellia.jobs', job_key,
+                          f'job {job_key} must carry 2 options')
+            for label, outcome, faction, credits, hours in options:
+                if faction not in catalog or credits <= 0 \
+                        or hours <= 0 or not label.strip() \
+                        or not outcome.strip():
+                    rep.error('corellia.jobs', job_key,
+                              f'job {job_key} option outside '
+                              f'vocabulary')
+
+    # Faction ledger (lib/core/faction_ledger.dart): balances join
+    # the catalog (never NONE), and the supply line it prints uses
+    # the region bulletin keys.
+    ledger_src = _read(root, 'lib/core/faction_ledger.dart')
+    if not ledger_src:
+        rep.skipped.append('faction ledger (absent)')
+    else:
+        for token in ("key != 'NONE'", 'catalog.containsKey',
+                      "ledger['schema'] == 1", 'local_supply'):
+            if token not in ledger_src:
+                rep.error('faction_ledger.vocab', token,
+                          f'faction_ledger.dart lost {token!r}')
+        for key in ('lane', 'stage', 'message', 'markup'):
+            if f"n['{key}']" not in ledger_src:
+                rep.error('faction_ledger.supply', key,
+                          f'faction ledger no longer prints supply '
+                          f'{key}')
+            if regions_src and f'{key}=' not in regions_src \
+                    and f"'{key}'" not in regions_src:
+                rep.error('faction_ledger.supply', key,
+                          f'regions bulletin no longer emits {key}')
+
+    # Story focus (lib/core/story_focus.dart): memories are
+    # player-visible only; hidden events never surface.
+    focus_src = _read(root, 'lib/core/story_focus.dart')
+    if not focus_src:
+        rep.skipped.append('story focus (absent)')
+    else:
+        for token in ("e['private'] != true", "e['hidden'] != true",
+                      "e['known'] != false", "'public', 'player'"):
+            if token not in focus_src:
+                rep.error('story_focus.visibility', token,
+                          f'story_focus.dart lost visibility guard '
+                          f'{token!r}')
+        skip_match = re.search(r'const _skip = \{(.*?)\};', focus_src,
+                               re.S)
+        skip_words = re.findall(r"'([a-z]+)'",
+                                skip_match.group(1)) \
+            if skip_match else []
+        if len(skip_words) != len(set(skip_words)) or not skip_words:
+            rep.error('story_focus.skip', '_skip',
+                      'story focus skip words repeat or are absent')
+
+    # Engine capabilities (tools/capabilities.py): vocabulary and
+    # review joins only. The source-hash seal is capabilities.py /
+    # test_capabilities.py territory and is resealed per release;
+    # this section must not duplicate it.
+    capabilities_src = _read(root, 'tools/capabilities.py')
+    if not capabilities_src:
+        rep.skipped.append('capabilities (absent)')
+    else:
+        decisions = _py_literal(capabilities_src, 'DECISIONS') or set()
+        hosts = _py_literal(capabilities_src, 'HOSTS') or set()
+        if decisions != {'reuse', 'extend', 'add', 'defer',
+                         'narrative'}:
+            rep.error('capabilities.decisions', 'DECISIONS',
+                      f'engine decisions {sorted(decisions)} drifted '
+                      f'from the recorded vocabulary')
+        if hosts != {'portable', 'linked', 'sandbox', 'offline',
+                     'development'}:
+            rep.error('capabilities.hosts', 'HOSTS',
+                      f'engine hosts {sorted(hosts)} drifted from '
+                      f'the recorded vocabulary')
+        update_src = _read(root, 'tools/update_game.py')
+        version_match = re.search(r'^VERSION = "(\d+\.\d+\.\d+)"',
+                                  update_src, re.M)
+        if version_match:
+            review_rel = f'docs/engine/{version_match.group(1)}.json'
+            review_src = _read(root, review_rel)
+            if not review_src:
+                rep.error('capabilities.review', review_rel,
+                          f'no engine review at {review_rel}')
+            else:
+                review = json.loads(review_src)
+                if review.get('version') != version_match.group(1):
+                    rep.error('capabilities.review', review_rel,
+                              'engine review version disagrees with '
+                              'update_game VERSION')
+                for system, area in sorted(
+                        review.get('systems', {}).items()):
+                    if area.get('decision') not in decisions:
+                        rep.error('capabilities.review', system,
+                                  f'{system} decision outside '
+                                  f'DECISIONS')
+                    if not set(area.get('hosts', [])) <= hosts:
+                        rep.error('capabilities.review', system,
+                                  f'{system} hosts outside HOSTS')
+                    for rel in area.get('owners', []) \
+                            + area.get('tests', []):
+                        if not (root / rel).exists():
+                            rep.error('capabilities.review', system,
+                                      f'{system} evidence {rel} '
+                                      f'does not exist')
+
+    # Consequences (tools/consequences.py): disposition metrics
+    # join the state-engine fixture vocabulary; the direct-subject
+    # row stays pinned to that fixture.
+    consequences_src = _read(root, 'tools/consequences.py')
+    if not consequences_src:
+        rep.skipped.append('consequences (absent)')
+    else:
+        # RULES values call dict(...), so ast.literal_eval cannot
+        # read them; walk the assignment node instead.
+        rules = {}
+        for node in ast.parse(consequences_src).body:
+            if isinstance(node, ast.Assign) and any(
+                    isinstance(t, ast.Name) and t.id == 'RULES'
+                    for t in node.targets):
+                for key_node, value_node in zip(node.value.keys,
+                                                node.value.values):
+                    effects_node, reliability_node = value_node.elts
+                    effects = {}
+                    if isinstance(effects_node, ast.Call):
+                        effects = {kw.arg: ast.literal_eval(kw.value)
+                                   for kw in effects_node.keywords}
+                    elif isinstance(effects_node, ast.Dict):
+                        effects = ast.literal_eval(effects_node)
+                    rules[ast.literal_eval(key_node)] = (
+                        effects, ast.literal_eval(reliability_node))
+        metrics = {'trust', 'respect', 'loyalty', 'rivalry',
+                   'attraction'}
+        state_src = _read(root, 'test/fixtures/state_engine.json')
+        fixture_deltas = {}
+        if state_src:
+            disposition = json.loads(state_src).get('disposition', {})
+            metrics = set(disposition.get('metrics', metrics))
+            fixture_deltas = {row.get('code'): row for row in
+                              disposition.get('event_deltas', [])}
+        for code, (effects, reliability) in sorted(rules.items()):
+            if not set(effects) <= metrics:
+                rep.error('consequences.metrics', code,
+                          f'{code} effects {sorted(effects)} outside '
+                          f'disposition metrics {sorted(metrics)}')
+            if not -5 <= reliability <= 5:
+                rep.error('consequences.reliability', code,
+                          f'{code} reliability {reliability} outside '
+                          f'-5..5')
+        pinned = fixture_deltas.get('PC_BETRAYED_ME')
+        if pinned and 'PC_BETRAYED_ME' in rules:
+            effects, reliability = rules['PC_BETRAYED_ME']
+            if effects != pinned.get('deltas') \
+                    or reliability != pinned.get('reliability'):
+                rep.error('consequences.pinned', 'PC_BETRAYED_ME',
+                          'PC_BETRAYED_ME drifted from the '
+                          'state-engine fixture row it is pinned to')
+        for name in ('DELAY', 'HOPS'):
+            value = _py_literal(consequences_src, name)
+            if not isinstance(value, int) or value <= 0:
+                rep.error('consequences.vocab', name,
+                          f'consequences {name} is not positive')
+
+    # Casebook (tools/casebook.py): the offline exercise opens a
+    # real intel theme at a place its zone allows, into the real
+    # template.
+    casebook_src = _read(root, 'tools/casebook.py')
+    if not casebook_src:
+        rep.skipped.append('casebook (absent)')
+    else:
+        theme_match = re.search(r"theme='([a-z]+)'", casebook_src)
+        if theme_match and intel_bank:
+            theme = theme_match.group(1)
+            if theme not in intel_bank.get('cases', {}):
+                rep.error('casebook.theme', theme,
+                          f'casebook exercise theme {theme!r} is not '
+                          f'an intel case')
+        template = _read(root, 'tools/preview/casebook.html')
+        if '/*PUBLIC_DATA*/' not in template:
+            rep.error('casebook.template', 'casebook.html',
+                      'casebook template lost its PUBLIC_DATA slot')
+
+    # World sim (tools/world_sim.py): thread kinds and gate ranks.
+    world_src = _read(root, 'tools/world_sim.py')
+    if not world_src:
+        rep.skipped.append('world sim (absent)')
+    else:
+        phases = _py_literal(world_src, 'PHASES') or ()
+        kinds = _py_literal(world_src, 'KINDS') or {}
+        if len(phases) != len(set(phases)) or not phases:
+            rep.error('world_sim.phases', 'PHASES',
+                      'world sim phases repeat or are absent')
+        expected_kinds = {
+            'gate': {'rank'},
+            'operation': {'faction', 'stages'},
+            'rumor': {'source', 'claim', 'route', 'ttl'},
+            'job': {'payer', 'pay', 'activity', 'trait', 'outcome'},
+        }
+        if {k: set(v) for k, v in kinds.items()} != expected_kinds:
+            rep.error('world_sim.kinds', 'KINDS',
+                      f'world sim thread kinds {kinds} drifted from '
+                      f'the recorded shapes')
+        rank_match = re.search(
+            r"entry\['rank'\] in \(([^)]*)\)", world_src)
+        world_ranks = re.findall(r"'([A-Z]+)'",
+                                 rank_match.group(1)) \
+            if rank_match else []
+        if world_ranks != TIER_LADDER_E_EX:
+            rep.error('world_sim.ranks', 'rank',
+                      f'world sim gate ranks {world_ranks} != '
+                      f'E-EX ladder')
+
+    # Decision (tools/decision.py): outcome vocabulary is recorded
+    # exactly, so widening it (e.g. narrator flags[]) is a
+    # deliberate contract change, never a silent edit.
+    decision_src = _read(root, 'tools/decision.py')
+    if not decision_src:
+        rep.skipped.append('decision (absent)')
+    else:
+        allowed_match = re.search(r'allowed = \{([^}]*)\}',
+                                  decision_src)
+        allowed = set(re.findall(r"'([a-z_]+)'",
+                                 allowed_match.group(1))) \
+            if allowed_match else set()
+        if allowed != {'investigation', 'scene',
+                       'progression_updates', 'world_updates',
+                       'social_updates', 'faction_exchange',
+                       'appearance_updates'}:
+            rep.error('decision.outcome', 'allowed',
+                      f'decision outcome fields {sorted(allowed)} '
+                      f'drifted from the recorded contract')
+        for resolver in ('region', 'investigate'):
+            if f"resolver']=='{resolver}'" not in decision_src \
+                    and f'resolver"]==\'{resolver}\'' not in decision_src:
+                rep.error('decision.resolver', resolver,
+                          f'decision.py no longer maps the '
+                          f'{resolver} resolver')
+        if "{'prose','objective','choices'}" not in decision_src:
+            rep.error('decision.narration', 'scene',
+                      'decision narration no longer requires '
+                      'prose/objective/choices')
+
+    # ARC roster duplicate (tools/arc_roster.json): import_seed.py
+    # appends these rows only when absent, so a stale blank here
+    # reintroduces blanks on re-import. Rows must equal seed.
+    arc_src = _read(root, 'tools/arc_roster.json')
+    if not arc_src:
+        rep.skipped.append('arc roster (absent)')
+    else:
+        arc_rows = json.loads(arc_src)
+        arc_ids = [row.get('npc_id') for row in arc_rows]
+        seed_arc = sorted(nid for nid in seed_by_id
+                          if nid.startswith('ARC-'))
+        if sorted(arc_ids) != seed_arc:
+            rep.error('arc_roster.rows', 'arc_roster',
+                      f'arc_roster ids {sorted(arc_ids)} != seed '
+                      f'ARC ids {seed_arc}')
+        for row in arc_rows:
+            seed_row = seed_by_id.get(row.get('npc_id'), {})
+            for field, value in row.items():
+                if not str(value).strip():
+                    rep.error('arc_roster.blank', row.get('npc_id'),
+                              f"arc_roster {row.get('npc_id')} "
+                              f'{field} is blank; re-import would '
+                              f'reintroduce the blank')
+                elif seed_row.get(field) != value:
+                    rep.error('arc_roster.drift', row.get('npc_id'),
+                              f"arc_roster {row.get('npc_id')} "
+                              f'{field} {value!r} != seed '
+                              f'{seed_row.get(field)!r}')
+
+    # Crate THEMES resolution: every theme name either resolves in
+    # a gear table or is in the recorded known-unresolved set.
+    themes_map = _py_literal(progression_src, 'THEMES') or {}
+    unresolved = {name for items in themes_map.values()
+                  for name, _slot, _effect in items
+                  if name not in resolvable}
+    for name in sorted(unresolved - CRATE_THEME_KNOWN_UNRESOLVED):
+        rep.error('themes.unresolved', name,
+                  f'crate theme item {name!r} resolves in no gear '
+                  f'table and is not in the recorded '
+                  f'known-unresolved set')
+    for name in sorted(CRATE_THEME_KNOWN_UNRESOLVED - unresolved):
+        rep.error('themes.unresolved', name,
+                  f'CRATE_THEME_KNOWN_UNRESOLVED record {name!r} is '
+                  f'stale: it resolves now or left THEMES; remove '
+                  f'the record')
+
+    # Vocabulary agreement (docs/vocabulary.md).
+    gate_src = _read(root, 'lib/core/gate.dart')
+    inhabitants_src = _read(root, 'lib/core/inhabitants.dart')
+    gate_ranks_match = re.search(r'const ranks = \[([^\]]*)\]',
+                                 gate_src)
+    gate_ranks = re.findall(r"'([A-Z]+)'", gate_ranks_match.group(1)) \
+        if gate_ranks_match else []
+    if gate_ranks != TIER_LADDER_E_S:
+        rep.error('vocab.tiers', 'gate.dart',
+                  f'gate ranks {gate_ranks} != E-S ladder')
+    power_match = re.search(r'const ranksOfPower = \[([^\]]*)\]',
+                            inhabitants_src)
+    power_ranks = re.findall(r"'([A-Z]+)'", power_match.group(1)) \
+        if power_match else []
+    if power_ranks != TIER_LADDER_E_EX:
+        rep.error('vocab.tiers', 'inhabitants.dart',
+                  f'inhabitant ranks {power_ranks} != E-EX ladder')
+    gate_xp = _py_literal(progression_src, 'GATE_XP') or {}
+    if list(gate_xp) != TIER_LADDER_E_EX:
+        rep.error('vocab.tiers', 'GATE_XP',
+                  f'GATE_XP ranks {list(gate_xp)} != E-EX ladder')
+    pool_meta_src = _read(root, 'assets/gate_loot_pools.json')
+    if pool_meta_src:
+        pool_ranks = json.loads(pool_meta_src).get('meta', {}) \
+            .get('ranks', [])
+        if pool_ranks != TIER_LADDER_E_EX:
+            rep.error('vocab.tiers', 'gate_loot_pools',
+                      f'loot pool ranks {pool_ranks} != E-EX ladder')
+    registry_tiers = {row.get('tier') for row in registry.values()}
+    if not registry_tiers <= set(TIER_LADDER_E_S):
+        rep.error('vocab.tiers', 'registry',
+                  f'registry tiers {sorted(registry_tiers)} escape '
+                  f'the E-S gear ladder (EX is never a gear tier)')
+    prefixes = {}
+    for npc in npcs:
+        prefix = re.match(r'^[A-Z]+', npc['npc_id']).group(0)
+        prefixes.setdefault(prefix, set()).add(npc['faction_id'])
+    if set(prefixes) != set(ID_PREFIX_FACTION):
+        rep.error('vocab.prefixes', 'prefixes',
+                  f'seed ID prefixes {sorted(prefixes)} != recorded '
+                  f'{sorted(ID_PREFIX_FACTION)}')
+    for prefix, factions_seen in sorted(prefixes.items()):
+        want = ID_PREFIX_FACTION.get(prefix)
+        if want is not None and factions_seen != {want}:
+            rep.error('vocab.prefixes', prefix,
+                      f'prefix {prefix} factions '
+                      f'{sorted(factions_seen)} != recorded {want}')
+    location_types = {row.get('type') for row in locations}
+    if location_types != LOCATION_TYPES:
+        rep.error('vocab.location_types', 'type',
+                  f'location types {sorted(location_types)} != '
+                  f'recorded {sorted(LOCATION_TYPES)}')
+    if doctrine != catalog - {'NONE'} or set(names) != doctrine:
+        rep.error('vocab.factions', 'doctrine',
+                  'doctrine, catalog-minus-NONE and faction names '
+                  'must be the same set')
+    vocab_doc = _read(root, 'docs/vocabulary.md')
+    if not vocab_doc:
+        rep.skipped.append('vocabulary doc (absent)')
+    else:
+        for token in sorted(ID_PREFIX_FACTION) \
+                + sorted(LOCATION_TYPES) \
+                + ['E–S', 'E–EX', '19', '24'] \
+                + SECRECY_SURFACES:
+            if token not in vocab_doc:
+                rep.error('vocab.doc', token,
+                          f'docs/vocabulary.md does not record '
+                          f'{token!r}')
+
+    # Secrecy surfaces: hidden set, prose lint, password containment.
+    sandbox_src = _read(root, 'lib/core/sandbox_context.dart')
+    hidden_match = re.search(r'hiddenSites = \{([^}]*)\}', sandbox_src)
+    hidden_sites = set(re.findall(r"'(LOC\d{3})'",
+                                  hidden_match.group(1))) \
+        if hidden_match else set()
+    if sandbox_src and hidden_sites != HIDDEN_SITES:
+        rep.error('secrecy.hidden_sites', 'sandbox_context',
+                  f'hiddenSites {sorted(hidden_sites)} != recorded '
+                  f'{sorted(HIDDEN_SITES)}')
+    prose_src = _read(root, 'tools/prose_lint.py')
+    if prose_src and 'Low Choir' not in prose_src:
+        rep.error('secrecy.prose_lint', 'prose_lint',
+                  'prose lint lost its Low Choir secrecy pattern')
+    # The door password lives in seed lore (host-only) and nowhere
+    # on a player/narrator surface checked here.
+    choir_row = next((r for r in locations
+                      if r['location_id'] == 'LOC032'), {})
+    password_match = re.search(r'Password: [“"]([^”"]+)[”"]',
+                               choir_row.get('key_lore_notes', ''))
+    if password_match:
+        password = password_match.group(1)
+        for rel, src in (('lib/core/story_bank.dart', bank_src),
+                         ('lib/core/narrative_context.dart',
+                          _read(root,
+                                'lib/core/narrative_context.dart')),
+                         ('lib/core/sandbox_context.dart',
+                          sandbox_src),
+                         ('lib/core/story_focus.dart', focus_src),
+                         ('assets/intel_cases.json', intel_bank_src)):
+            if password in src:
+                rep.error('secrecy.password', rel,
+                          f'{rel} prints the LOC032 door password; '
+                          f'it stays in host-only seed lore')
+    # The one recorded story-bank surface: the choir case place.
+    if bank_src and bank_src.count('Low Choir') != 1:
+        rep.error('secrecy.story_bank', 'story_bank',
+                  'story_bank Low Choir mentions changed from the '
+                  'one recorded case place; review the secrecy '
+                  'surface table before adding another')
+
+    # Shipped-table fixture (test/fixtures/shipped_tables.json):
+    # golden snapshot recomputed from the owning tables.
+    shipped_src = _read(root, 'test/fixtures/shipped_tables.json')
+    if not shipped_src:
+        rep.skipped.append('shipped-table fixture (absent)')
+    else:
+        shipped, shipped_dupes = _json_no_dupes(shipped_src)
+        if shipped_dupes:
+            rep.error('shipped_fixture.schema', 'shipped_tables',
+                      f'shipped fixture duplicate keys '
+                      f'{shipped_dupes}')
+        want_intel = {
+            'recipe': intel_bank.get('recipe'),
+            'cases': {k: {'zone': v.get('zone'),
+                          'title': v.get('title')}
+                      for k, v in sorted(
+                          intel_bank.get('cases', {}).items())},
+            'officers': dict(sorted(
+                intel_bank.get('officers', {}).items())),
+        }
+        if shipped.get('intel') != want_intel:
+            rep.error('shipped_fixture.intel', 'intel',
+                      'shipped fixture intel snapshot drifted from '
+                      'assets/intel_cases.json; update table and '
+                      'fixture together')
+        region_stages = _py_literal(regions_src, 'STAGES') or [] \
+            if regions_src else []
+        methods = _py_literal(regions_src, 'METHODS') or {} \
+            if regions_src else {}
+        want_regions = {
+            'lanes': {k: {'tool': v[0], 'goods': list(v[1])}
+                      for k, v in sorted(lanes.items())},
+            'stages': [{'elapsed': s[0], 'stage': s[1],
+                        'markup': s[2], 'fee': s[3]}
+                       for s in region_stages],
+            'methods': {k: {'minutes': v[0], 'percent': v[1]}
+                        for k, v in sorted(methods.items())},
+        }
+        if shipped.get('regions') != want_regions:
+            rep.error('shipped_fixture.regions', 'regions',
+                      'shipped fixture regions snapshot drifted '
+                      'from tools/regions.py')
+        want_journeys = {'projects': [
+            {'keywords': list(p[0]), 'project': p[1], 'title': p[2]}
+            for p in projects]}
+        if shipped.get('journeys') != want_journeys:
+            rep.error('shipped_fixture.journeys', 'journeys',
+                      'shipped fixture journeys snapshot drifted '
+                      'from tools/journeys.py')
+
+    # Doc stamps on contributor docs.
+    for rel in STAMPED_DOCS:
+        doc_src = _read(root, rel)
+        if doc_src and not re.search(DOC_STAMP_RE, doc_src):
+            rep.error('doc.stamp', rel,
+                      f'{rel} carries no doc stamp (Stamp: last '
+                      f'reviewed against main <version> (<sha>), '
+                      f'<date>)')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),

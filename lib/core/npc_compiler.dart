@@ -331,7 +331,10 @@ class NpcCompiler {
                 'eyes',
                 'Amber|Brown|Green|Blue|Gray|Hazel|Gold|Violet',
               ),
-              'hair': ['Twi’lek', 'Togruta', 'Nautolan', 'Duros', 'Rodian']
+              'hair': ['Twi’lek', 'Togruta', 'Nautolan', 'Duros', 'Rodian',
+                      'Wookiee', 'Trandoshan', 'Gamorrean', 'Bothan',
+                      'Mon Calamari', 'Kel Dor', 'Ithorian', 'Sullustan',
+                      'Kaminoan']
                       .contains(sp)
                   ? 'Species-specific head anatomy'
                   : portrait?['hair'] ??
