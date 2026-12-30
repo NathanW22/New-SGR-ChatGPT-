@@ -23,8 +23,8 @@ inventory, registry or loot pool.
 ## Conversion fixtures
 
 Consumables (51), crafting (399 recipes, 288 gear subset), the
-materials-to-LOC join (21 materials, 26 site materials) and relic
-trait flavour (26 sites) are converted as provisional fixtures under
+materials-to-LOC join (21 materials, 27 site materials) and relic
+trait flavour (27 sites) are converted as provisional fixtures under
 `test/fixtures/` — see its README. No use, craft or relic system reads
 them and they are not bundled assets. Mods are excluded until
 per-instance item identity exists; relic label and corruption fields

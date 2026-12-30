@@ -177,6 +177,9 @@ def arrive(r,f,to):
     s = f['ship']
     s.update(berth=to,pending=None)
     r['context_pack'].update(loc=to,pending_action=None)
+    from corellia import local, OFFICES
+    if local(to):
+        r['context_pack']['faction_offices'] = list(OFFICES)
     move_crew(r,s,to)
     train(f,'navigator')
     for cid in s['crew'].values():

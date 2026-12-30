@@ -31,7 +31,8 @@ const commerce = <int, (String, int)>{
   24: ('navigation data', 12),
   25: ('salvaged components', 6),
   29: ('credit processors', 1),
-  30: ('industrial plans', 29)
+  30: ('industrial plans', 29),
+  34: ('hyperdrive mounts', 3),
 };
 
 class Market {

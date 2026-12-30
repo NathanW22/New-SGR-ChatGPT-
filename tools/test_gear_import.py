@@ -60,8 +60,8 @@ class GearImportTests(unittest.TestCase):
         self.assertEqual(len(crafting['recipes']), 399)
         self.assertEqual(crafting['counts']['gear_subset'], 288)
         self.assertEqual(len(materials['materials']), 21)
-        self.assertEqual(len(materials['site_materials']), 26)
-        self.assertEqual(len(relics['relics']), 26)
+        self.assertEqual(len(materials['site_materials']), 27)
+        self.assertEqual(len(relics['relics']), 27)
 
     def test_relic_fixture_excludes_label_and_corruption(self):
         for row in load('relic_traits.json')['relics']:

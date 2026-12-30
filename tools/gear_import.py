@@ -20,7 +20,7 @@ Outputs:
   test/fixtures/consumables.json        51 rows, effect-token normalized
   test/fixtures/crafting.json           399 recipes (288 gear subset)
   test/fixtures/materials_loc_join.json 21 materials vs sites/LOCs
-  test/fixtures/relic_traits.json       26 site relics, flavour only
+  test/fixtures/relic_traits.json       27 site relics, flavour only
 
 The fixtures are provisional data in test fixtures until receiving code
 exists (docs/parallel-development.md): no use/craft/relic system reads
@@ -48,7 +48,7 @@ INPUT = ROOT / 'test/fixtures/sheet_export.json'
 STAMP = ROOT / 'test/fixtures/sheet_export.stamp.json'
 GENERATOR = 'tools/gear_import.py'
 GENERATOR_VERSION = 1
-GAME = 'Star Gate Runner 1.12.0'
+GAME = 'Star Gate Runner 1.12.1'
 
 TIERS = ['E', 'D', 'C', 'B', 'A', 'S']
 # Tier -> flat bonus, calibrated to in-game anchors: generic Lightsaber
@@ -451,7 +451,7 @@ FOUND_AT_LOC = {'ilum': 'LOC004', 'kashyyyk': 'LOC020',
                 'mandalore': 'LOC006'}
 GENERIC_SOURCES = {'mines', 'asteroids', 'urban', 'salvage', 'trade',
                    'farms', 'workshops', 'labs', 'shipyards'}
-# Gate site materials (lib/core/sites.dart, 26 sites) with the sheet
+# Gate site materials (lib/core/sites.dart, 27 sites) with the sheet
 # material they lexically match, where one does. Candidate only: the
 # site material name stays the live string until a system joins them.
 SITE_MATERIALS = [
@@ -481,6 +481,7 @@ SITE_MATERIALS = [
     ('LOC025', 'pitted armor plate', None),
     ('LOC029', 'charter circuit', None),
     ('LOC030', 'delegate transponder', None),
+    ('LOC034', 'keel memory wire', None),
 ]
 
 
@@ -512,7 +513,7 @@ def build_materials_join(sheets):
                 'map to LOC IDs only where the sheet names that '
                 'place; generic source kinds and places with no LOC '
                 'ID are listed, never invented. Site materials are '
-                'the 26 gate-site strings; candidate sheet IDs are '
+                'the 27 gate-site strings; candidate sheet IDs are '
                 'lexical matches only.'),
             'counts': {'materials': len(rows),
                        'materials_with_loc': sum(bool(r['loc_ids'])
@@ -526,7 +527,7 @@ def build_materials_join(sheets):
                 for loc, name, cand in SITE_MATERIALS]}
 
 
-# Relic trait flavour, authored 2026-12-30 for the 26 gate sites.
+# Relic trait flavour, authored 2026-12-30 for the 27 gate sites.
 # Trait/protection flavour only: no alignment label and no corruption
 # field, pending Nathan's provenance call. Site/relic/material names
 # are the live strings from lib/core/sites.dart; the validator checks
@@ -567,7 +568,7 @@ RELIC_TRAITS = [
     ('LOC009', 'Kaelor', 'Mercy shackle', 'restraint contacts',
      'opens for a calm pulse and locks against a panicked one',
      'a restraint that cushions the wrist it binds',
-     'Concord issue marks are filed off; the serial ghost remains'),
+     'Accord issue marks are filed off; the serial ghost remains'),
     ('LOC010', 'Nal Hutta', 'Tribute weight', 'sump pearls',
      'weighs exactly what the last bargain said it should',
      'dense enough to anchor a cloak against swamp wind',
@@ -637,6 +638,10 @@ RELIC_TRAITS = [
      'mask voice carries evenly to every seat in a chamber',
      'a delegate mask that filters foundry-yard ash',
      'speaking through it puts words on the record'),
+    ('LOC034', 'Corellia', 'First launch bell', 'keel memory wire',
+     'rings in the voice of the last ship to leave its cradle',
+     'a spring wound to survive a launch shock',
+     'tug pilots mark the time of every unscheduled bell'),
 ]
 
 

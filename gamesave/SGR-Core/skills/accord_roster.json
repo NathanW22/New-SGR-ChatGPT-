@@ -1,0 +1,299 @@
+{
+  "source": "PR 15 · ac2054b7e4169590dc6135e77270288ffbcb4d59",
+  "npcs": [
+    {
+      "npc_id": "AEGI001",
+      "name": "Vex Harlan",
+      "species": "Human",
+      "role": "Director of Aegis Accord",
+      "loc_id": "LOC009",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Calm, measured, and professional. Speaks with quiet authority. Controlled but increasingly strained under the surface.",
+      "key_traits": "Director of the Accord. Quiet authority, strain showing at the edges."
+    },
+    {
+      "npc_id": "AEGI004",
+      "name": "Derek Cade",
+      "species": "Human",
+      "role": "Field enforcer",
+      "loc_id": "LOC009",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Short, direct, and threatening. Cold and professional.",
+      "key_traits": "Field enforcer. Short, threatening, cold; the Accord’s fist."
+    },
+    {
+      "npc_id": "NOCT005",
+      "name": "Vessa Kordane",
+      "species": "Mirialan",
+      "role": "Operative, Cover detail — prison records clerk (cover)",
+      "loc_id": "LOC026",
+      "faction_id": "NOCT",
+      "dialogue_voice": "Soft-spoken and precise. Files things while she talks. Never repeats a name she has only read.",
+      "key_traits": "Records clerk at the Aegis prison who notices which prisoners the Accord stops asking about. What she does with that list is Veil business."
+    },
+    {
+      "npc_id": "AEGI011",
+      "name": "Ilya Corvath",
+      "species": "Human",
+      "role": "Chief Evaluator, Office of Referral and Classification",
+      "loc_id": "LOC009",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Soft, exact, diagnostic. Asks about childhood before crimes. Never raises his voice; lowers it.",
+      "key_traits": "Chief evaluator. Reads a referral file the way surgeons read scans, and signs dispositions other people only whisper about."
+    },
+    {
+      "npc_id": "AEGI012",
+      "name": "Dain Osker",
+      "species": "Human",
+      "role": "Warrant Master",
+      "loc_id": "LOC009",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Ledger-plain. Names, dates, distances. Treats a hunt as a delivery problem with a person at the end of it.",
+      "key_traits": "Warrant master. Issues, tracks and closes every Accord warrant; a name stays on his board until it comes back in restraints."
+    },
+    {
+      "npc_id": "AEGI013",
+      "name": "Tamsin Rook",
+      "species": "Human",
+      "role": "Warrant Hunter",
+      "loc_id": "LOC007",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Easy, funny, forgettable. Buys rounds, remembers faces, asks one question too few.",
+      "key_traits": "Warrant hunter working the Nar Shaddaa tiers. Brings them in alive because alive is the contract, not because she minds."
+    },
+    {
+      "npc_id": "AEGI014",
+      "name": "Joren Hale",
+      "species": "Human",
+      "role": "Warrant Hunter",
+      "loc_id": "LOC001",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Courteous to the point of menace. Serves warrants like invitations and apologises for the restraints.",
+      "key_traits": "Warrant hunter on the Core circuit. Has taken three Force users off crowded concourses without a single bystander hurt."
+    },
+    {
+      "npc_id": "AEGI015",
+      "name": "Petra Lin",
+      "species": "Human",
+      "role": "Classification Chief, Kaelor",
+      "loc_id": "LOC026",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Brisk, unsentimental, allergic to adjectives. Speaks in scores and review dates.",
+      "key_traits": "Classification chief. Her scores decide pods, yards and the Quiet Tier; everyone on Kaelor, staff included, courts her signature."
+    },
+    {
+      "npc_id": "AEGI016",
+      "name": "Corin Dax",
+      "species": "Zabrak",
+      "role": "Quiet Tier Captain",
+      "loc_id": "LOC026",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Nearly silent. Gives orders by gesture. When he speaks, corridors empty.",
+      "key_traits": "Quiet Tier captain. Runs the isolation wing by routine and dread; even the shot-callers lower their voices near his door."
+    },
+    {
+      "npc_id": "AEGI017",
+      "name": "Aldo Bren",
+      "species": "Human",
+      "role": "Quartermaster, Kaelor",
+      "loc_id": "LOC026",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Warm, generous, always mid-favour. Every kindness has a second column.",
+      "key_traits": "Quartermaster. Controls commissary, laundry, work details and half the contraband on the moon, and takes his cut from all of it."
+    },
+    {
+      "npc_id": "AEGI018",
+      "name": "Nima Sorrel",
+      "species": "Mirialan",
+      "role": "Prison Medic",
+      "loc_id": "LOC026",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Gentle, tired, precise. Charts injuries other staff would rather describe as accidents.",
+      "key_traits": "Prison medic. Keeps two sets of notes: the official chart, and the one that records what the injuries actually say."
+    },
+    {
+      "npc_id": "AEGI019",
+      "name": "Sella Marr",
+      "species": "Human",
+      "role": "Republic Liaison Handler",
+      "loc_id": "LOC001",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Diplomatic varnish over a filing cabinet. Every sentence could be read aloud in the Senate, and is built to be.",
+      "key_traits": "Liaison handler. Decides which Republic referrals the Accord accepts, and which denials the Republic gets to keep."
+    },
+    {
+      "npc_id": "AEGI020",
+      "name": "Rurik Venn",
+      "species": "Human",
+      "role": "Intake Sergeant, Kaelor",
+      "loc_id": "LOC026",
+      "faction_id": "AEGI",
+      "dialogue_voice": "Booming, procedural, oddly kind to new arrivals who do not lie to him.",
+      "key_traits": "Intake sergeant. First face every transfer sees; can smell a forged manifest before the dock clamps release."
+    },
+    {
+      "npc_id": "REPU001",
+      "name": "Liora Fen",
+      "species": "Togruta",
+      "role": "Republic Liaison Officer, seconded to the Accord",
+      "loc_id": "LOC001",
+      "faction_id": "REPU",
+      "dialogue_voice": "Formal, watchful, quietly furious at paperwork that arrives pre-signed.",
+      "key_traits": "Republic liaison officer. Carries the referrals the Republic will not touch, and audits what the Accord does with them."
+    },
+    {
+      "npc_id": "BLAC006",
+      "name": "Marek Voss",
+      "species": "Human",
+      "role": "Inmate, Class Besh — shot-caller of the Sun Remnant",
+      "loc_id": "LOC026",
+      "faction_id": "BLAC",
+      "dialogue_voice": "Pleasant, bookish, precise about debts. Never threatens; quotes balances.",
+      "key_traits": "Black Sun broker who trafficked Force-sensitive refugees to private buyers. Runs the prison contraband ledger from his pod and has never once raised his voice."
+    },
+    {
+      "npc_id": "BLAC007",
+      "name": "Ines Varro",
+      "species": "Pantoran",
+      "role": "Inmate, Class Besh — Sun Remnant contraband broker",
+      "loc_id": "LOC026",
+      "faction_id": "BLAC",
+      "dialogue_voice": "Bright, teasing, transactional. Every conversation is a price check.",
+      "key_traits": "Smuggler who moved gate relics inside refugee convoys. Prices every favour on Kaelor and collects in kind."
+    },
+    {
+      "npc_id": "HUTT006",
+      "name": "Borga the Hutt",
+      "species": "Hutt",
+      "role": "Inmate, Class Besh — head of the Kajidic Table",
+      "loc_id": "LOC026",
+      "faction_id": "HUTT",
+      "dialogue_voice": "Unhurried, familial, amused. Treats the prison as a small, cold court that happens to have locks.",
+      "key_traits": "Cartel factor who bought a colony garrison and sold its evacuation slots. Banks the prison debt market; his cell has better food than the staff mess."
+    },
+    {
+      "npc_id": "HUTT007",
+      "name": "Selka Rynn",
+      "species": "Twi’lek",
+      "role": "Inmate, Class Cresh — Kajidic Table collector",
+      "loc_id": "LOC026",
+      "faction_id": "HUTT",
+      "dialogue_voice": "Sweet, patient, exact. Remembers every debt to the credit.",
+      "key_traits": "Cartel collector who kept the books for a protection racket over three refugee docks. Collects inside now, politely."
+    },
+    {
+      "npc_id": "SITH011",
+      "name": "Vhal Morath",
+      "species": "Dathomirian Zabrak",
+      "role": "Inmate, Class Aurek — voice of the Ashen Covenant",
+      "loc_id": "LOC026",
+      "faction_id": "SITH",
+      "dialogue_voice": "Low, liturgical, patient. Speaks of the bleed as a teacher with a long memory.",
+      "key_traits": "Sith acolyte who ritually killed a Jedi rescue team at a gate site to feed the bleed. Preaches to the pods through the vents; the Quiet Tier was built with him in mind."
+    },
+    {
+      "npc_id": "SITH012",
+      "name": "Ondine Sarr",
+      "species": "Human",
+      "role": "Inmate, Class Aurek — Ashen Covenant acolyte",
+      "loc_id": "LOC026",
+      "faction_id": "SITH",
+      "dialogue_voice": "Cheerful, unrepentant, fascinated by fire and by people watching it.",
+      "key_traits": "Pyrokinetic who burned a refugee convoy to draw out its Jedi escort. Smiles through every classification review."
+    },
+    {
+      "npc_id": "NIGH007",
+      "name": "Sefira Tal",
+      "species": "Dathomirian",
+      "role": "Inmate, Class Aurek — elder of the Green Circle",
+      "loc_id": "LOC026",
+      "faction_id": "NIGH",
+      "dialogue_voice": "Clan-low, slow, certain. Addresses everyone as a child of someone.",
+      "key_traits": "Nightsister elder who raised a village dead against the Republic medics burying them. The Circle keeps her cell green with smuggled cuttings."
+    },
+    {
+      "npc_id": "NIGH008",
+      "name": "Yara Nils",
+      "species": "Human (former Nightsister)",
+      "role": "Inmate, Class Besh — Green Circle healer",
+      "loc_id": "LOC026",
+      "faction_id": "NIGH",
+      "dialogue_voice": "Quiet, practical, kind in a way that costs her.",
+      "key_traits": "Former Nightsister who poisoned a Separatist water cache and the village sharing it. Heals inmates the medic cannot reach in time, and charges nothing, which frightens people."
+    },
+    {
+      "npc_id": "JEDI007",
+      "name": "Tomas Reil",
+      "species": "Human",
+      "role": "Inmate, Class Besh — Penitent, formerly Jedi Knight",
+      "loc_id": "LOC026",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Measured, plain, exhausted. Confesses in complete sentences and asks for nothing.",
+      "key_traits": "Former Jedi who executed surrendered prisoners under wartime orders, then surrendered himself to the Accord. Leads the Penitents and polices his own pod."
+    },
+    {
+      "npc_id": "JEDI008",
+      "name": "Ana Sorin",
+      "species": "Mirialan",
+      "role": "Inmate, Class Cresh — Penitent healer",
+      "loc_id": "LOC026",
+      "faction_id": "JEDI",
+      "dialogue_voice": "Soft, exact, grieving without display. Counts breaths while she talks.",
+      "key_traits": "Jedi healer who mercy-killed wounded clones during a retreat and reported herself on return. Tends the medical wing under guard and refuses early release."
+    },
+    {
+      "npc_id": "MAND008",
+      "name": "Harkon Vess",
+      "species": "Human",
+      "role": "Inmate, Class Aurek — head of the Iron Vow",
+      "loc_id": "LOC026",
+      "faction_id": "MAND",
+      "dialogue_voice": "Direct, honour-weighted, contemptuous of excuses, including his own.",
+      "key_traits": "Mandalorian who executed surrendered Republic officers after a clan claim dispute. Keeps the Iron Vow disciplined and its word, once given, absolute."
+    },
+    {
+      "npc_id": "MAND009",
+      "name": "Brenna Holt",
+      "species": "Human",
+      "role": "Inmate, Class Besh — Iron Vow second",
+      "loc_id": "LOC026",
+      "faction_id": "MAND",
+      "dialogue_voice": "Dry, sparing, funny only at funerals.",
+      "key_traits": "Clan warrior who held a landing field against Republic evacuation ships for a day. Runs the Vow yard roster and its training circle."
+    },
+    {
+      "npc_id": "CIV004",
+      "name": "Noa Fenwick",
+      "species": "Human",
+      "role": "Inmate, Class Aurek — Twice-Counted, preventive remand",
+      "loc_id": "LOC026",
+      "faction_id": "NONE",
+      "dialogue_voice": "Ordinary, bewildered, careful. Repeats questions back exactly as asked.",
+      "key_traits": "Gate survivor who walked out of a sealed bleed three days after being counted dead. No crime proven; remanded because instruments misbehave near him and nobody will sign his release."
+    },
+    {
+      "npc_id": "SITH013",
+      "name": "Ilse Brandt",
+      "species": "Chiss",
+      "role": "Inmate, Class Aurek-Sealed — unaffiliated, Quiet Tier",
+      "loc_id": "LOC026",
+      "faction_id": "SITH",
+      "dialogue_voice": "Cool, cartographic, amused by locks. Describes people as routes.",
+      "key_traits": "Relic cartographer who sold bleed coordinates that erased a colony convoy. Held on the Quiet Tier; two escape attempts began with her knowing things she was never told."
+    }
+  ],
+  "locations": [
+    {
+      "location_id": "LOC009",
+      "name": "Kaelor",
+      "type": "Planet",
+      "key_lore_notes": "Outer moon prison facility (Aegis Accord). Kaelor is the Accord’s cold little moon: transfer dock, intake locks, classification block and watch posts ring a supermax built for the cases the Republic will not be seen holding. Analysts, evaluators and warrant hunters share corridors with red-sealed transfers, and every lock on Kaelor clicks twice: once for the door, once for the record."
+    },
+    {
+      "location_id": "LOC026",
+      "name": "Aegis Accord Prison (Kaelor Moon)",
+      "type": "Facility",
+      "key_lore_notes": "Aegis Accord supermax for heinous Force-user criminals and the referrals nobody else will sign. Optional site, not a required opening. Intake gallery, classification block, locked general pods around caged yards, non-contact visitation, medical wing, the Quiet Tier of sensory-deadened vault cells, and Sealed Row, where the High Judge’s sentences arrive already signed. Inside, gangs tax contraband, bank debts and sell protection; outside the glass, quartermasters, classification scores and visitation booths are all for sale at the right price. Escape is a rumour the guards allow, because hope keeps prisoners predictable."
+    }
+  ]
+}

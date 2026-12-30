@@ -22,10 +22,10 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
         files = list(dict.fromkeys([*files,'tools/portrait_brief.py','tools/asset_bridge.py',
                                    'tools/asset_skills.py','tools/world_sim.py','tools/social.py']))
     if 'tools/campaign_save.py' in files or 'tools/social.py' in files:
-        files=list(dict.fromkeys([*files,'tools/social.py','tools/social_life.py','tools/world_sim.py']))
-    spec = dict(name=name+'-1120', kind=kind, tool='Dart 3.14.4 and Python 3',
+        files=list(dict.fromkeys([*files,'tools/social.py','tools/social_life.py','tools/world_sim.py','tools/corellia.py']))
+    spec = dict(name=name+'-1121', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.12.0'))
+                settings=dict(paths=files, source=source, target=target, release='1.12.1'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
@@ -41,15 +41,15 @@ for table in ('gear_registry','gate_loot_pools','consumables','crafting','materi
            {'data':'Verified gear data.' if live else 'Provisional conversion fixture for review.'},ancestors,kind='data')
 
 for name, pin, page, files in [
-        ('gate-dispatch','7ab168','SGR-Gate-Dispatch.html',['web.dart','page.html']),
-        ('portrait-studio','a183dc','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
-        ('story-forge','9d5232','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
+        ('gate-dispatch','2772f2','SGR-Gate-Dispatch.html',['web.dart','page.html']),
+        ('portrait-studio','ae86b6','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
+        ('story-forge','a76f2f','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
     inputs = ['tools/preview/'+f for f in files] + core
     if name == 'portrait-studio':
         inputs.extend(['assets/concept/style.json','assets/concept/portrait-direction.png'])
     if name == 'story-forge':
         inputs.extend(['tools/story_forge.dart','assets/concept/night-freight.png'])
-    ancestor = parent(name+'-1110@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
+    ancestor = parent(name+'-1120@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
     freeze(name, page, 'tools/preview/build.py', inputs,
            'Run python3 tools/preview/build.py against the tracked source and referenced master art.',
            {'workflow':'Offline browser build.'},[ancestor])
@@ -63,12 +63,12 @@ web = freeze('npc-web','docs/SGR-NPC-Compiler.html','tools/preview/build_contact
              ['tools/preview/'+f for f in ['npc-original.html','web_contacts.dart','npc-web.js','factions.dart']]+core,
              'Run python3 tools/preview/build_contacts.py to include additive faction choices and the existing network generator.',
              {'mechanics':'Seed-compatible locked NPC generation.'},
-             [parent('npc-web-1110@','mechanics','Preserve age-scaled networks and contextual inventories.')])
+             [parent('npc-web-1120@','mechanics','Preserve age-scaled networks and contextual inventories.')])
 screen = freeze('contact-screen','tools/preview/contacts.html','tools/contacts.dart',
                 ['lib/contacts.dart','tools/relay.dart',*core],
                 'Export through dart tools/contacts.dart using a verified campaign.',
                 {'layout':'Dossier and relay review.'},
-                [parent('contact-screen-1110@','layout','Keep the layered dossier and player-visible network.'),
+                [parent('contact-screen-1120@','layout','Keep the layered dossier and player-visible network.'),
                  dict(skill=web,role='mechanics',how='Use only discovered contacts and visible links.')])
 local = freeze('seamless-contacts','tools/preview/seamless_contacts.html','tools/seamless_contacts.py',
                ['tools/preview/contact-index.json','tools/preview/contact_index.dart','lib/core/contact_book.dart',
@@ -96,12 +96,15 @@ ninth_pin=freeze('ninth-berth','docs/SGR-Ninth-Berth.html','tools/ninth_berth.py
        {'layout':'Compact offline decision deck.','story':'Six rival berth claims and their consequences.','mechanics':'Faction ledger settlement and desk transactions.'},
        [dict(skill=trial,role='layout',how='Reuse six choices and the custom narrator handoff.'),
         dict(skill=faction_list,role='data',how='Resolve both signatories by NPC compiler ID.')])
-roster_source, = (vault/'roster-191').glob('*/output/seed.json')
-freeze('roster','assets/seed.json','skills/roster_spelling.py',
-       [roster_source.relative_to(root).as_posix()],
-       'Run python3 -B skills/roster_spelling.py to reproduce PR 12 (788262fb) from the archived roster. Compare with --verify.',
+roster_source, = (vault/'roster-1120').glob('*/output/seed.json')
+freeze('roster','assets/seed.json','skills/corellia.py',
+       [roster_source.relative_to(root).as_posix(),'skills/accord_roster.json'],
+       'Run python3 -B skills/corellia.py to reproduce the four canon decisions, PR 15 Accord roster and Coronet residents from the archived roster. Compare with --verify.',
        {'data':'Reviewed species labels and stable NPC and location IDs.'},
-       [parent('roster-191@','data','Keep the prior roster and location lore.')],kind='data')
+       [parent('roster-1120@','data','Keep the prior roster and location lore.')],kind='data')
+freeze('corellia-board','lib/core/corellia.dart','tools/corellia.py',[],
+       'Run python3 -B tools/corellia.py to emit the Dispatch jobs. Use --verify to compare.',
+       {'data':'Six linked Coronet leads and their competing outcomes.'},kind='data')
 freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
        ['tools/host.dart','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
         'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',

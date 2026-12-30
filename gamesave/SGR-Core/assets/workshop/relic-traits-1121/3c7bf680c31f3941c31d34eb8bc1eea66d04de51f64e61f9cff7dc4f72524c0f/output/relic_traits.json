@@ -1,0 +1,328 @@
+{
+ "meta": {
+  "table": "SGR Relic trait flavour fixture",
+  "status": "fixture",
+  "game": "Star Gate Runner 1.12.1",
+  "generator": "tools/gear_import.py",
+  "generator_version": 1,
+  "input": {
+   "path": "test/fixtures/sheet_export.json",
+   "revision": "clean8-v7-2026-09-30",
+   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "sheets": {
+    "SGR_Weapons": 215,
+    "SGR_Armor": 78,
+    "SGR_Accessories": 52,
+    "SGR_Consumables": 51,
+    "SGR_Materials": 21,
+    "SGR_Abilities": 5,
+    "SGR_Sith_Artifacts": 5,
+    "SGR_Mods": 95,
+    "SGR_Crafting": 399
+   }
+  },
+  "note": "Trait/protection flavour only. Alignment label and corruption fields are excluded pending Nathan's provenance call: corruption is assigned by provenance (source, previous owner, intent), never as a template stat. No gate wiring. The 5 sheet artifact samples are traceability only and are not merged into site rows; one sample effect cell is a sheet defect and is not carried over."
+ },
+ "counts": {
+  "sites": 27
+ },
+ "sheet_artifact_samples": [
+  {
+   "id": "ART-0005",
+   "name": "Cortosis Weave",
+   "tier": "C"
+  },
+  {
+   "id": "ART-0002",
+   "name": "Sith Mask",
+   "tier": "B"
+  },
+  {
+   "id": "ART-0003",
+   "name": "Beskar Ingot",
+   "tier": "B"
+  },
+  {
+   "id": "ART-0001",
+   "name": "Kyber Heart",
+   "tier": "S"
+  },
+  {
+   "id": "ART-0004",
+   "name": "Holocron",
+   "tier": "S"
+  }
+ ],
+ "relics": [
+  {
+   "loc_id": "LOC001",
+   "site_name": "Coruscant",
+   "relic_name": "Senate blackout seal",
+   "site_material": "rail induction coil",
+   "trait": "damps recorded sound in a short radius",
+   "protection_flavour": "worn against the skin it keeps a steady pulse through crowd noise",
+   "handling": "seal face stays blank until pressed to a live terminal",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC002",
+   "site_name": "Tatooine",
+   "relic_name": "Twin-sun lens",
+   "site_material": "vaporator mesh",
+   "trait": "splits harsh light into two readable shadows",
+   "protection_flavour": "shades the eyes against glare and blowing sand",
+   "handling": "never point it at a noon sun; the second shadow lingers",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC003",
+   "site_name": "Mustafar",
+   "relic_name": "Cauterized warning shard",
+   "site_material": "inscription glass",
+   "trait": "grows warm near unstable ground and old inscriptions",
+   "protection_flavour": "a held edge that sheds heat instead of taking it",
+   "handling": "wrap it before carrying; the warning side faces outward",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC004",
+   "site_name": "Ilum",
+   "relic_name": "Hush prism",
+   "site_material": "kyber dust",
+   "trait": "quiets echoing chambers to a single clear tone",
+   "protection_flavour": "cold to the touch, it steadies breathing in thin air",
+   "handling": "it rings faintly near kyber; silence means stop digging",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC005",
+   "site_name": "Dathomir",
+   "relic_name": "Briarheart torque",
+   "site_material": "ichor resin",
+   "trait": "thorns along the band turn toward nearby ichor",
+   "protection_flavour": "the band tightens before toxic mist thickens",
+   "handling": "offered, never taken; clan law reads the wearer by it",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC006",
+   "site_name": "Mandalore",
+   "relic_name": "Oathbound visor",
+   "site_material": "scarred beskar filings",
+   "trait": "keeps a spoken oath audible only to the wearer",
+   "protection_flavour": "beskar-flecked glass that shrugs off sparks and grit",
+   "handling": "an oath spoken through it is remembered by the clan",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC007",
+   "site_name": "Nar Shaddaa",
+   "relic_name": "Contraband ledger",
+   "site_material": "gravity coupler",
+   "trait": "pages settle flat only for the hand that last balanced them",
+   "protection_flavour": "a cover that resists scans and casual slicing",
+   "handling": "debts written in it are collected by someone, eventually",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC008",
+   "site_name": "Felucia",
+   "relic_name": "Mycelial mirror",
+   "site_material": "spore silk",
+   "trait": "shows the last large shape that crossed its reflection",
+   "protection_flavour": "a silk-backed surface that filters spore-heavy air",
+   "handling": "do not trust a familiar face in it; check the footprints",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC009",
+   "site_name": "Kaelor",
+   "relic_name": "Mercy shackle",
+   "site_material": "restraint contacts",
+   "trait": "opens for a calm pulse and locks against a panicked one",
+   "protection_flavour": "a restraint that cushions the wrist it binds",
+   "handling": "Accord issue marks are filed off; the serial ghost remains",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC010",
+   "site_name": "Nal Hutta",
+   "relic_name": "Tribute weight",
+   "site_material": "sump pearls",
+   "trait": "weighs exactly what the last bargain said it should",
+   "protection_flavour": "dense enough to anchor a cloak against swamp wind",
+   "handling": "kajidic factors recognize it; that cuts both ways",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC011",
+   "site_name": "Ahch-To",
+   "relic_name": "First tide compass",
+   "site_material": "salt-polished stone",
+   "trait": "needle settles toward the nearest safe landing",
+   "protection_flavour": "salt-crusted casing that shrugs off sea spray",
+   "handling": "it points home only when the bearer stops asking",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC012",
+   "site_name": "Lehon (Rakata Prime)",
+   "relic_name": "Empire spindle",
+   "site_material": "Rakata ceramic",
+   "trait": "turns slowly near Precursor mechanisms",
+   "protection_flavour": "ceramic shell that stays cool in ruin heat",
+   "handling": "never force the spin; the ruins answer in kind",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC013",
+   "site_name": "Centerpoint Station",
+   "relic_name": "Axis pin",
+   "site_material": "mass lens",
+   "trait": "a dropped pin falls toward the station axis, not the deck",
+   "protection_flavour": "a counterweight that steadies tools in odd gravity",
+   "handling": "station crews log every pin; this one is unlogged",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC014",
+   "site_name": "Kamino",
+   "relic_name": "Brood conductor",
+   "site_material": "storm insulation",
+   "trait": "carries a heartbeat rhythm through rain and hull noise",
+   "protection_flavour": "insulated grip that sheds storm charge",
+   "handling": "cloners ask after it by number, not by name",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC015",
+   "site_name": "Naboo",
+   "relic_name": "Silt crown",
+   "site_material": "swamp opal",
+   "trait": "opal beads cloud when swamp water turns unsafe",
+   "protection_flavour": "a circlet that keeps mist and insects from the eyes",
+   "handling": "Gungan gift-craft; wearing it is a statement",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC016",
+   "site_name": "Geonosis",
+   "relic_name": "Swarm relay",
+   "site_material": "hive chitin",
+   "trait": "chitin plates click in time with nearby machinery",
+   "protection_flavour": "a relay shell that deadens foundry vibration",
+   "handling": "workers read its clicking better than any gauge",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC017",
+   "site_name": "Yavin 4",
+   "relic_name": "Rootbound tablet",
+   "site_material": "Massassi stone",
+   "trait": "roots etched in the stone lean toward buried chambers",
+   "protection_flavour": "stone that stays dry under jungle rain",
+   "handling": "copy the etchings before moving it; they shift",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC018",
+   "site_name": "Hoth",
+   "relic_name": "Stillwinter talon",
+   "site_material": "glacier horn",
+   "trait": "frost forms on the claw before a storm front arrives",
+   "protection_flavour": "a horn grip that keeps fingers working in deep cold",
+   "handling": "the talon points downwind of shelter, not toward it",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC019",
+   "site_name": "Endor",
+   "relic_name": "Watcher knot",
+   "site_material": "canopy fiber",
+   "trait": "knot loosens when the canopy goes silent",
+   "protection_flavour": "fiber cord that holds weight without cutting bark",
+   "handling": "Ewok-tied; untying it without leave is remembered",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC020",
+   "site_name": "Kashyyyk",
+   "relic_name": "Sapstone bracer",
+   "site_material": "heartwood resin",
+   "trait": "resin veins brighten near wounded wroshyr",
+   "protection_flavour": "a bracer that spreads climbing strain across the forearm",
+   "handling": "Wookiee honour marks are carved inside, not outside",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC021",
+   "site_name": "Alderaan",
+   "relic_name": "Unbroken signet",
+   "site_material": "cave quartz",
+   "trait": "quartz chimes softly in crystal caves",
+   "protection_flavour": "a signet face that resists scratching and forgery",
+   "handling": "delegates recognize the cut; so do cave guides",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC022",
+   "site_name": "Jakku",
+   "relic_name": "Dead engine core",
+   "site_material": "salvage wire",
+   "trait": "ticks once when a nearby hull still holds charge",
+   "protection_flavour": "a core casing that grounds stray current",
+   "handling": "scavengers price it by the tick, not the weight",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC024",
+   "site_name": "Unknown Regions",
+   "relic_name": "Absent star chart",
+   "site_material": "rift glass",
+   "trait": "charted stars fade where the rift has moved them",
+   "protection_flavour": "rift-glass backing that resists tearing and static",
+   "handling": "trust the blanks; they are the honest part",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC025",
+   "site_name": "Outer Rim Fronts",
+   "relic_name": "Silent command chip",
+   "site_material": "pitted armor plate",
+   "trait": "replays the last order it heard, once, at a whisper",
+   "protection_flavour": "armored casing that survives field handling",
+   "handling": "whose order it carries is a provenance question",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC029",
+   "site_name": "Etti IV",
+   "relic_name": "Bearer seal",
+   "site_material": "charter circuit",
+   "trait": "seal warms for the charter holder it was issued to",
+   "protection_flavour": "a badge-grade seal that resists copying",
+   "handling": "Corporate Sector auditors ask for it by charter number",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC030",
+   "site_name": "Raxus Prime",
+   "relic_name": "Quorum mask",
+   "site_material": "delegate transponder",
+   "trait": "mask voice carries evenly to every seat in a chamber",
+   "protection_flavour": "a delegate mask that filters foundry-yard ash",
+   "handling": "speaking through it puts words on the record",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC034",
+   "site_name": "Corellia",
+   "relic_name": "First launch bell",
+   "site_material": "keel memory wire",
+   "trait": "rings in the voice of the last ship to leave its cradle",
+   "protection_flavour": "a spring wound to survive a launch shock",
+   "handling": "tug pilots mark the time of every unscheduled bell",
+   "flavour_source": "authored 2026-12-30"
+  }
+ ]
+}

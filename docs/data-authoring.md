@@ -111,7 +111,7 @@ are bought or granted through faction standing; they do not enter Gate
 loot pools. Generic desk stock lives in `tools/factions.py` `STOCK`
 and must resolve to a real gear row. In 1.12.0 the shared shelf has 16 entries. The 10 progression skills cover the four check domains plus aim and armor. A learned skill cannot stand in for an equipped weapon.
 
-Before adding a seed identity, check SPECIES_REVIEW against the compiler catalog. Keep distinct species and provenance qualifiers separate. Use PLACE_LABELS for reviewed regions and generic approaches. A named world such as Corellia needs its own location decision.
+Before adding a seed identity, check SPECIES_REVIEW against the compiler catalog. Keep distinct species and provenance qualifiers separate. Use PLACE_LABELS for reviewed regions and generic approaches. Corellia is LOC034. The three ARC species are reviewed and the waiver list is empty.
 
 ### Story bank (`lib/core/story_bank.dart`)
 
@@ -184,9 +184,8 @@ records and grant nothing.
 
 ## ID rules
 
-- Locations: `LOC001`–`LOC033` today; new locations take the next free
-  number. A place with no LOC ID (for example Corellia) is a recorded
-  waiver, not an oversight to fix silently.
+- Locations: `LOC001`–`LOC034` today; new locations take the next free
+  number. Review each additional world with its civic, trade, Gate and narrator records.
 - NPCs: faction-prefixed codes with a number (`JEDI001`, `CIV003`),
   plus the deliberately ambiguous `ARC-*` identities. The prefix is
   the faction code where one exists.

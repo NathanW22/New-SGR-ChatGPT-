@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- SGR 1.12.1 · Story Forge
+Uses night-freight for the fixed opening artwork and twilight palette.
+Uses the story bank for linked clues, clocks, characters, choices and fallout.
+Rebuild with tools/preview/build.py. See assets/workshop/story-forge for the exact source and pinned ancestors. -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGR • Story Forge</title>
+<style>
+*{box-sizing:border-box}body{background:#0e151a;color:#f6e7d1;margin:0;font:16px/1.55 system-ui,sans-serif}main{width:min(1160px,92%);margin:auto;padding:24px 0 50px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,small,label,summary{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase;color:#f4c68b}
+header{margin:0 0 18px}header span{color:#b3cacd}h1,h2{margin:4px 0;font:normal clamp(36px,5vw,64px)/1.12 Georgia,serif;letter-spacing:-1px}
+h2{font-size:clamp(31px,4vw,48px);margin:7px 0 12px}.hero{background:linear-gradient(90deg,#0d151b 1%,#0d151bec 20%,#0d151b15 95%),url(data:image/png;base64,/*ART*/) 50% 37%/cover;padding:32px clamp(16px,3vw,35px);border:1px solid #425357;border-radius:10px}
+.hero p{max-width:390px;margin:10px 0;color:#dfded8}.columns{display:grid;grid-template-columns:minmax(290px,35%) 1fr;gap:24px;margin-top:24px}
+aside{padding:20px;background:#17232a;border-radius:10px;border:1px solid #31454c;align-self:start}article{padding:14px 3%}
+select,input,button{font:16px/1.4 system-ui;background:#0f1a20;border:1px solid #3a515a;color:#f5e4d1;border-radius:6px;padding:10px;min-width:0}
+input,select{width:100%;margin-top:5px}button{font-size:14px;cursor:pointer;font-weight:650}button:hover,summary:hover{color:white;border-color:#f4c68b}
+label{display:block;min-width:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0}
+.primary{background:#efb66f;color:#161c1f;border:none}.primary:hover{color:#152329;background:#ffd394}.row button{flex:auto}
+.hint,footer{font-size:13px;color:#b0c4c9}#intro{font:22px/1.52 Georgia,serif;color:#eee7dd}
+#goal{color:#99d5cd;font-weight:600}ol{padding:0;list-style:none;counter-reset:act}li{counter-increment:act;padding:11px 0;display:flex;gap:13px;border-top:1px solid #31444c}
+li:before{content:counter(act,decimal-leading-zero);color:#d6b88e;font:14px monospace;padding-top:4px}
+summary{cursor:pointer;padding:15px 0}details{border-top:1px solid #3d4a50;margin-top:16px}
+#private{color:#d1dfe0;overflow-wrap:anywhere}#private p{margin:5px 0 13px}#private strong{color:#fbcc8a}
+footer{padding-top:22px}#err{color:#ffa485}#err:empty{display:none}
+@media(max-width:770px){.columns{display:block}aside{padding:14px}article{padding:24px 3px}.hero{padding:19px 14px}.hero p{font-size:14px;max-width:245px}.fields{gap:9px}select{padding:8px;font-size:15px}}
+</style>
+<main><header>✦ &nbsp; Star Gate Runner <span>1.12.1 · Host tools</span></header>
+<section class="hero"><h1>Story Forge</h1><p>Build a scene around a single decision. Keep the clues and consequences behind the screen.</p></section>
+<div class="columns"><aside><label>Story seed<input id="seed" value="quay-7" maxlength="100"></label>
+<p class="hint">Select a value to lock it. Random fields change with the seed. The small roll button changes one unlocked field.</p>
+<div class="fields" id="fields"></div>
+<div class="row"><button id="roll" class="primary">Roll new scene</button><button id="reset">Unlock all</button></div>
+<p class="hint">Standalone draft · No campaign writes</p><div id="err" role="alert"></div></aside>
+<article><small id="location"></small><h2 id="title"></h2><p id="intro"></p><p id="goal"></p><ol id="actions"></ol>
+<div class="row"><button id="public">Save player draft</button><button id="request">Save generator request</button></div>
+<details id="notes"><summary>Private host notes · Spoilers</summary><div id="private"></div>
+<div class="row"><button id="host">Save host plan</button><button id="npc">Save NPC request</button><button id="clock">Save clock proposal</button></div></details></article></div>
+<footer>Cover study · Night Freight &nbsp; / &nbsp; The cover is fixed. Drafts become story facts only after a host reviews and commits the scene.</footer></main>
+<script>
+const el=k=>document.getElementById(k),pretty=k=>k.charAt(0).toUpperCase()+k.slice(1).replace(/[A-Z]/g,m=>' '+m.toLowerCase());
+function bindForge(raw,compile){
+ const options=JSON.parse(raw),labels={case:'Situation',pace:'Pressure',voice:'Voice',motive:'Motive',approach:'Lead choice',interpretation:'Explanation',detail:'Detail',complication:'Cost'};
+ let draft,req,counters={};
+ function render(){
+   req={seed:el('seed').value.trim(),locks:{},reroll:counters};
+   for(const k in options)if(el(k).value)req.locks[k]=el(k).value;
+   draft=JSON.parse(compile(JSON.stringify(req)));el('npc').textContent=draft.bridges?.npc?.kind==='roster'?'Save roster reference':'Save NPC request';el('err').textContent=draft.error||'';
+   document.querySelector('article').hidden=!!draft.error;if(draft.error)return;
+   for(const k in options){el('show-'+k).textContent=pretty(draft.fields[k]);el('show-'+k).disabled=!!req.locks[k]}
+   const p=draft.preview;el('title').textContent=p.title;el('location').textContent=p.location;el('intro').textContent=p.opening;
+   el('goal').textContent=p.objective;el('actions').replaceChildren();
+   for(const t of [...p.choices,'✍ Write your own action.']){let item=document.createElement('li');item.textContent=t;el('actions').append(item)}
+   const host=el('private');host.replaceChildren();
+   for(const [k,part] of Object.entries(draft.private)){
+    const label=document.createElement('small');label.textContent=pretty(k);host.append(label);
+    for(const [name,value] of Object.entries(part)){
+     const row=document.createElement('p'),title=document.createElement('strong');
+     title.textContent=(k==='resolution'?pretty(value.intent):pretty(name))+' · ';
+     row.append(title,document.createTextNode(k==='resolution'?value.check+'. '+value.risk:Array.isArray(value)?value.join('  /  '):value));host.append(row);
+    }
+   }
+ }
+ for(const [k,values] of Object.entries(options)){
+   const box=document.createElement('div'),label=document.createElement('label'),s=document.createElement('select');
+   label.textContent=labels[k];s.id=k;s.add(new Option('Random',''));
+   for(const v of values)s.add(new Option(pretty(v),v));
+   label.append(s);box.append(label);
+   const b=document.createElement('button');b.id='show-'+k;b.style='font-size:12px;color:#9fd3cb;border:none;background:none;padding:5px 0;text-align:left;width:100%';b.title='Reroll '+labels[k];
+   b.onclick=()=>{counters[k]=(counters[k]||0)+1;render()};s.onchange=render;box.append(b);el('fields').append(box);
+ }
+ el('case').value='port';el('seed').oninput=render;
+ el('roll').onclick=()=>{el('seed').value='scene-'+crypto.getRandomValues(new Uint32Array(1))[0];counters={};render()};
+ el('reset').onclick=()=>{for(const k in options)el(k).value='';counters={};render()};
+ for(const [id,part] of Object.entries({public:()=>draft.preview,host:()=>draft,npc:()=>draft.bridges.npc,clock:()=>draft.bridges.world_updates,request:()=>req})){
+  el(id).onclick=()=>{const a=document.createElement('a');a.download='SGR-'+id+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(part(),null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ }
+ render()
+}
+</script><script>/*DART*/</script></html>

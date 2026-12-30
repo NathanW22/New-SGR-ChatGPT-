@@ -4,7 +4,7 @@ SIGNATURES = {
     'SITH': ('Obsidian focus', 'neck', 'force', 7),
     'RUNR': ('Breach compass', 'utility', 'engineering', 7),
     'HUNT': ('Vault stalker visor', 'head', 'aim', 7),
-    'AEGI': ('Concord riot vest', 'chest', 'armor', 6),
+    'AEGI': ('Accord riot vest', 'chest', 'armor', 6),
     'ARCA': ('Resonance lens', 'head', 'force', 7),
     'CRIM': ('Syndicate holdout', 'off', 'blaster', 6),
     'PREC': ('Garden tuning fork', 'utility', 'force', 7),
@@ -55,7 +55,7 @@ CATALOG = {
         ('Apex hunter mantle', 'back', 'duel', 11, 8200, 80),
     ],
     'AEGI': [
-        ('Concord cadet baton', 'main', 'duel', 3, 450, 5),
+        ('Accord cadet baton', 'main', 'duel', 3, 450, 5),
         ('Prisoner restraint cuffs', 'utility', 'social', 4, 850, 15),
         ('Strike commander plate', 'chest', 'armor', 9, 4500, 55),
         ('High judge seal of office', 'neck', 'social', 11, 8000, 80),

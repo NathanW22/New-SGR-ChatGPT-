@@ -6,7 +6,8 @@ const storyLocks = {
     'port', 'frontier', 'court', 'ruins', 'underworld', 'gate',
     'choir', 'till', 'prison', 'vault', 'cathedral', 'cantina',
     'desk', 'forge', 'temple', 'clan', 'boardroom', 'archive',
-    'front', 'foundry', 'ice', 'jungle', 'station', 'shrine'
+    'front', 'foundry', 'ice', 'jungle', 'station', 'shrine',
+    'referral', 'warrant', 'shotcaller', 'audit'
   ],
   'pace': [
     'immediate', 'tight', 'patient', 'slow',
@@ -55,7 +56,11 @@ const storyRoster = {
   'ice': 'RUNR004',
   'jungle': 'HUNT002',
   'station': 'VAGA012',
-  'shrine': 'ARC-ZV'
+  'shrine': 'ARC-ZV',
+  'referral': 'REPU001',
+  'warrant': 'AEGI013',
+  'shotcaller': 'BLAC006',
+  'audit': 'AEGI015'
 };
 
 const motives = {
@@ -119,10 +124,14 @@ String? environment(String location) {
   // dock reaches its own case instead of the generic keyword below.
   // The original six generic patterns keep their keywords and order.
   for (final e in {
+    'shotcaller': 'yard cages|pod gallery',
+    'audit': 'classification block|audit gallery',
+    'referral': 'liaison annex|referral docket',
+    'warrant': 'warrant board|bounty posting',
     'gate': 'gate perimeter|breach perimeter',
     'choir': 'low choir|choir|service lift',
     'till': 'sooted till|fuel annex|undercity stair',
-    'prison': 'aegis concord prison|intake gallery|transfer dock',
+    'prison': 'aegis accord prison|intake gallery|transfer dock',
     'vault': 'precursor vault|archive throat',
     'cathedral': 'bleeding cathedral|frozen nave|kyber throat',
     'cantina': 'mos eisley|cantina booth|docking bay 94',

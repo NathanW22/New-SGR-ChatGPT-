@@ -3,7 +3,8 @@ import copy
 import json
 from pathlib import Path
 from campaign_save import require
-from progression import owned
+from progression import owned, issue_name
+from corellia import KIT, local
 from faction_gear import CATALOG, SIGNATURES
 
 NAMES = json.loads(Path(__file__).with_name('faction_names.json').read_text())
@@ -28,6 +29,9 @@ STOCK = {'Repair kit': (250, 0), 'Secure communicator': (600, 5),
          'Blaster pistol': (1100, 15), 'Bounty Hunter Helmet': (1500, 30)}
 EXCLUSIVE = {v[0]: key for key, v in SIGNATURES.items()}
 STOCK.update({name: (2000, 30) for name in EXCLUSIVE})
+for _name, _spec in KIT.items():
+    STOCK[_name] = _spec[-2:]
+    EXCLUSIVE[_name] = _spec[0]
 for _faction, _items in CATALOG.items():
     for _name, _slot, _effect, _bonus, _price, _minimum in _items:
         STOCK[_name] = (_price, _minimum)
@@ -107,8 +111,12 @@ def settle(accounts, source):
         if 'opponent' in terms:
             effects.append(adjustment(accounts, terms['opponent'], 3 if kind == 'betrayal' else -2, 0))
     elif kind in ('buy','favor'):
+        # Normalize only during receipt replay. Never sell a legacy alias.
+        source = dict(source, item=issue_name(source['item']))
         require(source['item'] in STOCK, 'Unknown requisition')
         require(EXCLUSIVE.get(source['item'], key) == key, 'Item belongs to another desk')
+        if source['item'] in KIT:
+            require(local(source.get('port')), 'Corellia yard issue only')
         price, minimum = STOCK[source['item']]
         require(rep >= minimum, 'Standing too low for this item')
         credits = -(price * (100 - bonus) // 100)
@@ -167,7 +175,10 @@ def exchange(r, before, action, op):
     else:
         item = op['item']
         items = r['inventory']['items']
-        require(item in STOCK and item not in owned(r['inventory']), 'Unavailable or already owned')
+        require(item in STOCK and item not in map(issue_name, owned(r['inventory'])), 'Unavailable or already owned')
+        if item in KIT:
+            require(local(scene['loc']), 'Corellia yard issue only')
+            source['port'] = scene['loc']
         source['item'] = item
         items.append(item)
     return 'exchange:' + action, source
@@ -240,12 +251,14 @@ def desk_view(records):
         row = ledger['balances'].get(key, dict(rep=0, ip=0))
         offers = []
         for item, (_, minimum) in STOCK.items():
-            if EXCLUSIVE.get(item, key) != key or row['rep'] < minimum or item in owned(records['inventory']):
+            if item in KIT and not local(records['context_pack']['loc']):
+                continue
+            if EXCLUSIVE.get(item, key) != key or row['rep'] < minimum or item in map(issue_name, owned(records['inventory'])):
                 continue
             for kind in ('buy','favor'):
                 if kind == 'favor' and row['ip'] < 20:
                     continue
-                cost = -settle(copy.deepcopy(ledger['balances']), dict(kind=kind, faction=key, item=item))['credits']
+                cost = -settle(copy.deepcopy(ledger['balances']), dict(kind=kind, faction=key, item=item, port=records['context_pack']['loc']))['credits']
                 offers.append(dict(item=item, op=kind, credits=cost, ip=20 if kind == 'favor' else 0,
                                    affordable=cost <= records['character']['credits']))
         requested = any(m.get('id') == 'audience:'+key for m in records['missions']['records'])

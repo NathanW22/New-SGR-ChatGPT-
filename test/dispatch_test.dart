@@ -41,7 +41,7 @@ void main() {
     }
   });
   test(
-      '624 local combinations retain enemy families, scale and double night yield',
+      '648 local combinations retain enemy families, scale and double night yield',
       () {
     for (final k in sites.keys) {
       for (final rank in ranks) {
@@ -80,6 +80,7 @@ void main() {
     expect(bidFor('RUNR', h, contracted: true), isNotNull);
     expect(bidFor('AEGI', h)!.aim, Aim.anchor);
     expect(bidFor('AEGI', h)!.order, contains('containment'));
+    expect(bidFor('AEGI', h)!.order, contains('Bring them in alive'));
     expect(bidFor('SEPA', Gate.generate(4, 'E', day: 100)), isNull);
     expect(bidFor('REPU', Gate.generate(4, 'E', day: 100))!.aim, Aim.seize);
     expect(bidFor('NIGH', Gate.generate(4, 'E', day: 5)), isNull);

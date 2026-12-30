@@ -16,7 +16,7 @@ def corrected(data):
 if __name__ == '__main__':
     expected = corrected(SOURCE.read_bytes())
     if sys.argv[1:] == ['--verify']:
-        if expected != (ROOT/'assets/seed.json').read_bytes():
+        if expected != next((ROOT/'assets/workshop/roster-1120').glob('*/output/seed.json')).read_bytes():
             raise ValueError('Review roster changes before updating the recipe')
         print('Verified the single species correction and all unchanged roster bytes')
     elif len(sys.argv)==1:

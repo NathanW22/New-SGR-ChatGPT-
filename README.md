@@ -1,8 +1,14 @@
-# Star Gate Runner · 1.12.0
+# Star Gate Runner · 1.12.1
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.12.1
+
+[Corellia](docs/corellia.md) opens as the 27th Gate site. In Gate Dispatch, pick Corellia and open the Coronet shift board. Six jobs tie the port shutdown to racing, stolen designs, rival crews and a fuel lease hearing. Use `python3 -B SGR.py corellia` in a complete game export for the campaign guide. All four pending atlas decisions are closed.
+
+The [Aegis Accord](docs/aegis-accord.md) adds 25 people and four Story Forge cases. Earlier vest and baton receipts, bonuses and ownership remain valid. Warrant scoring and prison gang dynamics are design fixtures for the intelligence milestone.
 
 ## New in 1.12.0
 
@@ -26,7 +32,7 @@ The [scene brief](docs/scene-brief.md) connects the saved decision to timed miss
 
 ## New in 1.9.0
 
-[Start with the complete game](docs/start-here.md). Each player ZIP includes the updated game, current campaign, saved UI, offline tools, art, source, generation recipes and refreshed exports. From a project checkout run `python3 -B tools/portable.py --save gamesave --output SGR-1.12.0.zip` after updating the matching core.
+[Start with the complete game](docs/start-here.md). Each player ZIP includes the updated game, current campaign, saved UI, offline tools, art, source, generation recipes and refreshed exports. From a project checkout run `python3 -B tools/portable.py --save gamesave --output SGR-1.12.1.zip` after updating the matching core.
 
 [Ship and crew](docs/flight.md) adds paid crew, voyage planning, upgrades and mid-flight decisions to linked campaigns. Try [Last Light](docs/SGR-Flight-Deck.html) without changing your save. [Roster, faction equipment and Story Forge](docs/integration-190.md) expand together.
 
@@ -144,7 +150,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.12.0 release verification
+## SGR 1.12.1 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

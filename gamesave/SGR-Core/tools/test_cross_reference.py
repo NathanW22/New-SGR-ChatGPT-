@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -23,14 +24,16 @@ class CrossReferenceTests(unittest.TestCase):
         for reason in WAIVERS.values():
             self.assertTrue(reason.strip(), 'waiver without a reason')
 
-    def test_atlas_waivers_are_only_the_unresolved_calls(self):
-        # ARC trio species (deliberately unstated) + Corellia (LOC call
-        # still open). Outer Rim / Forgotten moon / Gate perimeter closed
-        # as reviewed PLACE_LABELS records, not waivers.
-        self.assertEqual(
-            set(WAIVERS),
-            {('seed.species', 'ARC-SV'), ('seed.species', 'ARC-ZV'),
-             ('seed.species', 'ARC-DV'), ('story.place', 'Corellia')})
+    def test_reviewed_atlas(self):
+        self.assertFalse(WAIVERS)
+        data = json.loads((ROOT/'assets/seed.json').read_bytes())
+        rows = {r['npc_id']:r for r in data['npcs']}
+        for key, species in [('ARC-SV','Human'),('ARC-ZV','Precursor-human hybrid'),
+                             ('ARC-DV','Sith Pureblood')]:
+            self.assertEqual(rows[key]['species'], species)
+        self.assertEqual([r['location_id'] for r in data['locations']
+                          if r['name']=='Corellia'], ['LOC034'])
+        self.assertEqual(sum(r['loc_id']=='LOC034' for r in rows.values()), 6)
         for label, (kind, reason) in PLACE_LABELS.items():
             self.assertIn(kind, PLACE_KINDS)
             self.assertTrue(reason.strip())
