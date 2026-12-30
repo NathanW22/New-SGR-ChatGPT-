@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'gate.dart';
 import 'civic.dart';
+import 'corellia.dart';
 import 'network.dart';
 import 'life.dart';
 import 'routes.dart';
@@ -298,12 +299,48 @@ class Front {
     page = 'town';
   }
 
+  final portResults = <String, int>{};
+  String lead = '';
+
+  void finishLead(int choice) {
+    final job = portJobs[lead]!;
+    final (_, outcome, faction, pay, hours) = job.$4[choice];
+    var message = outcome;
+    var earnings = pay;
+    if (lead == 'race' && choice == 1 && portResults['tolls'] == 0) {
+      message =
+          'The unserviced buoy drifts into the shortcut. Bex abandons the lap to tow a rival clear.';
+      earnings = 0;
+    }
+    if (lead == 'lease' &&
+        choice == 0 &&
+        portResults['tolls'] == 1 &&
+        portResults['die'] == 0) {
+      message =
+          'The union ledger and die trace agree to the second. The chair voids the lease and calls for open bids.';
+      earnings += 60;
+    }
+    portResults[lead] = choice;
+    credits += earnings;
+    note = '$message +$earnings cr · ${hours}h';
+    galaxy.publish(n, message, job.$2, {earnings == 0 ? 'VAGA' : faction: 1});
+    tick(hours);
+    page = 'town';
+  }
+
   void act(String cmd) {
     if (!(cmd == 'nominate' && eligible) && !view().actions.containsKey(cmd))
       throw StateError('Action unavailable: $cmd');
     events.add(cmd);
     note = '';
-    if (cmd.startsWith('cast:')) {
+    if (cmd == 'coronet') {
+      page = 'coronet';
+    } else if (cmd.startsWith('lead:')) {
+      lead = cmd.substring(5);
+      page = 'lead';
+    } else if (cmd.startsWith('resolvePort:')) {
+      finishLead(int.parse(cmd.split(':').last));
+    } else if (cmd.startsWith('cast:')) {
       selected = cmd.substring(5);
       page = 'agenda';
     } else if (cmd.startsWith('divert:')) {
@@ -536,7 +573,37 @@ class Front {
         if (k != n || page == 'home') v.action('go:$k', sites[loc(k)]!.name);
       return v;
     }
+    if (page == 'coronet') {
+      v.add('Coronet · shift board',
+          'Each job runs once. What you do on one shift can change a later hearing or race.');
+      for (final entry in portJobs.entries) {
+        if (!portResults.containsKey(entry.key)) {
+          v.action('lead:${entry.key}', entry.value.$1);
+        } else {
+          v.add(entry.value.$1, entry.value.$4[portResults[entry.key]!].$1);
+        }
+      }
+      v.action('home', 'Return to port');
+    }
+    if (page == 'lead') {
+      final job = portJobs[lead]!;
+      v.add('${job.$1} · ${job.$2}', job.$3);
+      if (lead == 'race' && portResults['tolls'] == 0) {
+        v.add('Track warning',
+            'The buoy on the inside line missed its service check.');
+      }
+      if (lead == 'lease') {
+        if (portResults['tolls'] == 1)
+          v.add('Exhibit A', 'Original union ledger');
+        if (portResults['die'] == 0) v.add('Exhibit B', 'Verified die trace');
+      }
+      for (final (i, option) in job.$4.indexed) {
+        v.action('resolvePort:$i', '${option.$1} · ${option.$5}h');
+      }
+      v.action('coronet', 'Back to the shift board');
+    }
     if (page == 'town') {
+      if (n == 34) v.action('coronet', 'Coronet · shift board');
       if (packet != null) {
         v.add('Courier job',
             'Deliver the signed record to ${sites[loc(delivery!)]!.name} for 45 cr.');

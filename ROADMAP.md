@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.12.0** · **Next milestone 1.13.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.12.1** · **Next milestone 1.13.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -22,6 +22,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | 1.9.1 | Gate variety, location and faction guidance, automatic PR impact reports |
 | **1.10.0** | **[Integrated scene context and campaign awareness](docs/scene-brief.md)** · one read-only brief for the current decision |
 | **1.11.0** | **[Intelligent suggestions and action resolution](docs/action-director.md)** · equipment, time, risk and a seventh free action |
+| **1.12.1** | **[Coronet and the Nine Pylons](docs/corellia.md)** · four canon decisions, linked jobs, shipyard Gate and local issue equipment |
 | **1.12.0** | **[NPC autonomy, relationships and social networks](docs/actor-decisions.md)** · personal motives, schedules and witnessed consequences |
 | 1.13.0 | Intelligence, investigations and mission generation · evidence custody, reliability and competing leads |
 | 1.14.0 | Living factions, economy and regional simulation · local supply, contracts and operations |
@@ -60,7 +61,7 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-PARITY | 1.17.0 | planned | SGR-RESOLVE, SGR-PORTRAITS | Native gameplay and cross-host transfer | lib/play.dart, lib/core/campaign_play.dart, tools/portable.py, tools/chat_entry.py, tools/backfill.py, tools/test_handoff.py, test/campaign_folder_test.dart |
 | SGR-REBUILD | 1.18.0 | planned | SGR-PARITY | Simulation, migration and compatibility trials | tools/soak.dart, tools/update_game.py, tools/backfill.py, tools/test_update.py, tools/check_integration.py |
 | SGR-GALAXY | 2.0.0 | planned | SGR-REBUILD | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |
-| SGR-ATLAS | 1.12.0 | shipped | SGR-BANK | Validate species and distinguish regions from named locations | assets/seed.json, tools/cross_reference.py, lib/core/sites.dart, tools/test_cross_reference.py, docs/data-authoring.md |
+| SGR-ATLAS | 1.12.1 | shipped | SGR-BANK | Validate species and distinguish regions from named locations | assets/seed.json, tools/cross_reference.py, lib/core/sites.dart, tools/test_cross_reference.py, docs/data-authoring.md, skills/corellia.py, tools/corellia.py, lib/core/corellia.dart, lib/core/civic.dart, lib/core/network.dart, lib/core/front.dart, lib/core/narrative_context.dart, test/corellia_test.dart, tools/test_corellia.py, docs/corellia.md, skills/accord_roster.json, docs/aegis-accord.md, test/fixtures/aegis_accord.json |
 
 ## What counts as done
 
@@ -80,7 +81,7 @@ The IDs below are stable across versions. This table drives the read-only planni
 - **SGR-REBUILD** — Run long, seeded campaigns across host changes and interruptions. Test restoration, repeated updates and rollback. Report any drift in relationships, equipment, appearance, decisions or time.
 - **SGR-GALAXY** — Follow one investigation across a journey, a faction deadline and a later reunion. Verify independent world changes, witnesses, costs and six contextual choices plus a write-in. Repeat in a fresh chat and the native client from the same complete game archive.
 - **SGR-PARITY** — Run a fixed campaign through a decision, interruption, export and fresh import. Compare clock, resources, actors, known facts, pending choices and UI. Exercise both hosts and report unsupported differences. Require two consecutive migration passes without drift.
-- **SGR-ATLAS** — Close a specific validator waiver with reviewed records and a regression test. Keep deliberately ambiguous identities distinct. Three generic place labels now have reviewed records. Corellia and the three unstated ARC species remain open for a future canon decision.
+- **SGR-ATLAS** — Close a specific validator waiver with reviewed records and a regression test. Keep deliberately ambiguous identities distinct. Three generic place labels now have reviewed records. Corellia is LOC034. All three ARC species are resolved. Keep the six witnessed jobs replayable, the local stock restricted and the four former waivers closed. SGR-INTEL can build on the Coronet evidence chain and the Aegis Accord warrant and custody fixtures. Four Accord cases are playable in Story Forge. Autonomous enforcement is pending.
 - **SGR-PORTRAITS** — Reuse the stored art when unchanged. A genuine appearance event must create a traceable revision without changing gameplay facts. Verify equipped items, injuries and recovery across character and contact views. Preserve the approved layout while enriching Intel, Galaxy, Missions, Ship and History.
 
 ## Working alongside another contributor

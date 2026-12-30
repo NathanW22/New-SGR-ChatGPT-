@@ -41,6 +41,26 @@ class FactionTests(unittest.TestCase):
         p['faction_exchange'] = dict(op=op,faction='WAYF',**args)
         return p
 
+    def test_legacy_accord_issue(self):
+        from progression import equipment
+        from factions import settle, STOCK
+        for suffix in ['riot vest','cadet baton']:
+            old, new = 'Concord '+suffix, 'Accord '+suffix
+            self.assertNotIn(old, STOCK)
+            self.assertIn(new, STOCK)
+            self.assertEqual(equipment(self.r['progression'], old), equipment(self.r['progression'], new))
+            self.assertIsNotNone(equipment(self.r['progression'], old))
+            account = {'AEGI':dict(rep=30,ip=20)}
+            receipt = dict(kind='favor', faction='AEGI', item=old)
+            self.assertEqual(settle(copy.deepcopy(account),receipt),
+                             settle(copy.deepcopy(account),dict(receipt,item=new)))
+            self.assertEqual(receipt['item'], old)
+            self.r['context_pack']['faction_offices'] = ['AEGI']
+            self.r['factions']['balances'] = account
+            self.assertIn(new,[o['item'] for o in desk_view(self.r)['desks'][0]['offers']])
+            self.r['inventory']['items'].append(old)
+            self.assertNotIn(new,[o['item'] for o in desk_view(self.r)['desks'][0]['offers']])
+
     def test_seed_and_repeat(self):
         self.r.pop('factions')
         self.r['character']['faction_standing'] = {'REPU':16}

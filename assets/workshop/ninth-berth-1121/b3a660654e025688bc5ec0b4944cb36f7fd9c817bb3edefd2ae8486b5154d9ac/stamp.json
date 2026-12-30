@@ -1,0 +1,154 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/ninth-berth.html",
+      "sha256": "741e8349a7842efa5685fc30095bac796d1618e5addbbc3c20cc64de1d7f6882",
+      "size": 7271
+    },
+    {
+      "path": "inputs/001/progression.py",
+      "sha256": "cfa7e0e91c35a9b76eae88025af160c2362f204ed4fcbd42ebca34b040cf8caa",
+      "size": 26016
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "b0409966e00f2492567511c0051c3225c5e9e28bb178aa2e41ba53af7f743c4c",
+      "size": 10854
+    },
+    {
+      "path": "inputs/003/world_sim.py",
+      "sha256": "3a81f8f47527f4d7513c0bc621bae1dec58d32011b827d81de331eb4e55cff26",
+      "size": 9868
+    },
+    {
+      "path": "inputs/004/demo_campaign.py",
+      "sha256": "8b316cbbd83bf598027b5114c6788476001f70672e2fd294100ad3b64ba0f254",
+      "size": 3333
+    },
+    {
+      "path": "inputs/005/appearance.py",
+      "sha256": "44aa5a934f2d56ceaea39363a51c39c6e679b92f334bafe7c2ffe578570bd8b8",
+      "size": 9808
+    },
+    {
+      "path": "inputs/006/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/007/social.py",
+      "sha256": "2a9724cd9311f5cb444bc706565058e03a48abf1c8168e445288741339eeeb6e",
+      "size": 19394
+    },
+    {
+      "path": "inputs/008/flight.py",
+      "sha256": "78ac52f9cfe516d82439a70f1a1f567c6d7b4f8a5def9ddb1437ae2789d53f32",
+      "size": 16669
+    },
+    {
+      "path": "inputs/009/gear_registry.json",
+      "sha256": "c0927cd364bed8d77de7a05f519236715c305eed4fb4744bfcf185eccc84f8f2",
+      "size": 174897
+    },
+    {
+      "path": "inputs/010/faction_gear.py",
+      "sha256": "c2f0587e998fb6b0c322e37037fd0dbc4b75830faf9d73dc595e31077c5ec1aa",
+      "size": 8558
+    },
+    {
+      "path": "inputs/011/factions.py",
+      "sha256": "3557b071df55e0b482c6841d718de2aef142d8b08660ec3799121cefb493db33",
+      "size": 13696
+    },
+    {
+      "path": "inputs/012/faction_names.json",
+      "sha256": "b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214",
+      "size": 709
+    },
+    {
+      "path": "inputs/013/portrait_brief.py",
+      "sha256": "041ea11f62b58553c9a70b4d996d33d313dd1aa0eb0791ef36ddd1b99a4cff7a",
+      "size": 4452
+    },
+    {
+      "path": "inputs/014/asset_bridge.py",
+      "sha256": "3269b35b63f9b1aaae1379966814ba82d3d8fd574f214dc8698cdb584938197d",
+      "size": 3902
+    },
+    {
+      "path": "inputs/015/asset_skills.py",
+      "sha256": "9dbacf7d5f99c70d79ef4acd9a5f1107ce15d67c0c6dafcf12191f122502ac86",
+      "size": 12091
+    },
+    {
+      "path": "inputs/016/social_life.py",
+      "sha256": "22a0f9cdb37462104e9e67c2138787aec80dd3bf11c7fc39453dbad25e6fc6df",
+      "size": 10284
+    },
+    {
+      "path": "inputs/017/corellia.py",
+      "sha256": "ad72cd990728ed059f8beb4de80fa5c04fb8a5282aac872eeb91d7ed3b9485b4",
+      "size": 5172
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Ninth-Berth.html",
+    "sha256": "582242407f35b29e1e292505401c9af2d60092a61904bea856667ddb3c4960fc",
+    "size": 17416
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/ninth_berth.py",
+    "sha256": "3ab0d153a1bd591d41ace78761b82fd396f49b3062b2a88589b336ff62c5c506",
+    "size": 5620
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 tools/ninth_berth.py. Each route signs a public contract, commits it and previews six follow-ups in isolation.",
+    "name": "ninth-berth-1121",
+    "provenance": "source",
+    "roles": {
+      "layout": "Compact offline decision deck.",
+      "mechanics": "Faction ledger settlement and desk transactions.",
+      "story": "Six rival berth claims and their consequences."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/ninth-berth.html",
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/world_sim.py",
+        "tools/demo_campaign.py",
+        "tools/appearance.py",
+        "tools/ui_edit.py",
+        "tools/social.py",
+        "tools/flight.py",
+        "assets/gear_registry.json",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json",
+        "tools/portrait_brief.py",
+        "tools/asset_bridge.py",
+        "tools/asset_skills.py",
+        "tools/social_life.py",
+        "tools/corellia.py"
+      ],
+      "release": "1.12.1",
+      "source": "tools/ninth_berth.py",
+      "target": "docs/SGR-Ninth-Berth.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Reuse six choices and the custom narrator handoff.",
+        "role": "layout",
+        "skill": "field-trial-1121@595e07ce6eddc4a6d60f12e5530b000bcff40de96739f247fbc27430b1876abb"
+      },
+      {
+        "how": "Resolve both signatories by NPC compiler ID.",
+        "role": "data",
+        "skill": "faction-list-1121@cda7a10a16f718f633cfd3d9dc425afaa8fd7e82df165e97e88fb31be5ae76d2"
+      }
+    ]
+  }
+}

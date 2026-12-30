@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from campaign_save import require
+from corellia import KIT
 from faction_gear import CATALOG, SIGNATURES
 
 STATS = ('strength','agility','endurance','reflexes','intelligence','perception',
@@ -31,6 +32,7 @@ GEAR = {
     'Engineering toolkit':('utility','engineering',6),'Repair kit':('utility','engineering',3),
     'Encrypted datapad':('utility','engineering',3)
 }
+GEAR.update({name: spec[1:4] for name, spec in KIT.items()})
 GEAR.update({item: (slot, effect, value) for item, slot, effect, value in SIGNATURES.values()})
 
 
@@ -193,6 +195,14 @@ def award(r,p,action,key,xp,source):
         p['ap_pool']+=5
 
 
+# Preserve name-keyed historical equipment without changing a signed save.
+_OLD_ISSUE = {'Concord riot vest':'Accord riot vest', 'Concord cadet baton':'Accord cadet baton'}
+
+
+def issue_name(item):
+    return _OLD_ISSUE.get(item, item)
+
+
 def owned(inv):
     return [v if isinstance(v,str) else v.get('name') for v in inv.get('items',[])
             if isinstance(v,str) or isinstance(v,dict) and v.get('qty',1)>0 and v.get('condition',1)>0]
@@ -202,6 +212,7 @@ def equipment(p,item):
     if item in p['gear']:
         g=p['gear'][item]
         return g['slot'],g['effect'],g['bonus']
+    item = issue_name(item)
     if item in GEAR:
         return GEAR[item]
     entry=REGISTRY.get(item)

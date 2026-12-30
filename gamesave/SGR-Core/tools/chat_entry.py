@@ -59,6 +59,10 @@ def main():
         require(data['checkpoint']==result['checkpoint'],'Campaign changed during resume')
         data['brief']=result['player']
         data['layout']=layout(SAVE/'ui')['layout']
+    elif cmd=='corellia':
+        from corellia import guide
+        require(args in ([],['--host']), 'Use corellia [--host]')
+        data=guide(snap['records'],host=bool(args))
     elif cmd=='actors':
         from social_life import inspect as actors
         require(len(args) in (1,2) and args[0]=='--host','Private review only. Use actors --host [NPC_ID]')

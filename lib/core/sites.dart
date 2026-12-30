@@ -310,4 +310,15 @@ final sites = <String, Site>{
       'The Casting Vote',
       'delegate transponder',
       'Quorum mask'),
+  loc(34): Site(
+      'Corellia',
+      'The yard that launches empty ships',
+      'REPU CORP VAGA BLAC',
+      'Hot wire curls off the welds. An empty cruiser asks for clearance in your voice.',
+      'Shift gate/Tug cradle/Fuel spine/Pressure dock/Keel gantry/Launch tower',
+      'droid swarms/urban shadows/droid-possessed horrors/undercity predators',
+      'Magnetic sweep|Loose rivets rise|Clip onto the ceramic rail/Engine purge|The intake whistles twice|Drop behind the thrust baffle/Cradle release|Amber hooks rotate|Step off the launch track',
+      'The Unpaid Foreman',
+      'keel memory wire',
+      'First launch bell'),
 };

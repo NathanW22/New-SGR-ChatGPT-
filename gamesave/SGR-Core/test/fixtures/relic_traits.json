@@ -2,7 +2,7 @@
  "meta": {
   "table": "SGR Relic trait flavour fixture",
   "status": "fixture",
-  "game": "Star Gate Runner 1.12.0",
+  "game": "Star Gate Runner 1.12.1",
   "generator": "tools/gear_import.py",
   "generator_version": 1,
   "input": {
@@ -24,7 +24,7 @@
   "note": "Trait/protection flavour only. Alignment label and corruption fields are excluded pending Nathan's provenance call: corruption is assigned by provenance (source, previous owner, intent), never as a template stat. No gate wiring. The 5 sheet artifact samples are traceability only and are not merged into site rows; one sample effect cell is a sheet defect and is not carried over."
  },
  "counts": {
-  "sites": 26
+  "sites": 27
  },
  "sheet_artifact_samples": [
   {
@@ -141,7 +141,7 @@
    "site_material": "restraint contacts",
    "trait": "opens for a calm pulse and locks against a panicked one",
    "protection_flavour": "a restraint that cushions the wrist it binds",
-   "handling": "Concord issue marks are filed off; the serial ghost remains",
+   "handling": "Accord issue marks are filed off; the serial ghost remains",
    "flavour_source": "authored 2026-12-30"
   },
   {
@@ -312,6 +312,16 @@
    "trait": "mask voice carries evenly to every seat in a chamber",
    "protection_flavour": "a delegate mask that filters foundry-yard ash",
    "handling": "speaking through it puts words on the record",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC034",
+   "site_name": "Corellia",
+   "relic_name": "First launch bell",
+   "site_material": "keel memory wire",
+   "trait": "rings in the voice of the last ship to leave its cradle",
+   "protection_flavour": "a spring wound to survive a launch shock",
+   "handling": "tug pilots mark the time of every unscheduled bell",
    "flavour_source": "authored 2026-12-30"
   }
  ]

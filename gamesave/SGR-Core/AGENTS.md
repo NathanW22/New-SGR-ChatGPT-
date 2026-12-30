@@ -1,3 +1,9 @@
+## Corellia · 1.12.1
+
+Read [the port guide](docs/corellia.md) when planning Coronet scenes. In a portable game use `python3 -B SGR.py corellia --host` privately. Preserve confirmed ARC species. Reveal rare ancestry only with in-story evidence. Before running a job check prior decisions and the current save. Keep Dispatch and campaign timelines separate.
+
+Keep AEGI stable as Aegis Accord. Preserve original receipt names on older saves. Consult docs/aegis-accord.md when using the referral, warrant, shotcaller and audit cases. The fixture is provisional. Do not impose an automatic arrest or invent a conviction.
+
 ## NPC decisions · 1.12.0
 
 Read docs/actor-decisions.md before planning a social encounter. Check the actor's own shift, commitments, remembered evidence and limits locally. In the complete game use SGR.py actors --host followed by an NPC ID. Private notes stay local. Record earned reactions and future plans in social_updates alongside the confirmed decision. A queued or failed message gives the recipient no knowledge. Respect boundaries and keep all unconfirmed facts private.

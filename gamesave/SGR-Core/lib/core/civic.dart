@@ -113,7 +113,7 @@ const civic = <int, Polity>{
       'Growers see a second harvest that leaves no tracks in the soil.',
       'spore scout'),
   9: Polity(
-      'Concord security protectorate',
+      'Accord security protectorate',
       'Detention review panel',
       'AEGI REDR',
       'HUNT BLAC',
@@ -292,5 +292,15 @@ const civic = <int, Polity>{
       'Raxus Political Academy',
       'The delegates want the gate records read aloud before the vote.',
       'assembly courier'),
+  34: Polity(
+      'Corellian port republic',
+      'Coronet Port Assembly',
+      'REPU CORP',
+      'BLAC CRIM',
+      'Nine Pylons Exchange',
+      'Coronet tug station',
+      'Coronet School of Naval Engineering',
+      'The Assembly froze payroll. Who moved rescue tolls into the launch account?',
+      'keel surveyor'),
 };
 Polity cityOf(String id) => civic[int.parse(id.substring(3))]!;

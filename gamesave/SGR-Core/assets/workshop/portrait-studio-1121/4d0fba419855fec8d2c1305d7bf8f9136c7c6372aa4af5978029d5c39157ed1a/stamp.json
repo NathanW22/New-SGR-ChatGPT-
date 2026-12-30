@@ -1,0 +1,285 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/studio.dart",
+      "sha256": "5affae37ea4ae2074387e07f509218956ad81be36ed5f20b532b0c190490db49",
+      "size": 918
+    },
+    {
+      "path": "inputs/001/studio.html",
+      "sha256": "1a044828b40f5075b0cb5131303f8f86792abeb3e52c702879e3a6d8e5a03263",
+      "size": 10257
+    },
+    {
+      "path": "inputs/002/original-triptych.js",
+      "sha256": "7c710801b56a60f6761188a927e3343025d8a99deecc001fabfe9ee22807bee5",
+      "size": 2611
+    },
+    {
+      "path": "inputs/003/action_director.dart",
+      "sha256": "55dc895ed80d4a2dbea96fab443ee23d2e85ce84ff194506be0f7bf766c071a8",
+      "size": 18962
+    },
+    {
+      "path": "inputs/004/action_resolution.dart",
+      "sha256": "b85c37516f5db66555d0dc893495e9995af65d7d5962e227f4c67b870545b360",
+      "size": 1168
+    },
+    {
+      "path": "inputs/005/campaign_folder.dart",
+      "sha256": "37eae23d4caa78a1286b8d63fc73a4a8dbf0ca9e7cc8f33f4ad3a418369ac19f",
+      "size": 9667
+    },
+    {
+      "path": "inputs/006/campaign_play.dart",
+      "sha256": "4c892fa2011076dc0da6d06f730cb99bc8d59125b12b2050bd77ca5261d96a23",
+      "size": 11247
+    },
+    {
+      "path": "inputs/007/character_mechanics.dart",
+      "sha256": "120540d93a6b3de2672fd2bac5021e5479c5e38c8219a587ce5258874f5dc178",
+      "size": 1918
+    },
+    {
+      "path": "inputs/008/civic.dart",
+      "sha256": "018c80953afac89aaa9d5181b9d2c25e21808669938dd635911fe5e71364b165",
+      "size": 9450
+    },
+    {
+      "path": "inputs/009/contact_book.dart",
+      "sha256": "6e2e84a36f16c0f6070526c021086e375eeb537b009f14b58db74702e1e31c41",
+      "size": 19934
+    },
+    {
+      "path": "inputs/010/contact_web.dart",
+      "sha256": "551bfeadccc5feb07c3b476d28fba58a184a8a398be74668e2c2efaffbc6d1d2",
+      "size": 9267
+    },
+    {
+      "path": "inputs/011/corellia.dart",
+      "sha256": "e530c7ed9ecdba9ceca022312fbc4faa970eaf0b4b7db3a4d1107ba7d1581d3d",
+      "size": 2874
+    },
+    {
+      "path": "inputs/012/expedition.dart",
+      "sha256": "6a7f789058a4612f6f792fa5c73079441f58ce4b82e1cadb1f2b5c5ced55963c",
+      "size": 3797
+    },
+    {
+      "path": "inputs/013/faction_ledger.dart",
+      "sha256": "593d22966bc892f90347d30ddb38e7da8645135fe589cce8476162a4e2e56006",
+      "size": 2306
+    },
+    {
+      "path": "inputs/014/factions.dart",
+      "sha256": "3e96cb2cc7e6c2de83a423812c5b3813baace1c6f01112bb6b4b55754b63533d",
+      "size": 12207
+    },
+    {
+      "path": "inputs/015/flight.dart",
+      "sha256": "d74132b005d75560c0294a410063dd8e18580e22a7e97be33e44ca31eebf129d",
+      "size": 3609
+    },
+    {
+      "path": "inputs/016/front.dart",
+      "sha256": "d97e122f306ea18ee48762c80a630f8dd399cff1148a3c9e6b9a5528e63c640a",
+      "size": 30086
+    },
+    {
+      "path": "inputs/017/gate.dart",
+      "sha256": "95ed078647726caf9f48bb2180768fcf303cda50331d9ca483b5a6aff5f7b7e4",
+      "size": 9243
+    },
+    {
+      "path": "inputs/018/gate_actions.dart",
+      "sha256": "6ac33bc3fe2117af8de5b65c835d0b3d617a7a301b46878c11ea189065db42bf",
+      "size": 3559
+    },
+    {
+      "path": "inputs/019/gate_dossier.dart",
+      "sha256": "78a12f0942da6e4430fe4baf174fb3582260b7d92c1d0cdbea7f423ff12c2465",
+      "size": 5128
+    },
+    {
+      "path": "inputs/020/gear_tables.dart",
+      "sha256": "c8e3ea7c58788d2430260ce1fce29a98a3c56a4480ec06c09255c9744be43336",
+      "size": 2320
+    },
+    {
+      "path": "inputs/021/generation.dart",
+      "sha256": "667a725d9a8347180c68b6e2bd6d8a3e744e600076fd525dc50cb4eb6068e170",
+      "size": 16815
+    },
+    {
+      "path": "inputs/022/inhabitants.dart",
+      "sha256": "e0d55b00ff2e654758aa4f2e2efac8e4c2ee9b5787ae1dfc7bb10bf6417d636e",
+      "size": 13885
+    },
+    {
+      "path": "inputs/023/life.dart",
+      "sha256": "8f0b0f41ff55bbf8095897ba39e8af9146b51d43f2492e909776a8ebdc87962e",
+      "size": 6213
+    },
+    {
+      "path": "inputs/024/narrative_context.dart",
+      "sha256": "bfccb0ca201e903372677fd020d6192d7c3b6089cc376f004e05a51746ed471b",
+      "size": 15887
+    },
+    {
+      "path": "inputs/025/network.dart",
+      "sha256": "42921a8842fe3f22ea7d175a5460135a04ca49d31f88cbf7705277e413d62624",
+      "size": 11445
+    },
+    {
+      "path": "inputs/026/npc_catalog.dart",
+      "sha256": "6495447e16357dc0284b4973bf437dbb7bdaadbbc5ebb1b13c4f3e5c32396c32",
+      "size": 19122
+    },
+    {
+      "path": "inputs/027/npc_compiler.dart",
+      "sha256": "a695e9978bcc19940c426f493c4e1f839670024f14321b251de1a6ed6fb0adce",
+      "size": 25797
+    },
+    {
+      "path": "inputs/028/portrait.dart",
+      "sha256": "4c3fe43d1cc6862f57aeb17e36441defd50a094f45a7f16fe46b6fd8d2c2c64c",
+      "size": 11896
+    },
+    {
+      "path": "inputs/029/progression.dart",
+      "sha256": "83ecd876984b5c11615e7df6b319024bf1c4f6f20fa0ac580b98aa07e01cc092",
+      "size": 3992
+    },
+    {
+      "path": "inputs/030/relay.dart",
+      "sha256": "8683a88cde1b0de075bc5fd1b465c43687537fa16eab9e87efaeb7eae3437a7a",
+      "size": 4761
+    },
+    {
+      "path": "inputs/031/release.dart",
+      "sha256": "42deca5e797ab487d2d7ff815ccd7e1b77fc357bed22176370ce06798ee1aea9",
+      "size": 374
+    },
+    {
+      "path": "inputs/032/repair.dart",
+      "sha256": "7bdbe23b6fa3b60783ea54ea9defa5fa00dc3c91fe24a8bb310a7b5e01ce2139",
+      "size": 9719
+    },
+    {
+      "path": "inputs/033/routes.dart",
+      "sha256": "7d9f02a8b0a8ef16c1a6d096d079184c38a0a9c6720e4c20108f91527c5b316f",
+      "size": 11144
+    },
+    {
+      "path": "inputs/034/scene_brief.dart",
+      "sha256": "f5a867792554c4c9eada872158fb347d777e9b05a524983658deed121bc4816a",
+      "size": 8558
+    },
+    {
+      "path": "inputs/035/sites.dart",
+      "sha256": "3d991e40001151f414d9b2a3cfc6a8720d9d2583dcee99f3e7e4aca5c402cff8",
+      "size": 15662
+    },
+    {
+      "path": "inputs/036/social.dart",
+      "sha256": "5a1a592098328ce3a54fce3777b614a926d5d18d9650b28a06ac366789ff8709",
+      "size": 13872
+    },
+    {
+      "path": "inputs/037/story_bank.dart",
+      "sha256": "4a91e6e1ee903d98e21ddefb75f7815282da3b3c6c073a49d9e55f8ed043af10",
+      "size": 62755
+    },
+    {
+      "path": "inputs/038/story_forge.dart",
+      "sha256": "1e214ade9e679a968a1c984fbf0448f365104b17f489c7af58f8493d0c457532",
+      "size": 14965
+    },
+    {
+      "path": "inputs/039/style.json",
+      "sha256": "d2e3410fcec8d0d74b1ef22a787d087a2a0313627a67014e7fea000f629ae7ae",
+      "size": 5198
+    },
+    {
+      "path": "inputs/040/portrait-direction.png",
+      "sha256": "db28bb93ffd2c1b76864fc422330208e75fe2ceb0965385afc67801d8a90cbb1",
+      "size": 2526192
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Portrait-Studio.html",
+    "sha256": "e8d10f70056ced01a4de45ff87def6df132a466aa492c5899120bbd3e15f3ea5",
+    "size": 3514789
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/build.py",
+    "sha256": "902aeeb320822b269f92b8d8d31f9934b1b4ac2b5ad14d9d0e53a5695dcffa42",
+    "size": 1792
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 tools/preview/build.py against the tracked source and referenced master art.",
+    "name": "portrait-studio-1121",
+    "provenance": "source",
+    "roles": {
+      "workflow": "Offline browser build."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/studio.dart",
+        "tools/preview/studio.html",
+        "tools/preview/original-triptych.js",
+        "lib/core/action_director.dart",
+        "lib/core/action_resolution.dart",
+        "lib/core/campaign_folder.dart",
+        "lib/core/campaign_play.dart",
+        "lib/core/character_mechanics.dart",
+        "lib/core/civic.dart",
+        "lib/core/contact_book.dart",
+        "lib/core/contact_web.dart",
+        "lib/core/corellia.dart",
+        "lib/core/expedition.dart",
+        "lib/core/faction_ledger.dart",
+        "lib/core/factions.dart",
+        "lib/core/flight.dart",
+        "lib/core/front.dart",
+        "lib/core/gate.dart",
+        "lib/core/gate_actions.dart",
+        "lib/core/gate_dossier.dart",
+        "lib/core/gear_tables.dart",
+        "lib/core/generation.dart",
+        "lib/core/inhabitants.dart",
+        "lib/core/life.dart",
+        "lib/core/narrative_context.dart",
+        "lib/core/network.dart",
+        "lib/core/npc_catalog.dart",
+        "lib/core/npc_compiler.dart",
+        "lib/core/portrait.dart",
+        "lib/core/progression.dart",
+        "lib/core/relay.dart",
+        "lib/core/release.dart",
+        "lib/core/repair.dart",
+        "lib/core/routes.dart",
+        "lib/core/scene_brief.dart",
+        "lib/core/sites.dart",
+        "lib/core/social.dart",
+        "lib/core/story_bank.dart",
+        "lib/core/story_forge.dart",
+        "assets/concept/style.json",
+        "assets/concept/portrait-direction.png"
+      ],
+      "release": "1.12.1",
+      "source": "tools/preview/build.py",
+      "target": "docs/SGR-Portrait-Studio.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Reuse the compiler workflow and its original art references.",
+        "role": "workflow",
+        "skill": "portrait-studio-1120@ae86b6bdaa827427c0a2436cbb37a76647ae746af3a708f96b083072638d25a1"
+      }
+    ]
+  }
+}
