@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGR • Portrait Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#331e32,transparent 55%),#100f15;color:#fcf0db;font:16px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:0 4% 48px}nav,footer,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav,footer,small,label,.tag,summary{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;color:#d5ad80}nav,footer{padding:22px 0}nav{border-bottom:1px solid #66474c}h1,h2{font:normal clamp(38px,5vw,65px)/1.09 Georgia,serif;letter-spacing:-1.5px;margin:24px 0 8px}h2{font-size:35px;margin:9px 0}p{color:#ccbdc5;margin:4px 0 14px;font-size:15px}.layout{display:grid;grid-template-columns:1.12fr 1fr;gap:4%;align-items:start;margin-top:26px}.art{display:block;width:100%;border-radius:6px;border:1px solid #725357}.bar{margin:12px 0}.box{background:#211c25;border:1px solid #473744;padding:20px;border-radius:10px;margin:12px 0}.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;min-width:0}input,select,textarea,button{border:1px solid #604754;border-radius:6px;background:#17151e;color:#fcf0db;font:15px/1.4 system-ui;padding:11px;width:100%;margin-top:5px;min-height:45px}input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #efc391}button,summary{cursor:pointer}button{font-weight:600;background:#372837}button:hover{border-color:#ffca95}button:disabled{opacity:.45;cursor:default}.primary{background:#e8bd8c;color:#1a101a}.bar button{flex:1;min-width:112px}.wide{grid-column:1/-1}summary{padding:12px 0}textarea{min-height:170px;font-size:14px}details{border-top:1px solid #513d49;margin-top:14px}.text{color:#ede1d7}.gold{color:#edbc94}#error{color:#ffa79c}#error:empty{margin:0}.compact{font-size:13px}.line{height:1px;background:#473744;margin:17px 0}.tag{color:#baa7bf;font-size:10px}#msg{color:#bfe5d5}footer{border-top:1px solid #473744;margin-top:28px}
+@media(max-width:810px){.layout{grid-template-columns:1fr;gap:12px}.box{padding:15px}.form{gap:11px}main{max-width:610px}input,select{font-size:16px}nav{font-size:10px}.art{max-height:53vh;object-fit:contain}h1{margin-top:18px}.bar{gap:6px}.bar button{font-size:13px}}
+</style>
+<main><nav><span>✦ &nbsp; Star Gate Runner</span><span>1.16.0 &nbsp; / &nbsp; Art direction</span></nav>
+<h1>Portrait Studio</h1>
+<p>Build an original adult NPC, then export a portrait prompt for your image tool.</p>
+<div class="layout"><section>
+<img class="art" id="art" src="data:image/png;base64,/*ART*/" alt="Three original portraits of a ritualist, a broker and a huntress">
+<div class="bar"><small>Original style study</small><span class="tag">Fixed reference · 1536 × 1024</span></div>
+<div class="bar" id="presets"><button>Ritualist</button><button>Broker</button><button>Huntress</button></div>
+<div class="box" id="card" aria-live="polite"><small id="role">Preparing compiler</small><h2 id="name"></h2><p id="bio"></p><div class="line"></div>
+<small>Appearance</small><p id="face" class="text"></p><small>Wardrobe</small><p id="dress" class="text"></p><small>Expression</small><p id="mood" class="text"></p>
+<details><summary>Private blend sources</summary><p id="blend"></p></details></div>
+</section>
+<section><div class="bar"><small>Character settings</small><span class="tag">88 references</span></div>
+<p class="compact">Selections stay fixed. Set any reference to Random to reroll it. Choose three different names.</p>
+<div class="form">
+<label>Faction<select id="faction"></select></label><label>Profession<select id="job"></select></label>
+<label>Expression<select id="demeanor"></select></label><label>Age<input type="number" id="age" value="34" min="21" max="120"></label>
+<label>Build<select id="frameRef"></select></label><label>Face<select id="faceRef"></select></label>
+<label>Hair<select id="accentRef"></select></label><label>Lighting<select id="light"><option value="auto">Automatic</option><option value="ritual">Crimson & jade</option><option value="city">Neon & gold</option><option value="hunt">Moonlit mist</option><option value="neutral">Twilight</option></select></label>
+<label class="wide">Location<input id="location" maxlength="120" value="Dathomir"></label>
+<label class="wide">Reason for appearing<input id="reason" maxlength="220" value="Guarding a sealed reliquary"></label>
+<label class="wide">Character seed<input id="seed" maxlength="80" value="coven-01"></label>
+</div>
+<p id="error" role="alert"></p><div class="bar"><button class="primary" id="roll">Roll new NPC</button><button id="lock">Keep all 3 sources</button></div>
+<div class="line"></div><small>Send to an image tool</small><p class="compact">Use the prompt with the original style PNG. The artwork above stays fixed. No image service is contacted here.</p>
+<div class="bar"><button class="primary" id="copy">Copy prompt</button><button id="saveart">Style PNG</button></div>
+<details><summary>Review portrait prompt</summary><textarea readonly id="prompt" aria-label="Portrait prompt"></textarea></details>
+<details><summary>Export files and original code</summary>
+<p class="compact">The private sheet includes the complete dossier. Keep it with the host. Share only the prompt and style image with an artist.</p>
+<div class="bar"><button id="save">Private sheet</button><button id="text">Prompt file</button></div>
+<div class="bar"><button id="raw">Original JS call</button><button id="recipe">Style recipe</button></div>
+</details><p id="msg" role="status"></p></section></div>
+<footer>SGR · Offline compiler<span>Local only · No game changes</span></footer></main>
+<script>
+const style=/*STYLE*/,original=/*ORIGINAL*/,by=id=>document.getElementById(id),slots=['frameRef','faceRef','accentRef'];
+let sheet;
+function download(name,data,type='text/plain'){
+ const link=document.createElement('a');link.download=name;
+ link.href=data.startsWith('data:image/')?data:URL.createObjectURL(new Blob([data],{type}));
+ link.click();if(link.href.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function connectStudio(raw,compile){
+ const config=JSON.parse(raw);
+ function options(key,values){by(key).replaceChildren(...values.map(v=>new Option(v||'Random',v)))}
+ slots.forEach(k=>options(k,['',...config.references]));
+ options('demeanor',['',...config.moods]);
+ for(const [key,f] of Object.entries(config.factions))by('faction').add(new Option(f.name,key));
+ function jobs(){options('job',config.factions[by('faction').value].classes)}
+ function render(){
+  by('msg').textContent='';by('error').textContent='';
+  try{
+   const locks={sex:'Female',age:Number(by('age').value),faction:by('faction').value,class:by('job').value};
+   if(locks.faction!=='NONE')locks.stage='Full member';
+   if(locks.faction!=='NIGH')locks.species='Human';
+   for(const k of [...slots,'demeanor'])if(by(k).value)locks[k]=by(k).value;
+   if(!Number.isInteger(locks.age)||!by('seed').value.trim())throw Error('Enter a whole age and a character seed.');
+   const result=JSON.parse(compile(JSON.stringify({seed:by('seed').value,location:by('location').value,reason:by('reason').value,locks})));
+   if(result.error)throw Error(result.error);
+   sheet=result;
+   const d=sheet.dossier,a=d.Appearance,id=d.Identity,source=d['Portrait sources'];
+   by('role').textContent=d.Faction.affiliation+' / '+locks.class;
+   by('name').textContent=sheet.name;by('bio').textContent=[id.species,id.age+' years',d.Psychology.traits.join(', ')].join(' · ');
+   by('face').textContent=[a.physique,a.heightCm+' cm',a.face,a.complexion+' complexion',a.hair,a.eyes+' eyes',a.distinguishing].join(' · ');
+   by('dress').textContent=a.presentation;by('mood').textContent=a.expression;
+   by('blend').textContent=slots.map(k=>source[k]).join(' · ');
+   const s=style.single;
+   const palette=by('light').value==='auto'?(a.presentation.includes('hunting robes')?'hunt':locks.faction==='NIGH'?'ritual':locks.faction==='BLAC'?'city':'neutral'):by('light').value;
+   by('prompt').value=[s.composition,s.finish,s.light,s.identity,s.adult,s.settings[palette],
+    'Original adult '+id.species+', age '+id.age+'. '+by('face').textContent+'.',a.expression+'. '+a.movement+' movement.','Wardrobe: '+a.presentation+'.'].join('\n');
+   by('card').hidden=false
+  }catch(e){sheet=null;by('prompt').value='';by('error').textContent=e.message;by('card').hidden=true}
+  for(const key of ['save','text','copy','lock'])by(key).disabled=!sheet
+ }
+ const presets=[['NIGH','Ritualist','Seductive','Dathomir','Guarding a sealed reliquary'],['BLAC','Intelligence Broker','Playful','Nar Shaddaa','Trading a customs ledger for safe passage'],['NIGH','Shadow Huntress','Guarded','Dathomir','Following a trail of broken arrows']];
+ function choose(i){const [f,j,m,l,r]=presets[i];by('faction').value=f;jobs();by('job').value=j;by('demeanor').value=m;by('location').value=l;by('reason').value=r;render()}
+ by('presets').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>choose(i));
+ by('faction').onchange=()=>{jobs();render()};
+ document.querySelectorAll('select:not(#faction), input').forEach(n=>n.oninput=render);
+ by('roll').onclick=()=>{by('seed').value='npc-'+crypto.getRandomValues(new Uint32Array(2)).join('-');render()};
+ by('lock').onclick=()=>{slots.forEach(k=>by(k).value=sheet.dossier['Portrait sources'][k]);render()};
+ by('save').onclick=()=>download('SGR-private-NPC.json',JSON.stringify(sheet,null,2),'application/json');
+ by('text').onclick=()=>download('SGR-portrait.txt',by('prompt').value);
+ by('saveart').onclick=()=>download('portrait-direction.png',by('art').src);
+ by('raw').onclick=()=>download('original-triptych.js',original);
+ by('recipe').onclick=()=>download('SGR-style.json',JSON.stringify(style,null,2),'application/json');
+ by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(by('prompt').value);by('msg').textContent='Portrait prompt copied.'}catch{by('prompt').parentElement.open=true;by('prompt').select();by('msg').textContent='Select Copy to copy the highlighted prompt.'}};
+ choose(0)
+}
+</script><script>/*DART*/</script></html>

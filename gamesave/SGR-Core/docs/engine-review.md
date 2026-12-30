@@ -4,6 +4,8 @@ Use the current [roadmap](../ROADMAP.md) and the [1.14.0 review](engine/1.14.0.j
 
 The [1.15.0 review](engine/1.15.0.json) adds private advancement and competition for overlapping work. The portable-host archive preserves the resolver and the population trial.
 
+The [1.16.0 review](engine/1.16.0.json) covers observation, image reuse and merge verification. Keep the existing public layout stable when introducing new data.
+
 ## Before implementation
 
 1. Read the saved campaign, the relevant generators, simulation and projection code, and related tests. Inspect open branches. Record the baseline manifest outside the project before editing. Revisit affected upstream and downstream systems as the scope changes.

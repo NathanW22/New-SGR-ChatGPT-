@@ -59,6 +59,9 @@ def main():
         require(data['checkpoint']==result['checkpoint'],'Campaign changed during resume')
         data['brief']=result['player']
         data['layout']=layout(SAVE/'ui')['layout']
+    elif cmd=='portrait':
+        from portrait_view import inspect as portraits
+        data=portraits(SAVE,snap,args)
     elif cmd=='region':
         from regions import view, draft, demo
         if not args:
@@ -169,7 +172,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, capabilities, ambitions, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.15.0
+# Star Gate Runner · 1.16.0
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.16.0
+
+[Living portraits](docs/portrait-continuity.md) reuses verified contact artwork and tracks the appearance the player actually saw. In an extracted game use `python3 -B SGR.py portrait` to review the player. The [merge procedure](docs/merge-policy.md) checks the tested proposal, the resulting main branch and the remaining PR queue.
 
 ## New in 1.15.0
 

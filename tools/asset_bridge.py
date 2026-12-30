@@ -29,7 +29,14 @@ def archive_portrait(root,result,data,source=None,composition=None):
     uses=[dict(skill=pin,role='style',how='Apply the oil finish, facial focus and rim light. Keep the current observed identity.')]
     refs=[Path(v) for v in gen['args']['referenced_image_paths']]
     files=[pair(p) for p in refs]
-    if len(refs)>1:
+    if len(refs)>1 and refs[1].parent==BASE.parent/'contacts':
+        pins=read(BASE.parents[1]/'tools/preview/contacts-pins.json')['tiles']
+        prev=pins[int(refs[1].stem)]
+        import hashlib
+        check(verify(BASE,prev)['output']['sha256']==hashlib.sha256(files[1][1]).hexdigest(),
+              'Tile reference mismatch')
+        uses.append(dict(skill=prev,role='identity',how='Use the verified portrait for the prior observed appearance.'))
+    elif len(refs)>1:
         previous=read(refs[1].with_suffix('.json'))
         if previous.get('asset_skill'):
             prev=previous['asset_skill']

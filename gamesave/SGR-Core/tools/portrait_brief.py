@@ -1,5 +1,6 @@
 """Translate known visual revisions into artist instructions without reference labels."""
 import json
+from portrait_view import visible
 
 KEYS = ('species','physique','heightCm','face','eyes','hair','complexion',
         'distinguishing','movement','expression','presentation','form')
@@ -27,7 +28,7 @@ def visible_items(items):
     if not isinstance(items,list):
         items = [items]
     return [x if isinstance(x,str) else x['name'] for x in items
-            if isinstance(x,str) or isinstance(x,dict) and isinstance(x.get('name'),str)]
+            if isinstance(x,str) or isinstance(x,dict) and visible(x) and isinstance(x.get('name'),str)]
 
 
 def brief(visual):
@@ -55,7 +56,7 @@ def brief(visual):
     for key in ('injuries','cybernetics'):
         parts = [{k:part[k] for k in ('location','visible_description','status') if k in part}
                  for part in visual.get(key,[])
-                 if part.get('visible',True) and part.get('status') not in ('healed','removed')]
+                 if visible(part) and part.get('status') not in ('healed','removed')]
         if parts:
             values[key]=parts
     for key in ('condition','corruption'):
