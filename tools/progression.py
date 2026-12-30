@@ -193,6 +193,15 @@ def compatible(slot,group):
         (group in ('ring','utility') and slot.startswith(group) and slot in SLOTS)
 
 
+def two_handed(item):
+    # Only registry entries carry the flag; hardcoded GEAR and per-save
+    # crate gear are one-handed. A two-handed weapon occupies both hands:
+    # it cannot pair with an off-hand item, and dual wielding means two
+    # one-handed weapons in main + off.
+    entry=REGISTRY.get(item)
+    return bool(entry and entry.get('two_handed'))
+
+
 def effects(p,inv):
     total={}
     seen=set()
@@ -290,6 +299,10 @@ def manage(r,operations,action):
                         'Item missing, unusable or already worn')
                 rule=equipment(p,item)
                 require(rule and compatible(slot,rule[0]),'Wrong slot or unregistered equipment')
+                require(not (two_handed(item) and 'off' in slots),
+                        'Two-handed weapon needs both hands; stow the off-hand item first')
+                require(not (slot=='off' and two_handed(slots.get('main'))),
+                        'Main hand holds a two-handed weapon; stow it before dual wielding')
                 slots[slot]=item
                 messages.append('Equipped '+item)
             else:
