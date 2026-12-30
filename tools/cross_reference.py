@@ -17,9 +17,6 @@ from pathlib import Path
 
 # (check, key) -> reason. Every waiver is a deliberate, reviewed exception.
 WAIVERS = {
-    ('seed.duplicate_name', 'Sable Quinn'):
-        'FORB006 (Low Choir) and BLAC004 (Black Sun) are two characters '
-        'sharing one name; renaming either is a canon call for Nathan.',
     ('seed.species', 'ARC-SV'): 'Arc rival; species deliberately unstated.',
     ('seed.species', 'ARC-ZV'): 'Arc seer; species deliberately unstated.',
     ('seed.species', 'ARC-DV'): 'Arc adversary; species deliberately unstated.',

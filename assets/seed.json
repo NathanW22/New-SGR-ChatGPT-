@@ -522,8 +522,8 @@
     },
     {
       "npc_id": "BLAC004",
-      "name": "Sable Quinn",
-      "species": "Human",
+      "name": "Xara Trell",
+      "species": "Pantoran",
       "role": "Skilled information broker",
       "loc_id": "LOC007",
       "faction_id": "BLAC",
