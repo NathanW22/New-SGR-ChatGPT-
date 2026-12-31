@@ -23,6 +23,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              trait_evidence_errors, pursuit_decisions_errors,
                              trait_depth_errors,
                              table_manifest_errors,
+                             class_tlc_stealth_support_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -1642,6 +1643,52 @@ class TableManifestTests(unittest.TestCase):
             self.assertTrue(table_manifest_errors(fixture, existing))
         fixture = self._load()
         self.assertTrue(table_manifest_errors(fixture, set()))
+
+
+
+class ClassTlcStealthSupportTests(unittest.TestCase):
+    """A-042 class TLC stealth + support (class.tlc.stealth_support.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'class_tlc_stealth_support.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        self.assertEqual(
+            class_tlc_stealth_support_errors(self._load()), [])
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m.update(schema='class.tlc.stealth_support.v0'),
+            lambda m: m['classes'][0].update(name='Veiled Operative'),
+            lambda m: m['classes'][0].update(description='Silent.'),
+            lambda m: (m['classes'][1]['ranks'].pop(),
+                       m['classes'][1]['ranks'].pop()),
+            lambda m: m['classes'][2]['seed_jobs'].pop(),
+            lambda m: m['classes'][2]['seed_jobs'][0].update(
+                id=m['classes'][0]['seed_jobs'][0]['id']),
+            lambda m: m['classes'][3]['path_combos'].pop(),
+            lambda m: m['classes'][3]['path_combos'][0].update(path='Social'),
+            lambda m: m['classes'][4]['force_synergies'][0].update(
+                ability_id='FRC-0009'),
+            lambda m: m['classes'][4]['gear_progression'].pop(),
+            lambda m: m['classes'][5].update(mastery='Mastery +5 INT'),
+            lambda m: m['classes'][5]['narrator_cards'].pop(),
+            lambda m: m['classes'][0]['trait_affinities'].pop(),
+            lambda m: m.update(counts={}),
+            lambda m: m['classes'][1].update(identity='magic scout'),
+            lambda m: m['classes'][2]['rivals'].pop(),
+            lambda m: m['classes'][3]['core_loop']['verbs'].pop(),
+            lambda m: m['classes'][4]['specializations'].pop(),
+            lambda m: m['classes'][5]['ambition_steps'].pop(),
+            lambda m: m['classes'][0]['entry']['routes'].pop(),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            self.assertTrue(class_tlc_stealth_support_errors(fixture))
 
 
 if __name__ == '__main__':

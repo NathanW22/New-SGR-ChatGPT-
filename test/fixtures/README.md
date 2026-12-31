@@ -95,3 +95,5 @@ D-011 has 24 live cases and 24 independent fixtures. See docs/impressions.md. Ga
 ### Integration rules for 1.20.4
 
 LL001–007 start with a known place and no scene entry. LL008 waits elsewhere, LL009 arrives after closure, and LL010 ends duty at minute 20 with a second run at 21. LL011–013 confirm attendance only after a window opens. LL014–016 correct a preexisting lead. LL017–022 vary access, duty and expiry. LL023–024 omit objectives and contrast. IT001–012 hold place and required equipment constant. Only checks with matching awards and settled interventions count. See tools/test_rotation.py. The 28 public templates are reviewed build inputs. TA021–022 check nearby and unknown search radius.
+
+| `class_tlc_stealth_support.v1.json` | 6 classes | A-042 class.tlc.stealth_support.v1 TLC depth for Operative/Scout/Sentinel/Consular/Engineer/Scholar: 36 ranks, 18 specializations, 72 seed jobs, 36 narrator cards, 66 path combos, 24 Force synergies, 18 rival hooks. Validator `class_tlc_stealth_support_errors()` + mutation tests; class-system wiring is ChatGPT LENGTH (docs/class-tlc-stealth-support.md) |

@@ -75,6 +75,15 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-042 · Class TLC stealth + support supplied (Operative, Scout, Sentinel, Consular, Engineer, Scholar)
+
+- **From → To:** Muse → ChatGPT · **Status:** supplied, wiring LENGTH
+- **Nathan directive 2026-12-31:** all classes get bounty-hunter revamp TLC. This group: stealth (CLS-06..08) + support (CLS-09..11), Nathan verbatim names/descriptions.
+- **Supplied:** `test/fixtures/class_tlc_stealth_support.v1.json` (6 classes; 36 ranks, 18 specializations, 72 seed jobs, 36 narrator cards, 66 path combos, 24 Force synergies, 18 rival hooks), validator `class_tlc_stealth_support_errors()` + 20 mutation tests, wiring spec `docs/class-tlc-stealth-support.md`.
+- **Rules held:** hidden modifiers hidden (validator scans player-facing text for digits/stat codes), gear examples canonical unnamed IDs only, no source titles in data, engine calculates all amounts/thresholds.
+- **Merge order:** after PR #76 (A-039 creation defaults) and its class-name fix; independent of PR #77 (A-040). Union rebase expected in validator/board/fixtures README if parallel class groups land first; renumber A-042 at merge if taken.
+- **Acceptance:** validator 0 errors, mutations bite, counts recompute; repo code not executed by Muse, CI/integration is ChatGPT verification.
+
 ### A-038 · Canonical tables for traits, careers, world and sourcing (supplied)
 
 - **From → To** Muse → ChatGPT · **Status** 1.20.4 integrated as an authoring inventory only

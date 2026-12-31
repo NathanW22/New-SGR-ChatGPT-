@@ -1,0 +1,2098 @@
+{
+ "schema": "class.tlc.stealth_support.v1",
+ "source": "Nathan directive 2026-12-31: all classes get bounty-hunter revamp TLC; group stealth + support (A-042)",
+ "status": "width fixture; class system wiring is ChatGPT LENGTH",
+ "audit_before": {
+  "classes": 6,
+  "verbs_per_class": 4,
+  "ranks": 0,
+  "specializations": 0,
+  "seed_jobs": 0,
+  "narrator_cards": 0,
+  "path_combos_per_class": 11,
+  "note": "creation defaults A-039: name, description, verbs, career/kit/ability affinities, perk pools only"
+ },
+ "hidden_modifier_policy": "modifiers hidden from the user; no digits or stat codes in player-facing text",
+ "classes": [
+  {
+   "id": "CLS-06",
+   "name": "Operative",
+   "group": "stealth",
+   "description": "Silent death.",
+   "identity": "The person who was never in the room. Success looks like nothing happened, and the Operative prefers it that way.",
+   "fantasy": "Unseen control: choosing the moment, the door, and the story witnesses tell afterwards.",
+   "entry": {
+    "routes": [
+     "Recruited after a job nobody can prove happened",
+     "Defected from a service that still lists the name as an asset",
+     "Self-taught in ports where being noticed was fatal"
+    ],
+    "career_mapping": [
+     "covert_operative",
+     "aegis_agent",
+     "state_officer"
+    ],
+    "kit_affinities": [
+     "START-AEGI-2",
+     "START-NOCT-1"
+    ]
+   },
+   "ranks": [
+    {
+     "id": "RNK-06-1",
+     "name": "Ghost Runner",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "first paid work"
+    },
+    {
+     "id": "RNK-06-2",
+     "name": "Quiet Hand",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "trusted with harder rooms"
+    },
+    {
+     "id": "RNK-06-3",
+     "name": "Cover Artist",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "named in referrals"
+    },
+    {
+     "id": "RNK-06-4",
+     "name": "Erasure Specialist",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "chooses assignments"
+    },
+    {
+     "id": "RNK-06-5",
+     "name": "Phantom of Record",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "teaches and certifies others"
+    },
+    {
+     "id": "RNK-06-6",
+     "name": "The Unlisted",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "legacy and succession"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "SPC-06-1",
+     "name": "Infiltrator",
+     "identity": "Enter, take, leave; alarms stay asleep"
+    },
+    {
+     "id": "SPC-06-2",
+     "name": "Extractor",
+     "identity": "People and data come out alive and unmissed"
+    },
+    {
+     "id": "SPC-06-3",
+     "name": "Saboteur",
+     "identity": "Machines fail later, elsewhere, plausibly"
+    }
+   ],
+   "core_loop": {
+    "verbs": [
+     "infiltrate",
+     "extract",
+     "erase",
+     "vanish",
+     "shadow",
+     "plant",
+     "misdirect",
+     "exfiltrate"
+    ],
+    "phases": [
+     "Study the target and its routines",
+     "Build a cover that survives small talk",
+     "Enter through the unguarded seam",
+     "Do the quiet work and scrub the trail",
+     "Leave before absence becomes evidence"
+    ]
+   },
+   "force_synergies": [
+    {
+     "ability_id": "FRC-0090",
+     "ability": "Presence Concealment",
+     "role": "the room forgets to look"
+    },
+    {
+     "ability_id": "FRC-0039",
+     "ability": "Force Cloak",
+     "role": "the last three steps nobody sees"
+    },
+    {
+     "ability_id": "FRC-0009",
+     "ability": "Force Sense",
+     "role": "patrol timing felt, not counted"
+    },
+    {
+     "ability_id": "FRC-0054",
+     "ability": "Force Phantom",
+     "role": "a decoy witness for the cameras"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "canonical_item_ids": [
+      "WPN-2027",
+      "CLO-6039"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "D",
+     "canonical_item_ids": [
+      "ARM-5005",
+      "WPN-2029"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "C",
+     "canonical_item_ids": [
+      "WPN-2006",
+      "CLO-6030"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "B",
+     "canonical_item_ids": [
+      "ARM-5018",
+      "CLO-6104"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "A",
+     "canonical_item_ids": [
+      "ARM-5083",
+      "WPN-2070"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "S",
+     "canonical_item_ids": [
+      "WPN-3072"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    }
+   ],
+   "economy": {
+    "income": "Retainers and deniable fees; payment often arrives as favours, clean papers, or silence",
+    "sinks": "Covers, bribes, disposable gear, and burning an identity before it burns back",
+    "pay_band_token": "quiet_fee",
+    "note": "bands provisional pending economy calibration; engine calculates amounts"
+   },
+   "danger_failure": [
+    "A cover that fits too well starts making its own promises",
+    "Old handlers collect debts in person",
+    "One clear holo turns a ghost into a bounty",
+    "Success breeds assignments nobody else can refuse"
+   ],
+   "reputation": [
+    {
+     "faction_id": "AEGI",
+     "standing": "Useful and watched; custody work offered with strings"
+    },
+    {
+     "faction_id": "NOCT",
+     "standing": "Respected, recruited, never fully trusted"
+    },
+    {
+     "faction_id": "CRIM",
+     "standing": "Feared as the thief thieves cannot name"
+    }
+   ],
+   "rivals": [
+    {
+     "npc_id": "CRIM002",
+     "name": "Nyra Quill",
+     "hook": "races the same vaults and leaves a calling card"
+    },
+    {
+     "npc_id": "AEGI003",
+     "name": "Riley Kade",
+     "hook": "the handler who knows every cover by smell"
+    },
+    {
+     "npc_id": "NOCT003",
+     "name": "Selka Morvain",
+     "hook": "a mirror career on the other side of the Senate"
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-06-01",
+     "title": "Lift a ledger from a counting house that swears it has none",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-06-02",
+     "title": "Walk a witness out of a locked ward in plain sight",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-06-03",
+     "title": "Swap a courier case mid-route without breaking stride",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-06-04",
+     "title": "Plant a tracker inside a sealed diplomatic pouch",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-06-05",
+     "title": "Erase a name from a prison intake manifest",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-06-06",
+     "title": "Shadow a courier who changes faces at every port",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-06-07",
+     "title": "Open a vault whose owner insists it is empty",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-06-08",
+     "title": "Extract a defector during a festival parade",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-06-09",
+     "title": "Silence an alarm that reports to three masters",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-06-10",
+     "title": "Steal back a stolen identity before it is sold",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-06-11",
+     "title": "Infiltrate a cult kitchen and poison nothing but doubt",
+     "rank_band": "S"
+    },
+    {
+     "id": "JOB-06-12",
+     "title": "Vanish a whole convoy from a checkpoint ledger",
+     "rank_band": "S"
+    }
+   ],
+   "narrator_cards": [
+    "Describe what is missing, not who took it",
+    "Witnesses remember weather, smells, a wrong shoe",
+    "Covers have appetites and debts of their own",
+    "Quiet success earns louder assignments",
+    "Never narrate the Operative being seen unless earned",
+    "Heat arrives as paperwork before it arrives as blasters"
+   ],
+   "ambition_steps": [
+    "Be nobody on any manifest",
+    "Own a cover with a real life attached",
+    "Choose which orders to refuse",
+    "Erase one debt that owns other people",
+    "Become the rumour services warn recruits about",
+    "Retire into a name nobody can burn"
+   ],
+   "mastery": "Mastery is restraint: the cleanest jobs leave the target grateful, confused, and unable to prove a crime occurred.",
+   "path_combos": [
+    {
+     "path": "Violence",
+     "identity": "the breach is silent and the room never recovers"
+    },
+    {
+     "path": "Social",
+     "identity": "every contact is a door and every door has a price"
+    },
+    {
+     "path": "Mystery",
+     "identity": "the locked thing is the point; loot is a footnote"
+    },
+    {
+     "path": "Chaos",
+     "identity": "plans are cover stories told to gravity"
+    },
+    {
+     "path": "Power",
+     "identity": "power is the file nobody else knows exists"
+    },
+    {
+     "path": "Roleplay",
+     "identity": "the cover becomes a person worth protecting"
+    },
+    {
+     "path": "Stealth",
+     "identity": "a ghost among ghosts, first to notice rivals"
+    },
+    {
+     "path": "Codebreaker",
+     "identity": "systems confess when asked the right way"
+    },
+    {
+     "path": "Balance",
+     "identity": "neither side can prove whose hand it was"
+    },
+    {
+     "path": "Scholar",
+     "identity": "the archive is raided, never burned"
+    },
+    {
+     "path": "Chosen One",
+     "identity": "fate keeps leaving doors unlocked and witnesses alive"
+    }
+   ],
+   "trait_affinities": [
+    "TR0006",
+    "TR0040",
+    "TR0059",
+    "TR0033",
+    "TR0001",
+    "TR0025"
+   ]
+  },
+  {
+   "id": "CLS-07",
+   "name": "Scout",
+   "group": "stealth",
+   "description": "Always one step ahead.",
+   "identity": "The first boots on new ground and the last voice on the comm saying turn back, or come quickly.",
+   "fantasy": "Being ahead of the map: seeing the ambush, the shortcut, and the wonder before anyone else.",
+   "entry": {
+    "routes": [
+     "Raised on routes where weather is a neighbour",
+     "Survey work for people who pay in fuel and trust",
+     "Walked away from a unit and kept walking outward"
+    ],
+    "career_mapping": [
+     "scout_ranger",
+     "beast_handler",
+     "pilot"
+    ],
+    "kit_affinities": [
+     "START-WAYF-2",
+     "START-MAND-2"
+    ]
+   },
+   "ranks": [
+    {
+     "id": "RNK-07-1",
+     "name": "Trail Runner",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "first paid work"
+    },
+    {
+     "id": "RNK-07-2",
+     "name": "Route Reader",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "trusted with harder rooms"
+    },
+    {
+     "id": "RNK-07-3",
+     "name": "Beacon Friend",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "named in referrals"
+    },
+    {
+     "id": "RNK-07-4",
+     "name": "Gate Pathfinder",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "chooses assignments"
+    },
+    {
+     "id": "RNK-07-5",
+     "name": "Chart Keeper",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "teaches and certifies others"
+    },
+    {
+     "id": "RNK-07-6",
+     "name": "First Footfall",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "legacy and succession"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "SPC-07-1",
+     "name": "Pathfinder",
+     "identity": "Routes others swear do not exist"
+    },
+    {
+     "id": "SPC-07-2",
+     "name": "Beastwise",
+     "identity": "Creatures read as weather, not monsters"
+    },
+    {
+     "id": "SPC-07-3",
+     "name": "Surveyor",
+     "identity": "Ground truth measured, marked, and sold honestly"
+    }
+   ],
+   "core_loop": {
+    "verbs": [
+     "survey",
+     "track",
+     "warn",
+     "guide",
+     "chart",
+     "forage",
+     "signal",
+     "outrun"
+    ],
+    "phases": [
+     "Read sign before choosing a route",
+     "Mark hazards and water for those behind",
+     "Test the ground the party must trust",
+     "Send word back while options still exist",
+     "Bring everyone home by a better road"
+    ]
+   },
+   "force_synergies": [
+    {
+     "ability_id": "FRC-0009",
+     "ability": "Force Sense",
+     "role": "danger felt at trail distance"
+    },
+    {
+     "ability_id": "FRC-0020",
+     "ability": "Animal Bond",
+     "role": "the wild negotiates instead of charging"
+    },
+    {
+     "ability_id": "FRC-0044",
+     "ability": "Instinctive Astrogation",
+     "role": "shortcuts the charts argue with"
+    },
+    {
+     "ability_id": "FRC-0047",
+     "ability": "Farseeing",
+     "role": "the far ridge answers first"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "canonical_item_ids": [
+      "CLO-6039",
+      "ARM-5068"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "D",
+     "canonical_item_ids": [
+      "ARM-5003",
+      "CLO-6103"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "C",
+     "canonical_item_ids": [
+      "ARM-5009",
+      "WPN-2003"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "B",
+     "canonical_item_ids": [
+      "CLO-6065",
+      "ARM-5017"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "A",
+     "canonical_item_ids": [
+      "ARM-5082",
+      "WPN-2071"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "S",
+     "canonical_item_ids": [
+      "WPN-3060"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    }
+   ],
+   "economy": {
+    "income": "Route fees, survey shares, and salvage rights on first finds",
+    "sinks": "Beacons, mounts, weather gear, and charts kept current",
+    "pay_band_token": "route_fee",
+    "note": "bands provisional pending economy calibration; engine calculates amounts"
+   },
+   "danger_failure": [
+    "First footfall means first into the trap",
+    "A sold route is a promise other people bleed on",
+    "The wild keeps receipts for arrogance",
+    "Gate weather rewrites the map mid-crossing"
+   ],
+   "reputation": [
+    {
+     "faction_id": "WAYF",
+     "standing": "Charts trusted; beacons answered first"
+    },
+    {
+     "faction_id": "RUNR",
+     "standing": "Called before any hard crossing"
+    },
+    {
+     "faction_id": "MAND",
+     "standing": "Respected for ground honestly reported"
+    }
+   ],
+   "rivals": [
+    {
+     "npc_id": "WAYF003",
+     "name": "Fenwick Arlo",
+     "hook": "charts the same approaches and races the beacon light"
+    },
+    {
+     "npc_id": "RUNR007",
+     "name": "Lira Pike",
+     "hook": "leads runners who test every Scout route"
+    },
+    {
+     "npc_id": "HUNT002",
+     "name": "Kara Nash",
+     "hook": "tracks what Scouts flush, and says so"
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-07-01",
+     "title": "Chart a safe approach to a gate nobody has crossed",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-07-02",
+     "title": "Find water where the survey says dust",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-07-03",
+     "title": "Guide refugees through a patrol seam at dawn",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-07-04",
+     "title": "Track a beast that is tracking the caravan",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-07-05",
+     "title": "Mark a landing field on a world with no name yet",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-07-06",
+     "title": "Recover a beacon swallowed by moving ice",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-07-07",
+     "title": "Scout a ruin whose doors open only at dusk",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-07-08",
+     "title": "Lead hunters away from a nesting ground",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-07-09",
+     "title": "Prove a shortcut the guild calls suicide",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-07-10",
+     "title": "Find the lost half of a split expedition",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-07-11",
+     "title": "Read a battlefield before the scavengers arrive",
+     "rank_band": "S"
+    },
+    {
+     "id": "JOB-07-12",
+     "title": "Bring a herd through a storm corridor",
+     "rank_band": "S"
+    }
+   ],
+   "narrator_cards": [
+    "Terrain is a character with moods and memory",
+    "Sign tells stories; let the Scout read them aloud",
+    "Ahead is a place, and it is lonely there",
+    "Weather warns before it wounds",
+    "Every shortcut has a toll, named or not",
+    "Home is a route kept open for others"
+   ],
+   "ambition_steps": [
+    "Name a route after someone worth remembering",
+    "Keep a beacon burning through the worst season",
+    "Chart the crossing everyone calls impossible",
+    "Teach a successor to read sign",
+    "Bring one lost expedition home whole",
+    "See the far side first and live to describe it"
+   ],
+   "mastery": "Mastery is arriving early enough that disaster becomes a story about turning back in time.",
+   "path_combos": [
+    {
+     "path": "Violence",
+     "identity": "the ambush is found first and finished on chosen ground"
+    },
+    {
+     "path": "Social",
+     "identity": "every campfire becomes a listening post"
+    },
+    {
+     "path": "Mystery",
+     "identity": "the trail itself is the mystery to solve"
+    },
+    {
+     "path": "Chaos",
+     "identity": "detours keep finding treasure and trouble"
+    },
+    {
+     "path": "Power",
+     "identity": "the wild answers to the one who listens hardest"
+    },
+    {
+     "path": "Roleplay",
+     "identity": "the guide becomes the legend travellers retell"
+    },
+    {
+     "path": "Stealth",
+     "identity": "unseen ahead, the party walks through empty traps"
+    },
+    {
+     "path": "Codebreaker",
+     "identity": "beacons and sensors confess their secrets"
+    },
+    {
+     "path": "Balance",
+     "identity": "both sides hire the same honest chart"
+    },
+    {
+     "path": "Scholar",
+     "identity": "every ruin is read before it is entered"
+    },
+    {
+     "path": "Chosen One",
+     "identity": "luck bends routes toward wonders nobody charted"
+    }
+   ],
+   "trait_affinities": [
+    "TR0003",
+    "TR0036",
+    "TR0044",
+    "TR0055",
+    "TR0069",
+    "TR0076"
+   ]
+  },
+  {
+   "id": "CLS-08",
+   "name": "Sentinel",
+   "group": "stealth",
+   "description": "Nothing escapes notice.",
+   "identity": "The watch kept so others can sleep. Sentinels hunt what hides inside the walls, including doubt.",
+   "fantasy": "Vigilance rewarded: spotting the wrong detail, naming the hidden threat, standing between it and everyone else.",
+   "entry": {
+    "routes": [
+     "Temple watch rotations that never really ended",
+     "Accord liaison work hunting Force-using fugitives",
+     "A survivor who swore nobody else would be caught unaware"
+    ],
+    "career_mapping": [
+     "jedi_order",
+     "aegis_agent",
+     "covert_operative"
+    ],
+    "kit_affinities": [
+     "START-JEDI-2",
+     "START-AEGI-2"
+    ]
+   },
+   "ranks": [
+    {
+     "id": "RNK-08-1",
+     "name": "Watch Runner",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "first paid work"
+    },
+    {
+     "id": "RNK-08-2",
+     "name": "Threshold Keeper",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "trusted with harder rooms"
+    },
+    {
+     "id": "RNK-08-3",
+     "name": "Veil Reader",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "named in referrals"
+    },
+    {
+     "id": "RNK-08-4",
+     "name": "Fugitive Hunter",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "chooses assignments"
+    },
+    {
+     "id": "RNK-08-5",
+     "name": "Warden of Approaches",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "teaches and certifies others"
+    },
+    {
+     "id": "RNK-08-6",
+     "name": "The Unblinking",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "legacy and succession"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "SPC-08-1",
+     "name": "Watcher",
+     "identity": "Posts, patrols, and patterns nobody else sees"
+    },
+    {
+     "id": "SPC-08-2",
+     "name": "Hunter",
+     "identity": "Fugitives and infiltrators run out of corners"
+    },
+    {
+     "id": "SPC-08-3",
+     "name": "Warden",
+     "identity": "Wards, seals, and thresholds held under pressure"
+    }
+   ],
+   "core_loop": {
+    "verbs": [
+     "watch",
+     "detect",
+     "intercept",
+     "report",
+     "ward",
+     "pursue",
+     "challenge",
+     "hold"
+    ],
+    "phases": [
+     "Learn what normal looks like here",
+     "Notice the detail that breaks the pattern",
+     "Verify before accusing anyone",
+     "Intercept at the threshold, not the bedside",
+     "Report so the next watch starts smarter"
+    ]
+   },
+   "force_synergies": [
+    {
+     "ability_id": "FRC-0009",
+     "ability": "Force Sense",
+     "role": "the wrong presence in a familiar room"
+    },
+    {
+     "ability_id": "FRC-0011",
+     "ability": "Force Empathy",
+     "role": "fear and intent read at the door"
+    },
+    {
+     "ability_id": "FRC-0089",
+     "ability": "Force Suppress",
+     "role": "hidden power made to show itself"
+    },
+    {
+     "ability_id": "FRC-0064",
+     "ability": "Shatterpoint",
+     "role": "the one moment the threat can break"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "canonical_item_ids": [
+      "WPN-2013",
+      "CLO-6040"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "D",
+     "canonical_item_ids": [
+      "WPN-1002",
+      "ARM-5001"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "C",
+     "canonical_item_ids": [
+      "WPN-2003",
+      "CLO-6059"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "B",
+     "canonical_item_ids": [
+      "WPN-1001",
+      "CLO-6013"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "A",
+     "canonical_item_ids": [
+      "WPN-2071",
+      "ARM-5084"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "S",
+     "canonical_item_ids": [
+      "WPN-3075"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    }
+   ],
+   "economy": {
+    "income": "Order stipends, Accord liaison fees, and witness-protection retainers",
+    "sinks": "Sensors, wards, informants, and safehouses kept ready",
+    "pay_band_token": "watch_fee",
+    "note": "bands provisional pending economy calibration; engine calculates amounts"
+   },
+   "danger_failure": [
+    "Vigilance curdles into suspicion of everyone",
+    "The watched learn the watcher's habits",
+    "False alarms cost the trust real alarms need",
+    "Some threats wear a friend's face honestly"
+   ],
+   "reputation": [
+    {
+     "faction_id": "JEDI",
+     "standing": "Trusted with the doors nobody mentions"
+    },
+    {
+     "faction_id": "AEGI",
+     "standing": "Called when custody and the Force collide"
+    },
+    {
+     "faction_id": "NOCT",
+     "standing": "Hunted politely, priced accurately"
+    }
+   ],
+   "rivals": [
+    {
+     "npc_id": "NOCT001",
+     "name": "Maren Ilvoss",
+     "hook": "plans around every watch rotation"
+    },
+    {
+     "npc_id": "SITH007",
+     "name": "Darth Serin",
+     "hook": "tests thresholds for sport and profit"
+    },
+    {
+     "npc_id": "AEGI003",
+     "name": "Riley Kade",
+     "hook": "competing custody claims, shared grudging respect"
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-08-01",
+     "title": "Guard a witness whose testimony ends a syndicate",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-08-02",
+     "title": "Find the infiltrator inside a temple kitchen staff",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-08-03",
+     "title": "Watch a gate site through a full bleed cycle",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-08-04",
+     "title": "Escort a defector past their own former students",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-08-05",
+     "title": "Audit a prison ward for a smuggled relic",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-08-06",
+     "title": "Hold a threshold while negotiators talk inside",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-08-07",
+     "title": "Track a fugitive who leaves no footprints",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-08-08",
+     "title": "Verify a miracle before pilgrims arrive",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-08-09",
+     "title": "Patrol a festival where three factions want a riot",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-08-10",
+     "title": "Seal a tomb door that opens from inside",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-08-11",
+     "title": "Identify which guard is being blackmailed",
+     "rank_band": "S"
+    },
+    {
+     "id": "JOB-08-12",
+     "title": "Stand watch over a sleeping gate guardian",
+     "rank_band": "S"
+    }
+   ],
+   "narrator_cards": [
+    "Normal is described so wrongness can shine",
+    "The Sentinel notices; the party decides",
+    "Thresholds matter: doors, oaths, first steps",
+    "Suspicion has a cost and friends pay it",
+    "Reports written tonight save lives next season",
+    "Rest is a duty the watch must schedule"
+   ],
+   "ambition_steps": [
+    "Keep one whole season without a breach",
+    "Train a watch that outlasts any one Sentinel",
+    "Name the threat behind three separate incidents",
+    "Earn the right to stand down sometimes",
+    "Hold a threshold that history remembers",
+    "Be believed the first time the alarm is raised"
+   ],
+   "mastery": "Mastery is the quiet season: nothing happened, because somebody was watching before it could.",
+   "path_combos": [
+    {
+     "path": "Violence",
+     "identity": "the intercept ends fights before they start"
+    },
+    {
+     "path": "Social",
+     "identity": "every witness becomes a sensor in the network"
+    },
+    {
+     "path": "Mystery",
+     "identity": "the pattern behind incidents is the real prey"
+    },
+    {
+     "path": "Chaos",
+     "identity": "unpredictable patrols ruin careful infiltrators"
+    },
+    {
+     "path": "Power",
+     "identity": "power answers the watch that never blinks"
+    },
+    {
+     "path": "Roleplay",
+     "identity": "the post becomes a home worth defending"
+    },
+    {
+     "path": "Stealth",
+     "identity": "a watcher among shadows, hunting their own kind"
+    },
+    {
+     "path": "Codebreaker",
+     "identity": "systems and seals are audited like suspects"
+    },
+    {
+     "path": "Balance",
+     "identity": "both sides are watched with the same honest eyes"
+    },
+    {
+     "path": "Scholar",
+     "identity": "old wardens' journals are read like orders"
+    },
+    {
+     "path": "Chosen One",
+     "identity": "fate keeps posting the Sentinel where it matters"
+    }
+   ],
+   "trait_affinities": [
+    "TR0044",
+    "TR0027",
+    "TR0057",
+    "TR0055",
+    "TR0022",
+    "TR0067"
+   ]
+  },
+  {
+   "id": "CLS-09",
+   "name": "Consular",
+   "group": "support",
+   "description": "Force is your ally.",
+   "identity": "The voice that lowers weapons. Consulars heal rooms, treaties, and occasionally the people signing them.",
+   "fantasy": "Breadth of the Force as diplomacy: calm, insight, and healing that change what a scene can become.",
+   "entry": {
+    "routes": [
+     "Temple training in counsel before combat",
+     "Diplomatic service where listening saved fleets",
+     "A healer who learned words mend what hands cannot"
+    ],
+    "career_mapping": [
+     "jedi_order",
+     "diplomat",
+     "independent_force_adept"
+    ],
+    "kit_affinities": [
+     "START-JEDI-1",
+     "START-PREC-1"
+    ]
+   },
+   "ranks": [
+    {
+     "id": "RNK-09-1",
+     "name": "Counsel Runner",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "first paid work"
+    },
+    {
+     "id": "RNK-09-2",
+     "name": "Room Reader",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "trusted with harder rooms"
+    },
+    {
+     "id": "RNK-09-3",
+     "name": "Treaty Voice",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "named in referrals"
+    },
+    {
+     "id": "RNK-09-4",
+     "name": "Mediator of Record",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "chooses assignments"
+    },
+    {
+     "id": "RNK-09-5",
+     "name": "Council Envoy",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "teaches and certifies others"
+    },
+    {
+     "id": "RNK-09-6",
+     "name": "Voice of Calm",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "legacy and succession"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "SPC-09-1",
+     "name": "Mediator",
+     "identity": "Enemies leave with terms both can keep"
+    },
+    {
+     "id": "SPC-09-2",
+     "name": "Healer",
+     "identity": "Bodies and grief tended in the same visit"
+    },
+    {
+     "id": "SPC-09-3",
+     "name": "Seer",
+     "identity": "Farseeing offered as counsel, never command"
+    }
+   ],
+   "core_loop": {
+    "verbs": [
+     "counsel",
+     "calm",
+     "persuade",
+     "reveal",
+     "heal",
+     "mediate",
+     "listen",
+     "bless"
+    ],
+    "phases": [
+     "Hear every side before naming the problem",
+     "Find the fear under the demand",
+     "Offer terms that let pride survive",
+     "Heal what the argument wounded",
+     "Leave a peace that holds without you"
+    ]
+   },
+   "force_synergies": [
+    {
+     "ability_id": "FRC-0011",
+     "ability": "Force Empathy",
+     "role": "the room's true weather"
+    },
+    {
+     "ability_id": "FRC-0012",
+     "ability": "Calming Presence",
+     "role": "weapons lower before words land"
+    },
+    {
+     "ability_id": "FRC-0003",
+     "ability": "Force Heal",
+     "role": "the argument pauses for mercy"
+    },
+    {
+     "ability_id": "FRC-0062",
+     "ability": "Battle Meditation",
+     "role": "a whole side remembers its courage"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "canonical_item_ids": [
+      "CLO-6045",
+      "WPN-2013"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "D",
+     "canonical_item_ids": [
+      "WPN-1002",
+      "CLO-6024"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "C",
+     "canonical_item_ids": [
+      "CLO-6035",
+      "WPN-2006"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "B",
+     "canonical_item_ids": [
+      "WPN-1001",
+      "CLO-6065"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "A",
+     "canonical_item_ids": [
+      "WPN-2071",
+      "CLO-6123"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "S",
+     "canonical_item_ids": [
+      "WPN-3072"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    }
+   ],
+   "economy": {
+    "income": "Envoy stipends, mediation fees, and grateful endowments",
+    "sinks": "Clinics, translators, safe passage, and gifts that open doors",
+    "pay_band_token": "envoy_fee",
+    "note": "bands provisional pending economy calibration; engine calculates amounts"
+   },
+   "danger_failure": [
+    "Neutrality reads as betrayal to the desperate",
+    "Empathy without rest becomes drowning",
+    "A peace built on one voice collapses with it",
+    "Manipulators study the Consular's mercy"
+   ],
+   "reputation": [
+    {
+     "faction_id": "JEDI",
+     "standing": "Sent where blades would make things worse"
+    },
+    {
+     "faction_id": "PREC",
+     "standing": "Trusted with precursor sites and old griefs"
+    },
+    {
+     "faction_id": "REPU",
+     "standing": "Called before votes turn into fleets"
+    }
+   ],
+   "rivals": [
+    {
+     "npc_id": "JEDI001",
+     "name": "Obi-Wan Kenobi",
+     "hook": "the standard every negotiation is measured against"
+    },
+    {
+     "npc_id": "SITH004",
+     "name": "Darth Tenebrous",
+     "hook": "offers quicker, darker settlements"
+    },
+    {
+     "npc_id": "ARCA006",
+     "name": "Dr. Sera Veylan",
+     "hook": "competing claims on what precursor sites need"
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-09-01",
+     "title": "Mediate a water dispute before harvest fails",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-09-02",
+     "title": "Calm a crowd that came to burn a clinic",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-09-03",
+     "title": "Negotiate prisoner exchange across a live front",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-09-04",
+     "title": "Heal a negotiator poisoned mid-treaty",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-09-05",
+     "title": "Counsel a young ruler out of a glorious war",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-09-06",
+     "title": "Reveal a forged order before fleets obey it",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-09-07",
+     "title": "Broker safe passage for a plague ship",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-09-08",
+     "title": "Sit with a dying warlord's confession",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-09-09",
+     "title": "Persuade a garrison to open its gates",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-09-10",
+     "title": "Translate an apology between species",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-09-11",
+     "title": "Mend a schism inside a refugee council",
+     "rank_band": "S"
+    },
+    {
+     "id": "JOB-09-12",
+     "title": "Bless a gate crossing nobody trusts",
+     "rank_band": "S"
+    }
+   ],
+   "narrator_cards": [
+    "Rooms have weather; describe its change",
+    "Listening is an action with visible effects",
+    "Mercy interrupts arguments better than threats",
+    "Terms must let both sides keep their pride",
+    "The Consular pays for calm with tiredness",
+    "Peace is maintenance, not an ending"
+   ],
+   "ambition_steps": [
+    "End one feud older than its fighters",
+    "Be requested by name by former enemies",
+    "Train mediators who need no Force at all",
+    "Heal a place, not only its people",
+    "Keep a treaty through its first betrayal",
+    "Leave every room easier to breathe in"
+   ],
+   "mastery": "Mastery is the settlement nobody loves and everybody keeps, because everyone was truly heard.",
+   "path_combos": [
+    {
+     "path": "Violence",
+     "identity": "calm with teeth; violence ends by being outlasted"
+    },
+    {
+     "path": "Social",
+     "identity": "every room is a treaty waiting for its terms"
+    },
+    {
+     "path": "Mystery",
+     "identity": "the hidden fear is found and named gently"
+    },
+    {
+     "path": "Chaos",
+     "identity": "improvised mercy where protocol failed"
+    },
+    {
+     "path": "Power",
+     "identity": "power held open-handed, never clenched"
+    },
+    {
+     "path": "Roleplay",
+     "identity": "the counsel becomes the story factions retell"
+    },
+    {
+     "path": "Stealth",
+     "identity": "quiet presence slips past guards and grudges"
+    },
+    {
+     "path": "Codebreaker",
+     "identity": "codes and ciphers of etiquette are cracked kindly"
+    },
+    {
+     "path": "Balance",
+     "identity": "both sides leave believing balance chose them"
+    },
+    {
+     "path": "Scholar",
+     "identity": "old treaties are read before new ones are drafted"
+    },
+    {
+     "path": "Chosen One",
+     "identity": "fate keeps seating the Consular beside history"
+    }
+   ],
+   "trait_affinities": [
+    "TR0005",
+    "TR0019",
+    "TR0020",
+    "TR0039",
+    "TR0064",
+    "TR0022"
+   ]
+  },
+  {
+   "id": "CLS-10",
+   "name": "Engineer",
+   "group": "support",
+   "description": "Tech serves you.",
+   "identity": "The reason the ship flies, the door opens, and the gate machine hums instead of screaming.",
+   "fantasy": "Mastery you can hear: diagnosing the fault, improvising the fix, and building what the mission wishes existed.",
+   "entry": {
+    "routes": [
+     "Dockyards where broken things paid rent",
+     "Droid shops that taught patience and wiring",
+     "Military service keeping other people's machines alive"
+    ],
+    "career_mapping": [
+     "engineer_crafter",
+     "droid_specialist",
+     "slicer"
+    ],
+    "kit_affinities": [
+     "START-HUNT-2",
+     "START-SEPA-2"
+    ]
+   },
+   "ranks": [
+    {
+     "id": "RNK-10-1",
+     "name": "Bench Runner",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "first paid work"
+    },
+    {
+     "id": "RNK-10-2",
+     "name": "Fault Finder",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "trusted with harder rooms"
+    },
+    {
+     "id": "RNK-10-3",
+     "name": "Systems Hand",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "named in referrals"
+    },
+    {
+     "id": "RNK-10-4",
+     "name": "Gatewright Adept",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "chooses assignments"
+    },
+    {
+     "id": "RNK-10-5",
+     "name": "Master Diagnostician",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "teaches and certifies others"
+    },
+    {
+     "id": "RNK-10-6",
+     "name": "Keeper of Machines",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "legacy and succession"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "SPC-10-1",
+     "name": "Mechanic",
+     "identity": "Ships, speeders, and stubborn hardware"
+    },
+    {
+     "id": "SPC-10-2",
+     "name": "Slicer",
+     "identity": "Systems persuaded, never merely forced"
+    },
+    {
+     "id": "SPC-10-3",
+     "name": "Fabricator",
+     "identity": "Parts become tools become solutions"
+    }
+   ],
+   "core_loop": {
+    "verbs": [
+     "repair",
+     "reroute",
+     "fortify",
+     "open",
+     "diagnose",
+     "fabricate",
+     "slice",
+     "maintain"
+    ],
+    "phases": [
+     "Listen to the machine before touching it",
+     "Isolate the fault from its symptoms",
+     "Improvise with what the scene provides",
+     "Test under load, not on hope",
+     "Leave notes the next engineer can trust"
+    ]
+   },
+   "force_synergies": [
+    {
+     "ability_id": "FRC-0042",
+     "ability": "Ferrokinesis",
+     "role": "metal answers careful hands"
+    },
+    {
+     "ability_id": "FRC-0009",
+     "ability": "Force Sense",
+     "role": "the stressed strut felt before it sings"
+    },
+    {
+     "ability_id": "FRC-0018",
+     "ability": "Psychometry",
+     "role": "a tool remembers its last failure"
+    },
+    {
+     "ability_id": "FRC-0092",
+     "ability": "Crystal Attunement",
+     "role": "kyber seated true in its housing"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "canonical_item_ids": [
+      "ARM-5066",
+      "CLO-6040"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "D",
+     "canonical_item_ids": [
+      "ARM-5002",
+      "WPN-2012"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "C",
+     "canonical_item_ids": [
+      "CLO-6119",
+      "ARM-5039"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "B",
+     "canonical_item_ids": [
+      "ARM-5023",
+      "CLO-6032"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "A",
+     "canonical_item_ids": [
+      "ARM-5082",
+      "WPN-2069"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "S",
+     "canonical_item_ids": [
+      "WPN-3082"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    }
+   ],
+   "economy": {
+    "income": "Repair fees, salvage shares, and fabrication commissions",
+    "sinks": "Parts, tools, droid upkeep, and workshop rent",
+    "pay_band_token": "workshop_fee",
+    "note": "bands provisional pending economy calibration; engine calculates amounts"
+   },
+   "danger_failure": [
+    "Improvised fixes keep appointments later",
+    "Every faction wants the gate machine explained",
+    "Salvage rights start fights in quiet hangars",
+    "A beloved droid is a hostage with opinions"
+   ],
+   "reputation": [
+    {
+     "faction_id": "CORP",
+     "standing": "Warranty disputes settled by reputation alone"
+    },
+    {
+     "faction_id": "WAYF",
+     "standing": "Beacons and relays beg for this visit"
+    },
+    {
+     "faction_id": "SEPA",
+     "standing": "Field workshops open their doors first"
+    }
+   ],
+   "rivals": [
+    {
+     "npc_id": "VAGA012",
+     "name": "Chief Engineer Sandra Lewis",
+     "hook": "the benchmark every repair is judged against"
+    },
+    {
+     "npc_id": "CORP006",
+     "name": "Tal Oris",
+     "hook": "warranty law wielded like a hydrospanner"
+    },
+    {
+     "npc_id": "WAYF001",
+     "name": "Hollis Brandt",
+     "hook": "beacon craft against ship craft, friendly and fierce"
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-10-01",
+     "title": "Restart a gate machine that hums in the wrong key",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-10-02",
+     "title": "Repair a ship with parts from its own wreck",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-10-03",
+     "title": "Slice a vault door that answers only to dead codes",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-10-04",
+     "title": "Fortify a clinic against a coming storm",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-10-05",
+     "title": "Rebuild a droid that remembers being someone",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-10-06",
+     "title": "Reroute power through a flooded reactor deck",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-10-07",
+     "title": "Open a precursor lock without waking its guard",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-10-08",
+     "title": "Maintain beacons through a solar storm",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-10-09",
+     "title": "Fabricate a prosthetic from battlefield salvage",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-10-10",
+     "title": "Diagnose a haunting that is only harmonics",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-10-11",
+     "title": "Salvage a drive core before pirates arrive",
+     "rank_band": "S"
+    },
+    {
+     "id": "JOB-10-12",
+     "title": "Teach a village to keep its own water plant",
+     "rank_band": "S"
+    }
+   ],
+   "narrator_cards": [
+    "Machines have voices; let them be heard",
+    "Diagnosis is drama: symptoms lie, faults confess",
+    "Improvisation costs parts, time, or pride",
+    "Notes left behind are a kindness with plot weight",
+    "Droids are colleagues, not furniture",
+    "A fix tested under load earns its celebration"
+   ],
+   "ambition_steps": [
+    "Build a workshop apprentices beg to join",
+    "Restore one machine history wrote off",
+    "Leave every system better documented than found",
+    "Earn salvage rights nobody disputes",
+    "Keep a gate machine singing true for a season",
+    "Teach machines to be maintained, not worshipped"
+   ],
+   "mastery": "Mastery is the repair nobody notices, because the machine simply never fails again.",
+   "path_combos": [
+    {
+     "path": "Violence",
+     "identity": "the breach is a door opened from the wrong side"
+    },
+    {
+     "path": "Social",
+     "identity": "every workshop becomes a negotiation table"
+    },
+    {
+     "path": "Mystery",
+     "identity": "the fault is a mystery with a confession inside"
+    },
+    {
+     "path": "Chaos",
+     "identity": "improvised fixes held together by genius and tape"
+    },
+    {
+     "path": "Power",
+     "identity": "power is a reactor persuaded to behave"
+    },
+    {
+     "path": "Roleplay",
+     "identity": "the beloved machine becomes a character"
+    },
+    {
+     "path": "Stealth",
+     "identity": "quiet hands inside loud systems, unseen"
+    },
+    {
+     "path": "Codebreaker",
+     "identity": "every lock is a sentence waiting to be read"
+    },
+    {
+     "path": "Balance",
+     "identity": "both sides' machines get fixed, neither gets weapons"
+    },
+    {
+     "path": "Scholar",
+     "identity": "old schematics are honoured and improved"
+    },
+    {
+     "path": "Chosen One",
+     "identity": "fate keeps breaking the one machine only this Engineer can save"
+    }
+   ],
+   "trait_affinities": [
+    "TR0004",
+    "TR0008",
+    "TR0016",
+    "TR0026",
+    "TR0063",
+    "TR0072"
+   ]
+  },
+  {
+   "id": "CLS-11",
+   "name": "Scholar",
+   "group": "support",
+   "description": "Ancient secrets.",
+   "identity": "The reader of dead languages and live consequences. Scholars know what the ruin is before it wakes.",
+   "fantasy": "Knowledge as power: identifying the relic, translating the warning, and being right in time.",
+   "entry": {
+    "routes": [
+     "Archives that rewarded dangerous curiosity",
+     "Field digs where the past objected to visitors",
+     "A teacher's library inherited with its debts"
+    ],
+    "career_mapping": [
+     "archaeologist",
+     "diplomat",
+     "jedi_order"
+    ],
+    "kit_affinities": [
+     "START-ARCA-1",
+     "START-PREC-1"
+    ]
+   },
+   "ranks": [
+    {
+     "id": "RNK-11-1",
+     "name": "Stack Runner",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "first paid work"
+    },
+    {
+     "id": "RNK-11-2",
+     "name": "Margin Reader",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "trusted with harder rooms"
+    },
+    {
+     "id": "RNK-11-3",
+     "name": "Field Archivist",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "named in referrals"
+    },
+    {
+     "id": "RNK-11-4",
+     "name": "Relic Identifier",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "chooses assignments"
+    },
+    {
+     "id": "RNK-11-5",
+     "name": "Keeper of Context",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "teaches and certifies others"
+    },
+    {
+     "id": "RNK-11-6",
+     "name": "Living Index",
+     "unlock": "earned in play; engine owns thresholds",
+     "privilege": "legacy and succession"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "SPC-11-1",
+     "name": "Archivist",
+     "identity": "Records found, joined, and made to confess"
+    },
+    {
+     "id": "SPC-11-2",
+     "name": "Field Scholar",
+     "identity": "Ruins read in person, carefully"
+    },
+    {
+     "id": "SPC-11-3",
+     "name": "Relic Reader",
+     "identity": "Provenance traced before power is touched"
+    }
+   ],
+   "core_loop": {
+    "verbs": [
+     "research",
+     "translate",
+     "identify",
+     "warn",
+     "catalogue",
+     "excavate",
+     "cite",
+     "preserve"
+    ],
+    "phases": [
+     "Ask what the source wants believed",
+     "Cross-check the claim against the ground",
+     "Translate warning before treasure",
+     "Name the thing and its history",
+     "Publish, preserve, or bury with intent"
+    ]
+   },
+   "force_synergies": [
+    {
+     "ability_id": "FRC-0018",
+     "ability": "Psychometry",
+     "role": "the relic tells on its owners"
+    },
+    {
+     "ability_id": "FRC-0047",
+     "ability": "Farseeing",
+     "role": "context arriving from far away"
+    },
+    {
+     "ability_id": "FRC-0019",
+     "ability": "Projected Telepathy",
+     "role": "dead tongues made briefly clear"
+    },
+    {
+     "ability_id": "FRC-0073",
+     "ability": "Flow-Walking",
+     "role": "witnessing the past without touching it"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "canonical_item_ids": [
+      "CLO-6045",
+      "CLO-6039"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "D",
+     "canonical_item_ids": [
+      "CLO-6024",
+      "WPN-2029"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "C",
+     "canonical_item_ids": [
+      "CLO-6059",
+      "CLO-6119"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "B",
+     "canonical_item_ids": [
+      "CLO-6013",
+      "WPN-1001"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "A",
+     "canonical_item_ids": [
+      "WPN-2071",
+      "CLO-6123"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    },
+    {
+     "tier": "S",
+     "canonical_item_ids": [
+      "WPN-3060"
+     ],
+     "source": "canonical gear tables only; named canon items excluded"
+    }
+   ],
+   "economy": {
+    "income": "Research retainers, identification fees, and archive endowments",
+    "sinks": "Expeditions, preservation, bribes for stacks access",
+    "pay_band_token": "archive_fee",
+    "note": "bands provisional pending economy calibration; engine calculates amounts"
+   },
+   "danger_failure": [
+    "Some texts are traps with footnotes",
+    "Provenance makes powerful enemies",
+    "Being right early looks like causing it",
+    "Relics remember being studied"
+   ],
+   "reputation": [
+    {
+     "faction_id": "ARCA",
+     "standing": "Stacks open; field reports believed"
+    },
+    {
+     "faction_id": "PREC",
+     "standing": "Called before precursor doors are touched"
+    },
+    {
+     "faction_id": "JEDI",
+     "standing": "Holocron questions routed here first"
+    }
+   ],
+   "rivals": [
+    {
+     "npc_id": "ARCA001",
+     "name": "Soren Vale",
+     "hook": "head archivist, gatekeeper of every stack"
+    },
+    {
+     "npc_id": "ARCA004",
+     "name": "Lyra Jett",
+     "hook": "field scholar racing the same ruins"
+    },
+    {
+     "npc_id": "SHBR004",
+     "name": "Anselm Quire",
+     "hook": "sealed testimony against open archives"
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-11-01",
+     "title": "Translate a warning carved inside a gate frame",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-11-02",
+     "title": "Identify a relic before the auction sells it",
+     "rank_band": "E"
+    },
+    {
+     "id": "JOB-11-03",
+     "title": "Prove a founding myth is a forgery",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-11-04",
+     "title": "Excavate a library that floods at high tide",
+     "rank_band": "D"
+    },
+    {
+     "id": "JOB-11-05",
+     "title": "Catalogue a tomb without waking its tenant",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-11-06",
+     "title": "Trace a stolen holocron through three owners",
+     "rank_band": "C"
+    },
+    {
+     "id": "JOB-11-07",
+     "title": "Warn a colony off a cursed water source",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-11-08",
+     "title": "Read a battle from its buried supply lists",
+     "rank_band": "B"
+    },
+    {
+     "id": "JOB-11-09",
+     "title": "Preserve songs a dying species still sings",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-11-10",
+     "title": "Decipher precursor star charts in a cave",
+     "rank_band": "A"
+    },
+    {
+     "id": "JOB-11-11",
+     "title": "Authenticate a treaty nobody wants to be real",
+     "rank_band": "S"
+    },
+    {
+     "id": "JOB-11-12",
+     "title": "Recover the index to a burned archive",
+     "rank_band": "S"
+    }
+   ],
+   "narrator_cards": [
+    "Sources have motives; show them",
+    "Translation choices change what happens next",
+    "Warnings are read before treasure is touched",
+    "Footnotes can be foreshadowing",
+    "Knowledge costs access, trust, or sleep",
+    "The past comments on the present, dryly"
+   ],
+   "ambition_steps": [
+    "Publish the work rivals must cite",
+    "Save one archive from fire, flood, or politics",
+    "Name the thing everyone else mislabels",
+    "Teach students to doubt their teacher kindly",
+    "Return one relic to its rightful context",
+    "Be believed before the ruin wakes"
+   ],
+   "mastery": "Mastery is context: the same relic is treasure, evidence, or weapon depending on who truly knows it.",
+   "path_combos": [
+    {
+     "path": "Violence",
+     "identity": "the warning is shouted early enough to matter"
+    },
+    {
+     "path": "Social",
+     "identity": "every archive is a room to be won over"
+    },
+    {
+     "path": "Mystery",
+     "identity": "the mystery is the point; answers are earned"
+    },
+    {
+     "path": "Chaos",
+     "identity": "improvised citations under collapsing ceilings"
+    },
+    {
+     "path": "Power",
+     "identity": "power is knowing exactly what not to touch"
+    },
+    {
+     "path": "Roleplay",
+     "identity": "the research becomes the legend students retell"
+    },
+    {
+     "path": "Stealth",
+     "identity": "quiet stacks, quieter thefts of truth"
+    },
+    {
+     "path": "Codebreaker",
+     "identity": "ciphers confess to patient readers"
+    },
+    {
+     "path": "Balance",
+     "identity": "both sides' histories are read with the same care"
+    },
+    {
+     "path": "Scholar",
+     "identity": "the scholar's scholar, deep in the deep stacks"
+    },
+    {
+     "path": "Chosen One",
+     "identity": "fate keeps shelving the needed book within reach"
+    }
+   ],
+   "trait_affinities": [
+    "TR0001",
+    "TR0013",
+    "TR0034",
+    "TR0055",
+    "TR0071",
+    "TR0025"
+   ]
+  }
+ ],
+ "counts": {
+  "classes": 6,
+  "ranks": 36,
+  "specializations": 18,
+  "seed_jobs": 72,
+  "narrator_cards": 36,
+  "path_combos": 66,
+  "force_synergies": 24,
+  "rivals": 18
+ }
+}
