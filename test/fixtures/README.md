@@ -33,6 +33,8 @@ shape, references and provenance.
 | `relic_traits.json` | 27 | Trait/protection flavour per gate site. Alignment label and corruption fields are excluded pending Nathan's provenance call — corruption is assigned by provenance, never as a template stat. The 5 sheet artifact samples are traceability only, not merged into site rows |
 | `portrait_observations.json` | 20 | D-007 portrait.observation.v1 matrix (docs/width-targets.md): Equipped/Injury/Cybernetic/Condition/Disguise × observed/unseen/unchanged/cleared, synthetic only. Expected display is the last observed state; each row carries a forbidden private marker in the concealed input. Validator replicates `tools/portrait_view.py` details(); Dart/offline projection checks are ChatGPT's once wired |
 
+| `force_abilities.v1.json` | 95 | A-015 force.abilities.v1 roster pre-fill: E8/D17/C29/B24/A10/S7, Universal 55 / Dark 19 / Light 21, 5 ichor/Nightsister variants, 92 learnable + 3 not-learnable plot devices; engine-token effects, cost ladder E2/D4/C6/B8/A12/S16, drift/witness tags instead of template corruption. No ability verb reads it yet; the Abilities sheet is unreachable (IDs 404), so the schema v2 roster CSV in A-015 is the import record |
+
 Mods, enhancements and enhancement currency are explicitly excluded
 from conversion: they need per-instance socket identity, which
 name-keyed PC items do not have yet. Mod recipes appear in

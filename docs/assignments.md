@@ -73,6 +73,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **WIRE:** ChatGPT accepts/reassigns `A-` requests it will consume this milestone; the rest stay open with a target milestone.
 - **FILL / VERIFY / POLISH:** shortfalls, validator gaps, and flag batches become new notes with counts; milestone close sweeps the board (§2 rule 4).
 
+
+### A-015 · Wire Force abilities: verb, cost scale, drift, kits (roster supplied)
+
+- **From → To:** Muse → ChatGPT · **Status:** open
+- **Strength rationale:** new verb/state/progression axis = LENGTH; roster, fixture, validator supplied as WIDTH so wiring is mechanical.
+- **Task:** Nathan directive (deepdive Force abilities, fully enhance) supplied as data: 95 abilities FRC-0001..FRC-0095 (E8/D17/C29/B24/A10/S7; Universal 55, Dark 19, Light 21; alter 59/control 20/sense 16; 5 ichor/Nightsister; 92 learnable + 3 not-learnable S plot devices). Samples FRC-0001..0005 enhanced in place (Barrier cost 5→6 onto the ladder); FRC-0006 Force Shield minted as Mind Trick's dangling counter. Wire: (1) ability verb + `abilities[]` population (today permanently empty); (2) cost scale vs the flat-10 generic force check (ladder E2/D4/C6/B8/A12/S16 supplied; alignment cost multipliers are your/Nathan's call); (3) alignment gating + CRP-on-use from `drift_dark|witnessed` and conditional drift tags — provenance/choice only, never template corruption; (4) narrator ability cards; (5) enemy/boss FRC kits (3–5 signature powers) replacing free-text inhabitant ability strings.
+- **Inputs / seams:** `test/fixtures/force_abilities.v1.json` (force.abilities.v1, full fields incl. prerequisite/learn_source/cooldown/scaling), validator `force_abilities_errors()` in `tools/cross_reference.py`, import-ready schema v2 roster CSV + design report with the PR. **Sheet blocked:** Abilities/Weapons live IDs 404 in the connected account; no duplicate sheet created — Nathan to re-share/relink, then schema v2 decision (15 cols, Weight dropped) + new pinned `sheet_export.json` revision at sync.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutation tests bite (omitted row, dangling counter, off-ladder cost, free-text effect, canon lint, stripped drift tags, sample rename); drift 0/0 (no closure source touched).
+- **Opened:** 2026-12-30 · 1.18.0 · **Updated:** 2026-12-30
+
 ## 4. Open assignments
 
 D-001 through D-008 have been reviewed. Closed records below retain their original evidence. Open implementation requests remain assigned to ChatGPT.
