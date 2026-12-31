@@ -1,0 +1,1921 @@
+{
+  "schema": "bounty.hunting.v1",
+  "source": "A-029 WIDTH pre-fill (Nathan directive 2026-12-30)",
+  "revision": "2026-12-30",
+  "meta": {
+    "purpose": "Bounty hunter career/path: satisfying, profitable, dangerous. Engine computes every payout, alert and rival tick; narrator receives results.",
+    "merge_order": "after #60 (accord heat A-028) and #61 integration; union rebase on shared files",
+    "ship_prisoner_hold": "fixture-only flag: no ship schema exists, so the hold is a contract/transport state (ENM-0029 rig + CLO-6107 frame), not a sheet item"
+  },
+  "path": {
+    "id": "bounty_hunter",
+    "entry": {
+      "requirements": [
+        "guild_registration",
+        "licence_fee_250cr",
+        "no_active_aurek_warrant"
+      ],
+      "starting_gear_refs": [
+        "CLO-6099",
+        "CSM-9201",
+        "WPN-3023"
+      ],
+      "note": "entry fee is most of a 300cr start: the first contract is the tutorial and the risk"
+    },
+    "licence_tiers": [
+      {
+        "id": "unlicensed",
+        "guild_cut_pct": 0,
+        "legal_cover": false,
+        "max_tier": "D",
+        "note": "no cut, no cover: arrest, no board access, code breach to poach"
+      },
+      {
+        "id": "provisional",
+        "guild_cut_pct": 15,
+        "legal_cover": true,
+        "max_tier": "D",
+        "note": "board access at posting hubs LOC023/LOC007"
+      },
+      {
+        "id": "licensed",
+        "guild_cut_pct": 10,
+        "legal_cover": true,
+        "max_tier": "B",
+        "note": "Accord capture contracts unlock"
+      },
+      {
+        "id": "sealed",
+        "guild_cut_pct": 5,
+        "legal_cover": true,
+        "max_tier": "S",
+        "note": "sealed pucks, named-hunt invitations"
+      }
+    ],
+    "ranks": [
+      {
+        "rank": 1,
+        "title": "Puck Runner",
+        "standing_min": 0,
+        "unlocks": [
+          "E/D board",
+          "tracking fob rental"
+        ]
+      },
+      {
+        "rank": 2,
+        "title": "Licensed Hunter",
+        "standing_min": 15,
+        "unlocks": [
+          "C board",
+          "Accord capture terms"
+        ]
+      },
+      {
+        "rank": 3,
+        "title": "Tracker",
+        "standing_min": 30,
+        "unlocks": [
+          "B board",
+          "house specialty"
+        ]
+      },
+      {
+        "rank": 4,
+        "title": "Remand Specialist",
+        "standing_min": 45,
+        "unlocks": [
+          "carbonite transport contracts",
+          "inhibitor collar issue"
+        ]
+      },
+      {
+        "rank": 5,
+        "title": "Sealed Hunter",
+        "standing_min": 60,
+        "unlocks": [
+          "A board",
+          "sealed pucks"
+        ]
+      },
+      {
+        "rank": 6,
+        "title": "Named Hunter",
+        "standing_min": 75,
+        "unlocks": [
+          "S board",
+          "named hunts"
+        ]
+      },
+      {
+        "rank": 7,
+        "title": "Guild Legend",
+        "standing_min": 90,
+        "unlocks": [
+          "board arbitration",
+          "mentor contracts",
+          "house founding"
+        ]
+      }
+    ],
+    "guild_standing": {
+      "range": [
+        0,
+        100
+      ],
+      "gains": "delivered as specified +2..+6 by tier; clean method +1; discretion +1",
+      "losses": "wrong terms -8; collateral harm -5; poaching -15; code breach -40 and expulsion hearing"
+    },
+    "notoriety": {
+      "range": [
+        0,
+        100
+      ],
+      "note": "separate from standing and from Accord heat: fame that makes targets flee, bribe or ambush; at 70+ independent hunters may take a contract on the hunter"
+    }
+  },
+  "reputation_types": [
+    {
+      "id": "professional",
+      "earned_by": "delivered as specified, low collateral",
+      "effect": "issuers offer alive terms first"
+    },
+    {
+      "id": "ghost",
+      "earned_by": "discretion bonuses, unseen approach",
+      "effect": "targets alert slower"
+    },
+    {
+      "id": "butcher",
+      "earned_by": "dead deliveries on either terms, collateral harm",
+      "effect": "alive terms dry up; fear opens doors"
+    },
+    {
+      "id": "honorable",
+      "earned_by": "surrenders accepted, bargains kept",
+      "effect": "surrender offers come easier"
+    },
+    {
+      "id": "merciless",
+      "earned_by": "no surrender accepted",
+      "effect": "targets fight to the death"
+    },
+    {
+      "id": "code_breaker",
+      "earned_by": "poaching, confidentiality breach, wrong terms",
+      "effect": "expulsion; becomes a posted target"
+    }
+  ],
+  "guild_code": [
+    {
+      "id": "deliver_as_specified",
+      "rule": "Alive means alive and unharmed beyond the struggle; dead means proof, not a story",
+      "breach": "standing -8, pay docked"
+    },
+    {
+      "id": "no_poaching",
+      "rule": "A claimed puck is another hunter's contract until it expires or they fall",
+      "breach": "standing -15"
+    },
+    {
+      "id": "confidentiality",
+      "rule": "Issuer, terms and target stay sealed until settlement",
+      "breach": "standing -15, issuer blacklist"
+    },
+    {
+      "id": "no_collateral_contracts",
+      "rule": "Bystanders are not part of the price",
+      "breach": "standing -5 per harmed bystander, heat applies"
+    },
+    {
+      "id": "proof_before_pay",
+      "rule": "Settlement needs the specified proof: live remand, custody receipt, body or biometric, item intact",
+      "breach": "no pay"
+    },
+    {
+      "id": "code_breaker_posted",
+      "rule": "Expelled hunters are posted on the board they broke",
+      "breach": "become a contract target"
+    }
+  ],
+  "houses": [
+    {
+      "id": "house_remand",
+      "name": "House Remand",
+      "specialty": "alive capture and Accord custody",
+      "bonus": "capture terms +5% net"
+    },
+    {
+      "id": "house_long_eye",
+      "name": "House Long Eye",
+      "specialty": "tracking and investigation",
+      "bonus": "intel actions alert -1"
+    },
+    {
+      "id": "house_slab",
+      "name": "House Slab",
+      "specialty": "carbonite transport",
+      "bonus": "transport risk halved"
+    },
+    {
+      "id": "house_quiet_door",
+      "name": "House Quiet Door",
+      "specialty": "discretion and surrender negotiation",
+      "bonus": "discretion bonus +5%"
+    },
+    {
+      "id": "house_red_ledger",
+      "name": "House Red Ledger",
+      "specialty": "dead terms and syndicate work",
+      "bonus": "dead terms +10% net, standing gains halved"
+    }
+  ],
+  "contract_types": [
+    {
+      "id": "alive",
+      "terms_mult": "tier alive multiplier 1.5-4.0",
+      "proof": "live_remand"
+    },
+    {
+      "id": "dead",
+      "terms_mult": 1.0,
+      "proof": "body_or_biometric"
+    },
+    {
+      "id": "either",
+      "terms_mult": 1.25,
+      "proof": "body_or_live_remand",
+      "note": "alive delivery still earns the alive multiplier if the issuer accepts"
+    },
+    {
+      "id": "capture",
+      "terms_mult": "tier alive multiplier",
+      "proof": "accord_custody_receipt",
+      "note": "Aegis Accord alive doctrine; custody Cresh/Besh/Aurek/Aurek-Sealed"
+    },
+    {
+      "id": "retrieval",
+      "terms_mult": 1.5,
+      "proof": "item_or_person_intact"
+    }
+  ],
+  "payout_bands": [
+    {
+      "tier": "E",
+      "dead_low": 200,
+      "dead_high": 500,
+      "alive_mult": 1.5,
+      "alive_low": 300,
+      "alive_high": 750,
+      "licence_min": "provisional",
+      "rank_min": 1
+    },
+    {
+      "tier": "D",
+      "dead_low": 500,
+      "dead_high": 1400,
+      "alive_mult": 1.75,
+      "alive_low": 875,
+      "alive_high": 2450,
+      "licence_min": "provisional",
+      "rank_min": 1
+    },
+    {
+      "tier": "C",
+      "dead_low": 1400,
+      "dead_high": 4500,
+      "alive_mult": 2.0,
+      "alive_low": 2800,
+      "alive_high": 9000,
+      "licence_min": "licensed",
+      "rank_min": 2
+    },
+    {
+      "tier": "B",
+      "dead_low": 4500,
+      "dead_high": 12000,
+      "alive_mult": 2.5,
+      "alive_low": 11250,
+      "alive_high": 30000,
+      "licence_min": "licensed",
+      "rank_min": 3
+    },
+    {
+      "tier": "A",
+      "dead_low": 12000,
+      "dead_high": 35000,
+      "alive_mult": 3.0,
+      "alive_low": 36000,
+      "alive_high": 105000,
+      "licence_min": "sealed",
+      "rank_min": 5
+    },
+    {
+      "tier": "S",
+      "dead_low": 35000,
+      "dead_high": 100000,
+      "alive_mult": 4.0,
+      "alive_low": 140000,
+      "alive_high": 400000,
+      "licence_min": "sealed",
+      "rank_min": 6
+    }
+  ],
+  "payout_formula": {
+    "formula": "net = round(base * terms_mult * danger_mult * (1 + bonuses) * (1 - guild_cut)) - costs",
+    "danger_mult": {
+      "none": 1.0,
+      "escort_pair": 1.25,
+      "armed_crew": 1.5,
+      "fortified": 1.75,
+      "faction_protected": 2.0,
+      "force_user": 2.0
+    },
+    "bonuses": {
+      "speed": 0.1,
+      "discretion": 0.15,
+      "clean": 0.2,
+      "no_collateral": 0.1
+    },
+    "guild_cut": {
+      "provisional": 0.15,
+      "licensed": 0.1,
+      "sealed": 0.05,
+      "unlicensed": 0.0
+    },
+    "costs_ledger": [
+      "travel",
+      "intel_bribes",
+      "gear_consumed",
+      "medical",
+      "ship_repairs",
+      "licence_fees",
+      "informant_fees"
+    ],
+    "note": "engine computes; narrator never calculates. Net can go negative: a cheap contract badly run loses money"
+  },
+  "reconciliation": [
+    {
+      "scale": "contract fees (routine 200-500, sensitive 500-1400, critical 1400-4500)",
+      "maps_to": "tiers E, D, C dead/either base bands exactly"
+    },
+    {
+      "scale": "Aegis warrant formula alive approx 375-11250 by custody",
+      "maps_to": "capture terms E-C alive bands (300-9000) with danger/bonus headroom to the warrant ceiling"
+    },
+    {
+      "scale": "Accord heat offense bounties 150-250000 (price on a criminal)",
+      "maps_to": "not hunter pay: it posts the contract; B tier starts where independent hunters engage (10000cr), S alive ceiling 400000 only for sealed named hunts above the heat table"
+    },
+    {
+      "scale": "gear prices E80-450 to S5000-15000, start 300cr",
+      "maps_to": "one clean C contract funds B gear; one B contract funds A gear; entry fee 250cr leaves the first puck as the stakes"
+    }
+  ],
+  "heat_reference": {
+    "bands": [
+      "clear",
+      "noted",
+      "inquiry",
+      "wanted",
+      "hunted",
+      "sealed_hunt",
+      "aurek_manhunt"
+    ],
+    "independent_hunter_engagement_credits": 10000,
+    "black_market_floor_heat": 40,
+    "aura_floor_heat": 70,
+    "note": "accord.heat.v1 (A-028) referenced, not duplicated: a hunter who harms bystanders gains heat like anyone"
+  },
+  "target_generation": {
+    "archetypes": [
+      "skip_tracer_debtor",
+      "petty_smuggler",
+      "dock_thief",
+      "forger",
+      "bail_jumper",
+      "data_thief",
+      "smuggler_captain",
+      "deserter",
+      "assassin",
+      "slaver",
+      "spy",
+      "pirate",
+      "cult_leader",
+      "crime_boss",
+      "rogue_agent",
+      "fixer",
+      "exile_warrior",
+      "rogue_scientist",
+      "warlord",
+      "fallen_jedi",
+      "rogue_officer",
+      "prison_broker",
+      "sith_acolyte",
+      "escaped_prisoner",
+      "rival_legend",
+      "relic_thief"
+    ],
+    "traits_counters": [
+      {
+        "trait": "augmented_strength",
+        "counter_item": "CLO-6100"
+      },
+      {
+        "trait": "lightsaber",
+        "counter_item": "CLO-6102"
+      },
+      {
+        "trait": "force_user",
+        "counter_item": "CLO-6105"
+      },
+      {
+        "trait": "aurek_force_user",
+        "counter_item": "CLO-6106"
+      },
+      {
+        "trait": "fast_runner",
+        "counter_item": "CSM-9202"
+      },
+      {
+        "trait": "armored",
+        "counter_item": "CSM-9203"
+      },
+      {
+        "trait": "ship_escape",
+        "counter_item": "CSM-9204"
+      },
+      {
+        "trait": "long_transport",
+        "counter_item": "CLO-6108"
+      },
+      {
+        "trait": "struggles_in_transit",
+        "counter_item": "ENM-0029"
+      },
+      {
+        "trait": "fragile_in_stasis",
+        "counter_item": "ENM-0030"
+      },
+      {
+        "trait": "sedation_resistant",
+        "counter_item": "CSM-9206"
+      },
+      {
+        "trait": "vanishes_offworld",
+        "counter_item": "CLO-6104"
+      }
+    ],
+    "protection": [
+      "none",
+      "escort_pair",
+      "armed_crew",
+      "fortified",
+      "faction_protected",
+      "force_user"
+    ],
+    "twists": [
+      "archive_burns_on_breach",
+      "aura_sickens_pursuers",
+      "bribe_offer_standing",
+      "brother_is_law",
+      "burns_evidence",
+      "captives_as_shield",
+      "converts_block_the_door",
+      "crew_loyal_to_death",
+      "crew_will_scatter",
+      "dead_drop_trap",
+      "dead_man_switch",
+      "decoy_sibling",
+      "demands_single_combat",
+      "double_agent",
+      "fleet_is_the_escort",
+      "governor_is_the_shield",
+      "hiding_in_plain_sight",
+      "honor_duel_offered",
+      "hostage_governor",
+      "hostage_trusts_him",
+      "identity_is_a_mask",
+      "knows_every_trick",
+      "knows_hunter_name",
+      "ledger_is_the_prize",
+      "martyrdom_planned",
+      "never_seen_twice",
+      "orders_are_coded",
+      "pays_double_to_walk",
+      "purge_clock_running",
+      "relic_in_hand",
+      "ring_children_as_lookouts",
+      "rival_already_hunting",
+      "routes_shift_hourly",
+      "samples_in_transit",
+      "ship_is_the_fortress",
+      "wants_to_defect"
+    ],
+    "generator": "archetype x crime x location x protection x twist x terms; named hunts hand-authored above the generator"
+  },
+  "tracking_loop": {
+    "intel_levels": [
+      {
+        "level": 0,
+        "reveals": "name and crime only"
+      },
+      {
+        "level": 1,
+        "reveals": "last known location"
+      },
+      {
+        "level": 2,
+        "reveals": "habits and haunts"
+      },
+      {
+        "level": 3,
+        "reveals": "protection and escape route"
+      },
+      {
+        "level": 4,
+        "reveals": "trait and counter"
+      },
+      {
+        "level": 5,
+        "reveals": "confrontation opening"
+      }
+    ],
+    "intel_actions": [
+      {
+        "id": "ask_dockside",
+        "alert_delta": 1,
+        "intel_gain": 1
+      },
+      {
+        "id": "bribe_informant",
+        "alert_delta": 0,
+        "intel_gain": 1,
+        "cost": "informant_fees"
+      },
+      {
+        "id": "slice_manifest",
+        "alert_delta": 1,
+        "intel_gain": 1
+      },
+      {
+        "id": "plant_tracker",
+        "alert_delta": 0,
+        "intel_gain": 2,
+        "item": "CSM-9204"
+      },
+      {
+        "id": "stake_out",
+        "alert_delta": 0,
+        "intel_gain": 1
+      },
+      {
+        "id": "shake_down_associate",
+        "alert_delta": 2,
+        "intel_gain": 2
+      },
+      {
+        "id": "guild_records",
+        "alert_delta": 0,
+        "intel_gain": 1,
+        "gate": "licensed"
+      },
+      {
+        "id": "accord_file",
+        "alert_delta": 0,
+        "intel_gain": 2,
+        "gate": "capture_terms"
+      }
+    ],
+    "alert_bands": [
+      {
+        "id": "unaware",
+        "low": 0,
+        "high": 2
+      },
+      {
+        "id": "uneasy",
+        "low": 3,
+        "high": 5
+      },
+      {
+        "id": "alerted",
+        "low": 6,
+        "high": 8
+      },
+      {
+        "id": "fleeing",
+        "low": 9,
+        "high": 10
+      }
+    ],
+    "note": "investigation before violence: intel 4+ reveals the counter; alert 9+ the target runs or sets a trap"
+  },
+  "confrontation_outcomes": [
+    {
+      "id": "surrender",
+      "when": "outmatched, honorable reputation, intel opening used",
+      "result": "alive delivery, clean bonus eligible"
+    },
+    {
+      "id": "bribe_offer",
+      "when": "wealthy target",
+      "result": "accepting is code breach if reported; refusing raises standing"
+    },
+    {
+      "id": "spare_and_release",
+      "when": "target innocent or framed",
+      "result": "no pay, standing risk, story continues"
+    },
+    {
+      "id": "extort",
+      "when": "hunter leverage",
+      "result": "pay without delivery; code_breaker drift"
+    },
+    {
+      "id": "recruit",
+      "when": "target useful, issuer flexible",
+      "result": "contact gained, contract renegotiated"
+    },
+    {
+      "id": "fake_death",
+      "when": "dead terms, cooperative target",
+      "result": "proof fraud; discovery posts the hunter"
+    },
+    {
+      "id": "flee",
+      "when": "alert high, escape route open",
+      "result": "chase or contract expiry; rival may finish it"
+    },
+    {
+      "id": "fight",
+      "when": "cornered or merciless reputation",
+      "result": "alive terms get harder; injury docks pay"
+    }
+  ],
+  "danger_events": [
+    {
+      "id": "escort_ambush",
+      "trigger": "protection escort_pair+"
+    },
+    {
+      "id": "safehouse_trap",
+      "trigger": "alert 6+"
+    },
+    {
+      "id": "rival_ambush",
+      "trigger": "rival_pressure 2+"
+    },
+    {
+      "id": "rival_finishes_first",
+      "trigger": "rival progress full"
+    },
+    {
+      "id": "transport_breakout",
+      "trigger": "alive transport without restraint rig"
+    },
+    {
+      "id": "carbonite_failure",
+      "trigger": "stasis without regulator"
+    },
+    {
+      "id": "issuer_double_cross",
+      "trigger": "syndicate issuer, discretion failed"
+    },
+    {
+      "id": "fraudulent_puck",
+      "trigger": "unlicensed board"
+    },
+    {
+      "id": "licence_violation",
+      "trigger": "working above licence tier"
+    },
+    {
+      "id": "retaliation",
+      "trigger": "faction_protected target delivered"
+    },
+    {
+      "id": "bounty_on_hunter",
+      "trigger": "notoriety 70+ or code breach"
+    },
+    {
+      "id": "wrong_target",
+      "trigger": "intel below 2 at confrontation"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "BH-0001",
+      "target_name": "Pell Daro",
+      "archetype": "skip_tracer_debtor",
+      "crime": "jumped a Hutt loan",
+      "issuer_faction": "hutt_cartel",
+      "location_id": "LOC023",
+      "tier": "E",
+      "terms": "alive",
+      "protection": "none",
+      "twist": "pays_double_to_walk",
+      "base_credits": 410,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 14,
+      "rival_pressure": 0
+    },
+    {
+      "id": "BH-0002",
+      "target_name": "Mina Kett",
+      "archetype": "petty_smuggler",
+      "crime": "ran untaxed spice",
+      "issuer_faction": "republic",
+      "location_id": "LOC023",
+      "tier": "E",
+      "terms": "either",
+      "protection": "none",
+      "twist": "decoy_sibling",
+      "base_credits": 320,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "body_or_live_remand",
+      "expiry_days": 14,
+      "rival_pressure": 0
+    },
+    {
+      "id": "BH-0003",
+      "target_name": "Odo Frinn",
+      "archetype": "dock_thief",
+      "crime": "lifted guild cargo",
+      "issuer_faction": "independent_guild",
+      "location_id": "LOC007",
+      "tier": "E",
+      "terms": "alive",
+      "protection": "none",
+      "twist": "hiding_in_plain_sight",
+      "base_credits": 230,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 14,
+      "rival_pressure": 0
+    },
+    {
+      "id": "BH-0004",
+      "target_name": "Sella Vane",
+      "archetype": "forger",
+      "crime": "sold false transit papers",
+      "issuer_faction": "republic",
+      "location_id": "LOC007",
+      "tier": "E",
+      "terms": "capture",
+      "protection": "none",
+      "twist": "burns_evidence",
+      "base_credits": 440,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "accord_custody_receipt",
+      "expiry_days": 14,
+      "rival_pressure": 0
+    },
+    {
+      "id": "BH-0005",
+      "target_name": "Turok Hale",
+      "archetype": "bail_jumper",
+      "crime": "skipped a frontier hearing",
+      "issuer_faction": "independent_guild",
+      "location_id": "LOC023",
+      "tier": "E",
+      "terms": "alive",
+      "protection": "escort_pair",
+      "twist": "brother_is_law",
+      "base_credits": 350,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 14,
+      "rival_pressure": 0
+    },
+    {
+      "id": "BH-0006",
+      "target_name": "Ilya Pram",
+      "archetype": "data_thief",
+      "crime": "stole a shipping manifest",
+      "issuer_faction": "black_sun",
+      "location_id": "LOC007",
+      "tier": "E",
+      "terms": "retrieval",
+      "protection": "none",
+      "twist": "dead_drop_trap",
+      "base_credits": 260,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": false,
+      "proof_required": "item_or_person_intact",
+      "expiry_days": 14,
+      "rival_pressure": 0
+    },
+    {
+      "id": "BH-0007",
+      "target_name": "Captain Ressa Lo",
+      "archetype": "smuggler_captain",
+      "crime": "ran blockaded medicine",
+      "issuer_faction": "imperial_remnant",
+      "location_id": "LOC007",
+      "tier": "D",
+      "terms": "either",
+      "protection": "armed_crew",
+      "twist": "crew_loyal_to_death",
+      "base_credits": 1310,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "body_or_live_remand",
+      "expiry_days": 21,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0008",
+      "target_name": "Joren Mal",
+      "archetype": "deserter",
+      "crime": "deserted with unit codes",
+      "issuer_faction": "republic",
+      "location_id": "LOC023",
+      "tier": "D",
+      "terms": "capture",
+      "protection": "escort_pair",
+      "twist": "wants_to_defect",
+      "base_credits": 1040,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "accord_custody_receipt",
+      "expiry_days": 21,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0009",
+      "target_name": "Vex Andara",
+      "archetype": "assassin",
+      "crime": "killed a cartel factor",
+      "issuer_faction": "hutt_cartel",
+      "location_id": "LOC007",
+      "tier": "D",
+      "terms": "dead",
+      "protection": "escort_pair",
+      "twist": "rival_already_hunting",
+      "base_credits": 770,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": false,
+      "proof_required": "body_or_biometric",
+      "expiry_days": 21,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0010",
+      "target_name": "Droma Kel",
+      "archetype": "slaver",
+      "crime": "moved captives offworld",
+      "issuer_faction": "aegis_accord",
+      "location_id": "LOC023",
+      "tier": "D",
+      "terms": "alive",
+      "protection": "armed_crew",
+      "twist": "captives_as_shield",
+      "base_credits": 500,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 21,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0011",
+      "target_name": "Nessa Ril",
+      "archetype": "spy",
+      "crime": "sold patrol routes",
+      "issuer_faction": "rebel_alliance",
+      "location_id": "LOC007",
+      "tier": "D",
+      "terms": "capture",
+      "protection": "none",
+      "twist": "double_agent",
+      "base_credits": 1130,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "accord_custody_receipt",
+      "expiry_days": 21,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0012",
+      "target_name": "Harkun Voss",
+      "archetype": "pirate",
+      "crime": "took a guild convoy",
+      "issuer_faction": "independent_guild",
+      "location_id": "LOC023",
+      "tier": "D",
+      "terms": "either",
+      "protection": "armed_crew",
+      "twist": "ship_is_the_fortress",
+      "base_credits": 860,
+      "licence_min": "provisional",
+      "rank_min": 1,
+      "alive_pays_more": true,
+      "proof_required": "body_or_live_remand",
+      "expiry_days": 21,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0013",
+      "target_name": "Sister Vahl",
+      "archetype": "cult_leader",
+      "crime": "led a dark-side rite that harmed bystanders",
+      "issuer_faction": "aegis_accord",
+      "location_id": "LOC007",
+      "tier": "C",
+      "terms": "capture",
+      "protection": "faction_protected",
+      "twist": "converts_block_the_door",
+      "base_credits": 1710,
+      "licence_min": "licensed",
+      "rank_min": 2,
+      "alive_pays_more": true,
+      "proof_required": "accord_custody_receipt",
+      "expiry_days": 30,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0014",
+      "target_name": "Drex Morvain",
+      "archetype": "crime_boss",
+      "crime": "ordered a market bombing",
+      "issuer_faction": "republic",
+      "location_id": "LOC023",
+      "tier": "C",
+      "terms": "alive",
+      "protection": "fortified",
+      "twist": "bribe_offer_standing",
+      "base_credits": 3880,
+      "licence_min": "licensed",
+      "rank_min": 2,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 30,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0015",
+      "target_name": "Kira Solenne",
+      "archetype": "rogue_agent",
+      "crime": "went dark with a handler list",
+      "issuer_faction": "imperial_remnant",
+      "location_id": "LOC007",
+      "tier": "C",
+      "terms": "either",
+      "protection": "escort_pair",
+      "twist": "knows_hunter_name",
+      "base_credits": 2950,
+      "licence_min": "licensed",
+      "rank_min": 2,
+      "alive_pays_more": true,
+      "proof_required": "body_or_live_remand",
+      "expiry_days": 30,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0016",
+      "target_name": "Brakk the Ledger",
+      "archetype": "fixer",
+      "crime": "laundered kajidic tribute",
+      "issuer_faction": "hutt_cartel",
+      "location_id": "LOC023",
+      "tier": "C",
+      "terms": "retrieval",
+      "protection": "fortified",
+      "twist": "ledger_is_the_prize",
+      "base_credits": 2020,
+      "licence_min": "licensed",
+      "rank_min": 2,
+      "alive_pays_more": false,
+      "proof_required": "item_or_person_intact",
+      "expiry_days": 30,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0017",
+      "target_name": "Mandalorian exile Jath Korr",
+      "archetype": "exile_warrior",
+      "crime": "broke clan oath and took clan beskar",
+      "issuer_faction": "mandalorian_clans",
+      "location_id": "LOC023",
+      "tier": "C",
+      "terms": "alive",
+      "protection": "none",
+      "twist": "demands_single_combat",
+      "base_credits": 4190,
+      "licence_min": "licensed",
+      "rank_min": 2,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 30,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0018",
+      "target_name": "Doctor Ilse Marr",
+      "archetype": "rogue_scientist",
+      "crime": "sold bioweapon research",
+      "issuer_faction": "black_sun",
+      "location_id": "LOC007",
+      "tier": "C",
+      "terms": "capture",
+      "protection": "armed_crew",
+      "twist": "samples_in_transit",
+      "base_credits": 3260,
+      "licence_min": "licensed",
+      "rank_min": 2,
+      "alive_pays_more": true,
+      "proof_required": "accord_custody_receipt",
+      "expiry_days": 30,
+      "rival_pressure": 1
+    },
+    {
+      "id": "BH-0019",
+      "target_name": "Warlord Caden Vro",
+      "archetype": "warlord",
+      "crime": "seized a mining moon",
+      "issuer_faction": "republic",
+      "location_id": "LOC007",
+      "tier": "B",
+      "terms": "either",
+      "protection": "faction_protected",
+      "twist": "hostage_governor",
+      "base_credits": 6750,
+      "licence_min": "licensed",
+      "rank_min": 3,
+      "alive_pays_more": true,
+      "proof_required": "body_or_live_remand",
+      "expiry_days": 45,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0020",
+      "target_name": "The Pale Accountant",
+      "archetype": "crime_boss",
+      "crime": "financed three syndicates",
+      "issuer_faction": "black_sun",
+      "location_id": "LOC023",
+      "tier": "B",
+      "terms": "alive",
+      "protection": "fortified",
+      "twist": "identity_is_a_mask",
+      "base_credits": 4500,
+      "licence_min": "licensed",
+      "rank_min": 3,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 45,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0021",
+      "target_name": "Rogue Knight Saren Il",
+      "archetype": "fallen_jedi",
+      "crime": "fell and took a youngling hostage",
+      "issuer_faction": "aegis_accord",
+      "location_id": "LOC023",
+      "tier": "B",
+      "terms": "capture",
+      "protection": "force_user",
+      "twist": "hostage_trusts_him",
+      "base_credits": 9750,
+      "licence_min": "licensed",
+      "rank_min": 3,
+      "alive_pays_more": true,
+      "proof_required": "accord_custody_receipt",
+      "expiry_days": 45,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0022",
+      "target_name": "Admiral Voss Kaine",
+      "archetype": "rogue_officer",
+      "crime": "stole a remnant cruiser",
+      "issuer_faction": "imperial_remnant",
+      "location_id": "LOC007",
+      "tier": "B",
+      "terms": "dead",
+      "protection": "armed_crew",
+      "twist": "crew_will_scatter",
+      "base_credits": 7500,
+      "licence_min": "licensed",
+      "rank_min": 3,
+      "alive_pays_more": false,
+      "proof_required": "body_or_biometric",
+      "expiry_days": 45,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0023",
+      "target_name": "Mama Rook",
+      "archetype": "slaver",
+      "crime": "runs a capture ring",
+      "issuer_faction": "hutt_cartel",
+      "location_id": "LOC007",
+      "tier": "B",
+      "terms": "alive",
+      "protection": "faction_protected",
+      "twist": "ring_children_as_lookouts",
+      "base_credits": 5250,
+      "licence_min": "licensed",
+      "rank_min": 3,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 45,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0024",
+      "target_name": "The Twice-Counted Envoy",
+      "archetype": "prison_broker",
+      "crime": "smuggled orders out of Kaelor",
+      "issuer_faction": "aegis_accord",
+      "location_id": "LOC023",
+      "tier": "B",
+      "terms": "retrieval",
+      "protection": "escort_pair",
+      "twist": "orders_are_coded",
+      "base_credits": 10500,
+      "licence_min": "licensed",
+      "rank_min": 3,
+      "alive_pays_more": false,
+      "proof_required": "item_or_person_intact",
+      "expiry_days": 45,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0025",
+      "target_name": "Darth-Claimant Vey",
+      "archetype": "sith_acolyte",
+      "crime": "claims a title and hunts relics",
+      "issuer_faction": "aegis_accord",
+      "location_id": "LOC007",
+      "tier": "A",
+      "terms": "capture",
+      "protection": "force_user",
+      "twist": "relic_in_hand",
+      "base_credits": 23500,
+      "licence_min": "sealed",
+      "rank_min": 5,
+      "alive_pays_more": true,
+      "proof_required": "accord_custody_receipt",
+      "expiry_days": 60,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0026",
+      "target_name": "Grand Moff Talen Rye",
+      "archetype": "rogue_officer",
+      "crime": "holds a sector hostage",
+      "issuer_faction": "republic",
+      "location_id": "LOC023",
+      "tier": "A",
+      "terms": "alive",
+      "protection": "faction_protected",
+      "twist": "dead_man_switch",
+      "base_credits": 16600,
+      "licence_min": "sealed",
+      "rank_min": 5,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 60,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0027",
+      "target_name": "The Kajidic Ghost",
+      "archetype": "assassin",
+      "crime": "killed two kajidic heirs",
+      "issuer_faction": "hutt_cartel",
+      "location_id": "LOC007",
+      "tier": "A",
+      "terms": "dead",
+      "protection": "none",
+      "twist": "never_seen_twice",
+      "base_credits": 32700,
+      "licence_min": "sealed",
+      "rank_min": 5,
+      "alive_pays_more": false,
+      "proof_required": "body_or_biometric",
+      "expiry_days": 60,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0028",
+      "target_name": "Clanfather Ruus Korr",
+      "archetype": "exile_warrior",
+      "crime": "leads oath-breakers against the clans",
+      "issuer_faction": "mandalorian_clans",
+      "location_id": "LOC023",
+      "tier": "A",
+      "terms": "either",
+      "protection": "armed_crew",
+      "twist": "honor_duel_offered",
+      "base_credits": 25800,
+      "licence_min": "sealed",
+      "rank_min": 5,
+      "alive_pays_more": true,
+      "proof_required": "body_or_live_remand",
+      "expiry_days": 60,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0029",
+      "target_name": "Archivist Nox",
+      "archetype": "rogue_scientist",
+      "crime": "stole a sealed Accord archive",
+      "issuer_faction": "aegis_accord",
+      "location_id": "LOC007",
+      "tier": "A",
+      "terms": "retrieval",
+      "protection": "fortified",
+      "twist": "archive_burns_on_breach",
+      "base_credits": 18900,
+      "licence_min": "sealed",
+      "rank_min": 5,
+      "alive_pays_more": false,
+      "proof_required": "item_or_person_intact",
+      "expiry_days": 60,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0030",
+      "target_name": "The Smiling Vigo",
+      "archetype": "crime_boss",
+      "crime": "bought a planetary governor",
+      "issuer_faction": "black_sun",
+      "location_id": "LOC023",
+      "tier": "A",
+      "terms": "alive",
+      "protection": "faction_protected",
+      "twist": "governor_is_the_shield",
+      "base_credits": 12000,
+      "licence_min": "sealed",
+      "rank_min": 5,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 60,
+      "rival_pressure": 2
+    },
+    {
+      "id": "BH-0031",
+      "target_name": "The Sealed Prisoner",
+      "archetype": "escaped_prisoner",
+      "crime": "broke Kaelor Sealed Row",
+      "issuer_faction": "aegis_accord",
+      "location_id": "LOC023",
+      "tier": "S",
+      "terms": "capture",
+      "protection": "force_user",
+      "twist": "aura_sickens_pursuers",
+      "base_credits": 80500,
+      "licence_min": "sealed",
+      "rank_min": 6,
+      "alive_pays_more": true,
+      "proof_required": "accord_custody_receipt",
+      "expiry_days": 90,
+      "rival_pressure": 3
+    },
+    {
+      "id": "BH-0032",
+      "target_name": "The Unnamed Admiral",
+      "archetype": "warlord",
+      "crime": "commands a ghost fleet",
+      "issuer_faction": "republic",
+      "location_id": "LOC007",
+      "tier": "S",
+      "terms": "either",
+      "protection": "faction_protected",
+      "twist": "fleet_is_the_escort",
+      "base_credits": 61000,
+      "licence_min": "sealed",
+      "rank_min": 6,
+      "alive_pays_more": true,
+      "proof_required": "body_or_live_remand",
+      "expiry_days": 90,
+      "rival_pressure": 3
+    },
+    {
+      "id": "BH-0033",
+      "target_name": "Heir of the Ashen Covenant",
+      "archetype": "cult_leader",
+      "crime": "leads Kaelor's outside faithful",
+      "issuer_faction": "aegis_accord",
+      "location_id": "LOC007",
+      "tier": "S",
+      "terms": "alive",
+      "protection": "faction_protected",
+      "twist": "martyrdom_planned",
+      "base_credits": 41500,
+      "licence_min": "sealed",
+      "rank_min": 6,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 90,
+      "rival_pressure": 3
+    },
+    {
+      "id": "BH-0034",
+      "target_name": "The First Hunter",
+      "archetype": "rival_legend",
+      "crime": "broke guild code and hunts hunters",
+      "issuer_faction": "independent_guild",
+      "location_id": "LOC023",
+      "tier": "S",
+      "terms": "dead",
+      "protection": "none",
+      "twist": "knows_every_trick",
+      "base_credits": 87000,
+      "licence_min": "sealed",
+      "rank_min": 6,
+      "alive_pays_more": false,
+      "proof_required": "body_or_biometric",
+      "expiry_days": 90,
+      "rival_pressure": 3
+    },
+    {
+      "id": "BH-0035",
+      "target_name": "Vigo of the Ninth House",
+      "archetype": "crime_boss",
+      "crime": "ordered a sector-wide purge",
+      "issuer_faction": "black_sun",
+      "location_id": "LOC007",
+      "tier": "S",
+      "terms": "alive",
+      "protection": "fortified",
+      "twist": "purge_clock_running",
+      "base_credits": 67500,
+      "licence_min": "sealed",
+      "rank_min": 6,
+      "alive_pays_more": true,
+      "proof_required": "live_remand",
+      "expiry_days": 90,
+      "rival_pressure": 3
+    },
+    {
+      "id": "BH-0036",
+      "target_name": "The Gate Broker",
+      "archetype": "relic_thief",
+      "crime": "sells gate bleed routes",
+      "issuer_faction": "independent_guild",
+      "location_id": "LOC023",
+      "tier": "S",
+      "terms": "retrieval",
+      "protection": "escort_pair",
+      "twist": "routes_shift_hourly",
+      "base_credits": 48000,
+      "licence_min": "sealed",
+      "rank_min": 6,
+      "alive_pays_more": false,
+      "proof_required": "item_or_person_intact",
+      "expiry_days": 90,
+      "rival_pressure": 3
+    }
+  ],
+  "rivals": [
+    {
+      "id": "CRIM011",
+      "name": "Cad Bane",
+      "seed_hook": true,
+      "style": "professional",
+      "threat": "S"
+    },
+    {
+      "id": "AEGI013",
+      "name": "Accord warrant hunter (seed)",
+      "seed_hook": true,
+      "style": "professional",
+      "threat": "B"
+    },
+    {
+      "id": "AEGI014",
+      "name": "Accord warrant hunter (seed)",
+      "seed_hook": true,
+      "style": "ghost",
+      "threat": "B"
+    },
+    {
+      "id": "HUNT001",
+      "name": "Guild hunter (seed)",
+      "seed_hook": true,
+      "style": "honorable",
+      "threat": "C"
+    },
+    {
+      "id": "HUNT002",
+      "name": "Guild hunter (seed)",
+      "seed_hook": true,
+      "style": "merciless",
+      "threat": "C"
+    },
+    {
+      "id": "HUNT006",
+      "name": "Guild hunter (seed)",
+      "seed_hook": true,
+      "style": "ghost",
+      "threat": "D"
+    },
+    {
+      "id": "RIV-001",
+      "name": "Sable Vonn",
+      "seed_hook": false,
+      "style": "ghost",
+      "threat": "B",
+      "house": "house_quiet_door"
+    },
+    {
+      "id": "RIV-002",
+      "name": "Old Man Krath",
+      "seed_hook": false,
+      "style": "honorable",
+      "threat": "C",
+      "house": "house_remand"
+    },
+    {
+      "id": "RIV-003",
+      "name": "The Slab Twins",
+      "seed_hook": false,
+      "style": "professional",
+      "threat": "B",
+      "house": "house_slab"
+    },
+    {
+      "id": "RIV-004",
+      "name": "Vex Marlowe",
+      "seed_hook": false,
+      "style": "butcher",
+      "threat": "A",
+      "house": "house_red_ledger"
+    },
+    {
+      "id": "RIV-005",
+      "name": "Iona Pell",
+      "seed_hook": false,
+      "style": "professional",
+      "threat": "A",
+      "house": "house_long_eye"
+    },
+    {
+      "id": "RIV-006",
+      "name": "Brother Anselm",
+      "seed_hook": false,
+      "style": "honorable",
+      "threat": "S",
+      "house": "house_remand"
+    }
+  ],
+  "guild_npc_hooks": [
+    {
+      "role": "board_keeper",
+      "loc": "LOC023",
+      "function": "posts pucks, settles proof, arbitrates poaching"
+    },
+    {
+      "role": "board_keeper",
+      "loc": "LOC007",
+      "function": "syndicate-adjacent board, higher pay, double-cross risk"
+    },
+    {
+      "role": "accord_liaison",
+      "loc": "LOC023",
+      "function": "capture terms, custody receipts, Aurek contracts"
+    },
+    {
+      "role": "gear_renter",
+      "loc": "LOC007",
+      "function": "fobs, binders, carbonite charges against standing"
+    },
+    {
+      "role": "house_factor",
+      "loc": "LOC023",
+      "function": "specialty contracts and mentor pairings"
+    }
+  ],
+  "item_catalog": [
+    {
+      "item_id": "CLO-6099",
+      "name": "Stun Binders",
+      "sheet": "SGR_Accessories",
+      "tier": "E",
+      "price_credits": 120,
+      "role": "binders"
+    },
+    {
+      "item_id": "CLO-6100",
+      "name": "Reinforced Binders",
+      "sheet": "SGR_Accessories",
+      "tier": "D",
+      "price_credits": 350,
+      "role": "binders"
+    },
+    {
+      "item_id": "CLO-6101",
+      "name": "Shock Binders",
+      "sheet": "SGR_Accessories",
+      "tier": "C",
+      "price_credits": 800,
+      "role": "binders"
+    },
+    {
+      "item_id": "CLO-6102",
+      "name": "Cortosis-Weave Binders",
+      "sheet": "SGR_Accessories",
+      "tier": "B",
+      "price_credits": 1800,
+      "role": "binders"
+    },
+    {
+      "item_id": "CLO-6103",
+      "name": "Tracking Fob",
+      "sheet": "SGR_Accessories",
+      "tier": "D",
+      "price_credits": 400,
+      "role": "fob"
+    },
+    {
+      "item_id": "CLO-6104",
+      "name": "Guild Tracking Fob",
+      "sheet": "SGR_Accessories",
+      "tier": "B",
+      "price_credits": 1600,
+      "role": "fob"
+    },
+    {
+      "item_id": "CLO-6105",
+      "name": "Inhibitor Collar",
+      "sheet": "SGR_Accessories",
+      "tier": "C",
+      "price_credits": 900,
+      "role": "collar"
+    },
+    {
+      "item_id": "CLO-6106",
+      "name": "Neural Inhibitor Collar",
+      "sheet": "SGR_Accessories",
+      "tier": "A",
+      "price_credits": 3200,
+      "role": "collar"
+    },
+    {
+      "item_id": "CLO-6107",
+      "name": "Carbonite Transport Frame",
+      "sheet": "SGR_Accessories",
+      "tier": "B",
+      "price_credits": 2000,
+      "role": "frame"
+    },
+    {
+      "item_id": "CLO-6108",
+      "name": "Portable Carbonite Unit",
+      "sheet": "SGR_Accessories",
+      "tier": "A",
+      "price_credits": 4500,
+      "role": "unit"
+    },
+    {
+      "item_id": "CSM-9201",
+      "name": "Stun Net",
+      "sheet": "SGR_Consumables",
+      "tier": "E",
+      "price_credits": 80,
+      "role": "net"
+    },
+    {
+      "item_id": "CSM-9202",
+      "name": "Weighted Stun Net",
+      "sheet": "SGR_Consumables",
+      "tier": "D",
+      "price_credits": 250,
+      "role": "net"
+    },
+    {
+      "item_id": "CSM-9203",
+      "name": "Shock Net",
+      "sheet": "SGR_Consumables",
+      "tier": "C",
+      "price_credits": 500,
+      "role": "net"
+    },
+    {
+      "item_id": "CSM-9204",
+      "name": "Tracker Puck",
+      "sheet": "SGR_Consumables",
+      "tier": "D",
+      "price_credits": 300,
+      "role": "puck"
+    },
+    {
+      "item_id": "CSM-9205",
+      "name": "Carbonite Charge Canister",
+      "sheet": "SGR_Consumables",
+      "tier": "C",
+      "price_credits": 600,
+      "role": "canister"
+    },
+    {
+      "item_id": "CSM-9206",
+      "name": "Sedative Dart Pack",
+      "sheet": "SGR_Consumables",
+      "tier": "B",
+      "price_credits": 1000,
+      "role": "pack"
+    },
+    {
+      "item_id": "ENM-0029",
+      "name": "Prisoner Hold Restraint Rig",
+      "sheet": "SGR_Mods",
+      "tier": "C",
+      "price_credits": 750,
+      "role": "rig"
+    },
+    {
+      "item_id": "ENM-0030",
+      "name": "Carbonite Regulator",
+      "sheet": "SGR_Mods",
+      "tier": "B",
+      "price_credits": 1400,
+      "role": "regulator"
+    }
+  ],
+  "existing_item_refs": [
+    "ARM-5049",
+    "ARM-5050",
+    "WPN-3023"
+  ],
+  "narrator_cards": [
+    {
+      "id": "puck_posted",
+      "cue": "A named person, a crime, a price, terms in plain words. The board is a menu of other people's worst days."
+    },
+    {
+      "id": "intel_gathering",
+      "cue": "Investigation first: habits, haunts, protection. Violence is the last verb, not the first."
+    },
+    {
+      "id": "alert_rising",
+      "cue": "The target feels watched. Doors close, routes change, friends stop answering."
+    },
+    {
+      "id": "confrontation",
+      "cue": "Offer the surrender before the fight. What the hunter accepts defines the reputation."
+    },
+    {
+      "id": "alive_transport",
+      "cue": "A bound prisoner is a person in a hold, not cargo. The journey home is part of the contract."
+    },
+    {
+      "id": "settlement",
+      "cue": "Proof, then pay, minus the cut and the costs. The ledger is the story of the hunt."
+    },
+    {
+      "id": "rival_race",
+      "cue": "Another hunter wants this puck. Speed is a weapon; so is patience."
+    },
+    {
+      "id": "code_breach",
+      "cue": "The guild posts its own. Yesterday's hunter is tomorrow's contract."
+    }
+  ],
+  "ambition_steps": [
+    {
+      "id": "BH-AMB-1",
+      "exercise": "Study a posted puck until the target is a person with habits, not a price",
+      "preparation": "read the board at a posting hub",
+      "verification": "name the crime, terms and proof without looking"
+    },
+    {
+      "id": "BH-AMB-2",
+      "exercise": "Practice binder work on a training frame until the release code is muscle memory",
+      "preparation": "rent guild binders",
+      "verification": "bind and release cleanly three times"
+    },
+    {
+      "id": "BH-AMB-3",
+      "exercise": "Follow a volunteer through a market unseen, then report their route",
+      "preparation": "agree the route bounds first",
+      "verification": "the volunteer never spots the tail"
+    },
+    {
+      "id": "BH-AMB-4",
+      "exercise": "Rehearse a surrender offer aloud until it sounds like mercy, not threat",
+      "preparation": "write the offer in plain words",
+      "verification": "a guild keeper accepts the wording"
+    },
+    {
+      "id": "BH-AMB-5",
+      "exercise": "Run a carbonite drill on an empty slab: freeze, monitor, thaw",
+      "preparation": "borrow a transport frame",
+      "verification": "vital signs stay green through the cycle"
+    },
+    {
+      "id": "BH-AMB-6",
+      "exercise": "Keep a hunt ledger for a week of small jobs: costs in, lessons out",
+      "preparation": "rule the ledger columns",
+      "verification": "every entry balances at week end"
+    }
+  ],
+  "golden_cases": [
+    {
+      "id": "GB001",
+      "base_credits": 300,
+      "tier": "E",
+      "terms": "alive",
+      "danger": "none",
+      "bonuses": [],
+      "licence": "provisional",
+      "costs": 40,
+      "expected_net": 342,
+      "note": "First puck: alive debtor, guild cut and travel leave a thin net"
+    },
+    {
+      "id": "GB002",
+      "base_credits": 300,
+      "tier": "E",
+      "terms": "dead",
+      "danger": "none",
+      "bonuses": [],
+      "licence": "provisional",
+      "costs": 40,
+      "expected_net": 215,
+      "note": "Same base dead: alive pays 1.5x before costs"
+    },
+    {
+      "id": "GB003",
+      "base_credits": 1000,
+      "tier": "D",
+      "terms": "capture",
+      "danger": "escort_pair",
+      "bonuses": [
+        "clean"
+      ],
+      "licence": "licensed",
+      "costs": 150,
+      "expected_net": 2212,
+      "note": "Accord capture with escort, clean method"
+    },
+    {
+      "id": "GB004",
+      "base_credits": 3000,
+      "tier": "C",
+      "terms": "alive",
+      "danger": "armed_crew",
+      "bonuses": [
+        "speed",
+        "discretion"
+      ],
+      "licence": "licensed",
+      "costs": 400,
+      "expected_net": 9725,
+      "note": "Fast and quiet against a crew"
+    },
+    {
+      "id": "GB005",
+      "base_credits": 3000,
+      "tier": "C",
+      "terms": "dead",
+      "danger": "armed_crew",
+      "bonuses": [],
+      "licence": "licensed",
+      "costs": 400,
+      "expected_net": 3650,
+      "note": "Dead terms on the same target: the alive premium is the career"
+    },
+    {
+      "id": "GB006",
+      "base_credits": 8000,
+      "tier": "B",
+      "terms": "capture",
+      "danger": "force_user",
+      "bonuses": [
+        "clean",
+        "no_collateral"
+      ],
+      "licence": "licensed",
+      "costs": 900,
+      "expected_net": 45900,
+      "note": "Force-user capture, no bystander harm"
+    },
+    {
+      "id": "GB007",
+      "base_credits": 20000,
+      "tier": "A",
+      "terms": "alive",
+      "danger": "faction_protected",
+      "bonuses": [
+        "discretion"
+      ],
+      "licence": "sealed",
+      "costs": 2500,
+      "expected_net": 128600,
+      "note": "Protected crime boss taken alive"
+    },
+    {
+      "id": "GB008",
+      "base_credits": 60000,
+      "tier": "S",
+      "terms": "alive",
+      "danger": "fortified",
+      "bonuses": [
+        "speed",
+        "clean"
+      ],
+      "licence": "sealed",
+      "costs": 6000,
+      "expected_net": 512700,
+      "note": "Legendary alive contract"
+    },
+    {
+      "id": "GB009",
+      "base_credits": 60000,
+      "tier": "S",
+      "terms": "dead",
+      "danger": "fortified",
+      "bonuses": [],
+      "licence": "sealed",
+      "costs": 6000,
+      "expected_net": 93750,
+      "note": "Legendary dead contract: a quarter of the alive gross"
+    },
+    {
+      "id": "GB010",
+      "base_credits": 450,
+      "tier": "E",
+      "terms": "retrieval",
+      "danger": "none",
+      "bonuses": [
+        "speed"
+      ],
+      "licence": "provisional",
+      "costs": 60,
+      "expected_net": 571,
+      "note": "Retrieval of a stolen manifest, fast"
+    },
+    {
+      "id": "GB011",
+      "base_credits": 1200,
+      "tier": "D",
+      "terms": "either",
+      "danger": "escort_pair",
+      "bonuses": [],
+      "licence": "unlicensed",
+      "costs": 200,
+      "expected_net": 1675,
+      "note": "Unlicensed: no guild cut, no legal cover"
+    },
+    {
+      "id": "GB012",
+      "base_credits": 10000,
+      "tier": "B",
+      "terms": "alive",
+      "danger": "none",
+      "bonuses": [],
+      "licence": "licensed",
+      "costs": 0,
+      "expected_net": 22500,
+      "note": "Independent-hunter engagement threshold territory (10000cr heat bounty)"
+    },
+    {
+      "id": "GB013",
+      "base_credits": 25000,
+      "tier": "A",
+      "terms": "capture",
+      "danger": "force_user",
+      "bonuses": [
+        "clean"
+      ],
+      "licence": "sealed",
+      "costs": 3000,
+      "expected_net": 168000,
+      "note": "Aurek custody capture"
+    },
+    {
+      "id": "GB014",
+      "base_credits": 200,
+      "tier": "E",
+      "terms": "dead",
+      "danger": "none",
+      "bonuses": [],
+      "licence": "provisional",
+      "costs": 180,
+      "expected_net": -10,
+      "note": "Costs eat a cheap dead contract: net can go near zero"
+    }
+  ]
+}

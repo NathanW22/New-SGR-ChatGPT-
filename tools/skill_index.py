@@ -58,7 +58,7 @@ def verify(index):
         for path, ref in [(settings['source'],info['source']),(settings['target'],info['output']),
                           *zip(settings['paths'], info['inputs'], strict=True)]:
             check(sha(read(ROOT/path)) == ref['sha256'], 'Rebuild and record '+pin+' after changing '+path)
-    needed = {'test/fixtures/gear_browser.v1.json','assets/intel_cases.json','docs/SGR-Casebook.html','tools/sgr-host-linux-x64','tools/faction_names.json', 'tools/preview/loadout.html','tools/preview/contacts.html',
+    needed = {'test/fixtures/trait_bank.v1.json','test/fixtures/gear_browser.v1.json','assets/intel_cases.json','docs/SGR-Casebook.html','tools/sgr-host-linux-x64','tools/faction_names.json', 'tools/preview/loadout.html','tools/preview/contacts.html',
               'tools/preview/seamless_contacts.html','SGR-Gate-Dispatch.html',
               *(f'docs/SGR-{name}.html' for name in
                 ('Flight-Deck','Field-Trial','Ninth-Berth','NPC-Compiler','Story-Forge','Portrait-Studio'))}

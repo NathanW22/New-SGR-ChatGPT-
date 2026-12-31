@@ -24,6 +24,7 @@ def notes(r,ids):
     require(len(people)==len(ids),'Use existing distinct NPC IDs')
     out={}
     valid=set()
+    trait_bank=None
     for who in ids:
         n=people[who]
         if not active(n) or n.get('available') is False:
@@ -48,6 +49,13 @@ def notes(r,ids):
         belief=impression(s,who)
         if belief:
             brief['impression']=dict(belief)
+            if r.get('world_sim',{}).get('journeys',{}).get(who):
+                if trait_bank is None:
+                    from trait_lab import read as read_traits
+                    trait_bank=read_traits()
+                cue=trait_bank.spotlight(r,who,belief)
+                if cue:
+                    brief['earnedApproach']=cue
             previous=encounter.get('beforeEntry')
             if previous:
                 brief['impression']['newSinceMeeting']=belief['evidence']['learned']>previous['turn']

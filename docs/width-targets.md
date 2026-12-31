@@ -1,6 +1,6 @@
 # Content contracts through 2.0.0
 
-> Stamp: last reviewed against main 1.20.1+39 (25b30e7), 2026-12-30.
+> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
@@ -83,3 +83,7 @@ D-008 · `transfer_parity.json`. The owners are `tools/campaign_handoff.py` and 
 ## Closeout
 
 Muse reports valid rows over target, missing keys, mutation names and token impact. ChatGPT records live versus provisional counts separately, tests migrations, verifies Dispatch and checks the flags inbox. A confirmed flag needs a regression fixture with its ID. A repeated ID reopens the issue. Review all open notes at 1.19 close (next milestone close after this stamp), including any that missed their target. Nathan decides scope, tuning and canon.
+
+## Trait framework · 1.20.2
+
+[D-014 trait coverage](../skills/traits-121.md) · 30 → 72 cards, 4 → 12 backgrounds, 16 → 48 efficiencies and 36 evidence scenarios.

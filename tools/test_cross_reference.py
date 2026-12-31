@@ -16,6 +16,9 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              sourcing_errors,
                              canon_ownership_errors,
                              accord_heat_errors, old_republic_gate_loot_errors,
+                             careers_civilian_errors, careers_combos_errors,
+                             careers_force_errors, careers_martial_errors,
+                             bounty_hunting_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -826,6 +829,83 @@ class PrefillFixtureTests(unittest.TestCase):
         self.assertIn('old_republic.gate_loot', self._checks(
             old_republic_gate_loot_errors(fixture, leak)))
 
+    def test_careers_martial_addition_and_mutations(self):
+        fixture = self._load('careers_martial.v1.json')
+        self.assertEqual(careers_martial_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 7)
+        self.assertEqual(sum(len(r['jobs']) for r in fixture['rows']),
+                         84)
+        mutations = []
+        m = json.loads(json.dumps(fixture)); m['rows'] = m['rows'][:6]
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][0]['jobs'] = m['rows'][0]['jobs'][:11]
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][1]['ranks'][4]['standing_gate'] = 81
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][2]['gear_progression'][0]['tier'] = 'S'
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][3]['danger']['heat'] = 'heat rises'
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][4]['jobs'][0]['sponsor_faction'] = 'EMPI'
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][5]['fantasy'] += ' Edge of the Empire'
+        mutations.append(m)
+        for mutated in mutations:
+            self.assertIn('careers.martial',
+                          self._checks(
+                              careers_martial_errors(mutated)))
+
+
+    def test_careers_civilian_combos_addition_and_mutations(self):
+        import copy
+        civ = json.loads((ROOT / 'test/fixtures/careers_civilian.v1.json')
+                         .read_bytes())
+        com = json.loads((ROOT / 'test/fixtures/careers_combos.v1.json')
+                         .read_bytes())
+        self.assertEqual(careers_civilian_errors(civ), [])
+        self.assertEqual(careers_combos_errors(com), [])
+        self.assertEqual(sum(len(r['jobs']) for r in civ['rows']), 120)
+        self.assertEqual(com['pair_counts'],
+                         {'paths': 18, 'pairs_total': 153,
+                          'signature': 44, 'generic': 109})
+        mutations = [
+            (civ, careers_civilian_errors,
+             lambda m: m['rows'].pop()),
+            (civ, careers_civilian_errors,
+             lambda m: m['rows'][0]['jobs'].pop()),
+            (civ, careers_civilian_errors,
+             lambda m: m['rows'][0]['ranks'][0].update(
+                 gear_ids=['ART-0001', 'CLO-6036'])),
+            (civ, careers_civilian_errors,
+             lambda m: m['flagged_additions'].clear()),
+            (com, careers_combos_errors,
+             lambda m: m['rows'].pop()),
+            (com, careers_combos_errors,
+             lambda m: m['rows'][0].update(pair=['pilot', 'pilot'])),
+            (com, careers_combos_errors,
+             lambda m: m.update(pair_counts={
+                 'paths': 18, 'pairs_total': 153,
+                 'signature': 1, 'generic': 152})),
+            (com, careers_combos_errors,
+             lambda m: m['rules'].update(force_rule='grants it')),
+        ]
+        for fixture, fn, mutate in mutations:
+            broken = copy.deepcopy(fixture)
+            mutate(broken)
+            self.assertTrue(fn(broken), 'mutation must bite')
+
+
+    def test_unowned_duelist_path_cannot_substitute_another_career(self):
+        data = self._load('careers_combos.v1.json')
+        data['canonical_paths'][12]['target'] = 'mandalorian_warrior'
+        self.assertTrue(careers_combos_errors(data))
+
     def test_gear_browser_addition_and_mutations(self):
         # A-024: gear dataset + loot pools baked in beside the
         # NPC/Gate generator. Pin-agnostic: stamp counts/revision/sha
@@ -1177,6 +1257,114 @@ class AccordHeatTests(unittest.TestCase):
         fixture = self._fixture()
         fixture['meta']['purpose'] += ' gta'
         self.assertTrue(accord_heat_errors(fixture))
+
+class BountyHuntingTests(unittest.TestCase):
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/bounty_hunting.v1.json')
+                          .read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        self.assertEqual(bounty_hunting_errors(self._fixture()), [])
+
+    def test_alive_premium_removal_bites(self):
+        fixture = self._fixture()
+        fixture['payout_bands'][2]['alive_mult'] = 1.0
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_band_monotonicity_bites(self):
+        fixture = self._fixture()
+        fixture['payout_bands'][3]['dead_low'] = 100
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_contract_coverage_bites(self):
+        fixture = self._fixture()
+        fixture['contracts'] = [c for c in fixture['contracts']
+                                if c['terms'] != 'retrieval']
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_contract_base_outside_band_bites(self):
+        fixture = self._fixture()
+        fixture['contracts'][0]['base_credits'] = 99999
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_heat_band_drift_bites(self):
+        fixture = self._fixture()
+        fixture['heat_reference']['bands'][3] = 'wanted_badly'
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_item_price_outside_anchor_bites(self):
+        fixture = self._fixture()
+        fixture['item_catalog'][0]['price_credits'] = 99999
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_counter_ref_bites(self):
+        fixture = self._fixture()
+        fixture['target_generation']['traits_counters'][0]['counter_item'] = 'CLO-0000'
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_golden_drift_bites(self):
+        fixture = self._fixture()
+        fixture['golden_cases'][0]['expected_net'] += 1
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_exercise_reward_word_bites(self):
+        fixture = self._fixture()
+        fixture['ambition_steps'][0]['exercise'] += ' for credits'
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_source_title_bites(self):
+        fixture = self._fixture()
+        fixture['meta']['purpose'] += ' skyrim'
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+
+
+
+class CareersForceTests(unittest.TestCase):
+    """A-030: 4 Force paths x 5 ranks x 12 jobs; mutations bite."""
+
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/careers_force.v1.json')
+                          .read_text(encoding='utf-8'))
+
+    def test_force_careers_clean(self):
+        fixture = self._fixture()
+        self.assertEqual(careers_force_errors(fixture), [])
+        self.assertEqual(fixture['counts']['jobs'], 48)
+
+    def test_mutations_bite(self):
+        import copy
+        cases = []
+        f = self._fixture(); f['paths'] = f['paths'][:3]
+        cases.append(('dropped path', f))
+        f = self._fixture(); f['paths'][0]['jobs'].pop()
+        cases.append(('dropped job', f))
+        f = self._fixture()
+        f['paths'][0]['jobs'][0]['loc_id'] = 'LOC032'
+        cases.append(('hidden site job', f))
+        f = self._fixture()
+        f['paths'][1]['ability_synergies'][0]['frc'] = 'FRC-0071'
+        cases.append(('not-learnable synergy', f))
+        f = self._fixture()
+        f['paths'][1]['gear_progression'][0]['tier'] = 'S'
+        cases.append(('S canon gear in progression', f))
+        f = self._fixture()
+        f['paths'][2]['corruption_rule'] = 'automatic_for_sith'
+        cases.append(('automatic corruption', f))
+        f = self._fixture()
+        f['paths'][3]['jobs'][0]['payout_token'] = '500 credits'
+        cases.append(('invented payout number', f))
+        f = self._fixture()
+        f['paths'][0]['fantasy'] += ' pure magic'
+        cases.append(('canon wording', f))
+        f = self._fixture(); f['counts']['jobs'] = 47
+        cases.append(('counts drift', f))
+        for label, mutated in cases:
+            with self.subTest(label=label):
+                self.assertTrue(careers_force_errors(
+                    copy.deepcopy(mutated)), label)
+
+
 
 if __name__ == '__main__':
     unittest.main()

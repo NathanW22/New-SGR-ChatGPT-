@@ -62,3 +62,7 @@ Consult [the shared roadmap](../ROADMAP.md) and related open PRs before creating
 ## Complete game builds
 
 See the [revision catalog](../docs/SKILLS.md) for preserved source and stamps. Rebuild Last Light with `python3 tools/flight_deck.py` and the portable host with `python3 tools/build_host.py`. Follow [the release procedure](../UPDATE-GAME.md) before publishing.
+
+## Trait framework · 1.20.2
+
+[1.21 trait authoring and compiler](traits-121.md) · D-014

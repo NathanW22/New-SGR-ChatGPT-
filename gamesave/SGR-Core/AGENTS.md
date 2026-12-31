@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.20.2 · 1.21 development
+
+Use [earned approaches](docs/traits.md) in private scene preparation. Only confirmed cast members can have a contextual earnedApproach cue. Traits do not identify a suspect or authorize movement. The player can inspect earned milestones without advancing time. No discounted settlement, stat edits or permanent new traits from lab drafts. Muse has [D-014](skills/traits-121.md).
+
 ## 1.20.1 handoff
 
 The Gear Browser indexes 1,173 rows in nine sheets and hides locked future identities from search. Try `python3 -B SGR.py gear --search dagger --count 3` or `python3 -B SGR.py gear --roll cargo --pool weapons --tier C --count 3`. Run `python3 -B SGR.py gear` for filters. Each preview returns at most 50 rows and grants nothing. Only 537 items qualify. Named items stay hand-placed. Abilities, recipes and five historical artifact samples remain searchable for reference.

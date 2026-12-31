@@ -7,7 +7,7 @@ class EngineReviewTests(unittest.TestCase):
     def test_current_review(self):
         review=verify()
         self.assertEqual(describe('impressions')['decision'],'reuse')
-        self.assertEqual(describe('gear-preview')['decision'],'add')
+        self.assertEqual(describe('traits')['decision'],'add')
         self.assertIn('story',review['systems'])
         self.assertNotIn('sources',describe())
         with self.assertRaises(ValueError):
@@ -30,7 +30,7 @@ class EngineReviewTests(unittest.TestCase):
                             ('decision','assume'),('roadmap','SGR-MISSING')]:
             with self.subTest(field=field):
                 data=copy.deepcopy(original)
-                data['systems']['gear-preview'][field]=value
+                data['systems']['traits'][field]=value
                 with self.assertRaises(ValueError):
                     check(data,original['sources'])
 

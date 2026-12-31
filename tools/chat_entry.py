@@ -43,6 +43,9 @@ def main():
     from ui_edit import load as layout
     from flight import inspect
     from portable import package
+    if cmd=='traits' and args[:1] not in (['progress'],['efficiencies']):
+        from trait_lab import main as trait_preview
+        raise SystemExit(trait_preview(args))
     if cmd=='gear':
         from gear_browser_export import main as browse
         raise SystemExit(browse(['--preview', *args]))
@@ -55,7 +58,18 @@ def main():
         return
     snap=load(SAVE)
     require(read(SAVE/'pending_save_flush.json')==[], 'Pending save writes')
-    if cmd=='verify':
+    if cmd=='traits':
+        from trait_lab import read as bank
+        if args==['efficiencies']:
+            print(json.dumps(dict(checkpoint=snap['sha256'],previewOnly=True,
+                                  offers=bank().incident_quotes(snap['records'])),indent=2))
+            return
+        require(args==['progress'] or (len(args)==3 and args[1]=='--host'), 'Use traits progress [--host NPC_ID]')
+        private = len(args)==3
+        view = bank().progress(snap['records'], args[2] if private else None)
+        data = dict(checkpoint=snap['sha256'],previewOnly=True)
+        data['hostOnly' if private else 'player']=view
+    elif cmd=='verify':
         verify(index['files'],ROOT)
         require(index['checkpoint']==snap['sha256'] and read(ROOT/'RESUME.json')==resume(SAVE),
                 'The original package and this checkpoint differ')
@@ -219,7 +233,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

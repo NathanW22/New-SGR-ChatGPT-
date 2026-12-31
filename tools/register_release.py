@@ -33,9 +33,9 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
     files=list(dict.fromkeys(f for f in files if f!=source))
     if 'tools/social.py' in files and 'tools/impressions.py' not in files:
         files = [*files, 'tools/impressions.py']
-    spec = dict(name=name+'-1201', kind=kind, tool='Dart 3.14.4 and Python 3',
+    spec = dict(name=name+'-1202', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.20.1'))
+                settings=dict(paths=files, source=source, target=target, release='1.20.2'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
@@ -51,15 +51,15 @@ for table in ('gear_registry','gate_loot_pools','consumables','crafting','materi
            {'data':'Verified gear data.' if live else 'Provisional conversion fixture for review.'},ancestors,kind='data')
 
 for name, pin, page, files in [
-        ('gate-dispatch','7c9225','SGR-Gate-Dispatch.html',['web.dart','page.html']),
-        ('portrait-studio','b12caa','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
-        ('story-forge','c8e7aa','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
+        ('gate-dispatch','c9b478','SGR-Gate-Dispatch.html',['web.dart','page.html']),
+        ('portrait-studio','5283cc','docs/SGR-Portrait-Studio.html',['studio.dart','studio.html','original-triptych.js']),
+        ('story-forge','ca9002','docs/SGR-Story-Forge.html',['story.dart','story.html'])]:
     inputs = ['tools/preview/'+f for f in files] + core
     if name == 'portrait-studio':
         inputs.extend(['assets/concept/style.json','assets/concept/portrait-direction.png'])
     if name == 'story-forge':
         inputs.extend(['tools/story_forge.dart','assets/concept/night-freight.png'])
-    ancestor = parent(name+'-1200@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
+    ancestor = parent(name+'-1201@'+pin,'workflow','Reuse the compiler workflow and its original art references.')
     freeze(name, page, 'tools/preview/build.py', inputs,
            'Run python3 tools/preview/build.py against the tracked source and referenced master art.',
            {'workflow':'Offline browser build.'},[ancestor])
@@ -73,12 +73,12 @@ web = freeze('npc-web','docs/SGR-NPC-Compiler.html','tools/preview/build_contact
              ['tools/preview/'+f for f in ['npc-original.html','web_contacts.dart','npc-web.js','factions.dart']]+core,
              'Run python3 tools/preview/build_contacts.py to include additive faction choices and the existing network generator.',
              {'mechanics':'Seed-compatible locked NPC generation.'},
-             [parent('npc-web-1200@','mechanics','Preserve age-scaled networks and contextual inventories.')])
+             [parent('npc-web-1201@','mechanics','Preserve age-scaled networks and contextual inventories.')])
 screen = freeze('contact-screen','tools/preview/contacts.html','tools/contacts.dart',
                 ['lib/contacts.dart','tools/relay.dart',*core],
                 'Export through dart tools/contacts.dart using a verified campaign.',
                 {'layout':'Dossier and relay review.'},
-                [parent('contact-screen-1200@','layout','Keep the layered dossier and player-visible network.'),
+                [parent('contact-screen-1201@','layout','Keep the layered dossier and player-visible network.'),
                  dict(skill=web,role='mechanics',how='Use only discovered contacts and visible links.')])
 local = freeze('seamless-contacts','tools/preview/seamless_contacts.html','tools/seamless_contacts.py',
                ['tools/preview/contact-index.json','tools/portrait_view.py','tools/preview/contact_index.dart','lib/core/contact_book.dart',
@@ -128,8 +128,13 @@ freeze('gear-browser','test/fixtures/gear_browser.v1.json','tools/gear_browser_e
        ['test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','examples/gear_browser.json','test/fixtures/canon_ownership.v1.json'],
        'Regenerate with python3 -B tools/gear_browser_export.py then use --check. Search and roll through SGR.py gear.',
        {'data':'Pin-verified browser dataset. Only eligible items enter seeded previews.'},kind='data')
+freeze('trait-bank','test/fixtures/trait_bank.v1.json','skills/trait_bank_121.py',
+       ['skills/trait_cards_121.json','tools/trait_lab.py','skills/traits-121.md','examples/trait_lab.json',
+        'examples/trait_milestone.json','examples/trait_draft.json','examples/trait_quote.json'],
+       'Run python3 -B skills/trait_bank_121.py then --verify. Run the trait lab tests and check every incident link.',
+       {'data':'Validated background, milestone and efficiency cards with source, resolver and reproduction examples.'},kind='data')
 freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
-       ['tools/host.dart','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.20.1.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
+       ['tools/host.dart','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.20.2.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
         'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',
         'pubspec.yaml','pubspec.lock','tools/HOST-LICENSES.txt','lib/narrator.dart',*core],
        'On Linux x64 run flutter pub get with the locked packages and python3 tools/build_host.py using Dart 3.14.4. Retain original binary for byte identity.',

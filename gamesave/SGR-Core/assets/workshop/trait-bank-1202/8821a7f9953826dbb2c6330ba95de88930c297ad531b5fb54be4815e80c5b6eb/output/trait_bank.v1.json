@@ -1,0 +1,1057 @@
+{
+  "backgrounds": [
+    {
+      "grants": [
+        "TR0001"
+      ],
+      "id": "BG0001",
+      "label": "Evidence clerk"
+    },
+    {
+      "grants": [
+        "TR0002"
+      ],
+      "id": "BG0002",
+      "label": "Evacuation medic"
+    },
+    {
+      "grants": [
+        "TR0003"
+      ],
+      "id": "BG0003",
+      "label": "Trail scout"
+    },
+    {
+      "grants": [
+        "TR0004"
+      ],
+      "id": "BG0004",
+      "label": "Dock electrician"
+    }
+  ],
+  "efficiencies": [
+    {
+      "action": "repair",
+      "id": "EF0001",
+      "label": "Field diagnosis",
+      "percent": 10,
+      "requires": [
+        "TR0017"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "fault"
+    },
+    {
+      "action": "repair",
+      "id": "EF0002",
+      "label": "Planned bypass",
+      "percent": 20,
+      "requires": [
+        "TR0018"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "fault"
+    },
+    {
+      "action": "repair",
+      "id": "EF0003",
+      "label": "Coordinated repair",
+      "percent": 5,
+      "requires": [
+        "TR0018",
+        "TR0020"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "deadline|fault"
+    },
+    {
+      "action": "repair",
+      "id": "EF0004",
+      "label": "Joint inspection",
+      "percent": 5,
+      "requires": [
+        "TR0017",
+        "TR0020"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "deadline|fault"
+    },
+    {
+      "action": "repair",
+      "id": "EF0005",
+      "label": "Reuse sound parts",
+      "percent": 15,
+      "requires": [
+        "TR0016"
+      ],
+      "unit": "materials",
+      "unless": "",
+      "when": "fault"
+    },
+    {
+      "action": "repair",
+      "id": "EF0006",
+      "label": "Bench salvage",
+      "percent": 10,
+      "requires": [
+        "TR0004",
+        "TR0016"
+      ],
+      "unit": "materials",
+      "unless": "",
+      "when": "fault|isolated"
+    },
+    {
+      "action": "protect",
+      "id": "EF0007",
+      "label": "Cover rotation",
+      "percent": 15,
+      "requires": [
+        "TR0015"
+      ],
+      "unit": "effort",
+      "unless": "",
+      "when": "danger"
+    },
+    {
+      "action": "protect",
+      "id": "EF0008",
+      "label": "Paired evacuation",
+      "percent": 10,
+      "requires": [
+        "TR0002",
+        "TR0015"
+      ],
+      "unit": "effort",
+      "unless": "",
+      "when": "danger|partner"
+    },
+    {
+      "action": "protect",
+      "id": "EF0009",
+      "label": "Organized response",
+      "percent": 15,
+      "requires": [
+        "TR0030"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "danger"
+    },
+    {
+      "action": "protect",
+      "id": "EF0010",
+      "label": "Clear the lane",
+      "percent": 10,
+      "requires": [
+        "TR0019",
+        "TR0030"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "danger|crowd"
+    },
+    {
+      "action": "withdraw",
+      "id": "EF0011",
+      "label": "Read the opening",
+      "percent": 10,
+      "requires": [
+        "TR0021"
+      ],
+      "unit": "effort",
+      "unless": "",
+      "when": "danger"
+    },
+    {
+      "action": "withdraw",
+      "id": "EF0012",
+      "label": "Deliberate retreat",
+      "percent": 10,
+      "requires": [
+        "TR0021",
+        "TR0022"
+      ],
+      "unit": "effort",
+      "unless": "",
+      "when": "danger|uncertain"
+    },
+    {
+      "action": "verify",
+      "id": "EF0013",
+      "label": "Independent audit",
+      "percent": 10,
+      "requires": [
+        "TR0025"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "uncertain"
+    },
+    {
+      "action": "verify",
+      "id": "EF0014",
+      "label": "Source comparison",
+      "percent": 10,
+      "requires": [
+        "TR0013",
+        "TR0025"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "uncertain"
+    },
+    {
+      "action": "negotiate",
+      "id": "EF0015",
+      "label": "Calm bargaining",
+      "percent": 10,
+      "requires": [
+        "TR0019"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "watched"
+    },
+    {
+      "action": "negotiate",
+      "id": "EF0016",
+      "label": "Live demonstration",
+      "percent": 10,
+      "requires": [
+        "TR0019",
+        "TR0020"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "watched|fault"
+    }
+  ],
+  "incidents": [
+    {
+      "action": "repair",
+      "context": "deadline|fault|danger",
+      "id": "PE001"
+    },
+    {
+      "action": "repair",
+      "context": "deadline|fault|crowd",
+      "id": "PE002"
+    },
+    {
+      "action": "protect",
+      "context": "danger|crowd",
+      "id": "PE003"
+    },
+    {
+      "action": "protect",
+      "context": "danger",
+      "id": "PE004"
+    }
+  ],
+  "revision": "pilot_a",
+  "schema": "sgr.traits.v1",
+  "traits": [
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "verify",
+          "cue": "Asks who handled the original recording.",
+          "step": 1,
+          "unless": "",
+          "when": "danger"
+        },
+        {
+          "action": "pursue",
+          "cue": "Hesitates over a secondhand identification.",
+          "step": -1,
+          "unless": "",
+          "when": "uncertain"
+        }
+      ],
+      "group": "",
+      "id": "TR0001",
+      "label": "Chain of custody",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "background",
+      "tags": "intel|records"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "protect",
+          "cue": "Looks for the slowest person in the crowd.",
+          "step": 1,
+          "unless": "",
+          "when": "danger|crowd"
+        },
+        {
+          "action": "protect",
+          "cue": "Makes space for a stretcher.",
+          "step": 1,
+          "unless": "",
+          "when": "wounded"
+        }
+      ],
+      "group": "",
+      "id": "TR0002",
+      "label": "Triage reflex",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "background",
+      "tags": "relief|service"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "pursue",
+          "cue": "Watches the exit from cover.",
+          "step": 1,
+          "unless": "wounded",
+          "when": "afraid"
+        },
+        {
+          "action": "verify",
+          "cue": "Compares the report with the last reliable sighting.",
+          "step": 1,
+          "unless": "",
+          "when": "uncertain"
+        }
+      ],
+      "group": "",
+      "id": "TR0003",
+      "label": "Trail discipline",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "background",
+      "tags": "field|tracking"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "repair",
+          "cue": "Checks which branch lost power first.",
+          "step": 1,
+          "unless": "",
+          "when": "fault"
+        },
+        {
+          "action": "negotiate",
+          "cue": "Loses patience with estimates.",
+          "step": -1,
+          "unless": "",
+          "when": "deadline"
+        }
+      ],
+      "group": "",
+      "id": "TR0004",
+      "label": "Fault isolation",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "background",
+      "tags": "engineering|field"
+    },
+    {
+      "cost": 2,
+      "effects": [
+        {
+          "action": "negotiate",
+          "cue": "Waits for a break in the argument.",
+          "step": 1,
+          "unless": "danger",
+          "when": "crowd"
+        },
+        {
+          "action": "verify",
+          "cue": "Checks who is listening before asking a question.",
+          "step": 1,
+          "unless": "",
+          "when": "watched"
+        }
+      ],
+      "group": "temper",
+      "id": "TR0005",
+      "label": "Reads the room",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "aptitude",
+      "tags": "social|diplomacy"
+    },
+    {
+      "cost": 2,
+      "effects": [
+        {
+          "action": "withdraw",
+          "cue": "Keeps to the unlit side of the passage.",
+          "step": 1,
+          "unless": "wounded",
+          "when": "night"
+        }
+      ],
+      "group": "stride",
+      "id": "TR0006",
+      "label": "Quiet feet",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "aptitude",
+      "tags": "field|movement"
+    },
+    {
+      "cost": 1,
+      "effects": [
+        {
+          "action": "protect",
+          "cue": "Shifts position to shield the witness from view.",
+          "step": 1,
+          "unless": "",
+          "when": "watched"
+        },
+        {
+          "action": "verify",
+          "cue": "Asks for the exact words used.",
+          "step": 1,
+          "unless": "",
+          "when": "uncertain"
+        }
+      ],
+      "group": "",
+      "id": "TR0007",
+      "label": "Witness advocate",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "aptitude",
+      "tags": "intel|service"
+    },
+    {
+      "cost": 2,
+      "effects": [
+        {
+          "action": "repair",
+          "cue": "Sorts the salvage by what still conducts.",
+          "step": 1,
+          "unless": "",
+          "when": "fault|deadline"
+        },
+        {
+          "action": "verify",
+          "cue": "Leaves the second inspection for later.",
+          "step": -1,
+          "unless": "",
+          "when": "deadline"
+        }
+      ],
+      "group": "method",
+      "id": "TR0008",
+      "label": "Improviser",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "aptitude",
+      "tags": "engineering|repair"
+    },
+    {
+      "cost": -2,
+      "effects": [
+        {
+          "action": "pursue",
+          "cue": "Stops at the narrowest point.",
+          "step": -1,
+          "unless": "partner",
+          "when": "confined"
+        },
+        {
+          "action": "repair",
+          "cue": "Keeps glancing back at the hatch.",
+          "step": -1,
+          "unless": "partner",
+          "when": "confined"
+        }
+      ],
+      "group": "enclosure",
+      "id": "TR0009",
+      "label": "Tunnel dread",
+      "learn": null,
+      "milestone": null,
+      "retire": {
+        "days": 4,
+        "event": "recovered"
+      },
+      "source": "burden",
+      "tags": "field|pressure"
+    },
+    {
+      "cost": -1,
+      "effects": [
+        {
+          "action": "negotiate",
+          "cue": "Cuts a reply short when the clock intrudes.",
+          "step": -1,
+          "unless": "",
+          "when": "deadline"
+        }
+      ],
+      "group": "temper",
+      "id": "TR0010",
+      "label": "Short fuse",
+      "learn": null,
+      "milestone": null,
+      "retire": {
+        "days": 3,
+        "event": "debriefed"
+      },
+      "source": "burden",
+      "tags": "social|pressure"
+    },
+    {
+      "cost": -1,
+      "effects": [
+        {
+          "action": "withdraw",
+          "cue": "A heel catches on the floor.",
+          "step": -1,
+          "unless": "",
+          "when": "watched"
+        }
+      ],
+      "group": "stride",
+      "id": "TR0011",
+      "label": "Heavy step",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "burden",
+      "tags": "field|movement"
+    },
+    {
+      "cost": -1,
+      "effects": [
+        {
+          "action": "repair",
+          "cue": "Goes back to the first unchecked line.",
+          "step": -1,
+          "unless": "",
+          "when": "deadline"
+        }
+      ],
+      "group": "method",
+      "id": "TR0012",
+      "label": "Checklist bound",
+      "learn": null,
+      "milestone": null,
+      "retire": null,
+      "source": "burden",
+      "tags": "engineering|pressure"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "verify",
+          "cue": "Separates what was seen from what was repeated.",
+          "step": 1,
+          "unless": "",
+          "when": "uncertain"
+        },
+        {
+          "action": "pursue",
+          "cue": "Waits for a second identification.",
+          "step": -1,
+          "unless": "",
+          "when": "uncertain"
+        }
+      ],
+      "group": "",
+      "id": "TR0013",
+      "label": "Checks the source",
+      "learn": {
+        "days": 2,
+        "event": "misidentified"
+      },
+      "milestone": null,
+      "retire": null,
+      "source": "learned",
+      "tags": "intel|memory"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "repair",
+          "cue": "Works with one shoulder braced against the access panel.",
+          "step": 1,
+          "unless": "",
+          "when": "confined"
+        }
+      ],
+      "group": "enclosure",
+      "id": "TR0014",
+      "label": "Steady in tight spaces",
+      "learn": {
+        "days": 4,
+        "event": "trained"
+      },
+      "milestone": null,
+      "retire": null,
+      "source": "learned",
+      "tags": "field|practice"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "protect",
+          "cue": "Counts the people still behind.",
+          "step": 1,
+          "unless": "",
+          "when": "danger"
+        },
+        {
+          "action": "withdraw",
+          "cue": "Looks back for a partner before leaving.",
+          "step": -1,
+          "unless": "",
+          "when": "partner"
+        }
+      ],
+      "group": "",
+      "id": "TR0015",
+      "label": "Rear guard",
+      "learn": {
+        "days": 3,
+        "event": "protected"
+      },
+      "milestone": null,
+      "retire": {
+        "days": 3,
+        "event": "abandoned"
+      },
+      "source": "learned",
+      "tags": "relief|trust"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "repair",
+          "cue": "Lays out the tools in order of use.",
+          "step": 1,
+          "unless": "",
+          "when": "fault|isolated"
+        }
+      ],
+      "group": "",
+      "id": "TR0016",
+      "label": "Field mechanic",
+      "learn": {
+        "days": 3,
+        "event": "repaired"
+      },
+      "milestone": null,
+      "retire": null,
+      "source": "learned",
+      "tags": "engineering|practice"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "repair",
+          "cue": "Finds the failing circuit by tracing the load.",
+          "step": 1,
+          "unless": "",
+          "when": "fault"
+        }
+      ],
+      "group": "",
+      "id": "TR0017",
+      "label": "Fault reader",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "engineering": 3
+        },
+        "path": "systems",
+        "role": "pc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "systems"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "repair",
+          "cue": "Keeps a fallback circuit in reserve.",
+          "step": 1,
+          "unless": "",
+          "when": "fault"
+        },
+        {
+          "action": "repair",
+          "cue": "Puts the essential systems first.",
+          "step": 1,
+          "unless": "",
+          "when": "deadline"
+        }
+      ],
+      "group": "",
+      "id": "TR0018",
+      "label": "Contingency planner",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "engineering": 8
+        },
+        "path": "systems",
+        "role": "pc",
+        "stage": 2
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "systems"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "negotiate",
+          "cue": "Frames a concession that can withstand public scrutiny.",
+          "step": 1,
+          "unless": "",
+          "when": "watched"
+        }
+      ],
+      "group": "",
+      "id": "TR0019",
+      "label": "Terms of trust",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "social": 3
+        },
+        "path": "diplomacy",
+        "role": "pc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "diplomacy"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "negotiate",
+          "cue": "Turns a technical constraint into a workable compromise.",
+          "step": 1,
+          "unless": "",
+          "when": "fault"
+        }
+      ],
+      "group": "",
+      "id": "TR0020",
+      "label": "Field arbitrator",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "engineering": 3,
+          "social": 3
+        },
+        "path": "bridge",
+        "role": "pc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "bridge"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "withdraw",
+          "cue": "Keeps an exit open while holding ground.",
+          "step": 1,
+          "unless": "",
+          "when": "danger"
+        }
+      ],
+      "group": "",
+      "id": "TR0021",
+      "label": "Measured distance",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "duel": 4
+        },
+        "path": "duelist",
+        "role": "pc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "duelist"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "verify",
+          "cue": "Takes a moment to separate suspicion from observation.",
+          "step": 1,
+          "unless": "",
+          "when": "uncertain"
+        }
+      ],
+      "group": "",
+      "id": "TR0022",
+      "label": "Still point",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "force": 4
+        },
+        "path": "focus",
+        "role": "pc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "focus"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "withdraw",
+          "cue": "Looks for an alternate departure lane.",
+          "step": 1,
+          "unless": "",
+          "when": "danger"
+        }
+      ],
+      "group": "",
+      "id": "TR0023",
+      "label": "Alternate approach",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "flight": 3
+        },
+        "path": "career_flight",
+        "role": "npc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "career_flight"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "protect",
+          "cue": "Checks for a safe path to the wounded.",
+          "step": 1,
+          "unless": "",
+          "when": "wounded"
+        }
+      ],
+      "group": "",
+      "id": "TR0024",
+      "label": "First through the door",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "triage": 3
+        },
+        "path": "career_triage",
+        "role": "npc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "career_triage"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "verify",
+          "cue": "Asks whether the accounts share a source.",
+          "step": 1,
+          "unless": "",
+          "when": "uncertain"
+        }
+      ],
+      "group": "",
+      "id": "TR0025",
+      "label": "Independent sources",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "intel": 3
+        },
+        "path": "career_intel",
+        "role": "npc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "career_intel"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "repair",
+          "cue": "Checks for a fault upstream of the damage.",
+          "step": 1,
+          "unless": "",
+          "when": "fault"
+        }
+      ],
+      "group": "",
+      "id": "TR0026",
+      "label": "Workshop veteran",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "engineering": 3
+        },
+        "path": "career_engineering",
+        "role": "npc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "career_engineering"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "protect",
+          "cue": "Keeps watch over the last people leaving.",
+          "step": 1,
+          "unless": "",
+          "when": "crowd"
+        }
+      ],
+      "group": "",
+      "id": "TR0027",
+      "label": "Covering watch",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "protection": 3
+        },
+        "path": "career_protection",
+        "role": "npc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "career_protection"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "verify",
+          "cue": "Runs through the checks despite the pressure.",
+          "step": 1,
+          "unless": "",
+          "when": "deadline"
+        }
+      ],
+      "group": "",
+      "id": "TR0028",
+      "label": "Methodical hand",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "practice": 3
+        },
+        "path": "career_practice",
+        "role": "npc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "career_practice"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "negotiate",
+          "cue": "Leaves room in the terms for another job.",
+          "step": 1,
+          "unless": "",
+          "when": "partner"
+        }
+      ],
+      "group": "",
+      "id": "TR0029",
+      "label": "Repeat business",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "contracts": 3
+        },
+        "path": "career_contracts",
+        "role": "npc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "career_contracts"
+    },
+    {
+      "cost": 0,
+      "effects": [
+        {
+          "action": "protect",
+          "cue": "Checks the route out before moving in.",
+          "step": 1,
+          "unless": "",
+          "when": "danger"
+        }
+      ],
+      "group": "",
+      "id": "TR0030",
+      "label": "First responder",
+      "learn": null,
+      "milestone": {
+        "needs": {
+          "interventions": 3
+        },
+        "path": "service",
+        "role": "pc",
+        "stage": 1
+      },
+      "retire": null,
+      "source": "milestone",
+      "tags": "service|public"
+    }
+  ]
+}

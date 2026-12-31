@@ -7634,6 +7634,42 @@ def check(root):
         for check_name, key, message in accord_heat_errors(heat_fixture):
             rep.error(check_name, key, message)
 
+    # Validate the authored and compiled bank as data. No campaign import or execution.
+    try:
+        original, dup = _json_no_dupes(_read(root, 'skills/trait_cards_121.json'))
+        published = _read(root, 'test/fixtures/trait_bank.v1.json')
+        if dup or published != json.dumps(original, indent=2, sort_keys=True, ensure_ascii=False)+'\n':
+            rep.error('traits.bank', 'source', 'Rebuild the trait bank from unique source keys')
+        live = json.loads(_read(root, 'assets/public_events.json'))['rows']
+        if sorted(x['id'] for x in original['incidents']) != sorted(x['id'] for x in live):
+            rep.error('traits.bank', 'links', 'Match every live public event once')
+        for name in ('traits','backgrounds','efficiencies'):
+            ids = [row['id'] for row in original[name]]
+            if not ids or len(ids) != len(set(ids)):
+                rep.error('traits.bank', name, 'Missing or duplicate trait content')
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        rep.error('traits.bank', 'shape', str(error))
+
+    # All five proposals must travel together, even before settlement.
+    for stem, validate in (
+            ('bounty_hunting', bounty_hunting_errors),
+            ('careers_force', careers_force_errors),
+            ('careers_martial', careers_martial_errors),
+            ('careers_civilian', careers_civilian_errors),
+            ('careers_combos', careers_combos_errors)):
+        raw = _read(root, f'test/fixtures/{stem}.v1.json')
+        if not raw:
+            rep.error('career.fixture', stem, 'Restore the career proposal')
+            continue
+        try:
+            data, dupes = _json_no_dupes(raw)
+            if dupes:
+                rep.error('career.fixture', stem, f'Duplicate keys {dupes}')
+            for name, key, message in validate(data):
+                rep.error(name, key, message)
+        except (ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
+            rep.error('career.fixture', stem, f'Invalid structure {exc}')
+
     return rep
 
 
@@ -8185,6 +8221,608 @@ def accord_heat_errors(fixture):
         errors.append((check, 'golden_cases', 'need >=12 golden cases'))
     return errors
 
+
+
+
+BOUNTY_HEAT_BANDS = ('clear', 'noted', 'inquiry', 'wanted', 'hunted',
+                     'sealed_hunt', 'aurek_manhunt')
+BOUNTY_TIERS = ('E', 'D', 'C', 'B', 'A', 'S')
+BOUNTY_TERMS = ('alive', 'dead', 'either', 'capture', 'retrieval')
+BOUNTY_BANNED = ('rdr2', 'gta', 'red dead', 'grand theft auto', 'rockstar',
+                 'witcher', 'skyrim', 'fallout', 'cyberpunk')
+BOUNTY_GEAR_ANCHORS = {'E': (80, 450), 'D': (250, 1000), 'C': (500, 1600),
+                       'B': (1000, 2600), 'A': (2200, 5500), 'S': (5000, 15000)}
+
+
+def bounty_hunting_errors(fixture):
+    """A-029: bounty hunter career (bounty.hunting.v1).
+
+    Payout bands monotonic with alive > dead at every tier; contracts
+    complete and covering tier x terms x faction; licence/rank gating
+    monotonic; item refs are canonical sheet IDs priced inside gear
+    anchors; heat bands match accord.heat.v1 (A-028) by reference;
+    golden payouts recompute; exercises carry no reward words; no
+    source-game titles in data.
+    """
+    errors = []
+    check = 'bounty.hunting'
+    if not isinstance(fixture, dict) or fixture.get('schema') != 'bounty.hunting.v1':
+        return [(check, 'bounty_hunting', 'schema must be bounty.hunting.v1')]
+    text = json.dumps(fixture).lower()
+    for banned in BOUNTY_BANNED:
+        if banned in text:
+            errors.append((check, banned, f'source-game title {banned!r} in bounty data'))
+    if 'magic' in text:
+        errors.append((check, 'canon', 'Force lock: no magic wording in bounty data'))
+    bands = fixture.get('payout_bands') or []
+    if [b.get('tier') for b in bands] != list(BOUNTY_TIERS):
+        errors.append((check, 'payout_bands', 'bands must cover E-S in order'))
+    prev_high = 0
+    for band in bands:
+        tier = band.get('tier')
+        if not (band.get('dead_low', 0) < band.get('dead_high', 0)):
+            errors.append((check, str(tier), 'dead band must be a range'))
+        if band.get('dead_low', 0) < prev_high:
+            errors.append((check, str(tier), 'payout bands must be monotonic across tiers'))
+        prev_high = band.get('dead_high', 0)
+        if not (band.get('alive_mult', 0) > 1):
+            errors.append((check, str(tier), 'alive must pay more than dead'))
+        if band.get('alive_low') != round(band.get('dead_low', 0) * band.get('alive_mult', 0)) \
+                or band.get('alive_high') != round(band.get('dead_high', 0) * band.get('alive_mult', 0)):
+            errors.append((check, str(tier), 'alive band must recompute from dead band x multiplier'))
+    formula = fixture.get('payout_formula') or {}
+    danger = formula.get('danger_mult') or {}
+    bonuses = formula.get('bonuses') or {}
+    cuts = formula.get('guild_cut') or {}
+    if sorted(danger.values()) != list(danger.values()) or min(danger.values() or [0]) < 1:
+        errors.append((check, 'danger_mult', 'danger multipliers must ascend from 1.0'))
+    contracts = fixture.get('contracts') or []
+    if len(contracts) < 36:
+        errors.append((check, 'contracts', f'board seed needs >=36 contracts, got {len(contracts)}'))
+    seen_ids, tiers_seen, terms_seen, factions, locs = set(), set(), set(), set(), set()
+    band_by_tier = {b.get('tier'): b for b in bands}
+    for c in contracts:
+        cid = c.get('id')
+        if cid in seen_ids:
+            errors.append((check, str(cid), 'duplicate contract id'))
+        seen_ids.add(cid)
+        tiers_seen.add(c.get('tier')); terms_seen.add(c.get('terms'))
+        factions.add(c.get('issuer_faction')); locs.add(c.get('location_id'))
+        for field in ('target_name', 'archetype', 'crime', 'issuer_faction',
+                      'location_id', 'tier', 'terms', 'protection', 'twist',
+                      'base_credits', 'licence_min', 'rank_min', 'proof_required'):
+            if not c.get(field):
+                errors.append((check, str(cid), f'contract missing {field}'))
+        if c.get('terms') not in BOUNTY_TERMS:
+            errors.append((check, str(cid), 'terms off the contract vocabulary'))
+        band = band_by_tier.get(c.get('tier')) or {}
+        if not (band.get('dead_low', 0) <= c.get('base_credits', -1) <= band.get('dead_high', 0)):
+            errors.append((check, str(cid), 'base_credits outside its tier band'))
+        if c.get('licence_min') != band.get('licence_min') or c.get('rank_min') != band.get('rank_min'):
+            errors.append((check, str(cid), 'licence/rank gate must match tier band'))
+        if c.get('terms') in ('alive', 'capture') and not c.get('alive_pays_more'):
+            errors.append((check, str(cid), 'alive/capture terms must pay the alive premium'))
+    if tiers_seen != set(BOUNTY_TIERS):
+        errors.append((check, 'coverage', 'contracts must cover every tier E-S'))
+    if terms_seen != set(BOUNTY_TERMS):
+        errors.append((check, 'coverage', 'contracts must cover every terms type'))
+    if len(factions) < 8 or len(locs) < 2:
+        errors.append((check, 'coverage', 'contracts need >=8 issuer factions and both posting hubs'))
+    ranks = (fixture.get('path') or {}).get('ranks') or []
+    if len(ranks) != 7 or [r.get('rank') for r in ranks] != list(range(1, 8)):
+        errors.append((check, 'ranks', 'career needs exactly 7 ranks'))
+    standings = [r.get('standing_min') for r in ranks]
+    if standings != sorted(standings) or standings[0] != 0:
+        errors.append((check, 'ranks', 'rank standing gates must ascend from 0'))
+    licences = {l.get('id'): l for l in (fixture.get('path') or {}).get('licence_tiers') or []}
+    for lic in ('unlicensed', 'provisional', 'licensed', 'sealed'):
+        if lic not in licences:
+            errors.append((check, lic, 'licence tier missing'))
+    if licences.get('unlicensed', {}).get('legal_cover'):
+        errors.append((check, 'unlicensed', 'unlicensed work must carry no legal cover'))
+    heat = fixture.get('heat_reference') or {}
+    if tuple(heat.get('bands') or ()) != BOUNTY_HEAT_BANDS:
+        errors.append((check, 'heat_reference', 'heat bands must match accord.heat.v1'))
+    if heat.get('independent_hunter_engagement_credits') != 10000:
+        errors.append((check, 'heat_reference', 'independent engagement threshold stays 10000cr'))
+    catalog = fixture.get('item_catalog') or []
+    if len(catalog) < 18:
+        errors.append((check, 'item_catalog', 'hunter gear catalog needs >=18 sheet items'))
+    catalog_ids = set()
+    for item in catalog:
+        iid = item.get('item_id')
+        catalog_ids.add(iid)
+        if not isinstance(iid, str) or '-' not in iid:
+            errors.append((check, str(iid), 'item ref must be a canonical sheet ID'))
+        lo, hi = BOUNTY_GEAR_ANCHORS.get(item.get('tier'), (0, 0))
+        if not (lo <= item.get('price_credits', -1) <= hi):
+            errors.append((check, str(iid), 'price outside gear anchor for its tier'))
+    for row in (fixture.get('target_generation') or {}).get('traits_counters') or []:
+        if row.get('counter_item') not in catalog_ids:
+            errors.append((check, str(row.get('trait')), 'trait counter must resolve to catalog item'))
+    rivals = fixture.get('rivals') or []
+    if len(rivals) < 8:
+        errors.append((check, 'rivals', 'need >=8 named rival hunters'))
+    for seed in ('CRIM011', 'AEGI013', 'AEGI014'):
+        if seed not in {r.get('id') for r in rivals}:
+            errors.append((check, seed, 'seed hunter hook missing from rivals'))
+    for step in fixture.get('ambition_steps') or []:
+        blob = json.dumps(step).lower()
+        if 'xp' in blob or 'credit' in blob:
+            errors.append((check, str(step.get('id')), 'exercise rows never grant rewards'))
+    goldens = fixture.get('golden_cases') or []
+    if len(goldens) < 12:
+        errors.append((check, 'golden_cases', 'need >=12 golden cases'))
+    terms_mult = {'dead': 1.0, 'either': 1.25, 'retrieval': 1.5}
+    for case in goldens:
+        band = band_by_tier.get(case.get('tier')) or {}
+        mult = band.get('alive_mult') if case.get('terms') in ('alive', 'capture') \
+            else terms_mult.get(case.get('terms'))
+        if mult is None or case.get('danger') not in danger or case.get('licence') not in cuts:
+            errors.append((check, str(case.get('id')), 'golden case references unknown row'))
+            continue
+        gross = case['base_credits'] * mult * danger[case['danger']] \
+            * (1 + sum(bonuses[b] for b in case.get('bonuses') or []))
+        net = round(gross * (1 - cuts[case['licence']])) - case.get('costs', 0)
+        if net != case.get('expected_net'):
+            errors.append((check, str(case.get('id')),
+                           f'golden net recomputes to {net}, fixture says {case.get("expected_net")}'))
+    return errors
+
+
+
+CAREERS_FORCE_PATHS = ('jedi_order', 'sith_collective',
+                       'nightsister_clan', 'independent_force_adept')
+CAREERS_FORCE_HIDDEN = ('LOC027', 'LOC028', 'LOC032', 'LOC033')
+CAREERS_FORCE_BANNED = ('magic', 'magick', 'sorcerer', 'kotor',
+                        'old republic the game', 'swtor', 'fallen order',
+                        'jedi academy', 'battlefront')
+CAREERS_FORCE_NOT_LEARNABLE = ('FRC-0071', 'FRC-0072', 'FRC-0073')
+
+
+def careers_force_errors(fixture):
+    """A-030: Force career paths (careers.force.v1).
+
+    Four catalog-backed paths (JEDI/SITH/NIGH classes plus the
+    unaffiliated Independent Force Adept), five ranks and twelve
+    seeded jobs each, FRC synergies inside the 95-ability roster,
+    gear progression with no S-tier named canon rows (owner-bound,
+    A-025), no jobs on hidden sites, corruption by provenance and
+    witnessed choice only, payout/effect values as engine tokens.
+    """
+    check = 'careers.force'
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'careers.force.v1':
+        return [(check, 'careers_force',
+                 'schema must be careers.force.v1')]
+    errors = []
+    text = json.dumps(fixture).lower()
+    for banned in CAREERS_FORCE_BANNED:
+        if banned in text:
+            errors.append((check, banned,
+                           f'banned term {banned!r} in Force career '
+                           'data (Force/ichor lock, no source titles)'))
+    paths = fixture.get('paths') or []
+    if [p.get('id') for p in paths] != list(CAREERS_FORCE_PATHS):
+        errors.append((check, 'paths',
+                       f'paths must be {CAREERS_FORCE_PATHS} in order'))
+    job_ids = set()
+    totals = {'ranks': 0, 'jobs': 0, 'ambition_steps': 0,
+              'narrator_cards': 0, 'specializations': 0,
+              'ability_synergies': 0, 'gear_rows': 0}
+    for path in paths:
+        pid = path.get('id')
+        for key in ('fantasy', 'entry_requirements', 'core_loop_verbs',
+                    'economy', 'endgame_mastery', 'corruption_rule'):
+            if not path.get(key):
+                errors.append((check, str(pid), f'missing {key}'))
+        if path.get('corruption_rule') != \
+                'provenance_and_witnessed_choice_only_never_automatic':
+            errors.append((check, str(pid),
+                           'corruption must be provenance/witnessed, '
+                           'never automatic'))
+        ranks = path.get('ranks') or []
+        totals['ranks'] += len(ranks)
+        if [r.get('rank') for r in ranks] != [1, 2, 3, 4, 5] or \
+                any(not r.get('unlocks') for r in ranks):
+            errors.append((check, str(pid),
+                           'need 5 sequential ranks with unlocks'))
+        jobs = path.get('jobs') or []
+        totals['jobs'] += len(jobs)
+        if len(jobs) != 12:
+            errors.append((check, str(pid),
+                           f'need 12 seeded jobs, got {len(jobs)}'))
+        tiers = [j.get('tier') for j in jobs]
+        for tier in 'EDCBAS':
+            if tier not in tiers:
+                errors.append((check, str(pid),
+                               f'job tiers must cover {tier}'))
+        verbs = set(path.get('core_loop_verbs') or [])
+        for job in jobs:
+            jid = job.get('id')
+            if jid in job_ids:
+                errors.append((check, str(jid), 'duplicate job id'))
+            job_ids.add(jid)
+            if job.get('loc_id') in CAREERS_FORCE_HIDDEN or \
+                    not re.fullmatch(r'LOC0(0[1-9]|[12][0-9]|3[0-4])',
+                                     job.get('loc_id') or ''):
+                errors.append((check, str(jid),
+                               'job loc_id must be a public seed '
+                               'location, never a hidden site'))
+            if job.get('verb') not in verbs:
+                errors.append((check, str(jid),
+                               'job verb must be a core-loop verb'))
+            if not (job.get('payout_token') or '').startswith(
+                    'engine:payout:career_force:'):
+                errors.append((check, str(jid),
+                               'payout must be an engine token, '
+                               'never an invented number'))
+        steps = path.get('ambition_steps') or []
+        totals['ambition_steps'] += len(steps)
+        if len(steps) != 6:
+            errors.append((check, str(pid), 'need 6 ambition steps'))
+        cards = path.get('narrator_cards') or []
+        totals['narrator_cards'] += len(cards)
+        if [c.get('rank') for c in cards] != [1, 2, 3, 4, 5]:
+            errors.append((check, str(pid),
+                           'need one narrator card per rank'))
+        specs = path.get('specializations') or []
+        totals['specializations'] += len(specs)
+        if len(specs) < 4:
+            errors.append((check, str(pid),
+                           'need >=4 specializations'))
+        syn = path.get('ability_synergies') or []
+        totals['ability_synergies'] += len(syn)
+        if len(syn) < 8:
+            errors.append((check, str(pid),
+                           'need >=8 FRC synergies'))
+        for row in syn:
+            frc = row.get('frc') or ''
+            if not re.fullmatch(r'FRC-00[0-9]{2}', frc) or \
+                    not 1 <= int(frc[-2:]) <= 95:
+                errors.append((check, str(pid),
+                               f'FRC id {frc!r} outside the '
+                               '95-ability roster'))
+            if frc in CAREERS_FORCE_NOT_LEARNABLE:
+                errors.append((check, str(pid),
+                               f'{frc} is not learnable; it cannot '
+                               'be a career synergy'))
+        gear = path.get('gear_progression') or []
+        totals['gear_rows'] += len(gear)
+        if len(gear) < 10:
+            errors.append((check, str(pid),
+                           'need >=10 gear progression rows'))
+        for row in gear:
+            if row.get('tier') == 'S':
+                errors.append((check, str(pid),
+                               'S-tier named canon gear is '
+                               'owner-bound (A-025), never career '
+                               'progression stock'))
+            if not re.fullmatch(
+                    r'(WPN|ARM|CLO|CSM|MAT)-[0-9]{4}',
+                    row.get('item_id') or ''):
+                errors.append((check, str(pid),
+                               f"gear id {row.get('item_id')!r} "
+                               'off the table ID pattern'))
+        if len(path.get('danger_failure_states') or []) < 5:
+            errors.append((check, str(pid),
+                           'need >=5 danger/failure states'))
+        if len(path.get('faction_interactions') or []) < 5:
+            errors.append((check, str(pid),
+                           'need >=5 faction interactions'))
+        if len(path.get('rival_peer_hooks') or []) < 4:
+            errors.append((check, str(pid),
+                           'need >=4 rival/peer NPC hooks'))
+    by_id = {p.get('id'): p for p in paths}
+    jedi_specs = {s.get('id') for s in
+                  (by_id.get('jedi_order') or {}).get(
+                      'specializations') or []}
+    if not {'guardian', 'consular', 'sentinel'} <= jedi_specs:
+        errors.append((check, 'jedi_order',
+                       'Guardian/Consular/Sentinel specializations '
+                       'are catalog classes and must be present'))
+    if 'ichor' not in json.dumps(
+            by_id.get('nightsister_clan') or {}).lower():
+        errors.append((check, 'nightsister_clan',
+                       'ichor tradition vocabulary required'))
+    counts = fixture.get('counts') or {}
+    want = dict(totals, paths=len(paths))
+    if counts != want:
+        errors.append((check, 'counts',
+                       f'counts {counts} != recomputed {want}'))
+    return errors
+
+
+
+CAREERS_MARTIAL_PATHS = ('mandalorian_warrior', 'soldier_trooper',
+                         'smuggler', 'covert_operative',
+                         'crime_enforcer', 'aegis_agent',
+                         'state_officer')
+CAREERS_MARTIAL_FACTIONS = {'MAND', 'REPU', 'SEPA', 'REDR', 'CRIM',
+                            'HUTT', 'VAGA', 'SHBR', 'NOCT', 'BLAC',
+                            'SHCO', 'AEGI', 'HUNT'}
+CAREERS_MARTIAL_SKILLS = {'Field calibration', 'Quiet authority',
+                          'Measured focus', 'Counterstep',
+                          'Steady aim', 'Brace for impact',
+                          'Warm introduction', 'Jury-rigged fix',
+                          'Quiet center', 'Closing distance'}
+CAREERS_MARTIAL_GATES = [5, 15, 30, 55, 80]
+CAREERS_MARTIAL_SOURCE_TITLES = ('edge of the empire',
+                                 'age of rebellion',
+                                 'force and destiny', 'grand theft',
+                                 'blades in the dark', 'cyberpunk',
+                                 'red dead', 'assassin\'s creed')
+
+
+def careers_martial_errors(fixture):
+    """A-031 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'careers.martial'
+    errors = _fixture_envelope_errors(
+        fixture, 'careers.martial.v1',
+        'Nathan directive 2026-12-30 career TLC Group B; audit of '
+        'main 1.20 catalog/kits/loadouts', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if [r.get('id') for r in rows if isinstance(r, dict)] != \
+            list(CAREERS_MARTIAL_PATHS):
+        errors.append((name, 'rows',
+                       'path roster/order drifted from the audited '
+                       '7-path Group B roster'))
+    seen_jobs = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'path row must be an object'))
+            continue
+        pid = row.get('id', '?')
+        if len(row.get('ranks') or []) != 5:
+            errors.append((name, pid, 'each path needs exactly '
+                                      '5 ranks'))
+        else:
+            gates = [r.get('standing_gate') for r in row['ranks']]
+            if gates != CAREERS_MARTIAL_GATES:
+                errors.append((name, pid,
+                               'rank standing gates must be the '
+                               'faction access thresholds '
+                               '5/15/30/55/80'))
+            if [r.get('rank') for r in row['ranks']] != [1, 2, 3, 4, 5]:
+                errors.append((name, pid, 'ranks must run 1..5'))
+        jobs = row.get('jobs') or []
+        if len(jobs) != 12:
+            errors.append((name, pid, 'each path needs exactly '
+                                      '12 seed jobs'))
+        tiers = set()
+        for job in jobs:
+            jid = job.get('id')
+            if jid in seen_jobs:
+                errors.append((name, str(jid), 'duplicate job id'))
+            seen_jobs.add(jid)
+            tiers.add(job.get('tier'))
+            if job.get('sponsor_faction') not in \
+                    CAREERS_MARTIAL_FACTIONS:
+                errors.append((name, str(jid),
+                               'sponsor faction outside the '
+                               'audited catalog set'))
+            loc = job.get('location') or ''
+            if not re.fullmatch(r'LOC0\d\d', loc):
+                errors.append((name, str(jid),
+                               'job location must be a LOC id'))
+        if not {'E', 'C', 'A'} <= tiers:
+            errors.append((name, pid, 'jobs must span E, C and A '
+                                      'tiers'))
+        if len(row.get('ambition_steps') or []) != 6:
+            errors.append((name, pid, 'each path needs exactly '
+                                      '6 ambition steps'))
+        if len(row.get('narrator_cards') or []) != 3:
+            errors.append((name, pid, 'each path needs exactly '
+                                      '3 narrator cards'))
+        if not set(row.get('skill_synergies') or []) <= \
+                CAREERS_MARTIAL_SKILLS:
+            errors.append((name, pid, 'skill synergy outside the '
+                                      'shipped 10-skill table'))
+        gear = row.get('gear_progression') or []
+        if {g.get('rank') for g in gear} != {1, 2, 3, 4, 5}:
+            errors.append((name, pid, 'gear progression must '
+                                      'cover ranks 1..5'))
+        for g in gear:
+            if not re.fullmatch(r'(WPN|ARM|CLO|CSM)-\d{4}',
+                                g.get('item_id') or ''):
+                errors.append((name, pid,
+                               'gear ref must be a sheet item id'))
+            if g.get('tier') == 'S':
+                errors.append((name, pid,
+                               'named/S gear is never career '
+                               'progression stock'))
+        if 'accord.heat.v1' not in \
+                (row.get('danger') or {}).get('heat', ''):
+            errors.append((name, pid, 'danger.heat must reference '
+                                      'the accord.heat.v1 bands'))
+        if len(row.get('core_loop_verbs') or []) < 6:
+            errors.append((name, pid, 'core loop needs >=6 verbs'))
+    blob = json.dumps(fixture).lower()
+    for title in CAREERS_MARTIAL_SOURCE_TITLES:
+        if title in blob:
+            errors.append((name, 'source', f'source-game title '
+                                           f'{title!r} in data'))
+    if 'magic' in blob:
+        errors.append((name, 'canon', 'canon lock: the Force, '
+                                      'never magic'))
+    return errors
+
+
+
+CAREER_CIVILIAN_IDS = ('pilot', 'slicer', 'engineer_crafter', 'medic',
+                       'merchant_trader', 'diplomat', 'scout_ranger',
+                       'archaeologist', 'beast_handler', 'droid_specialist')
+CAREER_CANONICAL_IDS = CAREER_CIVILIAN_IDS + (
+    'bounty_hunter', 'soldier_mercenary', 'duelist',
+    'assassin_infiltrator', 'jedi', 'sith', 'nightsister', 'force_adept')
+CAREER_SOURCE_TITLES = ('edge of the empire', 'age of rebellion',
+                        'force and destiny', 'fantasy flight')
+
+
+def _career_prose_errors(name, key, value):
+    errors = []
+    text = json.dumps(value).lower()
+    if 'magic' in text:
+        errors.append((name, key, 'canon lint: the Force, never magic'))
+    for title in CAREER_SOURCE_TITLES:
+        if title in text:
+            errors.append((name, key,
+                           f'canon lint: source title {title!r} in data'))
+    return errors
+
+
+def careers_civilian_errors(fixture):
+    """A-032 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'careers.civilian'
+    errors = _fixture_envelope_errors(
+        fixture, 'careers.civilian.v1',
+        'docs/careers-civilian.md (A-032); audit of main 1.20.0', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if [r.get('id') for r in rows if isinstance(r, dict)] != \
+            list(CAREER_CIVILIAN_IDS):
+        errors.append((name, 'rows',
+                       'civilian roster must be the 10 audited paths '
+                       'in canonical order'))
+    flagged = fixture.get('flagged_additions') or []
+    if not any(f.get('id') == 'entertainer_gambler'
+               and f.get('status') == 'not_built_no_repo_evidence'
+               for f in flagged if isinstance(f, dict)):
+        errors.append((name, 'flagged_additions',
+                       'entertainer_gambler must stay flagged, not built'))
+    job_ids = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'path row must be an object'))
+            continue
+        pid = row.get('id')
+        errors += _career_prose_errors(name, str(pid), row)
+        for field in ('fantasy', 'entry', 'reputation_faction',
+                      'endgame_mastery', 'evidence_basis'):
+            if not (isinstance(row.get(field), str)
+                    and len(row[field]) >= 40):
+                errors.append((name, str(pid),
+                               f'{field} must be substantive prose'))
+        if len(row.get('core_verbs') or []) != 6:
+            errors.append((name, str(pid), 'exactly 6 core verbs'))
+        ranks = row.get('ranks') or []
+        if len(ranks) != 5 or [r.get('tier_band') for r in ranks] != \
+                list('EDCBA'):
+            errors.append((name, str(pid),
+                           '5 ranks, tier bands E D C B A in order'))
+        for rank in ranks:
+            gear = rank.get('gear_ids') or []
+            if len(gear) != 2 or len(set(gear)) != 2 or not all(
+                    re.fullmatch(r'[A-Z]{3}-\d{4}', g or '')
+                    for g in gear):
+                errors.append((name, str(pid),
+                               'each rank anchors 2 distinct table IDs'))
+            if any(g.startswith(('ART-', 'FRC-')) for g in gear):
+                errors.append((name, str(pid),
+                               'artifacts/abilities are not gear anchors'))
+        econ = row.get('economy') or {}
+        band = econ.get('margin_pct_band') or []
+        if len(band) != 2 or not (0 <= band[0] <= band[1] <= 90):
+            errors.append((name, str(pid), 'margin band must be ordered'))
+        if 'engine computes' not in (econ.get('engine_rule') or ''):
+            errors.append((name, str(pid),
+                           'economy must be engine-calculated'))
+        jobs = row.get('jobs') or []
+        if len(jobs) != 12:
+            errors.append((name, str(pid), 'exactly 12 content jobs'))
+        for job in jobs:
+            if job.get('id') in job_ids:
+                errors.append((name, str(job.get('id')), 'duplicate job id'))
+            job_ids.add(job.get('id'))
+            if not all(job.get(k) for k in
+                       ('title', 'hook', 'client', 'risk', 'pay_band')):
+                errors.append((name, str(job.get('id')),
+                               'job needs title/hook/client/risk/pay_band'))
+        if len(row.get('narrator_cards') or []) != 4:
+            errors.append((name, str(pid), 'exactly 4 narrator cards'))
+        steps = row.get('ambition_steps') or []
+        if len(steps) != 6 or [s.get('step') for s in steps] != \
+                [1, 2, 3, 4, 5, 6]:
+            errors.append((name, str(pid), 'exactly 6 ambition steps'))
+        if len(row.get('rivals_peers') or []) != 3:
+            errors.append((name, str(pid), 'exactly 3 rivals/peers'))
+    if len(job_ids) != 120:
+        errors.append((name, 'jobs', f'120 jobs total, got {len(job_ids)}'))
+    return errors
+
+
+def careers_combos_errors(fixture):
+    """A-032 combo matrix checks. Pure: no I/O."""
+    name = 'careers.combos'
+    errors = _fixture_envelope_errors(
+        fixture, 'careers.combos.v1',
+        'docs/careers-civilian.md combo section (A-032)', name)
+    if not isinstance(fixture, dict):
+        return errors
+    errors += _career_prose_errors(name, 'fixture', fixture)
+    canon = [c.get('id') for c in fixture.get('canonical_paths') or []
+             if isinstance(c, dict)]
+    targets = ('bounty_hunter', 'soldier_trooper', None, 'covert_operative',
+               *CAREERS_FORCE_PATHS)
+    for i, (ref, target) in enumerate(zip(fixture.get('canonical_paths', [])[10:], targets)):
+        owner = 'parallel_bounty' if i == 0 else 'group_b' if i < 4 else 'group_a'
+        status = 'proposal' if target else 'blocked_missing_path'
+        if (ref.get('target', '') != target or ref.get('owner') != owner
+                or ref.get('status') != status):
+            errors.append((name, ref.get('id'), 'Verify path owner, target and eligibility'))
+    if canon != list(CAREER_CANONICAL_IDS):
+        errors.append((name, 'canonical_paths',
+                       'canonical list must be the 18 audited path IDs'))
+    rows = fixture.get('rows') or []
+    expected = {(a, b) for i, a in enumerate(CAREER_CANONICAL_IDS)
+                for b in CAREER_CANONICAL_IDS[i + 1:]}
+    seen = set()
+    signature = 0
+    for row in rows:
+        pair = tuple(row.get('pair') or ())
+        if pair not in expected or pair in seen:
+            errors.append((name, str(pair),
+                           'pair must be a unique canonical unordered pair'))
+        seen.add(pair)
+        if row.get('tier') == 'signature':
+            signature += 1
+            if not all(row.get(k) for k in
+                       ('hybrid', 'unlock', 'content_hook', 'dilution')):
+                errors.append((name, str(pair),
+                               'signature pair needs hybrid/unlock/hook/'
+                               'dilution'))
+        elif row.get('tier') == 'generic':
+            if row.get('hybrid') is not None or \
+                    'cap' not in (row.get('dilution') or ''):
+                errors.append((name, str(pair),
+                               'generic pair: no hybrid, dilution cap '
+                               'required'))
+        else:
+            errors.append((name, str(pair), 'tier signature|generic only'))
+    if seen != expected:
+        errors.append((name, 'rows',
+                       f'matrix must cover all {len(expected)} pairs, '
+                       f'got {len(seen)}'))
+    counts = fixture.get('pair_counts') or {}
+    if counts != {'paths': 18, 'pairs_total': 153,
+                  'signature': signature, 'generic': 153 - signature}:
+        errors.append((name, 'pair_counts',
+                       'pair_counts must recompute from the matrix'))
+    if signature < 40:
+        errors.append((name, 'signature',
+                       'at least 40 signature synergies required'))
+    rules = fixture.get('rules') or {}
+    if 'never grant Force sensitivity' not in \
+            (rules.get('force_rule') or ''):
+        errors.append((name, 'rules',
+                       'combos never grant Force sensitivity'))
+    if 'owner-bound' not in (rules.get('canon_rule') or ''):
+        errors.append((name, 'rules',
+                       'named canon gear stays owner-bound in combos'))
+    return errors
 
 
 

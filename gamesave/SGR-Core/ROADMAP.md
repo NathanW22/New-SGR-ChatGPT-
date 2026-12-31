@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.20.1** · **Next milestone 1.21.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.20.2** · **Next milestone 1.21.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -36,7 +36,8 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | **1.19.0** | [Encounter history, elapsed time, local incident pilot and compact distribution](docs/encounters.md) |
 | **1.20.1** | [Gear Browser and sourcing validation](docs/gear-import.md) |
 | **1.20.0** | [Reputation, mistaken identities, delivered reports and corrections](docs/impressions.md) |
-| **1.21.0** | Independent pursuits, opportunities and public events with route exposure |
+| **1.20.2** | [Trait framework, earned approaches and efficiency previews](docs/traits.md) |
+| **1.21.0** | Independent pursuits, opportunities, qualified traits, efficiency settlement and public events with route exposure |
 | **1.22.0** | Reunions, bounded narrator context and shared mechanical resolution |
 | **2.0.0** | **The Living Galaxy** · release the integrated director after end-to-end compatibility checks |
 
@@ -73,7 +74,8 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-ENCOUNTERS | 1.19.0 | shipped | SGR-REBUILD | Record confirmed encounters and local incidents | tools/encounters.py, tools/public_events.py, tools/world_sim.py, tools/campaign_save.py, tools/workshop_archive.py, assets/public_events.json, tools/update_game.py |
 | SGR-IMPRESSIONS | 1.20.0 | shipped | SGR-ENCOUNTERS | Track how each person learned a claim | tools/impressions.py, docs/impressions.md, tools/test_impressions.py, tools/social.py, tools/intel.py, tools/consequences.py, tools/encounters.py |
 | SGR-GEAR-PREVIEW | 1.20.1 | shipped | SGR-IMPRESSIONS | Reproduce gear previews without issuing loot | tools/gear_browser_export.py, tools/test_gear_browser_export.py, tools/cross_reference.py, docs/gear-import.md |
-| SGR-PURSUITS | 1.21.0 | planned | SGR-IMPRESSIONS | Independent journeys and public encounters | tools/flight.py, tools/world_sim.py, tools/ambitions.py, tools/public_events.py, tools/journeys.py, tools/regions.py |
+| SGR-TRAITS | 1.20.2 | shipped | SGR-GEAR-PREVIEW | Earned play styles and bounded efficiency previews | tools/trait_lab.py, tools/test_trait_lab.py, skills/trait_bank_121.py, skills/trait_cards_121.json, test/fixtures/trait_bank.v1.json, skills/traits-121.md, docs/traits.md |
+| SGR-PURSUITS | 1.21.0 | planned | SGR-IMPRESSIONS, SGR-TRAITS | Independent journeys and public encounters | tools/flight.py, tools/world_sim.py, tools/ambitions.py, tools/public_events.py, tools/journeys.py, tools/regions.py |
 | SGR-REUNIONS | 1.22.0 | planned | SGR-PURSUITS | Reunions and shared resolution | tools/spotlight.py, lib/core/spotlight.dart, lib/core/action_director.dart, lib/core/campaign_play.dart, tools/decision.py |
 | SGR-GALAXY | 2.0.0 | planned | SGR-REUNIONS | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |
 | SGR-ATLAS | 1.12.1 | shipped | SGR-BANK | Validate species and distinguish regions from named locations | assets/seed.json, tools/cross_reference.py, lib/core/sites.dart, tools/test_cross_reference.py, docs/data-authoring.md, skills/corellia.py, tools/corellia.py, lib/core/corellia.dart, lib/core/civic.dart, lib/core/network.dart, lib/core/front.dart, lib/core/narrative_context.dart, test/corellia_test.dart, tools/test_corellia.py, docs/corellia.md, skills/accord_roster.json, docs/aegis-accord.md, test/fixtures/aegis_accord.json |
@@ -97,7 +99,8 @@ The IDs below are stable across versions. This table drives the read-only planni
 - **SGR-ENCOUNTERS** — Compare Day 9 arrivals, elapsed meetings, early intervention and walk-away outcomes. Verify all archive paths after extraction.
 - **SGR-IMPRESSIONS** — Distinguish witnessed, alleged, failed, repeated and corrected accounts. Exercise mistaken identity and conflicting reports.
 - **SGR-GEAR-PREVIEW** — Regeneration matches the pinned sheets. Repeated draws replay exactly and no preview edits a save. All ten sourcing fixtures pass reference checks.
-- **SGR-PURSUITS** — Find, miss or abandon a lead without privileged knowledge. Test routes, surprise, public responses, participant availability and a quiet day.
+- **SGR-TRAITS** — Check player receipts, autonomous projects, safe scene cues, earned tier replacement, discounts and untouched saves.
+- **SGR-PURSUITS** — Require evidence, motive and route independently of traits. Test stale efficiency quotes, replay, cost floors and linked parity. Find, miss or abandon a lead without privileged knowledge. Test routes, surprise, public responses, participant availability and a quiet day.
 - **SGR-REUNIONS** — Revisit an old contact without repeating a disclosure. Compare authorized actions, outcomes and privacy across hosts.
 - **SGR-GALAXY** — Follow one investigation across a journey, a faction deadline and a later reunion. Verify independent world changes, witnesses, costs and six contextual choices plus a write-in. Repeat in a fresh chat and the native client from the same complete game archive.
 - **SGR-PARITY** — Extend the approved Intel, Galaxy, Missions, Ship and History views with the same observation limits. Run a fixed campaign through a decision, interruption, export and fresh import. Compare clock, resources, actors, known facts, pending choices and UI. Exercise both hosts and report unsupported differences. Require two consecutive migration passes without drift.

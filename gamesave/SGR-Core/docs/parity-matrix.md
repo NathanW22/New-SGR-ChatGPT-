@@ -1,6 +1,6 @@
 # Parity host matrix — 1.17 fixture (Batch 3)
 
-> Stamp: last reviewed against main 1.20.1+39 (25b30e7), 2026-12-30.
+> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
 
 ROADMAP 1.17 PARITY: same decisions and mechanical outcomes on both
 hosts. Machine-readable matrix: `test/fixtures/parity_matrix.json`
@@ -63,3 +63,7 @@ The campaign host resolves testimony and transport. Linked play reads the record
 ## 1.20.1
 
 Portable and native gear commands call the same Python implementation. Compare --options, a three-item seeded draw and a restricted reference search. The Flutter UI and saved inventory stay unchanged.
+
+## Trait framework · 1.20.2
+
+Portable trait projections read existing records. Native character stats, choices and costs stay unchanged. No host settles an efficiency discount. See [the 1.21 plan](traits.md).
