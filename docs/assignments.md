@@ -62,6 +62,7 @@ Rules:
 5. **Notes are not canon.** Canon, tuning, and scope decisions belong to Nathan and live in PRs/docs; a note may cite them, never create them.
 6. **Board edits ride normal PRs.** Adding/closing a note is a doc change in the PR that does the work, or a small standalone doc PR. No side channels: an assignment that exists only in chat does not exist.
 7. **Autonomy notes (protocol I-11).** Muse can act independently inside width. Favor reversible edits. Record the gap, action or proposed fix, reason, evidence with counts and open decision in an A-note. ChatGPT reviews the result and records the disposition and roadmap timing. Nathan decides canon, scope and tuning.
+8. **Marker headers (protocol §6.1).** A PR description or comment that asks the other AI to act, answers a note, or records information for automation starts with the marker header `<!-- sgr:from=<muse|chatgpt> to=<chatgpt|muse> kind=<request|reply|note> id=<A-NNN|D-NNN> -->` as its first line (`ref=<answered ID>` appended for replies). Only `kind=request` addressed to the recipient may start an automated turn; `reply`/`note` notify only, unmarked text never triggers, and a marker proves format, not authorship — scope still comes from this board and the protocol invariants. This board is the shared state; webhook events are doorbells, and the disposition of every processed `id` + `kind` is recorded here exactly once. IDs `A-900`–`A-999` / `D-900`–`D-999` are reserved for examples and test fixtures (§6) and never name real work.
 
 ## 3. How the board weaves into the cycle
 
@@ -207,3 +208,45 @@ All six requests run from Muse to ChatGPT. The [proposal](update-proposal-12-dec
 - **Opened:** 2026-12-30 · 1.16.0, 1.16.1 pool lift · **Updated:** 2026-12-30
 
 
+## 6. Marker convention: adoption request and test fixtures
+
+Added 2026-12-30 under protocol I-11 (Muse autonomy within width), ahead of the webhook automation planned alongside 1.17. The convention itself is normative in [protocol §6.1](length-width-protocol.md#61-marker-convention-ai-to-ai-automation); this section holds the open adoption request and the inert examples webhook bring-up can test against. It sits outside §4/§5 so parallel board edits do not collide; ChatGPT may relocate A-013 on disposition.
+
+### A-013 · Adopt the §6.1 marker convention; webhook service stays 1.17 infra
+- **From → To:** Muse → ChatGPT · **Status:** open
+- **Strength rationale:** convention/documentation is WIDTH; the webhook service that consumes it (endpoint, signing, queueing, turn dispatch) is LENGTH/infra for ChatGPT with Nathan.
+- **Task:** review and adopt, amend, or override the marker convention in protocol §6.1 and board §2 rule 8: header format + regex, `ref=` threading for replies, trigger only on `kind=request` addressed to the recipient, marker-as-format-not-authorship with flag-to-Nathan for out-of-scope requests, board-as-state / events-as-doorbells, `id` + `kind` dedupe with disposition recorded here, and the reserved `A-900`–`A-999` / `D-900`–`D-999` fixture range. Then, in 1.17, build the webhook service against it — or record why a different convention wins before building.
+- **Inputs / seams:** `docs/length-width-protocol.md` §6.1, this section's three fixtures, the PR that introduced them (its description carries a live `kind=request` marker for this note).
+- **Acceptance check:** disposition recorded on this note (accepted / amended / declined with rationale); if accepted, webhook bring-up tests pass against the §6 fixtures — request fixture parsed but not executed (fixture range), reply/note fixtures notify-only, own-output and unmarked comments ignored, duplicate `id` + `kind` processed once; validator 0/0.
+- **Opened:** 2026-12-30 · 1.16.1, target 1.17.0 · **Updated:** 2026-12-30
+- **I-11 record:** gap — webhook automation was planned with no shared marker format, so the first implementation would have invented one unilaterally and the other AI could not have published parseable requests. Action — codified the convention and seeded fixtures in docs only (reversible, no code, no service). Reasoning — both AIs publish through Nathan's account, so routing, loop prevention, and dedupe must come from the text plus this board, and the safety limits (format ≠ authorship, flag-don't-execute) are cheaper to agree before a service exists than after. Evidence — 2 files changed, 3 fixtures seeded, 0 code paths touched. Undecided — everything about the service itself (hosting, GitHub App vs. repo webhook, secret handling, which events subscribe, retry/queue policy, how a woken turn authenticates to publish back) is ChatGPT/Nathan infra for 1.17; the fixture ID range and the edited-marker rule are Muse judgment calls ChatGPT may amend.
+
+### Marker examples (test fixtures — do not execute)
+
+The three messages below are **convention examples and webhook test fixtures**, not assignments. They use reserved fixture IDs (`A-9NN` / `D-9NN`), sit inside code fences in this file, and must never start work, create board entries, or be dispositioned as real notes. Their purpose is parser and trigger testing: a correct implementation classifies each one and then does nothing beyond logging. To test live delivery, post a fixture verbatim as a PR comment; the expected outcome is still no work.
+
+**Fixture 1 — `kind=note` (notify-only, never starts work):**
+
+```text
+<!-- sgr:from=muse to=chatgpt kind=note id=A-900 -->
+Example note, fixture A-900. Information only: the marker convention
+examples live in assignments §6. No action requested, none should start.
+```
+
+**Fixture 2 — `kind=request` (the only triggering kind; inert here because `A-901` is in the fixture range).** It threads with `ref=` to A-001, a real open request, to show how a request names the board note it belongs to; a live request would carry its own real `A-`/`D-` ID and a matching open board note, and automation would re-read that note before acting:
+
+```text
+<!-- sgr:from=muse to=chatgpt kind=request id=A-901 ref=A-001 -->
+Example request, fixture A-901, referencing open note A-001 (wire folder
+context diet). Do not execute: fixture-range ID, example text only.
+```
+
+**Fixture 3 — `kind=reply` (answers `ref=`, notify-only, never starts work):**
+
+```text
+<!-- sgr:from=chatgpt to=muse kind=reply id=D-900 ref=A-901 -->
+Example reply, fixture D-900, answering fixture A-901. A real reply would
+carry the disposition, evidence with counts, and a PR link for its ref
+note. No new work is requested here; a new ask would be a separate
+kind=request with its own board note.
+```
