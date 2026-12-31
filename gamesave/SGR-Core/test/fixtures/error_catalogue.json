@@ -2,11 +2,11 @@
  "meta": {
   "table": "error_catalogue",
   "status": "catalogue + rewrites spec; Muse-owned messages rewritten in place, game-code strings mapped here for ChatGPT to apply",
-  "stamp": "last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30",
+  "stamp": "last reviewed against main 1.20.4+42 (e23c962), 2026-12-30",
   "measured": {
-   "sites": 714,
-   "unique_messages": 672,
-   "under_25_chars": 294,
+   "sites": 716,
+   "unique_messages": 674,
+   "under_25_chars": 295,
    "scan_1_14": "449 strings, 241 under 25 chars, 36 actionable (scan method); growth since is 1.15/1.16 host code"
   },
   "rule": "Every host-facing error names what failed and the next action a host AI or player can take. A bare 'Invalid X' is a recovery dead end. New require/throw literals must add a catalogue row (validator-enforced)."
@@ -573,7 +573,7 @@
   {
    "error": "Choose at most one public setting",
    "sites": [
-    "tools/public_events.py:118"
+    "tools/public_events.py:137"
    ],
    "category": "save_integrity",
    "actionable": "Choose at most one public setting. Refresh the current scene, check attendance and timing, then preview again."
@@ -992,7 +992,7 @@
   {
    "error": "Elapsed response time differs from the offer",
    "sites": [
-    "tools/public_events.py:127"
+    "tools/public_events.py:146"
    ],
    "category": "save_integrity",
    "actionable": "Elapsed response time differs from the offer. Refresh the current scene, check attendance and timing, then preview again."
@@ -1442,7 +1442,7 @@
   {
    "error": "Incident already scheduled at this site",
    "sites": [
-    "tools/public_events.py:42"
+    "tools/public_events.py:61"
    ],
    "category": "save_integrity",
    "actionable": "Incident already scheduled at this site. Refresh the current scene, check attendance and timing, then preview again."
@@ -2267,7 +2267,7 @@
   {
    "error": "Invalid public efficiency receipt",
    "sites": [
-    "tools/public_events.py:190"
+    "tools/public_events.py:209"
    ],
    "category": "save_integrity",
    "actionable": "Invalid public efficiency receipt. Refresh the current scene, check attendance and timing, then preview again."
@@ -2283,7 +2283,7 @@
   {
    "error": "Invalid public event history",
    "sites": [
-    "tools/public_events.py:179"
+    "tools/public_events.py:198"
    ],
    "category": "save_integrity",
    "actionable": "Invalid public event history. Refresh the current scene, check attendance and timing, then preview again."
@@ -2307,7 +2307,7 @@
   {
    "error": "Invalid public response time",
    "sites": [
-    "tools/public_events.py:199"
+    "tools/public_events.py:218"
    ],
    "category": "save_integrity",
    "actionable": "Invalid public response time. Refresh the current scene, check attendance and timing, then preview again."
@@ -3239,7 +3239,7 @@
   {
    "error": "No available public response",
    "sites": [
-    "tools/public_events.py:146"
+    "tools/public_events.py:165"
    ],
    "category": "save_integrity",
    "actionable": "No available public response. Refresh the current scene, check attendance and timing, then preview again."
@@ -3558,8 +3558,8 @@
   {
    "error": "Public response changed since preview",
    "sites": [
-    "tools/public_events.py:158",
-    "tools/public_events.py:236"
+    "tools/public_events.py:177",
+    "tools/public_events.py:255"
    ],
    "category": "save_integrity",
    "actionable": "Public response changed since preview. Refresh the current scene, check attendance and timing, then preview again."
@@ -3567,7 +3567,7 @@
   {
    "error": "Public setting unavailable",
    "sites": [
-    "tools/public_events.py:40"
+    "tools/public_events.py:59"
    ],
    "category": "save_integrity",
    "actionable": "Public setting unavailable. Refresh the current scene, check attendance and timing, then preview again."
@@ -4154,7 +4154,7 @@
   {
    "error": "Stale public event cues",
    "sites": [
-    "tools/public_events.py:202"
+    "tools/public_events.py:221"
    ],
    "category": "save_integrity",
    "actionable": "Stale public event cues. Refresh the current scene, check attendance and timing, then preview again."
@@ -4459,7 +4459,7 @@
   {
    "error": "Uncommitted efficiency receipt",
    "sites": [
-    "tools/public_events.py:183"
+    "tools/public_events.py:202"
    ],
    "category": "save_integrity",
    "actionable": "Uncommitted efficiency receipt. Refresh the current scene, check attendance and timing, then preview again."
@@ -4718,6 +4718,14 @@
    "actionable": "Unknown progression operation. Supply the missing or corrected value named above and retry; no turn spent."
   },
   {
+   "error": "Unknown public setting",
+   "sites": [
+    "tools/public_events.py:38"
+   ],
+   "category": "save_integrity",
+   "actionable": "Unknown public setting. Choose freight, alley, transit or market."
+  },
+  {
    "error": "Unknown reaction or visibility",
    "sites": [
     "tools/social_life.py:73"
@@ -4940,6 +4948,14 @@
    ],
    "category": "state",
    "actionable": "Use a short case seed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Use a site and rotation only",
+   "sites": [
+    "tools/public_events.py:56"
+   ],
+   "category": "input",
+   "actionable": "Use a site and rotation only. Provide a supported site with rotation set to true."
   },
   {
    "error": "Use a visible disguise or clear it",

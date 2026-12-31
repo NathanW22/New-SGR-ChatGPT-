@@ -66,3 +66,5 @@ See the [revision catalog](../docs/SKILLS.md) for preserved source and stamps. R
 ## Trait framework · 1.20.2
 
 [1.21 trait authoring and compiler](traits-121.md) · D-014
+
+See [public incident rotation](public-rotation.md) for the incident compiler and paired efficiency inputs.

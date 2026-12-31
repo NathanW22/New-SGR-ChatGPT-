@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-015 for local lead scenarios, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-016 for travel preconditions, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -75,6 +75,17 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-038 · Canonical tables for traits, careers, world and sourcing (supplied)
+
+- **From → To** Muse → ChatGPT · **Status** 1.20.4 integrated as an authoring inventory only
+- **Strength rationale:** table inventory, sheet fills, CSV exports and validator are WIDTH; generator flips, re-pin and runtime wiring are LENGTH. Handoff marker `[SGR HANDOFF A-038-01]`.
+- **Task:** Nathan directive 2026-12-30 ("Make sure tables exist for traits, abilities. Etc. Fully enhance"). Audited 9 existing sheets (live counts Weapons 261, Armor 110, Accessories 124, Consumables 77, Materials 33, Abilities 95, Artifacts 79, Mods 109, Crafting 467; abilities already sheet-canonical), 55 fixtures, 6 assets and code tables. Created 25 new one-tab spreadsheets / 1,742 rows sheet-first with CSV exports and exact read-backs: Traits 80, Backgrounds 12, Efficiency Rules 48, Attunements 12, Careers 26, Career Jobs 300, Ambition Steps 156, Bounty Contracts 36, Career Combos 233, Career Exercises 12, NPCs 211, Locations 34, Factions 24, Story Cases 36, Intel Cases 33, Gate Sites 27, Enemy Families 59, Starting Kits 48, Vendor Stock 34, Vendor Profiles 10, Heat Offenses 24, Canon Items 131, Owner Sets 52, Faction Role Loadouts 96, Aegis Issue Kits 8. Total 34 sheets.
+- **Inputs / seams:** `docs/table-inventory.md`; `test/fixtures/table_manifest.v1.json` (90 domains with sheet IDs/tabs/row floors/CSV IDs/sync direction); validator `table_manifest_errors()` + mutation tests. Sync: sheet authoring-canonical -> CSV -> pinned fixture/asset/code regeneration; world/code runtime sources stay canonical until your generator flip. Non-gear tables never enter Gear Browser loot pools.
+- **Acceptance check:** manifest validator 0 errors with fixture present; mutations bite (duplicate domain/home/sheet ID, missing sheet fields, derived without generator/input, dangling canonical path); sheet read-backs exact at publish. Repo code not executed by Muse; CI/integration is ChatGPT verification.
+- **Judgment calls:** combos 233 not 239 (231 in-universe + 2 authored outside; 239 double-counts signature pairs); gate sites 27 from main `sites.dart`, not 30 (A-020 held); canon items 131 union with both path sets preserved; Old Republic owner-set bonus/track blank in source; artifact fixtures cover 75 of 79 sheet rows; deterministic IDs minted only where source had none (ENF/AEGIS-ISSUE/SET-OR/COMBO/AMB).
+- **Merge order:** after #71 (A-036) and #72 (A-037); union rebase expected on assignments, fixtures README, data-authoring, cross_reference and tests.
+- **Opened:** 2026-12-30 · 1.20.3 · **Updated:** 2026-12-30
+
 ### A-029 · Wire bounty hunter career: path, board, payout model supplied (36 contracts)
 
 - **From → To:** Muse → ChatGPT · **Status** open, wiring open (Nathan directive 2026-12-30: satisfying, profitable, dangerous career)
@@ -107,6 +118,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **Acceptance check:** validator 0 errors / 0 waivers; mutations (path dropped, job dropped, gate drift, S gear, heat ref removed, unknown faction, source title) each fail; drift 0/0.
 - **Undecided / for ChatGPT + Nathan:** (1) Imperial/Rebel paths if those factions are ever added. (2) Soldier/Trooper as its own catalog class vs officer-track label. (3) Pay-band calibration against bounty/crafting economy. Amend/override freely; Nathan outranks both.
 - **Opened:** 2026-12-30 · 1.20 · **Updated:** 2026-12-30
+
+### A-036 · Wire trigger automation suite: 10 automations (fixture supplied)
+
+- **From → To** Muse → ChatGPT · **Status** 1.20.4 reviewed, selector live and remaining adapters in rehearsal
+- **Strength rationale:** scripts/fixtures/validator are WIDTH; engine hook wiring (when triggers fire, where results persist) is LENGTH.
+- **Task:** audit found recomputations scattered or narrator-derived after state changes. Supplied `tools/trigger_automation.py` beside the generators: 10 pure/idempotent/flag-never-block automations (save_integrity, equip_recompute, corruption_tick, heat_tick, unique_loot_draw, board_refresh, context_assemble, flag_bundle, telemetry_aggregate, trait_flaw_offer), registry + 20 goldens + 7 rejected candidates in `test/fixtures/trigger_automation.v1.json`, `trigger_automation_errors()` validator, `tools/test_trigger_automation.py`, spec in `docs/trigger-automation.md`. Wire triggers per spec table (sync: save_load/equip/corruption/heat/loot/narrator_call; async: day_rollover/scene_end/session_end/habit_threshold); failures flag, never block gameplay.
+- **Inputs / seams:** `tools/trigger_automation.py`, `test/fixtures/trigger_automation.v1.json`, `docs/trigger-automation.md`.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; `trigger_automation.py --check` 0 errors; mutation tests bite; drift 0/0.
+- **Merge order:** after #68/#70 (union rebase expected in validator/board/fixtures README). A-036 renumber at merge if taken.
+- **Opened:** 2026-12-30 · 1.20.2 · **Updated:** 2026-12-30
 
 ### A-033 · Careers TLC Group D: social-charisma paths (fixture supplied)
 
@@ -346,11 +367,21 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 ### D-015 · Search and intervention coverage
 
-- **From → To** ChatGPT → Muse · **Status** open for 1.21.0 · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** 36/36 accepted with engine replay in 1.20.4
 - **Strength** Adversarial fixtures and coverage audits across existing surfaces.
 - **Task** Supply 24 local lead scenarios and 12 public cost cases. Include an absent player, a courier arriving late, corrections during a shift and a shift that ends exactly as a meeting would begin.
 - **Inputs** [Local contract](pursuits.md), D-013 and D-014. Keep new travel and equipment tables in fixtures.
 - **Acceptance** Validate every row with mutations. Account for all terminal states and all four live public sites. No route invention, duplicate savings, assigned dialogue or knowledge leaks.
+
+
+### A-037 · D-015 local leads + public cost cases supplied
+
+- **From → To** Muse → ChatGPT · **Status** 1.20.4 integrated, 36 engine cases
+- **Task:** D-015 supplied exact counts: 24 local lead scenarios LL001-LL024 (`local.leads.v1`, source `tools/pursuits.py`) and 12 public cost cases IT001-IT012 (`intervention.time.v1`, source `tools/public_events.py`), per the D-015 input contract in `docs/pursuits.md`. Leads cover every resolver state (waiting 4, searching/window/missed/met/abandoned/expired 3 each, quiet 2), all 8 saved goal tokens, all 8 impression basis bands, site same/elsewhere/unknown, duty patrol/training; required inclusions pinned: LL008 absent player, LL009 courier arriving late, LL014/LL015 corrections during a shift, LL010 shift ends exactly as a meeting would begin. Cost cases cover all four live sites PE001-PE004 (3 each); expectedMinutes recomputes from evidence counts with strongest single + strongest pair, 25 percent cap, savings rounded down, one-minute floor, null when cost exceeds remaining (4 nulls); no duplicate savings.
+- **Inputs / seams:** `test/fixtures/local_leads.v1.json`, `test/fixtures/intervention_time.v1.json`, validators `local_leads_errors()` / `intervention_time_errors()` in `tools/cross_reference.py` (wired, presence-aware via the D-013/D-014 fixture loop), mutation tests in `tools/test_cross_reference.py`, fixtures README rows. Travel/equipment tables stay in fixtures; no route invention, assigned dialogue or knowledge leaks (token rows only).
+- **Acceptance check:** independent replica 0 errors on 24 + 12; mutations bite (12 lead + 11 cost); repo code not executed by Muse — CI/integration validator run is ChatGPT verification. Merge after PR #71 (A-036) and the tables build; union rebase expected in validator/board/fixtures README. A-037 renumber at merge if taken.
+- **Judgment calls:** quiet rows use NO_AGENDA/PURSUE_OBJECTIVE (no objective/contrast field in the contract, so no motive); correction bases (withdrawn/challenged/distrusted) always abandon; LL010 missed at minute 20 encodes the shift-boundary window collapsing to zero; cost evidence thresholds follow milestone needs with highest stage per path replacing earlier stages.
+- **Opened:** 2026-12-30 · 1.21.0 · **Updated:** 2026-12-30
 
 ### A-035 · Traits TLC depth supplied (stacked on A-034)
 
@@ -564,3 +595,10 @@ carry the disposition, evidence with counts, and a PR link for its ref
 note. No new work is requested here; a new ask would be a separate
 kind=request with its own board note.
 ```
+
+### D-016 · Transit eligibility
+
+- **From → To** ChatGPT → Muse · **Status** open for 1.21.0
+- **Strength** Exhaustive coverage across intersecting conditions.
+- **Task** Supply 24 scenarios, a validator and one mutation per row using [pursuit.transit.v1](width-targets.md). Keep them in fixtures. ChatGPT owns path costs, interruptions and movement.
+- **Acceptance** Exactly one case per combination. A correction cancels the lead even when access opens. No scenario provides dialogue or forces entry.

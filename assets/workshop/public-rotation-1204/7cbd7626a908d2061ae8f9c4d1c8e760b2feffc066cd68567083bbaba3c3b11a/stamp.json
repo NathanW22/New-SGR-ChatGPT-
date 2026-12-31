@@ -1,0 +1,69 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/public_event.templates.v1.json",
+      "sha256": "c205013adaeb5aad2ff32c40ce4a28177c3e0e54b9f75a9c3a74dc9537e24fcb",
+      "size": 20626
+    },
+    {
+      "path": "inputs/001/public_events.py",
+      "sha256": "aa69bec58983be815e359ceb1104e01804bfc4c6a3c97a55153618536ea4c1bb",
+      "size": 11792
+    },
+    {
+      "path": "inputs/002/trigger_automation.py",
+      "sha256": "62099eb21b0718fdc3e316214efb4e4042ecec8d87b26bf8bdd987345c851a71",
+      "size": 16829
+    },
+    {
+      "path": "inputs/003/test_rotation.py",
+      "sha256": "dcc20f260393aa8df0fbfceb5a721b601b4fd3b9fde79be9c39d3bac34d9f435",
+      "size": 7565
+    },
+    {
+      "path": "inputs/004/trait_cards_121.json",
+      "sha256": "71ca003207fdfcbddad3dad41b738d8d7e82b00ccc0506189079308a130d600e",
+      "size": 63860
+    },
+    {
+      "path": "inputs/005/public-rotation.md",
+      "sha256": "dd4af9bbc852617e66f801c27ca094c09c36d5d5fe8092d7bdc30880e8349bd7",
+      "size": 2126
+    }
+  ],
+  "output": {
+    "path": "output/public_events.json",
+    "sha256": "57fb82fc7883928bc3e1423fd505b33510565825d89694a11c19c0f3f891e2a1",
+    "size": 23197
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/public_events_121.py",
+    "sha256": "5f9b7078ba0120fde3391d7461cd847e965685961283e482382b8640350aa732",
+    "size": 3526
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B skills/public_events_121.py and repeat with --verify. Test every site and accepted response.",
+    "name": "public-rotation-1204",
+    "provenance": "source",
+    "roles": {
+      "data": "Preserve original rows and append reviewed public incidents in ID order."
+    },
+    "settings": {
+      "paths": [
+        "test/fixtures/public_event.templates.v1.json",
+        "tools/public_events.py",
+        "tools/trigger_automation.py",
+        "tools/test_rotation.py",
+        "skills/trait_cards_121.json",
+        "skills/public-rotation.md"
+      ],
+      "release": "1.20.4",
+      "source": "skills/public_events_121.py",
+      "target": "assets/public_events.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

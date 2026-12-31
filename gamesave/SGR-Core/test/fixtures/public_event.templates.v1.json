@@ -180,9 +180,9 @@
       "sign": "Residents are carrying bundles out of a tenement doorway. A medic is chalking a triage mark on the wall.",
       "active": "Smoke drifts from the Gate end of the lane. Neighbors carry an injured worker down the steps on a door panel.",
       "aftermath": "Chalk marks cover the tenement wall. Someone has left a kettle and cups beside the doorway.",
-      "option": "Apply a bacta patch to the injured worker",
+      "option": "Help the medic apply their bacta patch to the injured worker",
       "minutes": 3,
-      "item": "Bacta Patch",
+      "item": null,
       "result": "The patch seals over the burn. The medic nods and waves the carriers toward the waiting speeder."
     },
     {

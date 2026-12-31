@@ -1,6 +1,6 @@
 # Narrator contract — one statement (Batch 3)
 
-> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
+> Stamp: last reviewed against main 1.20.4+42 (e23c962), 2026-12-30.
 
 This is the single narrator contract. It supersedes the three divergent
 statements that grew up separately: the sandbox `narrativePolicy`

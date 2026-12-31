@@ -1,6 +1,6 @@
 # Sheet conversion fixtures
 
-> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
+> Stamp: last reviewed against main 1.20.4+42 (e23c962), 2026-12-30.
 
 Provisional data in test fixtures until the receiving code exists
 (`docs/parallel-development.md`). Nothing in the engine reads these
@@ -13,6 +13,8 @@ shape, references and provenance.
 | File | Rows | What |
 |---|---|---|
 | `accord_heat.v1.json` | 7 bands, 24 offenses, 12 golden | Aegis Accord heat model (accord.heat.v1, A-028): immediate heat 0-100 bands with responders/search/decay, notoriety + bounty tracks, witness/jurisdiction matrices, severity table with custody floors, golden cases recomputed by validator. No engine code reads it yet |
+| `trigger_automation.v1.json` | 10 automations, 20 goldens, 7 rejected | A-036 trigger.automation.v1 registry (Nathan directive): pure/idempotent/flag-never-block scripts in `tools/trigger_automation.py` for save-load integrity, equip recompute, corruption/heat ticks, unique loot draw, board refresh, narrator context assembly, flag bundling, telemetry, trait flaw offers. Engine hook wiring is ChatGPT LENGTH (docs/trigger-automation.md) |
+| `table_manifest.v1.json` | 90 domains, 34 sheets | A-038 table.manifest.v1: canonical-home index for every data domain (sheet/fixture/contract/golden/code/derived), sheet IDs/tabs/row floors/CSV IDs and sync direction; duplicate canonical homes fail `table_manifest_errors()`. Sheets are authoring-canonical, fixtures/assets/code regenerate from CSV on ChatGPT wiring |
 | `old_republic_gate_loot.v1.json` | 44 | A-027 old_republic.gate_loot.v1 roster (Nathan 2026-12-30): Old Republic canon gear, all S priceless, rare hand-weighted unique entries in A/S/EX gate loot only, site-theme affinity temple/tomb/forge/ruin; sole exception to the A-025 canon loot-pool ban. Unique-draw wiring is ChatGPT's (LENGTH) |
 | `bounty_hunting.v1.json` | 36 contracts, 7 ranks, 14 goldens | A-029 bounty.hunting.v1 career pre-fill (Nathan directive): licence tiers, guild standing vs notoriety, reputation types, houses, payout bands E-S reconciled to contract/warrant/heat scales (alive 1.5-4x), tracking loop, confrontation outcomes, danger events, rivals incl. CRIM011/AEGI013/014 seed hooks, hunter gear catalog (18 sheet items). Career verbs are ChatGPT LENGTH (docs/bounty-hunting.md) |
 
@@ -86,4 +88,10 @@ D-011 has 24 live cases and 24 independent fixtures. See docs/impressions.md. Ga
 
 | `trait_evidence.v1.json` | 36 | D-014 trait.evidence.v1 scenarios: 12 qualifying / 12 near misses / 12 disallowed-replayed, incl. correction, time skip, transfer, locked role, protected floors, replay, suppression, escalation and a quiet day. Validator `trait_evidence_errors()` + mutation tests; runtime evidence resolution is ChatGPT LENGTH |
 | `pursuit_decisions.json` | 18 | D-013 pursuit.decisions.v1: motive (verify/protect/oppose) x evidence (suspected/corroborated/withdrawn) x route (open/blocked). Pursue only on corroborated + open; attack/teleport/assume_identity forbidden in all 18. Validator `pursuit_decisions_errors()` + mutation tests; pursuit resolver is ChatGPT LENGTH |
+| `local_leads.v1.json` | 24 | D-015 local.leads.v1: saved goal x impression basis x site x duty x elapsed minutes over the 1.20.3 resolver states (waiting 4, searching/window/missed/met/abandoned/expired 3 each, quiet 2), incl. absent player, late courier, corrections during a shift, shift ending as a meeting would begin. Validator `local_leads_errors()` + mutation tests; resolver wiring is ChatGPT LENGTH |
+| `intervention_time.v1.json` | 12 | D-015 intervention.time.v1: 3 public cost cases per live template PE001-PE004; expectedMinutes recomputes from engineering/social/intervention evidence (strongest single + pair, 25 percent cap, rounded down, floor 1, null past remaining). Validator `intervention_time_errors()` + mutation tests; timing wiring is ChatGPT LENGTH |
 | `trait_depth.v1.json` | 72 card-depth + 8 identity, 122 narrator | A-035 trait.depth.v1 TLC depth over the pilot_b1 bank (stacked on A-034): paired cost/edge and opposites for all 72 cards, 8 proposed identity traits for the career holes, background refusals, burden trigger weights + 24 complications, 18 flaw offers, 36 NPC reaction rules, 24 synergy/anti-synergy rules, 36 evolution rows, 8 respec routes, 12 attunements, 26-career affinity matrix, Force/heat modifiers, cap proposal (Nathan's call). Validator `trait_depth_errors()` + mutation tests; strain scalar, trigger roll, offer flow, attunement slot and cap enforcement are ChatGPT LENGTH (docs/traits-depth.md) |
+
+### Integration rules for 1.20.4
+
+LL001–007 start with a known place and no scene entry. LL008 waits elsewhere, LL009 arrives after closure, and LL010 ends duty at minute 20 with a second run at 21. LL011–013 confirm attendance only after a window opens. LL014–016 correct a preexisting lead. LL017–022 vary access, duty and expiry. LL023–024 omit objectives and contrast. IT001–012 hold place and required equipment constant. Only checks with matching awards and settled interventions count. See tools/test_rotation.py. The 28 public templates are reviewed build inputs. TA021–022 check nearby and unknown search radius.

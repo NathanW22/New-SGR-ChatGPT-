@@ -22,6 +22,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              careers_social_errors,
                              trait_evidence_errors, pursuit_decisions_errors,
                              trait_depth_errors,
+                             table_manifest_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -30,6 +31,8 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
                              public_event_errors,
+                             local_leads_errors,
+                             intervention_time_errors,
                              transfer_parity_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -369,7 +372,8 @@ class PrefillFixtureTests(unittest.TestCase):
             return public_event_errors(t, e, a, s, rows, names)
 
         self.assertEqual(errors(), [])
-        self.assertEqual(len(live) + len(templates['rows']), 32)
+        self.assertEqual(len(live),32)
+        self.assertEqual(live[4:],templates['rows'])
         self.assertEqual(
             [len(f['rows']) for f in (entry, ambush, settlement)],
             [24, 18, 16])
@@ -1512,6 +1516,132 @@ class TraitDepthTests(unittest.TestCase):
             fixture = copy.deepcopy(self._load())
             mutate(fixture)
             self.assertTrue(trait_depth_errors(fixture))
+
+
+
+class LocalLeadInterventionTests(unittest.TestCase):
+    """D-015 local leads + public cost cases and mutation tests."""
+
+    def _load(self, stem):
+        return json.loads((ROOT / f'test/fixtures/{stem}.json')
+                          .read_bytes())
+
+    def test_fixtures_clean_and_counts(self):
+        leads = self._load('local_leads.v1')
+        self.assertEqual(local_leads_errors(leads), [])
+        self.assertEqual(len(leads['rows']), 24)
+        states = {}
+        for row in leads['rows']:
+            states[row['expected']] = states.get(row['expected'], 0) + 1
+        self.assertEqual(states, {'waiting': 4, 'searching': 3,
+                                  'window': 3, 'missed': 3, 'met': 3,
+                                  'abandoned': 3, 'expired': 3,
+                                  'quiet': 2})
+        costs = self._load('intervention_time.v1')
+        self.assertEqual(intervention_time_errors(costs), [])
+        self.assertEqual(len(costs['rows']), 12)
+        self.assertEqual({r['template'] for r in costs['rows']},
+                         {'PE001', 'PE002', 'PE003', 'PE004'})
+        self.assertEqual(sum(r['expectedMinutes'] is None
+                             for r in costs['rows']), 4)
+
+    def test_lead_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m['rows'].pop(),
+            lambda m: m['rows'][0].update(expected='window'),
+            lambda m: m['rows'][7].update(minutes=49),
+            lambda m: m['rows'][9].update(expected='window'),
+            lambda m: m['rows'][13].update(basis='witnessed'),
+            lambda m: m['rows'][16].update(site='same'),
+            lambda m: m['rows'][19].update(minutes=1439),
+            lambda m: m['rows'][22].update(goal='VERIFY_CLAIMS'),
+            lambda m: m['rows'][1].update(duty='training'),
+            lambda m: m['rows'][2].update(goal='TELEPORT'),
+            lambda m: m['rows'][3].update(minutes=-1),
+            lambda m: m.update(schema='local.leads.v2'),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load('local_leads.v1'))
+            mutate(fixture)
+            self.assertTrue(local_leads_errors(fixture))
+
+    def test_cost_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m['rows'].pop(),
+            lambda m: m['rows'][1].update(expectedMinutes=4),
+            lambda m: m['rows'][2].update(expectedMinutes=3),
+            lambda m: m['rows'][4].update(expectedMinutes=2),
+            lambda m: m['rows'][6].update(template='PE004'),
+            lambda m: m['rows'][9].update(expectedMinutes=None),
+            lambda m: m['rows'][10].update(social=3),
+            lambda m: m['rows'][0].update(remaining=3),
+            lambda m: m['rows'][3].update(engineering=-1),
+            lambda m: m['rows'][5].update(expectedMinutes=2),
+            lambda m: m.update(source='tools/pursuits.py'),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load('intervention_time.v1'))
+            mutate(fixture)
+            self.assertTrue(intervention_time_errors(fixture))
+
+
+
+    def test_mutate_every_case(self):
+        for stem, validator in [('local_leads.v1', local_leads_errors),
+                                ('intervention_time.v1', intervention_time_errors)]:
+            fixture=self._load(stem)
+            for row in fixture['rows']:
+                with self.subTest(key=row['id']):
+                    row['id'], saved = 'bad', row['id']
+                    self.assertTrue(validator(fixture))
+                    row['id']=saved
+
+
+class TableManifestTests(unittest.TestCase):
+    """A-038 table manifest (table.manifest.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'table_manifest.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        fixture = self._load()
+        from cross_reference import manifest_files
+        existing = manifest_files(Path(__file__).resolve().parents[1], fixture)
+        self.assertEqual(table_manifest_errors(fixture, existing), [])
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m.update(schema='table.manifest.v0'),
+            lambda m: m['domains'][0].update(tab='  '),
+            lambda m: m['domains'][1].update(sheet_id=m['domains'][0]['sheet_id']),
+            lambda m: m['domains'][0].update(rows_floor=True),
+            lambda m: m['domains'][-1].update(canonical='tools/../AGENTS.md'),
+            lambda m: m['domains'].append(dict(m['domains'][0])),
+            lambda m: m['domains'][1].update(
+                canonical=m['domains'][0]['canonical']),
+            lambda m: m['domains'][0].update(kind='spreadsheet'),
+            lambda m: m['domains'][0].update(sheet_id=''),
+            lambda m: m['domains'][0].update(rows_floor=0),
+            lambda m: m['domains'][0].update(csv_id=''),
+            lambda m: m['domains'][0].update(sync=''),
+            lambda m: [r.update(generator='')
+                       for r in m['domains'] if r['kind'] == 'derived'],
+            lambda m: [r.update(input='')
+                       for r in m['domains'] if r['kind'] == 'derived'],
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            existing = {row['canonical'] for row in fixture['domains']
+                        if '/' in row['canonical']}
+            self.assertTrue(table_manifest_errors(fixture, existing))
+        fixture = self._load()
+        self.assertTrue(table_manifest_errors(fixture, set()))
 
 
 if __name__ == '__main__':
