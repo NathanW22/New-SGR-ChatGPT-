@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSION_REVIEW, CAREER_EXISTING_PATHS, CAREER_GENERAL,
+from cross_reference import (accord_heat_errors, gate_site_errors, staged_gate_source, NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSION_REVIEW, CAREER_EXISTING_PATHS, CAREER_GENERAL,
                              CAREER_INCOME, PLACE_KINDS, PLACE_LABELS,
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
@@ -731,3 +731,52 @@ class IntelCoverageTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AccordHeatTests(unittest.TestCase):
+    """A-028 mutation tests: each break must bite."""
+
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/accord_heat.v1.json')
+                          .read_text())
+
+    def test_fixture_clean(self):
+        self.assertEqual(accord_heat_errors(self._fixture()), [])
+
+    def test_band_gap_bites(self):
+        fixture = self._fixture()
+        fixture['bands'][3]['high'] = 43
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_decay_acceleration_bites(self):
+        fixture = self._fixture()
+        fixture['bands'][6]['decay_per_hour_los_broken'] = 9
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_golden_drift_bites(self):
+        fixture = self._fixture()
+        fixture['golden_cases'][0]['expected_heat'] += 1
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_unwitnessed_heat_bites(self):
+        fixture = self._fixture()
+        case = next(c for c in fixture['golden_cases']
+                    if c['witness'] is None)
+        case['expected_heat'] = 10
+        case['expected_band'] = 'inquiry'
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_floor_removal_bites(self):
+        fixture = self._fixture()
+        fixture['formula']['floors'] = {}
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_custody_floor_off_scale_bites(self):
+        fixture = self._fixture()
+        fixture['offenses'][0]['custody_floor'] = 'maximum'
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_source_title_bites(self):
+        fixture = self._fixture()
+        fixture['meta']['purpose'] += ' gta'
+        self.assertTrue(accord_heat_errors(fixture))
