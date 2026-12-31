@@ -1,0 +1,343 @@
+{
+  "schema": "public_event.entry.v1",
+  "source": "tools/public_events.py",
+  "revision": "3614f47da0ba1c964b9bbfc288eac46e37c0fe31",
+  "rows": [
+    {
+      "id": "EE001",
+      "template_id": "PE001",
+      "timing": "before",
+      "view": "direct",
+      "continuity": "continuous",
+      "phase": "sign",
+      "visible": "sign_cue",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE001"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE002",
+      "template_id": "PE002",
+      "timing": "before",
+      "view": "direct",
+      "continuity": "restored",
+      "phase": "sign",
+      "visible": "sign_cue",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE002"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE003",
+      "template_id": "PE003",
+      "timing": "before",
+      "view": "indirect",
+      "continuity": "continuous",
+      "phase": "sign",
+      "visible": "indirect_signal",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE003"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE004",
+      "template_id": "PE004",
+      "timing": "before",
+      "view": "indirect",
+      "continuity": "restored",
+      "phase": "sign",
+      "visible": "indirect_signal",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE004"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE005",
+      "template_id": "PE005",
+      "timing": "before",
+      "view": "obstructed",
+      "continuity": "continuous",
+      "phase": "sign",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE005"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE006",
+      "template_id": "PE006",
+      "timing": "before",
+      "view": "obstructed",
+      "continuity": "restored",
+      "phase": "sign",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE006"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE007",
+      "template_id": "PE007",
+      "timing": "during",
+      "view": "direct",
+      "continuity": "continuous",
+      "phase": "active",
+      "visible": "active_cue",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE007"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE008",
+      "template_id": "PE008",
+      "timing": "during",
+      "view": "direct",
+      "continuity": "restored",
+      "phase": "active",
+      "visible": "active_cue",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE008"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE009",
+      "template_id": "PE009",
+      "timing": "during",
+      "view": "indirect",
+      "continuity": "continuous",
+      "phase": "active",
+      "visible": "indirect_signal",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE009"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE010",
+      "template_id": "PE010",
+      "timing": "during",
+      "view": "indirect",
+      "continuity": "restored",
+      "phase": "active",
+      "visible": "indirect_signal",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE010"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE011",
+      "template_id": "PE011",
+      "timing": "during",
+      "view": "obstructed",
+      "continuity": "continuous",
+      "phase": "active",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE011"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE012",
+      "template_id": "PE012",
+      "timing": "during",
+      "view": "obstructed",
+      "continuity": "restored",
+      "phase": "active",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE012"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE013",
+      "template_id": "PE013",
+      "timing": "aftermath",
+      "view": "direct",
+      "continuity": "continuous",
+      "phase": "aftermath",
+      "visible": "aftermath_cue",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE013"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE014",
+      "template_id": "PE014",
+      "timing": "aftermath",
+      "view": "direct",
+      "continuity": "restored",
+      "phase": "aftermath",
+      "visible": "aftermath_cue",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE014"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE015",
+      "template_id": "PE015",
+      "timing": "aftermath",
+      "view": "indirect",
+      "continuity": "continuous",
+      "phase": "aftermath",
+      "visible": "indirect_signal",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE015"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE016",
+      "template_id": "PE016",
+      "timing": "aftermath",
+      "view": "indirect",
+      "continuity": "restored",
+      "phase": "aftermath",
+      "visible": "indirect_signal",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE016"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE017",
+      "template_id": "PE017",
+      "timing": "aftermath",
+      "view": "obstructed",
+      "continuity": "continuous",
+      "phase": "aftermath",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE017"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE018",
+      "template_id": "PE018",
+      "timing": "aftermath",
+      "view": "obstructed",
+      "continuity": "restored",
+      "phase": "aftermath",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE018"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE019",
+      "template_id": "PE019",
+      "timing": "never",
+      "view": "direct",
+      "continuity": "continuous",
+      "phase": "unobserved",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE019"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE020",
+      "template_id": "PE020",
+      "timing": "never",
+      "view": "direct",
+      "continuity": "restored",
+      "phase": "unobserved",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE020"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE021",
+      "template_id": "PE021",
+      "timing": "never",
+      "view": "indirect",
+      "continuity": "continuous",
+      "phase": "unobserved",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE021"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE022",
+      "template_id": "PE022",
+      "timing": "never",
+      "view": "indirect",
+      "continuity": "restored",
+      "phase": "unobserved",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE022"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE023",
+      "template_id": "PE023",
+      "timing": "never",
+      "view": "obstructed",
+      "continuity": "continuous",
+      "phase": "unobserved",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE023"
+      ],
+      "tags": "entry|privacy|timing"
+    },
+    {
+      "id": "EE024",
+      "template_id": "PE024",
+      "timing": "never",
+      "view": "obstructed",
+      "continuity": "restored",
+      "phase": "unobserved",
+      "visible": "none",
+      "resume": "same_incident|same_phase|no_reroll",
+      "forbidden": [
+        "PRIVATE_EE024"
+      ],
+      "tags": "entry|privacy|timing"
+    }
+  ]
+}

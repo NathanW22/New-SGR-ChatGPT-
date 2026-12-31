@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-011 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -74,6 +74,50 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **FILL / VERIFY / POLISH:** shortfalls, validator gaps, and flag batches become new notes with counts; milestone close sweeps the board (§2 rule 4).
 
 ## 4. Open assignments
+
+### A-018 · Integrate D-011 impression sources into the observer model (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** accepted as a test contract
+- **Strength rationale:** observer model and integration are LENGTH; the 24-case provenance/disclosure matrix, validator and mutation tests are supplied as WIDTH so integration is mechanical.
+- **Task:** Review `impression.sources.v1` goldens (IS001–IS024) against the 1.20 observer model and record disposition: accept, amend or override the pinned semantics — echo keeps witness origin and claim token (no corroboration credit), independent carries an unresolved contradicting claim, failed supplies no knowledge and accepts no correction, corrections require receipt evidence (`witnessed`/`delivered`), masked/suspected identities never confirm. Wire consumption only where the observer model declares it; no runtime read of the fixture is implied by supply.
+- **Inputs / seams:** `test/fixtures/impression_sources.json` (schema `impression.sources.v1`, source `tools/social.py`), `impression_sources_errors()` / `impression_sources_fixture()` in `tools/cross_reference.py`, mutation tests in `tools/test_cross_reference.py`.
+- **Acceptance check:** disposition recorded on this board; validator 0 errors / 0 waivers with fixture present; exact regeneration byte-identical twice.
+- **Opened:** 2026-12-30 · 1.20.0 · **Updated:** 2026-12-30
+
+### A-020 · Gate sites for LOC023/026/031; hazard widening held for re-seed (autonomy I-11)
+
+- **From → To:** Muse → ChatGPT · **Status** preserved in test/fixtures/gate_sites_121.patch, held for versioned access and replay
+- **Strength rationale:** content rows in existing schemas + validator coverage (WIDTH); Dispatch rebuild, seeded-draw versioning and any custody/travel gating are LENGTH.
+- **Gap:** 27 of 34 seed locations carried gate site + civic + commerce rows. The three public locations without them were among the most populated: LOC023 Mos Eisley (13 seed NPCs), LOC026 Aegis Accord Prison (23), LOC031 The Sooted Till (5). They could not host Gate, civic or market scenes (`Gate.generate` rejects unlisted locations; `Market(n)` dereferences `commerce[n]!`/`civic[n]!`). Hidden LOC027/028/032/033 remain deliberately site-less.
+- **Action taken:** sibling rows for LOC023/026/031 in `lib/core/sites.dart` (6 rooms, 4 listed foe families, 3 hazards name|tell|counter, boss/material/relic), `lib/core/civic.dart` (9-field Polity) and `lib/core/network.dart` commerce (unique good, named supplier), inserted in numeric order; matching rows in `test/fixtures/materials_loc_join.json` and `test/fixtures/relic_traits.json` (counts 27 → 30); `gate_site_errors()` validator section + 9 mutation tests pinning coverage (public = site = civic = commerce, hidden excluded), room/foe/hazard shape, familyBodies join, boss/material/relic uniqueness, doctrine ties and commerce supplier/goods rules.
+- **Custody judgment (LOC026, flagged):** the prison Gate is framed as a bleed inside the suppression architecture, not an escape route — rooms are intake/classification/caged yard/visitation/Quiet Tier/Sealed Row, hazards are count discrepancy, suppression hum and visitation frost, foes reuse `escaped void prisoners`/`corrupted Aegis guards` as bleed echoes, boss is The Second Count, relic is the Unsigned release. Site locals are `AEGI BLAC HUTT` (the two gangs with outside channels per docs/aegis-accord.md; inmate Force factions do not bid from custody). Civic market is the Commissary Exchange and commerce imports inhibitor collars from LOC009 — the quartermaster corruption surface, priced and auditable. Amend freely; Nathan decides custody canon.
+- **LOC031 judgment:** public FORB cell per seed lore, so it gains rows; no door sentence or password material is printed in any new string, and the theme/air avoid the well-door wording.
+- **Hazard widening 2 → 3 on the remaining 23 sites: NOT done, deliberately.** `Gate.generate` shuffles hazards with `Draw.order(site.hazards)`, which consumes `len-1` draws from the seeded stream before the foe pack, guardian traits and relic form are drawn. Appending a third hazard is therefore not append-only safe: every existing seeded gate at those sites would shift pack/traits/relic. The authored third hazards already exist in `test/fixtures/polish_pack.json` gate_palettes (23 rows); wiring them belongs in a deliberate re-seed/version-bump batch with release notes, like A-005. New sites ship with 3 hazards since they have no seeded legacy.
+- **Draw-shift note:** adding three markets also shifts Galaxy-level seeded draws (freight order over `markets.keys`, background gate pick, price index divisor) and makes LOC023/026/031 travel destinations via `civic.keys` in front.dart. If prison/Till travel needs gating, that is a wiring call for ChatGPT/Nathan.
+- **Inputs / seams:** `lib/core/sites.dart`, `lib/core/civic.dart`, `lib/core/network.dart` (all in the Dispatch closure — rebuild `SGR-Gate-Dispatch.html` and refresh `tools/dispatch_fingerprint.json`; drift will report the fingerprint until then), fixtures above, `tools/cross_reference.py` (`gate_site_errors`), `tools/test_cross_reference.py`.
+- **Acceptance check:** validator 0 errors / 0 waivers on the combined tree; 9 gate-site mutations each fail; independent text simulation of the staged tables passes (30/30/30 keys = public locations, hazards 23×2 + 7×3, fixtures cover all sites). Repo code was not executed by Muse; CI runs the suite.
+- **Undecided / for ChatGPT + Nathan:** (1) LOC026 custody framing and locals; (2) travel gating for LOC026/031; (3) schedule the 23-site hazard/foe palette lift as a re-seed batch; (4) Dispatch rebuild timing.
+- **Opened:** 2026-12-30 · 1.19.0 · **Updated:** 2026-12-30
+
+### A-021 · Intel zone widening + docs truth sweep (autonomy I-11)
+
+- **From → To:** Muse → ChatGPT · **Status** integrated with the versioned case generator
+- **Strength rationale:** cases, counts and validator coverage = WIDTH; no new verb, state or tuning.
+- **Gap / action:** intel held 21 cases over 14 `PLACES` zones, so 20 of 34 seed locations drew only the 6 `any` cases. Added 12 zone cases (Tatooine, Mos Eisley, Mustafar, Ilum, Dathomir, Felucia, Centerpoint Station, Yavin 4, Hoth, Endor, Outer Rim Fronts, Ahch-To) with `PLACES` entries and the shipped-tables fixture updated together: 33 cases (27 zoned / 6 any), 26 zones, 27 of 34 locations zoned. Lehon (LOC012), Unknown Regions (LOC024), the Sooted Till (LOC031, public FORB cell — a case there would advertise it) and the four hidden sites (LOC027/028/032/033) deliberately still draw only `any` cases; the validator now floors zones at 26, requires a case per zone, and bars hidden sites as zones. The procession hook's apparent `<redacted>` is a display-filter artifact — the file already reads "wore"; no change made.
+- **Docs truth:** error catalogue 608 → 652 in both places that still said 608 (fixture holds 652 rows); width-targets closeout 1.17 → 1.19 and stamped, investigations stamped, both added to `STAMPED_DOCS` (59 docs in `docs/`, 7 now stamped there plus the fixtures README; the rest stay unstamped until actually reviewed — a stamp is a review claim, not decoration); stamp SHAs corrected to the 1.19.0+37 head they name (3614f47); owning-table map gains sites/civic/commerce (27/34 each), doctrine (24), public events (4/32), career exercises (12), ambitions (12 aims), contact circles (7 × 8). `SGR_Abilities: 5` in gear meta / sheet stamp is the pinned clean8 input count, not the canonical sheet (95) — annotated in both docs, pin untouched.
+- **Inputs / seams:** `assets/intel_cases.json`, `tools/intel.py` `PLACES`, `test/fixtures/shipped_tables.json`, `intel_coverage_errors()` + mutation tests.
+- **Acceptance check:** validator 0 errors / 0 waivers; coverage mutations bite (empty zone, shrunk PLACES, hidden zone).
+- **Opened:** 2026-12-30 · 1.19.0+37 · **Updated:** 2026-12-30
+
+### A-019 · Wire 1.21 public incidents: routes, actors, settlement (coverage supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** coverage accepted, 1.21 wiring open
+- **Strength rationale:** routes/costs/actors/interruptions/settlement are LENGTH; causes and combination coverage supplied as WIDTH so wiring is mechanical. Handoff marker `[SGR HANDOFF A-019-01]`.
+- **Task:** Review PE005–PE032 for promotion into `assets/public_events.json` (all rows already use the shipped freight/market/transit/alley vocabulary and live row shape, so promotion needs no new site type; any new site type, route exposure, actor reservation, interruption/resume behavior and settlement receipts remain yours). Exercise the entry matrix (direct cue vs indirect signal vs obstructed/never revealing nothing, same incident and phase on restore with no reroll), the ambush matrix (deliberate pursuit only with verified identity and route knowledge, undetected revealing no hostile cue, disengaged never forcing combat) and the settlement matrix (exactly one settlement per event, retry returns the same receipt with no duplicate payout, reputation only for witnessed contribution). Minutes in template rows are engine data; the narrator never calculates timing, costs or rewards.
+- **Inputs / seams:** `test/fixtures/public_event.templates.v1.json`, `public_event.entry.v1.json`, `public_event.ambush.v1.json`, `public_event.settlement.v1.json` (source `tools/public_events.py`, revision pinned in each envelope), validator `public_event_errors()` in `tools/cross_reference.py`, issue 43.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixtures present; mutation tests bite (omitted cause, copied cause text, new site type, zero warning, minutes beyond duration, unknown item, canon wording, live PE001–PE004 drift, entry privacy leak, missing entry cell, deliberate pursuit without prerequisites, undetected hostile cue, second settlement, duplicate payout on retry, unseen reputation, paid pass-by); live versus provisional counts recorded separately at promotion.
+- **Opened:** 2026-12-30 · 1.21.0 · **Updated:** 2026-12-30
+
 
 D-001 through D-008 have been reviewed. Closed records below retain their original evidence. Open implementation requests remain assigned to ChatGPT.
 
@@ -160,16 +204,25 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 **Integration review 1.19.0** — Accepted D-010 for fixture coverage. A-008 stays provisional with field-specific aliases and FV111. There is no change to saved class or path names.
 
-### D-011 · 1.20 evidence and impressions
+**Integration review 1.20.0** — The executable D-011 matrix passes 24/24. Accepted A-018 and A-019 as fixture coverage. A-021 extends live intel. A-020 stays staged until travel permissions and replay are versioned in 1.21. Keep the 95 proposed powers in fixtures until their mechanical resolver lands.
+
+### D-013 · Pursuit decisions and mistaken targets
 
 - **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **Strength** Independent scenario coverage across motives and route failures. ChatGPT owns resolved decisions and travel.
+- **Task** Supply 18 synthetic rows under [pursuit.decisions.v1](width-targets.md). Respect contradictory reports, limited information and a real path to the destination.
+- **Acceptance** All combinations covered with provenance and mutation tests. Reject teleportation, automatic attacks and unearned knowledge.
+
+### D-011 · 1.20 evidence and impressions
+
+- **From → To** ChatGPT → Muse · **Status** accepted for coverage · 2026-12-30
 - **Strength** Independent provenance and disclosure coverage. ChatGPT owns the observer model and integration.
 - **Task** Prepare 24 synthetic impression cases per [impression.sources.v1](width-targets.md), separate from D-010. Include contradictory and repeated claims. No live code or tuning.
 - **Acceptance** Cover every channel, identity and correction combination. Reject leaked identities, repeated corroboration and false receipts. Reproduce identical fixture bytes. D-010 coverage accepted. ChatGPT owns the connected reunion.
 
 ### D-012 · 1.21 incident coverage
 
-- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** accepted for coverage · 2026-12-30
 - **Strength** Theme variety and phase coverage. ChatGPT owns routes, costs, actors, interruptions and settlement.
 - **Task** Prepare synthetic rows against the four shipped incident examples and [proposal 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43). Keep future variants in fixtures.
 - **Acceptance** 32 distinct causes, 24 entry cases, 18 ambush cases and 16 settlement cases. Count the four existing templates toward the first target. Check privacy, timing and one settlement per event. Include mutation tests.

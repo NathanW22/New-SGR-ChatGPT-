@@ -59,6 +59,6 @@ class Coordination(unittest.TestCase):
         self.assertTrue({'seed.voice','shipped_fixture.counts'}<=failures)
 
     def test_recipes(self):
-        for script in ('roster_1161','investigation_bank_1161'):
+        for script in ('roster_1161','investigation_bank_1200'):
             subprocess.run([sys.executable,'-B',f'skills/{script}.py','--verify'],cwd=ROOT,check=True)
         subprocess.run([sys.executable,'-B','tools/gear_import.py','--check'],cwd=ROOT,check=True)

@@ -145,3 +145,17 @@ class Investigations(unittest.TestCase):
         self.assertEqual(len(exercise()['steps']),2)
         self.assertEqual((Path(__file__).resolve().parents[1]/'docs/SGR-Casebook.html').read_text(),
                          render(dict(exercise=exercise())))
+
+
+class ZoneCoverage(unittest.TestCase):
+    def test_every_zone_and_location_id(self):
+        from intel import BANK, PLACES
+        self.assertEqual(len(BANK['cases']),33)
+        for theme, job in BANK['cases'].items():
+            if job['zone']=='any':
+                continue
+            for place in PLACES[job['zone']]:
+                r=dict(context_pack=dict(loc=place),intelligence={})
+                self.assertEqual(generate(r,'arrival',theme)['title'],job['title'])
+                r['context_pack']['loc']='A distant relay'
+                self.assertNotIn(theme,themes(r))

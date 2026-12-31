@@ -1,5 +1,7 @@
 # Intelligence and investigations · SGR 1.13.0
 
+> Stamp: last reviewed against main 1.20.0+38 (3614f47), 2026-12-30.
+
 ## First look
 
 Use **/intel** in linked Play or `python3 -B SGR.py intel` in the extracted game. The read-only casebook under exports shows the same saved observations, open questions and custody statement alongside new case files. Existing observations remain as recorded. Preserve ambiguity when a source, time or owner was never established. A secured recording and the original objects discussed in it have separate chains of custody.
@@ -25,4 +27,4 @@ A signed referral moves held exhibits to the Accord registry. A returned origina
 
 ## Development
 
-Run `python3 -B skills/investigation_bank_1161.py --verify` and `python3 -B tools/casebook.py` to reproduce the bank and the public example. Keep the exact inputs and their stamps in the [catalog](SKILLS.md). The game saves the recipe, event sequence and discovered facts inside intelligence.json, governed by campaign_state.json. Existing saves with no cases require no new decisions. Future templates must preserve v1 semantics or migrate by version. Add coverage for contradictory claims, location locks, interrupted investigations and unseen outcomes before changing a rule.
+Run `python3 -B skills/investigation_bank_1200.py --verify` and `python3 -B tools/casebook.py` to reproduce the bank and the public example. Keep the exact inputs and their stamps in the [catalog](SKILLS.md). The game saves the recipe, event sequence and discovered facts inside intelligence.json, governed by campaign_state.json. Existing saves with no cases require no new decisions. Future templates must preserve v1 semantics or migrate by version. Add coverage for contradictory claims, location locks, interrupted investigations and unseen outcomes before changing a rule.

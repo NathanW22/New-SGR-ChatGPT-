@@ -1,11 +1,11 @@
 # Error-message catalogue (Batch 3)
 
-> Stamp: last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30.
+> Stamp: last reviewed against main 1.20.0+38 (3614f47), 2026-12-30.
 
 Host-AI workflow treats error strings as recovery instructions, so a bare
 `Invalid X` is a dead end: it names neither the fix nor whether a turn was
-spent. Measured on current main: **690 require/throw sites, 652 unique
-messages, 288 under 25 characters** (the 1.14 scan counted 449 / 241 / 36
+spent. Measured on current main: **706 require/throw sites, 665 unique
+messages, 293 under 25 characters** (the 1.14 scan counted 449 / 241 / 36
 actionable by its method; growth is 1.15/1.16 host code).
 
 Machine-readable catalogue: `test/fixtures/error_catalogue.json` — every
@@ -30,7 +30,7 @@ errors must arrive with their recovery text.
 
 Muse-owned tooling messages were already actionable or are rewritten in
 place in this batch. Game-code strings (Dart surfaces and host mechanics)
-are **mapped, not rewritten**: applying 608 rewrites inside ChatGPT-owned
+are **mapped, not rewritten**: applying 665 rewrites inside ChatGPT-owned
 code is a wiring pass for the game side, and several strings are matched
 by tests/receipts. Curated rewrites for the highest-traffic failures
 (`Unknown menu`, `Invalid opening`, `Unknown record`, checksum, stale

@@ -1,18 +1,24 @@
 # Content contracts through 2.0.0
 
+> Stamp: last reviewed against main 1.20.0+38 (3614f47), 2026-12-30.
+
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
 These are proposed coverage targets for Muse. Counts refer to the named fixture or pool. Count distinct validated keys only. An empty future fixture says nothing about existing unit tests. No change here authorizes a campaign event, tuning, new canon or a runtime read of a test file.
 
 Submit each JSON file under `test/fixtures/` with `schema` equal to the exact contract name below, `source` set to the reviewed source path, `revision` the source commit, and `rows` a list. IDs are permanent, unique within the file and never recycled. Use UTF-8, pipe-separated tags where specified and exact case. Include an addition and a failing mutation for each validator in the same PR. Regenerate twice and compare bytes. Never send these tables to a narrator.
 
+## pursuit.decisions.v1
+
+D-013 · 1.21.0 · 0/18 · `test/fixtures/pursuit_decisions.json` · source `tools/impressions.py`. PD001–PD018. Full product of motive (verify, protect, oppose), evidence (suspected, corroborated, withdrawn) and route (open, blocked). Fields id, motive, evidence, route, allowed, forbidden. Synthetic tokens only. Never assume a successful attack, traversal without travel or a target's true identity. Fixture only until the pursuit resolver ships.
+
 ## impression.sources.v1
 
-D-011 · 1.20.0 · 0/24 · `test/fixtures/impression_sources.json` · source `tools/social.py`. IS001–IS024, full product of channel (witness, independent, echo, failed), identity (recognized, suspected, masked) and correction (unchanged, corrected). Row fields id, channel, identity, correction, origin, recipient, receipt, allowed, forbidden. Synthetic tokens only. A failed report supplies no knowledge. An echo keeps its origin. Masked identities stay protected. Accept corrections only with evidence of delivery.
+D-011 · 1.20.0 · 24/24 live tests · 24/24 independent fixtures · `test/fixtures/impression_sources.json` · source `tools/social.py`. IS001–IS024, full product of channel (witness, independent, echo, failed), identity (recognized, suspected, masked) and correction (unchanged, corrected). Row fields id, channel, identity, correction, origin, recipient, receipt, allowed, forbidden. Synthetic tokens only. A failed report supplies no knowledge. An echo keeps its origin. Masked identities stay protected. Accept corrections only with evidence of delivery.
 
 ## public_event.v1
 
-D-012 · 1.21.0 · 4/32 live templates at `assets/public_events.json`. Stable PE plus three digits, unique. Each row carries site, warning, duration, trace, sign, active, aftermath, option, minutes, item and result. All times in positive integer campaign minutes. Use an existing gear name or null. Preserve PE001–PE004 and their site vocabulary. Reserve new site types for provisional fixtures. See [issue 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43) for the 58 remaining test combinations across entry, ambush and settlement. Name each fixture after its contract, with source `tools/public_events.py`.
+D-012 · 1.21.0 · 32/32 proposals with 4 live templates and 28 provisional rows at `assets/public_events.json`. Stable PE plus three digits, unique. Each row carries site, warning, duration, trace, sign, active, aftermath, option, minutes, item and result. All times in positive integer campaign minutes. Use an existing gear name or null. Preserve PE001–PE004 and their site vocabulary. Reserve new site types for provisional fixtures. See [issue 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43) for the 58 remaining test combinations across entry, ambush and settlement. Name each fixture after its contract, with source `tools/public_events.py`.
 
 ## reunion.knowledge.v1
 
@@ -76,4 +82,4 @@ D-008 · `transfer_parity.json`. The owners are `tools/campaign_handoff.py` and 
 
 ## Closeout
 
-Muse reports valid rows over target, missing keys, mutation names and token impact. ChatGPT records live versus provisional counts separately, tests migrations, verifies Dispatch and checks the flags inbox. A confirmed flag needs a regression fixture with its ID. A repeated ID reopens the issue. Review all open notes at 1.17 close, including any that missed their target. Nathan decides scope, tuning and canon.
+Muse reports valid rows over target, missing keys, mutation names and token impact. ChatGPT records live versus provisional counts separately, tests migrations, verifies Dispatch and checks the flags inbox. A confirmed flag needs a regression fixture with its ID. A repeated ID reopens the issue. Review all open notes at 1.19 close (next milestone close after this stamp), including any that missed their target. Nathan decides scope, tuning and canon.

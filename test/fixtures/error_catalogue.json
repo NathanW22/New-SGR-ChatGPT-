@@ -2,11 +2,11 @@
  "meta": {
   "table": "error_catalogue",
   "status": "catalogue + rewrites spec; Muse-owned messages rewritten in place, game-code strings mapped here for ChatGPT to apply",
-  "stamp": "last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30",
+  "stamp": "last reviewed against main 1.20.0+38 (3614f47), 2026-12-30",
   "measured": {
-   "sites": 690,
-   "unique_messages": 652,
-   "under_25_chars": 288,
+   "sites": 706,
+   "unique_messages": 665,
+   "under_25_chars": 293,
    "scan_1_14": "449 strings, 241 under 25 chars, 36 actionable (scan method); growth since is 1.15/1.16 host code"
   },
   "rule": "Every host-facing error names what failed and the next action a host AI or player can take. A bare 'Invalid X' is a recovery dead end. New require/throw literals must add a catalogue row (validator-enforced)."
@@ -47,7 +47,7 @@
   {
    "error": "A report requires a route",
    "sites": [
-    "tools/social.py:270"
+    "tools/social.py:275"
    ],
    "category": "state",
    "actionable": "A report requires a route. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -127,7 +127,7 @@
   {
    "error": "Ambiguous actor ID",
    "sites": [
-    "tools/social.py:61"
+    "tools/social.py:63"
    ],
    "category": "state",
    "actionable": "Ambiguous actor ID. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -248,8 +248,8 @@
   {
    "error": "Betrayal routes are engine-managed",
    "sites": [
-    "tools/social.py:239",
-    "tools/social.py:268"
+    "tools/social.py:244",
+    "tools/social.py:273"
    ],
    "category": "state",
    "actionable": "Betrayal routes are engine-managed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -395,7 +395,7 @@
   {
    "error": "Case history differs from the turn ledger",
    "sites": [
-    "tools/intel.py:282"
+    "tools/intel.py:294"
    ],
    "category": "state",
    "actionable": "Case history differs from the turn ledger. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -411,15 +411,23 @@
   {
    "error": "Case is closed or elsewhere",
    "sites": [
-    "tools/intel.py:243"
+    "tools/intel.py:255"
    ],
    "category": "state",
    "actionable": "Case is closed or elsewhere. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Changed account wording",
+   "sites": [
+    "tools/impressions.py:87"
+   ],
+   "category": "save_integrity",
+   "actionable": "Changed account wording. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Changed case result",
    "sites": [
-    "tools/intel.py:344"
+    "tools/intel.py:356"
    ],
    "category": "concurrency",
    "actionable": "Changed case result. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -483,7 +491,7 @@
   {
    "error": "Checkpoint changed during inspection",
    "sites": [
-    "tools/chat_entry.py:127",
+    "tools/chat_entry.py:134",
     "tools/chat_entry.py:65"
    ],
    "category": "concurrency",
@@ -508,7 +516,7 @@
   {
    "error": "Choose a fresh directory outside the save",
    "sites": [
-    "tools/chat_entry.py:177"
+    "tools/chat_entry.py:184"
    ],
    "category": "input",
    "actionable": "Choose a fresh directory outside the save. Select an unused sibling folder outside the active gamesave directory."
@@ -651,9 +659,17 @@
    "actionable": "Concurrent change detected. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Confirm an available NPC witness and sharing decision",
+   "sites": [
+    "tools/impressions.py:36"
+   ],
+   "category": "save_integrity",
+   "actionable": "Confirm an available NPC witness and sharing decision. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Confirm the target, clock and actual NPC witnesses",
    "sites": [
-    "tools/consequences.py:82"
+    "tools/consequences.py:87"
    ],
    "category": "concurrency",
    "actionable": "Confirm the target, clock and actual NPC witnesses. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -741,7 +757,7 @@
   {
    "error": "Contact boundary active",
    "sites": [
-    "tools/social.py:266"
+    "tools/social.py:271"
    ],
    "category": "state",
    "actionable": "Contact boundary active. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -814,7 +830,7 @@
   {
    "error": "Delivery requires a later confirmed event",
    "sites": [
-    "tools/social.py:279"
+    "tools/social.py:284"
    ],
    "category": "state",
    "actionable": "Delivery requires a later confirmed event. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -903,7 +919,7 @@
   {
    "error": "Duplicate mission",
    "sites": [
-    "tools/intel.py:349"
+    "tools/intel.py:361"
    ],
    "category": "state",
    "actionable": "Duplicate mission. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1039,7 +1055,7 @@
   {
    "error": "Evidence, warrant or custody mismatch",
    "sites": [
-    "tools/intel.py:278"
+    "tools/intel.py:290"
    ],
    "category": "validation",
    "actionable": "Evidence, warrant or custody mismatch. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1135,7 +1151,7 @@
   {
    "error": "Expected different parties",
    "sites": [
-    "tools/social.py:175"
+    "tools/social.py:178"
    ],
    "category": "state",
    "actionable": "Expected different parties. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1233,7 +1249,7 @@
   {
    "error": "Finish the UI edit first",
    "sites": [
-    "tools/chat_entry.py:170"
+    "tools/chat_entry.py:177"
    ],
    "category": "save_integrity",
    "actionable": "Finish the UI edit first. Apply or cancel the layout change before starting a transfer."
@@ -1281,7 +1297,7 @@
   {
    "error": "Finish the existing encounter first",
    "sites": [
-    "tools/intel.py:313"
+    "tools/intel.py:325"
    ],
    "category": "state",
    "actionable": "Finish the existing encounter first. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1369,7 +1385,7 @@
   {
    "error": "Host cannot force an expiry",
    "sites": [
-    "tools/social.py:306"
+    "tools/social.py:313"
    ],
    "category": "resources",
    "actionable": "Host cannot force an expiry. Check the current balance with /character, then choose an option the character can afford; no turn spent."
@@ -1433,7 +1449,7 @@
   {
    "error": "Incomplete betrayal",
    "sites": [
-    "tools/consequences.py:152"
+    "tools/consequences.py:170"
    ],
    "category": "state",
    "actionable": "Incomplete betrayal. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1613,10 +1629,43 @@
   {
    "error": "Invalid NPC goal",
    "sites": [
-    "tools/social.py:311"
+    "tools/social.py:318"
    ],
    "category": "validation",
    "actionable": "Invalid NPC goal. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
+  },
+  {
+   "error": "Invalid account ledger",
+   "sites": [
+    "tools/impressions.py:237"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid account ledger. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
+   "error": "Invalid account route",
+   "sites": [
+    "tools/impressions.py:100"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid account route. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
+   "error": "Invalid account source",
+   "sites": [
+    "tools/impressions.py:69"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid account source. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
+   "error": "Invalid account, identity or deed",
+   "sites": [
+    "tools/impressions.py:40",
+    "tools/impressions.py:75"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid account, identity or deed. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
    "error": "Invalid action ledger",
@@ -1669,7 +1718,7 @@
   {
    "error": "Invalid automatic receipt",
    "sites": [
-    "tools/consequences.py:171"
+    "tools/consequences.py:189"
    ],
    "category": "validation",
    "actionable": "Invalid automatic receipt. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1703,7 +1752,7 @@
   {
    "error": "Invalid case chronology",
    "sites": [
-    "tools/intel.py:270"
+    "tools/intel.py:282"
    ],
    "category": "validation",
    "actionable": "Invalid case chronology. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1711,7 +1760,7 @@
   {
    "error": "Invalid case ledger",
    "sites": [
-    "tools/intel.py:258"
+    "tools/intel.py:270"
    ],
    "category": "validation",
    "actionable": "Invalid case ledger. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1719,7 +1768,7 @@
   {
    "error": "Invalid case recipe",
    "sites": [
-    "tools/intel.py:264"
+    "tools/intel.py:276"
    ],
    "category": "validation",
    "actionable": "Invalid case recipe. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1735,7 +1784,7 @@
   {
    "error": "Invalid character memory",
    "sites": [
-    "tools/social.py:137"
+    "tools/social.py:139"
    ],
    "category": "validation",
    "actionable": "Invalid character memory. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1815,7 +1864,7 @@
   {
    "error": "Invalid derived social effect",
    "sites": [
-    "tools/consequences.py:135"
+    "tools/consequences.py:153"
    ],
    "category": "validation",
    "actionable": "Invalid derived social effect. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1823,7 +1872,7 @@
   {
    "error": "Invalid due time",
    "sites": [
-    "tools/social.py:298"
+    "tools/social.py:305"
    ],
    "category": "validation",
    "actionable": "Invalid due time. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1953,7 +2002,7 @@
   {
    "error": "Invalid interaction record",
    "sites": [
-    "tools/social.py:116"
+    "tools/social.py:118"
    ],
    "category": "validation",
    "actionable": "Invalid interaction record. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1969,7 +2018,7 @@
   {
    "error": "Invalid investigation transition",
    "sites": [
-    "tools/intel.py:274"
+    "tools/intel.py:286"
    ],
    "category": "validation",
    "actionable": "Invalid investigation transition. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1977,7 +2026,7 @@
   {
    "error": "Invalid lead",
    "sites": [
-    "tools/intel.py:336"
+    "tools/intel.py:348"
    ],
    "category": "validation",
    "actionable": "Invalid lead. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2089,7 +2138,7 @@
   {
    "error": "Invalid motif change",
    "sites": [
-    "tools/social.py:317"
+    "tools/social.py:324"
    ],
    "category": "validation",
    "actionable": "Invalid motif change. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2097,7 +2146,7 @@
   {
    "error": "Invalid observation",
    "sites": [
-    "tools/social.py:244"
+    "tools/social.py:249"
    ],
    "category": "validation",
    "actionable": "Invalid observation. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2111,9 +2160,17 @@
    "actionable": "Narrator scene rejected: prose must be non-empty with six distinct choices at the stamped location. Retry the turn; if it repeats, check the narrator contract salvage cases."
   },
   {
+   "error": "Invalid or duplicate correction",
+   "sites": [
+    "tools/impressions.py:83"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid or duplicate correction. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Invalid or duplicate receipt",
    "sites": [
-    "tools/social.py:277"
+    "tools/social.py:282"
    ],
    "category": "validation",
    "actionable": "Invalid or duplicate receipt. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2129,7 +2186,7 @@
   {
    "error": "Invalid plan record",
    "sites": [
-    "tools/social.py:126"
+    "tools/social.py:128"
    ],
    "category": "validation",
    "actionable": "Invalid plan record. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2177,7 +2234,7 @@
   {
    "error": "Invalid promise",
    "sites": [
-    "tools/social.py:146"
+    "tools/social.py:148"
    ],
    "category": "validation",
    "actionable": "Invalid promise. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2185,7 +2242,7 @@
   {
    "error": "Invalid promise resolution",
    "sites": [
-    "tools/social.py:184"
+    "tools/social.py:187"
    ],
    "category": "validation",
    "actionable": "Invalid promise resolution. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2265,7 +2322,7 @@
   {
    "error": "Invalid reliability",
    "sites": [
-    "tools/social.py:143"
+    "tools/social.py:145"
    ],
    "category": "validation",
    "actionable": "Invalid reliability. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2289,7 +2346,7 @@
   {
    "error": "Invalid report",
    "sites": [
-    "tools/social.py:153"
+    "tools/social.py:155"
    ],
    "category": "validation",
    "actionable": "Invalid report. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2297,7 +2354,7 @@
   {
    "error": "Invalid reputation route",
    "sites": [
-    "tools/consequences.py:162"
+    "tools/consequences.py:180"
    ],
    "category": "validation",
    "actionable": "Invalid reputation route. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2337,7 +2394,7 @@
   {
    "error": "Invalid response",
    "sites": [
-    "tools/social.py:231"
+    "tools/social.py:236"
    ],
    "category": "validation",
    "actionable": "Invalid response. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2362,7 +2419,7 @@
   {
    "error": "Invalid scheduled outcome",
    "sites": [
-    "tools/social.py:131"
+    "tools/social.py:133"
    ],
    "category": "validation",
    "actionable": "Invalid scheduled outcome. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2370,7 +2427,7 @@
   {
    "error": "Invalid sender acknowledgement",
    "sites": [
-    "tools/social.py:281"
+    "tools/social.py:286"
    ],
    "category": "validation",
    "actionable": "Invalid sender acknowledgement. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2426,7 +2483,7 @@
   {
    "error": "Invalid social event",
    "sites": [
-    "tools/social.py:109"
+    "tools/social.py:111"
    ],
    "category": "validation",
    "actionable": "Invalid social event. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2434,7 +2491,7 @@
   {
    "error": "Invalid social ledger",
    "sites": [
-    "tools/social.py:103"
+    "tools/social.py:105"
    ],
    "category": "validation",
    "actionable": "Invalid social ledger. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2490,7 +2547,7 @@
   {
    "error": "Invalid terms or turn",
    "sites": [
-    "tools/social.py:294"
+    "tools/social.py:301"
    ],
    "category": "validation",
    "actionable": "Invalid terms or turn. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2571,7 +2628,7 @@
   {
    "error": "Investigation and mission disagree",
    "sites": [
-    "tools/intel.py:283"
+    "tools/intel.py:295"
    ],
    "category": "validation",
    "actionable": "Investigation and mission disagree. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2635,7 +2692,7 @@
   {
    "error": "Lead unavailable",
    "sites": [
-    "tools/intel.py:247"
+    "tools/intel.py:259"
    ],
    "category": "state",
    "actionable": "Lead unavailable. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -2842,6 +2899,14 @@
    "actionable": "Missing NPC context. Supply the missing or corrected value named above and retry; no turn spent."
   },
   {
+   "error": "Missing account delivery evidence",
+   "sites": [
+    "tools/impressions.py:108"
+   ],
+   "category": "save_integrity",
+   "actionable": "Missing account delivery evidence. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Missing action ID",
    "sites": [
     "tools/campaign_save.py:137"
@@ -2932,7 +2997,7 @@
   {
    "error": "Missing intake",
    "sites": [
-    "tools/intel.py:267"
+    "tools/intel.py:279"
    ],
    "category": "input",
    "actionable": "Missing intake. Supply the missing or corrected value named above and retry; no turn spent."
@@ -2988,7 +3053,7 @@
   {
    "error": "Missing or inactive actor",
    "sites": [
-    "tools/social.py:170"
+    "tools/social.py:173"
    ],
    "category": "input",
    "actionable": "Missing or inactive actor. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3044,7 +3109,7 @@
   {
    "error": "Missing, invalid or duplicate social ID",
    "sites": [
-    "tools/social.py:220"
+    "tools/social.py:223"
    ],
    "category": "input",
    "actionable": "Missing, invalid or duplicate social ID. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3116,7 +3181,7 @@
   {
    "error": "No active case for this option",
    "sites": [
-    "tools/intel.py:325"
+    "tools/intel.py:337"
    ],
    "category": "state",
    "actionable": "No active case for this option. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3229,6 +3294,14 @@
    "actionable": "Objective already resolved. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "One act per case and one original account per witness",
+   "sites": [
+    "tools/impressions.py:77"
+   ],
+   "category": "save_integrity",
+   "actionable": "One act per case and one original account per witness. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Only a boundary has a scope",
    "sites": [
     "tools/social_life.py:87"
@@ -3239,10 +3312,18 @@
   {
    "error": "Only one betrayal incident per decision",
    "sites": [
-    "tools/social.py:226"
+    "tools/social.py:231"
    ],
    "category": "state",
    "actionable": "Only one betrayal incident per decision. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Only the original witness can retract an earlier identification",
+   "sites": [
+    "tools/impressions.py:45"
+   ],
+   "category": "save_integrity",
+   "actionable": "Only the original witness can retract an earlier identification. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
    "error": "Opponent changed or already defeated",
@@ -3348,7 +3429,7 @@
   {
    "error": "Preview this exact decision before commit",
    "sites": [
-    "tools/chat_entry.py:188"
+    "tools/chat_entry.py:195"
    ],
    "category": "state",
    "actionable": "Preview this exact decision before commit. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3372,7 +3453,7 @@
   {
    "error": "Private review only. Use actors --host [NPC_ID]",
    "sites": [
-    "tools/chat_entry.py:151"
+    "tools/chat_entry.py:158"
    ],
    "category": "state",
    "actionable": "Private review only. Use actors --host [NPC_ID]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3388,7 +3469,7 @@
   {
    "error": "Promise already overdue",
    "sites": [
-    "tools/social.py:186"
+    "tools/social.py:189"
    ],
    "category": "state",
    "actionable": "Promise already overdue. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3501,7 +3582,7 @@
   {
    "error": "Refresh scene after checkpoint change",
    "sites": [
-    "tools/spotlight.py:102"
+    "tools/spotlight.py:109"
    ],
    "category": "state",
    "actionable": "Refresh scene after checkpoint change. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3525,7 +3606,8 @@
   {
    "error": "Regenerate the Corellia board",
    "sites": [
-    "tools/corellia.py:77"
+    "tools/corellia.py:77",
+    "tools/register_release.py:12"
    ],
    "category": "state",
    "actionable": "Regenerate the Corellia board. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3549,7 +3631,7 @@
   {
    "error": "Register the NPC before scene entry",
    "sites": [
-    "tools/spotlight.py:100"
+    "tools/spotlight.py:107"
    ],
    "category": "state",
    "actionable": "Register the NPC before scene entry. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3830,7 +3912,7 @@
   {
    "error": "Save changed during projection",
    "sites": [
-    "tools/consequences.py:228"
+    "tools/consequences.py:246"
    ],
    "category": "concurrency",
    "actionable": "Save changed during projection. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -3911,7 +3993,7 @@
   {
    "error": "Select a real case action",
    "sites": [
-    "tools/intel.py:342"
+    "tools/intel.py:354"
    ],
    "category": "state",
    "actionable": "Select a real case action. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3959,7 +4041,7 @@
   {
    "error": "Shared evidence requires the player",
    "sites": [
-    "tools/social.py:248"
+    "tools/social.py:253"
    ],
    "category": "state",
    "actionable": "Shared evidence requires the player. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3983,7 +4065,7 @@
   {
    "error": "Social event ID already in use",
    "sites": [
-    "tools/social.py:41"
+    "tools/social.py:43"
    ],
    "category": "state",
    "actionable": "Social event ID already in use. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3991,7 +4073,7 @@
   {
    "error": "Source does not remember this event",
    "sites": [
-    "tools/social.py:179"
+    "tools/social.py:182"
    ],
    "category": "state",
    "actionable": "Source does not remember this event. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4027,6 +4109,14 @@
    ],
    "category": "concurrency",
    "actionable": "Stale action plan. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
+  },
+  {
+   "error": "Stale private reputation",
+   "sites": [
+    "tools/impressions.py:235"
+   ],
+   "category": "save_integrity",
+   "actionable": "Stale private reputation. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
    "error": "Stale public event cues",
@@ -4095,7 +4185,7 @@
   {
    "error": "Supply a proposal file",
    "sites": [
-    "tools/chat_entry.py:184"
+    "tools/chat_entry.py:191"
    ],
    "category": "state",
    "actionable": "Supply a proposal file. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4119,7 +4209,7 @@
   {
    "error": "Supply one proposal file",
    "sites": [
-    "tools/chat_entry.py:190"
+    "tools/chat_entry.py:197"
    ],
    "category": "state",
    "actionable": "Supply one proposal file. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4207,7 +4297,7 @@
   {
    "error": "That lead is no longer available",
    "sites": [
-    "tools/intel.py:330"
+    "tools/intel.py:342"
    ],
    "category": "state",
    "actionable": "That lead is no longer available. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4280,7 +4370,7 @@
   {
    "error": "Unavailable case or wrong location",
    "sites": [
-    "tools/intel.py:80"
+    "tools/intel.py:92"
    ],
    "category": "state",
    "actionable": "Unavailable case or wrong location. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4482,8 +4572,8 @@
   {
    "error": "Unknown case",
    "sites": [
-    "tools/intel.py:240",
-    "tools/intel.py:304"
+    "tools/intel.py:252",
+    "tools/intel.py:316"
    ],
    "category": "input",
    "actionable": "Unknown case. Supply the missing or corrected value named above and retry; no turn spent."
@@ -4572,7 +4662,8 @@
   {
    "error": "Unknown participant",
    "sites": [
-    "tools/consequences.py:177"
+    "tools/consequences.py:195",
+    "tools/impressions.py:241"
    ],
    "category": "input",
    "actionable": "Unknown participant. Supply the missing or corrected value named above and retry; no turn spent."
@@ -4628,7 +4719,7 @@
   {
    "error": "Unknown social operation",
    "sites": [
-    "tools/social.py:218"
+    "tools/social.py:221"
    ],
    "category": "input",
    "actionable": "Unknown social operation. Supply the missing or corrected value named above and retry; no turn spent."
@@ -4730,6 +4821,14 @@
    "actionable": "Unverified NPC commission. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Unverified account receipt",
+   "sites": [
+    "tools/impressions.py:119"
+   ],
+   "category": "save_integrity",
+   "actionable": "Unverified account receipt. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Update save before export",
    "sites": [
     "tools/portable.py:64"
@@ -4756,7 +4855,7 @@
   {
    "error": "Use a Linux x64 file host or install Dart with package dependencies",
    "sites": [
-    "tools/chat_entry.py:208"
+    "tools/chat_entry.py:215"
    ],
    "category": "state",
    "actionable": "Use a Linux x64 file host or install Dart with package dependencies. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4772,7 +4871,7 @@
   {
    "error": "Use a current story or social decision",
    "sites": [
-    "tools/consequences.py:219"
+    "tools/consequences.py:237"
    ],
    "category": "state",
    "actionable": "Use a current story or social decision. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4796,7 +4895,7 @@
   {
    "error": "Use a short case seed",
    "sites": [
-    "tools/intel.py:77"
+    "tools/intel.py:89"
    ],
    "category": "state",
    "actionable": "Use a short case seed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4852,7 +4951,7 @@
   {
    "error": "Use an unresolved, current story or social choice",
    "sites": [
-    "tools/consequences.py:206"
+    "tools/consequences.py:224"
    ],
    "category": "state",
    "actionable": "Use an unresolved, current story or social choice. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4860,7 +4959,7 @@
   {
    "error": "Use betrayal INTENT.json TARGET \"established act\" [ACTUAL_WITNESSES...]",
    "sites": [
-    "tools/chat_entry.py:110"
+    "tools/chat_entry.py:117"
    ],
    "category": "state",
    "actionable": "Use betrayal INTENT.json TARGET \"established act\" [ACTUAL_WITNESSES...]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4884,7 +4983,7 @@
   {
    "error": "Use choices [--host]",
    "sites": [
-    "tools/chat_entry.py:155"
+    "tools/chat_entry.py:162"
    ],
    "category": "state",
    "actionable": "Use choices [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4892,7 +4991,7 @@
   {
    "error": "Use choose NUMBER or choose 7 \"your action\"",
    "sites": [
-    "tools/chat_entry.py:159"
+    "tools/chat_entry.py:166"
    ],
    "category": "state",
    "actionable": "Use choose NUMBER or choose 7 \"your action\". Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4900,7 +4999,7 @@
   {
    "error": "Use corellia [--host]",
    "sites": [
-    "tools/chat_entry.py:147"
+    "tools/chat_entry.py:154"
    ],
    "category": "state",
    "actionable": "Use corellia [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4924,7 +5023,7 @@
   {
    "error": "Use effects INTENT.json [ACTOR]",
    "sites": [
-    "tools/chat_entry.py:114"
+    "tools/chat_entry.py:121"
    ],
    "category": "state",
    "actionable": "Use effects INTENT.json [ACTOR]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4956,15 +5055,23 @@
   {
    "error": "Use full preview for multi-system decisions",
    "sites": [
-    "tools/consequences.py:223"
+    "tools/consequences.py:241"
    ],
    "category": "state",
    "actionable": "Use full preview for multi-system decisions. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Use impressions demo or impressions --host ID",
+   "sites": [
+    "tools/chat_entry.py:113"
+   ],
+   "category": "input",
+   "actionable": "Use impressions demo or impressions --host ID. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Use intel [--host]",
    "sites": [
-    "tools/chat_entry.py:137"
+    "tools/chat_entry.py:144"
    ],
    "category": "state",
    "actionable": "Use intel [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4972,7 +5079,7 @@
   {
    "error": "Use investigate SEED [THEME] or investigate CASE_ID",
    "sites": [
-    "tools/chat_entry.py:143"
+    "tools/chat_entry.py:150"
    ],
    "category": "state",
    "actionable": "Use investigate SEED [THEME] or investigate CASE_ID. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5020,7 +5127,7 @@
   {
    "error": "Use pack NEW_FILE.zip",
    "sites": [
-    "tools/chat_entry.py:180"
+    "tools/chat_entry.py:187"
    ],
    "category": "state",
    "actionable": "Use pack NEW_FILE.zip. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5052,7 +5159,7 @@
   {
    "error": "Use spotlight [--host] \"player action\" [up to six NPC IDs]",
    "sites": [
-    "tools/spotlight.py:95"
+    "tools/spotlight.py:102"
    ],
    "category": "state",
    "actionable": "Use spotlight [--host] \"player action\" [up to six NPC IDs]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5060,7 +5167,7 @@
   {
    "error": "Use story \"player action\" [ACTOR]",
    "sites": [
-    "tools/chat_entry.py:125"
+    "tools/chat_entry.py:132"
    ],
    "category": "state",
    "actionable": "Use story \"player action\" [ACTOR]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5084,7 +5191,7 @@
   {
    "error": "Use the generated case proposal",
    "sites": [
-    "tools/intel.py:340"
+    "tools/intel.py:352"
    ],
    "category": "state",
    "actionable": "Use the generated case proposal. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5132,18 +5239,18 @@
   {
    "error": "Use up to 64 social updates per turn",
    "sites": [
-    "tools/social.py:162"
+    "tools/social.py:165"
    ],
    "category": "state",
    "actionable": "Use up to 64 social updates per turn. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
-   "error": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check",
+   "error": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check",
    "sites": [
-    "tools/chat_entry.py:212"
+    "tools/chat_entry.py:219"
    ],
    "category": "input",
-   "actionable": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check. Run python3 -B SGR.py resume for the current saved decision."
+   "actionable": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check. Run python3 -B SGR.py resume for the current saved decision."
   },
   {
    "error": "Use whole faction balances",

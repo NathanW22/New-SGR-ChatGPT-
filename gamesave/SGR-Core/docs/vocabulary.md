@@ -1,6 +1,6 @@
 # SGR vocabulary and secrecy surfaces
 
-> Stamp: last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30.
+> Stamp: last reviewed against main 1.20.0+38 (3614f47), 2026-12-30.
 
 Single source for the vocabularies that used to be documented in
 three places or none. `tools/cross_reference.py` checks the shipped
@@ -178,3 +178,6 @@ patterns ("never magic"), not Force terminology.
 - `tools/arc_roster.json` duplicates four seed rows for
   `tools/import_seed.py`; it must equal seed exactly, blanks
   included, or re-import reintroduces stale fields.
+
+## Attribution
+Use the [impression contract](impressions.md) for witnessed, reported, suspected, corroborated, challenged, conflicting, distrusted and withdrawn accounts. A report retains its status even when it influences behavior.

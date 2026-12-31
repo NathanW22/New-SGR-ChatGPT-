@@ -44,6 +44,13 @@ def notes(r,ids):
         encounter=recall(r,who)
         if encounter:
             brief['encounter']=encounter
+        from impressions import view as impression
+        belief=impression(s,who)
+        if belief:
+            brief['impression']=dict(belief)
+            previous=encounter.get('beforeEntry')
+            if previous:
+                brief['impression']['newSinceMeeting']=belief['evidence']['learned']>previous['turn']
         if goal:
             brief['longTermAim']=goal
         if text(role):

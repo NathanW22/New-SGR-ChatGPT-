@@ -3,6 +3,7 @@ import argparse
 import copy
 import json
 import re
+import impressions
 from pathlib import Path
 
 from campaign_save import load, require
@@ -15,6 +16,7 @@ GOALS = {'PC_SAVED_ME': 'PROTECT_PC', 'PC_REFUSED_HELP': 'SEEK_ALTERNATIVE',
          'PC_BETRAYED_ME': 'VERIFY_CLAIMS', 'PROMISE_KEPT': 'RETURN_FAVOR',
          'PROMISE_BROKEN': 'DEMAND_ASSURANCE', 'PROMISE_EXPIRED': 'SEEK_ALTERNATIVE'}
 SHAPES = {
+    **impressions.SHAPES,
     'betrayal': 'target text witnesses',
     'observe': 'code text witnesses', 'recall': 'actor memory',
     'report': 'sender recipient memory route', 'receipt': 'report status',
@@ -155,6 +157,7 @@ def validate(state, turn):
                 msg['sender'] != msg['recipient'] and
                 msg['status'] in ('queued','ringing','delivered','failed','busy','unanswered'),
                 'Invalid report')
+    impressions.validate(state)
 
 
 def advance(r, previous, action, updates, *, before=None):
@@ -222,7 +225,9 @@ def advance(r, previous, action, updates, *, before=None):
         fields = set(SHAPES[op].split()) | {'op','id'}
         optional = {'interaction':'scope','plan':'recipient','promise':'due_at', 'observe':'shared', 'receipt':'acknowledged'}.get(op)
         require(set(u)==fields or (optional and set(u)==fields|{optional}), 'Wrong fields for '+op)
-        if op=='betrayal':
+        if op in impressions.KINDS:
+            impressions.record(state,people,pc,u,turn,action,now)
+        elif op=='betrayal':
             require(not any(e.get('action')==action and 'offender' in e for e in events.values()),
                     'Only one betrayal incident per decision')
             betrayal(state,people,pc,u,turn,action,now)
@@ -288,6 +293,8 @@ def advance(r, previous, action, updates, *, before=None):
                 code=code if code.startswith('HEARD_') else 'HEARD_'+code[:58]
                 events[key].update(witnesses=[who],text=msg['text'],code=code,root=msg['root'],
                                    sender=msg['sender'])
+                if impressions.structured(state,key):
+                    events[key]['credible'] = actors[who]['reliability'].get(msg['sender'],0) >= 0
                 remember(state,who,code,key)
         elif op=='promise':
             pair(u['by'],u['to'])
@@ -319,6 +326,7 @@ def advance(r, previous, action, updates, *, before=None):
             add(state,key,op,action,turn,code=code,enabled=u['enabled'])
             (state['motifs'].append if u['enabled'] else state['motifs'].remove)(code)
     expire(False)
+    impressions.refresh(state)
     validate(state,turn)
     return state
 
@@ -333,7 +341,8 @@ def perspective(state, who):
     promises=[dict(id=k,**p) for k,p in state['promises'].items()
               if who in (p['by'],p['to']) and p['status']=='OPEN']
     return dict(goal=actor['goal'],objective=actor.get('objective') if actor['goal']=='PURSUE_OBJECTIVE' else None,
-                reliability=actor['reliability'],memories=[entry(m) for m in reversed(actor['memory'])],
+                reliability=actor['reliability'],memories=[entry(m) for m in reversed(actor['memory'])
+                    if not impressions.structured(state,m['ref'])],
                 open=sorted(promises,key=lambda p:p['due_turn']))
 
 

@@ -1,6 +1,6 @@
 # Narrator contract — one statement (Batch 3)
 
-> Stamp: last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30.
+> Stamp: last reviewed against main 1.20.0+38 (3614f47), 2026-12-30.
 
 This is the single narrator contract. It supersedes the three divergent
 statements that grew up separately: the sandbox `narrativePolicy`
@@ -115,3 +115,6 @@ spelling is no longer open: A-008 drafted Force/ichor replacements
 (docs/vocabulary.md, force.vocabulary.v1) and ChatGPT accepted the
 draft; the live rename waits on Dispatch rebuild + saved-string
 alias wiring (LENGTH).
+
+## Returning listeners
+Check the [private impression](impressions.md) before writing the return. An allegation can change how someone acts. It cannot confirm a masked identity. Keep the actor's knowledge separate from player knowledge. A correction changes only listeners who received it. Do not invent a confrontation or a journey.

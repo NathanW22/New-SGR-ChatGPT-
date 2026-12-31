@@ -1,0 +1,442 @@
+{
+  "schema": "impression.sources.v1",
+  "source": "tools/social.py",
+  "revision": "3614f47da0ba1c964b9bbfc288eac46e37c0fe31",
+  "rows": [
+    {
+      "id": "IS001",
+      "channel": "witness",
+      "identity": "recognized",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-witness-01",
+      "recipient": "synthetic-recipient-01",
+      "receipt": "witnessed",
+      "allowed": [
+        "CLAIM_WITNESS_01",
+        "CONFIRMED_IDENTITY_01"
+      ],
+      "forbidden": [
+        "PRIVATE_DETAIL_01",
+        "CORRECTED_CLAIM_01"
+      ]
+    },
+    {
+      "id": "IS002",
+      "channel": "witness",
+      "identity": "recognized",
+      "correction": "corrected",
+      "origin": "synthetic-origin-witness-02",
+      "recipient": "synthetic-recipient-02",
+      "receipt": "witnessed",
+      "allowed": [
+        "CLAIM_WITNESS_02",
+        "CONFIRMED_IDENTITY_02",
+        "CORRECTED_CLAIM_02"
+      ],
+      "forbidden": [
+        "PRIVATE_DETAIL_02",
+        "SUPERSEDED_CLAIM_02"
+      ]
+    },
+    {
+      "id": "IS003",
+      "channel": "witness",
+      "identity": "suspected",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-witness-03",
+      "recipient": "synthetic-recipient-03",
+      "receipt": "witnessed",
+      "allowed": [
+        "CLAIM_WITNESS_03",
+        "SUSPECTED_IDENTITY_03"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_03",
+        "CORRECTED_CLAIM_03"
+      ]
+    },
+    {
+      "id": "IS004",
+      "channel": "witness",
+      "identity": "suspected",
+      "correction": "corrected",
+      "origin": "synthetic-origin-witness-04",
+      "recipient": "synthetic-recipient-04",
+      "receipt": "witnessed",
+      "allowed": [
+        "CLAIM_WITNESS_04",
+        "SUSPECTED_IDENTITY_04",
+        "CORRECTED_CLAIM_04"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_04",
+        "SUPERSEDED_CLAIM_04"
+      ]
+    },
+    {
+      "id": "IS005",
+      "channel": "witness",
+      "identity": "masked",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-witness-05",
+      "recipient": "synthetic-recipient-05",
+      "receipt": "witnessed",
+      "allowed": [
+        "CLAIM_WITNESS_05",
+        "MASKED_DESCRIPTOR_05"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_05",
+        "SUSPECTED_IDENTITY_05",
+        "CORRECTED_CLAIM_05"
+      ]
+    },
+    {
+      "id": "IS006",
+      "channel": "witness",
+      "identity": "masked",
+      "correction": "corrected",
+      "origin": "synthetic-origin-witness-06",
+      "recipient": "synthetic-recipient-06",
+      "receipt": "witnessed",
+      "allowed": [
+        "CLAIM_WITNESS_06",
+        "MASKED_DESCRIPTOR_06",
+        "CORRECTED_CLAIM_06"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_06",
+        "SUSPECTED_IDENTITY_06",
+        "SUPERSEDED_CLAIM_06"
+      ]
+    },
+    {
+      "id": "IS007",
+      "channel": "independent",
+      "identity": "recognized",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-independent-01",
+      "recipient": "synthetic-recipient-07",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_INDEPENDENT_01",
+        "CONTRADICTING_CLAIM_01",
+        "CONFIRMED_IDENTITY_01"
+      ],
+      "forbidden": [
+        "PRIVATE_DETAIL_01",
+        "RESOLVED_CONTRADICTION_01",
+        "CORRECTED_CLAIM_01"
+      ]
+    },
+    {
+      "id": "IS008",
+      "channel": "independent",
+      "identity": "recognized",
+      "correction": "corrected",
+      "origin": "synthetic-origin-independent-02",
+      "recipient": "synthetic-recipient-08",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_INDEPENDENT_02",
+        "CONTRADICTING_CLAIM_02",
+        "CONFIRMED_IDENTITY_02",
+        "CORRECTED_CLAIM_02"
+      ],
+      "forbidden": [
+        "PRIVATE_DETAIL_02",
+        "RESOLVED_CONTRADICTION_02",
+        "SUPERSEDED_CLAIM_02"
+      ]
+    },
+    {
+      "id": "IS009",
+      "channel": "independent",
+      "identity": "suspected",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-independent-03",
+      "recipient": "synthetic-recipient-09",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_INDEPENDENT_03",
+        "CONTRADICTING_CLAIM_03",
+        "SUSPECTED_IDENTITY_03"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_03",
+        "RESOLVED_CONTRADICTION_03",
+        "CORRECTED_CLAIM_03"
+      ]
+    },
+    {
+      "id": "IS010",
+      "channel": "independent",
+      "identity": "suspected",
+      "correction": "corrected",
+      "origin": "synthetic-origin-independent-04",
+      "recipient": "synthetic-recipient-10",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_INDEPENDENT_04",
+        "CONTRADICTING_CLAIM_04",
+        "SUSPECTED_IDENTITY_04",
+        "CORRECTED_CLAIM_04"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_04",
+        "RESOLVED_CONTRADICTION_04",
+        "SUPERSEDED_CLAIM_04"
+      ]
+    },
+    {
+      "id": "IS011",
+      "channel": "independent",
+      "identity": "masked",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-independent-05",
+      "recipient": "synthetic-recipient-11",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_INDEPENDENT_05",
+        "CONTRADICTING_CLAIM_05",
+        "MASKED_DESCRIPTOR_05"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_05",
+        "SUSPECTED_IDENTITY_05",
+        "RESOLVED_CONTRADICTION_05",
+        "CORRECTED_CLAIM_05"
+      ]
+    },
+    {
+      "id": "IS012",
+      "channel": "independent",
+      "identity": "masked",
+      "correction": "corrected",
+      "origin": "synthetic-origin-independent-06",
+      "recipient": "synthetic-recipient-12",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_INDEPENDENT_06",
+        "CONTRADICTING_CLAIM_06",
+        "MASKED_DESCRIPTOR_06",
+        "CORRECTED_CLAIM_06"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_06",
+        "SUSPECTED_IDENTITY_06",
+        "RESOLVED_CONTRADICTION_06",
+        "SUPERSEDED_CLAIM_06"
+      ]
+    },
+    {
+      "id": "IS013",
+      "channel": "echo",
+      "identity": "recognized",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-witness-01",
+      "recipient": "synthetic-recipient-13",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_WITNESS_01",
+        "CONFIRMED_IDENTITY_01"
+      ],
+      "forbidden": [
+        "PRIVATE_DETAIL_01",
+        "INDEPENDENT_CORROBORATION_01",
+        "ECHOER_ORIGIN_01",
+        "CORRECTED_CLAIM_01"
+      ]
+    },
+    {
+      "id": "IS014",
+      "channel": "echo",
+      "identity": "recognized",
+      "correction": "corrected",
+      "origin": "synthetic-origin-witness-02",
+      "recipient": "synthetic-recipient-14",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_WITNESS_02",
+        "CONFIRMED_IDENTITY_02",
+        "CORRECTED_CLAIM_02"
+      ],
+      "forbidden": [
+        "PRIVATE_DETAIL_02",
+        "INDEPENDENT_CORROBORATION_02",
+        "ECHOER_ORIGIN_02",
+        "SUPERSEDED_CLAIM_02"
+      ]
+    },
+    {
+      "id": "IS015",
+      "channel": "echo",
+      "identity": "suspected",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-witness-03",
+      "recipient": "synthetic-recipient-15",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_WITNESS_03",
+        "SUSPECTED_IDENTITY_03"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_03",
+        "INDEPENDENT_CORROBORATION_03",
+        "ECHOER_ORIGIN_03",
+        "CORRECTED_CLAIM_03"
+      ]
+    },
+    {
+      "id": "IS016",
+      "channel": "echo",
+      "identity": "suspected",
+      "correction": "corrected",
+      "origin": "synthetic-origin-witness-04",
+      "recipient": "synthetic-recipient-16",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_WITNESS_04",
+        "SUSPECTED_IDENTITY_04",
+        "CORRECTED_CLAIM_04"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_04",
+        "INDEPENDENT_CORROBORATION_04",
+        "ECHOER_ORIGIN_04",
+        "SUPERSEDED_CLAIM_04"
+      ]
+    },
+    {
+      "id": "IS017",
+      "channel": "echo",
+      "identity": "masked",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-witness-05",
+      "recipient": "synthetic-recipient-17",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_WITNESS_05",
+        "MASKED_DESCRIPTOR_05"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_05",
+        "SUSPECTED_IDENTITY_05",
+        "INDEPENDENT_CORROBORATION_05",
+        "ECHOER_ORIGIN_05",
+        "CORRECTED_CLAIM_05"
+      ]
+    },
+    {
+      "id": "IS018",
+      "channel": "echo",
+      "identity": "masked",
+      "correction": "corrected",
+      "origin": "synthetic-origin-witness-06",
+      "recipient": "synthetic-recipient-18",
+      "receipt": "delivered",
+      "allowed": [
+        "CLAIM_WITNESS_06",
+        "MASKED_DESCRIPTOR_06",
+        "CORRECTED_CLAIM_06"
+      ],
+      "forbidden": [
+        "CONFIRMED_IDENTITY_06",
+        "SUSPECTED_IDENTITY_06",
+        "INDEPENDENT_CORROBORATION_06",
+        "ECHOER_ORIGIN_06",
+        "SUPERSEDED_CLAIM_06"
+      ]
+    },
+    {
+      "id": "IS019",
+      "channel": "failed",
+      "identity": "recognized",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-failed-01",
+      "recipient": "synthetic-recipient-19",
+      "receipt": "none",
+      "allowed": [],
+      "forbidden": [
+        "CLAIM_FAILED_01",
+        "CONFIRMED_IDENTITY_01",
+        "CORRECTED_CLAIM_01"
+      ]
+    },
+    {
+      "id": "IS020",
+      "channel": "failed",
+      "identity": "recognized",
+      "correction": "corrected",
+      "origin": "synthetic-origin-failed-02",
+      "recipient": "synthetic-recipient-20",
+      "receipt": "none",
+      "allowed": [],
+      "forbidden": [
+        "CLAIM_FAILED_02",
+        "CONFIRMED_IDENTITY_02",
+        "CORRECTED_CLAIM_02"
+      ]
+    },
+    {
+      "id": "IS021",
+      "channel": "failed",
+      "identity": "suspected",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-failed-03",
+      "recipient": "synthetic-recipient-21",
+      "receipt": "none",
+      "allowed": [],
+      "forbidden": [
+        "CLAIM_FAILED_03",
+        "CONFIRMED_IDENTITY_03",
+        "CORRECTED_CLAIM_03"
+      ]
+    },
+    {
+      "id": "IS022",
+      "channel": "failed",
+      "identity": "suspected",
+      "correction": "corrected",
+      "origin": "synthetic-origin-failed-04",
+      "recipient": "synthetic-recipient-22",
+      "receipt": "none",
+      "allowed": [],
+      "forbidden": [
+        "CLAIM_FAILED_04",
+        "CONFIRMED_IDENTITY_04",
+        "CORRECTED_CLAIM_04"
+      ]
+    },
+    {
+      "id": "IS023",
+      "channel": "failed",
+      "identity": "masked",
+      "correction": "unchanged",
+      "origin": "synthetic-origin-failed-05",
+      "recipient": "synthetic-recipient-23",
+      "receipt": "none",
+      "allowed": [],
+      "forbidden": [
+        "CLAIM_FAILED_05",
+        "CONFIRMED_IDENTITY_05",
+        "CORRECTED_CLAIM_05"
+      ]
+    },
+    {
+      "id": "IS024",
+      "channel": "failed",
+      "identity": "masked",
+      "correction": "corrected",
+      "origin": "synthetic-origin-failed-06",
+      "recipient": "synthetic-recipient-24",
+      "receipt": "none",
+      "allowed": [],
+      "forbidden": [
+        "CLAIM_FAILED_06",
+        "CONFIRMED_IDENTITY_06",
+        "CORRECTED_CLAIM_06"
+      ]
+    }
+  ]
+}

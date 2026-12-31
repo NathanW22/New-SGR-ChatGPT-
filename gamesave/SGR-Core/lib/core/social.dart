@@ -337,6 +337,7 @@ SocialMap actorBrief(Map r, String who) {
   final events = s['events'];
   return {
     'goal': a['goal'],
+    if (s['impressions']?[who] != null) 'impression': s['impressions'][who],
     if (r['world_sim']?['activities']?[who] != null)
       'activity': r['world_sim']['activities'][who],
     'responses': reactions(r, who, shared: false).reversed.take(8).toList(),
@@ -356,17 +357,19 @@ SocialMap actorBrief(Map r, String who) {
     'reliability': a['reliability'],
     'memories': [
       for (final m in (a['memory'] as List).reversed)
-        {
-          ...m as Map,
-          'text': events[m['ref']]['text'],
-          'basis': switch (events[m['ref']]['kind']) {
-            'receipt' => 'reported',
-            'prior' => 'prior knowledge',
-            _ => 'firsthand'
-          },
-          if (events[m['ref']]['sender'] != null)
-            'source': events[m['ref']]['sender']
-        }
+        if (!const {'account', 'retract'}
+            .contains(events[events[m['ref']]['root'] ?? m['ref']]?['kind']))
+          {
+            ...m as Map,
+            'text': events[m['ref']]['text'],
+            'basis': switch (events[m['ref']]['kind']) {
+              'receipt' => 'reported',
+              'prior' => 'prior knowledge',
+              _ => 'firsthand'
+            },
+            if (events[m['ref']]['sender'] != null)
+              'source': events[m['ref']]['sender']
+          }
     ],
     'open': [
       for (final p in (s['promises'] as Map).values)
@@ -405,6 +408,9 @@ String conversationDirection(Map r, String who) {
     if (obligations.isNotEmpty)
       "Bring up the nearest commitment if relevant — ${obligations.first['terms']} (turn ${obligations.first['due_turn']}).",
     goal,
+    if (brief['impression'] case final Map impression)
+      "Private reaction · ${impression['stance']} about ${impression['evidence']['deed']} "
+          "(${impression['evidence']['basis']}). Preserve uncertainty and prior boundaries.",
     if (brief['activity'] != null)
       "Respect the current shift · ${brief['activity']}.",
     if ((brief['limits'] as List? ?? []).isNotEmpty)

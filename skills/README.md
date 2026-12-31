@@ -25,7 +25,7 @@ Shared invariants for every skill in this folder:
 | Guard new or filled data with checks that bite | [Width · validator extension](width-validator-extension.md) |
 | Fill seed, roster, story, catalog, card or lore corners in voice | [Width · content completion](width-content-completion.md) |
 | Cut narrator tokens, move formulas/state to the engine, deep-scan | [Width · context audit](width-context-audit.md) |
-| Investigation hook bank | [`investigation_bank_1161.py`](investigation_bank_1161.py) (authored rows, byte-verify) |
+| Investigation hook bank | [`investigation_bank_1200.py`](investigation_bank_1200.py) (authored rows, byte-verify) |
 | Roster correction recipes | [`corellia.py`](corellia.py), [`roster_spelling.py`](roster_spelling.py) (immutable-source transforms) |
 
 Exact recipes (`*.py` here) are preserved generation code: do not edit one to improve it in place, because its stamp and example pin those bytes. Sharpen the surrounding guide, or record a new revision through the workshop. Method guides (`width-*.md`) are living instructions and should be edited as the methods improve.
