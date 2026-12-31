@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'exchange.dart' as exchange;
 import 'decision.dart' as decision;
 
 /// Portable command dispatcher. Uses the same entry points as the engine.
@@ -16,6 +17,8 @@ import 'verify_update.dart' as update;
 Future<void> main(List<String> args) async {
   final rest = args.skip(1).toList();
   switch (args.isEmpty ? '' : args.first) {
+    case 'exchange':
+      exchange.main(rest);
     case 'decision':
       await decision.main(rest);
     case 'brief':

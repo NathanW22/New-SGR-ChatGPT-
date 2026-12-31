@@ -1,6 +1,8 @@
 #include "flutter_window.h"
 
 #include <optional>
+#include <commdlg.h>
+#include <flutter/standard_method_codec.h>
 
 #include "flutter/generated_plugin_registrant.h"
 
@@ -25,6 +27,62 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
+  // SGR device-exchange-1240. The app verifies a local copy before publishing.
+  exchange_channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
+      flutter_controller_->engine()->messenger(), "sgr/device_exchange",
+      &flutter::StandardMethodCodec::GetInstance());
+  exchange_channel_->SetMethodCallHandler(
+      [this](const auto& call, auto reply) {
+        const bool save = call.method_name() == "save";
+        if (!save && call.method_name() != "open") {
+          reply->NotImplemented();
+          return;
+        }
+        const auto* raw = std::get_if<std::string>(call.arguments());
+        if (!raw || raw->empty()) {
+          reply->Error("path", "Missing staging path.");
+          return;
+        }
+        const int length = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
+                                                raw->c_str(), -1, nullptr, 0);
+        if (!length) {
+          reply->Error("path", "Invalid staging path.");
+          return;
+        }
+        std::wstring staging(length, L'\0');
+        MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, raw->c_str(), -1,
+                            staging.data(), length);
+        wchar_t selected[32768] = {};
+        OPENFILENAMEW dialog = {};
+        dialog.lStructSize = sizeof(dialog);
+        dialog.hwndOwner = GetHandle();
+        dialog.lpstrFilter = L"SGR campaign (*.sgrsave)\0*.sgrsave\0\0";
+        dialog.lpstrFile = selected;
+        dialog.nMaxFile = 32768;
+        dialog.lpstrDefExt = L"sgrsave";
+        dialog.Flags = OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST | OFN_EXPLORER |
+                       OFN_HIDEREADONLY | (save ? 0 : OFN_FILEMUSTEXIST);
+        if (!(save ? GetSaveFileNameW(&dialog) : GetOpenFileNameW(&dialog))) {
+          if (CommDlgExtendedError()) {
+            reply->Error("picker", "Document picker failed.");
+          } else {
+            reply->Success(flutter::EncodableValue(false));
+          }
+          return;
+        }
+        const auto* source = save ? staging.c_str() : selected;
+        const auto* target = save ? selected : staging.c_str();
+        WIN32_FILE_ATTRIBUTE_DATA info = {};
+        if (!GetFileAttributesExW(source, GetFileExInfoStandard, &info) ||
+            (info.dwFileAttributes & (FILE_ATTRIBUTE_REPARSE_POINT | FILE_ATTRIBUTE_DIRECTORY)) ||
+            info.nFileSizeHigh || info.nFileSizeLow > 96u * 1024u * 1024u ||
+            !CopyFileW(source, target, TRUE)) {
+          reply->Error("copy", "Choose a readable save and a new file name.");
+          return;
+        }
+        reply->Success(flutter::EncodableValue(true));
+      });
+
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -40,6 +98,7 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  exchange_channel_.reset();
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }

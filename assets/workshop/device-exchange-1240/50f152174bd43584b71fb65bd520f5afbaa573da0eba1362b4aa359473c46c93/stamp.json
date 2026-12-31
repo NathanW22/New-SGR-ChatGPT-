@@ -1,0 +1,166 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/device-exchange.md",
+      "sha256": "617b962682dbd96f67019af3894b3ab6874c291d9cdc89999f109c18b3f9fda2",
+      "size": 2079
+    },
+    {
+      "path": "inputs/001/device-exchange.md",
+      "sha256": "9729a48565d1a500f8d0552f9011bc97d3607743b997b12822f36f47d69c4f5a",
+      "size": 4587
+    },
+    {
+      "path": "inputs/002/device_exchange.dart",
+      "sha256": "204268bd2191f307f530c132a3627260e2866272af0b6ca43233b4c9c3c4caf1",
+      "size": 13753
+    },
+    {
+      "path": "inputs/003/campaign_folder.dart",
+      "sha256": "fdb9fa25739acbd80d7ee87946e9bdb7c54265116b5261a1dafd73f1a5c10b96",
+      "size": 10330
+    },
+    {
+      "path": "inputs/004/campaign_shelf.dart",
+      "sha256": "8908c59034f4c3f51da7b3fc21cb2fa696a0a092e46bccccc549215c66ebcfbb",
+      "size": 3746
+    },
+    {
+      "path": "inputs/005/campaign_shelf.dart",
+      "sha256": "7a3ae82adae550c591b134f9bd6367fde6b0e95fe397838e267daed546b4f9ed",
+      "size": 11613
+    },
+    {
+      "path": "inputs/006/contact_book.dart",
+      "sha256": "1f89a29ca3a43cecd022b1e38b55c1e74d04d1832dd417be5aaf0d38df078568",
+      "size": 21262
+    },
+    {
+      "path": "inputs/007/device_exchange.py",
+      "sha256": "909f994c866ca9ecb95dfbfa77bfbe6b4316b0b217ecedc82e509dd2d49c2f43",
+      "size": 3490
+    },
+    {
+      "path": "inputs/008/exchange.dart",
+      "sha256": "c33f84b93ca0ebcb35d4555b905f241016c71f3fce63b27d2e65f272ba23f34d",
+      "size": 1236
+    },
+    {
+      "path": "inputs/009/chat_entry.py",
+      "sha256": "9a93c1b68d04631d9da014d689678ab3ee7fccbe5e8f8fbc1cedb9740317746b",
+      "size": 12587
+    },
+    {
+      "path": "inputs/010/host.dart",
+      "sha256": "913465d90cae268657fe915656ed18d959b2ac66d5d5bd2c9e4dba3e5a7f7222",
+      "size": 1554
+    },
+    {
+      "path": "inputs/011/local_host.py",
+      "sha256": "6515d30edf0ba2738de0dfdf3c2e4a1c074eda49a012f606bec0883ef1b564d1",
+      "size": 588
+    },
+    {
+      "path": "inputs/012/portable.py",
+      "sha256": "dc75117c219f18d6d0e2b7f18fb06cf63b2648edd3fddbb887034e438a1347ad",
+      "size": 5401
+    },
+    {
+      "path": "inputs/013/campaign_handoff.py",
+      "sha256": "8773748e17523c2b817eb4c2c97d7b108aab8e329a91a355437558a4749a09ee",
+      "size": 9408
+    },
+    {
+      "path": "inputs/014/MainActivity.kt",
+      "sha256": "4e85071c0372b9faa45fca1c2aa5f63a7cbc88c5ce8c984b97256423035dbee8",
+      "size": 3911
+    },
+    {
+      "path": "inputs/015/flutter_window.cpp",
+      "sha256": "a50f7e460192962d2071e4b70474bcc109c65406901206e4b6d71d1322d276fd",
+      "size": 4839
+    },
+    {
+      "path": "inputs/016/flutter_window.h",
+      "sha256": "38c74bc10b1fb3e6af955faee447d74c075656c91124e661a789083a49b96a67",
+      "size": 1087
+    },
+    {
+      "path": "inputs/017/CMakeLists.txt",
+      "sha256": "641c784d9559d7168ebba9b57bee202944c50d076a7e2e56410f2b9f1dd30a68",
+      "size": 1811
+    },
+    {
+      "path": "inputs/018/device_exchange_test.dart",
+      "sha256": "64a9d8fa8da9dd5df0fa5213c09c2b89f6ad9e5141ae9d51d0a2d7741e5502cb",
+      "size": 5996
+    },
+    {
+      "path": "inputs/019/exchange_picker_test.dart",
+      "sha256": "9e840ca01a62976210547bf676ef36567e183dedcbd331d8493a5477bc1f8650",
+      "size": 3538
+    },
+    {
+      "path": "inputs/020/test_device_exchange.py",
+      "sha256": "b739a657615262b3387489c1d7503dc38447d02643956ac68820452f546d808b",
+      "size": 3428
+    },
+    {
+      "path": "inputs/021/cross_reference.py",
+      "sha256": "4cfe506ccb6f45ea0deeced6c5fcd018d8505bdde359b651c35086582ec19aad",
+      "size": 618034
+    }
+  ],
+  "output": {
+    "path": "output/device_exchange.v1.json",
+    "sha256": "8299f293a3b540f83fb714974a48a1e11350c1f46fc15960e0f59784564fa5ad",
+    "size": 1571
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/exchange_cases_124.py",
+    "sha256": "a9507b946954e1ff0c8966f68a01fce014a1ed6761a79e41b843653c0c12cff8",
+    "size": 1125
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Follow skills/device-exchange.md. Regenerate the twelve synthetic cases and test both hosts before packaging.",
+    "name": "device-exchange-1240",
+    "provenance": "source",
+    "roles": {
+      "data": "Lock the decision vocabulary and case counts.",
+      "workflow": "Compare and publish a new copy only."
+    },
+    "settings": {
+      "paths": [
+        "skills/device-exchange.md",
+        "docs/device-exchange.md",
+        "lib/core/device_exchange.dart",
+        "lib/core/campaign_folder.dart",
+        "lib/core/campaign_shelf.dart",
+        "lib/campaign_shelf.dart",
+        "lib/core/contact_book.dart",
+        "tools/device_exchange.py",
+        "tools/exchange.dart",
+        "tools/chat_entry.py",
+        "tools/host.dart",
+        "tools/local_host.py",
+        "tools/portable.py",
+        "tools/campaign_handoff.py",
+        "android/app/src/main/kotlin/com/sgrgame/star_gate_runner/MainActivity.kt",
+        "windows/runner/flutter_window.cpp",
+        "windows/runner/flutter_window.h",
+        "windows/runner/CMakeLists.txt",
+        "test/device_exchange_test.dart",
+        "test/exchange_picker_test.dart",
+        "tools/test_device_exchange.py",
+        "tools/cross_reference.py"
+      ],
+      "release": "1.24.0",
+      "source": "skills/exchange_cases_124.py",
+      "target": "test/fixtures/device_exchange.v1.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

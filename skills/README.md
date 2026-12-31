@@ -74,3 +74,5 @@ For independent travel use [the route contract](../docs/transit.md) and tools/tr
 For the 1.22 creation menu run `python3 skills/class_options_122.py` and then repeat with `--verify`. The class-options-1220 recipe pins four fixture inputs, the role and path preferences, and the generated Dart output. Use [the preview contract](../docs/creation-defaults.md) and [the returning contact rules](../docs/reunions.md).
 
 Use [generator compatibility](generator-compat.md) for deterministic draws, versioned build locks, equipment integrity and preview-only repair. Use [native campaigns](native-campaign.md) to check the local selector.
+
+[Device exchange](device-exchange.md) covers device-exchange-1240, both picker adapters, the shared codec and the D-020 coverage generator.

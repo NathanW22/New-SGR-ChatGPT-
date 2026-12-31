@@ -1,0 +1,249 @@
+{
+  "schema": "generator.compat.v1",
+  "baseline": "1.22.1",
+  "rows": [
+    {
+      "id": "GC001",
+      "class_id": "CLS-01",
+      "faction": "RUNR",
+      "legacy_name": "Berserker",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC002",
+      "class_id": "CLS-01",
+      "faction": "JEDI",
+      "legacy_name": "Berserker",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC003",
+      "class_id": "CLS-02",
+      "faction": "JEDI",
+      "legacy_name": "Guardian",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC004",
+      "class_id": "CLS-02",
+      "faction": "SITH",
+      "legacy_name": "Guardian",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC005",
+      "class_id": "CLS-03",
+      "faction": "SITH",
+      "legacy_name": "Fighter",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC006",
+      "class_id": "CLS-03",
+      "faction": "JEDI",
+      "legacy_name": "Fighter",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC007",
+      "class_id": "CLS-04",
+      "faction": "JEDI",
+      "legacy_name": "Jedi Knight",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC008",
+      "class_id": "CLS-04",
+      "faction": "SITH",
+      "legacy_name": "Jedi Knight",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC009",
+      "class_id": "CLS-05",
+      "faction": "SITH",
+      "legacy_name": "Sith Warrior",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC010",
+      "class_id": "CLS-05",
+      "faction": "JEDI",
+      "legacy_name": "Sith Warrior",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC011",
+      "class_id": "CLS-06",
+      "faction": "SITH",
+      "legacy_name": "Operative",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC012",
+      "class_id": "CLS-06",
+      "faction": "JEDI",
+      "legacy_name": "Operative",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC013",
+      "class_id": "CLS-07",
+      "faction": "SITH",
+      "legacy_name": "Scout",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC014",
+      "class_id": "CLS-07",
+      "faction": "JEDI",
+      "legacy_name": "Scout",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC015",
+      "class_id": "CLS-08",
+      "faction": "JEDI",
+      "legacy_name": "Sentinel",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC016",
+      "class_id": "CLS-08",
+      "faction": "SITH",
+      "legacy_name": "Sentinel",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC017",
+      "class_id": "CLS-09",
+      "faction": "JEDI",
+      "legacy_name": "Consular",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC018",
+      "class_id": "CLS-09",
+      "faction": "SITH",
+      "legacy_name": "Consular",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC019",
+      "class_id": "CLS-10",
+      "faction": "JEDI",
+      "legacy_name": "Engineer",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC020",
+      "class_id": "CLS-10",
+      "faction": "SITH",
+      "legacy_name": "Engineer",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC021",
+      "class_id": "CLS-11",
+      "faction": "JEDI",
+      "legacy_name": "Scholar",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC022",
+      "class_id": "CLS-11",
+      "faction": "HUNT",
+      "legacy_name": "Scholar",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC023",
+      "class_id": "CLS-12",
+      "faction": "BLAC",
+      "legacy_name": "Just a Girl",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC024",
+      "class_id": "CLS-12",
+      "faction": "JEDI",
+      "legacy_name": "Just a Girl",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC025",
+      "class_id": "CLS-13",
+      "faction": "NONE",
+      "legacy_name": "Grey Jedi",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC026",
+      "class_id": "CLS-13",
+      "faction": "JEDI",
+      "legacy_name": "Grey Jedi",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC027",
+      "class_id": "CLS-14",
+      "faction": "HUNT",
+      "legacy_name": "Bounty Hunter",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC028",
+      "class_id": "CLS-14",
+      "faction": "JEDI",
+      "legacy_name": "Bounty Hunter",
+      "scenario": "conflict",
+      "result": "reject"
+    },
+    {
+      "id": "GC029",
+      "class_id": "CLS-15",
+      "faction": "NONE",
+      "legacy_name": "Dark Jedi",
+      "scenario": "legacy",
+      "result": "match"
+    },
+    {
+      "id": "GC030",
+      "class_id": "CLS-15",
+      "faction": "JEDI",
+      "legacy_name": "Dark Jedi",
+      "scenario": "conflict",
+      "result": "reject"
+    }
+  ],
+  "profiles": "38b950d362c26d904740e6adf1dcc0942a520ec4c03e222ec83f5ed7fd416c67",
+  "gates": "5b0cfd9a0cfc2d567b7df87986ed18c380df9f2bed1bbb29be28cde2589a83f0",
+  "gate_count": 162
+}

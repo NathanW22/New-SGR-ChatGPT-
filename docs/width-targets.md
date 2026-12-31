@@ -1,6 +1,6 @@
 # Content contracts through 2.0.0
 
-> Stamp: last reviewed against main 1.23.0+46 (9fa5cbe), 2026-12-31.
+> Stamp: last reviewed against main 1.24.0+47 (57d63e5), 2026-12-31.
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
@@ -106,4 +106,8 @@ D-019 · 18/18 tested rows in test/fixtures/native_layout.v1.json. IDs NL001–N
 
 ## device.exchange.v1
 
-D-020 · 0/12. Provisional test/fixtures/device_exchange.v1.json. Use schema device.exchange.v1 and rows with exactly id (DX001–DX012), direction (to_device or from_device), scenario and result. Cover fresh → accept, repeat → unchanged, stale → hold, diverged → hold, partial → reject and pending_edit → reject in each direction. No paths, tokens, personal data or embedded saves.
+D-020 · 12/12 verified in test/fixtures/device_exchange.v1.json. Use schema device.exchange.v1 and rows with exactly id (DX001–DX012), direction (to_device or from_device), scenario and result. Cover fresh → accept, repeat → unchanged, stale → hold, diverged → hold, partial → reject and pending_edit → reject in each direction. No paths, tokens, personal data or embedded saves.
+
+## linked.actions.v1
+
+D-021 · 0/20 provisional cases in test/fixtures/linked_actions.v1.json. Source tools/decision.py and lib/core/campaign_folder.dart. Use LA001–LA020 with exactly id, domain, scenario, disposition. Cross equipment, contact, gate, public_event and reunion with preview → unchanged, commit → once, retry → replay, stale → reject. Validate the complete product, exact vocabulary and absence of hidden fields. No narrator inputs or formula parameters.

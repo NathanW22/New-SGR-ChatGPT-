@@ -1,0 +1,79 @@
+{
+  "schema": "device.exchange.v1",
+  "source": "tools/campaign_handoff.py",
+  "revision": "57d63e5",
+  "rows": [
+    {
+      "id": "DX001",
+      "direction": "to_device",
+      "scenario": "fresh",
+      "result": "accept"
+    },
+    {
+      "id": "DX002",
+      "direction": "to_device",
+      "scenario": "repeat",
+      "result": "unchanged"
+    },
+    {
+      "id": "DX003",
+      "direction": "to_device",
+      "scenario": "stale",
+      "result": "hold"
+    },
+    {
+      "id": "DX004",
+      "direction": "to_device",
+      "scenario": "diverged",
+      "result": "hold"
+    },
+    {
+      "id": "DX005",
+      "direction": "to_device",
+      "scenario": "partial",
+      "result": "reject"
+    },
+    {
+      "id": "DX006",
+      "direction": "to_device",
+      "scenario": "pending_edit",
+      "result": "reject"
+    },
+    {
+      "id": "DX007",
+      "direction": "from_device",
+      "scenario": "fresh",
+      "result": "accept"
+    },
+    {
+      "id": "DX008",
+      "direction": "from_device",
+      "scenario": "repeat",
+      "result": "unchanged"
+    },
+    {
+      "id": "DX009",
+      "direction": "from_device",
+      "scenario": "stale",
+      "result": "hold"
+    },
+    {
+      "id": "DX010",
+      "direction": "from_device",
+      "scenario": "diverged",
+      "result": "hold"
+    },
+    {
+      "id": "DX011",
+      "direction": "from_device",
+      "scenario": "partial",
+      "result": "reject"
+    },
+    {
+      "id": "DX012",
+      "direction": "from_device",
+      "scenario": "pending_edit",
+      "result": "reject"
+    }
+  ]
+}

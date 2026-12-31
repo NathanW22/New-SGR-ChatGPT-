@@ -1,0 +1,17 @@
+{
+ "revision": "clean10-a025-2026-12-30",
+ "source": "Reviewed delta from clean10-gearfill-2026-12-30 per #56 b719ba8 and #57 c86d44f. Retire RCP-0355 and RCP-0375. Promote CLO-6034 to S. The full A-025 proposed roster and A-023 artifacts remain separate fixtures. No other source rows added or changed.",
+ "sha256": "44bea9892b0e7a3dac8e135407771250b6c408d4cad316ab911b1e92785a9bd2",
+ "sheets": {
+  "SGR_Weapons": 233,
+  "SGR_Armor": 98,
+  "SGR_Accessories": 68,
+  "SGR_Consumables": 67,
+  "SGR_Materials": 33,
+  "SGR_Abilities": 95,
+  "SGR_Sith_Artifacts": 5,
+  "SGR_Mods": 107,
+  "SGR_Crafting": 467
+ },
+ "note": "For a new table version, create a new input revision and update this pin deliberately (skills/README.md)."
+}

@@ -1,0 +1,160 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/native-campaign.md",
+      "sha256": "5fef7e03a079691f16f20593891edd09151f9bdc39efcf00a0b759d939549747",
+      "size": 2080
+    },
+    {
+      "path": "inputs/001/native-clients.md",
+      "sha256": "2c30fce2ac652535b4e8be2b41a902aab890b5d45e1d9b7de9ffb9fce3acdfa4",
+      "size": 9724
+    },
+    {
+      "path": "inputs/002/play.dart",
+      "sha256": "0fc9623260d3027b5db810905f9a2c9d0285f840b60b9f023a95f60766494855",
+      "size": 17151
+    },
+    {
+      "path": "inputs/003/main.dart",
+      "sha256": "10ed02040930f7c6cb597f2746eab17b77e1a517ec9dd36667f4a6958be8fe08",
+      "size": 9135
+    },
+    {
+      "path": "inputs/004/ai_center.dart",
+      "sha256": "4a941db546d27759be3021a5ff8b720a21de26e5083f91644de2b25e952043d3",
+      "size": 6877
+    },
+    {
+      "path": "inputs/005/contacts.dart",
+      "sha256": "fe83d353346f84948e3a64d9daf8862995f3d95b185738e15b434f6fd961e926",
+      "size": 17502
+    },
+    {
+      "path": "inputs/006/narrator.dart",
+      "sha256": "3550d65943211410ad356bc086d21ae4c4f4635ca9ddb7790835c6dcf2350527",
+      "size": 4896
+    },
+    {
+      "path": "inputs/007/contact_book.dart",
+      "sha256": "1f89a29ca3a43cecd022b1e38b55c1e74d04d1832dd417be5aaf0d38df078568",
+      "size": 21262
+    },
+    {
+      "path": "inputs/008/campaign_play.dart",
+      "sha256": "8466ef9f914617a4af5a084647b290e73d002640c4f45b4c8eca66aaa5e2ef85",
+      "size": 12590
+    },
+    {
+      "path": "inputs/009/pubspec.yaml",
+      "sha256": "cc28bfc80c4dfeab8f7e8142b4178afc74eb4f31da5df699d59fb8ab918d738b",
+      "size": 497
+    },
+    {
+      "path": "inputs/010/campaign_shelf.dart",
+      "sha256": "7a3ae82adae550c591b134f9bd6367fde6b0e95fe397838e267daed546b4f9ed",
+      "size": 11613
+    },
+    {
+      "path": "inputs/011/campaign_shelf.dart",
+      "sha256": "8908c59034f4c3f51da7b3fc21cb2fa696a0a092e46bccccc549215c66ebcfbb",
+      "size": 3746
+    },
+    {
+      "path": "inputs/012/campaign_folder.dart",
+      "sha256": "fdb9fa25739acbd80d7ee87946e9bdb7c54265116b5261a1dafd73f1a5c10b96",
+      "size": 10330
+    },
+    {
+      "path": "inputs/013/chat_entry.py",
+      "sha256": "9a93c1b68d04631d9da014d689678ab3ee7fccbe5e8f8fbc1cedb9740317746b",
+      "size": 12587
+    },
+    {
+      "path": "inputs/014/campaign_handoff.py",
+      "sha256": "8773748e17523c2b817eb4c2c97d7b108aab8e329a91a355437558a4749a09ee",
+      "size": 9408
+    },
+    {
+      "path": "inputs/015/campaign_shelf_test.dart",
+      "sha256": "c84765ebc4f1c48c3d77c0255d2ebed0475ce7176d7a514b4f71d59a1a0ea4a9",
+      "size": 2268
+    },
+    {
+      "path": "inputs/016/native_layout.v1.json",
+      "sha256": "65ad75d4163d0e4faca706e5d605e0b9f598d39b4ba3b73ba3fe468a975f01ce",
+      "size": 3129
+    },
+    {
+      "path": "inputs/017/native_deck_test.dart",
+      "sha256": "b1a7900b34275fe83bdb73740b46b2905eb59fa0e601c9739e269ac2bcc65e14",
+      "size": 8029
+    },
+    {
+      "path": "inputs/018/campaign_folder_test.dart",
+      "sha256": "69134aee26a88702764e7eb6531cf0027cb0a5e7e7197c700bf6acb6004ab9a5",
+      "size": 10684
+    },
+    {
+      "path": "inputs/019/narrator_transport_test.dart",
+      "sha256": "5201d4b139c8e54448601b4f55db3ae93961c3a42a5816b562d7f544dedd4fce",
+      "size": 1995
+    }
+  ],
+  "output": {
+    "path": "output/campaign_deck.dart",
+    "sha256": "18b2c251b0339dad8391b12027ca31abc82f3cbfb7edf97608ed57d1816193c1",
+    "size": 14735
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/native_preview_test.dart",
+    "sha256": "ea2ea15c53b36df674b993b8aa25523da87ed462da180fb008fde40439ba7c67",
+    "size": 4543
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Follow skills/native-campaign.md. Render the linked layout with local private inputs. Keep screenshots, endpoint secrets and saves outside the workshop.",
+    "name": "native-campaign-1240",
+    "provenance": "source",
+    "roles": {
+      "layout": "Adaptive player card and campaign menus.",
+      "workflow": "Offline review and separate synthetic narrator check."
+    },
+    "settings": {
+      "paths": [
+        "skills/native-campaign.md",
+        "docs/native-clients.md",
+        "lib/play.dart",
+        "lib/main.dart",
+        "lib/ai_center.dart",
+        "lib/contacts.dart",
+        "lib/narrator.dart",
+        "lib/core/contact_book.dart",
+        "lib/core/campaign_play.dart",
+        "pubspec.yaml",
+        "lib/campaign_shelf.dart",
+        "lib/core/campaign_shelf.dart",
+        "lib/core/campaign_folder.dart",
+        "tools/chat_entry.py",
+        "tools/campaign_handoff.py",
+        "test/campaign_shelf_test.dart",
+        "test/fixtures/native_layout.v1.json",
+        "test/native_deck_test.dart",
+        "test/campaign_folder_test.dart",
+        "test/narrator_transport_test.dart"
+      ],
+      "release": "1.24.0",
+      "source": "tools/native_preview_test.dart",
+      "target": "lib/campaign_deck.dart"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Use verified observed artwork and public local dossier navigation.",
+        "role": "layout",
+        "skill": "contact-screen-1240@93780892aad72cbd4133cb2f4088cae046cbebe3c9e9df4cc35e519f74d39d4b"
+      }
+    ]
+  }
+}

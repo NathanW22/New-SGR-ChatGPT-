@@ -1,0 +1,223 @@
+{
+  "revision": "0db64f72441dd98341356b112bf75598ca02a8a9",
+  "rows": [
+    {
+      "basis": "witnessed",
+      "duty": "patrol",
+      "expected": "waiting",
+      "goal": "VERIFY_CLAIMS",
+      "id": "LL001",
+      "minutes": 0,
+      "site": "same"
+    },
+    {
+      "basis": "corroborated",
+      "duty": "patrol",
+      "expected": "searching",
+      "goal": "PROTECT_PC",
+      "id": "LL002",
+      "minutes": 1,
+      "site": "same"
+    },
+    {
+      "basis": "reported",
+      "duty": "patrol",
+      "expected": "searching",
+      "goal": "OPPOSE_PC",
+      "id": "LL003",
+      "minutes": 10,
+      "site": "same"
+    },
+    {
+      "basis": "suspected",
+      "duty": "patrol",
+      "expected": "searching",
+      "goal": "DEMAND_ASSURANCE",
+      "id": "LL004",
+      "minutes": 19,
+      "site": "same"
+    },
+    {
+      "basis": "conflicting",
+      "duty": "patrol",
+      "expected": "window",
+      "goal": "INVESTIGATE",
+      "id": "LL005",
+      "minutes": 20,
+      "site": "same"
+    },
+    {
+      "basis": "witnessed",
+      "duty": "patrol",
+      "expected": "window",
+      "goal": "PROTECT_FAMILY",
+      "id": "LL006",
+      "minutes": 35,
+      "site": "same"
+    },
+    {
+      "basis": "corroborated",
+      "duty": "patrol",
+      "expected": "window",
+      "goal": "VERIFY_CLAIMS",
+      "id": "LL007",
+      "minutes": 49,
+      "site": "same"
+    },
+    {
+      "basis": "reported",
+      "duty": "patrol",
+      "expected": "missed",
+      "goal": "PROTECT_PC",
+      "id": "LL008",
+      "minutes": 50,
+      "site": "same"
+    },
+    {
+      "basis": "suspected",
+      "duty": "patrol",
+      "expected": "missed",
+      "goal": "OPPOSE_PC",
+      "id": "LL009",
+      "minutes": 51,
+      "site": "same"
+    },
+    {
+      "basis": "witnessed",
+      "duty": "patrol",
+      "expected": "missed",
+      "goal": "DEMAND_ASSURANCE",
+      "id": "LL010",
+      "minutes": 20,
+      "site": "same"
+    },
+    {
+      "basis": "corroborated",
+      "duty": "patrol",
+      "expected": "met",
+      "goal": "INVESTIGATE",
+      "id": "LL011",
+      "minutes": 21,
+      "site": "same"
+    },
+    {
+      "basis": "reported",
+      "duty": "patrol",
+      "expected": "met",
+      "goal": "PROTECT_FAMILY",
+      "id": "LL012",
+      "minutes": 30,
+      "site": "same"
+    },
+    {
+      "basis": "suspected",
+      "duty": "patrol",
+      "expected": "met",
+      "goal": "VERIFY_CLAIMS",
+      "id": "LL013",
+      "minutes": 49,
+      "site": "same"
+    },
+    {
+      "basis": "withdrawn",
+      "duty": "patrol",
+      "expected": "abandoned",
+      "goal": "PROTECT_PC",
+      "id": "LL014",
+      "minutes": 10,
+      "site": "same"
+    },
+    {
+      "basis": "challenged",
+      "duty": "patrol",
+      "expected": "abandoned",
+      "goal": "OPPOSE_PC",
+      "id": "LL015",
+      "minutes": 25,
+      "site": "same"
+    },
+    {
+      "basis": "distrusted",
+      "duty": "patrol",
+      "expected": "abandoned",
+      "goal": "DEMAND_ASSURANCE",
+      "id": "LL016",
+      "minutes": 5,
+      "site": "same"
+    },
+    {
+      "basis": "conflicting",
+      "duty": "patrol",
+      "expected": "waiting",
+      "goal": "INVESTIGATE",
+      "id": "LL017",
+      "minutes": 10,
+      "site": "unknown"
+    },
+    {
+      "basis": "witnessed",
+      "duty": "patrol",
+      "expected": "waiting",
+      "goal": "PROTECT_FAMILY",
+      "id": "LL018",
+      "minutes": 10,
+      "site": "unknown"
+    },
+    {
+      "basis": "corroborated",
+      "duty": "training",
+      "expected": "waiting",
+      "goal": "VERIFY_CLAIMS",
+      "id": "LL019",
+      "minutes": 30,
+      "site": "elsewhere"
+    },
+    {
+      "basis": "reported",
+      "duty": "training",
+      "expected": "expired",
+      "goal": "PROTECT_PC",
+      "id": "LL020",
+      "minutes": 1440,
+      "site": "unknown"
+    },
+    {
+      "basis": "suspected",
+      "duty": "patrol",
+      "expected": "expired",
+      "goal": "OPPOSE_PC",
+      "id": "LL021",
+      "minutes": 1440,
+      "site": "elsewhere"
+    },
+    {
+      "basis": "conflicting",
+      "duty": "training",
+      "expected": "expired",
+      "goal": "DEMAND_ASSURANCE",
+      "id": "LL022",
+      "minutes": 1440,
+      "site": "same"
+    },
+    {
+      "basis": "witnessed",
+      "duty": "patrol",
+      "expected": "quiet",
+      "goal": "NO_AGENDA",
+      "id": "LL023",
+      "minutes": 30,
+      "site": "same"
+    },
+    {
+      "basis": "corroborated",
+      "duty": "patrol",
+      "expected": "quiet",
+      "goal": "PURSUE_OBJECTIVE",
+      "id": "LL024",
+      "minutes": 30,
+      "site": "same"
+    }
+  ],
+  "schema": "local.leads.v1",
+  "source": "tools/pursuits.py"
+}

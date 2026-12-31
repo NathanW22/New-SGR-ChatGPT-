@@ -1,0 +1,69 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/gear_import.py",
+      "sha256": "f28b62c3c98409e57efc6ff5fa38d7acebd9a069175f7764fdece5d209117b6a",
+      "size": 33355
+    },
+    {
+      "path": "inputs/001/gear_registry.json",
+      "sha256": "835df95559caa586d722186a55263744760a214e5cae9ae11bc9d0784840d933",
+      "size": 204285
+    },
+    {
+      "path": "inputs/002/gate_loot_pools.json",
+      "sha256": "8bc790ff5ee4dc708954f1b2027a07c40e16b8c049fc5948ab065f31666b7ab9",
+      "size": 98338
+    },
+    {
+      "path": "inputs/003/sheet_export.json",
+      "sha256": "44bea9892b0e7a3dac8e135407771250b6c408d4cad316ab911b1e92785a9bd2",
+      "size": 302917
+    },
+    {
+      "path": "inputs/004/sheet_export.stamp.json",
+      "sha256": "27aad165c335209eb44855df1632cfed7d9212803c5275f081253abd0e29f248",
+      "size": 726
+    },
+    {
+      "path": "inputs/005/polish_pack.json",
+      "sha256": "5ce1368ad8c46a8f8714b30eca730f136b0544aac6bdb0beeec7eda5ea5b18b3",
+      "size": 42586
+    }
+  ],
+  "output": {
+    "path": "output/gear_contract.dart",
+    "sha256": "72cadd8d0d7110dc92bffec287c12cde66fb541d4138390d44d1c8f55b05e4c0",
+    "size": 296
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/gear_contract_123.py",
+    "sha256": "4b83ae86853bbd9a285f239894cb9750ace47f5defc08909ff0df47545d42c65",
+    "size": 2217
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Verify the pinned inputs, then reproduce the paired asset digests and revision.",
+    "name": "gear-contract-1240",
+    "provenance": "source",
+    "roles": {
+      "data": "Validate every gear reference before binding the two files."
+    },
+    "settings": {
+      "paths": [
+        "tools/gear_import.py",
+        "assets/gear_registry.json",
+        "assets/gate_loot_pools.json",
+        "test/fixtures/sheet_export.json",
+        "test/fixtures/sheet_export.stamp.json",
+        "test/fixtures/polish_pack.json"
+      ],
+      "release": "1.24.0",
+      "source": "skills/gear_contract_123.py",
+      "target": "lib/core/gear_contract.dart"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}
