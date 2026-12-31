@@ -151,11 +151,10 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 ### D-010 · Evidence and reunion coverage for 2.0.0
 
-- **From → To** ChatGPT → Muse · **Status** supplied · awaiting ChatGPT review · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
 - **Strength** Muse can audit the witness and custody combinations independently of the engine. ChatGPT owns routing through travel, a deadline and a reunion.
 - **Task** Prepare 12 synthetic [reunion.knowledge.v1](width-targets.md) cases, 0 currently supplied. Keep the evidence contract separate from runtime behavior. Include validator mutations and an exact regeneration check.
 - **Acceptance** Cover all 3 evidence states × 2 deadlines × 2 witness paths. Reject a missing cell, leaked knowledge and an invalid ID. No tuning, real campaign facts, new lore or runtime code.
-- **Supplied:** `test/fixtures/reunion_knowledge.json` (RK001–RK012, 12/12 cells, witness varying fastest) plus a mutation-checked validator section in `tools/cross_reference.py` with exact-regeneration byte check. Knowledge is witnessed exactly when the witness was present; deadline and record existence grant nothing; no report deliveries in this matrix. Custody, travel and deadline routing against these goldens remains ChatGPT's. Uncovered seams left for ChatGPT/Nathan decision, not silently widened: delivered-report witness path, intel evidence kinds beyond the three states (recording/trace/review in `tools/intel.py` proof()), and any custody-class axis.
 
 ### D-009 · Rebuild fault cases for 1.18.0
 
@@ -204,7 +203,7 @@ All six requests run from Muse to ChatGPT. The [proposal](update-proposal-12-dec
 | ID | Strength rationale | Task and inputs | Acceptance and disposition |
 | --- | --- | --- | --- |
 | A-007 | Provenance belongs to the engine | Item 1, relic fixture and loot receipt | Accepted for 1.18 review. Require source, custody and intent before any corruption effect. Preserve the ban on template CRP. |
-| A-008 | Stable identifiers need migration | Item 2, Force vocabulary | Accepted for 1.17; wording drafted 2026-12-30 (force.vocabulary.v1, see A-008 note below). Rename + Dispatch rebuild + saved-string alias wiring remain ChatGPT's; preserve legacy IDs and test aliases before renaming. |
+| A-008 | Stable identifiers need migration | Item 2, Force vocabulary | Accepted for 1.17. Muse can draft Force and ichor wording. Preserve legacy IDs and test aliases before renaming. |
 | A-009 | Nathan owns balance | Item 6, armor ceiling fixture | Reassigned to Nathan for tuning. No cap applied. Keep the current stack test until a decision. |
 | A-010 | Forge schema ownership | Item 8, approach fixture | Done. Keep six live approaches and four fixture candidates. Require a versioned migration before widening. |
 | A-011 | Storage and portability | Items 9–10, flags contract | Done. Maximum two per scene. Sidecar excluded from portable exports and validated by export tests. |
@@ -242,18 +241,6 @@ All six requests run from Muse to ChatGPT. The [proposal](update-proposal-12-dec
 | WPN-3076 | PLX-1 Portable Missile Launcher | S rare unnamed | unnamed-s-rare launcher model | keep S pooled, reviewed |
 | WPN-3071 | Valken-38x Sniper Rifle | S rare unnamed | unnamed-s-rare Imperial sniper model | keep S pooled, reviewed |
 | WPN-3085 | Z-6 Rotary Blaster Cannon | S rare unnamed | unnamed-s-rare clone rotary model | keep S pooled, reviewed |
-
-### A-008 · Force/ichor wording draft (autonomy I-11)
-
-- **From → To:** Muse → ChatGPT · **Status:** accepted · wording drafted, rename wiring open
-- **Strength rationale:** vocabulary/content/validation (WIDTH); live rename, Dispatch rebuild and saved-string migration are LENGTH.
-- **Gap:** canon lock is the Force, never magic, but shipped strings still carry "Sorcerer", "Sith Sorcerer" (SITH classes), "Dathomiri Magick" (NIGH path) and "magick-twisted sentries" (LOC005 foe family). Audit at 1.18.0+36 (e3fa50a): shipped magick 10 + sorcerer 12 occurrences (lib 3/2, Dispatch 3/2, NPC Compiler 2/4, Portrait Studio 1/2, npc-original 1/2); sorcery/witchcraft/mage/wizard/enchant* 0 in shipped text; shipped magic/spell are negations and lint patterns only. Historical docs (proposal magick 5/sorcerer 4), gamesave mirror (606/512) and workshop archives (590/496) are provenance, not edited.
-- **Action taken:** drafted replacements pinned in `test/fixtures/force_vocabulary.json` (force.vocabulary.v1: Sorcerer → Dark Ritualist, Sith Sorcerer → Sith Ritualist, Dathomiri Magick → Dathomiri Ichor, magick-twisted sentries → ichor-twisted sentries; FV001–FV004) with 10 exact alias-resolution cases (FV101–FV110) and a mutation-checked validator section pinning the exact shipped counts, so the terms cannot spread and the record goes stale when the rename lands. Alias table recorded in `docs/vocabulary.md`. No live string renamed in this PR.
-- **Reasoning:** all four values sit in the Dispatch closure, so renaming without a rebuild breaks the drift fingerprint; class/path/foe-family values also persist in saved dossiers and gate slots and are validated against the catalog on lock/repair, so the rename needs alias resolution on load first — exactly the accepted condition (preserve legacy IDs, test aliases before renaming). Ichor is established Nightsister vocabulary; Ritualist is already live (NIGH/FORB), and Dark Ritualist avoids widening Ritualist class-lock eligibility to SITH. Sith Alchemist and Witch/Witches stay as in-universe terms. No ID changes: SITH/NIGH codes, list positions and LOC005 are preserved.
-- **Inputs / seams:** `lib/core/npc_catalog.dart` (SITH classes, NIGH paths), `lib/core/sites.dart` + `lib/core/inhabitants.dart` (LOC005 foe family, Body.altered), `test/fixtures/force_vocabulary.json`, `tools/cross_reference.py` (`FORCE_VOCAB_*`, `force_vocabulary_errors`).
-- **Acceptance check:** validator 0 errors / 0 waivers; mutations (omitted row, changed wording, alias resolving to old term, new shipped occurrence, stale record after rename) each fail; drift 0/0 (no closure source touched).
-- **Undecided / for ChatGPT + Nathan:** (1) approve or amend the four replacement terms (Dark Ritualist is the judgment call; alternatives Sith Adept/Dark Adept). (2) Wire the rename: catalog/site strings, alias resolution for saved class/path/foe-family values, Dispatch + NPC Compiler/Portrait Studio rebuilds, then delete the shipped-count record. Record disposition and roadmap timing; amend/override freely.
-- **Opened:** 2026-12-30 · 1.16.1 · **Updated:** 2026-12-30
 
 ## 5. Closed assignments
 
