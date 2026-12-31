@@ -693,6 +693,43 @@
       "unit": "materials",
       "unless": "",
       "when": "familiar|partner"
+    },
+    {
+      "action": "pursue",
+      "id": "EF0049",
+      "label": "Transfer timing",
+      "percent": 10,
+      "requires": [
+        "TR0023"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "deadline|familiar"
+    },
+    {
+      "action": "pursue",
+      "id": "EF0050",
+      "label": "Connection specialist",
+      "percent": 15,
+      "requires": [
+        "TR0069"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "deadline|familiar"
+    },
+    {
+      "action": "pursue",
+      "id": "EF0051",
+      "label": "Working passage",
+      "percent": 10,
+      "requires": [
+        "TR0023",
+        "TR0029"
+      ],
+      "unit": "minutes",
+      "unless": "",
+      "when": "deadline|familiar"
     }
   ],
   "incidents": [

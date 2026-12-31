@@ -78,6 +78,8 @@ def validate(records):
         validate_events(records)
         from pursuits import validate as validate_leads
         validate_leads(records)
+        from transit import validate as validate_transit
+        validate_transit(records)
         w=records['world_sim']
         require(w['schema']==1 and w['cursor']<=minute(clock),'Invalid world cursor')
         require(isinstance(w['events'],list) and isinstance(w['activities'],dict),'Invalid world ledger')
@@ -217,17 +219,21 @@ def commit(root, proposal, *, preview=False):
             for source in (old['records'],records):
                 occupied.update((source.get('flight',{}).get('ship') or {}).get('crew',{}).values())
             seeds = updates.pop('incidents', [])
+            from transit import reserve
+            changes_in_transit=updates.pop('transit', {})
+            require(isinstance(changes_in_transit,dict),'Invalid transit changes')
+            riders=reserve(old['records'],records)
             records['world_sim']=advance(records,old['records'].get('world_sim'),before,
                 updates=updates,prior_npcs=old['records']['npcs'],action=action,
                 actors=old['records'].get('social',{}).get('actors',{}),
-                prior_social=old['records'].get('social',{}), excluded=occupied)
+                prior_social=old['records'].get('social',{}), excluded=occupied|riders)
             settle(records, old['records'], action, leaving)
             public_step(records, old['records'], action, seeds, proposal.get('incident_response'))
         from social import advance as social_step
         records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]),before=before)
         if 'world_sim' in records:
             from pursuits import advance as resolve_leads
-            resolve_leads(records, old['records'], action, occupied)
+            resolve_leads(records, old['records'], action, occupied, changes_in_transit)
         saved=finalize(root,old,records,action,fingerprint,preview)
         if flags and not preview:
             try:

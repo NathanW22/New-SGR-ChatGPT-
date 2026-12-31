@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.20.4
+# Star Gate Runner · 1.21.0
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## 1.21.0 · A way back
+
+Use [independent journeys](docs/transit.md) to register established routes and personal commitments. NPCs with a motive and a lead can travel to the last place they met the player. Keep private travel and uncertainty intact. A possible meeting requires separate cast confirmation. Try `python3 -B SGR.py transit demo` in a portable game for four disposable histories.
 
 ## 1.20.4 · What happens on the street
 

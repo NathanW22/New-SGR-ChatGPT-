@@ -1,4 +1,4 @@
-# Following a lead · 1.20.3
+# Following a lead · 1.21.0
 
 An old acquaintance remembers a rescue. Much later they hear that the same person threatened a dockworker. They can spend their next patrol checking the place where they last met. A correction can arrive first. The player can leave before the patrol starts, or walk past when the search has already ended.
 
@@ -10,7 +10,7 @@ Run `python3 -B SGR.py pursuits demo` for five independent test histories. Use `
 
 - The existing social resolver supplies the listener's impression. The relevant record must cover intimidation or brutality learned after a shared encounter. Masked attribution cannot open a lead. Uncertain or conflicting attribution permits verification only. A delivered withdrawal or exclusion can end the search. A correction at its source cannot inform an absent listener by itself.
 - A saved agenda, a qualifying personal objective or an established contrast with witnessed kindness supplies a motive. Missing evidence or motive leaves the world quiet. One private lead per actor is stored in world_sim.pursuits. The entry action, evidence and motive identify the lead. The same closed lead cannot restart on every tick. Legacy saves need no migration and earn no retroactive time.
-- The search is local. It requires a known NPC location matching a prior shared place and overlapping duty hours on both sides of the turn. Patrol, investigation, free and off duty qualify. Crew, unavailable actors, unknown geography, conflicting limits and incompatible shifts cannot create an opening. Earlier shared locations are never updated from the player's hidden position. No automatic transit, pursuit damage or remote tracking ships here.
+- The search is local after [any necessary travel](transit.md). It requires a known NPC location matching a prior shared place and overlapping duty hours on both sides of the turn. Patrol, investigation, free and off duty qualify. Crew, unavailable actors, unknown geography, conflicting limits and incompatible shifts cannot create an opening. Earlier shared locations are never updated from the player's hidden position. Travel needs registered access. A meeting alone never causes damage or enables remote tracking.
 - The default verification budget is 20 minutes. Independent sources can shorten the check. The opening lasts up to 30 minutes, bounded by the shift and the one-day lead lifetime. The clock is campaign time. The lead can wait, accrue search time, open, be missed, expire, be abandoned or end in confirmed contact. A natural encounter can also end a live search. All durations are provisional.
 - The file-backed campaign owns these changes. Clients connected to this campaign must use its resolver. Standalone exercises do not advance this ledger.
 

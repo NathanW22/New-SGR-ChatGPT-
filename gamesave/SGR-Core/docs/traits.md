@@ -55,3 +55,7 @@ The published bank is pinned for the release. Lab selections reject a different 
 3. Measure frequency and opportunity cost across routes, occupations and play styles. Compare early benefits with long-run value. Track meaningful tradeoffs, easy credit, blocked combinations, redundant rewards and the impact of temporary conditions. A scene cue must earn its space.
 
 All tuning here is provisional. Nathan owns final balance and scope.
+
+## Travel · 1.21.0
+
+EF0049 through EF0051 bring the bank to 51 efficiency rules. Three completed flight projects unlock Transfer timing. Seven unlock Connection specialist. Three settled contracts plus the first flight stage enable Working passage. The [travel resolver](transit.md) pins the best method and compatible pair before departure.

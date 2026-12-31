@@ -1,8 +1,14 @@
-# Star Gate Runner 1.19.0
+# Star Gate Runner {SGR_VERSION}
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
 
 Before development read `gamesave/SGR-Core/docs/length-width-protocol.md`, `gamesave/SGR-Core/skills/README.md` and `gamesave/SGR-Core/docs/assignments.md`. During play use only engine results. Omit absent numbers or request resolution. Never supply the player's speech. If a result seems wrong, honor it and use optional top-level `flags` on the confirmed scene proposal. Keep the local review log out of story and exports. See `gamesave/SGR-Core/docs/narrator-flags.md`.
+
+## 1.21.0 · A way back
+
+Use [independent journeys](gamesave/SGR-Core/docs/transit.md) to register established routes and personal commitments. NPCs with a motive and a lead can travel to the last place they met the player. Keep private travel and uncertainty intact. A possible meeting requires separate cast confirmation. Try `python3 -B SGR.py transit demo` in a portable game for four disposable histories.
+
+Use `python3 -B SGR.py pursuits --host` privately before a reunion. For incidents at confirmed public settings use [rotation](gamesave/SGR-Core/skills/public-rotation.md). Keep six distinct suggestions and the write-in. Read the private brief only for people relevant to this scene.
 
 ## Returning contacts and public scenes
 
@@ -100,7 +106,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.19.0-turn-006.zip
+python3 -B SGR.py pack SGR-{SGR_VERSION}-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.

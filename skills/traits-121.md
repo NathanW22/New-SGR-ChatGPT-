@@ -52,3 +52,5 @@ Use TR0073, BG0013 and EF0049 onward after checking main for collisions. Baselin
 The bank is now pilot_b1. All prior IDs are retained. Use composure_drill and field_treatment for the two specialized learned traits. Generic training alone cannot teach both. Pursuit discounts assume danger on an independently authorized route. A quote cannot authorize pursuit. Higher milestones retain prior methods within one role and path. Only the strongest single and strongest pair can contribute.
 
 Validate with test_trait_lab, test_pursuits and test_cross_reference. Replay the matrix in the file campaign. The old pilot_a recipe remains archived. Never pass a draft with a stale bank pin to the new bank.
+
+Travel mapping in 1.21.0 uses EF0049–EF0051 in trait_cards_121.json. Run the existing compiler and its --verify check. Replay test_transit for eligibility, time, holds and interruption. The route resolver accepts established access only.

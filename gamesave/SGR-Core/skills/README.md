@@ -68,3 +68,5 @@ See the [revision catalog](../docs/SKILLS.md) for preserved source and stamps. R
 [1.21 trait authoring and compiler](traits-121.md) · D-014
 
 See [public incident rotation](public-rotation.md) for the incident compiler and paired efficiency inputs.
+
+For independent travel use [the route contract](../docs/transit.md) and tools/transit_demo.py. The portable-host archive records the resolver, scenario source, rules and validation tests.
