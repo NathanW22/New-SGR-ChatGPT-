@@ -119,6 +119,51 @@ enforces the machine-readable rows.
 The same discipline covers LOC027 (Precursor Vault) and LOC028
 (Bleeding Cathedral): narrator-only, never public routing.
 
+## Force and ichor wording (A-008, drafted, not yet renamed)
+
+Canon lock: the Force, never magic. At 1.18.0+36 the shipped
+catalog/site strings still carry four pre-lock values. ChatGPT
+accepted the draft for 1.17 with the condition: preserve legacy
+IDs and test aliases before renaming. The replacements below are
+therefore pinned in `test/fixtures/force_vocabulary.json`
+(force.vocabulary.v1) and checked by the validator, but the live
+strings change only with the LENGTH wiring: the values sit in the
+Dispatch closure (rebuild + fingerprint) and in saved
+class/path/foe-family strings, which need exact alias resolution
+on load. No ID changes in any row; faction codes, list positions
+and LOC005 stay put, only display values move.
+
+| Old value | New value | Kind | Owner | Preserved |
+| --- | --- | --- | --- | --- |
+| Sorcerer | Dark Ritualist | class | SITH | SITH code, class position 3 of 8 |
+| Sith Sorcerer | Sith Ritualist | class | SITH | SITH code, class position 5 of 8 |
+| Dathomiri Magick | Dathomiri Ichor | path | NIGH | NIGH code, path position 1 of 3 |
+| magick-twisted sentries | ichor-twisted sentries | foe family | LOC005 | LOC005, Body.altered binding |
+
+Wording choices: Nightsister ichor is the established in-universe
+term (site pool "Ichor pool", `ichor_synergy` gear tag, story-bank
+ichor bow), so the path and the Dathomir foe family take ichor.
+Sith classes take Ritualist, already live vocabulary (NIGH and
+FORB Ritualist, seed ritualist roles); the bare legacy class
+becomes Dark Ritualist rather than Ritualist so a class lock for
+Ritualist does not silently gain SITH eligibility. Sith Alchemist
+stays: Sith alchemy is in-universe vocabulary, not a magic term.
+Witch/Witches stay for the same reason (Witches of Dathomir).
+
+Alias contract for saved strings (fixture FV101–FV110): an exact,
+case-sensitive old value resolves to the new value; the new value
+and every unrelated value resolve to themselves, so lowercase
+free-text mentions are never rewritten. The validator also pins
+the exact shipped magick/sorcerer occurrence counts per surface
+(lib 3/2, Dispatch 3/2, NPC Compiler 2/4, Portrait Studio 1/2,
+npc-original 1/2; 10 magick + 12 sorcerer total): a new occurrence
+fails, and a drop fails as a stale record once the rename lands.
+Historical docs, the gamesave mirror and workshop archives keep
+the old spelling as provenance and are never edited. Sorcery,
+witchcraft, mage, wizard and enchant* occur zero times in shipped
+text; shipped magic/spell occurrences are negations and lint
+patterns ("never magic"), not Force terminology.
+
 ## Recorded exceptions the validator checks (not waivers)
 
 - Intel officers: `cornered`, `taken`, and `tracked` carry the
