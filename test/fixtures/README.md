@@ -1,6 +1,6 @@
 # Sheet conversion fixtures
 
-> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
+> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
 
 Provisional data in test fixtures until the receiving code exists
 (`docs/parallel-development.md`). Nothing in the engine reads these
@@ -83,4 +83,8 @@ D-011 has 24 live cases and 24 independent fixtures. See docs/impressions.md. Ga
 
 ## Trait framework · 1.20.2
 
-[trait_bank.v1.json](trait_bank.v1.json) · Compiled 1.21 pilot with milestone and efficiency previews. [Authoring and validation](../../skills/traits-121.md).
+[trait_bank.v1.json](trait_bank.v1.json) · Compiled 1.21 bank (D-014 supplied): 72 trait cards (12 background / 12 aptitude / 12 burden / 12 learned / 24 milestone), 12 background bundles, 48 efficiency rules (24 single / 24 paired), 4 live incident links. [Authoring and validation](../../skills/traits-121.md).
+
+| `trait_evidence.v1.json` | 36 | D-014 trait.evidence.v1 scenarios: 12 qualifying / 12 near misses / 12 disallowed-replayed, incl. correction, time skip, transfer, locked role, protected floors, replay, suppression, escalation and a quiet day. Validator `trait_evidence_errors()` + mutation tests; runtime evidence resolution is ChatGPT LENGTH |
+| `pursuit_decisions.json` | 18 | D-013 pursuit.decisions.v1: motive (verify/protect/oppose) x evidence (suspected/corroborated/withdrawn) x route (open/blocked). Pursue only on corroborated + open; attack/teleport/assume_identity forbidden in all 18. Validator `pursuit_decisions_errors()` + mutation tests; pursuit resolver is ChatGPT LENGTH |
+| `trait_depth.v1.json` | 72 card-depth + 8 identity, 122 narrator | A-035 trait.depth.v1 TLC depth over the pilot_b1 bank (stacked on A-034): paired cost/edge and opposites for all 72 cards, 8 proposed identity traits for the career holes, background refusals, burden trigger weights + 24 complications, 18 flaw offers, 36 NPC reaction rules, 24 synergy/anti-synergy rules, 36 evolution rows, 8 respec routes, 12 attunements, 26-career affinity matrix, Force/heat modifiers, cap proposal (Nathan's call). Validator `trait_depth_errors()` + mutation tests; strain scalar, trigger roll, offer flow, attunement slot and cap enforcement are ChatGPT LENGTH (docs/traits-depth.md) |
