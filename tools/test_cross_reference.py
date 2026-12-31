@@ -19,6 +19,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              careers_civilian_errors, careers_combos_errors,
                              careers_force_errors, careers_martial_errors,
                              bounty_hunting_errors,
+                             careers_social_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -1363,6 +1364,49 @@ class CareersForceTests(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertTrue(careers_force_errors(
                     copy.deepcopy(mutated)), label)
+
+
+
+class CareersSocialTest(unittest.TestCase):
+    """A-033 social careers fixture + mutation tests."""
+
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/careers_social.v1.json')
+                          .read_bytes())
+
+    def test_fixture_clean_and_counts(self):
+        fixture = self._fixture()
+        self.assertEqual(careers_social_errors(fixture), [])
+        self.assertEqual([r['id'] for r in fixture['rows']],
+                         ['entertainer', 'gambler', 'dancer', 'companion'])
+        self.assertEqual(sum(len(r['jobs']) for r in fixture['rows']), 48)
+        self.assertEqual(sum(len(r['specializations'])
+                             for r in fixture['rows']), 20)
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m['rows'].pop(),
+            lambda m: m['rows'][0]['jobs'].pop(),
+            lambda m: m['rows'][1]['ranks'][0].update(
+                gear_ids=['ART-0001', 'CLO-6110']),
+            lambda m: m['rows'][2].update(attributes=['AGI']),
+            lambda m: m.update(consent_doctrine={}),
+            lambda m: m['consent_doctrine'].update(adults_only=False),
+            lambda m: m['combo_extension'].update(added_pairs=86),
+            lambda m: m['combo_extension']['signature_pairs'][0].update(
+                pair=['gambler', 'absent']),
+            lambda m: m.pop('rows'),
+            lambda m: m['gambling_system'].update(games=['sabacc']),
+            lambda m: m['rows'][3]['economy'].update(
+                income_credits_by_rank=[[5, 1]] * 5),
+            lambda m: m['rows'][0].update(
+                fantasy='magic ' + m['rows'][0]['fantasy']),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._fixture())
+            mutate(fixture)
+            self.assertTrue(careers_social_errors(fixture))
 
 
 

@@ -37,8 +37,8 @@
  "flagged_additions": [
   {
    "id": "entertainer_gambler",
-   "status": "not_built_no_repo_evidence",
-   "note": "0 seed roles, 0 gear rows, no kit background or check domain; requires Nathan approval before TLC build"
+   "status": "proposed_A033",
+   "note": "See careers_social.v1.json. The separate career proposals remain inactive."
   }
  ],
  "rows": [
@@ -1808,7 +1808,7 @@
    "status": "built",
    "evidence_basis": "existing: seed diplomat 3/senator 2; life aspiration coalition; social domain/perk",
    "fantasy": "Wars end in rooms where someone finally says the true thing in a form the other side can sign.",
-   "entry": "Attach\u00e9, translator, or the person both sides already call when messages fail.",
+   "entry": "Attaché, translator, or the person both sides already call when messages fail.",
    "core_verbs": [
     "mediate",
     "draft_terms",
@@ -1834,7 +1834,7 @@
     {
      "rank": 1,
      "tier_band": "E",
-     "title": "Attach\u00e9",
+     "title": "Attaché",
      "unlock": "protocol; message fidelity",
      "gear_ids": [
       "CLO-6045",

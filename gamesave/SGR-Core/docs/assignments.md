@@ -108,6 +108,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **Undecided / for ChatGPT + Nathan:** (1) Imperial/Rebel paths if those factions are ever added. (2) Soldier/Trooper as its own catalog class vs officer-track label. (3) Pay-band calibration against bounty/crafting economy. Amend/override freely; Nathan outranks both.
 - **Opened:** 2026-12-30 · 1.20 · **Updated:** 2026-12-30
 
+### A-033 · Careers TLC Group D: social-charisma paths (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** content rows, coverage and validator are WIDTH; career verbs/state/economy/gambling resolution are LENGTH.
+- **Task:** Nathan directed entertainer/gambler/dancer/companion built for high seduction/charisma/manipulation builds (SEN carries charisma; no CHA attribute). Built 4 paths x 5 ranks/5 specializations/12 jobs/4 narrator cards/6 ambition steps = 20 ranks, 20 specs, 48 jobs, 16 cards, 24 steps, 40 gear anchors. Consent doctrine explicit: adults only, fade-to-black, refusal final, PC never forced, fees never purchase consent, coercion/trafficking = Accord crimes (A-028 heat). Gambling engine-resolved (5 games, house edge, cheating detection, debt spiral). Gear sheet-first: 16 accessories CLO-6109..6124 + 4 consumables CSM-9207..9210 (Accessories 124, Consumables 77, CSV v12). Pay calibrated 40-60% of same-tier alive bounty (A-029), gambler negative sessions. Combo extension: +78 pairs over 22 paths (231 total), 8 signature pairs supplied.
+- **Inputs / seams:** `test/fixtures/careers_social.v1.json`, `careers_social_errors()` in `tools/cross_reference.py`, `docs/careers-social.md`.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; 8 mutation tests bite; A-032 entertainer_gambler not-built flag reconciles to built-by-A-033.
+- **Merge order:** after A-029 bounty, A-030/A-031/A-032 career groups; union rebase expected in validator/tests/board/fixtures README. A-033 renumber at merge if taken.
+- **Opened:** 2026-12-30 · 1.20.1 · **Updated:** 2026-12-30
+
 ### A-032 · Careers TLC Group C: civilian/professional paths + combos (fixtures supplied, merge last)
 
 - **From → To:** Muse → ChatGPT · **Status** provisional, wiring open

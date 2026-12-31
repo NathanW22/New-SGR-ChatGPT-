@@ -7650,12 +7650,13 @@ def check(root):
     except (ValueError, KeyError, TypeError, OSError) as error:
         rep.error('traits.bank', 'shape', str(error))
 
-    # All five proposals must travel together, even before settlement.
+    # All six proposals must travel together, even before settlement.
     for stem, validate in (
             ('bounty_hunting', bounty_hunting_errors),
             ('careers_force', careers_force_errors),
             ('careers_martial', careers_martial_errors),
             ('careers_civilian', careers_civilian_errors),
+            ('careers_social', careers_social_errors),
             ('careers_combos', careers_combos_errors)):
         raw = _read(root, f'test/fixtures/{stem}.v1.json')
         if not raw:
@@ -8689,10 +8690,10 @@ def careers_civilian_errors(fixture):
                        'in canonical order'))
     flagged = fixture.get('flagged_additions') or []
     if not any(f.get('id') == 'entertainer_gambler'
-               and f.get('status') == 'not_built_no_repo_evidence'
+               and f.get('status') == 'proposed_A033'
                for f in flagged if isinstance(f, dict)):
         errors.append((name, 'flagged_additions',
-                       'entertainer_gambler must stay flagged, not built'))
+                       'entertainer_gambler must reference proposal A-033'))
     job_ids = set()
     for row in rows:
         if not isinstance(row, dict):
@@ -8822,6 +8823,149 @@ def careers_combos_errors(fixture):
     if 'owner-bound' not in (rules.get('canon_rule') or ''):
         errors.append((name, 'rules',
                        'named canon gear stays owner-bound in combos'))
+    return errors
+
+
+
+
+CAREER_SOCIAL_IDS = ('entertainer', 'gambler', 'dancer', 'companion')
+CAREER_SOCIAL_SOURCE_TITLES = ('edge of the empire', 'age of rebellion',
+                               'force and destiny', 'fantasy flight')
+
+
+def careers_social_errors(fixture):
+    """A-033 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'careers.social'
+    errors = _fixture_envelope_errors(
+        fixture, 'careers.social.v1',
+        'docs/careers-social.md (A-033); audit of main 1.20.1', name)
+    if not isinstance(fixture, dict):
+        return errors
+    text = json.dumps(fixture).lower()
+    if 'magic' in text:
+        errors.append((name, 'fixture',
+                       'canon lint: the Force, never magic'))
+    for title in CAREER_SOCIAL_SOURCE_TITLES:
+        if title in text:
+            errors.append((name, 'fixture',
+                           f'canon lint: source title {title!r} in data'))
+    doctrine = json.dumps(fixture.get('consent_doctrine') or {}).lower()
+    for token in ('fade', 'refus', 'never forced', 'coercion'):
+        if token not in doctrine:
+            errors.append((name, 'consent_doctrine',
+                           f'consent doctrine must state {token!r}'))
+    gambling = fixture.get('gambling_system') or {}
+    if 'engine' not in (gambling.get('engine_rule') or ''):
+        errors.append((name, 'gambling_system',
+                       'gambling must be engine-resolved'))
+    if len(gambling.get('games') or []) != 5:
+        errors.append((name, 'gambling_system', 'exactly 5 games'))
+    combo = fixture.get('combo_extension') or {}
+    if not isinstance(fixture.get('rows'), list):
+        errors.append((name, 'rows', 'social roster is required'))
+    if not isinstance(fixture.get('consent_doctrine'), dict) or (
+            fixture['consent_doctrine'].get('adults_only') is not True or
+            'never consent' not in fixture['consent_doctrine'].get('fees', '') or
+            'never compel' not in fixture['consent_doctrine'].get('explicit_consent', '')):
+        errors.append((name, 'consent', 'Require adult eligibility and voluntary participation'))
+    n, k = len(CAREER_CANONICAL_IDS), len(CAREER_SOCIAL_IDS)
+    added = n * k + k * (k - 1) // 2
+    if (combo.get('base_paths'), combo.get('added_pairs'), combo.get('total_pairs')) != (
+            n, added, n * (n - 1) // 2 + added):
+        errors.append((name, 'combo_extension', 'Recompute unique pair counts'))
+    allowed = set(CAREER_CANONICAL_IDS + CAREER_SOCIAL_IDS + CAREERS_MARTIAL_PATHS)
+    seen = set()
+    for row in combo.get('signature_pairs', []):
+        pair = frozenset(row.get('pair', []))
+        if (len(pair) != 2 or pair in seen or not pair <= allowed or
+                not pair.intersection(CAREER_SOCIAL_IDS) or 'duelist' in pair):
+            errors.append((name, 'combo_extension', 'Unknown, blocked or duplicate pair'))
+        seen.add(pair)
+    if len(combo.get('signature_pairs') or []) < 8:
+        errors.append((name, 'combo_extension',
+                       'at least 8 signature social pairs'))
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if [r.get('id') for r in rows if isinstance(r, dict)] != \
+            list(CAREER_SOCIAL_IDS):
+        errors.append((name, 'rows',
+                       'social roster must be the 4 paths in order'))
+    job_ids = set()
+    tier_rank = {t: i for i, t in enumerate('EDCBAS')}
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'path row must be an object'))
+            continue
+        pid = row.get('id')
+        for field in ('fantasy', 'entry', 'reputation_faction',
+                      'endgame_mastery', 'evidence_basis'):
+            if not (isinstance(row.get(field), str)
+                    and len(row[field]) >= 40):
+                errors.append((name, str(pid),
+                               f'{field} must be substantive prose'))
+        if len(row.get('core_verbs') or []) != 6:
+            errors.append((name, str(pid), 'exactly 6 core verbs'))
+        if len(row.get('specializations') or []) != 5:
+            errors.append((name, str(pid), 'exactly 5 specializations'))
+        if 'SEN' not in (row.get('attributes') or []):
+            errors.append((name, str(pid),
+                           'SEN carries charisma; must be an attribute'))
+        ranks = row.get('ranks') or []
+        if len(ranks) != 5 or [r.get('tier_band') for r in ranks] != \
+                list('EDCBA'):
+            errors.append((name, str(pid),
+                           '5 ranks, tier bands E D C B A in order'))
+        for rank in ranks:
+            gear = rank.get('gear_ids') or []
+            gtiers = rank.get('gear_tiers') or []
+            if len(gear) != 2 or len(set(gear)) != 2 or not all(
+                    re.fullmatch(r'[A-Z]{3}-\d{4}', g or '')
+                    for g in gear):
+                errors.append((name, str(pid),
+                               'each rank anchors 2 distinct table IDs'))
+            if any(g.startswith(('ART-', 'FRC-')) for g in gear):
+                errors.append((name, str(pid),
+                               'artifacts/abilities are not gear anchors'))
+            if len(gtiers) != 2 or any(
+                    tier_rank.get(t, 9) > tier_rank[rank['tier_band']]
+                    for t in gtiers):
+                errors.append((name, str(pid),
+                               'gear tier must not exceed rank band'))
+        econ = row.get('economy') or {}
+        band = econ.get('margin_pct_band') or []
+        if len(band) != 2 or not (-100 <= band[0] <= band[1] <= 90):
+            errors.append((name, str(pid), 'margin band must be ordered'))
+        credits = econ.get('income_credits_by_rank') or []
+        if len(credits) != 5 or any(
+                len(c) != 2 or c[0] > c[1] for c in credits):
+            errors.append((name, str(pid),
+                           'income credits: 5 ordered bands'))
+        if 'engine computes' not in (econ.get('engine_rule') or ''):
+            errors.append((name, str(pid),
+                           'economy must be engine-calculated'))
+        jobs = row.get('jobs') or []
+        if len(jobs) != 12:
+            errors.append((name, str(pid), 'exactly 12 content jobs'))
+        for job in jobs:
+            if job.get('id') in job_ids:
+                errors.append((name, str(job.get('id')),
+                               'duplicate job id'))
+            job_ids.add(job.get('id'))
+            if not all(job.get(k) for k in
+                       ('title', 'hook', 'client', 'risk', 'pay_band')):
+                errors.append((name, str(job.get('id')),
+                               'job needs title/hook/client/risk/pay_band'))
+        if len(row.get('narrator_cards') or []) != 4:
+            errors.append((name, str(pid), 'exactly 4 narrator cards'))
+        steps = row.get('ambition_steps') or []
+        if len(steps) != 6 or [s.get('step') for s in steps] != \
+                [1, 2, 3, 4, 5, 6]:
+            errors.append((name, str(pid), 'exactly 6 ambition steps'))
+        if len(row.get('rivals_peers') or []) != 3:
+            errors.append((name, str(pid), 'exactly 3 rivals/peers'))
+    if len(job_ids) != 48:
+        errors.append((name, 'jobs', f'48 jobs total, got {len(job_ids)}'))
     return errors
 
 
