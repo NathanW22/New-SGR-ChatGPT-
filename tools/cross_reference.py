@@ -16,7 +16,8 @@ focus, capabilities, consequences, casebook, world sim,
 decision), crate-theme resolution, vocabulary/secrecy agreement,
 the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
-salvage corpus, unified policy), and the engine input fixtures. It
+salvage corpus, unified policy), the engine input fixtures, and the
+portrait observation fixture (D-007 synthetic 5x4 matrix). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -3535,6 +3536,220 @@ def check(root):
             rep.error('qol.menu', 'menu_complete',
                       'QoL /menu example disagrees with live '
                       'readCommands')
+
+    # --- portrait observation fixture (D-007) ----------------------------
+    # test/fixtures/portrait_observations.json is the synthetic
+    # portrait.observation.v1 matrix (docs/width-targets.md): five
+    # display categories crossed with four observation events, 20
+    # cases. Expected display is the last observed state, never the
+    # latest hidden state: details(before) for unseen/unchanged,
+    # details(after) for observed/cleared, where details() replicates
+    # tools/portrait_view.py from reading (a disguise suppresses the
+    # kit; private/hidden equipment and healed/removed records never
+    # display). Each forbidden marker sits in the concealed input and
+    # must stay out of the expected display. Presence-aware.
+    portrait_src = _read(root, 'test/fixtures/portrait_observations.json')
+    if not portrait_src:
+        rep.skipped.append('portrait observation fixture (absent)')
+    else:
+        portrait, portrait_dupes = _json_no_dupes(portrait_src)
+        if portrait_dupes:
+            rep.error('portrait.json', 'portrait_observations',
+                      f'fixture has duplicate keys {portrait_dupes}')
+        if set(portrait) != {'schema', 'source', 'revision', 'rows'} or \
+                portrait.get('schema') != 'portrait.observation.v1' or \
+                portrait.get('source') != 'tools/portrait_view.py' or \
+                not re.fullmatch(r'[0-9a-f]{40}',
+                                 str(portrait.get('revision', ''))):
+            rep.error('portrait.schema', 'portrait_observations',
+                      'fixture needs schema portrait.observation.v1, '
+                      'source tools/portrait_view.py, a full source '
+                      'commit as revision, and rows')
+
+        def _pv_visible(part):
+            return (isinstance(part, dict)
+                    and part.get('visible') is not False
+                    and not part.get('hidden')
+                    and not part.get('private')
+                    and part.get('known') is not False
+                    and part.get('visibility') in
+                    (None, 'player', 'public', 'observed'))
+
+        def _pv_string(x):
+            return x.strip() if isinstance(x, str) and x.strip() else None
+
+        def _pv_details(visual):
+            if not isinstance(visual, dict):
+                return []
+            out = []
+            mask = visual.get('disguise')
+            if mask is not None and mask is not False:
+                desc = mask.get('visible_description') \
+                    if isinstance(mask, dict) else mask
+                out.append(['Disguise',
+                            _pv_string(desc) or 'Concealing attire'])
+                return out
+            kit = visual.get('equipment')
+            parts = kit.values() if isinstance(kit, dict) else \
+                kit if isinstance(kit, list) else [kit]
+            for part in parts:
+                if isinstance(part, dict):
+                    part = part.get('name') if _pv_visible(part) else None
+                if _pv_string(part):
+                    out.append(['Equipped', _pv_string(part)])
+            for key, label in [('injuries', 'Injury'),
+                               ('cybernetics', 'Cybernetic')]:
+                for part in visual.get(key, []) \
+                        if isinstance(visual.get(key), list) else []:
+                    if not _pv_visible(part) or \
+                            part.get('status') in ('healed', 'removed'):
+                        continue
+                    line = ' · '.join(filter(None, [
+                        _pv_string(part.get('location')),
+                        _pv_string(part.get('visible_description'))]))
+                    if line:
+                        out.append([label, line])
+            if _pv_string(visual.get('condition')):
+                out.append(['Condition',
+                            _pv_string(visual['condition'])])
+            return out
+
+        pv_categories = ['Equipped', 'Injury', 'Cybernetic',
+                         'Condition', 'Disguise']
+        pv_events = ['observed', 'unseen', 'unchanged', 'cleared']
+        pv_rows = portrait.get('rows')
+        if not isinstance(pv_rows, list):
+            pv_rows = []
+            rep.error('portrait.schema', 'rows',
+                      'portrait fixture rows must be a list')
+        pv_pairs = [(r.get('category'), r.get('event'))
+                    for r in pv_rows if isinstance(r, dict)]
+        pv_want = {(c, e) for c in pv_categories for e in pv_events}
+        if len(pv_rows) != 20 or set(pv_pairs) != pv_want or \
+                len(pv_pairs) != len(set(pv_pairs)):
+            rep.error('portrait.coverage', 'rows',
+                      'portrait fixture must hold exactly the 20 '
+                      'category x event pairs, each once; missing '
+                      f'{sorted(pv_want - set(pv_pairs))}, extra '
+                      f'{sorted(set(pv_pairs) - pv_want)}')
+        pv_ids = [r.get('id') for r in pv_rows if isinstance(r, dict)]
+        if len(pv_ids) != len(set(pv_ids)) or any(
+                not re.fullmatch(r'PV\d{3}', str(i)) for i in pv_ids):
+            rep.error('portrait.id', 'ids',
+                      'portrait ids must be unique PV plus three digits')
+        for pv_row in pv_rows:
+            if not isinstance(pv_row, dict):
+                rep.error('portrait.shape', 'rows',
+                          'portrait row is not an object')
+                continue
+            pv_id = pv_row.get('id')
+            category, event = pv_row.get('category'), pv_row.get('event')
+            before, after = pv_row.get('before'), pv_row.get('after')
+            expected = pv_row.get('expected')
+            if set(pv_row) != {'id', 'category', 'event', 'before',
+                               'after', 'expected', 'revision',
+                               'forbidden'} or \
+                    category not in pv_categories or \
+                    event not in pv_events or \
+                    not isinstance(before, dict) or \
+                    not isinstance(after, dict):
+                rep.error('portrait.shape', pv_id,
+                          'portrait row needs id, category, event, '
+                          'before, after, expected, revision, forbidden '
+                          'with a known category and event')
+                continue
+            if not isinstance(expected, list) or not expected or any(
+                    not isinstance(pair, list) or len(pair) != 2 or
+                    pair[0] not in pv_categories or
+                    not _pv_string(pair[1]) for pair in expected):
+                rep.error('portrait.shape', pv_id,
+                          'expected must be a nonempty ordered list of '
+                          '[display category, visible text] pairs')
+                continue
+            want_revision = 'keep' if event in ('unseen', 'unchanged') \
+                else 'replace'
+            if pv_row.get('revision') != want_revision:
+                rep.error('portrait.revision', pv_id,
+                          f'{event} case revision must be '
+                          f'{want_revision}, not '
+                          f'{pv_row.get("revision")!r}')
+            source_visual = before if event in ('unseen', 'unchanged') \
+                else after
+            if expected != _pv_details(source_visual):
+                rep.error('portrait.expected', pv_id,
+                          'expected display is not the last observed '
+                          f'state for a {event} {category} case')
+            before_display = _pv_details(before)
+            after_display = _pv_details(after)
+            if event == 'unchanged' and before != after:
+                rep.error('portrait.shape', pv_id,
+                          'unchanged case before and after must match')
+            if event in ('observed', 'cleared') and \
+                    expected == before_display:
+                rep.error('portrait.expected', pv_id,
+                          f'{event} case display must change')
+            if event == 'unseen' and after_display == before_display:
+                rep.error('portrait.shape', pv_id,
+                          'unseen case must carry a real hidden change')
+            if event == 'observed' and category not in \
+                    [pair[0] for pair in expected]:
+                rep.error('portrait.expected', pv_id,
+                          'observed case must show its category')
+            if event == 'cleared':
+                if category not in [pair[0] for pair in before_display]:
+                    rep.error('portrait.shape', pv_id,
+                              'cleared case must start with its '
+                              'category on display')
+                if category == 'Equipped':
+                    shown = [pair[1] for pair in expected
+                             if pair[0] == 'Equipped']
+                    was = [pair[1] for pair in before_display
+                           if pair[0] == 'Equipped']
+                    if not set(was) - set(shown) or \
+                            not set(shown) <= set(was):
+                        rep.error('portrait.expected', pv_id,
+                                  'cleared Equipped case must drop an '
+                                  'item and keep the rest')
+                elif category in [pair[0] for pair in expected]:
+                    rep.error('portrait.expected', pv_id,
+                              'cleared case still shows its category')
+            forbidden = pv_row.get('forbidden')
+            if not isinstance(forbidden, list) or not forbidden or \
+                    len(forbidden) != len(set(forbidden)) or any(
+                        not _pv_string(marker) for marker in forbidden):
+                rep.error('portrait.forbidden', pv_id,
+                          'forbidden must be a nonempty list of unique '
+                          'private markers')
+                continue
+            for marker in forbidden:
+                if marker not in json.dumps(after):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} is not in '
+                              'the concealed input')
+                if marker in json.dumps(expected):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} leaked into '
+                              'the expected display')
+                if event == 'unchanged' and \
+                        marker not in json.dumps(before):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} must be '
+                              'concealed in both states')
+                if event != 'unchanged' and \
+                        marker in json.dumps(before):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} must arrive '
+                              'with the change, not precede it')
+                if event != 'unseen' and \
+                        marker in json.dumps(after_display):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} is not '
+                              'concealed in the latest state')
+        pv_text = json.dumps(pv_rows).lower()
+        if 'magic' in pv_text or '/home/' in pv_text:
+            rep.error('portrait.canon', 'portrait_observations',
+                      'fixture breaks canon locks (the Force, never '
+                      'magic; no local paths in prose)')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),

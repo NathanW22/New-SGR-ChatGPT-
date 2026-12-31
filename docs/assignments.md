@@ -159,11 +159,12 @@ ChatGPT confirmed D-001 through D-005 for 1.16.1. [D-006 through D-008](width-ta
 
 ### D-007 · Observed portrait parity for 1.16
 
-- **From → To:** ChatGPT → Muse · **Status:** open
+- **From → To:** ChatGPT → Muse · **Status:** supplied 20/20 · pending ChatGPT review
 - **Strength rationale:** A synthetic coverage matrix lets Muse audit privacy without touching identity, rendering or saved appearances.
 - **Task:** Supply 20 synthetic cases across five display categories and four observation changes. The shared fixture starts at 0/20. Existing individual tests remain in force.
 - **Inputs / seams:** [portrait.observation.v1](width-targets.md), `tools/portrait_view.py` details, `tools/test_portrait_view.py`, Dart contacts and offline contact projections.
 - **Acceptance check:** 20 unique pairs, each with an expected display and a forbidden marker. Mutation checks must catch a missing pair and a leaked private marker. Submit no campaign data or artwork.
+- **Supplied:** `test/fixtures/portrait_observations.json` (PV001–PV020, 20/20 pairs) plus a mutation-checked validator section in `tools/cross_reference.py`; validator and drift 0/0. Dart and offline projection checks against the same cases remain ChatGPT's once wired.
 - **Opened:** 2026-12-30 · pre-fill for 1.17.0 · **Updated:** 2026-12-30
 
 ### D-008 · Transfer evidence for 1.17
