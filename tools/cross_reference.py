@@ -7654,6 +7654,8 @@ def check(root):
     for _stem, _validate in (
             ('trait_evidence.v1', trait_evidence_errors),
             ('trait_depth.v1', trait_depth_errors),
+            ('local_leads.v1', local_leads_errors),
+            ('intervention_time.v1', intervention_time_errors),
             ('pursuit_decisions', pursuit_decisions_errors)):
         _raw = _read(root, f'test/fixtures/{_stem}.json')
         if not _raw:
@@ -9734,6 +9736,264 @@ def pursuit_decisions_errors(fixture):
     for row_id in sorted(set(PURSUIT_PIN) - seen_ids):
         errors.append((name, row_id, "omitted approved decision row"))
     return errors
+
+
+# --- local leads + intervention time (D-015) -------------------------
+# test/fixtures/local_leads.v1.json (local.leads.v1): 24 local lead
+# scenarios over the 1.20.3 resolver vocabulary in tools/pursuits.py
+# (saved goal tokens, impression basis bands, site same/elsewhere/
+# unknown, duty patrol/training, elapsed minutes, expected resolver
+# state or quiet). Search budget 20, window 30, horizon 1440.
+# Required inclusions: LL008 absent player (window closes), LL009
+# courier arriving late, LL014/LL015 corrections during a shift,
+# LL010 shift ends exactly as a meeting would begin. No route
+# invention, assigned dialogue or knowledge leaks: rows are tokens.
+# test/fixtures/intervention_time.v1.json (intervention.time.v1):
+# 12 public cost cases over the four live templates PE001-PE004.
+# Expected minutes recompute from evidence counts: milestone traits
+# (highest stage per path), strongest single + strongest pair
+# efficiency, 25 percent cap, savings rounded down, one-minute
+# floor; null when the cost exceeds the remaining window. No
+# duplicate savings. ChatGPT owns wiring and timing.
+
+LOCAL_LEAD_GOALS = {
+    'VERIFY_CLAIMS', 'PROTECT_PC', 'PROTECT_FAMILY', 'OPPOSE_PC',
+    'DEMAND_ASSURANCE', 'INVESTIGATE', 'NO_AGENDA', 'PURSUE_OBJECTIVE',
+}
+LOCAL_LEAD_NO_MOTIVE = {'NO_AGENDA', 'PURSUE_OBJECTIVE'}
+LOCAL_LEAD_BASIS = {
+    'witnessed', 'corroborated', 'reported', 'suspected',
+    'conflicting', 'withdrawn', 'challenged', 'distrusted',
+}
+LOCAL_LEAD_CORRECTIONS = {'withdrawn', 'challenged', 'distrusted'}
+LOCAL_LEAD_STATES = {
+    'waiting': 4, 'searching': 3, 'window': 3, 'missed': 3,
+    'met': 3, 'abandoned': 3, 'expired': 3, 'quiet': 2,
+}
+LOCAL_LEAD_PIN = {'LL001': ('VERIFY_CLAIMS', 'witnessed', 'same', 'patrol', 0, 'waiting'), 'LL002': ('PROTECT_PC', 'corroborated', 'same', 'patrol', 1, 'searching'), 'LL003': ('OPPOSE_PC', 'reported', 'same', 'patrol', 10, 'searching'), 'LL004': ('DEMAND_ASSURANCE', 'suspected', 'same', 'patrol', 19, 'searching'), 'LL005': ('INVESTIGATE', 'conflicting', 'same', 'patrol', 20, 'window'), 'LL006': ('PROTECT_FAMILY', 'witnessed', 'same', 'patrol', 35, 'window'), 'LL007': ('VERIFY_CLAIMS', 'corroborated', 'same', 'patrol', 49, 'window'), 'LL008': ('PROTECT_PC', 'reported', 'same', 'patrol', 50, 'missed'), 'LL009': ('OPPOSE_PC', 'suspected', 'same', 'patrol', 51, 'missed'), 'LL010': ('DEMAND_ASSURANCE', 'witnessed', 'same', 'patrol', 20, 'missed'), 'LL011': ('INVESTIGATE', 'corroborated', 'same', 'patrol', 21, 'met'), 'LL012': ('PROTECT_FAMILY', 'reported', 'same', 'patrol', 30, 'met'), 'LL013': ('VERIFY_CLAIMS', 'suspected', 'same', 'patrol', 49, 'met'), 'LL014': ('PROTECT_PC', 'withdrawn', 'same', 'patrol', 10, 'abandoned'), 'LL015': ('OPPOSE_PC', 'challenged', 'same', 'patrol', 25, 'abandoned'), 'LL016': ('DEMAND_ASSURANCE', 'distrusted', 'same', 'patrol', 5, 'abandoned'), 'LL017': ('INVESTIGATE', 'conflicting', 'unknown', 'patrol', 10, 'waiting'), 'LL018': ('PROTECT_FAMILY', 'witnessed', 'unknown', 'patrol', 10, 'waiting'), 'LL019': ('VERIFY_CLAIMS', 'corroborated', 'elsewhere', 'training', 30, 'waiting'), 'LL020': ('PROTECT_PC', 'reported', 'unknown', 'training', 1440, 'expired'), 'LL021': ('OPPOSE_PC', 'suspected', 'elsewhere', 'patrol', 1440, 'expired'), 'LL022': ('DEMAND_ASSURANCE', 'conflicting', 'same', 'training', 1440, 'expired'), 'LL023': ('NO_AGENDA', 'witnessed', 'same', 'patrol', 30, 'quiet'), 'LL024': ('PURSUE_OBJECTIVE', 'corroborated', 'same', 'patrol', 30, 'quiet')}
+
+
+def local_leads_errors(fixture):
+    """D-015 local lead checks; returns [(check, key, message)]."""
+    name = "local.leads"
+    errors = _envelope(fixture, "local.leads.v1",
+                       "tools/pursuits.py", name)
+    rows = fixture.get("rows") if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 24:
+        errors.append((name, "rows",
+                       f"local leads must hold 24 rows, got {len(rows)}"))
+    counts = {}
+    seen = set()
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            errors.append((name, "row", "lead row must be an object"))
+            continue
+        row_id = row.get("id")
+        key = str(row_id)
+        if set(row) != {"id", "goal", "basis", "site", "duty",
+                        "minutes", "expected"}:
+            errors.append((name, key, "row fields must be exactly "
+                           "id/goal/basis/site/duty/minutes/expected"))
+        if row_id != f"LL{index + 1:03d}":
+            errors.append((name, key,
+                           f"id must be LL{index + 1:03d} in order"))
+        goal, basis, site = row.get("goal"), row.get("basis"), row.get("site")
+        duty, minutes, expected = (row.get("duty"), row.get("minutes"),
+                                   row.get("expected"))
+        if goal not in LOCAL_LEAD_GOALS:
+            errors.append((name, key, f"goal {goal!r} is not a saved token"))
+        if basis not in LOCAL_LEAD_BASIS:
+            errors.append((name, key, f"basis {basis!r} is not an "
+                           "impression band"))
+        if site not in ("same", "elsewhere", "unknown"):
+            errors.append((name, key, "site must be same/elsewhere/unknown"))
+        if duty not in ("patrol", "training"):
+            errors.append((name, key, "duty must be patrol or training"))
+        if type(minutes) is not int or minutes < 0:
+            errors.append((name, key, "minutes must be a nonnegative int"))
+            minutes = -1
+        if expected not in LOCAL_LEAD_STATES:
+            errors.append((name, key, f"expected {expected!r} is not a "
+                           "resolver state or quiet"))
+        else:
+            counts[expected] = counts.get(expected, 0) + 1
+        tup = (goal, basis, site, duty, minutes, expected)
+        if tup in seen:
+            errors.append((name, key, "duplicate scenario tuple"))
+        seen.add(tup)
+        if LOCAL_LEAD_PIN.get(row_id) != tup:
+            errors.append((name, key, "row differs from the approved pin"))
+        # Resolver semantics: no motive or no actionable basis stays
+        # quiet; corrections abandon a live lead; only a local patrol
+        # can search, open a window or meet; unknown geography and
+        # incompatible duty never move anyone.
+        if goal in LOCAL_LEAD_NO_MOTIVE and expected != "quiet":
+            errors.append((name, key, "no saved motive must stay quiet"))
+        if expected == "quiet" and goal not in LOCAL_LEAD_NO_MOTIVE:
+            errors.append((name, key, "quiet requires a no-motive goal"))
+        if basis in LOCAL_LEAD_CORRECTIONS and expected != "abandoned":
+            errors.append((name, key, "a delivered correction abandons "
+                           "the lead"))
+        if expected == "abandoned" and basis not in LOCAL_LEAD_CORRECTIONS:
+            errors.append((name, key, "abandoned requires a correction basis"))
+        if expected in ("searching", "window", "met", "missed") and (
+                site != "same" or duty != "patrol"):
+            errors.append((name, key, "search/window/meeting requires "
+                           "the shared site on patrol"))
+        if expected == "searching" and not 1 <= minutes < 20:
+            errors.append((name, key, "searching accrues inside the "
+                           "20-minute budget"))
+        if expected in ("window", "met") and not 20 <= minutes < 50:
+            errors.append((name, key, "window/meeting sits inside the "
+                           "30-minute opening after the budget"))
+        if expected == "missed" and minutes < 20:
+            errors.append((name, key, "missed cannot precede the opening"))
+        if expected == "expired" and minutes < 1440:
+            errors.append((name, key, "expired requires the one-day horizon"))
+        if expected == "waiting" and site == "same" and duty == "patrol" \
+                and minutes != 0:
+            errors.append((name, key, "a local patrol lead at the shared "
+                           "site does not wait past creation"))
+    for state, want in LOCAL_LEAD_STATES.items():
+        if counts.get(state, 0) != want:
+            errors.append((name, state,
+                           f"need {want} {state} rows, "
+                           f"got {counts.get(state, 0)}"))
+    for row_id in sorted(set(LOCAL_LEAD_PIN) - {r.get("id") for r in rows
+                                                if isinstance(r, dict)}):
+        errors.append((name, row_id, "omitted approved lead row"))
+    return errors
+
+
+INTERVENTION_TEMPLATES = {
+    # id: (base minutes, action, context tags) from the live catalogue
+    'PE001': (4, 'repair', {'deadline', 'fault', 'danger'}),
+    'PE002': (3, 'repair', {'deadline', 'fault', 'crowd'}),
+    'PE003': (2, 'protect', {'danger', 'crowd'}),
+    'PE004': (1, 'protect', {'danger'}),
+}
+INTERVENTION_PIN = {'IT001': ('PE001', 0, 0, 0, 4, 4), 'IT002': ('PE001', 8, 3, 0, 3, 3), 'IT003': ('PE001', 8, 0, 0, 3, None), 'IT004': ('PE002', 3, 0, 0, 3, 3), 'IT005': ('PE002', 15, 6, 7, 3, 3), 'IT006': ('PE002', 0, 0, 0, 2, None), 'IT007': ('PE003', 0, 3, 3, 2, 2), 'IT008': ('PE003', 0, 8, 7, 2, 2), 'IT009': ('PE003', 0, 0, 0, 1, None), 'IT010': ('PE004', 0, 0, 3, 1, 1), 'IT011': ('PE004', 0, 8, 7, 1, 1), 'IT012': ('PE004', 0, 0, 0, 0, None)}
+
+
+def _intervention_expected(template, engineering, social, interventions,
+                           remaining):
+    base, action, context = INTERVENTION_TEMPLATES[template]
+    traits = set()
+    if engineering >= 15:
+        traits.add('TR0063')
+    elif engineering >= 8:
+        traits.add('TR0018')
+    elif engineering >= 3:
+        traits.add('TR0017')
+    if engineering >= 6 and social >= 6:
+        traits.add('TR0065')
+    elif engineering >= 3 and social >= 3:
+        traits.add('TR0020')
+    if social >= 8:
+        traits.add('TR0064')
+    elif social >= 3:
+        traits.add('TR0019')
+    if interventions >= 7:
+        traits.add('TR0068')
+    elif interventions >= 3:
+        traits.add('TR0030')
+    # (percent, requires, action, when) minute rules from the bank.
+    rules = [
+        (10, {'TR0017'}, 'repair', {'fault'}),
+        (20, {'TR0018'}, 'repair', {'fault'}),
+        (5, {'TR0018', 'TR0020'}, 'repair', {'deadline', 'fault'}),
+        (5, {'TR0017', 'TR0020'}, 'repair', {'deadline', 'fault'}),
+        (20, {'TR0063'}, 'repair', {'fault'}),
+        (10, {'TR0063', 'TR0065'}, 'repair', {'deadline', 'fault'}),
+        (15, {'TR0030'}, 'protect', {'danger'}),
+        (10, {'TR0019', 'TR0030'}, 'protect', {'danger', 'crowd'}),
+        (18, {'TR0068'}, 'protect', {'danger'}),
+        (10, {'TR0068', 'TR0064'}, 'protect', {'crowd', 'danger'}),
+    ]
+    single = pair = 0
+    for percent, requires, rule_action, when in rules:
+        if rule_action != action or not when <= context:
+            continue
+        if not requires <= traits:
+            continue
+        if len(requires) == 1:
+            single = max(single, percent)
+        else:
+            pair = max(pair, percent)
+    rate = min(25, single + pair)
+    cost = base - min(base - 1, base * rate // 100)
+    return cost if cost <= remaining else None
+
+
+def intervention_time_errors(fixture):
+    """D-015 public cost checks; returns [(check, key, message)]."""
+    name = "intervention.time"
+    errors = _envelope(fixture, "intervention.time.v1",
+                       "tools/public_events.py", name)
+    rows = fixture.get("rows") if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 12:
+        errors.append((name, "rows",
+                       f"intervention time must hold 12 rows, "
+                       f"got {len(rows)}"))
+    templates = {}
+    seen = set()
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            errors.append((name, "row", "cost row must be an object"))
+            continue
+        row_id = row.get("id")
+        key = str(row_id)
+        if set(row) != {"id", "template", "engineering", "social",
+                        "interventions", "remaining", "expectedMinutes"}:
+            errors.append((name, key, "row fields must be exactly "
+                           "id/template/engineering/social/interventions/"
+                           "remaining/expectedMinutes"))
+        if row_id != f"IT{index + 1:03d}":
+            errors.append((name, key,
+                           f"id must be IT{index + 1:03d} in order"))
+        template = row.get("template")
+        counts = [row.get(k) for k in ("engineering", "social",
+                                       "interventions", "remaining")]
+        expected = row.get("expectedMinutes")
+        if template not in INTERVENTION_TEMPLATES:
+            errors.append((name, key,
+                           f"template {template!r} is not a live site"))
+            continue
+        templates[template] = templates.get(template, 0) + 1
+        if not all(type(v) is int and v >= 0 for v in counts):
+            errors.append((name, key, "counts and remaining must be "
+                           "nonnegative ints"))
+            continue
+        if expected is not None and (type(expected) is not int
+                                     or expected < 1):
+            errors.append((name, key, "expectedMinutes must be a "
+                           "positive int or null"))
+        tup = (template, *counts, expected)
+        if tup in seen:
+            errors.append((name, key, "duplicate cost tuple"))
+        seen.add(tup)
+        if INTERVENTION_PIN.get(row_id) != tup:
+            errors.append((name, key, "row differs from the approved pin"))
+        want = _intervention_expected(template, *counts)
+        if expected != want:
+            errors.append((name, key,
+                           f"expectedMinutes must recompute to {want!r} "
+                           "(strongest single + pair, 25 percent cap, "
+                           "rounded down, floor 1, null past remaining)"))
+    for template in INTERVENTION_TEMPLATES:
+        if templates.get(template, 0) != 3:
+            errors.append((name, template,
+                           f"need 3 {template} cases, "
+                           f"got {templates.get(template, 0)}"))
+    for row_id in sorted(set(INTERVENTION_PIN) - {r.get("id") for r in rows
+                                                  if isinstance(r, dict)}):
+        errors.append((name, row_id, "omitted approved cost row"))
+    return errors
+
 
 
 # --- trait depth (A-035) --------------------------------------------

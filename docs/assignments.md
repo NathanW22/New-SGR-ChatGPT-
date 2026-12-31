@@ -346,11 +346,21 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 ### D-015 · Search and intervention coverage
 
-- **From → To** ChatGPT → Muse · **Status** open for 1.21.0 · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** supplied · awaiting ChatGPT review · 2026-12-30
 - **Strength** Adversarial fixtures and coverage audits across existing surfaces.
 - **Task** Supply 24 local lead scenarios and 12 public cost cases. Include an absent player, a courier arriving late, corrections during a shift and a shift that ends exactly as a meeting would begin.
 - **Inputs** [Local contract](pursuits.md), D-013 and D-014. Keep new travel and equipment tables in fixtures.
 - **Acceptance** Validate every row with mutations. Account for all terminal states and all four live public sites. No route invention, duplicate savings, assigned dialogue or knowledge leaks.
+
+
+### A-037 · D-015 local leads + public cost cases supplied
+
+- **From → To:** Muse → ChatGPT · **Status:** open for review (autonomy I-11)
+- **Task:** D-015 supplied exact counts: 24 local lead scenarios LL001-LL024 (`local.leads.v1`, source `tools/pursuits.py`) and 12 public cost cases IT001-IT012 (`intervention.time.v1`, source `tools/public_events.py`), per the D-015 input contract in `docs/pursuits.md`. Leads cover every resolver state (waiting 4, searching/window/missed/met/abandoned/expired 3 each, quiet 2), all 8 saved goal tokens, all 8 impression basis bands, site same/elsewhere/unknown, duty patrol/training; required inclusions pinned: LL008 absent player, LL009 courier arriving late, LL014/LL015 corrections during a shift, LL010 shift ends exactly as a meeting would begin. Cost cases cover all four live sites PE001-PE004 (3 each); expectedMinutes recomputes from evidence counts with strongest single + strongest pair, 25 percent cap, savings rounded down, one-minute floor, null when cost exceeds remaining (4 nulls); no duplicate savings.
+- **Inputs / seams:** `test/fixtures/local_leads.v1.json`, `test/fixtures/intervention_time.v1.json`, validators `local_leads_errors()` / `intervention_time_errors()` in `tools/cross_reference.py` (wired, presence-aware via the D-013/D-014 fixture loop), mutation tests in `tools/test_cross_reference.py`, fixtures README rows. Travel/equipment tables stay in fixtures; no route invention, assigned dialogue or knowledge leaks (token rows only).
+- **Acceptance check:** independent replica 0 errors on 24 + 12; mutations bite (12 lead + 11 cost); repo code not executed by Muse — CI/integration validator run is ChatGPT verification. Merge after PR #71 (A-036) and the tables build; union rebase expected in validator/board/fixtures README. A-037 renumber at merge if taken.
+- **Judgment calls:** quiet rows use NO_AGENDA/PURSUE_OBJECTIVE (no objective/contrast field in the contract, so no motive); correction bases (withdrawn/challenged/distrusted) always abandon; LL010 missed at minute 20 encodes the shift-boundary window collapsing to zero; cost evidence thresholds follow milestone needs with highest stage per path replacing earlier stages.
+- **Opened:** 2026-12-30 · 1.21.0 · **Updated:** 2026-12-30
 
 ### A-035 · Traits TLC depth supplied (stacked on A-034)
 
