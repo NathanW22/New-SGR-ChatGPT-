@@ -861,6 +861,151 @@ def reunion_knowledge_errors(fixture):
     return errors
 
 
+# reunion.evidence.v1 (D-017, 1.22.0): what a return can reveal.
+# 3 journeys x 2 presence x 2 knowledge x 2 prior_use = 24 cases,
+# RE001-RE024, prior_use varying fastest. A new, confirmed return
+# from a completed trip (on_time or delayed) permits one private
+# hint; only independent disclosure makes any detail public, a
+# cancelled trip provides no arrival cue, possible presence is an
+# unknown identity and reveals nothing, and a repeated use is a
+# second disclosure and never hints again. No prose, names or
+# route IDs in the fixture. ChatGPT owns receipt matching, cue
+# selection and host parity; no runtime code reads the fixture.
+REUNION_JOURNEYS = ('on_time', 'delayed', 'cancelled')
+REUNION_PRESENCE = ('possible', 'confirmed')
+REUNION_KNOWLEDGE_STATES = ('private', 'disclosed')
+REUNION_PRIOR_USE = ('new', 'repeated')
+REUNION_EVIDENCE_ROW_KEYS = {'id', 'journey', 'presence',
+                             'knowledge', 'prior_use', 'allow_hint'}
+
+
+def reunion_evidence_fixture(revision):
+    """Canonical D-017 fixture for a source revision. Pure: no I/O."""
+    rows = []
+    number = 0
+    for journey in REUNION_JOURNEYS:
+        for presence in REUNION_PRESENCE:
+            for knowledge in REUNION_KNOWLEDGE_STATES:
+                for prior_use in REUNION_PRIOR_USE:
+                    number += 1
+                    rows.append({
+                        'id': f'RE{number:03d}',
+                        'journey': journey,
+                        'presence': presence,
+                        'knowledge': knowledge,
+                        'prior_use': prior_use,
+                        'allow_hint': (journey != 'cancelled'
+                                       and presence == 'confirmed'
+                                       and prior_use == 'new'),
+                    })
+    return {'schema': 'reunion.evidence.v1',
+            'source': 'tools/spotlight.py',
+            'revision': revision,
+            'rows': rows}
+
+
+def reunion_evidence_errors(fixture):
+    """D-017 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'reunion.evidence'
+    errors = _fixture_envelope_errors(
+        fixture, 'reunion.evidence.v1', 'tools/spotlight.py', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 24:
+        errors.append((name, 'rows',
+                       f'reunion evidence must hold 24 rows, '
+                       f'got {len(rows)}'))
+    canonical = {row['id']: row for row in
+                 reunion_evidence_fixture('')['rows']}
+    seen_ids, seen_combos = set(), set()
+    for position, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'reunion row must be an object'))
+            continue
+        row_id = row.get('id')
+        if not all(isinstance(row.get(k), str)
+                   for k in REUNION_EVIDENCE_ROW_KEYS - {'allow_hint'}):
+            errors.append((name, str(position),
+                           'reunion scalar fields must be strings'))
+            continue
+        if set(row) != REUNION_EVIDENCE_ROW_KEYS:
+            errors.append((name, str(row_id),
+                           'reunion row keys must be exactly id, '
+                           'journey, presence, knowledge, prior_use, '
+                           'allow_hint; no prose, names or route IDs'))
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'RE\d{3}', row_id)
+                and row_id in canonical):
+            errors.append((name, str(row_id),
+                           'id must be RE001 through RE024'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id), 'duplicate reunion id'))
+        seen_ids.add(row_id)
+        if row_id != f'RE{position:03d}':
+            errors.append((name, str(row_id),
+                           'rows must stay in RE001-RE024 order '
+                           '(prior_use varying fastest)'))
+        journey = row.get('journey')
+        presence = row.get('presence')
+        knowledge = row.get('knowledge')
+        prior_use = row.get('prior_use')
+        allow_hint = row.get('allow_hint')
+        if journey not in REUNION_JOURNEYS:
+            errors.append((name, str(row_id),
+                           f'unknown journey {journey!r}'))
+        if presence not in REUNION_PRESENCE:
+            errors.append((name, str(row_id),
+                           f'unknown presence {presence!r}'))
+        if knowledge not in REUNION_KNOWLEDGE_STATES:
+            errors.append((name, str(row_id),
+                           f'unknown knowledge {knowledge!r}'))
+        if prior_use not in REUNION_PRIOR_USE:
+            errors.append((name, str(row_id),
+                           f'unknown prior_use {prior_use!r}'))
+        if not isinstance(allow_hint, bool):
+            errors.append((name, str(row_id),
+                           'allow_hint must be a Boolean'))
+        combo = (journey, presence, knowledge, prior_use)
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate combination {combo}'))
+        seen_combos.add(combo)
+        # The hint rule: one private hint exactly for a new,
+        # confirmed return from a completed trip. Cancelled trips
+        # give no arrival cue (hidden trip), possible presence is
+        # an unknown identity, repeated use is a second disclosure.
+        # Knowledge state never gates the private hint; only
+        # independent disclosure makes a detail public.
+        expected_hint = (journey != 'cancelled'
+                         and presence == 'confirmed'
+                         and prior_use == 'new')
+        if isinstance(allow_hint, bool) \
+                and allow_hint != expected_hint:
+            errors.append((name, str(row_id),
+                           f'allow_hint must be {expected_hint} for '
+                           f'{journey}/{presence}/{knowledge}/'
+                           f'{prior_use}; a hint needs a new, '
+                           f'confirmed return from a completed trip'))
+        pinned = canonical.get(row_id)
+        if pinned is not None and row != pinned:
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(journey/presence/knowledge/prior_use/'
+                           'allow_hint)'))
+    expected = {(j, p, k, u) for j in REUNION_JOURNEYS
+                for p in REUNION_PRESENCE
+                for k in REUNION_KNOWLEDGE_STATES
+                for u in REUNION_PRIOR_USE}
+    for combo in sorted(expected - seen_combos):
+        errors.append((name, '|'.join(combo),
+                       f'missing cell {combo}'))
+    for row_id in sorted(set(canonical) - seen_ids):
+        errors.append((name, row_id,
+                       f'omitted approved reunion case {row_id}'))
+    return errors
+
+
 # public_event.*.v1 (D-012, 1.21.0): provisional incident coverage
 # against the four shipped templates in assets/public_events.json and
 # issue 43. PE001-PE004 stay live and unchanged; PE005-PE032 are
@@ -6999,6 +7144,42 @@ def check(root):
                       'source tools/intel.py no longer declares '
                       'proof()/custody; re-review D-010 owners')
 
+    # --- reunion evidence fixture (D-017) -----------------------------
+    # test/fixtures/reunion_evidence.v1.json is the synthetic
+    # reunion.evidence.v1 matrix (docs/width-targets.md): 3 journeys
+    # x 2 presence x 2 knowledge x 2 prior_use, 24 cases. One
+    # private hint exactly for a new, confirmed return from a
+    # completed trip; cancelled gives no arrival cue, possible
+    # presence reveals nothing, repeated use never hints again.
+    # Receipt matching, cue selection and host parity are
+    # ChatGPT's. Presence-aware.
+    reunion_ev_src = _read(root, 'test/fixtures/reunion_evidence.v1.json')
+    if not reunion_ev_src:
+        rep.skipped.append('reunion evidence fixture (absent)')
+    else:
+        reunion_ev, reunion_ev_dupes = _json_no_dupes(reunion_ev_src)
+        if reunion_ev_dupes:
+            rep.error('reunion.evidence', 'reunion_evidence',
+                      f'fixture has duplicate keys {reunion_ev_dupes}')
+        for check_name, key, message in reunion_evidence_errors(
+                reunion_ev):
+            rep.error(check_name, key, message)
+        revision = reunion_ev.get('revision') \
+            if isinstance(reunion_ev, dict) else None
+        canonical = json.dumps(reunion_evidence_fixture(revision),
+                               indent=2) + '\n'
+        regenerated = json.dumps(reunion_evidence_fixture(revision),
+                                 indent=2) + '\n'
+        if canonical != regenerated or canonical != reunion_ev_src:
+            rep.error('reunion.evidence', 'reunion_evidence.v1.json',
+                      'fixture bytes differ from exact regeneration '
+                      'of reunion.evidence.v1 for its revision')
+        spotlight_src = _read(root, 'tools/spotlight.py')
+        if 'reunionLead' not in spotlight_src:
+            rep.error('reunion.evidence', 'spotlight.py',
+                      'source tools/spotlight.py no longer declares '
+                      'reunionLead; re-review D-017 owners')
+
     # --- impression sources fixture (D-011) --------------------------
     # test/fixtures/impression_sources.json is the synthetic
     # impression.sources.v1 matrix (docs/width-targets.md): 4
@@ -7700,6 +7881,23 @@ def check(root):
         except (ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
             rep.error('career.fixture', stem, f'Invalid structure {exc}')
 
+    # --- class TLC, unique group (A-043) -----------------------------
+    # Presence-aware: ships with its fixture; class state/rank/job
+    # wiring is ChatGPT LENGTH (docs/class-unique-tlc.md).
+    unique_src = _read(root, 'test/fixtures/class_unique_tlc.v1.json')
+    if unique_src:
+        try:
+            unique_fixture, unique_dupes = _json_no_dupes(unique_src)
+            if unique_dupes:
+                rep.error('class.unique.tlc', 'class_unique_tlc',
+                          f'fixture has duplicate keys {unique_dupes}')
+            for check_name, key, message in \
+                    (class_unique_tlc_errors(unique_fixture) + class_gear_errors(unique_fixture,root)):
+                rep.error(check_name, key, message)
+        except (ValueError, TypeError, AttributeError, KeyError,
+                IndexError) as exc:
+            rep.error('class.unique.tlc', 'shape', f'Invalid structure {exc}')
+
     # --- trigger automation fixture (A-036) ---------------------------
     # 10 pure/idempotent/flag-never-block automations + 20 goldens.
     # Presence-aware; engine hook wiring is ChatGPT LENGTH.
@@ -7720,6 +7918,31 @@ def check(root):
                       're-review the A-036 suite')
 
 
+
+    # --- creation defaults fixture (A-039) ---------------------------
+    # 11 paths (hidden modifiers), 15 classes, 258 perks (165 signature).
+    # Presence-aware; creation UI wiring is ChatGPT LENGTH.
+    creation_src = _read(root, 'test/fixtures/creation_defaults.v1.json')
+    if creation_src:
+        creation_fixture, creation_dupes = _json_no_dupes(creation_src)
+        if creation_dupes:
+            rep.error('creation.defaults', 'creation_defaults',
+                      f'fixture has duplicate keys {creation_dupes}')
+        for check_name, key, message in \
+                creation_defaults_errors(creation_fixture):
+            rep.error(check_name, key, message)
+
+    if creation_src:
+        try:
+            links,duplicates = _json_no_dupes(_read(root,'skills/class_roles_122.json'))
+            if duplicates:
+                rep.error('creation.roles','fixture','duplicate keys')
+            catalog = _catalog_classes(_read(root,'lib/core/npc_catalog.dart'))
+            for section,key,message in role_link_errors(links,creation_fixture,catalog):
+                rep.error(section,key,message)
+        except (ValueError,KeyError,TypeError,AttributeError):
+            rep.error('creation.roles','shape','missing or malformed role links')
+
     # --- table manifest (A-038) --------------------------------------
     manifest_src = _read(root, 'test/fixtures/table_manifest.v1.json')
     if manifest_src:
@@ -7734,6 +7957,35 @@ def check(root):
                 rep.error(check_name, key, message)
         except (ValueError, TypeError, AttributeError, KeyError) as exc:
             rep.error('table.manifest', 'shape', str(exc))
+
+    # --- class TLC stealth + support (A-042) -------------------------
+    # Presence-aware; class-system wiring is ChatGPT LENGTH.
+    class_tlc_src = _read(
+        root, 'test/fixtures/class_tlc_stealth_support.v1.json')
+    if class_tlc_src:
+        try:
+            class_tlc_fixture, class_tlc_dupes = _json_no_dupes(
+                class_tlc_src)
+            if class_tlc_dupes:
+                rep.error('class.tlc.stealth_support', 'fixture',
+                          f'fixture has duplicate keys {class_tlc_dupes}')
+            for check_name, key, message in \
+                    (class_tlc_stealth_support_errors(class_tlc_fixture) + class_gear_errors(class_tlc_fixture,root)):
+                rep.error(check_name, key, message)
+        except (ValueError, TypeError, AttributeError, KeyError) as exc:
+            rep.error('class.tlc.stealth_support', 'shape', str(exc))
+
+    # --- frontline class TLC fixture (A-044) -------------------------
+    # Presence-aware; class verb/rank wiring is ChatGPT LENGTH.
+    front_src = _read(root, 'test/fixtures/classes_frontline.v1.json')
+    if front_src:
+        front_fixture, front_dupes = _json_no_dupes(front_src)
+        if front_dupes:
+            rep.error('classes.frontline', 'classes_frontline',
+                      f'fixture has duplicate keys {front_dupes}')
+        for check_name, key, message in \
+                (classes_frontline_errors(front_fixture) + class_gear_errors(front_fixture,root)):
+            rep.error(check_name, key, message)
 
     return rep
 
@@ -9032,6 +9284,357 @@ def careers_social_errors(fixture):
         errors.append((name, 'jobs', f'48 jobs total, got {len(job_ids)}'))
     return errors
 
+
+
+
+# --- class TLC, unique group (A-043) ----------------------------------
+# test/fixtures/class_unique_tlc.v1.json (class.unique.tlc.v1): Just a
+# Girl (CLS-12, name-unlock wartime life, never a romance label), Grey
+# Jedi (CLS-13) and Dark Jedi (CLS-15, frontline in the creation
+# roster, unique TLC group) at bounty-hunter template depth. Class
+# state, rank promotion, job draw and pay are ChatGPT LENGTH; this
+# section pins the WIDTH content: exact roster identity against
+# A-039, consent/agency, provenance-only corruption (never automatic,
+# dark alignment included), canonical-ID cross-links, pay bands and
+# hidden-modifier hygiene.
+CLASS_UNIQUE_CLASSES = {
+    'CLS-12': ('Just a Girl', 'Special (name unlock)', 'unique',
+               'nathan_verbatim'),
+    'CLS-13': ('Grey Jedi', 'Walk between light and dark', 'unique',
+               'nathan_verbatim'),
+    'CLS-15': ('Dark Jedi', 'Power without masters.', 'frontline',
+               'proposed_pending_nathan_confirmation'),
+}
+CLASS_UNIQUE_PATHS = tuple(f'PTH-{i:02d}' for i in range(1, 12))
+CLASS_UNIQUE_TIERS = ('E', 'D', 'C', 'B', 'A', 'S')
+CLASS_UNIQUE_STANDING = (0, 15, 30, 50, 70, 90)
+CLASS_UNIQUE_HIDDEN_LOCS = ('LOC027', 'LOC028', 'LOC032', 'LOC033')
+CLASS_UNIQUE_NOT_LEARNABLE = ('FRC-0071', 'FRC-0072', 'FRC-0073')
+CLASS_UNIQUE_BANNED = ('magic', 'magick', 'sorcerer', 'kotor', 'swtor',
+                       'fallen order', 'jedi academy', 'battlefront',
+                       'knights of the old republic')
+CLASS_UNIQUE_FRC_ALIGN = {
+    'FRC-0004': 'Dark', 'FRC-0007': 'Universal', 'FRC-0009': 'Universal',
+    'FRC-0011': 'Universal', 'FRC-0012': 'Light', 'FRC-0013': 'Universal',
+    'FRC-0014': 'Universal', 'FRC-0021': 'Light', 'FRC-0023': 'Dark',
+    'FRC-0024': 'Dark', 'FRC-0025': 'Dark', 'FRC-0034': 'Dark',
+    'FRC-0037': 'Light', 'FRC-0038': 'Dark', 'FRC-0040': 'Dark',
+    'FRC-0041': 'Dark', 'FRC-0048': 'Dark', 'FRC-0051': 'Dark',
+    'FRC-0058': 'Dark', 'FRC-0064': 'Universal', 'FRC-0088': 'Universal',
+    'FRC-0092': 'Universal',
+}
+
+
+def class_gear_errors(fixture, root=None):
+    """Check example IDs against the frozen sheets. These rows confer no custody."""
+    root = root or Path(__file__).resolve().parents[1]
+    sheets = json.loads((root/'test/fixtures/sheet_export.json').read_bytes())['sheets']
+    items = {r[0]:(r[1],r[cols.index('Tier')]) for sheet,_,cols,rows in sheets
+             if sheet in ('SGR_Weapons','SGR_Armor','SGR_Accessories',
+                          'SGR_Consumables','SGR_Materials','SGR_Mods') for r in rows}
+    excluded = {g['id'] for g in json.loads((root/'assets/gear_registry.json').read_bytes())['gear'].values()
+                if g['named']}
+    errors = []
+    for c in fixture.get('classes',[]):
+        for row in c.get('gear_progression',[]):
+            refs = [dict(item_id=k) for k in row.get('canonical_item_ids',[])]
+            for ref in refs+row.get('item_refs',[]):
+                key = ref.get('item_id')
+                label,tier = items.get(key,(None,None))
+                if (not label or key in excluded or tier!=row.get('tier')
+                        or ref.get('name',label)!=label or ref.get('tier',tier)!=tier):
+                    errors.append(('class.gear',str(key),'use verified unnamed examples at the matching tier'))
+    return errors
+
+
+def class_unique_tlc_errors(fixture):
+    """A-043 checks; returns [(check, key, message)]. Pure: no I/O."""
+    check = 'class.unique.tlc'
+    if not isinstance(fixture, dict) \
+            or fixture.get('schema') != 'class.unique.tlc.v1':
+        return [(check, 'class_unique_tlc',
+                 'schema must be class.unique.tlc.v1')]
+    errors = []
+    text = json.dumps(fixture).lower()
+    for banned in CLASS_UNIQUE_BANNED:
+        if banned in text:
+            errors.append((check, banned,
+                           f'source title or canon wording {banned!r} '
+                           'in class TLC data'))
+    inv = fixture.get('invariants') or {}
+    for key in ('width_only', 'engine_calculates',
+                'hidden_modifiers_hidden', 'no_pc_speech',
+                'no_source_titles_in_data', 'corruption_provenance_only'):
+        if inv.get(key) is not True:
+            errors.append((check, key, f'invariant {key} must be true'))
+    if inv.get('automatic_corruption') is not False:
+        errors.append((check, 'automatic_corruption',
+                       'corruption is never automatic'))
+    bands = fixture.get('pay_bands') or []
+    if [b.get('tier') for b in bands] != list(CLASS_UNIQUE_TIERS):
+        errors.append((check, 'pay_bands', 'bands must cover E-S in order'))
+    band_by_tier, prev_high = {}, 0
+    for band in bands:
+        band_by_tier[band.get('tier')] = band
+        if not (0 < band.get('low', 0) < band.get('high', 0)) \
+                or band.get('low', 0) < prev_high:
+            errors.append((check, str(band.get('tier')),
+                           'pay bands must be monotonic ranges'))
+        prev_high = band.get('high', 0)
+    classes = fixture.get('classes') or []
+    if [c.get('class_id') for c in classes] != list(CLASS_UNIQUE_CLASSES):
+        errors.append((check, 'classes',
+                       'classes must be CLS-12, CLS-13, CLS-15 in order'))
+    leak = re.compile(r'\b(STR|CHA|INT|AGI|FRC|EMP|SEN|LUK|ENG|WILL)'
+                      r'\s*[+-]\d')
+    job_ids = set()
+    totals = {'ranks': 0, 'specializations': 0, 'seed_jobs': 0,
+              'narrator_cards': 0, 'ambition_steps': 0, 'path_combos': 0,
+              'trait_affinities': 0, 'rival_hooks': 0, 'danger_states': 0,
+              'gear_tier_rows': 0, 'frc_synergy_rows': 0}
+    for cls in classes:
+        cid = cls.get('class_id')
+        want = CLASS_UNIQUE_CLASSES.get(cid)
+        if want and (cls.get('name'), cls.get('description'),
+                     cls.get('roster_group'),
+                     cls.get('description_status')) != want:
+            errors.append((check, str(cid),
+                           'name, description, roster group and '
+                           'description status must match A-039'))
+        if cls.get('tlc_group') != 'unique':
+            errors.append((check, str(cid), 'tlc_group must be unique'))
+        identity = cls.get('identity') or {}
+        for field in ('fantasy', 'core_question'):
+            if not identity.get(field) or leak.search(identity[field]):
+                errors.append((check, str(cid),
+                               f'identity {field} missing or leaks a '
+                               'hidden modifier'))
+        if len(identity.get('verbs') or []) != 4 \
+                or len(identity.get('not_this') or []) < 3:
+            errors.append((check, str(cid),
+                           'identity needs 4 verbs and not_this bounds'))
+        consent = cls.get('consent_agency') or {}
+        for key in ('adults_only', 'fade_to_black', 'refusal_final',
+                    'pc_never_forced', 'fees_never_buy_consent',
+                    'presentation_player_chosen'):
+            if consent.get(key) is not True:
+                errors.append((check, str(cid),
+                               f'consent rule {key} must be true'))
+        if consent.get('romance_label') is not False:
+            errors.append((check, str(cid),
+                           'no class here is a romance label'))
+        if cid == 'CLS-12' and (cls.get('entry') or {}).get(
+                'unlock') != 'name_unlock':
+            errors.append((check, cid,
+                           'Just a Girl stays a name-unlock chassis'))
+        ranks = cls.get('ranks') or []
+        totals['ranks'] += len(ranks)
+        if [r.get('rank') for r in ranks] != list(range(1, 7)) \
+                or tuple(r.get('standing_min') for r in ranks) \
+                != CLASS_UNIQUE_STANDING \
+                or any(not r.get('title') or not r.get('unlocks')
+                       or not r.get('gate') or not r.get('witness')
+                       for r in ranks):
+            errors.append((check, str(cid),
+                           'need 6 ranks, standing 0/15/30/50/70/90, '
+                           'each with unlocks, gate and witness'))
+        specs = cls.get('specializations') or []
+        totals['specializations'] += len(specs)
+        if len(specs) != 4 or len({s.get('id') for s in specs}) != 4 \
+                or any(not s.get('focus') or not s.get('tradeoff')
+                       or s.get('unlock_rank') not in (2, 3)
+                       for s in specs):
+            errors.append((check, str(cid),
+                           'need 4 specializations with focus, '
+                           'tradeoff and unlock rank 2-3'))
+        loop = cls.get('core_loop') or {}
+        if len(loop.get('steps') or []) != 6 or not loop.get('fail_forward'):
+            errors.append((check, str(cid),
+                           'core loop needs 6 steps and fail-forward'))
+        frc = cls.get('frc_synergies') or []
+        totals['frc_synergy_rows'] += len(frc)
+        aligns = [s.get('alignment') for s in frc]
+        for row in frc:
+            aid = row.get('ability_id')
+            if aid in CLASS_UNIQUE_NOT_LEARNABLE \
+                    or CLASS_UNIQUE_FRC_ALIGN.get(aid) != row.get('alignment'):
+                errors.append((check, str(aid),
+                               'FRC synergy must be a learnable roster '
+                               'row with its canonical alignment'))
+            if not row.get('role') or not row.get('balance_cost'):
+                errors.append((check, str(aid),
+                               'FRC synergy needs role and balance cost'))
+        if cid == 'CLS-12':
+            if not frc or any(s.get('learned') for s in frc):
+                errors.append((check, cid,
+                               'Just a Girl FRC rows are mundane '
+                               'counterplay, never learned abilities'))
+        else:
+            if len(frc) != 12 or len({s.get('ability_id')
+                                      for s in frc}) != 12 \
+                    or any(not s.get('learned') for s in frc):
+                errors.append((check, str(cid),
+                               'Force classes need 12 learned FRC '
+                               'synergies'))
+            if cid == 'CLS-13' and (aligns.count('Light') < 3
+                                    or aligns.count('Dark') < 2):
+                errors.append((check, cid,
+                               'Grey Jedi synergies must span light '
+                               'and dark'))
+            if cid == 'CLS-15' and aligns.count('Dark') < 8:
+                errors.append((check, cid,
+                               'Dark Jedi synergies are dark-led'))
+        gear = cls.get('gear_progression') or []
+        totals['gear_tier_rows'] += len(gear)
+        if [g.get('tier') for g in gear] != list(CLASS_UNIQUE_TIERS):
+            errors.append((check, str(cid),
+                           'gear progression must cover E-S in order'))
+        for row in gear:
+            refs = row.get('item_refs') or []
+            if row.get('tier') == 'S':
+                if refs or row.get('sourcing') != 'hand_placed_named_only':
+                    errors.append((check, str(cid),
+                                   'S gear is owner-bound hand-placed '
+                                   'only, never class issue'))
+            elif len(refs) != 3 or any(
+                    ref.get('tier') != row.get('tier')
+                    or not re.fullmatch(r'[A-Z]{3}-\d{4}',
+                                        str(ref.get('item_id')))
+                    for ref in refs):
+                errors.append((check, str(cid),
+                               'E-A gear rows need 3 canonical sheet '
+                               'IDs at the row tier'))
+        economy = cls.get('economy') or {}
+        if economy.get('pay_bands_ref') != 'class_unique_pay_bands' \
+                or len(economy.get('income_sources') or []) < 4 \
+                or len(economy.get('costs') or []) < 3 \
+                or not economy.get('anti_exploit'):
+            errors.append((check, str(cid),
+                           'economy needs pay band ref, income, costs '
+                           'and an anti-exploit rule'))
+        danger = cls.get('danger_failure') or []
+        totals['danger_states'] += len(danger)
+        if len(danger) != 6 or any(
+                not d.get('trigger') or not d.get('failure_state')
+                or not d.get('recovery') for d in danger):
+            errors.append((check, str(cid),
+                           'need 6 danger/failure states with recovery'))
+        reputation = cls.get('reputation') or {}
+        if len(reputation.get('tracks') or []) != 3 \
+                or len(reputation.get('faction_interactions') or []) != 6:
+            errors.append((check, str(cid),
+                           'reputation needs 3 tracks and 6 faction '
+                           'interactions'))
+        rivals = cls.get('rival_hooks') or []
+        totals['rival_hooks'] += len(rivals)
+        if len(rivals) != 6 or any(
+                not r.get('archetype') or not r.get('escalation')
+                or len(r.get('resolution_routes') or []) != 3
+                for r in rivals):
+            errors.append((check, str(cid),
+                           'need 6 rival hooks with escalation and '
+                           '3 resolution routes'))
+        jobs = cls.get('seed_jobs') or []
+        totals['seed_jobs'] += len(jobs)
+        tier_counts = {}
+        for job in jobs:
+            if not job.get('id') or job['id'] in job_ids:
+                errors.append((check, str(cid), 'job IDs must be unique and present'))
+            job_ids.add(job.get('id'))
+            tier_counts[job.get('tier')] = \
+                tier_counts.get(job.get('tier'), 0) + 1
+            band = band_by_tier.get(job.get('tier')) or {}
+            if not (band.get('low', 0) <= job.get('base_credits', -1)
+                    <= band.get('high', 0)) \
+                    or job.get('rank_min') != band.get('rank_min'):
+                errors.append((check, str(job.get('id')),
+                               'job pay and rank gate must match its '
+                               'tier band'))
+            if job.get('location_id') in CLASS_UNIQUE_HIDDEN_LOCS \
+                    or not re.fullmatch(r'LOC\d{3}',
+                                        str(job.get('location_id'))):
+                errors.append((check, str(job.get('id')),
+                               'job location must be a public LOC id'))
+            if job.get('consent_guard') \
+                    != 'refusal_final_pc_never_forced':
+                errors.append((check, str(job.get('id')),
+                               'every job carries the consent guard'))
+            if not job.get('title') or leak.search(job['title']):
+                errors.append((check, str(job.get('id')),
+                               'job title missing or leaks a modifier'))
+        if len(jobs) != 12 or tier_counts != {
+                tier: 2 for tier in CLASS_UNIQUE_TIERS}:
+            errors.append((check, str(cid),
+                           'need 12 seed jobs, 2 per tier E-S'))
+        cards = cls.get('narrator_cards') or []
+        totals['narrator_cards'] += len(cards)
+        if len(cards) != 8 or any(
+                not card.get('trigger') or not card.get('cue')
+                or not {'no_pc_speech','no_hidden_modifiers','no_forced_intimacy'} <= set(card.get('never') or [])
+                or leak.search(card.get('cue') or '')
+                for card in cards):
+            errors.append((check, str(cid),
+                           'need 8 narrator cards, no PC speech, no '
+                           'hidden-modifier leaks'))
+        steps = cls.get('ambition_steps') or []
+        totals['ambition_steps'] += len(steps)
+        if len(steps) != 6 or any(
+                not s.get('exercise') or not s.get('preparation')
+                or not s.get('verification')
+                or 'xp' in json.dumps(s).lower()
+                or 'credit' in json.dumps(s).lower() for s in steps):
+            errors.append((check, str(cid),
+                           'need 6 ambition steps, never granting '
+                           'rewards'))
+        mastery = cls.get('mastery') or {}
+        if not mastery.get('endgame_title') \
+                or len(mastery.get('mastery_routes') or []) != 3 \
+                or not mastery.get('legacy'):
+            errors.append((check, str(cid),
+                           'mastery needs title, 3 routes and legacy'))
+        combos = cls.get('path_combos') or []
+        totals['path_combos'] += len(combos)
+        if [c.get('path_id') for c in combos] \
+                != list(CLASS_UNIQUE_PATHS) or any(
+                    c.get('signature_perk_ref')
+                    != f"PRK-SIG-{cid}-{c.get('path_id')}"
+                    or not c.get('identity_name')
+                    or not c.get('playstyle') or not c.get('tension')
+                    for c in combos):
+            errors.append((check, str(cid),
+                           'need one combo identity per path PTH-01..11 '
+                           'with its A-039 signature perk ref'))
+        affinities = cls.get('trait_affinities') or []
+        totals['trait_affinities'] += len(affinities)
+        if len(affinities) != 8 or len({t.get('trait_id')
+                                        for t in affinities}) != 8 \
+                or any(not re.fullmatch(r'TR\d{4}',
+                                        str(t.get('trait_id')))
+                       or t.get('role') not in ('core', 'support', 'flaw')
+                       or not t.get('reason') for t in affinities) \
+                or not any(t.get('role') == 'flaw' for t in affinities):
+            errors.append((check, str(cid),
+                           'need 8 trait affinities incl. a flaw, '
+                           'by canonical TR id'))
+        corruption = cls.get('corruption_attunement') or {}
+        if corruption.get('automatic_corruption') is not False \
+                or corruption.get('provenance_only') is not True \
+                or len(corruption.get('rules') or []) < 3 \
+                or len(corruption.get('recovery_routes') or []) < 3:
+            errors.append((check, str(cid),
+                           'corruption is provenance-only, never '
+                           'automatic, with recovery routes'))
+        if cid in ('CLS-13', 'CLS-15') and any(
+                not re.fullmatch(r'AT\d{4}', str(ref))
+                for ref in corruption.get('attunement_refs') or []):
+            errors.append((check, str(cid),
+                           'attunement refs must be canonical AT ids'))
+    counts = fixture.get('counts') or {}
+    if counts.get('classes') != len(classes) or any(
+            counts.get(key) != value for key, value in totals.items()):
+        errors.append((check, 'counts',
+                       'counts block must recompute from the classes'))
+    return errors
 
 
 # --- trait evidence + pursuit decisions (D-014/D-013) --------------
@@ -10521,6 +11124,244 @@ def trigger_automation_errors(fixture):
     return errors
 
 
+
+# --- creation defaults (A-039) ---------------------------------------
+# test/fixtures/creation_defaults.v1.json is creation.defaults.v1:
+# Nathan's 11 default paths (hidden modifiers, engine-only), 15 classes
+# (Nathan's verbatim names, correction 2026-12-31: no renaming, Grey
+# Jedi replaces the former Force Strider slot, Dark Jedi added), and
+# perk pools specific to class/path combination: 60 class + 33 path +
+# 165 signature perks (one per 15x11 combination). Player-facing
+# strings must never carry
+# digits, stat codes or signed numbers: the buffs/debuffs are hidden
+# from the user. Creation UI wiring is ChatGPT LENGTH
+# (docs/creation-defaults.md).
+CREATION_PATH_MODIFIERS = {
+    'PTH-01': {'STR': 2}, 'PTH-02': {'CHA': 2}, 'PTH-03': {'INT': 2},
+    'PTH-04': {'AGI': 2}, 'PTH-05': {'FRC': 2}, 'PTH-06': {'EMP': 2},
+    'PTH-07': {'SEN': 2}, 'PTH-08': {'INT': 2, 'SEN': 5},
+    'PTH-09': {'FRC': 2, 'SEN': 5}, 'PTH-10': {'SEN': 2, 'INT': 5},
+    'PTH-11': {'LUK': 5, 'AGI': 5, 'INT': 5, 'CHA': 5, 'EMP': -10,
+               'ENG': 5, 'FRC': 5},
+}
+CREATION_CAREERS = {
+    'jedi_order', 'sith_collective', 'nightsister_clan',
+    'independent_force_adept', 'mandalorian_warrior', 'soldier_trooper',
+    'smuggler', 'covert_operative', 'crime_enforcer', 'aegis_agent',
+    'state_officer', 'pilot', 'slicer', 'engineer_crafter', 'medic',
+    'merchant_trader', 'diplomat', 'scout_ranger', 'archaeologist',
+    'beast_handler', 'droid_specialist', 'entertainer', 'gambler',
+    'dancer', 'companion', 'bounty_hunter',
+}
+
+
+def role_link_errors(spec, creation, catalog):
+    classes={c['id'] for c in creation['classes']}
+    paths={p['id'] for p in creation['paths']}
+    known={'Desert Raider','Fugitive'} | {j for f,jobs in catalog.items() if f!='PREC' for j in jobs}
+    errors=[]
+    seen=set()
+    covered=set()
+    for cid, preferred, allowed in spec['rows']:
+        picks,roles=preferred.split('|'),allowed.split('|')
+        aliases={'FV001':2,'FV002':4}
+        for ref,idx in aliases.items():
+            if ref in roles:
+                if len(catalog.get('SITH',[]))<=idx or catalog['SITH'][idx] not in FORCE_VOCAB_APPROVED[ref][:2]:
+                    errors.append(('creation.roles',ref,'unresolved compatibility reference'))
+                else:
+                    roles[roles.index(ref)]=catalog['SITH'][idx]
+        if (cid in seen or cid not in classes or len(picks)!=3 or len(set(picks))!=3
+                or not set(picks)<=paths or len(set(roles))!=len(roles)
+                or not set(roles)<=known or
+                cid in {'CLS-05','CLS-13','CLS-15'} and set(roles).intersection(catalog['JEDI'])):
+            errors.append(('creation.roles',cid,'verify class, paths, jobs and faction eligibility'))
+        seen.add(cid)
+        if cid!='CLS-12':
+            covered.update(roles)
+    if spec.get('schema')!='sgr.role-links.v1' or seen!=classes or covered!=known:
+        errors.append(('creation.roles','coverage','require complete class and job coverage'))
+    return errors
+
+
+def creation_defaults_errors(fixture):
+    """A-039 checks; returns [(check, key, message)]. Pure: no I/O."""
+    import re as _re
+    name = 'creation.defaults'
+    errors = []
+    if not isinstance(fixture, dict) \
+            or fixture.get('schema') != 'creation.defaults.v1':
+        return [(name, 'schema', 'schema must be creation.defaults.v1')]
+    paths = fixture.get('paths') or []
+    classes = fixture.get('classes') or []
+    perks = fixture.get('perks') or []
+    if [p.get('id') for p in paths] != [f'PTH-{i:02}' for i in range(1, 12)]:
+        errors.append((name, 'paths', 'exactly PTH-01..PTH-11 in order'))
+    if [c.get('id') for c in classes] != [f'CLS-{i:02}' for i in range(1, 16)]:
+        errors.append((name, 'classes', 'exactly CLS-01..CLS-15 in order'))
+    # Nathan correction 2026-12-31: class names/descriptions verbatim,
+    # no renamed display names; display order is his list order.
+    want_names = {
+        'CLS-01': 'Berserker', 'CLS-02': 'Guardian', 'CLS-03': 'Fighter',
+        'CLS-04': 'Jedi Knight', 'CLS-05': 'Sith Warrior',
+        'CLS-06': 'Operative', 'CLS-07': 'Scout', 'CLS-08': 'Sentinel',
+        'CLS-09': 'Consular', 'CLS-10': 'Engineer', 'CLS-11': 'Scholar',
+        'CLS-12': 'Just a Girl', 'CLS-13': 'Grey Jedi',
+        'CLS-14': 'Bounty Hunter', 'CLS-15': 'Dark Jedi'}
+    want_desc = {
+        'CLS-01': 'Raging storm. Demolish everything.',
+        'CLS-02': 'Living wall. Protect others.',
+        'CLS-03': 'Adaptable warrior.', 'CLS-04': 'Honor and blade.',
+        'CLS-05': 'Strength through power.', 'CLS-06': 'Silent death.',
+        'CLS-07': 'Always one step ahead.',
+        'CLS-08': 'Nothing escapes notice.',
+        'CLS-09': 'Force is your ally.', 'CLS-10': 'Tech serves you.',
+        'CLS-11': 'Ancient secrets.', 'CLS-12': 'Special (name unlock)',
+        'CLS-13': 'Walk between light and dark',
+        'CLS-14': 'Track and capture. Profit from chaos.',
+        'CLS-15': 'Power without masters.'}
+    for c in classes:
+        if c.get('name') != want_names.get(c.get('id')) \
+                or c.get('original_name') != c.get('name'):
+            errors.append((name, str(c.get('id')),
+                           'class name must be Nathan verbatim, unrenamed'))
+        if c.get('description') != want_desc.get(c.get('id')):
+            errors.append((name, str(c.get('id')),
+                           'class description must match Nathan short text'))
+    by_id = {c.get('id'): c.get('name') for c in classes}
+    display = [by_id.get(i) for i in fixture.get('class_display_order') or []]
+    if display != ['Berserker', 'Guardian', 'Fighter', 'Operative',
+                   'Scout', 'Sentinel', 'Consular', 'Engineer', 'Scholar',
+                   'Just a Girl', 'Grey Jedi', 'Dark Jedi', 'Jedi Knight',
+                   'Sith Warrior', 'Bounty Hunter']:
+        errors.append((name, 'classes',
+                       'class_display_order must be Nathan list verbatim'))
+    for p in paths:
+        if p.get('hidden_modifiers') != CREATION_PATH_MODIFIERS.get(p.get('id')):
+            errors.append((name, str(p.get('id')),
+                           'hidden modifiers must match Nathan table exactly'))
+        if p.get('modifiers_visible') is not False:
+            errors.append((name, str(p.get('id')),
+                           'modifiers_visible must be false (hidden from user)'))
+        for ref in p.get('career_affinities') or []:
+            if ref not in CREATION_CAREERS:
+                errors.append((name, str(p.get('id')),
+                               f'unknown career affinity {ref}'))
+    groups = [c.get('group') for c in classes]
+    if groups != (['frontline'] * 5 + ['stealth'] * 3
+                  + ['support'] * 3 + ['unique'] * 3 + ['frontline']):
+        errors.append((name, 'classes',
+                       'groups must be frontline 6 (Dark Jedi CLS-15) / '
+                       'stealth 3 / support 3 / unique 3'))
+    for c in classes:
+        for ref in c.get('career_mapping') or []:
+            if ref not in CREATION_CAREERS:
+                errors.append((name, str(c.get('id')),
+                               f'unknown career mapping {ref}'))
+        for ref in c.get('kit_affinities') or []:
+            if not _re.fullmatch(r'START-[A-Z]{4}-[12]', str(ref)):
+                errors.append((name, str(c.get('id')),
+                               f'kit affinity {ref} not a starting-kit ID'))
+        for ref in c.get('ability_affinities') or []:
+            if not _re.fullmatch(r'FRC-\d{4}', str(ref)):
+                errors.append((name, str(c.get('id')),
+                               f'ability affinity {ref} not an FRC ID'))
+    kinds = {}
+    for x in perks:
+        kinds[x.get('kind')] = kinds.get(x.get('kind'), 0) + 1
+    if kinds != {'class': 60, 'path': 33, 'signature': 165}:
+        errors.append((name, 'perks',
+                       f'perk kinds must be 60/33/165, got {kinds}'))
+    ids = [x.get('id') for x in perks]
+    if len(ids)!=len(set(ids)) or not all(ids) or any(
+            x['id']!='PRK-SIG-'+str(x.get('class_id'))+'-'+str(x.get('path_id'))
+            for x in perks if x.get('kind')=='signature'):
+        errors.append((name,'perks','require unique IDs and exact signature owners'))
+    names = [x.get('name') for x in perks]
+    if len(names) != len(set(names)):
+        errors.append((name, 'perks', 'perk names must be unique'))
+    sig = {(x.get('class_id'), x.get('path_id')) for x in perks
+           if x.get('kind') == 'signature'}
+    want = {(c.get('id'), p.get('id')) for c in classes for p in paths}
+    if sig != want:
+        errors.append((name, 'signature',
+                       'exactly one signature perk per class/path combination'))
+    for c in classes:
+        pool = [x['id'] for x in perks
+                if x.get('kind') == 'class' and x.get('class_id') == c.get('id')]
+        if c.get('perk_pool') != pool or len(pool) != 4:
+            errors.append((name, str(c.get('id')), 'class perk pool must be its 4'))
+    for p in paths:
+        pool = [x['id'] for x in perks
+                if x.get('kind') == 'path' and x.get('path_id') == p.get('id')]
+        if p.get('perk_pool') != pool or len(pool) != 3:
+            errors.append((name, str(p.get('id')), 'path perk pool must be its 3'))
+    # Hidden-modifier enforcement: no digits/stat codes in player text.
+    leak = _re.compile(r'\d|\b(STR|CHA|INT|AGI|FRC|EMP|SEN|LUK|ENG|WILL)\b')
+    facing = []
+    for p in paths:
+        facing += [(p.get('id'), p.get(k)) for k in ('name', 'flavour', 'identity')]
+    for c in classes:
+        facing += [(c.get('id'), c.get(k)) for k in ('name', 'description')]
+    for x in perks:
+        facing += [(x.get('id'), x.get(k)) for k in ('name', 'effect', 'flavour')]
+    for key, text in facing:
+        if not isinstance(text, str) or not text.strip() or leak.search(text):
+            errors.append((name, str(key),
+                           'player-facing text leaks a number/stat code '
+                           'or is empty; modifiers stay hidden'))
+    for x in perks:
+        hm = x.get('hidden_modifiers') or {}
+        if not hm or any(k not in ('STR','CHA','INT','AGI','FRC','EMP','SEN',
+                                   'LUK','ENG','WILL')
+                         or not isinstance(v, int) or v == 0 or abs(v) > 5
+                         for k, v in hm.items()):
+            errors.append((name, str(x.get('id')),
+                           'perk hidden_modifiers must be stat codes, '
+                           'nonzero, within five'))
+        if x.get('hidden_risk') not in ('-', 'corruption_risk',
+                                        'corruption_risk_high'):
+            errors.append((name, str(x.get('id')), 'hidden_risk token invalid'))
+    exemplars = [x for x in perks if x.get('exemplar')]
+    if len(exemplars) != 10:
+        errors.append((name, 'exemplars',
+                       f'Nathan 10 perk exemplars required, got {len(exemplars)}'))
+    custom = fixture.get('custom_options') or {}
+    cases = custom.get('cases') or []
+    if [c.get('id') for c in cases] != [f'CUST-{i:02}' for i in range(1, 7)]:
+        errors.append((name, 'custom_options',
+                       'six custom-option cases CUST-01..06 required'))
+    if {c.get('kind') for c in cases} != {'custom_path', 'custom_class',
+                                          'custom_perk', 'full_custom'}:
+        errors.append((name, 'custom_options',
+                       'custom cases must cover path/class/perk/full'))
+    envelopes = {
+        'custom_path': ({p['id'] for p in paths}, 'within path envelope'),
+        'custom_class': (set(by_id), 'class perk budget'),
+        'custom_perk': ({'combination_signature_budget'}, 'within five per stat'),
+        'full_custom': ({'nearest_profiles_each'}, 'all caps apply')}
+    for c in cases:
+        targets,bound = envelopes.get(c.get('kind'),(set(),None))
+        if c.get('maps_to') not in targets or c.get('hidden_modifier_bound')!=bound:
+            errors.append((name, str(c.get('id')), 'unknown target or incorrect custom envelope'))
+        if not c.get('maps_to') or not c.get('hidden_modifier_bound') \
+                or not c.get('narrator_tag'):
+            errors.append((name, str(c.get('id')),
+                           'custom case needs mapping, bound, narrator tag'))
+    rules = fixture.get('choice_rules') or {}
+    if rules.get('custom_always_available') is not True:
+        errors.append((name, 'choice_rules',
+                       'custom option must always be available'))
+    if 'flow unchanged' not in str(rules.get('flow')):
+        errors.append((name, 'choice_rules',
+                       'creator flow must stay unchanged; data only'))
+    if rules.get('choose') != 2 or '8' not in str(rules.get('perk_pool_offered')):
+        errors.append((name, 'choice_rules', 'offer 8 (1+4+3), choose 2'))
+    text = json.dumps(fixture).lower()
+    if 'magic' in text:
+        errors.append((name, 'fixture', 'canon lint: the Force, never magic'))
+    return errors
+
 # --- table manifest (A-038) -------------------------------------------
 # test/fixtures/table_manifest.v1.json indexes every data domain's
 # canonical home: Google Sheet, fixture contract, code table, or derived
@@ -10613,6 +11454,390 @@ def table_manifest_errors(fixture, existing_paths=None):
             if not row.get('generator') or not row.get('input'):
                 errors.append(('table.manifest', did,
                                'derived domains name generator and input'))
+    return errors
+
+
+
+# --- class TLC stealth + support (A-042) -------------------------------
+# test/fixtures/class_tlc_stealth_support.v1.json: bounty-hunter revamp
+# TLC depth for Operative/Scout/Sentinel/Consular/Engineer/Scholar.
+# Nathan verbatim names/descriptions (creation defaults A-039); hidden
+# modifiers stay hidden (no digits/stat codes in player-facing text);
+# gear examples are canonical unnamed IDs only. Presence-aware in
+# check(): absent skips, present must validate. Pure: no I/O.
+CLASS_TLC_SS_ROSTER = {
+    'CLS-06': ('Operative', 'stealth', 'Silent death.'),
+    'CLS-07': ('Scout', 'stealth', 'Always one step ahead.'),
+    'CLS-08': ('Sentinel', 'stealth', 'Nothing escapes notice.'),
+    'CLS-09': ('Consular', 'support', 'Force is your ally.'),
+    'CLS-10': ('Engineer', 'support', 'Tech serves you.'),
+    'CLS-11': ('Scholar', 'support', 'Ancient secrets.'),
+}
+CLASS_TLC_SS_PATHS = ['Violence', 'Social', 'Mystery', 'Chaos', 'Power',
+                      'Roleplay', 'Stealth', 'Codebreaker', 'Balance',
+                      'Scholar', 'Chosen One']
+CLASS_TLC_SS_TIERS = ['E', 'D', 'C', 'B', 'A', 'S']
+_CLASS_TLC_SS_STAT = re.compile(
+    r'\b(STR|AGI|VIT|INT|CHA|SEN|FRC|EMP|LUK|WILL|CRP)\b')
+_CLASS_TLC_SS_IDKEYS = {'id', 'ability_id', 'npc_id', 'faction_id',
+                        'canonical_item_ids', 'trait_affinities',
+                        'career_mapping', 'kit_affinities', 'pay_band_token',
+                        'rank_band', 'tier', 'group', 'path'}
+
+
+def _class_tlc_ss_prose(node, key=''):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _class_tlc_ss_prose(v, k)
+    elif isinstance(node, list):
+        for v in node:
+            yield from _class_tlc_ss_prose(v, key)
+    elif isinstance(node, str) and key not in _CLASS_TLC_SS_IDKEYS:
+        yield node
+
+
+def class_tlc_stealth_support_errors(fixture):
+    """A-042 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'class.tlc.stealth_support'
+    errors = []
+    if fixture.get('schema') != 'class.tlc.stealth_support.v1':
+        errors.append((name, 'schema',
+                       'schema must be class.tlc.stealth_support.v1'))
+    classes = fixture.get('classes')
+    if not isinstance(classes, list) or len(classes) != 6:
+        return errors + [(name, 'classes', 'exactly six classes required')]
+    if {c.get('id') for c in classes} != set(CLASS_TLC_SS_ROSTER):
+        errors.append((name,'classes','require each roster ID exactly once'))
+    seen_jobs, seen_ranks = set(), set()
+    for c in classes:
+        cid = c.get('id')
+        want = CLASS_TLC_SS_ROSTER.get(cid)
+        if want is None:
+            errors.append((name, cid, 'class outside stealth/support roster'))
+            continue
+        if (c.get('name'), c.get('group'), c.get('description')) != want:
+            errors.append((name, cid,
+                           'name/group/description must stay Nathan verbatim'))
+        def need(cond, msg):
+            if not cond:
+                errors.append((name, cid, msg))
+        need(len(c.get('entry', {}).get('routes', [])) == 3, 'three entry routes')
+        need(len(c.get('entry', {}).get('career_mapping', [])) >= 2,
+             'career mapping required')
+        need(len(c.get('entry', {}).get('kit_affinities', [])) == 2,
+             'two kit affinities')
+        ranks = c.get('ranks', [])
+        need(len(ranks) == 6, 'six ranks per class')
+        for r in ranks:
+            if r.get('id') in seen_ranks or not r.get('name'):
+                errors.append((name, cid, 'rank ids unique and named'))
+            seen_ranks.add(r.get('id'))
+        need(len(c.get('specializations', [])) == 3, 'three specializations')
+        loop = c.get('core_loop', {})
+        need(len(loop.get('verbs', [])) == 8, 'eight core-loop verbs')
+        need(len(loop.get('phases', [])) == 5, 'five core-loop phases')
+        force = c.get('force_synergies', [])
+        need(len(force) == 4 and len({f.get('ability_id') for f in force}) == 4
+             and all(re.fullmatch(r'FRC-\d{4}', f.get('ability_id') or '')
+                     for f in force), 'four distinct FRC synergies')
+        gear = c.get('gear_progression', [])
+        need([g.get('tier') for g in gear] == CLASS_TLC_SS_TIERS,
+             'gear progression covers E through S in order')
+        for g in gear:
+            ids = g.get('canonical_item_ids', [])
+            need(bool(ids) and all(re.fullmatch(
+                r'(WPN|ARM|CLO|CSM|ITM)-[0-9A-Z-]+', i) for i in ids),
+                'gear examples are canonical item IDs')
+        need(bool(c.get('economy', {}).get('pay_band_token')),
+             'economy pay band token required')
+        need(len(c.get('danger_failure', [])) == 4, 'four danger/failure rows')
+        need(len(c.get('reputation', [])) == 3, 'three reputation rows')
+        need(len(c.get('rivals', [])) == 3
+             and all(r.get('npc_id') and r.get('hook')
+                     for r in c.get('rivals', [])), 'three rival NPC hooks')
+        jobs = c.get('seed_jobs', [])
+        need(len(jobs) == 12, 'twelve seed jobs')
+        for j in jobs:
+            if j.get('id') in seen_jobs or not j.get('title'):
+                errors.append((name, cid, 'seed job ids unique and titled'))
+            seen_jobs.add(j.get('id'))
+            need(j.get('rank_band') in CLASS_TLC_SS_TIERS, 'job rank band valid')
+        need(len(c.get('narrator_cards', [])) == 6, 'six narrator cards')
+        need(len(c.get('ambition_steps', [])) == 6, 'six ambition steps')
+        need(bool(c.get('mastery')), 'mastery line required')
+        combos = c.get('path_combos', [])
+        need([x.get('path') for x in combos] == CLASS_TLC_SS_PATHS
+             and all(x.get('identity') for x in combos),
+             'eleven path combos in canonical path order')
+        traits = c.get('trait_affinities', [])
+        need(len(traits) == 6 and len(set(traits)) == 6
+             and all(re.fullmatch(r'TR\d{4}', t) for t in traits),
+             'six distinct trait affinities')
+    counts = fixture.get('counts', {})
+    recomputed = {
+        'classes': len(classes),
+        'ranks': sum(len(c.get('ranks', [])) for c in classes),
+        'specializations': sum(len(c.get('specializations', []))
+                               for c in classes),
+        'seed_jobs': sum(len(c.get('seed_jobs', [])) for c in classes),
+        'narrator_cards': sum(len(c.get('narrator_cards', []))
+                              for c in classes),
+        'path_combos': sum(len(c.get('path_combos', [])) for c in classes),
+        'force_synergies': sum(len(c.get('force_synergies', []))
+                               for c in classes),
+        'rivals': sum(len(c.get('rivals', [])) for c in classes),
+    }
+    if counts != recomputed:
+        errors.append((name, 'counts', 'counts must recompute from rows'))
+    for text in _class_tlc_ss_prose(fixture.get('classes', [])):
+        if any(ch.isdigit() for ch in text):
+            errors.append((name, 'hidden', 'digits in player-facing text'))
+            break
+    for text in _class_tlc_ss_prose(fixture.get('classes', [])):
+        if _CLASS_TLC_SS_STAT.search(text):
+            errors.append((name, 'hidden', 'stat code in player-facing text'))
+            break
+    blob = json.dumps(fixture).lower()
+    if 'magic' in blob:
+        errors.append((name, 'fixture', 'canon lint: the Force, never magic'))
+    return errors
+
+
+# --- frontline class TLC (A-044) --------------------------------------
+# classes.frontline.v1: Berserker/Guardian/Fighter/Jedi Knight/Sith
+# Warrior at bounty-hunter template depth plus Bounty Hunter gap-fill
+# against bounty.hunting.v1 (A-029). Final class names per Nathan
+# correction on A-039; CLS IDs stable. Presence-aware in check().
+CLASSES_FRONTLINE_ROSTER = (('CLS-01', 'Berserker'), ('CLS-02', 'Guardian'),
+                            ('CLS-03', 'Fighter'), ('CLS-04', 'Jedi Knight'),
+                            ('CLS-05', 'Sith Warrior'))
+CLASSES_FRONTLINE_PATHS = ('Violence', 'Social', 'Mystery', 'Chaos', 'Power',
+                           'Roleplay', 'Stealth', 'Codebreaker', 'Balance',
+                           'Scholar', 'Chosen One')
+CLASSES_FRONTLINE_TIERS = ('E', 'D', 'C', 'B', 'A', 'S')
+CLASSES_FRONTLINE_HIDDEN_LOCS = ('LOC027', 'LOC028', 'LOC032', 'LOC033')
+CLASSES_FRONTLINE_BANNED = ('magic', 'magick', 'kotor', 'swtor', 'skyrim',
+                            'diablo', 'warcraft', 'battlefront',
+                            'fallen order', 'jedi academy')
+CLASSES_FRONTLINE_PROSE = ('fantasy', 'promise', 'anti_fantasy', 'first_hook',
+                           'refusal', 'trial', 'risk', 'note', 'objective',
+                           'twist', 'failure', 'hook', 'cue', 'exercise',
+                           'preparation', 'verification', 'legacy',
+                           'identity', 'stance', 'consequence', 'recovery',
+                           'trigger', 'description')
+CLASSES_FRONTLINE_STAT_CODES = ('STR', 'AGI', 'CHA', 'INT', 'SEN', 'EMP',
+                                'LUK', 'ENG', 'WILL', 'CRP')
+
+
+def _classes_frontline_prose_errors(check, node, errors):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in CLASSES_FRONTLINE_PROSE and isinstance(value, str):
+                if any(ch.isdigit() for ch in value):
+                    errors.append((check, key,
+                                   'hidden-modifier rule: no digits in '
+                                   'player-facing prose'))
+                for code in CLASSES_FRONTLINE_STAT_CODES:
+                    if f' {code} ' in f' {value} ':
+                        errors.append((check, key,
+                                       'hidden-modifier rule: no stat '
+                                       'codes in player-facing prose'))
+            _classes_frontline_prose_errors(check, value, errors)
+    elif isinstance(node, list):
+        for value in node:
+            _classes_frontline_prose_errors(check, value, errors)
+
+
+def classes_frontline_errors(fixture):
+    """A-044: frontline class TLC depth (classes.frontline.v1)."""
+    errors = []
+    check = 'classes.frontline'
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'classes.frontline.v1':
+        return [(check, 'classes_frontline',
+                 'schema must be classes.frontline.v1')]
+    text = json.dumps(fixture).lower()
+    for banned in CLASSES_FRONTLINE_BANNED:
+        if banned in text:
+            errors.append((check, banned,
+                           f'source-game/canon wording {banned!r} in data'))
+    _classes_frontline_prose_errors(check, fixture, errors)
+    classes = fixture.get('classes') or []
+    if [(c.get('id'), c.get('name')) for c in classes] != \
+            list(CLASSES_FRONTLINE_ROSTER):
+        errors.append((check, 'roster',
+                       'frontline roster must be CLS-01..05 with final '
+                       'Nathan class names in order'))
+    seen_ids = set()
+
+    def claim(row_id):
+        if not row_id or row_id in seen_ids:
+            errors.append((check, str(row_id), 'duplicate or missing row id'))
+        seen_ids.add(row_id)
+
+    for cls in classes:
+        cid = cls.get('id')
+        identity = cls.get('identity') or {}
+        for field in ('fantasy', 'promise', 'anti_fantasy'):
+            if not identity.get(field):
+                errors.append((check, str(cid), f'identity missing {field}'))
+        if len(identity.get('tokens') or []) < 4 or \
+                len(identity.get('tells') or []) < 3:
+            errors.append((check, str(cid), 'identity needs tokens and tells'))
+        entry = cls.get('entry') or {}
+        if len(entry.get('requirements') or []) < 3 or \
+                not entry.get('first_hook'):
+            errors.append((check, str(cid), 'entry needs requirements and hook'))
+        ranks = cls.get('ranks') or []
+        if len(ranks) < 5 or [r.get('rank') for r in ranks] != \
+                list(range(1, len(ranks) + 1)):
+            errors.append((check, str(cid), 'ranks must be 5+ in order'))
+        for rank in ranks:
+            if not rank.get('title') or not rank.get('unlocks') or \
+                    not rank.get('trial'):
+                errors.append((check, str(cid), 'rank needs title/unlocks/trial'))
+        specs = cls.get('specializations') or []
+        if len(specs) != 4:
+            errors.append((check, str(cid), 'exactly 4 specializations'))
+        for spec in specs:
+            claim(spec.get('id'))
+            if len(spec.get('verbs') or []) < 3 or not spec.get('risk'):
+                errors.append((check, str(spec.get('id')),
+                               'specialization needs verbs and risk'))
+        loop = cls.get('core_loop') or {}
+        if len(loop.get('verbs') or []) < 8 or \
+                len(loop.get('steps') or []) < 5 or \
+                len(loop.get('decisions') or []) < 3:
+            errors.append((check, str(cid),
+                           'core loop needs 8+ verbs, 5 steps, 3 decisions'))
+        for syn in cls.get('frc_synergies') or []:
+            if not str(syn.get('ability_id', '')).startswith('FRC-'):
+                errors.append((check, str(cid), 'FRC synergy must cite FRC id'))
+        if len(cls.get('frc_synergies') or []) < 5:
+            errors.append((check, str(cid), 'need 5+ FRC synergies/counters'))
+        gear = cls.get('gear_progression') or []
+        if [g.get('tier') for g in gear] != list(CLASSES_FRONTLINE_TIERS):
+            errors.append((check, str(cid), 'gear progression must cover E-S'))
+        for row in gear:
+            refs = row.get('item_refs') or []
+            if row.get('tier') == 'S' and refs:
+                errors.append((check, str(cid),
+                               'S tier carries no refs: named canon is '
+                               'owner-bound loot only (A-025)'))
+            if row.get('tier') != 'S' and len(refs) < 2:
+                errors.append((check, str(cid),
+                               'each E-A gear tier needs 2+ canonical refs'))
+            for ref in refs:
+                if ref.get('tier') != row.get('tier') or \
+                        '-' not in str(ref.get('item_id', '')):
+                    errors.append((check, str(ref.get('item_id')),
+                                   'gear ref must be canonical ID at row tier'))
+        economy = cls.get('economy') or {}
+        for field in ('income', 'costs', 'sinks'):
+            if len(economy.get(field) or []) < 3:
+                errors.append((check, str(cid), f'economy needs {field}'))
+        if len(cls.get('danger_failure') or []) < 5:
+            errors.append((check, str(cid), 'need 5+ danger/failure states'))
+        reputation = cls.get('reputation') or {}
+        if len(reputation.get('tracks') or []) < 4 or \
+                len(reputation.get('faction_interactions') or []) < 4:
+            errors.append((check, str(cid),
+                           'reputation needs tracks and faction stances'))
+        rivals = cls.get('rivals') or []
+        if len(rivals) < 4:
+            errors.append((check, str(cid), 'need 4+ rival NPC hooks'))
+        for rival in rivals:
+            if not rival.get('npc_id') or not rival.get('hook'):
+                errors.append((check, str(cid), 'rival needs seed NPC id and hook'))
+        jobs = cls.get('jobs') or []
+        if len(jobs) != 12:
+            errors.append((check, str(cid), 'exactly 12 seed jobs per class'))
+        job_tiers = set()
+        for job in jobs:
+            claim(job.get('id'))
+            job_tiers.add(job.get('tier'))
+            if job.get('location_id') in CLASSES_FRONTLINE_HIDDEN_LOCS:
+                errors.append((check, str(job.get('id')),
+                               'seed jobs never route to hidden locations'))
+            for field in ('title', 'objective', 'twist', 'failure',
+                          'reward_band'):
+                if not job.get(field):
+                    errors.append((check, str(job.get('id')),
+                                   f'job missing {field}'))
+        if job_tiers != set(CLASSES_FRONTLINE_TIERS):
+            errors.append((check, str(cid), 'seed jobs must cover tiers E-S'))
+        cards = cls.get('narrator_cards') or []
+        if len(cards) != 8:
+            errors.append((check, str(cid), 'exactly 8 narrator cards'))
+        for card in cards:
+            claim(card.get('id'))
+            if not card.get('cue'):
+                errors.append((check, str(card.get('id')), 'card needs cue'))
+        ambition = cls.get('ambition_steps') or []
+        if len(ambition) != 6:
+            errors.append((check, str(cid), 'exactly 6 ambition steps'))
+        for step in ambition:
+            claim(step.get('id'))
+            blob = json.dumps(step).lower()
+            if 'credit' in blob or ' xp' in blob:
+                errors.append((check, str(step.get('id')),
+                               'ambition exercises never grant rewards'))
+        mastery = cls.get('mastery') or {}
+        if len(mastery.get('titles') or []) < 3 or \
+                len(mastery.get('trials') or []) < 3 or \
+                not mastery.get('legacy'):
+            errors.append((check, str(cid),
+                           'mastery needs titles, trials and legacy'))
+        combos = cls.get('path_combos') or []
+        if [c.get('path') for c in combos] != \
+                list(CLASSES_FRONTLINE_PATHS):
+            errors.append((check, str(cid),
+                           'path combos must cover all 11 paths in order'))
+        if len(cls.get('trait_affinities') or []) != 6:
+            errors.append((check, str(cid), 'exactly 6 trait affinities'))
+        for trait in cls.get('trait_affinities') or []:
+            if not str(trait.get('trait_id', '')).startswith('TR'):
+                errors.append((check, str(cid), 'trait affinity must cite TR id'))
+    gap = fixture.get('bounty_hunter_gap_fill') or {}
+    if (gap.get('id'), gap.get('name')) != ('CLS-14', 'Bounty Hunter'):
+        errors.append((check, 'bounty_gap', 'gap fill must be CLS-14 Bounty Hunter'))
+    if len(gap.get('specializations') or []) != 4 or \
+            len(gap.get('path_combos') or []) != 11 or \
+            len(gap.get('trait_affinities') or []) != 6 or \
+            len(gap.get('frc_synergies') or []) < 5 or \
+            len(gap.get('failure_states') or []) < 4:
+        errors.append((check, 'bounty_gap',
+                       'bounty gap fill incomplete against template'))
+    if [c.get('path') for c in gap.get('path_combos') or []] != \
+            list(CLASSES_FRONTLINE_PATHS):
+        errors.append((check, 'bounty_gap', 'bounty combos must cover 11 paths'))
+    for spec in gap.get('specializations') or []:
+        claim(spec.get('id'))
+    cards = gap.get('narrator_cards') or []
+    if (len(cards)!=4 or {c.get('cue_key') for c in cards} !=
+            {'surrender_offer','live_cargo','poached','code_hearing'}
+            or any(not c.get('cue') for c in cards)):
+        errors.append((check,'bounty_gap','require all four distinct bounty cues'))
+    for card in cards:
+        claim(card.get('id'))
+    counts = fixture.get('counts') or {}
+    expected = {
+        'frontline_classes': len(classes),
+        'ranks': sum(len(c.get('ranks') or []) for c in classes),
+        'seed_jobs': sum(len(c.get('jobs') or []) for c in classes),
+        'path_combos': sum(len(c.get('path_combos') or []) for c in classes)
+                       + len(gap.get('path_combos') or []),
+    }
+    for key in ('specializations','narrator_cards','ambition_steps','rivals',
+                'frc_synergies','trait_affinities'):
+        expected[key] = sum(len(c.get(key) or []) for c in [*classes,gap])
+    expected['gear_refs'] = sum(len(g.get('item_refs') or []) for c in classes
+                                for g in c.get('gear_progression') or [])
+    expected['danger_states'] = sum(len(c.get('danger_failure') or []) for c in classes) + len(gap.get('failure_states') or [])
+    for key, value in expected.items():
+        if counts.get(key) != value:
+            errors.append((check, key,
+                           f'counts.{key} must recompute to {value}'))
     return errors
 
 

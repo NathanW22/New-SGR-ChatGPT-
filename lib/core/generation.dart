@@ -1,4 +1,5 @@
 import 'story_focus.dart';
+import 'class_options.dart';
 import 'dart:convert';
 import 'gate.dart';
 import 'repair.dart';
@@ -98,18 +99,30 @@ RecordMap completePlayer(RecordMap p, String seed) {
       p.containsKey('backgroundDetails')) return p;
   final match = catalog.values.any(
       (r) => (r['classes'] as List).contains(p['class']) && r['id'] != 'PREC');
+  final archetype =
+      classNames.entries.where((e) => e.value == p['class']).firstOrNull?.key;
+  final paths = p['paths'];
+  String? path(int index) => paths is List && paths.length > index
+      ? pathNames.entries.where((e) => e.value == paths[index]).firstOrNull?.key
+      : null;
   final n = NpcCompiler.generate('pc:$seed',
       location: 'Pending opening',
       reason: 'Character creation',
       locks: {
         'name': p['name'],
         'age': p['age'],
-        if (match) 'class': p['class']
+        if (match) 'class': p['class'],
+        if (archetype != null) 'classId': archetype,
+        if (path(0) != null) 'pathId': path(0),
+        if (path(1) != null && path(1) != path(0)) 'secondaryPathId': path(1)
       });
   final d = n['dossier'];
   return {
     ...p,
     'backgroundDetails': {
+      if (archetype != null) 'classId': archetype,
+      if (path(0) != null) 'pathId': path(0),
+      if (path(1) != null) 'secondaryPathId': path(1),
       if ((p['backstory'] ?? '').toString().trim().isEmpty)
         'formativeEvent': d['History']['formativeEvent'],
       'voice': d['Appearance']['voice'],
@@ -130,10 +143,12 @@ For a new consequential local, witness or recruit, request a concrete public sce
 For a newly encountered breach with no active local Gate, request a Gate. The engine makes its entire population. Never supply a population, rewards, stats, seed, time, player level or guardian.
 Return one JSON object with locationId and optional npcRequests (1–4) and/or gateRequest. Example
 {"locationId":"LOC005","npcRequests":[{"reason":"Mapping the new breach","locks":{"faction":"RUNR","class":"Gate Engineer"}}],"gateRequest":{"reason":"A breach interrupts the survey","locks":{"rank":"S","size":"Large","entityType":"Force-altered entity"}}}
-Use only compatible locks from generatorOptions. Omit unspecified locks. No prose in a request. On receiving compiled results write the final six-choice scene. At an open Gate describe only the threshold. Inside a Gate use only the visible room. Treat lastResult as binding. The player uses Gate controls for entry and resolution. Never grant loot or invent injuries, travel or victories. If no generation is needed return the normal scene directly.
+Use class for the established occupation and classId for a compatible archetype. Use pathId and secondaryPathId for distinct paths. Leave unlocked specialties to the engine. Use only compatible locks from generatorOptions. Omit unspecified locks. No prose in a request. On receiving compiled results write the final six-choice scene. At an open Gate describe only the threshold. Inside a Gate use only the visible room. Treat lastResult as binding. The player uses Gate controls for entry and resolution. Never grant loot or invent injuries, travel or victories. If no generation is needed return the normal scene directly.
 ''';
 
 RecordMap options(String? location) => {
+      'classes': classNames,
+      'paths': pathNames,
       'npcLocks': NpcCompiler.lockNames
           .difference({'primary', 'exclusive', ...portraitKeys}).toList(),
       'factions': {for (final e in catalog.entries) e.key: e.value['classes']},

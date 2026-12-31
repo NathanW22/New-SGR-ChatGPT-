@@ -1,6 +1,8 @@
+import 'class_options.dart';
 import 'dart:math' as math;
 import 'gear_tables.dart';
 part 'npc_catalog.dart';
+part 'class_build.dart';
 part 'contact_web.dart';
 part 'portrait.dart';
 part 'inhabitants.dart';
@@ -51,6 +53,7 @@ class NpcCompiler {
     'species',
     'age',
     'class',
+    ...buildKeys,
     'homeland',
     'faction',
     'wing',
@@ -90,6 +93,7 @@ class NpcCompiler {
                   e.value.length > 100))
         throw FormatException('Invalid lock: ${e.key}');
     }
+    locks = normalizeBuildLocks(locks);
     if ([...portraitKeys, 'demeanor'].any(locks.containsKey)) {
       locks = {...locks, 'sex': locks['sex'] ?? 'Female'};
       if (locks['sex'] != 'Female')
@@ -102,12 +106,11 @@ class NpcCompiler {
       return locks[k];
     }
 
-    List classes(String k) => k == 'NONE' && encounter != null
-        ? [...catalog[k]!['classes'] as List, 'Desert Raider', 'Fugitive']
-        : catalog[k]!['classes'] as List;
+    List classes(String k) => occupations(k, locks, gate: encounter != null);
     final eligible = catalog.keys.where((k) {
       final r = catalog[k]!;
-      if (locks.containsKey('class') && !classes(k).contains(locks['class']))
+      if (classes(k).isEmpty ||
+          locks.containsKey('class') && !classes(k).contains(locks['class']))
         return false;
       if (locks.containsKey('wing') &&
           !(r['wings'] as List).contains(locks['wing'])) return false;
@@ -279,6 +282,7 @@ class NpcCompiler {
       },
       'Progression': {
         'class': cls,
+        if (!non) ...classBuild(roll, cls, sex, locks),
         'level': level,
         'paths': r['paths'],
         'subclass': cls + ' specialization',
@@ -331,11 +335,22 @@ class NpcCompiler {
                 'eyes',
                 'Amber|Brown|Green|Blue|Gray|Hazel|Gold|Violet',
               ),
-              'hair': ['Twi’lek', 'Togruta', 'Nautolan', 'Duros', 'Rodian',
-                      'Wookiee', 'Trandoshan', 'Gamorrean', 'Bothan',
-                      'Mon Calamari', 'Kel Dor', 'Ithorian', 'Sullustan',
-                      'Kaminoan']
-                      .contains(sp)
+              'hair': [
+                'Twi’lek',
+                'Togruta',
+                'Nautolan',
+                'Duros',
+                'Rodian',
+                'Wookiee',
+                'Trandoshan',
+                'Gamorrean',
+                'Bothan',
+                'Mon Calamari',
+                'Kel Dor',
+                'Ithorian',
+                'Sullustan',
+                'Kaminoan'
+              ].contains(sp)
                   ? 'Species-specific head anatomy'
                   : portrait?['hair'] ??
                       text(
@@ -590,7 +605,8 @@ class NpcCompiler {
         );
       if (faction == 'MAND' && !former)
         add(
-          novice ? 'Mandalorian Field Plate'
+          novice
+              ? 'Mandalorian Field Plate'
               : 'Mandalorian Chest Plate (Durasteel)',
           1,
           novice ? 'Clan loan' : 'Clan issue',

@@ -133,3 +133,49 @@ List<Map<String, dynamic>> spotlight(JsonMap snap, String action, String prose,
   }
   return result;
 }
+
+bool allowsReunion(String journey, bool confirmed, bool used) =>
+    confirmed &&
+    !used &&
+    const {'local', 'on_time', 'delayed'}.contains(journey);
+
+/// Private, first-turn projection only. The engine verifies all travel receipts.
+/// Never place this in the contact book or in a player's action options.
+Map<String, dynamic> reunionLeads(Map r) {
+  final ctx = r['context_pack'];
+  final world = r['world_sim'];
+  final turn = r['clock_state']?['turn'];
+  final out = <String, dynamic>{};
+  if (turn == null || ctx?['cast_turn'] != turn || world?['pursuits'] == null) {
+    return out;
+  }
+  final people = {for (final n in r['npcs']?['records'] ?? []) n['id']: n};
+  for (final id in (ctx['scene_cast'] as List? ?? []).take(6)) {
+    final row = world['pursuits'][id];
+    final receipt = row?['reunion'];
+    final npc = people[id];
+    final card = npc?['public_contact'];
+    if (receipt == null ||
+        npc == null ||
+        npc['identity_known'] == false ||
+        card?['identified'] == false ||
+        (npc['name'] ?? npc['public_name'] ?? card?['name'] ?? '') == '')
+      continue;
+    final entry = world['encounters']?[id]?['entry'];
+    final confirmed = row['state'] == 'met' &&
+        row['place'] == ctx['loc'] &&
+        entry?['action'] == row['action'] &&
+        entry?['turn'] == turn;
+    final journey = receipt['journey'] ?? 'local';
+    if (!allowsReunion(journey, confirmed, receipt['turn'] != turn)) continue;
+    out[id] = {
+      'status': 'met',
+      'approach': receipt['approach'],
+      if (journey != 'local')
+        'journey': journey == 'delayed'
+            ? 'delayed en route'
+            : 'travelled to check the lead',
+    };
+  }
+  return out;
+}

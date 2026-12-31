@@ -156,3 +156,5 @@ Checkable by the side that does not own them.
 ## 8. Worked example
 
 1.11 PRESSURE→CHOICES→RESOLVE. DECLARE: roadmap row, director interface, pool hunger. PRE-FILL: pressure fixtures (masked contact, shared site, expired offer) pinned before wiring finished; story pools widened 4→8, BEATS 5→12. WIRE: director consumes fixtures, seam = structured choices + receipts. FILL: cases, cards, anchoring tables. VERIFY: validator 0/0, mutation checks. Result: the milestone shipped with content already inside it, and the narrator spent its budget on scenes instead of state. That is the weave working; replicate the shape, not the specifics.
+
+1.22.0 handoff. D-017 is verified. See D-018 on the [board](assignments.md) for compatibility cases before generator changes. The staged roster contributes only public creation labels and joins. Check the owning sheet, refusal and custody rules before any new gameplay grant.

@@ -1,6 +1,6 @@
 # Parity host matrix — 1.17 fixture (Batch 3)
 
-> Stamp: last reviewed against main 1.21.0+43 (4b9f5c1), 2026-12-31.
+> Stamp: last reviewed against main 1.22.0+44 (7db4089), 2026-12-31.
 
 ROADMAP 1.17 PARITY: same decisions and mechanical outcomes on both
 hosts. Machine-readable matrix: `test/fixtures/parity_matrix.json`
@@ -31,7 +31,7 @@ For a new chat always use `python3 -B SGR.py pack ../complete-game.zip`. A snaps
 - **`assets/intel_cases.json` is not in `pubspec.yaml` assets.** Only
   `tools/intel.py` consumes it, so native Play cannot load intel cases.
   Bundle it or port the bank before claiming intel parity.
-- **24 of 39 `lib/core` files sit outside the Dispatch closure**,
+- **25 of 42 `lib/core` files sit outside the Dispatch closure**,
   including everything from 1.11–1.16. Dispatch divergence is structural,
   not a fingerprint problem: `GearTables.load` is never called there
   (loot falls back to signatures) and seed/intel are not embedded.
@@ -67,3 +67,7 @@ Portable and native gear commands call the same Python implementation. Compare -
 ## Trait framework · 1.20.2
 
 Portable trait projections read existing records. Native character stats, choices and costs stay unchanged. As of 1.20.3 the file campaign resolver settles eligible intervention minutes. Linked clients must use that same checkpoint and request. Standalone native and offline exercises cannot issue a discounted receipt. See [the 1.21 plan](traits.md).
+
+## Returning contacts
+
+Portable spotlight and the linked director share the engine-verified entry turn. Both withhold travel from public options. Replay coverage lives in tools/test_reunions.py. Dispatch and the standalone sandbox do not resolve campaign travel.

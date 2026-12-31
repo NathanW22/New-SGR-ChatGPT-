@@ -1,6 +1,6 @@
 # Content contracts through 2.0.0
 
-> Stamp: last reviewed against main 1.21.0+43 (4b9f5c1), 2026-12-31.
+> Stamp: last reviewed against main 1.22.0+44 (7db4089), 2026-12-31.
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
@@ -94,4 +94,8 @@ Muse reports valid rows over target, missing keys, mutation names and token impa
 
 ## reunion.evidence.v1
 
-D-017 · 1.22.0 · 0/24 proposed cases. Use test/fixtures/reunion_evidence.v1.json and tools/spotlight.py. RE001–RE024. Cross journey (on_time, delayed, cancelled), presence (possible, confirmed), knowledge (private, disclosed) and prior_use (new, repeated). Fields id, journey, presence, knowledge, prior_use, allow_hint. Use a Boolean for allow_hint. A new, confirmed return from a completed trip permits one private hint. Only independent disclosure can make any detail public. A cancelled trip provides no arrival cue. Keep prose, names and route IDs out of the fixture.
+D-017 · 1.22.0 · 24/24 supplied cases (A-040). Use test/fixtures/reunion_evidence.v1.json and tools/spotlight.py. RE001–RE024. Cross journey (on_time, delayed, cancelled), presence (possible, confirmed), knowledge (private, disclosed) and prior_use (new, repeated). Fields id, journey, presence, knowledge, prior_use, allow_hint. Use a Boolean for allow_hint. A new, confirmed return from a completed trip permits one private hint. Only independent disclosure can make any detail public. A cancelled trip provides no arrival cue. Keep prose, names and route IDs out of the fixture.
+
+## generator.compat.v1
+
+D-018 · 1.23.0 · 0/30. IDs GC001–GC030, two cases per CLS-01 through CLS-15. Each row has id, class_id, faction (catalog key or null), legacy_name (exact string or null), scenario (legacy or conflict), result (match, unsupported or reject). Use nulls for an unsupported legacy match. Compare against the creation fixture and lib/core/npc_catalog.dart. Require zero secret fields, duplicate IDs or waivers. Keep fixtures provisional until the receiving code ships.

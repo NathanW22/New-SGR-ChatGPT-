@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.21.0
+# Star Gate Runner · 1.22.0
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## 1.22.0 · Returning contacts
+
+Read [the reunion contract](docs/reunions.md) before narrating a returning contact. Check private spotlight once per scene entry. The engine supplies a verified approach on the first shared turn. Keep the underlying journey private unless separately revealed. The [creation preview](docs/creation-defaults.md) offers compatible perks. Lock the class, either path or either specialty when generating an NPC. Sentient Gate occupants use the same rules.
 
 ## 1.21.0 · A way back
 

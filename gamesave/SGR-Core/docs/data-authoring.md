@@ -1,6 +1,6 @@
 # Authoring SGR data
 
-> Stamp: last reviewed against main 1.21.0+43 (4b9f5c1), 2026-12-31.
+> Stamp: last reviewed against main 1.22.0+44 (7db4089), 2026-12-31.
 
 Skeleton for contributors adding rows to SGR's data tables. It records the
 tables Meta (Muse) added or filled, their shapes, and the rules that keep
@@ -75,8 +75,9 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 | Ambitions | `tools/ambitions.py` `PATHS` | aim → practice steps (live owner of career aims) | 12 aims |
 | Contact circles | `lib/core/contact_web.dart` `ContactWeb.pools` | circle → occupation classes | 7 circles × 8 classes |
 | Vocabulary + secrecy | `docs/vocabulary.md` | tier ladders, prefixes, location types, secrecy surfaces | 28 prefixes, 10 types |
-| Canonical content sheets | Google Sheets SGR/Spreadsheets + SGR_CSVs | one flat tab per domain, ID first / Name second | 34 sheets (A-038) |
+| Canonical content sheets | Google Sheets SGR/Spreadsheets + SGR_CSVs | one flat tab per domain, ID first / Name second | 37 sheets (A-038 + A-039 paths/classes/perks) |
 | Table manifest | `test/fixtures/table_manifest.v1.json` | domain -> canonical home, sheet ID/tab/row floor/CSV ID, sync direction | 90 domains |
+| Class TLC, unique group | `test/fixtures/class_unique_tlc.v1.json` | class -> ranks/specializations/jobs/cards/combos/traits/rivals (CLS-12/13/15) | 3 classes, 36 jobs |
 
 Counts are a snapshot at the stamp above, for orientation; the
 validator enforces floors and joins, not these exact numbers.

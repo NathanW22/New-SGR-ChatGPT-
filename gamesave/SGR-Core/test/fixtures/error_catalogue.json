@@ -2,11 +2,11 @@
  "meta": {
   "table": "error_catalogue",
   "status": "catalogue + rewrites spec; Muse-owned messages rewritten in place, game-code strings mapped here for ChatGPT to apply",
-  "stamp": "last reviewed against main 1.21.0+43 (4b9f5c1), 2026-12-31",
+  "stamp": "last reviewed against main 1.22.0+44 (7db4089), 2026-12-31",
   "measured": {
-   "sites": 737,
-   "unique_messages": 693,
-   "under_25_chars": 305,
+   "sites": 745,
+   "unique_messages": 701,
+   "under_25_chars": 307,
    "scan_1_14": "449 strings, 241 under 25 chars, 36 actionable (scan method); growth since is 1.15/1.16 host code"
   },
   "rule": "Every host-facing error names what failed and the next action a host AI or player can take. A bare 'Invalid X' is a recovery dead end. New require/throw literals must add a catalogue row (validator-enforced)."
@@ -112,7 +112,7 @@
   {
    "error": "Adult age must be 21–120",
    "sites": [
-    "lib/core/npc_compiler.dart:165"
+    "lib/core/npc_compiler.dart:168"
    ],
    "category": "state",
    "actionable": "Adult age must be 21–120. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -611,6 +611,14 @@
    "actionable": "Circular route. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Class incompatible with occupation",
+   "sites": [
+    "lib/core/class_build.dart:93"
+   ],
+   "category": "save_integrity",
+   "actionable": "Class incompatible with occupation. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Clock",
    "sites": [
     "lib/core/routes.dart:418"
@@ -734,7 +742,7 @@
   {
    "error": "Conflicting established fact — $k",
    "sites": [
-    "lib/core/repair.dart:45"
+    "lib/core/repair.dart:46"
    ],
    "category": "state",
    "actionable": "Conflicting established fact — $k. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -774,7 +782,7 @@
   {
    "error": "Construct profile conflict",
    "sites": [
-    "lib/core/repair.dart:154"
+    "lib/core/repair.dart:155"
    ],
    "category": "state",
    "actionable": "Construct profile conflict. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -798,7 +806,7 @@
   {
    "error": "Contradictory Jedi path",
    "sites": [
-    "lib/core/repair.dart:150"
+    "lib/core/repair.dart:151"
    ],
    "category": "state",
    "actionable": "Contradictory Jedi path. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1112,7 +1120,7 @@
   {
    "error": "Existing NPC name. Reuse its ID.",
    "sites": [
-    "lib/core/generation.dart:277"
+    "lib/core/generation.dart:292"
    ],
    "category": "state",
    "actionable": "Existing NPC name. Reuse its ID. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1160,7 +1168,7 @@
   {
    "error": "Expected 1–4 NPCs or a Gate",
    "sites": [
-    "lib/core/generation.dart:206"
+    "lib/core/generation.dart:221"
    ],
    "category": "state",
    "actionable": "Expected 1–4 NPCs or a Gate. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1362,7 +1370,7 @@
   {
    "error": "Gate context conflict — $key",
    "sites": [
-    "lib/core/repair.dart:210"
+    "lib/core/repair.dart:211"
    ],
    "category": "state",
    "actionable": "Gate context conflict — $key. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1442,7 +1450,7 @@
   {
    "error": "Identity or location changed",
    "sites": [
-    "lib/core/repair.dart:146"
+    "lib/core/repair.dart:147"
    ],
    "category": "concurrency",
    "actionable": "Identity or location changed. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -1450,7 +1458,7 @@
   {
    "error": "Inactive character",
    "sites": [
-    "lib/core/repair.dart:110"
+    "lib/core/repair.dart:111"
    ],
    "category": "state",
    "actionable": "Inactive character. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1466,15 +1474,23 @@
   {
    "error": "Incompatible $k lock",
    "sites": [
-    "lib/core/npc_compiler.dart:101"
+    "lib/core/npc_compiler.dart:105"
    ],
    "category": "concurrency",
    "actionable": "Incompatible $k lock. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
   },
   {
+   "error": "Incompatible class, path or perk lock",
+   "sites": [
+    "lib/core/class_build.dart:32"
+   ],
+   "category": "save_integrity",
+   "actionable": "Incompatible class, path or perk lock. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Incompatible entity locks",
    "sites": [
-    "lib/core/npc_compiler.dart:81"
+    "lib/core/npc_compiler.dart:84"
    ],
    "category": "concurrency",
    "actionable": "Incompatible entity locks. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -1654,7 +1670,7 @@
   {
    "error": "Invalid Gate slot",
    "sites": [
-    "lib/core/repair.dart:191"
+    "lib/core/repair.dart:192"
    ],
    "category": "validation",
    "actionable": "Invalid Gate slot. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2043,7 +2059,7 @@
   {
    "error": "Invalid generation envelope",
    "sites": [
-    "lib/core/generation.dart:196"
+    "lib/core/generation.dart:211"
    ],
    "category": "validation",
    "actionable": "Invalid generation envelope. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2139,7 +2155,7 @@
   {
    "error": "Invalid lock: ${e.key}",
    "sites": [
-    "lib/core/npc_compiler.dart:91"
+    "lib/core/npc_compiler.dart:94"
    ],
    "category": "concurrency",
    "actionable": "Invalid lock: ${e.key}. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -2355,7 +2371,7 @@
   {
    "error": "Invalid pursuit ledger",
    "sites": [
-    "tools/pursuits.py:191"
+    "tools/pursuits.py:205"
    ],
    "category": "save_integrity",
    "actionable": "Invalid pursuit ledger. Refresh the current scene, check attendance and timing, then preview again."
@@ -2403,7 +2419,7 @@
   {
    "error": "Invalid repair confirmation",
    "sites": [
-    "lib/core/generation.dart:438"
+    "lib/core/generation.dart:453"
    ],
    "category": "validation",
    "actionable": "Invalid repair confirmation. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2471,6 +2487,14 @@
    ],
    "category": "validation",
    "actionable": "Invalid restoration. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
+  },
+  {
+   "error": "Invalid reunion receipt",
+   "sites": [
+    "tools/pursuits.py:200"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid reunion receipt. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
    "error": "Invalid saved itinerary",
@@ -2572,7 +2596,7 @@
   {
    "error": "Invalid spawn reason or locks",
    "sites": [
-    "lib/core/generation.dart:255"
+    "lib/core/generation.dart:270"
    ],
    "category": "concurrency",
    "actionable": "Invalid spawn reason or locks. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -2943,7 +2967,7 @@
   {
    "error": "Malformed repair",
    "sites": [
-    "lib/core/generation.dart:217"
+    "lib/core/generation.dart:232"
    ],
    "category": "state",
    "actionable": "Malformed repair. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -2999,7 +3023,7 @@
   {
    "error": "Missing NPC context",
    "sites": [
-    "lib/core/npc_compiler.dart:76"
+    "lib/core/npc_compiler.dart:79"
    ],
    "category": "input",
    "actionable": "Missing NPC context. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3055,7 +3079,7 @@
   {
    "error": "Missing committed evidence for repair",
    "sites": [
-    "lib/core/generation.dart:235"
+    "lib/core/generation.dart:250"
    ],
    "category": "input",
    "actionable": "Missing committed evidence for repair. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3263,7 +3287,7 @@
   {
    "error": "Nested request",
    "sites": [
-    "lib/core/generation.dart:434"
+    "lib/core/generation.dart:449"
    ],
    "category": "state",
    "actionable": "Nested request. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3328,7 +3352,7 @@
   {
    "error": "No compatible faction",
    "sites": [
-    "lib/core/npc_compiler.dart:133"
+    "lib/core/npc_compiler.dart:136"
    ],
    "category": "state",
    "actionable": "No compatible faction. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3394,7 +3418,7 @@
   {
    "error": "Not a repairable local NPC",
    "sites": [
-    "lib/core/repair.dart:84"
+    "lib/core/repair.dart:85"
    ],
    "category": "state",
    "actionable": "Not a repairable local NPC. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3576,7 +3600,7 @@
   {
    "error": "Private lock",
    "sites": [
-    "lib/core/generation.dart:268"
+    "lib/core/generation.dart:283"
    ],
    "category": "concurrency",
    "actionable": "Private lock. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -3713,7 +3737,7 @@
   {
    "error": "Refresh scene after checkpoint change",
    "sites": [
-    "tools/spotlight.py:121"
+    "tools/spotlight.py:126"
    ],
    "category": "state",
    "actionable": "Refresh scene after checkpoint change. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3762,7 +3786,7 @@
   {
    "error": "Register the NPC before scene entry",
    "sites": [
-    "tools/spotlight.py:119"
+    "tools/spotlight.py:124"
    ],
    "category": "state",
    "actionable": "Register the NPC before scene entry. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4108,7 +4132,7 @@
   {
    "error": "Scene JSON expected",
    "sites": [
-    "lib/core/generation.dart:381"
+    "lib/core/generation.dart:396"
    ],
    "category": "state",
    "actionable": "Scene JSON expected. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4144,6 +4168,14 @@
    ],
    "category": "state",
    "actionable": "Select exactly one current SGR save directory. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Select two different perks from this preview",
+   "sites": [
+    "lib/core/creation_preview.dart:32"
+   ],
+   "category": "save_integrity",
+   "actionable": "Select two different perks from this preview. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
    "error": "Separate relief and desk operations",
@@ -4216,6 +4248,14 @@
    ],
    "category": "state",
    "actionable": "Source does not remember this event. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Specialty outside the eligible pool",
+   "sites": [
+    "lib/core/class_build.dart:112"
+   ],
+   "category": "save_integrity",
+   "actionable": "Specialty outside the eligible pool. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
    "error": "Sponsor is already on the notice",
@@ -4809,7 +4849,7 @@
   {
    "error": "Unknown local NPC",
    "sites": [
-    "lib/core/generation.dart:221"
+    "lib/core/generation.dart:236"
    ],
    "category": "input",
    "actionable": "Unknown local NPC. Supply the missing or corrected value named above and retry; no turn spent."
@@ -4817,7 +4857,7 @@
   {
    "error": "Unknown location",
    "sites": [
-    "lib/core/generation.dart:386"
+    "lib/core/generation.dart:401"
    ],
    "category": "input",
    "actionable": "Unknown location. Supply the missing or corrected value named above and retry; no turn spent."
@@ -4920,6 +4960,14 @@
    "actionable": "Unknown social operation. Supply the missing or corrected value named above and retry; no turn spent."
   },
   {
+   "error": "Unknown specialty",
+   "sites": [
+    "lib/core/class_build.dart:50"
+   ],
+   "category": "save_integrity",
+   "actionable": "Unknown specialty. Refresh the current scene, check attendance and timing, then preview again."
+  },
+  {
    "error": "Unknown story field",
    "sites": [
     "lib/core/story_forge.dart:184"
@@ -4978,7 +5026,7 @@
   {
    "error": "Unsupported Gate lock",
    "sites": [
-    "lib/core/generation.dart:290"
+    "lib/core/generation.dart:305"
    ],
    "category": "concurrency",
    "actionable": "Unsupported Gate lock. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -5146,7 +5194,7 @@
   {
    "error": "Use an existing Gate or valid Gate site",
    "sites": [
-    "lib/core/generation.dart:284"
+    "lib/core/generation.dart:299"
    ],
    "category": "state",
    "actionable": "Use an existing Gate or valid Gate site. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5214,6 +5262,14 @@
    ],
    "category": "state",
    "actionable": "Use corellia [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Use distinct valid paths and specialties",
+   "sites": [
+    "lib/core/class_build.dart:63"
+   ],
+   "category": "input",
+   "actionable": "Use distinct valid paths and specialties. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
    "error": "Use distinct, existing participants",
@@ -5294,6 +5350,14 @@
    ],
    "category": "state",
    "actionable": "Use investigate SEED [THEME] or investigate CASE_ID. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Use listed class and path IDs",
+   "sites": [
+    "lib/core/creation_preview.dart:21"
+   ],
+   "category": "input",
+   "actionable": "Use listed class and path IDs. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
    "error": "Use local time HH:MM",
@@ -5378,7 +5442,7 @@
   {
    "error": "Use spotlight [--host] \"player action\" [up to six NPC IDs]",
    "sites": [
-    "tools/spotlight.py:114"
+    "tools/spotlight.py:119"
    ],
    "category": "state",
    "actionable": "Use spotlight [--host] \"player action\" [up to six NPC IDs]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5546,7 +5610,7 @@
   {
    "error": "Wrong list shape — $path",
    "sites": [
-    "lib/core/repair.dart:240"
+    "lib/core/repair.dart:241"
    ],
    "category": "state",
    "actionable": "Wrong list shape — $path. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5554,7 +5618,7 @@
   {
    "error": "Wrong record shape — $path",
    "sites": [
-    "lib/core/repair.dart:233"
+    "lib/core/repair.dart:234"
    ],
    "category": "state",
    "actionable": "Wrong record shape — $path. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
