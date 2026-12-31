@@ -27,7 +27,7 @@ class RegistryTests(unittest.TestCase):
                       management=[dict(op='equip',slot=slot,item=name)]))['records']
 
     def test_registry_and_legacy(self):
-        self.assertEqual(len(REGISTRY),342)
+        self.assertEqual(len(REGISTRY),396)
         self.assertFalse(set(GEAR) & set(REGISTRY))
         self.assertEqual(len(SIGNATURES),24)
         for name, rule in GEAR.items():
@@ -58,7 +58,7 @@ class RegistryTests(unittest.TestCase):
                     item = REGISTRY[option['name']]
                     self.assertFalse(item['named'])
                     self.assertIn(item['tier'],meta['tier_bands'][rank])
-        self.assertEqual(total,1230)
+        self.assertEqual(total,1429)
         placements={(rank,role):opt['weight'] for rank,roles in pools.items()
                     for role,items in roles.items() for opt in items if opt['name']=='Echani Duelist Silks'}
         self.assertEqual(placements,{('B','Elite'):30,('A','Elite'):15,('S','Elite'):6,('EX','Elite'):6})

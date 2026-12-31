@@ -8,18 +8,22 @@ loot pools are reproducible instead of preserved on trust.
 
 Inputs (pinned revisions, per skills/README.md draft flow):
   test/fixtures/sheet_export.json        verbatim export of the canonical
-                                          sheets (clean8, v7 2026-09-30)
+                                          sheets (clean10 gear fill,
+                                          2026-12-30; Abilities schema v2
+                                          95 rows, Sith Artifacts retained
+                                          at the 5-sample pin pending the
+                                          parallel provenance-schema batch)
   test/fixtures/sheet_export.stamp.json  input revision + sha256 + counts
 
 Outputs:
-  assets/gear_registry.json    342 entries from 345 Weapons/Armor/
+  assets/gear_registry.json    396 entries from 399 Weapons/Armor/
                                Accessories rows (3 duplicate generics
                                dropped, recorded in meta; Nathan's call)
   assets/gate_loot_pools.json  rank x role weighted pools, named items
                                excluded (hand-placed loot)
-  test/fixtures/consumables.json        51 rows, effect-token normalized
-  test/fixtures/crafting.json           399 recipes (288 gear subset)
-  test/fixtures/materials_loc_join.json 21 materials vs sites/LOCs
+  test/fixtures/consumables.json        67 rows, effect-token normalized
+  test/fixtures/crafting.json           469 recipes (334 gear subset)
+  test/fixtures/materials_loc_join.json 33 materials vs sites/LOCs
   test/fixtures/relic_traits.json       27 site relics, flavour only
 
 The fixtures are provisional data in test fixtures until receiving code

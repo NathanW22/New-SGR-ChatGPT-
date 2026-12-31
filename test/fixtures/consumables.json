@@ -7,18 +7,18 @@
   "generator_version": 1,
   "input": {
    "path": "test/fixtures/sheet_export.json",
-   "revision": "clean8-v7-2026-09-30",
-   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "revision": "clean10-gearfill-2026-12-30",
+   "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
    "sheets": {
-    "SGR_Weapons": 215,
-    "SGR_Armor": 78,
-    "SGR_Accessories": 52,
-    "SGR_Consumables": 51,
-    "SGR_Materials": 21,
-    "SGR_Abilities": 5,
+    "SGR_Weapons": 233,
+    "SGR_Armor": 98,
+    "SGR_Accessories": 68,
+    "SGR_Consumables": 67,
+    "SGR_Materials": 33,
+    "SGR_Abilities": 95,
     "SGR_Sith_Artifacts": 5,
-    "SGR_Mods": 95,
-    "SGR_Crafting": 399
+    "SGR_Mods": 107,
+    "SGR_Crafting": 469
    }
   },
   "note": "Provisional: no use/consume op exists in the engine. Effect tokens name the sheet effect only; sheet strings preserved verbatim for traceability."
@@ -348,6 +348,94 @@
    "description": "Overcharged cell."
   },
   {
+   "id": "CSM-9101",
+   "name": "Imperial Issue Stim",
+   "subtype": "Stimulant",
+   "tier": "D",
+   "effect_tokens": [
+    "stamina+2",
+    "discipline+1"
+   ],
+   "sheet_effect": "stamina+2|discipline+1",
+   "duration": "10m",
+   "duration_minutes": 10,
+   "sheet_duration": "10 min",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "imperial",
+    "stimulant",
+    "consumable"
+   ],
+   "description": "Army stim with a discipline edge."
+  },
+  {
+   "id": "CSM-9102",
+   "name": "Imperial Officer Caf",
+   "subtype": "Food",
+   "tier": "D",
+   "effect_tokens": [
+    "satiety:4h",
+    "focus+1"
+   ],
+   "sheet_effect": "sateity 4 hrs|focus+1",
+   "duration": "4h",
+   "duration_minutes": 240,
+   "sheet_duration": "4 hrs",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "imperial",
+    "survival",
+    "consumable"
+   ],
+   "description": "Officer caf ration, bitter and exact."
+  },
+  {
+   "id": "CSM-9103",
+   "name": "Tusken Water Skin",
+   "subtype": "Food",
+   "tier": "D",
+   "effect_tokens": [
+    "satiety:8h",
+    "desert_synergy"
+   ],
+   "sheet_effect": "sateity 8 hrs|desert_synergy",
+   "duration": "8h",
+   "duration_minutes": 480,
+   "sheet_duration": "8 hrs",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "tusken",
+    "survival",
+    "consumable"
+   ],
+   "description": "Bantha-hide water skin, clan filled."
+  },
+  {
+   "id": "CSM-9104",
+   "name": "Tusken Black Melon Draught",
+   "subtype": "Curative",
+   "tier": "D",
+   "effect_tokens": [
+    "cure:poison_minor",
+    "desert_synergy"
+   ],
+   "sheet_effect": "cure minor poison|desert_synergy",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "tusken",
+    "curative",
+    "consumable"
+   ],
+   "description": "Black melon draught for desert toxins."
+  },
+  {
    "id": "CSM-1003",
    "name": "Medkit",
    "subtype": "Medical",
@@ -555,6 +643,117 @@
    "description": "Meditation incense; steadies the mind."
   },
   {
+   "id": "CSM-9105",
+   "name": "Jedi Temple Meditation Tea",
+   "subtype": "Focus",
+   "tier": "C",
+   "effect_tokens": [
+    "focus+2",
+    "calm+1"
+   ],
+   "sheet_effect": "focus+2|calm+1",
+   "duration": "1h",
+   "duration_minutes": 60,
+   "sheet_duration": "1 hr",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "jedi",
+    "focus",
+    "consumable"
+   ],
+   "description": "Temple tea for seated meditation."
+  },
+  {
+   "id": "CSM-9106",
+   "name": "Sith Alchemy Draught",
+   "subtype": "Curative",
+   "tier": "C",
+   "effect_tokens": [
+    "cure:poison",
+    "dark_synergy+1"
+   ],
+   "sheet_effect": "cure poison|dark_synergy+1",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "sith",
+    "curative",
+    "consumable"
+   ],
+   "description": "Alchemy draught that burns poison out."
+  },
+  {
+   "id": "CSM-9107",
+   "name": "Mandalorian Field Ration",
+   "subtype": "Food",
+   "tier": "C",
+   "effect_tokens": [
+    "satiety:12h",
+    "stamina+1"
+   ],
+   "sheet_effect": "sateity 12 hrs|stamina+1",
+   "duration": "12h",
+   "duration_minutes": 720,
+   "sheet_duration": "12 hrs",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "mandalorian",
+    "survival",
+    "consumable"
+   ],
+   "description": "Clan field ration, dense and salted."
+  },
+  {
+   "id": "CSM-9108",
+   "name": "Rebel Field Medpac",
+   "subtype": "Medical",
+   "tier": "C",
+   "effect_tokens": [
+    "heal:4d6",
+    "morale+1"
+   ],
+   "sheet_effect": "heal 4d6|morale+1",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "rebel",
+    "healing",
+    "consumable"
+   ],
+   "description": "Cell medpac with Alliance markings."
+  },
+  {
+   "id": "CSM-9109",
+   "name": "Cartel Enforcer Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "C",
+   "effect_tokens": [
+    "accuracy+2",
+    "intimidate+2"
+   ],
+   "sheet_effect": "accuracy+2|intimidate+2",
+   "duration": "3m",
+   "duration_minutes": 3,
+   "sheet_duration": "3 min",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "hutt",
+    "cartel",
+    "combat_drug",
+    "consumable"
+   ],
+   "description": "Enforcer adrenal, dosed for presence."
+  },
+  {
    "id": "CSM-1004",
    "name": "Advanced Medkit",
    "subtype": "Medical",
@@ -746,6 +945,118 @@
    "description": "Illegal glitterstim spice. Highly addictive."
   },
   {
+   "id": "CSM-9110",
+   "name": "Jedi Field Bacta Wrap",
+   "subtype": "Medical",
+   "tier": "B",
+   "effect_tokens": [
+    "heal:5d6",
+    "focus+1"
+   ],
+   "sheet_effect": "heal 5d6|focus+1",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "jedi",
+    "healing",
+    "consumable"
+   ],
+   "description": "Bacta wrap carried on Jedi field missions."
+  },
+  {
+   "id": "CSM-9111",
+   "name": "Sith War Stim",
+   "subtype": "Combat_Drug",
+   "tier": "B",
+   "effect_tokens": [
+    "accuracy+2",
+    "damage+2",
+    "dark_synergy+1"
+   ],
+   "sheet_effect": "accuracy+2|damage+2|dark_synergy+1",
+   "duration": "3m",
+   "duration_minutes": 3,
+   "sheet_duration": "3 min",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "sith",
+    "combat_drug",
+    "consumable"
+   ],
+   "description": "War stim issued to Sith trooper assault units."
+  },
+  {
+   "id": "CSM-9112",
+   "name": "Mandalorian Combat Stim",
+   "subtype": "Stimulant",
+   "tier": "B",
+   "effect_tokens": [
+    "stamina+4",
+    "honor_synergy"
+   ],
+   "sheet_effect": "stamina+4|honor_synergy",
+   "duration": "20m",
+   "duration_minutes": 20,
+   "sheet_duration": "20 min",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "mandalorian",
+    "stimulant",
+    "consumable"
+   ],
+   "description": "Clan combat stim, taken standing."
+  },
+  {
+   "id": "CSM-9113",
+   "name": "Hutt Cartel Spice Cake",
+   "subtype": "Food",
+   "tier": "B",
+   "effect_tokens": [
+    "satiety:24h",
+    "diplomacy+1"
+   ],
+   "sheet_effect": "sateity 24 hrs|diplomacy+1",
+   "duration": "24h",
+   "duration_minutes": 1440,
+   "sheet_duration": "24 hrs",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "hutt",
+    "cartel",
+    "survival",
+    "consumable"
+   ],
+   "description": "Banquet spice cake from a kajidic kitchen."
+  },
+  {
+   "id": "CSM-9114",
+   "name": "Nightsister Ichor Draught",
+   "subtype": "Focus",
+   "tier": "B",
+   "effect_tokens": [
+    "focus+3",
+    "ichor_synergy"
+   ],
+   "sheet_effect": "focus+3|ichor_synergy",
+   "duration": "1h",
+   "duration_minutes": 60,
+   "sheet_duration": "1 hr",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "nightsister",
+    "focus",
+    "consumable"
+   ],
+   "description": "Ichor draught for rite focus."
+  },
+  {
    "id": "CSM-1005",
    "name": "Trauma Kit",
    "subtype": "Medical",
@@ -910,6 +1221,51 @@
     "consumable"
    ],
    "description": "Heavy weapons power cell."
+  },
+  {
+   "id": "CSM-9115",
+   "name": "Rebel Guerrilla Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "A",
+   "effect_tokens": [
+    "accuracy+3",
+    "damage+3",
+    "stealth+1"
+   ],
+   "sheet_effect": "accuracy+3|damage+3|stealth+1",
+   "duration": "5m",
+   "duration_minutes": 5,
+   "sheet_duration": "5 min",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "rebel",
+    "combat_drug",
+    "consumable"
+   ],
+   "description": "SpecForce adrenal for hit-and-fade work."
+  },
+  {
+   "id": "CSM-9116",
+   "name": "Nightsister Healing Poultice",
+   "subtype": "Medical",
+   "tier": "A",
+   "effect_tokens": [
+    "heal:7d6",
+    "ichor_synergy"
+   ],
+   "sheet_effect": "heal 7d6|ichor_synergy",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "nightsister",
+    "healing",
+    "consumable"
+   ],
+   "description": "Ichor poultice bound in clan cloth."
   },
   {
    "id": "CSM-1006",

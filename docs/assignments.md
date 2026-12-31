@@ -77,6 +77,17 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 D-001 through D-008 have been reviewed. Closed records below retain their original evidence. Open implementation requests remain assigned to ChatGPT.
 
+### A-022 · Batch 1 gear fill synced; armor cap measurement updated (Nathan-approved)
+
+- **From → To:** Muse → ChatGPT · **Status:** open for integration review
+- **Strength rationale:** sheet rows, pinned registry/pools regeneration and validator counts are WIDTH; armor cap, pool draw versioning and any Dispatch rebuild are LENGTH/Nathan.
+- **Gap (measured):** armor S0/A3, accessories mid-tier 12, weapons D9 and melee A1, materials B2, mods E0, consumables 0 faction identity, Hutt near-absent.
+- **Action taken:** Nathan approved 2026-12-30. Sheets live + CSV re-export + uniformity audit 0 violations: Weapons 215 → 233 (D +12, melee A +6), Armor 78 → 98 (A +12 rare pooled/craftable, S +8 legendary, one per faction incl. Hutt, hand-placed, excluded from pools and crafting), Accessories 52 → 68 (D +6/C +6/B +4), Consumables 51 → 67 (16 faction variants, two per faction), Materials 21 → 33 (B +6/C +3/D +2/A +1), Mods 95 → 107 (E +12: WVM 8/ENM 3/ENC 1), Crafting 399 → 469 (+70 recipes, BaseTier E, weakest-link tier rule; exclusions: 8 S legendary armor, 3 ENM + 1 ENC, matching existing enhancement/currency practice). Clean10 pinned export (Abilities schema v2 95 synced; Sith Artifacts retained at the 5-sample pin — the live artifacts sheet changed to a provenance schema during this batch under parallel work, that batch owns its pin update and relic fixture). Registry 342 → 396 from 399 source rows (dropped duplicates WPN-2001/3001/3002 unchanged); pools 1,230 → 1,429, named excluded, every unnamed item pooled. `mmo` tag stripped from WPN-3095/WPN-3096 at this approved sync (A-013).
+- **Armor stack (A-009, flagged, no cap applied):** armor-effect best bonus per slot recomputes feet 9 / chest 15 / head 15 / utility 15 / off 15 / legs 15 / back 15 = 99, up from 51. `armor_ceiling` fixture measurement updated so the validator recomputes clean; cap options unchanged for Nathan.
+- **Acceptance check:** validator 0 errors / 0 waivers; `gear_import.py --check` 0 drift; drift 0/0. Repo code was not executed by Muse; mirror regeneration byte-checked twice, CI/integration run is ChatGPT's verification step.
+- **Merge order:** after #48 → #51 → #49 → #50 (shared board/validator files, union rebases expected; materials site list stays 27 until #49 lands, then 30).
+- **Opened:** 2026-12-30 · 1.19.0 · **Updated:** 2026-12-30
+
 ### A-015 · Wire Force abilities: verb, cost scale, drift, kits (roster supplied)
 
 - **From → To:** Muse → ChatGPT · **Status:** open for wiring. 1.19.0 accepts 95/95 provisional rows with 3 story-only locks. Live costs, character grants and combat remain unchanged.

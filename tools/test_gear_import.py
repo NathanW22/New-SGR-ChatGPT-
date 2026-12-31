@@ -56,10 +56,10 @@ class GearImportTests(unittest.TestCase):
         relics = load('relic_traits.json')
         for doc in (consumables, crafting, materials, relics):
             self.assertEqual(doc['meta']['status'], 'fixture')
-        self.assertEqual(len(consumables['consumables']), 51)
-        self.assertEqual(len(crafting['recipes']), 399)
-        self.assertEqual(crafting['counts']['gear_subset'], 288)
-        self.assertEqual(len(materials['materials']), 21)
+        self.assertEqual(len(consumables['consumables']), 67)
+        self.assertEqual(len(crafting['recipes']), 469)
+        self.assertEqual(crafting['counts']['gear_subset'], 334)
+        self.assertEqual(len(materials['materials']), 33)
         self.assertEqual(len(materials['site_materials']), 27)
         self.assertEqual(len(relics['relics']), 27)
 
@@ -99,7 +99,7 @@ class GearImportTests(unittest.TestCase):
             (ROOT / 'assets/gear_registry.json').read_text(
                 encoding='utf-8'))
         meta = registry['meta']
-        self.assertEqual(len(registry['gear']), 342)
+        self.assertEqual(len(registry['gear']), 396)
         self.assertEqual(meta['generator'], 'tools/gear_import.py')
         self.assertEqual(
             {d['id'] for d in meta['dropped_duplicates']},
