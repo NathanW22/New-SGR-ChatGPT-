@@ -2906,6 +2906,168 @@ def force_vocabulary_errors(fixture, shipped_counts):
     return errors
 
 
+CAREERS_FORCE_PATHS = ('jedi_order', 'sith_collective',
+                       'nightsister_clan', 'independent_force_adept')
+CAREERS_FORCE_HIDDEN = ('LOC027', 'LOC028', 'LOC032', 'LOC033')
+CAREERS_FORCE_BANNED = ('magic', 'magick', 'sorcerer', 'kotor',
+                        'old republic the game', 'swtor', 'fallen order',
+                        'jedi academy', 'battlefront')
+CAREERS_FORCE_NOT_LEARNABLE = ('FRC-0071', 'FRC-0072', 'FRC-0073')
+
+
+def careers_force_errors(fixture):
+    """A-030: Force career paths (careers.force.v1).
+
+    Four catalog-backed paths (JEDI/SITH/NIGH classes plus the
+    unaffiliated Independent Force Adept), five ranks and twelve
+    seeded jobs each, FRC synergies inside the 95-ability roster,
+    gear progression with no S-tier named canon rows (owner-bound,
+    A-025), no jobs on hidden sites, corruption by provenance and
+    witnessed choice only, payout/effect values as engine tokens.
+    """
+    check = 'careers.force'
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'careers.force.v1':
+        return [(check, 'careers_force',
+                 'schema must be careers.force.v1')]
+    errors = []
+    text = json.dumps(fixture).lower()
+    for banned in CAREERS_FORCE_BANNED:
+        if banned in text:
+            errors.append((check, banned,
+                           f'banned term {banned!r} in Force career '
+                           'data (Force/ichor lock, no source titles)'))
+    paths = fixture.get('paths') or []
+    if [p.get('id') for p in paths] != list(CAREERS_FORCE_PATHS):
+        errors.append((check, 'paths',
+                       f'paths must be {CAREERS_FORCE_PATHS} in order'))
+    job_ids = set()
+    totals = {'ranks': 0, 'jobs': 0, 'ambition_steps': 0,
+              'narrator_cards': 0, 'specializations': 0,
+              'ability_synergies': 0, 'gear_rows': 0}
+    for path in paths:
+        pid = path.get('id')
+        for key in ('fantasy', 'entry_requirements', 'core_loop_verbs',
+                    'economy', 'endgame_mastery', 'corruption_rule'):
+            if not path.get(key):
+                errors.append((check, str(pid), f'missing {key}'))
+        if path.get('corruption_rule') != \
+                'provenance_and_witnessed_choice_only_never_automatic':
+            errors.append((check, str(pid),
+                           'corruption must be provenance/witnessed, '
+                           'never automatic'))
+        ranks = path.get('ranks') or []
+        totals['ranks'] += len(ranks)
+        if [r.get('rank') for r in ranks] != [1, 2, 3, 4, 5] or \
+                any(not r.get('unlocks') for r in ranks):
+            errors.append((check, str(pid),
+                           'need 5 sequential ranks with unlocks'))
+        jobs = path.get('jobs') or []
+        totals['jobs'] += len(jobs)
+        if len(jobs) != 12:
+            errors.append((check, str(pid),
+                           f'need 12 seeded jobs, got {len(jobs)}'))
+        tiers = [j.get('tier') for j in jobs]
+        for tier in 'EDCBAS':
+            if tier not in tiers:
+                errors.append((check, str(pid),
+                               f'job tiers must cover {tier}'))
+        verbs = set(path.get('core_loop_verbs') or [])
+        for job in jobs:
+            jid = job.get('id')
+            if jid in job_ids:
+                errors.append((check, str(jid), 'duplicate job id'))
+            job_ids.add(jid)
+            if job.get('loc_id') in CAREERS_FORCE_HIDDEN or \
+                    not re.fullmatch(r'LOC0(0[1-9]|[12][0-9]|3[0-4])',
+                                     job.get('loc_id') or ''):
+                errors.append((check, str(jid),
+                               'job loc_id must be a public seed '
+                               'location, never a hidden site'))
+            if job.get('verb') not in verbs:
+                errors.append((check, str(jid),
+                               'job verb must be a core-loop verb'))
+            if not (job.get('payout_token') or '').startswith(
+                    'engine:payout:career_force:'):
+                errors.append((check, str(jid),
+                               'payout must be an engine token, '
+                               'never an invented number'))
+        steps = path.get('ambition_steps') or []
+        totals['ambition_steps'] += len(steps)
+        if len(steps) != 6:
+            errors.append((check, str(pid), 'need 6 ambition steps'))
+        cards = path.get('narrator_cards') or []
+        totals['narrator_cards'] += len(cards)
+        if [c.get('rank') for c in cards] != [1, 2, 3, 4, 5]:
+            errors.append((check, str(pid),
+                           'need one narrator card per rank'))
+        specs = path.get('specializations') or []
+        totals['specializations'] += len(specs)
+        if len(specs) < 4:
+            errors.append((check, str(pid),
+                           'need >=4 specializations'))
+        syn = path.get('ability_synergies') or []
+        totals['ability_synergies'] += len(syn)
+        if len(syn) < 8:
+            errors.append((check, str(pid),
+                           'need >=8 FRC synergies'))
+        for row in syn:
+            frc = row.get('frc') or ''
+            if not re.fullmatch(r'FRC-00[0-9]{2}', frc) or \
+                    not 1 <= int(frc[-2:]) <= 95:
+                errors.append((check, str(pid),
+                               f'FRC id {frc!r} outside the '
+                               '95-ability roster'))
+            if frc in CAREERS_FORCE_NOT_LEARNABLE:
+                errors.append((check, str(pid),
+                               f'{frc} is not learnable; it cannot '
+                               'be a career synergy'))
+        gear = path.get('gear_progression') or []
+        totals['gear_rows'] += len(gear)
+        if len(gear) < 10:
+            errors.append((check, str(pid),
+                           'need >=10 gear progression rows'))
+        for row in gear:
+            if row.get('tier') == 'S':
+                errors.append((check, str(pid),
+                               'S-tier named canon gear is '
+                               'owner-bound (A-025), never career '
+                               'progression stock'))
+            if not re.fullmatch(
+                    r'(WPN|ARM|CLO|CSM|MAT)-[0-9]{4}',
+                    row.get('item_id') or ''):
+                errors.append((check, str(pid),
+                               f"gear id {row.get('item_id')!r} "
+                               'off the table ID pattern'))
+        if len(path.get('danger_failure_states') or []) < 5:
+            errors.append((check, str(pid),
+                           'need >=5 danger/failure states'))
+        if len(path.get('faction_interactions') or []) < 5:
+            errors.append((check, str(pid),
+                           'need >=5 faction interactions'))
+        if len(path.get('rival_peer_hooks') or []) < 4:
+            errors.append((check, str(pid),
+                           'need >=4 rival/peer NPC hooks'))
+    by_id = {p.get('id'): p for p in paths}
+    jedi_specs = {s.get('id') for s in
+                  (by_id.get('jedi_order') or {}).get(
+                      'specializations') or []}
+    if not {'guardian', 'consular', 'sentinel'} <= jedi_specs:
+        errors.append((check, 'jedi_order',
+                       'Guardian/Consular/Sentinel specializations '
+                       'are catalog classes and must be present'))
+    if 'ichor' not in json.dumps(
+            by_id.get('nightsister_clan') or {}).lower():
+        errors.append((check, 'nightsister_clan',
+                       'ichor tradition vocabulary required'))
+    counts = fixture.get('counts') or {}
+    want = dict(totals, paths=len(paths))
+    if counts != want:
+        errors.append((check, 'counts',
+                       f'counts {counts} != recomputed {want}'))
+    return errors
+
+
 def staged_gate_source(root, rel):
     """Read proposed rows as data. Never patch the running engine."""
     proposal = _read(root, 'test/fixtures/gate_sites_121.patch')
@@ -7157,6 +7319,17 @@ def check(root):
                 json.loads(canon_src), seed_ids, surfaces):
             rep.error(check_name, key, message)
 
+    # --- Force career paths fixture (A-030) ---------------------------
+    # test/fixtures/careers_force.v1.json is the careers.force.v1
+    # pre-fill (Jedi/Sith/Nightsister/Independent Adept) ahead of any
+    # career verb (LENGTH wiring, A-030). Presence-aware.
+    careers_force_src = _read(root, 'test/fixtures/careers_force.v1.json')
+    if not careers_force_src:
+        rep.skipped.append('Force careers fixture (absent)')
+    else:
+        for check_name, key, message in careers_force_errors(
+                json.loads(careers_force_src)):
+            rep.error(check_name, key, message)
     # --- artifact provenance + corruption fixtures (A-026) ------------
     # test/fixtures/artifact_provenance.v2.json is the
     # artifact.provenance.v2 roster (Sith Artifacts schema v3: 1-2

@@ -24,7 +24,8 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
                              public_event_errors,
-                             transfer_parity_errors)
+                             transfer_parity_errors,
+                             careers_force_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -1177,6 +1178,52 @@ class AccordHeatTests(unittest.TestCase):
         fixture = self._fixture()
         fixture['meta']['purpose'] += ' gta'
         self.assertTrue(accord_heat_errors(fixture))
+
+
+class CareersForceTests(unittest.TestCase):
+    """A-030: 4 Force paths x 5 ranks x 12 jobs; mutations bite."""
+
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/careers_force.v1.json')
+                          .read_text(encoding='utf-8'))
+
+    def test_force_careers_clean(self):
+        fixture = self._fixture()
+        self.assertEqual(careers_force_errors(fixture), [])
+        self.assertEqual(fixture['counts']['jobs'], 48)
+
+    def test_mutations_bite(self):
+        import copy
+        cases = []
+        f = self._fixture(); f['paths'] = f['paths'][:3]
+        cases.append(('dropped path', f))
+        f = self._fixture(); f['paths'][0]['jobs'].pop()
+        cases.append(('dropped job', f))
+        f = self._fixture()
+        f['paths'][0]['jobs'][0]['loc_id'] = 'LOC032'
+        cases.append(('hidden site job', f))
+        f = self._fixture()
+        f['paths'][1]['ability_synergies'][0]['frc'] = 'FRC-0071'
+        cases.append(('not-learnable synergy', f))
+        f = self._fixture()
+        f['paths'][1]['gear_progression'][0]['tier'] = 'S'
+        cases.append(('S canon gear in progression', f))
+        f = self._fixture()
+        f['paths'][2]['corruption_rule'] = 'automatic_for_sith'
+        cases.append(('automatic corruption', f))
+        f = self._fixture()
+        f['paths'][3]['jobs'][0]['payout_token'] = '500 credits'
+        cases.append(('invented payout number', f))
+        f = self._fixture()
+        f['paths'][0]['fantasy'] += ' pure magic'
+        cases.append(('canon wording', f))
+        f = self._fixture(); f['counts']['jobs'] = 47
+        cases.append(('counts drift', f))
+        for label, mutated in cases:
+            with self.subTest(label=label):
+                self.assertTrue(careers_force_errors(
+                    copy.deepcopy(mutated)), label)
+
 
 if __name__ == '__main__':
     unittest.main()

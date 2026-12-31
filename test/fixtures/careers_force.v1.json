@@ -1,0 +1,2177 @@
+{
+  "schema": "careers.force.v1",
+  "source": "docs/careers-force.md (A-030)",
+  "revision": "a030-1",
+  "status": "provisional_fixture_until_wiring",
+  "audit": {
+    "catalog_source": "lib/core/npc_catalog.dart",
+    "seed_npcs": 211,
+    "seed_locations": 34,
+    "jedi_classes": 10,
+    "sith_classes": 8,
+    "nightsister_classes": 7,
+    "independent_force_adept_classes": 1,
+    "faction_kits": [
+      "JEDI Temple issue",
+      "SITH Collective issue",
+      "NIGH Clan supplies"
+    ],
+    "abilities": "FRC-0001..FRC-0095",
+    "ambition_aims_existing": 12,
+    "career_exercises_existing": 12,
+    "flagged_additions": [
+      "temple_guardian specialization",
+      "grey wanderer alias for independent adept"
+    ],
+    "excluded_adjacent": "FORB Keepers of the Forbidden: ritual cell, not a Force tradition in the catalog; left to its own group"
+  },
+  "invariants": {
+    "engine_calculates": "payout and effect values are tokens; the engine owns every number",
+    "corruption": "provenance_and_witnessed_choice_only_never_automatic",
+    "canon_gear": "no S-tier named canon gear in progression; owner-bound per A-025",
+    "hidden_sites": "no jobs at LOC027 LOC028 LOC032 LOC033",
+    "pc_speech": "narrator cards never write player speech"
+  },
+  "paths": [
+    {
+      "id": "jedi_order",
+      "name": "Jedi Order",
+      "faction": "JEDI",
+      "status": "existing",
+      "catalog_classes": [
+        "Guardian",
+        "Consular",
+        "Sentinel",
+        "Healer",
+        "Jedi Guardian",
+        "Jedi Sentinel",
+        "Jedi Consular",
+        "Jedi Healer",
+        "Librarian",
+        "Temple Artisan"
+      ],
+      "catalog_paths": [
+        "Light Side",
+        "Jedi Discipline",
+        "Gate Containment"
+      ],
+      "fantasy": "The peacekeeper who is sent where a blaster would make it worse: negotiate first, shield second, duel last, and answer to a Council that weighs every witnessed choice.",
+      "identity_tokens": [
+        "negotiator_first",
+        "shield_of_others",
+        "answerable_to_council",
+        "gate_containment_duty"
+      ],
+      "entry_requirements": {
+        "force_sensitivity": "engine:threshold:force_sensitive",
+        "sponsor": "temple_or_master_sponsor",
+        "oath": "order_discipline_oath",
+        "starting_kit_origin": "Temple issue",
+        "barred_if": [
+          "active_aurek_custody",
+          "unresolved_dark_drift_witnessed"
+        ]
+      },
+      "specializations": [
+        {
+          "id": "guardian",
+          "status": "existing_class",
+          "focus": "duel_and_protection",
+          "signature_frc": [
+            "FRC-0005",
+            "FRC-0017",
+            "FRC-0095"
+          ]
+        },
+        {
+          "id": "consular",
+          "status": "existing_class",
+          "focus": "negotiation_and_force_depth",
+          "signature_frc": [
+            "FRC-0011",
+            "FRC-0047",
+            "FRC-0062"
+          ]
+        },
+        {
+          "id": "sentinel",
+          "status": "existing_class",
+          "focus": "investigation_and_resistance",
+          "signature_frc": [
+            "FRC-0018",
+            "FRC-0036",
+            "FRC-0089"
+          ]
+        },
+        {
+          "id": "healer",
+          "status": "existing_class",
+          "focus": "triage_and_restoration",
+          "signature_frc": [
+            "FRC-0003",
+            "FRC-0052",
+            "FRC-0081"
+          ]
+        },
+        {
+          "id": "librarian_artisan",
+          "status": "existing_class",
+          "focus": "archive_and_hilt_craft",
+          "signature_frc": [
+            "FRC-0092",
+            "FRC-0084",
+            "FRC-0018"
+          ]
+        },
+        {
+          "id": "temple_guardian",
+          "status": "flagged_addition",
+          "focus": "temple_watch_and_ceremonial_guard",
+          "signature_frc": [
+            "FRC-0029",
+            "FRC-0035",
+            "FRC-0005"
+          ],
+          "note": "Implied by Temple Guard gear rows (CLO-6013, ARM-5087); no catalog class yet. Nathan/ChatGPT to confirm before it becomes a selectable class."
+        }
+      ],
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Initiate",
+          "unlocks": [
+            "temple_issue_kit",
+            "supervised_missions"
+          ],
+          "gate": "entry"
+        },
+        {
+          "rank": 2,
+          "title": "Padawan",
+          "unlocks": [
+            "master_pairing",
+            "training_saber_issue",
+            "solo_errands"
+          ],
+          "gate": "rank_1_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 3,
+          "title": "Jedi Knight",
+          "unlocks": [
+            "knighting_trial",
+            "own_lightsaber",
+            "republic_liaison_cases"
+          ],
+          "gate": "rank_2_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 4,
+          "title": "Jedi Master",
+          "unlocks": [
+            "padawan_of_own",
+            "council_briefings",
+            "a_rank_gate_cases"
+          ],
+          "gate": "rank_3_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 5,
+          "title": "Council Voice",
+          "unlocks": [
+            "council_seat_voice",
+            "order_policy_cases",
+            "s_rank_gate_cases"
+          ],
+          "gate": "rank_4_standing_and_witnessed_deed"
+        }
+      ],
+      "core_loop_verbs": [
+        "negotiate",
+        "shield",
+        "investigate",
+        "heal",
+        "contain_gate",
+        "escort",
+        "mediate",
+        "duel"
+      ],
+      "ability_synergies": [
+        {
+          "frc": "FRC-0009",
+          "use": "sense_the_room_before_speaking"
+        },
+        {
+          "frc": "FRC-0012",
+          "use": "de_escalate_crowds"
+        },
+        {
+          "frc": "FRC-0002",
+          "use": "deflect_a_checkpoint_witnessed_drift_risk"
+        },
+        {
+          "frc": "FRC-0005",
+          "use": "shield_others_under_fire"
+        },
+        {
+          "frc": "FRC-0003",
+          "use": "field_triage"
+        },
+        {
+          "frc": "FRC-0018",
+          "use": "read_an_object_history"
+        },
+        {
+          "frc": "FRC-0037",
+          "use": "nonlethal_restraint"
+        },
+        {
+          "frc": "FRC-0084",
+          "use": "purify_a_bled_crystal"
+        },
+        {
+          "frc": "FRC-0062",
+          "use": "coordinate_a_defense"
+        },
+        {
+          "frc": "FRC-0070",
+          "use": "story_gated_containment_rite"
+        }
+      ],
+      "gear_progression": [
+        {
+          "item_id": "CLO-6044",
+          "name": "Jedi Field Tunic",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "WPN-3113",
+          "name": "Jedi Traveler Staff",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "CLO-6045",
+          "name": "Jedi Pathfinder Cloak",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "WPN-2068",
+          "name": "Jedi Padawan Training Staff",
+          "tier": "D",
+          "stage": "padawan"
+        },
+        {
+          "item_id": "WPN-1002",
+          "name": "Training Lightsaber Hilt",
+          "tier": "D",
+          "stage": "padawan"
+        },
+        {
+          "item_id": "CLO-6059",
+          "name": "Jedi Archivist Robe",
+          "tier": "C",
+          "stage": "knight"
+        },
+        {
+          "item_id": "CSM-9105",
+          "name": "Jedi Temple Meditation Tea",
+          "tier": "C",
+          "stage": "knight"
+        },
+        {
+          "item_id": "WPN-1001",
+          "name": "Standard Lightsaber Hilt",
+          "tier": "B",
+          "stage": "knight"
+        },
+        {
+          "item_id": "CLO-6065",
+          "name": "Jedi Knight Field Cloak",
+          "tier": "B",
+          "stage": "knight"
+        },
+        {
+          "item_id": "CLO-6013",
+          "name": "Temple Guard Robe",
+          "tier": "B",
+          "stage": "temple_watch"
+        },
+        {
+          "item_id": "CSM-9110",
+          "name": "Jedi Field Bacta Wrap",
+          "tier": "B",
+          "stage": "field"
+        },
+        {
+          "item_id": "ARM-5087",
+          "name": "Jedi Temple Guard Vambraces",
+          "tier": "A",
+          "stage": "master"
+        },
+        {
+          "item_id": "WPN-2071",
+          "name": "Jedi Battlemaster Staff",
+          "tier": "A",
+          "stage": "master"
+        },
+        {
+          "item_id": "MAT-3001",
+          "name": "Kyber Crystal",
+          "tier": "A",
+          "stage": "hilt_rite"
+        }
+      ],
+      "economy": {
+        "income_model": "order_stipend_plus_republic_liaison_fees",
+        "income_token": "engine:payout:career_force:stipend",
+        "costs": [
+          "travel_requisition",
+          "hilt_components",
+          "archive_access",
+          "medical_supplies"
+        ],
+        "cost_token": "engine:cost:career_force:order",
+        "wealth_rule": "personal_enrichment_is_a_discipline_flag_not_a_goal"
+      },
+      "danger_failure_states": [
+        {
+          "id": "council_censure",
+          "trigger": "witnessed_dark_drift_or_broken_oath",
+          "effect_token": "engine:standing:jedi:censure"
+        },
+        {
+          "id": "expulsion_review",
+          "trigger": "repeated_censure",
+          "effect_token": "engine:standing:jedi:expulsion_review"
+        },
+        {
+          "id": "fall_risk",
+          "trigger": "dark_drift_threshold_crossed_by_witnessed_choices",
+          "effect_token": "engine:drift:dark:review"
+        },
+        {
+          "id": "hostage_leverage",
+          "trigger": "reputation_makes_the_jedi_the_prize",
+          "effect_token": "engine:heat:targeted"
+        },
+        {
+          "id": "gate_bleed_exposure",
+          "trigger": "containment_duty_at_a_bleed",
+          "effect_token": "engine:condition:gate_exposure"
+        },
+        {
+          "id": "political_scandal",
+          "trigger": "senate_faction_uses_a_jedi_error",
+          "effect_token": "engine:standing:republic:scandal"
+        }
+      ],
+      "faction_interactions": [
+        {
+          "faction": "REPU",
+          "relation": "liaison_and_general_duty"
+        },
+        {
+          "faction": "SITH",
+          "relation": "declared_opposition"
+        },
+        {
+          "faction": "AEGI",
+          "relation": "custody_referrals_and_penitent_cases"
+        },
+        {
+          "faction": "ARCA",
+          "relation": "archive_access_and_relic_custody"
+        },
+        {
+          "faction": "NIGH",
+          "relation": "wary_respect_ichor_tradition"
+        },
+        {
+          "faction": "HUNT",
+          "relation": "bounty_posters_never_on_order_business"
+        }
+      ],
+      "rival_peer_hooks": [
+        {
+          "npc_id": "JEDI001",
+          "role": "master_exemplar"
+        },
+        {
+          "npc_id": "JEDI002",
+          "role": "council_scrutiny"
+        },
+        {
+          "npc_id": "JEDI009",
+          "role": "kyber_guardian_peer"
+        },
+        {
+          "npc_id": "JEDI007",
+          "role": "penitent_warning"
+        },
+        {
+          "npc_id": "SITH008",
+          "role": "front_line_rival"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "CRF-JED-01",
+          "title": "Escort a relief convoy past a checkpoint",
+          "loc_id": "LOC015",
+          "faction": "REPU",
+          "tier": "E",
+          "verb": "escort",
+          "hook": "Naboo courtesy hides a manifest that does not match the cargo.",
+          "payout_token": "engine:payout:career_force:e",
+          "failure_token": "engine:consequence:career_force:e"
+        },
+        {
+          "id": "CRF-JED-02",
+          "title": "Settle a vaporator dispute before blasters",
+          "loc_id": "LOC023",
+          "faction": "NONE",
+          "tier": "E",
+          "verb": "mediate",
+          "hook": "Two families, one well, and a fixer selling both sides the same water rights.",
+          "payout_token": "engine:payout:career_force:e",
+          "failure_token": "engine:consequence:career_force:e"
+        },
+        {
+          "id": "CRF-JED-03",
+          "title": "Read a recovered courier satchel",
+          "loc_id": "LOC001",
+          "faction": "ARCA",
+          "tier": "D",
+          "verb": "investigate",
+          "hook": "Psychometry on the clasp shows a handoff the courier denies making.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-JED-04",
+          "title": "Guard a kyber survey team in the ice",
+          "loc_id": "LOC004",
+          "faction": "JEDI",
+          "tier": "D",
+          "verb": "shield",
+          "hook": "Mining cuts run deep and the crystal song turns to a scream.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-JED-05",
+          "title": "Triage a field hospital under shelling",
+          "loc_id": "LOC025",
+          "faction": "REPU",
+          "tier": "D",
+          "verb": "heal",
+          "hook": "Stretcher canvas, one surgeon, and a gate rumour moving through the wards.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-JED-06",
+          "title": "Negotiate a clan ceasefire at the forge",
+          "loc_id": "LOC006",
+          "faction": "MAND",
+          "tier": "C",
+          "verb": "negotiate",
+          "hook": "Honour debts on both sides; a Jedi word is the only neutral currency.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-JED-07",
+          "title": "Contain a bleed in a crystal cave",
+          "loc_id": "LOC021",
+          "faction": "JEDI",
+          "tier": "C",
+          "verb": "contain_gate",
+          "hook": "Dust falls upward and delegates argue over what the caves are worth.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-JED-08",
+          "title": "Recover a stolen archive crate",
+          "loc_id": "LOC007",
+          "faction": "CRIM",
+          "tier": "C",
+          "verb": "investigate",
+          "hook": "The fence will sell it back, but the buyer list matters more than the crate.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-JED-09",
+          "title": "Defend a refugee column on the canopy road",
+          "loc_id": "LOC020",
+          "faction": "EXIL",
+          "tier": "B",
+          "verb": "shield",
+          "hook": "Honour debts outlive debtors; the Shadowlands keep what falls.",
+          "payout_token": "engine:payout:career_force:b",
+          "failure_token": "engine:consequence:career_force:b"
+        },
+        {
+          "id": "CRF-JED-10",
+          "title": "Mediate a corporate charter seizure",
+          "loc_id": "LOC029",
+          "faction": "CORP",
+          "tier": "B",
+          "verb": "mediate",
+          "hook": "Every door reads a badge and every badge reads a price.",
+          "payout_token": "engine:payout:career_force:b",
+          "failure_token": "engine:consequence:career_force:b"
+        },
+        {
+          "id": "CRF-JED-11",
+          "title": "Face a terror operative at the front",
+          "loc_id": "LOC025",
+          "faction": "SITH",
+          "tier": "A",
+          "verb": "duel",
+          "hook": "A named rival chooses the ground; the Council will read the report.",
+          "payout_token": "engine:payout:career_force:a",
+          "failure_token": "engine:consequence:career_force:a"
+        },
+        {
+          "id": "CRF-JED-12",
+          "title": "Seal a cathedral-scale bleed",
+          "loc_id": "LOC004",
+          "faction": "JEDI",
+          "tier": "S",
+          "verb": "contain_gate",
+          "hook": "A rite, not a duel: hold the line while the crystal is purified.",
+          "payout_token": "engine:payout:career_force:s",
+          "failure_token": "engine:consequence:career_force:s"
+        }
+      ],
+      "narrator_cards": [
+        {
+          "rank": 1,
+          "card": "Temple discipline: short answers, supervised risk, wonder kept quiet."
+        },
+        {
+          "rank": 2,
+          "card": "A master watches; every shortcut is a lesson someone will name."
+        },
+        {
+          "rank": 3,
+          "card": "Knighted and trusted alone; the robe opens doors and closes excuses."
+        },
+        {
+          "rank": 4,
+          "card": "Others look to the Jedi first when the room turns; composure is equipment."
+        },
+        {
+          "rank": 5,
+          "card": "Council weight: a sentence from this Jedi moves fleets and ends careers."
+        }
+      ],
+      "ambition_steps": [
+        "Earn a master's trust",
+        "Build a first lightsaber",
+        "Pass the knighting trials",
+        "Take a Padawan of your own",
+        "Hold a gate line without a death",
+        "Earn a Council voice"
+      ],
+      "endgame_mastery": {
+        "title": "Council Voice",
+        "mastery_tokens": [
+          "order_policy_cases",
+          "s_rank_containment",
+          "padawan_lineage"
+        ],
+        "legacy": "A lineage of students and a record the Order teaches from."
+      },
+      "corruption_rule": "provenance_and_witnessed_choice_only_never_automatic"
+    },
+    {
+      "id": "sith_collective",
+      "name": "Sith Collective",
+      "faction": "SITH",
+      "status": "existing",
+      "catalog_classes": [
+        "Warrior",
+        "Assassin",
+        "Sith Warrior",
+        "Sith Assassin",
+        "Sith Alchemist",
+        "Relic Seeker"
+      ],
+      "catalog_paths": [
+        "Dark Side",
+        "Sith Mastery",
+        "Succession"
+      ],
+      "fantasy": "The ascent: an acolyte nobody protects climbs by cunning, terror or mastery, takes a master as a ladder, and learns that succession is both the prize and the threat.",
+      "identity_tokens": [
+        "ascent_through_rivals",
+        "master_as_ladder",
+        "power_must_be_taken",
+        "secrecy_as_armor"
+      ],
+      "entry_requirements": {
+        "force_sensitivity": "engine:threshold:force_sensitive",
+        "sponsor": "master_or_collective_cell",
+        "oath": "succession_oath",
+        "starting_kit_origin": "Collective issue",
+        "barred_if": [
+          "public_identity_burned_without_cover",
+          "aurek_sealed_custody"
+        ]
+      },
+      "specializations": [
+        {
+          "id": "warrior",
+          "status": "existing_class",
+          "focus": "duel_and_terror",
+          "signature_frc": [
+            "FRC-0041",
+            "FRC-0027",
+            "FRC-0095"
+          ]
+        },
+        {
+          "id": "assassin",
+          "status": "existing_class",
+          "focus": "stealth_and_removal",
+          "signature_frc": [
+            "FRC-0039",
+            "FRC-0024",
+            "FRC-0090"
+          ]
+        },
+        {
+          "id": "ritualist",
+          "status": "existing_class_renamed_a008",
+          "focus": "dark_rites_and_binding",
+          "signature_frc": [
+            "FRC-0087",
+            "FRC-0038",
+            "FRC-0059"
+          ]
+        },
+        {
+          "id": "alchemist",
+          "status": "existing_class",
+          "focus": "alchemy_and_transmutation",
+          "signature_frc": [
+            "FRC-0094",
+            "FRC-0083",
+            "FRC-0042"
+          ]
+        },
+        {
+          "id": "relic_seeker",
+          "status": "existing_class",
+          "focus": "tomb_and_artifact_recovery",
+          "signature_frc": [
+            "FRC-0018",
+            "FRC-0047",
+            "FRC-0080"
+          ]
+        }
+      ],
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Acolyte",
+          "unlocks": [
+            "collective_issue_kit",
+            "cell_tasks"
+          ],
+          "gate": "entry"
+        },
+        {
+          "rank": 2,
+          "title": "Apprentice",
+          "unlocks": [
+            "master_pairing",
+            "named_rival",
+            "solo_operations"
+          ],
+          "gate": "rank_1_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 3,
+          "title": "Sith Lord",
+          "unlocks": [
+            "own_cell",
+            "relic_access",
+            "terror_operations"
+          ],
+          "gate": "rank_2_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 4,
+          "title": "Darth",
+          "unlocks": [
+            "darth_title",
+            "wing_politics",
+            "a_rank_gate_cases"
+          ],
+          "gate": "rank_3_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 5,
+          "title": "Succession Claimant",
+          "unlocks": [
+            "succession_claim",
+            "collective_wing",
+            "s_rank_gate_cases"
+          ],
+          "gate": "rank_4_standing_and_witnessed_deed"
+        }
+      ],
+      "core_loop_verbs": [
+        "scheme",
+        "terrorize",
+        "duel",
+        "bind",
+        "recover_relic",
+        "corrupt_contact",
+        "vanish",
+        "usurp"
+      ],
+      "ability_synergies": [
+        {
+          "frc": "FRC-0023",
+          "use": "break_a_room_nerve"
+        },
+        {
+          "frc": "FRC-0004",
+          "use": "public_dominance_witnessed_drift"
+        },
+        {
+          "frc": "FRC-0034",
+          "use": "punish_and_mark"
+        },
+        {
+          "frc": "FRC-0040",
+          "use": "sustain_through_another"
+        },
+        {
+          "frc": "FRC-0048",
+          "use": "turn_a_guardian_against_a_charge"
+        },
+        {
+          "frc": "FRC-0056",
+          "use": "extract_a_secret"
+        },
+        {
+          "frc": "FRC-0083",
+          "use": "bleed_a_crystal_rite"
+        },
+        {
+          "frc": "FRC-0094",
+          "use": "alchemy_of_flesh_and_metal"
+        },
+        {
+          "frc": "FRC-0060",
+          "use": "master_only_display"
+        },
+        {
+          "frc": "FRC-0063",
+          "use": "story_weighted_devastation"
+        }
+      ],
+      "gear_progression": [
+        {
+          "item_id": "WPN-3114",
+          "name": "Sith Acolyte Shank",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "CLO-6046",
+          "name": "Sith Cultist Robe",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "ARM-5074",
+          "name": "Sith War Mask",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "CLO-6060",
+          "name": "Sith Acolyte Mantle",
+          "tier": "C",
+          "stage": "apprentice"
+        },
+        {
+          "item_id": "CSM-9106",
+          "name": "Sith Alchemy Draught",
+          "tier": "C",
+          "stage": "apprentice"
+        },
+        {
+          "item_id": "WPN-2021",
+          "name": "Sith Sword",
+          "tier": "B",
+          "stage": "lord"
+        },
+        {
+          "item_id": "WPN-2022",
+          "name": "Sith Warblade",
+          "tier": "B",
+          "stage": "lord"
+        },
+        {
+          "item_id": "WPN-3031",
+          "name": "Sith Blaster Pistol",
+          "tier": "C",
+          "stage": "cover"
+        },
+        {
+          "item_id": "CLO-6066",
+          "name": "Sith Lord Ceremonial Robe",
+          "tier": "B",
+          "stage": "lord"
+        },
+        {
+          "item_id": "CSM-9111",
+          "name": "Sith War Stim",
+          "tier": "B",
+          "stage": "field"
+        },
+        {
+          "item_id": "ARM-5088",
+          "name": "Sith Inquisitor Pauldrons",
+          "tier": "A",
+          "stage": "darth"
+        },
+        {
+          "item_id": "WPN-2070",
+          "name": "Sith Dueling Warblade",
+          "tier": "A",
+          "stage": "darth"
+        }
+      ],
+      "economy": {
+        "income_model": "cell_tribute_black_market_and_patron_favors",
+        "income_token": "engine:payout:career_force:tribute",
+        "costs": [
+          "cover_identities",
+          "relic_acquisition",
+          "bribe_channels",
+          "safehouses"
+        ],
+        "cost_token": "engine:cost:career_force:collective",
+        "wealth_rule": "wealth_is_leverage_and_evidence_in_equal_measure"
+      },
+      "danger_failure_states": [
+        {
+          "id": "master_betrayal",
+          "trigger": "apprentice_outgrows_usefulness",
+          "effect_token": "engine:standing:sith:betrayal"
+        },
+        {
+          "id": "succession_challenge",
+          "trigger": "rival_claims_the_seat",
+          "effect_token": "engine:standing:sith:challenge"
+        },
+        {
+          "id": "identity_exposure",
+          "trigger": "cover_burned_in_public",
+          "effect_token": "engine:heat:exposed"
+        },
+        {
+          "id": "aegis_hunt",
+          "trigger": "witnessed_atrocity_reaches_the_accord",
+          "effect_token": "engine:heat:aegis_referral"
+        },
+        {
+          "id": "alchemy_backlash",
+          "trigger": "rite_or_draught_misjudged",
+          "effect_token": "engine:condition:backlash"
+        },
+        {
+          "id": "drift_consumption",
+          "trigger": "dark_drift_threshold_crossed_by_witnessed_choices",
+          "effect_token": "engine:drift:dark:review"
+        }
+      ],
+      "faction_interactions": [
+        {
+          "faction": "JEDI",
+          "relation": "declared_opposition"
+        },
+        {
+          "faction": "SEPA",
+          "relation": "patron_and_proxy_war"
+        },
+        {
+          "faction": "AEGI",
+          "relation": "hunted_custody_class_aurek_and_above"
+        },
+        {
+          "faction": "BLAC",
+          "relation": "black_market_provenance_channel"
+        },
+        {
+          "faction": "NIGH",
+          "relation": "uneasy_ichor_debt_history"
+        },
+        {
+          "faction": "FORB",
+          "relation": "rival_ritual_cells"
+        }
+      ],
+      "rival_peer_hooks": [
+        {
+          "npc_id": "SITH002",
+          "role": "patron_master"
+        },
+        {
+          "npc_id": "SITH003",
+          "role": "uncontrolled_rival"
+        },
+        {
+          "npc_id": "SITH007",
+          "role": "cell_peer_and_spy"
+        },
+        {
+          "npc_id": "SITH008",
+          "role": "terror_peer"
+        },
+        {
+          "npc_id": "SITH011",
+          "role": "imprisoned_warning"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "CRF-SIT-01",
+          "title": "Carry a sealed order through a checkpoint",
+          "loc_id": "LOC030",
+          "faction": "SEPA",
+          "tier": "E",
+          "verb": "vanish",
+          "hook": "The writs are stamped in triplicate; one stamp is wrong on purpose.",
+          "payout_token": "engine:payout:career_force:e",
+          "failure_token": "engine:consequence:career_force:e"
+        },
+        {
+          "id": "CRF-SIT-02",
+          "title": "Frighten a dock crew into silence",
+          "loc_id": "LOC007",
+          "faction": "CRIM",
+          "tier": "E",
+          "verb": "terrorize",
+          "hook": "A syndicate front shares the lift with a tribute vault.",
+          "payout_token": "engine:payout:career_force:e",
+          "failure_token": "engine:consequence:career_force:e"
+        },
+        {
+          "id": "CRF-SIT-03",
+          "title": "Recover a tomb marker from scavengers",
+          "loc_id": "LOC022",
+          "faction": "SITH",
+          "tier": "D",
+          "verb": "recover_relic",
+          "hook": "Hull stamps price provenance; one stamp is older than the wreck.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-SIT-04",
+          "title": "Turn a customs officer",
+          "loc_id": "LOC029",
+          "faction": "CORP",
+          "tier": "D",
+          "verb": "corrupt_contact",
+          "hook": "Privacy is a product tier; buy the tier above his conscience.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-SIT-05",
+          "title": "Win a cell duel without a witness",
+          "loc_id": "LOC003",
+          "faction": "SITH",
+          "tier": "D",
+          "verb": "duel",
+          "hook": "The inscription shelf stays warm through ashfall.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-SIT-06",
+          "title": "Bind a gate echo to a vessel",
+          "loc_id": "LOC012",
+          "faction": "SITH",
+          "tier": "C",
+          "verb": "bind",
+          "hook": "Every inscription is copied twice and trusted once.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-SIT-07",
+          "title": "Remove a Republic informant quietly",
+          "loc_id": "LOC015",
+          "faction": "SEPA",
+          "tier": "C",
+          "verb": "vanish",
+          "hook": "Naboo courtesy ends careers; make it look like courtesy.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-SIT-08",
+          "title": "Scheme a wing rival out of a relic claim",
+          "loc_id": "LOC010",
+          "faction": "HUTT",
+          "tier": "C",
+          "verb": "scheme",
+          "hook": "Every bargain is remembered by someone with a long reach.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-SIT-09",
+          "title": "Break a Jedi escort at the front",
+          "loc_id": "LOC025",
+          "faction": "SITH",
+          "tier": "B",
+          "verb": "duel",
+          "hook": "Choose the ground where mercy costs the Jedi the convoy.",
+          "payout_token": "engine:payout:career_force:b",
+          "failure_token": "engine:consequence:career_force:b"
+        },
+        {
+          "id": "CRF-SIT-10",
+          "title": "Bleed a crystal in a hidden rite",
+          "loc_id": "LOC003",
+          "faction": "SITH",
+          "tier": "B",
+          "verb": "bind",
+          "hook": "The Force here does not whisper; it presses.",
+          "payout_token": "engine:payout:career_force:b",
+          "failure_token": "engine:consequence:career_force:b"
+        },
+        {
+          "id": "CRF-SIT-11",
+          "title": "Usurp a cell before its master returns",
+          "loc_id": "LOC007",
+          "faction": "SITH",
+          "tier": "A",
+          "verb": "usurp",
+          "hook": "The lift doors open on two loyalties and one knife.",
+          "payout_token": "engine:payout:career_force:a",
+          "failure_token": "engine:consequence:career_force:a"
+        },
+        {
+          "id": "CRF-SIT-12",
+          "title": "Claim a succession seat in open council",
+          "loc_id": "LOC030",
+          "faction": "SITH",
+          "tier": "S",
+          "verb": "scheme",
+          "hook": "Assassins and envoys pass on the same ash-grey stairs.",
+          "payout_token": "engine:payout:career_force:s",
+          "failure_token": "engine:consequence:career_force:s"
+        }
+      ],
+      "narrator_cards": [
+        {
+          "rank": 1,
+          "card": "Expendable and watched; hunger is the only credential."
+        },
+        {
+          "rank": 2,
+          "card": "A master, a rival, and a leash that is also a ladder."
+        },
+        {
+          "rank": 3,
+          "card": "A name that lowers voices; tribute arrives before orders do."
+        },
+        {
+          "rank": 4,
+          "card": "Darth: wings recalculate around this Sith in every room."
+        },
+        {
+          "rank": 5,
+          "card": "Succession weather: allies hedge, rivals sharpen, history leans in."
+        }
+      ],
+      "ambition_steps": [
+        "Survive the acolyte trials",
+        "Earn a master's patronage",
+        "Take a title and a cell",
+        "Outlast the named rival",
+        "Bleed a crystal of your own",
+        "Claim succession"
+      ],
+      "endgame_mastery": {
+        "title": "Succession Claimant",
+        "mastery_tokens": [
+          "wing_control",
+          "s_rank_rite",
+          "apprentice_of_own"
+        ],
+        "legacy": "A wing, an apprentice, and a seat others must take to inherit."
+      },
+      "corruption_rule": "provenance_and_witnessed_choice_only_never_automatic"
+    },
+    {
+      "id": "nightsister_clan",
+      "name": "Nightsister Clan",
+      "faction": "NIGH",
+      "status": "existing",
+      "catalog_classes": [
+        "Witch",
+        "Spirit Binder",
+        "Clan Guardian",
+        "Nightsister Witch",
+        "Shadow Huntress",
+        "Ritualist",
+        "Herbalist"
+      ],
+      "catalog_paths": [
+        "Clan Duty",
+        "Clan Prophecy"
+      ],
+      "fantasy": "The clan daughter of the ichor: power drawn from Dathomir itself, spent for the clan first, priced in debts the offworld never sees itemized.",
+      "identity_tokens": [
+        "clan_first",
+        "ichor_tradition",
+        "debt_and_prophecy",
+        "dathomir_is_home"
+      ],
+      "entry_requirements": {
+        "force_sensitivity": "engine:threshold:force_sensitive",
+        "sponsor": "clan_mother_or_elder",
+        "oath": "clan_duty_oath",
+        "starting_kit_origin": "Clan supplies",
+        "barred_if": [
+          "clan_exile_unresolved",
+          "ichor_source_severed"
+        ]
+      },
+      "specializations": [
+        {
+          "id": "witch",
+          "status": "existing_class",
+          "focus": "ichor_working",
+          "signature_frc": [
+            "FRC-0013",
+            "FRC-0085",
+            "FRC-0054"
+          ]
+        },
+        {
+          "id": "spirit_binder",
+          "status": "existing_class",
+          "focus": "binding_and_threads",
+          "signature_frc": [
+            "FRC-0086",
+            "FRC-0087",
+            "FRC-0046"
+          ]
+        },
+        {
+          "id": "clan_guardian",
+          "status": "existing_class",
+          "focus": "defense_of_home",
+          "signature_frc": [
+            "FRC-0020",
+            "FRC-0005",
+            "FRC-0031"
+          ]
+        },
+        {
+          "id": "shadow_huntress",
+          "status": "existing_class",
+          "focus": "hunt_and_ambush",
+          "signature_frc": [
+            "FRC-0046",
+            "FRC-0039",
+            "FRC-0008"
+          ]
+        },
+        {
+          "id": "herbalist",
+          "status": "existing_class",
+          "focus": "mending_and_poultice",
+          "signature_frc": [
+            "FRC-0043",
+            "FRC-0076",
+            "FRC-0088"
+          ]
+        }
+      ],
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Clan Daughter",
+          "unlocks": [
+            "clan_supplies_kit",
+            "home_duties"
+          ],
+          "gate": "entry"
+        },
+        {
+          "rank": 2,
+          "title": "Sister",
+          "unlocks": [
+            "ichor_rite_access",
+            "offworld_errands"
+          ],
+          "gate": "rank_1_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 3,
+          "title": "War-Sister",
+          "unlocks": [
+            "war_party_lead",
+            "prophecy_cases"
+          ],
+          "gate": "rank_2_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 4,
+          "title": "Elder",
+          "unlocks": [
+            "elder_council_voice",
+            "a_rank_gate_cases"
+          ],
+          "gate": "rank_3_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 5,
+          "title": "Clan Mother",
+          "unlocks": [
+            "clan_mother_authority",
+            "s_rank_prophecy_cases"
+          ],
+          "gate": "rank_4_standing_and_witnessed_deed"
+        }
+      ],
+      "core_loop_verbs": [
+        "commune_ichor",
+        "bind_thread",
+        "hunt",
+        "mend",
+        "guard_clan",
+        "read_prophecy",
+        "bargain_debt",
+        "vanish_mist"
+      ],
+      "ability_synergies": [
+        {
+          "frc": "FRC-0013",
+          "use": "first_ichor_spark"
+        },
+        {
+          "frc": "FRC-0043",
+          "use": "ichor_mending"
+        },
+        {
+          "frc": "FRC-0046",
+          "use": "veil_step_through_mist"
+        },
+        {
+          "frc": "FRC-0054",
+          "use": "phantom_construct"
+        },
+        {
+          "frc": "FRC-0085",
+          "use": "full_ichor_rites_witnessed_drift_risk"
+        },
+        {
+          "frc": "FRC-0086",
+          "use": "thread_working_on_a_war_party"
+        },
+        {
+          "frc": "FRC-0020",
+          "use": "rancor_and_beast_bond"
+        },
+        {
+          "frc": "FRC-0031",
+          "use": "thorn_and_root_defense"
+        },
+        {
+          "frc": "FRC-0047",
+          "use": "prophecy_farseeing"
+        },
+        {
+          "frc": "FRC-0087",
+          "use": "bind_what_must_not_leave"
+        }
+      ],
+      "gear_progression": [
+        {
+          "item_id": "WPN-3122",
+          "name": "Nightsister Hunting Bow",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "WPN-3121",
+          "name": "Nightsister Ritual Dagger",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "CLO-6052",
+          "name": "Nightsister Shroud",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "WPN-2067",
+          "name": "Nightsister Ichor Dagger",
+          "tier": "D",
+          "stage": "sister"
+        },
+        {
+          "item_id": "CLO-6058",
+          "name": "Nightsister Bone Charm Belt",
+          "tier": "D",
+          "stage": "sister"
+        },
+        {
+          "item_id": "CLO-6023",
+          "name": "Nightsister Robe",
+          "tier": "B",
+          "stage": "war_sister"
+        },
+        {
+          "item_id": "WPN-3084",
+          "name": "Nightsister Energy Bow",
+          "tier": "B",
+          "stage": "war_sister"
+        },
+        {
+          "item_id": "ARM-5056",
+          "name": "Nightsister Headdress",
+          "tier": "B",
+          "stage": "war_sister"
+        },
+        {
+          "item_id": "ARM-5057",
+          "name": "Nightsister Battle Armor",
+          "tier": "B",
+          "stage": "war_sister"
+        },
+        {
+          "item_id": "CSM-9114",
+          "name": "Nightsister Ichor Draught",
+          "tier": "B",
+          "stage": "rite"
+        },
+        {
+          "item_id": "ARM-5090",
+          "name": "Nightsister War-Sister Greaves",
+          "tier": "A",
+          "stage": "elder"
+        },
+        {
+          "item_id": "WPN-2073",
+          "name": "Nightsister Ichor War Spear",
+          "tier": "A",
+          "stage": "elder"
+        },
+        {
+          "item_id": "CSM-9116",
+          "name": "Nightsister Healing Poultice",
+          "tier": "A",
+          "stage": "elder"
+        },
+        {
+          "item_id": "MAT-2007",
+          "name": "Ichor Resin",
+          "tier": "C",
+          "stage": "rite_supply"
+        }
+      ],
+      "economy": {
+        "income_model": "clan_tribute_offworld_contracts_and_debt_bargains",
+        "income_token": "engine:payout:career_force:clan",
+        "costs": [
+          "ichor_resin",
+          "rite_offerings",
+          "rancor_keeping",
+          "offworld_passage"
+        ],
+        "cost_token": "engine:cost:career_force:clan",
+        "wealth_rule": "credits_are_offworld_weather_clan_debt_is_climate"
+      },
+      "danger_failure_states": [
+        {
+          "id": "clan_debt_called",
+          "trigger": "bargain_comes_due",
+          "effect_token": "engine:standing:nigh:debt"
+        },
+        {
+          "id": "prophecy_misread",
+          "trigger": "sign_read_for_the_wrong_sister",
+          "effect_token": "engine:standing:nigh:prophecy"
+        },
+        {
+          "id": "ichor_backlash",
+          "trigger": "rite_pushed_past_the_source",
+          "effect_token": "engine:condition:ichor_backlash"
+        },
+        {
+          "id": "offworld_exposure",
+          "trigger": "ichor_work_witnessed_by_law",
+          "effect_token": "engine:heat:exposed"
+        },
+        {
+          "id": "clan_war",
+          "trigger": "rival_clan_or_offworlder_incursion",
+          "effect_token": "engine:standing:nigh:war"
+        },
+        {
+          "id": "exile",
+          "trigger": "clan_duty_broken_in_witness",
+          "effect_token": "engine:standing:nigh:exile"
+        }
+      ],
+      "faction_interactions": [
+        {
+          "faction": "SITH",
+          "relation": "ichor_debt_history_and_distrust"
+        },
+        {
+          "faction": "JEDI",
+          "relation": "wary_respect"
+        },
+        {
+          "faction": "AEGI",
+          "relation": "green_circle_inmates_and_custody_cases"
+        },
+        {
+          "faction": "HUTT",
+          "relation": "priced_outsiders_and_contracts"
+        },
+        {
+          "faction": "MAND",
+          "relation": "warrior_respect_clan_to_clan"
+        },
+        {
+          "faction": "CRIM",
+          "relation": "offworld_operative_channels"
+        }
+      ],
+      "rival_peer_hooks": [
+        {
+          "npc_id": "NIGH006",
+          "role": "matriarch_authority"
+        },
+        {
+          "npc_id": "NIGH001",
+          "role": "clan_mother_peer"
+        },
+        {
+          "npc_id": "NIGH002",
+          "role": "offworld_operative_peer"
+        },
+        {
+          "npc_id": "NIGH005",
+          "role": "rising_rival"
+        },
+        {
+          "npc_id": "SITH010",
+          "role": "debt_history_rival"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "CRF-NIG-01",
+          "title": "Gather ichor resin under clan watch",
+          "loc_id": "LOC005",
+          "faction": "NIGH",
+          "tier": "E",
+          "verb": "commune_ichor",
+          "hook": "Green pools steam between thorn altars; outsiders are weighed and priced.",
+          "payout_token": "engine:payout:career_force:e",
+          "failure_token": "engine:consequence:career_force:e"
+        },
+        {
+          "id": "CRF-NIG-02",
+          "title": "Mend a wounded hunter before the mists",
+          "loc_id": "LOC005",
+          "faction": "NIGH",
+          "tier": "E",
+          "verb": "mend",
+          "hook": "The mists carry voices the clan recognises and visitors should not answer.",
+          "payout_token": "engine:payout:career_force:e",
+          "failure_token": "engine:consequence:career_force:e"
+        },
+        {
+          "id": "CRF-NIG-03",
+          "title": "Track a poacher in the rancor pits",
+          "loc_id": "LOC005",
+          "faction": "NIGH",
+          "tier": "D",
+          "verb": "hunt",
+          "hook": "Clan law is older than any offworld charter.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-NIG-04",
+          "title": "Carry a clan message offworld",
+          "loc_id": "LOC007",
+          "faction": "CRIM",
+          "tier": "D",
+          "verb": "bargain_debt",
+          "hook": "Everything is for sale except the names people refuse to give.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-NIG-05",
+          "title": "Read a prophecy sign for an elder",
+          "loc_id": "LOC008",
+          "faction": "NIGH",
+          "tier": "D",
+          "verb": "read_prophecy",
+          "hook": "Felucia shows every visitor a familiar face at the worst moment.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-NIG-06",
+          "title": "Bind a thread on a war party",
+          "loc_id": "LOC005",
+          "faction": "NIGH",
+          "tier": "C",
+          "verb": "bind_thread",
+          "hook": "The rite is witnessed; the debt is recorded.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-NIG-07",
+          "title": "Guard the clan against an incursion",
+          "loc_id": "LOC005",
+          "faction": "NIGH",
+          "tier": "C",
+          "verb": "guard_clan",
+          "hook": "Thorn altars, rancor pens, and a charter nobody signed.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-NIG-08",
+          "title": "Settle an ichor debt with a Hutt factor",
+          "loc_id": "LOC010",
+          "faction": "HUTT",
+          "tier": "C",
+          "verb": "bargain_debt",
+          "hook": "Tribute gongs shake mud-brick courts.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-NIG-09",
+          "title": "Hunt a gate-touched beast",
+          "loc_id": "LOC008",
+          "faction": "HUNT",
+          "tier": "B",
+          "verb": "hunt",
+          "hook": "Footprints double under a single pair of boots.",
+          "payout_token": "engine:payout:career_force:b",
+          "failure_token": "engine:consequence:career_force:b"
+        },
+        {
+          "id": "CRF-NIG-10",
+          "title": "Veil-step a sister out of custody reach",
+          "loc_id": "LOC009",
+          "faction": "AEGI",
+          "tier": "B",
+          "verb": "vanish_mist",
+          "hook": "Every lock on Kaelor clicks twice: once for the door, once for the record.",
+          "payout_token": "engine:payout:career_force:b",
+          "failure_token": "engine:consequence:career_force:b"
+        },
+        {
+          "id": "CRF-NIG-11",
+          "title": "Hold the clan line in open war",
+          "loc_id": "LOC005",
+          "faction": "NIGH",
+          "tier": "A",
+          "verb": "guard_clan",
+          "hook": "War-sisters, rancors, and a prophecy coming due.",
+          "payout_token": "engine:payout:career_force:a",
+          "failure_token": "engine:consequence:career_force:a"
+        },
+        {
+          "id": "CRF-NIG-12",
+          "title": "Answer a matriarch-scale prophecy",
+          "loc_id": "LOC017",
+          "faction": "NIGH",
+          "tier": "S",
+          "verb": "read_prophecy",
+          "hook": "The nexus does not answer questions; it repeats them deeper.",
+          "payout_token": "engine:payout:career_force:s",
+          "failure_token": "engine:consequence:career_force:s"
+        }
+      ],
+      "narrator_cards": [
+        {
+          "rank": 1,
+          "card": "Home first: the clan watches, the ichor listens."
+        },
+        {
+          "rank": 2,
+          "card": "A sister trusted offworld; every bargain is clan business."
+        },
+        {
+          "rank": 3,
+          "card": "War-sister: mist, bow and rite in one silhouette."
+        },
+        {
+          "rank": 4,
+          "card": "Elder weight: prophecy and debt both route through her."
+        },
+        {
+          "rank": 5,
+          "card": "Clan Mother: Dathomir itself seems to answer when she speaks."
+        }
+      ],
+      "ambition_steps": [
+        "Earn the first ichor rite",
+        "Be trusted offworld",
+        "Lead a war party",
+        "Read a true prophecy",
+        "Settle the clan oldest debt",
+        "Be named Clan Mother"
+      ],
+      "endgame_mastery": {
+        "title": "Clan Mother",
+        "mastery_tokens": [
+          "clan_authority",
+          "s_rank_prophecy",
+          "ichor_source_keeper"
+        ],
+        "legacy": "A clan that survives the offworld, and daughters who carry the rite."
+      },
+      "corruption_rule": "provenance_and_witnessed_choice_only_never_automatic"
+    },
+    {
+      "id": "independent_force_adept",
+      "name": "Independent Force Adept",
+      "faction": "NONE",
+      "status": "existing_class",
+      "catalog_classes": [
+        "Independent Force Adept"
+      ],
+      "catalog_paths": [
+        "Independence",
+        "Professional Mastery",
+        "Independent Practice"
+      ],
+      "fantasy": "No order, no clan, no master: a sensitive who learned from fragments, pays rent with odd jobs, and is courted or hunted by every tradition that notices.",
+      "identity_tokens": [
+        "no_master",
+        "fragment_taught",
+        "rent_due",
+        "courted_and_hunted"
+      ],
+      "entry_requirements": {
+        "force_sensitivity": "engine:threshold:force_sensitive",
+        "sponsor": "none_self_taught_or_fragment_mentor",
+        "oath": "none",
+        "starting_kit_origin": "Unaffiliated issue",
+        "barred_if": [
+          "none_entry_is_open_consequence_is_not"
+        ]
+      },
+      "specializations": [
+        {
+          "id": "wanderer",
+          "status": "flagged_addition",
+          "focus": "travel_and_odd_jobs",
+          "signature_frc": [
+            "FRC-0044",
+            "FRC-0008",
+            "FRC-0090"
+          ],
+          "note": "Grey-wanderer framing is implied by the unaffiliated class and paths; no grey label exists in the catalog. Flagged for Nathan/ChatGPT."
+        },
+        {
+          "id": "fragment_scholar",
+          "status": "implied",
+          "focus": "lost_teachings",
+          "signature_frc": [
+            "FRC-0018",
+            "FRC-0047",
+            "FRC-0092"
+          ]
+        },
+        {
+          "id": "body_discipline",
+          "status": "implied",
+          "focus": "martial_force_control",
+          "signature_frc": [
+            "FRC-0095",
+            "FRC-0076",
+            "FRC-0088"
+          ]
+        },
+        {
+          "id": "quiet_healer",
+          "status": "implied",
+          "focus": "unlicensed_mending",
+          "signature_frc": [
+            "FRC-0003",
+            "FRC-0077",
+            "FRC-0011"
+          ]
+        }
+      ],
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Sensitive",
+          "unlocks": [
+            "odd_job_board",
+            "fragment_lessons"
+          ],
+          "gate": "entry"
+        },
+        {
+          "rank": 2,
+          "title": "Adept",
+          "unlocks": [
+            "regular_clients",
+            "tradition_attention"
+          ],
+          "gate": "rank_1_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 3,
+          "title": "Practitioner",
+          "unlocks": [
+            "own_practice",
+            "relic_cases"
+          ],
+          "gate": "rank_2_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 4,
+          "title": "Wanderer",
+          "unlocks": [
+            "regional_reputation",
+            "a_rank_gate_cases"
+          ],
+          "gate": "rank_3_standing_and_witnessed_deed"
+        },
+        {
+          "rank": 5,
+          "title": "Free Master",
+          "unlocks": [
+            "free_master_recognition",
+            "s_rank_gate_cases",
+            "students_of_own"
+          ],
+          "gate": "rank_4_standing_and_witnessed_deed"
+        }
+      ],
+      "core_loop_verbs": [
+        "take_odd_job",
+        "sense",
+        "improvise",
+        "hide_gift",
+        "learn_fragment",
+        "bargain",
+        "travel",
+        "refuse_recruiters"
+      ],
+      "ability_synergies": [
+        {
+          "frc": "FRC-0009",
+          "use": "sense_danger_in_a_crowd"
+        },
+        {
+          "frc": "FRC-0011",
+          "use": "read_a_client"
+        },
+        {
+          "frc": "FRC-0007",
+          "use": "improvised_tool_use"
+        },
+        {
+          "frc": "FRC-0008",
+          "use": "rooftop_escape"
+        },
+        {
+          "frc": "FRC-0092",
+          "use": "attune_a_found_crystal"
+        },
+        {
+          "frc": "FRC-0095",
+          "use": "unarmed_discipline"
+        },
+        {
+          "frc": "FRC-0044",
+          "use": "instinctive_navigation"
+        },
+        {
+          "frc": "FRC-0090",
+          "use": "hide_from_recruiters"
+        },
+        {
+          "frc": "FRC-0088",
+          "use": "endure_without_a_tradition"
+        },
+        {
+          "frc": "FRC-0093",
+          "use": "rare_fragment_teaching"
+        }
+      ],
+      "gear_progression": [
+        {
+          "item_id": "CLO-6042",
+          "name": "Hooded Poncho",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "WPN-2061",
+          "name": "Training Vibroblade",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "CLO-6039",
+          "name": "Dust Goggles",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "ARM-5066",
+          "name": "Padded Work Vest",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "CSM-1001",
+          "name": "Bacta Patch",
+          "tier": "E",
+          "stage": "issue"
+        },
+        {
+          "item_id": "WPN-1002",
+          "name": "Training Lightsaber Hilt",
+          "tier": "D",
+          "stage": "fragment"
+        },
+        {
+          "item_id": "CLO-6045",
+          "name": "Jedi Pathfinder Cloak",
+          "tier": "E",
+          "stage": "borrowed"
+        },
+        {
+          "item_id": "CSM-9105",
+          "name": "Jedi Temple Meditation Tea",
+          "tier": "C",
+          "stage": "borrowed"
+        },
+        {
+          "item_id": "WPN-1001",
+          "name": "Standard Lightsaber Hilt",
+          "tier": "B",
+          "stage": "earned"
+        },
+        {
+          "item_id": "MAT-3001",
+          "name": "Kyber Crystal",
+          "tier": "A",
+          "stage": "found"
+        }
+      ],
+      "economy": {
+        "income_model": "odd_jobs_clients_and_salvage",
+        "income_token": "engine:payout:career_force:odd_job",
+        "costs": [
+          "rent",
+          "passage",
+          "fragment_lessons",
+          "medical_supplies",
+          "bribes_to_stay_unnoticed"
+        ],
+        "cost_token": "engine:cost:career_force:independent",
+        "wealth_rule": "freedom_is_the_salary_and_it_is_paid_late"
+      },
+      "danger_failure_states": [
+        {
+          "id": "recruiter_pressure",
+          "trigger": "a_tradition_notices_the_gift",
+          "effect_token": "engine:standing:recruitment"
+        },
+        {
+          "id": "hunter_attention",
+          "trigger": "public_force_use_witnessed",
+          "effect_token": "engine:heat:targeted"
+        },
+        {
+          "id": "fragment_backlash",
+          "trigger": "half_learned_technique_misjudged",
+          "effect_token": "engine:condition:backlash"
+        },
+        {
+          "id": "debt_trap",
+          "trigger": "rent_and_lessons_outrun_income",
+          "effect_token": "engine:debt:independent"
+        },
+        {
+          "id": "drift_without_anchor",
+          "trigger": "dark_drift_threshold_crossed_by_witnessed_choices",
+          "effect_token": "engine:drift:dark:review"
+        },
+        {
+          "id": "identity_for_sale",
+          "trigger": "a_broker_prices_the_adept_name",
+          "effect_token": "engine:heat:exposed"
+        }
+      ],
+      "faction_interactions": [
+        {
+          "faction": "JEDI",
+          "relation": "recruitment_and_concern"
+        },
+        {
+          "faction": "SITH",
+          "relation": "recruitment_and_threat"
+        },
+        {
+          "faction": "NIGH",
+          "relation": "ichor_curiosity_and_debt_offers"
+        },
+        {
+          "faction": "AEGI",
+          "relation": "evaluation_if_noticed"
+        },
+        {
+          "faction": "SHBR",
+          "relation": "name_brokers_and_introductions"
+        },
+        {
+          "faction": "HUNT",
+          "relation": "posters_if_a_price_is_set"
+        }
+      ],
+      "rival_peer_hooks": [
+        {
+          "npc_id": "CIV003",
+          "role": "civilian_contact_mos_eisley"
+        },
+        {
+          "npc_id": "JEDI005",
+          "role": "padawan_peer_contrast"
+        },
+        {
+          "npc_id": "NIGH002",
+          "role": "offworld_operative_contrast"
+        },
+        {
+          "npc_id": "SITH007",
+          "role": "recruiter_threat"
+        },
+        {
+          "npc_id": "JEDI007",
+          "role": "penitent_warning"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "CRF-ADE-01",
+          "title": "Find a lost child in the docking bays",
+          "loc_id": "LOC023",
+          "faction": "NONE",
+          "tier": "E",
+          "verb": "sense",
+          "hook": "Discretion sells by the hour; a sense of direction is rarer.",
+          "payout_token": "engine:payout:career_force:e",
+          "failure_token": "engine:consequence:career_force:e"
+        },
+        {
+          "id": "CRF-ADE-02",
+          "title": "Lift a fallen beam at a work site",
+          "loc_id": "LOC034",
+          "faction": "NONE",
+          "tier": "E",
+          "verb": "improvise",
+          "hook": "Night shifts by the Nine Pylons; nobody logs how the beam moved.",
+          "payout_token": "engine:payout:career_force:e",
+          "failure_token": "engine:consequence:career_force:e"
+        },
+        {
+          "id": "CRF-ADE-03",
+          "title": "Guide a caravan through beacon static",
+          "loc_id": "LOC002",
+          "faction": "NONE",
+          "tier": "D",
+          "verb": "travel",
+          "hook": "Water counted by the cup, static answering signals nobody admits sending.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-ADE-04",
+          "title": "Read a salvaged hull for a buyer",
+          "loc_id": "LOC022",
+          "faction": "NONE",
+          "tier": "D",
+          "verb": "learn_fragment",
+          "hook": "Provenance priced by hull stamp and old crew marks.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-ADE-05",
+          "title": "Hide a gift during an Accord evaluation",
+          "loc_id": "LOC009",
+          "faction": "AEGI",
+          "tier": "D",
+          "verb": "hide_gift",
+          "hook": "Analysts and evaluators share corridors with red-sealed transfers.",
+          "payout_token": "engine:payout:career_force:d",
+          "failure_token": "engine:consequence:career_force:d"
+        },
+        {
+          "id": "CRF-ADE-06",
+          "title": "Mend a clinic queue without a license",
+          "loc_id": "LOC023",
+          "faction": "NONE",
+          "tier": "C",
+          "verb": "take_odd_job",
+          "hook": "A free clinic for displaced families, and a queue that never shortens.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-ADE-07",
+          "title": "Refuse two recruiters in one week",
+          "loc_id": "LOC007",
+          "faction": "SHBR",
+          "tier": "C",
+          "verb": "refuse_recruiters",
+          "hook": "Information exchanges share lifts with tribute vaults.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-ADE-08",
+          "title": "Chart a jump the charts disagree on",
+          "loc_id": "LOC013",
+          "faction": "NONE",
+          "tier": "C",
+          "verb": "travel",
+          "hook": "Atlas pages that do not match the charts.",
+          "payout_token": "engine:payout:career_force:c",
+          "failure_token": "engine:consequence:career_force:c"
+        },
+        {
+          "id": "CRF-ADE-09",
+          "title": "Attune a found crystal alone",
+          "loc_id": "LOC004",
+          "faction": "NONE",
+          "tier": "B",
+          "verb": "learn_fragment",
+          "hook": "Ice caverns ring with kyber song; no master corrects the rite.",
+          "payout_token": "engine:payout:career_force:b",
+          "failure_token": "engine:consequence:career_force:b"
+        },
+        {
+          "id": "CRF-ADE-10",
+          "title": "Walk a refugee column past hunters",
+          "loc_id": "LOC019",
+          "faction": "EXIL",
+          "tier": "B",
+          "verb": "bargain",
+          "hook": "Refuge smoke rises where the drums say it may.",
+          "payout_token": "engine:payout:career_force:b",
+          "failure_token": "engine:consequence:career_force:b"
+        },
+        {
+          "id": "CRF-ADE-11",
+          "title": "Hold a gate bleed with no tradition behind you",
+          "loc_id": "LOC008",
+          "faction": "NONE",
+          "tier": "A",
+          "verb": "improvise",
+          "hook": "Spore clouds, doubled footprints, and instruments over eyes.",
+          "payout_token": "engine:payout:career_force:a",
+          "failure_token": "engine:consequence:career_force:a"
+        },
+        {
+          "id": "CRF-ADE-12",
+          "title": "Teach a first student without becoming an order",
+          "loc_id": "LOC011",
+          "faction": "NONE",
+          "tier": "S",
+          "verb": "learn_fragment",
+          "hook": "Stone stairs under ocean swell; the island keeps its own counsel.",
+          "payout_token": "engine:payout:career_force:s",
+          "failure_token": "engine:consequence:career_force:s"
+        }
+      ],
+      "narrator_cards": [
+        {
+          "rank": 1,
+          "card": "A gift, a rent bill, and no one to call."
+        },
+        {
+          "rank": 2,
+          "card": "Clients trust the adept; traditions start asking questions."
+        },
+        {
+          "rank": 3,
+          "card": "A practice of one: fragments becoming a discipline."
+        },
+        {
+          "rank": 4,
+          "card": "A regional name; recruiters arrive with better offers and worse ones."
+        },
+        {
+          "rank": 5,
+          "card": "Free master: proof a tradition can start with a refusal."
+        }
+      ],
+      "ambition_steps": [
+        "Survive on odd jobs",
+        "Learn a whole technique",
+        "Refuse a tradition and live",
+        "Build a practice of one",
+        "Attune a crystal alone",
+        "Teach without founding an order"
+      ],
+      "endgame_mastery": {
+        "title": "Free Master",
+        "mastery_tokens": [
+          "students_of_own",
+          "s_rank_solo_containment",
+          "tradition_of_one"
+        ],
+        "legacy": "Students who owe no order, and a name brokers cannot price."
+      },
+      "corruption_rule": "provenance_and_witnessed_choice_only_never_automatic"
+    }
+  ],
+  "counts": {
+    "paths": 4,
+    "ranks": 20,
+    "jobs": 48,
+    "ambition_steps": 24,
+    "narrator_cards": 20,
+    "specializations": 20,
+    "ability_synergies": 40,
+    "gear_rows": 50
+  }
+}

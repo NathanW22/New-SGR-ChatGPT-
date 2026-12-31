@@ -75,6 +75,18 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-030 · Wire Force career paths: Jedi/Sith/Nightsister/Adept (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** career state, promotion, job-board draw and payout are LENGTH; path template, ranks, jobs, synergies, narrator cards and validator supplied as WIDTH so wiring is mechanical. Nathan directive 2026-12-30: every class/path/job/career gets bounty-hunting care; this is Group A (Force). A-029 reserved for the bounty career build in flight; renumber on union rebase if it claimed otherwise.
+- **Audit:** catalog classes JEDI 10 / SITH 8 / NIGH 7 / Independent Force Adept 1 (NONE), 3 path strings and one 5-item kit each, seed NPCs 9/14/8/0, abilities FRC-0001..0095 shared with no per-path structure, ambitions the 12 generic aims. No rank ladder, job board, economy or failure states existed.
+- **Action taken (I-11):** `careers.force.v1` fixture, 4 paths x (entry requirements, specializations 20 with signature FRC, 5 ranks/20 unlock sets, 8 core-loop verbs, 10 FRC synergies/40, gear progression 50 rows E-A by table ID, economy as engine payout/cost tokens, 6 danger states, 6 faction interactions, rival/peer hooks on seed NPC IDs, 12 seeded jobs/48 total E8/D12/C12/B8/A4/S4 over 24 public locations/15 factions, narrator card per rank/20, 6 ambition steps/24, endgame). Corruption provenance/witnessed only; no S named canon gear in progression (A-025); no hidden-site jobs; no PC speech.
+- **Flagged additions:** Temple Guardian specialization (gear-implied CLO-6013/ARM-5087, no catalog class) and grey-wanderer framing of the Adept (no grey label in catalog) — confirm or drop before either is selectable. FORB excluded as a ritual cell, not a Force tradition.
+- **Inputs / seams:** `docs/careers-force.md` (audit + wiring spec), `test/fixtures/careers_force.v1.json`, validator `careers_force_errors()` + 9 mutation tests. Wire: career state/promotion on witnessed deeds, job draw with rank tier gates, payout tokens, narrator rank cards; ability grants stay A-015.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutations bite (dropped path/job, hidden site, not-learnable FRC, S gear, automatic corruption, invented payout, canon wording, counts drift). Repo code not executed by Muse; independent checker 0 errors, 0 dangling FRC/gear/NPC/LOC refs; CI is ChatGPT's verification.
+- **Merge order:** after the bounty career PR and sibling career groups as they land; union rebases expected in validator/tests/fixtures README/board. (Rebased onto main 839ac5e integrating #55-#61 before push.)
+- **Opened:** 2026-12-30 · 1.20.1 · **Updated:** 2026-12-30
+
 ### A-028 · Wire Accord heat: realistic wanted/response model (fixture supplied)
 
 - **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
