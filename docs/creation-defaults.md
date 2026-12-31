@@ -2,10 +2,12 @@
 
 Nathan directive 2026-12-31: default path options, a fixed class roster
 with short sweet descriptions, perks specific to class/path
-combination, class names as Star Wars equivalents fitting the style.
-Fixture: `test/fixtures/creation_defaults.v1.json`
+combination. Correction same day: Nathan rejected renamed class
+display names — class names are his verbatim list, no renaming; the
+former Force Strider slot is Grey Jedi and Dark Jedi is added (15
+classes). Fixture: `test/fixtures/creation_defaults.v1.json`
 (`creation.defaults.v1`). Sheets canonical: SGR_Paths (11),
-SGR_Classes (14), SGR_Perks (243) with CSVs in SGR_CSVs. No engine
+SGR_Classes (15), SGR_Perks (258) with CSVs in SGR_CSVs. No engine
 code reads this yet; creation UI wiring is LENGTH.
 
 ## Audit baseline
@@ -37,42 +39,48 @@ willpower; EMP (empathy) and LUK (luck) are proposed hidden stats
 with no engine attribute yet — adding them is LENGTH, flagged for
 ChatGPT/Nathan.
 
-## Classes (14, renamed to fit)
+## Classes (15, Nathan verbatim)
 
-Groups as Nathan grouped them: frontline 5, stealth 3, support 3,
-unique 3. Descriptions are Nathan's short versions verbatim.
-Display names are Star Wars equivalents; IDs are stable and the
-original-to-display mapping is in the fixture (`name_mapping`) for
-Nathan/ChatGPT review:
+Groups: frontline 6, stealth 3, support 3, unique 3. Names and short
+descriptions are Nathan's verbatim (2026-12-31 correction); no renamed
+display names anywhere. IDs are stable (CLS-01..CLS-14 keep theirs,
+Dark Jedi mints CLS-15); rows stay in ID order in sheet/fixture and
+`class_display_order` carries Nathan's list order for the creator UI:
 
-| Original | Display |
-|---|---|
-| Berserker | Warpath Marauder |
-| Guardian | Bulwark Warden |
-| Fighter | Veteran of the Line |
-| Jedi Knight | Jedi Knight (canon, kept) |
-| Sith Warrior | Sith Warrior (canon, kept) |
-| Operative | Veiled Operative |
-| Scout | Outer Rim Pathfinder |
-| Sentinel | Watchman Sentinel |
-| Consular | Voice of the Council |
-| Engineer | Gatewright |
-| Scholar | Holocron Archivist |
-| Just a Girl | Wartime Daughter (name-unlock chassis kept) |
-| Force Strider | Strider of the Grey |
-| Bounty Hunter | Bounty Hunter (canon, kept) |
+| ID | Class | Group | Description |
+|---|---|---|---|
+| CLS-01 | Berserker | frontline | Raging storm. Demolish everything. |
+| CLS-02 | Guardian | frontline | Living wall. Protect others. |
+| CLS-03 | Fighter | frontline | Adaptable warrior. |
+| CLS-06 | Operative | stealth | Silent death. |
+| CLS-07 | Scout | stealth | Always one step ahead. |
+| CLS-08 | Sentinel | stealth | Nothing escapes notice. |
+| CLS-09 | Consular | support | Force is your ally. |
+| CLS-10 | Engineer | support | Tech serves you. |
+| CLS-11 | Scholar | support | Ancient secrets. |
+| CLS-12 | Just a Girl | unique | Special (name unlock) |
+| CLS-13 | Grey Jedi | unique | Walk between light and dark |
+| CLS-15 | Dark Jedi | frontline | Power without masters. (proposed, pending Nathan confirmation) |
+| CLS-04 | Jedi Knight | frontline | Honor and blade. |
+| CLS-05 | Sith Warrior | frontline | Strength through power. |
+| CLS-14 | Bounty Hunter | unique | Track and capture. Profit from chaos. |
 
-Each class maps to existing careers (26), starting-kit affinities
-(START- IDs) and ability affinities (FRC- IDs) from the canonical
-tables. No new items invented.
+Dark Jedi maps to independent_force_adept + sith_collective careers,
+START-EXIL-1 / START-SITH-1 kit affinities and FRC-0007 / FRC-0024 /
+FRC-0023 ability affinities (masterless fallen duelist, distinct from
+Sith Warrior's order-bound kit). Grey Jedi keeps the CLS-13 career,
+kit and ability affinities and its signature perks, now under the
+Grey Jedi name. Each class maps to existing careers (26), starting-kit
+affinities (START- IDs) and ability affinities (FRC- IDs) from the
+canonical tables. No new items invented.
 
-## Perks by combination (243)
+## Perks by combination (258)
 
 Perk pools are specific to class/path combination:
 
-- 56 class perks (4 per class, class-only)
+- 60 class perks (4 per class, class-only)
 - 33 path perks (3 per path, path-only)
-- 154 signature perks — exactly one per 14 x 11 combination,
+- 165 signature perks — exactly one per 15 x 11 combination,
   combination-only, authored per pairing
 
 At creation the offered pool is 8: the combination signature + 4

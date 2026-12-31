@@ -7722,7 +7722,7 @@ def check(root):
 
 
     # --- creation defaults fixture (A-039) ---------------------------
-    # 11 paths (hidden modifiers), 14 classes, 243 perks (154 signature).
+    # 11 paths (hidden modifiers), 15 classes, 258 perks (165 signature).
     # Presence-aware; creation UI wiring is ChatGPT LENGTH.
     creation_src = _read(root, 'test/fixtures/creation_defaults.v1.json')
     if creation_src:
@@ -10535,12 +10535,15 @@ def trigger_automation_errors(fixture):
     return errors
 
 
+
 # --- creation defaults (A-039) ---------------------------------------
 # test/fixtures/creation_defaults.v1.json is creation.defaults.v1:
-# Nathan's 11 default paths (hidden modifiers, engine-only), 14 classes
-# (Star Wars display names, originals mapped), and perk pools specific
-# to class/path combination: 56 class + 33 path + 154 signature perks
-# (one per 14x11 combination). Player-facing strings must never carry
+# Nathan's 11 default paths (hidden modifiers, engine-only), 15 classes
+# (Nathan's verbatim names, correction 2026-12-31: no renaming, Grey
+# Jedi replaces the former Force Strider slot, Dark Jedi added), and
+# perk pools specific to class/path combination: 60 class + 33 path +
+# 165 signature perks (one per 15x11 combination). Player-facing
+# strings must never carry
 # digits, stat codes or signed numbers: the buffs/debuffs are hidden
 # from the user. Creation UI wiring is ChatGPT LENGTH
 # (docs/creation-defaults.md).
@@ -10576,8 +10579,45 @@ def creation_defaults_errors(fixture):
     perks = fixture.get('perks') or []
     if [p.get('id') for p in paths] != [f'PTH-{i:02}' for i in range(1, 12)]:
         errors.append((name, 'paths', 'exactly PTH-01..PTH-11 in order'))
-    if [c.get('id') for c in classes] != [f'CLS-{i:02}' for i in range(1, 15)]:
-        errors.append((name, 'classes', 'exactly CLS-01..CLS-14 in order'))
+    if [c.get('id') for c in classes] != [f'CLS-{i:02}' for i in range(1, 16)]:
+        errors.append((name, 'classes', 'exactly CLS-01..CLS-15 in order'))
+    # Nathan correction 2026-12-31: class names/descriptions verbatim,
+    # no renamed display names; display order is his list order.
+    want_names = {
+        'CLS-01': 'Berserker', 'CLS-02': 'Guardian', 'CLS-03': 'Fighter',
+        'CLS-04': 'Jedi Knight', 'CLS-05': 'Sith Warrior',
+        'CLS-06': 'Operative', 'CLS-07': 'Scout', 'CLS-08': 'Sentinel',
+        'CLS-09': 'Consular', 'CLS-10': 'Engineer', 'CLS-11': 'Scholar',
+        'CLS-12': 'Just a Girl', 'CLS-13': 'Grey Jedi',
+        'CLS-14': 'Bounty Hunter', 'CLS-15': 'Dark Jedi'}
+    want_desc = {
+        'CLS-01': 'Raging storm. Demolish everything.',
+        'CLS-02': 'Living wall. Protect others.',
+        'CLS-03': 'Adaptable warrior.', 'CLS-04': 'Honor and blade.',
+        'CLS-05': 'Strength through power.', 'CLS-06': 'Silent death.',
+        'CLS-07': 'Always one step ahead.',
+        'CLS-08': 'Nothing escapes notice.',
+        'CLS-09': 'Force is your ally.', 'CLS-10': 'Tech serves you.',
+        'CLS-11': 'Ancient secrets.', 'CLS-12': 'Special (name unlock)',
+        'CLS-13': 'Walk between light and dark',
+        'CLS-14': 'Track and capture. Profit from chaos.',
+        'CLS-15': 'Power without masters.'}
+    for c in classes:
+        if c.get('name') != want_names.get(c.get('id')) \
+                or c.get('original_name') != c.get('name'):
+            errors.append((name, str(c.get('id')),
+                           'class name must be Nathan verbatim, unrenamed'))
+        if c.get('description') != want_desc.get(c.get('id')):
+            errors.append((name, str(c.get('id')),
+                           'class description must match Nathan short text'))
+    by_id = {c.get('id'): c.get('name') for c in classes}
+    display = [by_id.get(i) for i in fixture.get('class_display_order') or []]
+    if display != ['Berserker', 'Guardian', 'Fighter', 'Operative',
+                   'Scout', 'Sentinel', 'Consular', 'Engineer', 'Scholar',
+                   'Just a Girl', 'Grey Jedi', 'Dark Jedi', 'Jedi Knight',
+                   'Sith Warrior', 'Bounty Hunter']:
+        errors.append((name, 'classes',
+                       'class_display_order must be Nathan list verbatim'))
     for p in paths:
         if p.get('hidden_modifiers') != CREATION_PATH_MODIFIERS.get(p.get('id')):
             errors.append((name, str(p.get('id')),
@@ -10591,15 +10631,11 @@ def creation_defaults_errors(fixture):
                                f'unknown career affinity {ref}'))
     groups = [c.get('group') for c in classes]
     if groups != (['frontline'] * 5 + ['stealth'] * 3
-                  + ['support'] * 3 + ['unique'] * 3):
-        errors.append((name, 'classes', 'groups must be 5/3/3/3 as Nathan grouped'))
-    mapping = {m.get('class_id'): m for m in fixture.get('name_mapping') or []}
+                  + ['support'] * 3 + ['unique'] * 3 + ['frontline']):
+        errors.append((name, 'classes',
+                       'groups must be frontline 6 (Dark Jedi CLS-15) / '
+                       'stealth 3 / support 3 / unique 3'))
     for c in classes:
-        m = mapping.get(c.get('id')) or {}
-        if m.get('display') != c.get('name') \
-                or m.get('original') != c.get('original_name'):
-            errors.append((name, str(c.get('id')),
-                           'name_mapping must cover original -> display'))
         for ref in c.get('career_mapping') or []:
             if ref not in CREATION_CAREERS:
                 errors.append((name, str(c.get('id')),
@@ -10615,9 +10651,9 @@ def creation_defaults_errors(fixture):
     kinds = {}
     for x in perks:
         kinds[x.get('kind')] = kinds.get(x.get('kind'), 0) + 1
-    if kinds != {'class': 56, 'path': 33, 'signature': 154}:
+    if kinds != {'class': 60, 'path': 33, 'signature': 165}:
         errors.append((name, 'perks',
-                       f'perk kinds must be 56/33/154, got {kinds}'))
+                       f'perk kinds must be 60/33/165, got {kinds}'))
     names = [x.get('name') for x in perks]
     if len(names) != len(set(names)):
         errors.append((name, 'perks', 'perk names must be unique'))
@@ -10694,18 +10730,6 @@ def creation_defaults_errors(fixture):
     if 'magic' in text:
         errors.append((name, 'fixture', 'canon lint: the Force, never magic'))
     return errors
-
-
-# --- table manifest (A-038) -------------------------------------------
-# test/fixtures/table_manifest.v1.json indexes every data domain's
-# canonical home: Google Sheet, fixture contract, code table, or derived
-# artifact. It records sheet IDs/tabs/row floors and sync direction so a
-# second truth cannot appear silently. Presence-aware in check(): absent
-# skips, present must validate. Pure: no I/O; repo-path existence is
-# checked by the caller through existing_paths.
-TABLE_MANIFEST_KINDS = {
-    'sheet', 'fixture', 'fixture_contract', 'golden', 'code', 'derived',
-}
 
 def manifest_home(home):
     return (isinstance(home,str) and

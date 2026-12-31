@@ -1,6 +1,6 @@
 {
  "schema": "creation.defaults.v1",
- "source": "A-039 WIDTH pre-fill (Nathan directive 2026-12-31)",
+ "source": "A-039 WIDTH pre-fill (Nathan directive 2026-12-31; class-name correction same day)",
  "revision": "2026-12-31",
  "status": "provisional_fixture_no_runtime_read",
  "audit": {
@@ -88,91 +88,27 @@
   "traits_interaction": "perks grant approaches/effect tokens, not percent discounts; trait points and the approved 25 percent cap are untouched",
   "respec": "perk re-pick follows trait respec routes (A-035); signature perk re-derives if class or path changes"
  },
- "name_mapping": [
-  {
-   "class_id": "CLS-01",
-   "original": "Berserker",
-   "display": "Warpath Marauder",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-02",
-   "original": "Guardian",
-   "display": "Bulwark Warden",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-03",
-   "original": "Fighter",
-   "display": "Veteran of the Line",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-04",
-   "original": "Jedi Knight",
-   "display": "Jedi Knight",
-   "note": "canon name kept"
-  },
-  {
-   "class_id": "CLS-05",
-   "original": "Sith Warrior",
-   "display": "Sith Warrior",
-   "note": "canon name kept"
-  },
-  {
-   "class_id": "CLS-06",
-   "original": "Operative",
-   "display": "Veiled Operative",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-07",
-   "original": "Scout",
-   "display": "Outer Rim Pathfinder",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-08",
-   "original": "Sentinel",
-   "display": "Watchman Sentinel",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-09",
-   "original": "Consular",
-   "display": "Voice of the Council",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-10",
-   "original": "Engineer",
-   "display": "Gatewright",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-11",
-   "original": "Scholar",
-   "display": "Holocron Archivist",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-12",
-   "original": "Just a Girl",
-   "display": "Wartime Daughter",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-13",
-   "original": "Force Strider",
-   "display": "Strider of the Grey",
-   "note": "Star Wars equivalent fitting the class style; ID stable, display only"
-  },
-  {
-   "class_id": "CLS-14",
-   "original": "Bounty Hunter",
-   "display": "Bounty Hunter",
-   "note": "canon name kept"
-  }
+ "correction": {
+  "rule": "Nathan 2026-12-31 rejected renamed class display names: class names are his verbatim list, no renaming; the former Force Strider slot (CLS-13) is Grey Jedi and Dark Jedi (CLS-15) is added",
+  "dark_jedi_description": "proposed by Muse, pending Nathan confirmation",
+  "ids_stable": "CLS-01..CLS-14 keep their IDs; Dark Jedi mints CLS-15"
+ },
+ "class_display_order": [
+  "CLS-01",
+  "CLS-02",
+  "CLS-03",
+  "CLS-06",
+  "CLS-07",
+  "CLS-08",
+  "CLS-09",
+  "CLS-10",
+  "CLS-11",
+  "CLS-12",
+  "CLS-13",
+  "CLS-15",
+  "CLS-04",
+  "CLS-05",
+  "CLS-14"
  ],
  "paths": [
   {
@@ -449,7 +385,7 @@
  "classes": [
   {
    "id": "CLS-01",
-   "name": "Warpath Marauder",
+   "name": "Berserker",
    "original_name": "Berserker",
    "group": "frontline",
    "description": "Raging storm. Demolish everything.",
@@ -479,7 +415,7 @@
   },
   {
    "id": "CLS-02",
-   "name": "Bulwark Warden",
+   "name": "Guardian",
    "original_name": "Guardian",
    "group": "frontline",
    "description": "Living wall. Protect others.",
@@ -511,7 +447,7 @@
   },
   {
    "id": "CLS-03",
-   "name": "Veteran of the Line",
+   "name": "Fighter",
    "original_name": "Fighter",
    "group": "frontline",
    "description": "Adaptable warrior.",
@@ -607,7 +543,7 @@
   },
   {
    "id": "CLS-06",
-   "name": "Veiled Operative",
+   "name": "Operative",
    "original_name": "Operative",
    "group": "stealth",
    "description": "Silent death.",
@@ -637,7 +573,7 @@
   },
   {
    "id": "CLS-07",
-   "name": "Outer Rim Pathfinder",
+   "name": "Scout",
    "original_name": "Scout",
    "group": "stealth",
    "description": "Always one step ahead.",
@@ -669,7 +605,7 @@
   },
   {
    "id": "CLS-08",
-   "name": "Watchman Sentinel",
+   "name": "Sentinel",
    "original_name": "Sentinel",
    "group": "stealth",
    "description": "Nothing escapes notice.",
@@ -702,7 +638,7 @@
   },
   {
    "id": "CLS-09",
-   "name": "Voice of the Council",
+   "name": "Consular",
    "original_name": "Consular",
    "group": "support",
    "description": "Force is your ally.",
@@ -736,7 +672,7 @@
   },
   {
    "id": "CLS-10",
-   "name": "Gatewright",
+   "name": "Engineer",
    "original_name": "Engineer",
    "group": "support",
    "description": "Tech serves you.",
@@ -766,7 +702,7 @@
   },
   {
    "id": "CLS-11",
-   "name": "Holocron Archivist",
+   "name": "Scholar",
    "original_name": "Scholar",
    "group": "support",
    "description": "Ancient secrets.",
@@ -798,7 +734,7 @@
   },
   {
    "id": "CLS-12",
-   "name": "Wartime Daughter",
+   "name": "Just a Girl",
    "original_name": "Just a Girl",
    "group": "unique",
    "description": "Special (name unlock)",
@@ -828,8 +764,8 @@
   },
   {
    "id": "CLS-13",
-   "name": "Strider of the Grey",
-   "original_name": "Force Strider",
+   "name": "Grey Jedi",
+   "original_name": "Grey Jedi",
    "group": "unique",
    "description": "Walk between light and dark",
    "verbs": [
@@ -887,6 +823,39 @@
     "PRK-CLS-14-3",
     "PRK-CLS-14-4"
    ]
+  },
+  {
+   "id": "CLS-15",
+   "name": "Dark Jedi",
+   "original_name": "Dark Jedi",
+   "group": "frontline",
+   "description": "Power without masters.",
+   "verbs": [
+    "refuse",
+    "claim",
+    "endure",
+    "unnerve"
+   ],
+   "career_mapping": [
+    "independent_force_adept",
+    "sith_collective"
+   ],
+   "kit_affinities": [
+    "START-EXIL-1",
+    "START-SITH-1"
+   ],
+   "ability_affinities": [
+    "FRC-0007",
+    "FRC-0024",
+    "FRC-0023"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-15-1",
+    "PRK-CLS-15-2",
+    "PRK-CLS-15-3",
+    "PRK-CLS-15-4"
+   ]
   }
  ],
  "perks": [
@@ -934,7 +903,7 @@
   },
   {
    "id": "PRK-CLS-01-4",
-   "name": "Roar of the Warpath",
+   "name": "Berserker's Roar",
    "kind": "class",
    "class_id": "CLS-01",
    "path_id": "-",
@@ -953,7 +922,7 @@
    "class_id": "CLS-02",
    "path_id": "-",
    "effect": "hold:chokepoint|cover:allies",
-   "flavour": "One doorway, one warden, no exceptions.",
+   "flavour": "One doorway, one guardian, no exceptions.",
    "exclusivity": "class_only",
    "hidden_modifiers": {
     "WILL": 2
@@ -990,7 +959,7 @@
   },
   {
    "id": "PRK-CLS-02-4",
-   "name": "Bulwark Stance",
+   "name": "Living Wall",
    "kind": "class",
    "class_id": "CLS-02",
    "path_id": "-",
@@ -1326,7 +1295,7 @@
   },
   {
    "id": "PRK-CLS-08-4",
-   "name": "Watchman's Report",
+   "name": "Sentinel's Report",
    "kind": "class",
    "class_id": "CLS-08",
    "path_id": "-",
@@ -1522,7 +1491,7 @@
   },
   {
    "id": "PRK-CLS-12-2",
-   "name": "Wartime Ordinary",
+   "name": "Ordinary Under Fire",
    "kind": "class",
    "class_id": "CLS-12",
    "path_id": "-",
@@ -1671,6 +1640,62 @@
    "exclusivity": "class_only",
    "hidden_modifiers": {
     "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-15-1",
+   "name": "No Master, No Leash",
+   "kind": "class",
+   "class_id": "CLS-15",
+   "path_id": "-",
+   "effect": "force:unbound|social:defy_authority",
+   "flavour": "Orders are suggestions. Yours are the ones that count.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-15-2",
+   "name": "Fallen, Not Broken",
+   "kind": "class",
+   "class_id": "CLS-15",
+   "path_id": "-",
+   "effect": "endure:exile|force:dark_resolve",
+   "flavour": "The Temple door closed. You walked away standing.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-15-3",
+   "name": "Anger, Aimed",
+   "kind": "class",
+   "class_id": "CLS-15",
+   "path_id": "-",
+   "effect": "force:rage_focus|duel:punish",
+   "flavour": "Rage is a weapon. You keep yours sighted.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-15-4",
+   "name": "Taken, Not Granted",
+   "kind": "class",
+   "class_id": "CLS-15",
+   "path_id": "-",
+   "effect": "seize:power|reputation:feared",
+   "flavour": "What you hold, you took. What you took, you keep.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
    },
    "hidden_risk": "-"
   },
@@ -2426,7 +2451,7 @@
   },
   {
    "id": "PRK-SIG-CLS-02-PTH-08",
-   "name": "Lockdown Warden Access",
+   "name": "Lockdown Guardian Access",
    "kind": "signature",
    "class_id": "CLS-02",
    "path_id": "PTH-08",
@@ -2923,7 +2948,7 @@
    "kind": "signature",
    "class_id": "CLS-05",
    "path_id": "PTH-06",
-   "effect": "deception:aristocratic_menace|social:veiled_threat",
+   "effect": "deception:aristocratic_menace|social:hidden_threat",
    "flavour": "Courtesy from you feels like a blade still sheathed.",
    "exclusivity": "combination_only",
    "hidden_modifiers": {
@@ -4164,7 +4189,7 @@
    "class_id": "CLS-12",
    "path_id": "PTH-07",
    "effect": "stealth:domestic_cover|traversal:rooftop_route",
-   "flavour": "Laundry, steam, and routine hide a wartime courier.",
+   "flavour": "Laundry, steam, and routine hide a courier under fire.",
    "exclusivity": "combination_only",
    "hidden_modifiers": {
     "EMP": 3,
@@ -4211,7 +4236,7 @@
    "kind": "signature",
    "class_id": "CLS-12",
    "path_id": "PTH-10",
-   "effect": "lore:wartime_letters|investigation:family_history",
+   "effect": "lore:front_letters|investigation:family_history",
    "flavour": "Old letters map loyalties no official history recorded.",
    "exclusivity": "combination_only",
    "hidden_modifiers": {
@@ -4585,16 +4610,191 @@
    },
    "hidden_risk": "-",
    "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-01",
+   "name": "Blade Without Permission",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-01",
+   "effect": "duel:dark_form|force:violent_surge",
+   "flavour": "No master approved this strike. It lands anyway.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "STR": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-02",
+   "name": "Court of the Fallen",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-02",
+   "effect": "social:intimidate_charm|reputation:dark_presence",
+   "flavour": "Rooms make space for you, then wish they had not.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-03",
+   "name": "Secrets the Temple Buried",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-03",
+   "effect": "research:forbidden_text|force:dark_echo",
+   "flavour": "What they sealed away still whispers your name.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-04",
+   "name": "Storm Unleashed",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-04",
+   "effect": "chaos:force_surge|duel:unpredictable",
+   "flavour": "Plans break around you. So do formations.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-05",
+   "name": "Throne of One",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-05",
+   "effect": "force:dominate|leadership:self_rule",
+   "flavour": "You kneel to no order, no council, no throne.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 5
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-06",
+   "name": "The Fallen Mask",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-06",
+   "effect": "deception:fallen_persona|social:read_fear",
+   "flavour": "Every face you wear has already survived a fall.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-07",
+   "name": "Shadow of the Exile",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-07",
+   "effect": "stealth:dark_concealment|force:muted_signature",
+   "flavour": "Hunters look for a Sith. You are something quieter.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-08",
+   "name": "Seals Broken Open",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-08",
+   "effect": "slicing:temple_seal|force:lock_break",
+   "flavour": "Old seals were written to keep you out. Past tense.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-09",
+   "name": "Dark, Held Steady",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-09",
+   "effect": "force:dark_control|endure:temptation",
+   "flavour": "The dark pulls. You decide how far.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-10",
+   "name": "Heresy, Self-Taught",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-10",
+   "effect": "lore:fallen_teaching|research:sealed_archive",
+   "flavour": "No master taught you. The sealed stacks did.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-11",
+   "name": "Prophecy, Refused",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-11",
+   "effect": "destiny:refused_prophecy|force:dark_timing",
+   "flavour": "Destiny offered a script. You burned your copy.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
   }
  ],
  "counts": {
   "paths": 11,
-  "classes": 14,
-  "perks": 243,
-  "signature_perks": 154,
-  "class_perks": 56,
+  "classes": 15,
+  "perks": 258,
+  "signature_perks": 165,
+  "class_perks": 60,
   "path_perks": 33,
-  "combinations": 154
+  "combinations": 165
  },
  "custom_options": {
   "rule": "every creator choice point (path, class, perk, attributes, backstory) always offers a custom free-text option; defaults are data, never a gate",

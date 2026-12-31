@@ -1677,6 +1677,10 @@ class CreationDefaultsTests(unittest.TestCase):
             lambda m: m['perks'][0].update(hidden_risk='doom'),
             lambda m: m['choice_rules'].update(choose=3),
             lambda m: m['classes'][0].update(perk_pool=[]),
+            lambda m: m.update(class_display_order=list(
+                reversed(m['class_display_order']))),
+            lambda m: m['classes'][-1].update(name='Renamed'),
+            lambda m: m['classes'][12].update(description='Drifted.'),
         ]
         for mutate in mutations:
             fixture = copy.deepcopy(self._load())
