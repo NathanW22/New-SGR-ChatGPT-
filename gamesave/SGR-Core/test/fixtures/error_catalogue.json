@@ -2,11 +2,11 @@
  "meta": {
   "table": "error_catalogue",
   "status": "catalogue + rewrites spec; Muse-owned messages rewritten in place, game-code strings mapped here for ChatGPT to apply",
-  "stamp": "last reviewed against main 1.23.0+46 (9fa5cbe), 2026-12-31",
+  "stamp": "last reviewed against main 1.24.0+47 (57d63e5), 2026-12-31",
   "measured": {
-   "sites": 755,
-   "unique_messages": 711,
-   "under_25_chars": 308,
+   "sites": 767,
+   "unique_messages": 723,
+   "under_25_chars": 309,
    "scan_1_14": "449 strings, 241 under 25 chars, 36 actionable (scan method); growth since is 1.15/1.16 host code"
   },
   "rule": "Every host-facing error names what failed and the next action a host AI or player can take. A bare 'Invalid X' is a recovery dead end. New require/throw literals must add a catalogue row (validator-enforced)."
@@ -330,7 +330,7 @@
   {
    "error": "Campaign changed during diagnosis",
    "sites": [
-    "tools/portable.py:27",
+    "tools/portable.py:28",
     "tools/recovery.py:50"
    ],
    "category": "save_integrity",
@@ -340,7 +340,7 @@
    "error": "Campaign changed during export",
    "sites": [
     "tools/campaign_handoff.py:90",
-    "tools/portable.py:93"
+    "tools/portable.py:94"
    ],
    "category": "concurrency",
    "actionable": "Campaign changed during export. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -533,7 +533,7 @@
   {
    "error": "Choose a fresh directory outside the save",
    "sites": [
-    "tools/chat_entry.py:216"
+    "tools/chat_entry.py:219"
    ],
    "category": "input",
    "actionable": "Choose a fresh directory outside the save. Select an unused sibling folder outside the active gamesave directory."
@@ -557,7 +557,7 @@
   {
    "error": "Choose a local campaign library.",
    "sites": [
-    "lib/core/campaign_shelf.dart:86"
+    "lib/core/campaign_shelf.dart:91"
    ],
    "category": "save_integrity",
    "actionable": "Choose a local campaign library. Check the app directory and permissions."
@@ -565,10 +565,18 @@
   {
    "error": "Choose a new ZIP outside the campaign",
    "sites": [
-    "tools/portable.py:20"
+    "tools/portable.py:21"
    ],
    "category": "state",
    "actionable": "Choose a new ZIP outside the campaign. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Choose a new output file outside the campaign.",
+   "sites": [
+    "tools/device_exchange.py:23"
+   ],
+   "category": "save_integrity",
+   "actionable": "Choose a new output file outside the campaign. Use a fresh path beside the game folder."
   },
   {
    "error": "Choose a new output path outside the campaign",
@@ -577,6 +585,14 @@
    ],
    "category": "state",
    "actionable": "Choose a new output path outside the campaign. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Choose a readable local transfer.",
+   "sites": [
+    "tools/device_exchange.py:40"
+   ],
+   "category": "save_integrity",
+   "actionable": "Choose a readable local transfer. Keep both originals and verify the departure file before retrying."
   },
   {
    "error": "Choose an eligible NPC employer",
@@ -609,6 +625,14 @@
    ],
    "category": "state",
    "actionable": "Choose one to six distinct subjects. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Choose send, compare or receive with a new game ZIP.",
+   "sites": [
+    "tools/device_exchange.py:34"
+   ],
+   "category": "save_integrity",
+   "actionable": "Choose send, compare or receive with a new game ZIP. Read docs/device-exchange.md for the supported arguments."
   },
   {
    "error": "Circular route",
@@ -1118,6 +1142,14 @@
    "actionable": "Exchange needs a separate turn. Supply the missing or corrected value named above and retry; no turn spent."
   },
   {
+   "error": "Exchange rejected. Check file integrity, access and pending edits.",
+   "sites": [
+    "tools/device_exchange.py:17"
+   ],
+   "category": "save_integrity",
+   "actionable": "Exchange rejected. Check file integrity, access and pending edits. Keep both originals and verify the departure file before retrying."
+  },
+  {
    "error": "Exercise must match the saved objective",
    "sites": [
     "tools/ambitions.py:98"
@@ -1288,9 +1320,17 @@
    "actionable": "Final verification failed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Finish UI edits before exchanging saves.",
+   "sites": [
+    "tools/device_exchange.py:43"
+   ],
+   "category": "save_integrity",
+   "actionable": "Finish UI edits before exchanging saves. Apply or cancel the staged edit first."
+  },
+  {
    "error": "Finish or cancel pending UI edits first",
    "sites": [
-    "tools/portable.py:30"
+    "tools/portable.py:31"
    ],
    "category": "concurrency",
    "actionable": "Finish or cancel pending UI edits first. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -1298,7 +1338,7 @@
   {
    "error": "Finish staging the campaign first.",
    "sites": [
-    "lib/core/campaign_shelf.dart:32"
+    "lib/core/campaign_shelf.dart:37"
    ],
    "category": "save_integrity",
    "actionable": "Finish staging the campaign first. Close writers and transfer to an empty folder."
@@ -1306,7 +1346,7 @@
   {
    "error": "Finish the UI edit first",
    "sites": [
-    "tools/chat_entry.py:209"
+    "tools/chat_entry.py:212"
    ],
    "category": "save_integrity",
    "actionable": "Finish the UI edit first. Apply or cancel the layout change before starting a transfer."
@@ -1943,6 +1983,14 @@
    "actionable": "Invalid derived social effect. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
   },
   {
+   "error": "Invalid device exchange fixture",
+   "sites": [
+    "tools/cross_reference.py:8012"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid device exchange fixture. Regenerate the D-020 cases and check the expected outcomes."
+  },
+  {
    "error": "Invalid directed passage",
    "sites": [
     "tools/transit.py:30"
@@ -1981,6 +2029,14 @@
    ],
    "category": "validation",
    "actionable": "Invalid exchange. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
+  },
+  {
+   "error": "Invalid exchange case",
+   "sites": [
+    "tools/cross_reference.py:8017"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid exchange case. Regenerate the D-020 cases and check the expected outcomes."
   },
   {
    "error": "Invalid exchange member",
@@ -2075,7 +2131,7 @@
   {
    "error": "Invalid generation baseline",
    "sites": [
-    "tools/cross_reference.py:8013"
+    "tools/cross_reference.py:8028"
    ],
    "category": "save_integrity",
    "actionable": "Invalid generation baseline. Compare the prior replay and version before changing the fixture."
@@ -2690,6 +2746,14 @@
    "actionable": "Invalid thread fields. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
   },
   {
+   "error": "Invalid transfer member or length.",
+   "sites": [
+    "lib/core/device_exchange.dart:79"
+   ],
+   "category": "save_integrity",
+   "actionable": "Invalid transfer member or length. Keep both originals and verify the departure file before retrying."
+  },
+  {
    "error": "Invalid transit changes",
    "sites": [
     "tools/campaign_save.py:224",
@@ -3223,7 +3287,7 @@
   {
    "error": "Missing or linked game file",
    "sites": [
-    "tools/portable.py:84"
+    "tools/portable.py:85"
    ],
    "category": "input",
    "actionable": "Missing or linked game file. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3547,7 +3611,7 @@
   {
    "error": "Package verification failed",
    "sites": [
-    "tools/portable.py:91"
+    "tools/portable.py:92"
    ],
    "category": "state",
    "actionable": "Package verification failed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3608,7 +3672,7 @@
   {
    "error": "Preview this exact decision before commit",
    "sites": [
-    "tools/chat_entry.py:227"
+    "tools/chat_entry.py:230"
    ],
    "category": "state",
    "actionable": "Preview this exact decision before commit. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3743,6 +3807,14 @@
    "actionable": "Rebuild the release to include every tracked engine change. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Recheck both checkpoints before importing.",
+   "sites": [
+    "tools/device_exchange.py:58"
+   ],
+   "category": "save_integrity",
+   "actionable": "Recheck both checkpoints before importing. Keep both originals and verify the departure file before retrying."
+  },
+  {
    "error": "Reconcile legacy level, progress toward the next level and unspent AP before migrating",
    "sites": [
     "tools/progression.py:100"
@@ -3753,7 +3825,7 @@
   {
    "error": "Recovered copy failed inspection",
    "sites": [
-    "tools/portable.py:42"
+    "tools/portable.py:43"
    ],
    "category": "save_integrity",
    "actionable": "Recovered copy failed inspection. Keep your source. Verify the engine and source snapshot before retrying."
@@ -4268,7 +4340,7 @@
   {
    "error": "Snapshot changed while packing",
    "sites": [
-    "tools/portable.py:38"
+    "tools/portable.py:39"
    ],
    "category": "save_integrity",
    "actionable": "Snapshot changed while packing. Stop and restore from campaign_previous.json or a backup ZIP; do not hand-edit the snapshot."
@@ -4288,6 +4360,14 @@
    ],
    "category": "state",
    "actionable": "Social event ID already in use. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Source changed during exchange. Compare again.",
+   "sites": [
+    "tools/device_exchange.py:72"
+   ],
+   "category": "save_integrity",
+   "actionable": "Source changed during exchange. Compare again. Keep both originals and verify the departure file before retrying."
   },
   {
    "error": "Source does not remember this event",
@@ -4412,7 +4492,7 @@
   {
    "error": "Supply a proposal file",
    "sites": [
-    "tools/chat_entry.py:223"
+    "tools/chat_entry.py:226"
    ],
    "category": "state",
    "actionable": "Supply a proposal file. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4436,7 +4516,7 @@
   {
    "error": "Supply one proposal file",
    "sites": [
-    "tools/chat_entry.py:229"
+    "tools/chat_entry.py:232"
    ],
    "category": "state",
    "actionable": "Supply one proposal file. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4560,6 +4640,14 @@
    ],
    "category": "state",
    "actionable": "This local offer is unavailable or expired. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Transfer verification failed.",
+   "sites": [
+    "tools/device_exchange.py:51"
+   ],
+   "category": "save_integrity",
+   "actionable": "Transfer verification failed. Keep both originals and verify the departure file before retrying."
   },
   {
    "error": "Transit preview changed on replay",
@@ -5138,7 +5226,7 @@
   {
    "error": "Update save before export",
    "sites": [
-    "tools/portable.py:64"
+    "tools/portable.py:65"
    ],
    "category": "state",
    "actionable": "Update save before export. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5162,7 +5250,7 @@
   {
    "error": "Use a Linux x64 file host or install Dart with package dependencies",
    "sites": [
-    "tools/chat_entry.py:247"
+    "tools/chat_entry.py:250"
    ],
    "category": "state",
    "actionable": "Use a Linux x64 file host or install Dart with package dependencies. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5432,6 +5520,14 @@
    "actionable": "Use listed class and path IDs. Refresh the current scene, check attendance and timing, then preview again."
   },
   {
+   "error": "Use local campaign files.",
+   "sites": [
+    "lib/core/campaign_shelf.dart:29"
+   ],
+   "category": "input",
+   "actionable": "Use local campaign files. Keep both originals and verify the departure file before retrying."
+  },
+  {
    "error": "Use local time HH:MM",
    "sites": [
     "tools/world_sim.py:18"
@@ -5474,7 +5570,7 @@
   {
    "error": "Use pack NEW_FILE.zip",
    "sites": [
-    "tools/chat_entry.py:219"
+    "tools/chat_entry.py:222"
    ],
    "category": "state",
    "actionable": "Use pack NEW_FILE.zip. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5562,7 +5658,7 @@
   {
    "error": "Use the matching installed exporter",
    "sites": [
-    "tools/portable.py:23"
+    "tools/portable.py:24"
    ],
    "category": "state",
    "actionable": "Use the matching installed exporter. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5608,12 +5704,12 @@
    "actionable": "Use up to 64 social updates per turn. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
-   "error": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], device NEW_FOLDER, transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, pursuits, story_forge, contacts, contact_web, contact_network, relay or campaign_check",
+   "error": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], send NEW.sgrsave, compare INPUT.sgrsave, receive INPUT.sgrsave NEW_GAME.zip, device NEW_FOLDER, transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, pursuits, story_forge, contacts, contact_web, contact_network, relay or campaign_check",
    "sites": [
-    "tools/chat_entry.py:251"
+    "tools/chat_entry.py:254"
    ],
    "category": "input",
-   "actionable": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], device NEW_FOLDER, transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, pursuits, story_forge, contacts, contact_web, contact_network, relay or campaign_check. Choose a supported operation and supply its arguments."
+   "actionable": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], send NEW.sgrsave, compare INPUT.sgrsave, receive INPUT.sgrsave NEW_GAME.zip, device NEW_FOLDER, transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, pursuits, story_forge, contacts, contact_web, contact_network, relay or campaign_check. Read docs/device-exchange.md for the supported arguments."
   },
   {
    "error": "Use whole faction balances",
@@ -5642,7 +5738,7 @@
   {
    "error": "Workshop copy differs from its manifest",
    "sites": [
-    "tools/portable.py:57"
+    "tools/portable.py:58"
    ],
    "category": "save_integrity",
    "actionable": "Workshop copy differs from its manifest. Extract another verified copy and check its workshop manifest."
@@ -5682,7 +5778,7 @@
   {
    "error": "Wrong fixture schema or count",
    "sites": [
-    "tools/cross_reference.py:8017"
+    "tools/cross_reference.py:8032"
    ],
    "category": "save_integrity",
    "actionable": "Wrong fixture schema or count. Compare the case count and keys with the width targets."

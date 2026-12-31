@@ -1,0 +1,21 @@
+{
+  "schema": "sgr.role-links.v1",
+  "source": "1.22.0 class and occupation compatibility, sorted by creation ID. Gate roles share this table.",
+  "rows": [
+    ["CLS-01", "PTH-01|PTH-04|PTH-05", "Clan Warrior|Enforcer|Tribute Enforcer|Desert Raider|Expedition Vanguard"],
+    ["CLS-02", "PTH-09|PTH-02|PTH-06", "Guardian|Jedi Guardian|Clan Guardian|Containment Specialist|Field Medic|Physician|Combat Medic|Clan Medic|Diaspora Medic|Medic|Security Officer|Vault Security|Herbalist|Relic Custodian|Corrections Officer|Rescue Pilot|Gate Vanguard|Devoted|Teacher"],
+    ["CLS-03", "PTH-01|PTH-05|PTH-09", "Warrior|Clan Warrior|Military Officer|Gate Vanguard|Expedition Vanguard|Enforcer|Officer|Anchor Specialist|Initiate|Acolyte|Tribute Enforcer|Desert Raider|Security Officer|Fugitive|Convoy Captain"],
+    ["CLS-04", "PTH-09|PTH-11|PTH-06", "Jedi Guardian|Jedi Consular|Jedi Sentinel"],
+    ["CLS-05", "PTH-01|PTH-05|PTH-04", "Sith Warrior|Sith Assassin|FV002|Sith Alchemist|Assassin|FV001|Relic Seeker"],
+    ["CLS-06", "PTH-02|PTH-07|PTH-08", "Operative|Intelligence Agent|Intelligence Broker|Intelligence Officer|Investigator|Smuggler|Broker|Artifact Broker|Accountant|Contract Broker|Contract Operative|Covert Operative|Dead Drop Courier|Security Analyst|Classification Officer|Factor|Fence|Strategist|Military Strategist|Anchor Agent|Executive|Corporate Executive|Escrow Broker|Passage Broker|Syndicate Broker|Underboss|Auditor|Cargo Auditor|Logistics Officer|Diplomat|Administrator|Journalist|Merchant|Bonded Merchant|Courier|Shopkeeper|Artist|Musician|Chef|Farmer|Dockworker|Translator|Assassin|Sith Assassin|Shadow Huntress|Fugitive"],
+    ["CLS-07", "PTH-03|PTH-07|PTH-04", "Scout|Expedition Scout|Route Scout|Haven Scout|Surveyor|Survey Pilot|Explorer|Salvager|Hunter|Tracker|Tracker Medic|Sniper|Courier|Pilot|Transporter|Transport Specialist|Freighter Captain|Caravan Captain|Miner|Shadow Huntress|Fugitive|Desert Raider|Relic Hunter|Investigator|Relic Seeker"],
+    ["CLS-08", "PTH-07|PTH-08|PTH-09", "Sentinel|Jedi Sentinel"],
+    ["CLS-09", "PTH-02|PTH-09|PTH-10", "Consular|Jedi Consular|Healer|Jedi Healer"],
+    ["CLS-10", "PTH-08|PTH-03|PTH-10", "Engineer|Droid Engineer|Gate Engineer|Containment Engineer|Beacon Engineer|Mechanic|Shipyard Mechanic|Technician|Cipher Technician|Armorer|Smith|Beskar Smith|Temple Artisan|Architect|Salvager"],
+    ["CLS-11", "PTH-10|PTH-03|PTH-08", "Researcher|Teacher|Archivist|Exile Archivist|Evidence Archivist|Forbidden Archivist|Librarian|Force Scholar|Linguist|Conservator|Archaeologist|Relic Specialist|Physician|Ritualist|Witch|Nightsister Witch|Spirit Binder|Herbalist|Sith Alchemist|FV002|FV001|Relic Seeker|Translator|Journalist|Investigator"],
+    ["CLS-12", "PTH-06|PTH-02|PTH-04", "Artist|Courier|Shopkeeper|Musician|Chef|Farmer|Dockworker|Fugitive|Merchant|Teacher|Journalist"],
+    ["CLS-13", "PTH-09|PTH-03|PTH-06", "Independent Force Adept"],
+    ["CLS-14", "PTH-07|PTH-01|PTH-03", "Bounty Hunter|Hunter|Warrant Hunter|Tracker|Tracker Medic|Relic Hunter|Sniper"],
+    ["CLS-15", "PTH-05|PTH-04|PTH-11", "Independent Force Adept"]
+  ]
+}

@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.23.0** · **Next milestone 1.24.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.24.0** · **Next milestone 1.25.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -44,6 +44,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | **1.22.1** | [Galaxy phone, tablet and Windows development plan](docs/native-clients.md), linked layout, offline review and session narrator tests |
 | **1.23.0** | Versioned generators, verified gear and a native campaign selector |
 | **1.24.0** | Device transfer, conflict handling and rollback rehearsal |
+| **1.25.0** | Linked actions and replay across portable and native hosts |
 | **2.0.0** | **The Living Galaxy** · release the integrated director after end-to-end compatibility checks |
 
 The numbered plan is the current development sequence. Small fixes and data releases can land between milestones. Only shipped rows represent available features. Parallel contributors can prepare fixtures and independent content early. Confirm the owning interface before implementing a dependent feature.
@@ -87,8 +88,10 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-NATIVE | 1.22.1 | shipped | SGR-PARITY | Scaled linked campaign and provider setup in Flutter source | docs/native-clients.md, skills/native-campaign.md, lib/main.dart, lib/ai_center.dart, lib/campaign_deck.dart, lib/play.dart, lib/narrator.dart, lib/contacts.dart, lib/core/contact_book.dart, test/native_deck_test.dart, test/narrator_transport_test.dart, tools/native_preview_test.dart |
 | SGR-GEN-COMPAT | 1.23.0 | shipped | SGR-REUNIONS | Versioned generation and compatibility | tools/generate.dart, lib/core/npc_compiler.dart, lib/core/gear_tables.dart, lib/core/gate.dart, skills/class_options_122.py, tools/test_class_menu.py, lib/core/generator_contract.dart, skills/generator-compat.md, test/generator_compat_test.dart |
 | SGR-SHELF | 1.23.0 | shipped | SGR-NATIVE, SGR-GEN-COMPAT | Stage verified data and choose a checkpoint | lib/core/campaign_shelf.dart, lib/campaign_shelf.dart, tools/campaign_handoff.py, test/campaign_shelf_test.dart |
-| SGR-DEVICE-TRANSFER | 1.24.0 | planned | SGR-SHELF | Validate local import and private continuation on Galaxy and Windows | docs/native-clients.md, tools/campaign_handoff.py, lib/core/campaign_folder.dart |
-| SGR-GALAXY | 2.0.0 | planned | SGR-DEVICE-TRANSFER | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |
+| SGR-DEVICE-TRANSFER | 1.24.0 | shipped | SGR-SHELF | Private file exchange, rollback by retention and comparison in source | docs/native-clients.md, docs/device-exchange.md, tools/campaign_handoff.py, tools/device_exchange.py, lib/core/campaign_folder.dart, lib/core/device_exchange.dart, lib/campaign_shelf.dart, tools/portable.py |
+| SGR-QUALIFY | later | proposed | SGR-DEVICE-TRANSFER | Qualify signed clients and optional private backup on hardware | docs/native-clients.md, android/app/src/main/kotlin/com/sgrgame/star_gate_runner/MainActivity.kt, windows/runner/flutter_window.cpp |
+| SGR-LINKED-ACTIONS | 1.25.0 | planned | SGR-DEVICE-TRANSFER | Shared action receipts for the native and portable campaign hosts | lib/core/campaign_play.dart, lib/core/campaign_folder.dart, tools/campaign_save.py, tools/decision.py |
+| SGR-GALAXY | 2.0.0 | planned | SGR-LINKED-ACTIONS | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |
 | SGR-ATLAS | 1.12.1 | shipped | SGR-BANK | Validate species and distinguish regions from named locations | assets/seed.json, tools/cross_reference.py, lib/core/sites.dart, tools/test_cross_reference.py, docs/data-authoring.md, skills/corellia.py, tools/corellia.py, lib/core/corellia.dart, lib/core/civic.dart, lib/core/network.dart, lib/core/front.dart, lib/core/narrative_context.dart, test/corellia_test.dart, tools/test_corellia.py, docs/corellia.md, skills/accord_roster.json, docs/aegis-accord.md, test/fixtures/aegis_accord.json |
 
 ## What counts as done
@@ -117,7 +120,9 @@ The IDs below are stable across versions. This table drives the read-only planni
 - **SGR-REUNIONS** — Revisit an old contact without repeating a disclosure. Compare authorized actions, outcomes and privacy across hosts.
 - **SGR-NATIVE** — Review all eight panels from compact and expanded windows, preserve draft text and the ledger, verify both narrator formats on loopback and render three development previews. Device packages remain separate.
 - **SGR-SHELF** — Check a fresh data-only copy, reject stale or inconsistent folders and compare the untouched source.
-- **SGR-DEVICE-TRANSFER** — Round-trip a verified campaign through Android and Windows. Test simultaneous edits, offline play, interrupted upload, revoked access, rollback and signed distribution using [the device gates](docs/native-clients.md).
+- **SGR-DEVICE-TRANSFER** — Verify both transfer directions, held conflicts, refusals, interrupted copies, local comparison and recovery from the retained checkpoint with real state and simulated clients. Source scope only.
+- **SGR-LINKED-ACTIONS** — Replay one equipment change, contact, Gate, public event and reunion across hosts. Compare receipts, reject stale or duplicate writes and keep unsupported actions paused.
+- **SGR-QUALIFY** — Round-trip a verified campaign through Android and Windows. Test simultaneous edits, offline play, interrupted upload, revoked access, rollback and signed distribution using [the device gates](docs/native-clients.md).
 - **SGR-GEN-COMPAT** — Verify equivalent legacy draws, reject ambiguous aliases, validate every gear reference, test legal faction locks and keep private fields out of previews. Re-pin only after comparing the complete source export.
 - **SGR-GALAXY** — Follow one investigation across a journey, a faction deadline and a later reunion. Verify independent world changes, witnesses, costs and six contextual choices plus a write-in. Repeat in a fresh chat and the native client from the same complete game archive.
 - **SGR-PARITY** — Extend the approved Intel, Galaxy, Missions, Ship and History views with the same observation limits. Run a fixed campaign through a decision, interruption, export and fresh import. Compare clock, resources, actors, known facts, pending choices and UI. Exercise both hosts and report unsupported differences. Require two consecutive migration passes without drift.

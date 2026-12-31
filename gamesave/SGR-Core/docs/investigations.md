@@ -1,6 +1,6 @@
 # Intelligence and investigations · SGR 1.13.0
 
-> Stamp: last reviewed against main 1.23.0+46 (9fa5cbe), 2026-12-31.
+> Stamp: last reviewed against main 1.24.0+47 (57d63e5), 2026-12-31.
 
 ## First look
 

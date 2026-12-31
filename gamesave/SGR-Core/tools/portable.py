@@ -14,9 +14,10 @@ from seamless_contacts import export as contacts
 from loadout import export as loadout
 
 
-def package(save, target, *, expected_checkpoint=None):
+def package(save, target, *, expected_checkpoint=None, installation=None):
     save, target = Path(save).resolve(),Path(target).resolve()
-    core = save/'SGR-Core'
+    installed = Path(installation).resolve() if installation is not None else save
+    core = installed/'SGR-Core'
     require(target.suffix=='.zip' and not target.exists() and save not in target.parents,
             'Choose a new ZIP outside the campaign')
     meta=read(core/MANIFEST)
@@ -74,7 +75,7 @@ def package(save, target, *, expected_checkpoint=None):
         payload['AGENTS.md']=start
         payload['SGR.py']=core/'tools/chat_entry.py'
         for name in ('Deepseek Version.md','SGR-1.5.3-DeepSeek-Audit.md'):
-            source=save.parent/'reference'/name
+            source=installed.parent/'reference'/name
             if source.exists():
                 payload['reference/'+name]=source
         archive=work/'full.zip'

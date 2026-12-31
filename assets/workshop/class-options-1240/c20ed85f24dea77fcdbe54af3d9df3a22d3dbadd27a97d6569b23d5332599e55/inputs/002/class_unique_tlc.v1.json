@@ -1,0 +1,3059 @@
+{
+ "schema": "class.unique.tlc.v1",
+ "source": "Nathan directive 2026-12-31 class TLC, unique group",
+ "revision": "2026-12-31",
+ "status": "provisional fixture, no engine reads this yet; wiring is ChatGPT LENGTH",
+ "audit": {
+  "main": "1.21.0",
+  "creation_fixture": "PR #76 A-039, 15 classes, 11 paths, 258 perks",
+  "before_per_class": "1 class row, 4 verbs, 2-3 career mappings, 2 kit affinities, 4 class perks, 11 signature perks, 0 ranks, 0 specializations, 0 seed jobs, 0 narrator cards, 0 ambition steps, 0 rival hooks, 0 danger states",
+  "careers": "26 paths, traits 80, abilities 95, sheets 37 canonical",
+  "dark_jedi_roster_group": "frontline in creation roster, unique in this TLC group by Nathan directive"
+ },
+ "invariants": {
+  "width_only": true,
+  "engine_calculates": true,
+  "hidden_modifiers_hidden": true,
+  "no_pc_speech": true,
+  "no_source_titles_in_data": true,
+  "corruption_provenance_only": true,
+  "automatic_corruption": false,
+  "named_canon_gear": "owner_bound_hand_placed_never_class_issue",
+  "item_sourcing": "canonical gear tables by ID only"
+ },
+ "pay_bands": [
+  {
+   "tier": "E",
+   "low": 80,
+   "high": 250,
+   "rank_min": 1
+  },
+  {
+   "tier": "D",
+   "low": 250,
+   "high": 700,
+   "rank_min": 1
+  },
+  {
+   "tier": "C",
+   "low": 700,
+   "high": 2000,
+   "rank_min": 2
+  },
+  {
+   "tier": "B",
+   "low": 2000,
+   "high": 6000,
+   "rank_min": 3
+  },
+  {
+   "tier": "A",
+   "low": 6000,
+   "high": 18000,
+   "rank_min": 4
+  },
+  {
+   "tier": "S",
+   "low": 18000,
+   "high": 60000,
+   "rank_min": 5
+  }
+ ],
+ "pay_band_note": "provisional bands pending economy calibration; engine computes final pay from base, terms, danger and reputation",
+ "classes": [
+  {
+   "class_id": "CLS-12",
+   "name": "Just a Girl",
+   "roster_group": "unique",
+   "tlc_group": "unique",
+   "description": "Special (name unlock)",
+   "description_status": "nathan_verbatim",
+   "identity": {
+    "fantasy": "An ordinary wartime life that refuses to stay small: the neighbor, runner, medic and witness the war keeps underestimating.",
+    "core_question": "What does home need from you today, and what will carrying it cost?",
+    "verbs": [
+     "endure",
+     "notice",
+     "protect",
+     "persist"
+    ],
+    "identity_tokens": [
+     "wartime_life",
+     "underestimated",
+     "found_family",
+     "street_trust",
+     "name_unlock"
+    ],
+    "not_this": [
+     "not_a_romance_label",
+     "not_a_companion_class",
+     "not_defined_by_any_npc",
+     "not_a_force_tradition"
+    ]
+   },
+   "entry": {
+    "unlock": "name_unlock",
+    "requirements": [
+     "adult_character",
+     "wartime_life_background",
+     "player_chosen_name_unlock"
+    ],
+    "starting_kit_refs": [
+     "START-RUNR-1",
+     "START-EXIL-1"
+    ],
+    "career_mapping": [
+     "scout_ranger",
+     "medic",
+     "smuggler"
+    ],
+    "first_scene_hooks": [
+     "checkpoint_waves_you_through_then_the_sirens_start",
+     "a_neighbor_knocks_with_an_empty_ration_tin",
+     "someone_important_mistakes_you_for_staff"
+    ],
+    "refusal_routes": [
+     "walk_away_without_class_loss",
+     "choose_custom_class_instead",
+     "keep_the_name_drop_the_label"
+    ]
+   },
+   "consent_agency": {
+    "adults_only": true,
+    "fade_to_black": true,
+    "refusal_final": true,
+    "pc_never_forced": true,
+    "fees_never_buy_consent": true,
+    "romance_label": false,
+    "presentation_player_chosen": true,
+    "rule": "interest and attention checks never compel company, intimacy or agreement; coercion is an Accord crime"
+   },
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Overlooked",
+     "standing_min": 0,
+     "unlocks": [
+      "street_errands",
+      "underestimation_cover"
+     ],
+     "gate": "entry",
+     "witness": "a neighbor vouches for you"
+    },
+    {
+     "rank": 2,
+     "title": "Neighbor Who Shows Up",
+     "standing_min": 15,
+     "unlocks": [
+      "relief_runs",
+      "safehouse_key"
+     ],
+     "gate": "rank_1_standing_and_witnessed_deed",
+     "witness": "the street names you reliable"
+    },
+    {
+     "rank": 3,
+     "title": "Street Keeper",
+     "standing_min": 30,
+     "unlocks": [
+      "ration_ledger_access",
+      "checkpoint_rapport"
+     ],
+     "gate": "rank_2_standing_and_witnessed_deed",
+     "witness": "a district elder trusts your ledger"
+    },
+    {
+     "rank": 4,
+     "title": "Relief Runner",
+     "standing_min": 50,
+     "unlocks": [
+      "convoy_priority",
+      "medic_shift_lead"
+     ],
+     "gate": "rank_3_standing_and_witnessed_deed",
+     "witness": "a convoy crew follows your route"
+    },
+    {
+     "rank": 5,
+     "title": "Hearthwarden",
+     "standing_min": 70,
+     "unlocks": [
+      "safehouse_network",
+      "district_voice"
+     ],
+     "gate": "rank_4_standing_and_witnessed_deed",
+     "witness": "three districts answer your knock"
+    },
+    {
+     "rank": 6,
+     "title": "Name They Call For",
+     "standing_min": 90,
+     "unlocks": [
+      "living_symbol_cases",
+      "found_family_network"
+     ],
+     "gate": "rank_5_standing_and_witnessed_deed",
+     "witness": "strangers arrive asking for you by name"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "hearthkeeper",
+     "name": "Hearthkeeper",
+     "focus": "shelter, food and calm under siege",
+     "verbs": [
+      "shelter",
+      "feed",
+      "calm"
+     ],
+     "tradeoff": "tied to a place people can find",
+     "unlock_rank": 2
+    },
+    {
+     "id": "street_runner",
+     "name": "Street Runner",
+     "focus": "courier routes through checkpoints and shelling",
+     "verbs": [
+      "run",
+      "slip",
+      "deliver"
+     ],
+     "tradeoff": "the route knows your face now",
+     "unlock_rank": 2
+    },
+    {
+     "id": "wartime_medic",
+     "name": "Wartime Medic",
+     "focus": "triage with whatever the war left behind",
+     "verbs": [
+      "triage",
+      "carry",
+      "stabilize"
+     ],
+     "tradeoff": "everyone brings you their worst hour",
+     "unlock_rank": 3
+    },
+    {
+     "id": "quiet_witness",
+     "name": "Quiet Witness",
+     "focus": "noticing what officials and occupiers miss",
+     "verbs": [
+      "notice",
+      "remember",
+      "testify"
+     ],
+     "tradeoff": "what you saw makes you worth silencing",
+     "unlock_rank": 3
+    }
+   ],
+   "core_loop": {
+    "steps": [
+     "notice_the_need",
+     "gather_people_and_supplies",
+     "move_through_the_war",
+     "protect_or_evacuate",
+     "account_honestly",
+     "rest_and_repair_the_street"
+    ],
+    "verbs": [
+     "endure",
+     "notice",
+     "protect",
+     "persist"
+    ],
+    "fail_forward": "a failed run still teaches the route and who can be trusted"
+   },
+   "frc_synergies": [
+    {
+     "ability_id": "FRC-0009",
+     "alignment": "Universal",
+     "role": "counterplay_witnessed_not_learned",
+     "learned": false,
+     "balance_cost": "none_mundane_counterplay"
+    },
+    {
+     "ability_id": "FRC-0011",
+     "alignment": "Universal",
+     "role": "counterplay_witnessed_not_learned",
+     "learned": false,
+     "balance_cost": "none_mundane_counterplay"
+    },
+    {
+     "ability_id": "FRC-0012",
+     "alignment": "Light",
+     "role": "counterplay_witnessed_not_learned",
+     "learned": false,
+     "balance_cost": "none_mundane_counterplay"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "item_refs": [
+      {
+       "item_id": "WPN-2013",
+       "tier": "E"
+      },
+      {
+       "item_id": "CLO-6040",
+       "tier": "E"
+      },
+      {
+       "item_id": "CSM-1001",
+       "tier": "E"
+      }
+     ],
+     "sourcing": "starting_kit_or_vendor",
+     "note": "stun baton, utility belt and bacta from the canonical tables"
+    },
+    {
+     "tier": "D",
+     "item_refs": [
+      {
+       "item_id": "WPN-3017",
+       "tier": "D"
+      },
+      {
+       "item_id": "CLO-6056",
+       "tier": "D"
+      },
+      {
+       "item_id": "CSM-1002",
+       "tier": "D"
+      }
+     ],
+     "sourcing": "vendor_or_loot_pool",
+     "note": "concealed holdout, courier satchel, field dressing"
+    },
+    {
+     "tier": "C",
+     "item_refs": [
+      {
+       "item_id": "ARM-5036",
+       "tier": "C"
+      },
+      {
+       "item_id": "WPN-3004",
+       "tier": "C"
+      },
+      {
+       "item_id": "CSM-1003",
+       "tier": "C"
+      }
+     ],
+     "sourcing": "vendor_or_crafting",
+     "note": "armorweave under street clothes, reliable pistol, medkit"
+    },
+    {
+     "tier": "B",
+     "item_refs": [
+      {
+       "item_id": "ARM-5034",
+       "tier": "B"
+      },
+      {
+       "item_id": "CSM-1004",
+       "tier": "B"
+      },
+      {
+       "item_id": "CLO-6065",
+       "tier": "B"
+      }
+     ],
+     "sourcing": "loot_pool_or_crafting",
+     "note": "cortosis weave vest for checkpoint work, advanced medkit"
+    },
+    {
+     "tier": "A",
+     "item_refs": [
+      {
+       "item_id": "ARM-5085",
+       "tier": "A"
+      },
+      {
+       "item_id": "CSM-1005",
+       "tier": "A"
+      },
+      {
+       "item_id": "ARM-5085",
+       "tier": "A"
+      }
+     ],
+     "sourcing": "loot_pool_or_hand_placed",
+     "note": "pathfinder boots, trauma kit, portable carbonite for evacuation"
+    },
+    {
+     "tier": "S",
+     "item_refs": [],
+     "sourcing": "hand_placed_named_only",
+     "note": "named canon gear stays owner-bound and hand-placed, never class issue"
+    }
+   ],
+   "economy": {
+    "income_sources": [
+     "relief_stipend",
+     "courier_fee",
+     "medic_shift",
+     "salvage_share",
+     "community_gift"
+    ],
+    "costs": [
+     "food_and_medicine",
+     "transport",
+     "safehouse_upkeep",
+     "replacement_gear"
+    ],
+    "pay_bands_ref": "class_unique_pay_bands",
+    "anti_exploit": "relief goods resold at markup cost street trust by witnessed outcome"
+   },
+   "danger_failure": [
+    {
+     "id": "checkpoint_detention",
+     "trigger": "a patrol decides the errand runner is worth searching",
+     "failure_state": "held_while_the_convoy_moves_on",
+     "recovery": "papers, witnesses or a district voice vouch",
+     "reputation_effect": "street_trust_up_if_calm"
+    },
+    {
+     "id": "supply_theft",
+     "trigger": "ration stores vanish before distribution",
+     "failure_state": "the_street_goes_hungry_and_blames_the_ledger",
+     "recovery": "trace the ledger, replace from salvage, name the thief",
+     "reputation_effect": "relief_standing_at_risk"
+    },
+    {
+     "id": "gang_extortion",
+     "trigger": "a ration boss prices protection for your district",
+     "failure_state": "pay, refuse or evacuate the stores",
+     "recovery": "Accord referral, rival gang truce or public refusal",
+     "reputation_effect": "underestimation_fades"
+    },
+    {
+     "id": "symbol_capture",
+     "trigger": "a faction wants your face on its poster",
+     "failure_state": "your name starts meaning their cause",
+     "recovery": "refuse publicly, keep serving every side of the street",
+     "reputation_effect": "district_voice_tested"
+    },
+    {
+     "id": "burnout",
+     "trigger": "too many worst hours with no rest",
+     "failure_state": "hands shake, details blur, temper shortens",
+     "recovery": "rest, hand the ledger to found family, accept care",
+     "reputation_effect": "no_standing_loss_for_resting"
+    },
+    {
+     "id": "found_family_pressure",
+     "trigger": "someone threatens people you claimed",
+     "failure_state": "every route home feels watched",
+     "recovery": "move them, call in debts, ask the Accord",
+     "reputation_effect": "found_family_bond_deepens_or_breaks"
+    }
+   ],
+   "reputation": {
+    "tracks": [
+     "street_trust",
+     "relief_standing",
+     "underestimation"
+    ],
+    "faction_interactions": [
+     {
+      "faction": "republic",
+      "stance": "useful_civilian",
+      "interaction": "relief liaison cases and checkpoint rapport"
+     },
+     {
+      "faction": "separatist",
+      "stance": "suspected_courier",
+      "interaction": "searches, permits and quiet recruitment pressure"
+     },
+     {
+      "faction": "hutt_cartel",
+      "stance": "small_debtor_or_runner",
+      "interaction": "ration credit, salvage buyers, extortion risk"
+     },
+     {
+      "faction": "aegis_accord",
+      "stance": "witness_not_suspect",
+      "interaction": "testimony protection and coercion prosecutions"
+     },
+     {
+      "faction": "jedi_order",
+      "stance": "person_not_asset",
+      "interaction": "evacuation help without recruitment"
+     },
+     {
+      "faction": "independent_force_adept",
+      "stance": "neighbor",
+      "interaction": "odd jobs and mutual shelter"
+     }
+    ]
+   },
+   "rival_hooks": [
+    {
+     "id": "RIV-JAG-1",
+     "archetype": "checkpoint_officer_who_learns_your_face",
+     "seed_npc_ref": null,
+     "style": "procedural",
+     "escalation": "searches get personal, then a bribe is hinted through a named corruption hook only",
+     "resolution_routes": [
+      "rapport",
+      "public_refusal",
+      "route_change"
+     ]
+    },
+    {
+     "id": "RIV-JAG-2",
+     "archetype": "gang_ration_boss",
+     "seed_npc_ref": null,
+     "style": "extortionate",
+     "escalation": "protection price rises until the district answers together",
+     "resolution_routes": [
+      "accord_referral",
+      "truce",
+      "ledger_exposure"
+     ]
+    },
+    {
+     "id": "RIV-JAG-3",
+     "archetype": "propaganda_handler",
+     "seed_npc_ref": null,
+     "style": "smiling",
+     "escalation": "your rescue becomes their poster unless you reclaim the story",
+     "resolution_routes": [
+      "refuse_the_poster",
+      "serve_the_other_district",
+      "tell_it_plainly"
+     ]
+    },
+    {
+     "id": "RIV-JAG-4",
+     "archetype": "rival_courier",
+     "seed_npc_ref": null,
+     "style": "faster",
+     "escalation": "routes get poached, then a convoy needs both of you",
+     "resolution_routes": [
+      "race",
+      "partner",
+      "split_the_districts"
+     ]
+    },
+    {
+     "id": "RIV-JAG-5",
+     "archetype": "black_market_medic",
+     "seed_npc_ref": null,
+     "style": "pragmatic",
+     "escalation": "medicine at a price that always grows",
+     "resolution_routes": [
+      "pay_once",
+      "find_the_source",
+      "expose_the_markup"
+     ]
+    },
+    {
+     "id": "RIV-JAG-6",
+     "archetype": "hunter_who_underestimates_you",
+     "seed_npc_ref": "CRIM011",
+     "style": "professional",
+     "escalation": "a contract names someone you shelter and the hunter expects no resistance",
+     "resolution_routes": [
+      "hide_them",
+      "negotiate_terms",
+      "be_the_complication"
+     ]
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-JAG-01",
+     "title": "Bread Run Before Curfew",
+     "tier": "E",
+     "location_id": "LOC023",
+     "issuer": "district_elder",
+     "objective": "carry rations past a closing checkpoint",
+     "complication": "the patrol rotation changed without notice",
+     "base_credits": 140,
+     "rank_min": 1,
+     "reward_band": "pay_e",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-02",
+     "title": "Empty Shelf Ledger",
+     "tier": "E",
+     "location_id": "LOC007",
+     "issuer": "relief_kitchen",
+     "objective": "find why the ration count never matches the shelves",
+     "complication": "someone trusted is skimming for a hungry family",
+     "base_credits": 180,
+     "rank_min": 1,
+     "reward_band": "pay_e",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-03",
+     "title": "Laundry Line Courier",
+     "tier": "D",
+     "location_id": "LOC023",
+     "issuer": "found_family",
+     "objective": "move a sealed message along rooftop laundry lines",
+     "complication": "a rival courier wants the route",
+     "base_credits": 420,
+     "rank_min": 1,
+     "reward_band": "pay_d",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-04",
+     "title": "Clinic Night Shift",
+     "tier": "D",
+     "location_id": "LOC034",
+     "issuer": "wartime_clinic",
+     "objective": "hold triage through a night of shelling",
+     "complication": "supplies run out before the wounded do",
+     "base_credits": 560,
+     "rank_min": 1,
+     "reward_band": "pay_d",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-05",
+     "title": "Evacuate the Ninth Street",
+     "tier": "C",
+     "location_id": "LOC025",
+     "issuer": "district_elder",
+     "objective": "move a street of families before the front shifts",
+     "complication": "one elder refuses to leave the family shrine",
+     "base_credits": 1200,
+     "rank_min": 2,
+     "reward_band": "pay_c",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-06",
+     "title": "Checkpoint Rapport",
+     "tier": "C",
+     "location_id": "LOC007",
+     "issuer": "relief_convoy",
+     "objective": "negotiate daily passage for medicine carts",
+     "complication": "the officer wants a favor that crosses a line",
+     "base_credits": 1500,
+     "rank_min": 2,
+     "reward_band": "pay_c",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-07",
+     "title": "The Poster Girl Refuses",
+     "tier": "B",
+     "location_id": "LOC034",
+     "issuer": "propaganda_office",
+     "objective": "reclaim your rescue story from a faction poster",
+     "complication": "refusing makes you a symbol of the other side",
+     "base_credits": 3400,
+     "rank_min": 3,
+     "reward_band": "pay_b",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-08",
+     "title": "Safehouse Network",
+     "tier": "B",
+     "location_id": "LOC023",
+     "issuer": "found_family",
+     "objective": "link three safehouses into one quiet network",
+     "complication": "one host is being watched",
+     "base_credits": 4200,
+     "rank_min": 3,
+     "reward_band": "pay_b",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-09",
+     "title": "Convoy Through the Front",
+     "tier": "A",
+     "location_id": "LOC025",
+     "issuer": "relief_convoy",
+     "objective": "lead medicine through a live front line",
+     "complication": "both sides claim the cargo",
+     "base_credits": 9500,
+     "rank_min": 4,
+     "reward_band": "pay_a",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-10",
+     "title": "District Voice",
+     "tier": "A",
+     "location_id": "LOC007",
+     "issuer": "district_council",
+     "objective": "speak for three districts at a ceasefire table",
+     "complication": "every faction wants your words edited",
+     "base_credits": 12000,
+     "rank_min": 4,
+     "reward_band": "pay_a",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-11",
+     "title": "Name They Call For",
+     "tier": "S",
+     "location_id": "LOC034",
+     "issuer": "refugee_column",
+     "objective": "bring a refugee column home through a closing gate season",
+     "complication": "your fame draws hunters and hope in equal measure",
+     "base_credits": 26000,
+     "rank_min": 5,
+     "reward_band": "pay_s",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-JAG-12",
+     "title": "Home, Rebuilt",
+     "tier": "S",
+     "location_id": "LOC023",
+     "issuer": "district_council",
+     "objective": "rebuild a district kitchen, clinic and school under one roof",
+     "complication": "the war returns before the paint dries",
+     "base_credits": 34000,
+     "rank_min": 5,
+     "reward_band": "pay_s",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "underestimated",
+     "trigger": "an official or soldier dismisses the character",
+     "cue": "They look past her. That is the last free mistake anyone gets.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "wartime_routine",
+     "trigger": "a quiet domestic moment between dangers",
+     "cue": "Siege, shortage, sirens: handled like weather, because life insists.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "found_family",
+     "trigger": "a claimed person is threatened or fed",
+     "cue": "People she claims stay claimed. The street knows the list.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "checkpoint",
+     "trigger": "papers, patrols and permits",
+     "cue": "Checkpoints wave through the runner carrying bread and secrets, until one does not.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "ledger_honesty",
+     "trigger": "supplies, debts or relief goods change hands",
+     "cue": "Empty shelves tell exactly who has been stealing, and who has been sharing.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "refusal",
+     "trigger": "any advance, booking or demand is refused",
+     "cue": "Refusal is final here. The scene moves on with respect intact.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "symbol_pressure",
+     "trigger": "a faction tries to use her name or face",
+     "cue": "Both sides want the symbol. The woman keeps serving the street instead.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "homecoming",
+     "trigger": "returning to a district that knows her",
+     "cue": "Survivors see home itself walking back through smoke.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    }
+   ],
+   "ambition_steps": [
+    {
+     "id": "AMB-1",
+     "exercise": "Walk a ration route and name every checkpoint habit",
+     "preparation": "carry an empty tin so the walk looks ordinary",
+     "verification": "recite the rotation without looking"
+    },
+    {
+     "id": "AMB-2",
+     "exercise": "Practice triage sorting on labeled training bundles",
+     "preparation": "borrow a clinic sorting board",
+     "verification": "sort a full board without a fatal error"
+    },
+    {
+     "id": "AMB-3",
+     "exercise": "Memorize which doors open after curfew on your street",
+     "preparation": "knock only where you are already welcome",
+     "verification": "draw the street from memory"
+    },
+    {
+     "id": "AMB-4",
+     "exercise": "Rehearse a refusal until it sounds calm and final",
+     "preparation": "write the words plainly first",
+     "verification": "a friend accepts the wording as unmistakable"
+    },
+    {
+     "id": "AMB-5",
+     "exercise": "Keep a household ledger for a week of small trades",
+     "preparation": "rule the columns before the first entry",
+     "verification": "every entry balances at week end"
+    },
+    {
+     "id": "AMB-6",
+     "exercise": "Teach a neighbor your safest route home",
+     "preparation": "walk it together in daylight first",
+     "verification": "they walk it back alone and arrive"
+    }
+   ],
+   "mastery": {
+    "endgame_title": "Hearthwarden of the Living Street",
+    "mastery_routes": [
+     "safehouse_network",
+     "district_voice",
+     "relief_convoy_command"
+    ],
+    "legacy": "a network that keeps feeding people after the name is only a story"
+   },
+   "path_combos": [
+    {
+     "path_id": "PTH-01",
+     "path_name": "Violence",
+     "identity_name": "Kitchen Knife Resolve",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-01",
+     "playstyle": "improvised defense of home and people",
+     "tension": "violence solves the room and frightens the street"
+    },
+    {
+     "path_id": "PTH-02",
+     "path_name": "Social",
+     "identity_name": "Neighbors Hold Together",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-02",
+     "playstyle": "community trust as the main weapon",
+     "tension": "everyone expects you at every door"
+    },
+    {
+     "path_id": "PTH-03",
+     "path_name": "Mystery",
+     "identity_name": "Missing Ration Ledger",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-03",
+     "playstyle": "supply trails and household detail",
+     "tension": "the truth can starve a friendship"
+    },
+    {
+     "path_id": "PTH-04",
+     "path_name": "Chaos",
+     "identity_name": "Evacuation Route Instinct",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-04",
+     "playstyle": "alarms turn into routes and shortcuts",
+     "tension": "chaos follows you home"
+    },
+    {
+     "path_id": "PTH-05",
+     "path_name": "Power",
+     "identity_name": "Voice That Rallies Streets",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-05",
+     "playstyle": "ordinary people stand taller near you",
+     "tension": "power wants your voice for itself"
+    },
+    {
+     "path_id": "PTH-06",
+     "path_name": "Roleplay",
+     "identity_name": "Harmless Errand Runner",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-06",
+     "playstyle": "underestimated presence as cover",
+     "tension": "being believed harmless cuts both ways"
+    },
+    {
+     "path_id": "PTH-07",
+     "path_name": "Stealth",
+     "identity_name": "Laundry Line Passage",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-07",
+     "playstyle": "domestic cover and rooftop routes",
+     "tension": "the quiet route is still a war route"
+    },
+    {
+     "path_id": "PTH-08",
+     "path_name": "Codebreaker",
+     "identity_name": "Ration Code Cracker",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-08",
+     "playstyle": "bureaucracy taught mercy",
+     "tension": "systems remember who bent them"
+    },
+    {
+     "path_id": "PTH-09",
+     "path_name": "Balance",
+     "identity_name": "Grief Carried Lightly",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-09",
+     "playstyle": "room for sorrow without surrender",
+     "tension": "balance can look like numbness"
+    },
+    {
+     "path_id": "PTH-10",
+     "path_name": "Scholar",
+     "identity_name": "Letters From Front",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-10",
+     "playstyle": "old letters map unrecorded loyalties",
+     "tension": "history asks to be carried too"
+    },
+    {
+     "path_id": "PTH-11",
+     "path_name": "Chosen One",
+     "identity_name": "War Could Not Take",
+     "signature_perk_ref": "PRK-SIG-CLS-12-PTH-11",
+     "playstyle": "destiny measured in survival",
+     "tension": "the story bends and the street pays"
+    }
+   ],
+   "trait_affinities": [
+    {
+     "trait_id": "TR0002",
+     "role": "core",
+     "reason": "triage reflex is the wartime medic heartbeat"
+    },
+    {
+     "trait_id": "TR0005",
+     "role": "core",
+     "reason": "reads the room before the room turns"
+    },
+    {
+     "trait_id": "TR0007",
+     "role": "core",
+     "reason": "witness advocate for people officials ignore"
+    },
+    {
+     "trait_id": "TR0015",
+     "role": "support",
+     "reason": "rear guard for evacuations and convoys"
+    },
+    {
+     "trait_id": "TR0030",
+     "role": "core",
+     "reason": "first responder by habit, not orders"
+    },
+    {
+     "trait_id": "TR0032",
+     "role": "support",
+     "reason": "crowd shepherd in shelters and queues"
+    },
+    {
+     "trait_id": "TR0038",
+     "role": "support",
+     "reason": "odd-job versatility of a wartime life"
+    },
+    {
+     "trait_id": "TR0053",
+     "role": "flaw",
+     "reason": "debt shadow from ration credit and favors"
+    }
+   ],
+   "corruption_attunement": {
+    "automatic_corruption": false,
+    "provenance_only": true,
+    "attunement_refs": [],
+    "rules": [
+     "no_force_tradition_no_corruption_track",
+     "relic_contact_follows_artifact_provenance_rules_only",
+     "fame_and_symbol_pressure_are_reputation_not_corruption"
+    ],
+    "recovery_routes": [
+     "rest",
+     "found_family_care",
+     "district_service"
+    ]
+   }
+  },
+  {
+   "class_id": "CLS-13",
+   "name": "Grey Jedi",
+   "roster_group": "unique",
+   "tlc_group": "unique",
+   "description": "Walk between light and dark",
+   "description_status": "nathan_verbatim",
+   "identity": {
+    "fantasy": "A Force user who answers to neither Temple nor tomb, borrowing light and dark tools while refusing both leashes.",
+    "core_question": "What does balance demand here, and who pays for your refusal to belong?",
+    "verbs": [
+     "balance",
+     "refuse",
+     "cross",
+     "witness"
+    ],
+    "identity_tokens": [
+     "between_orders",
+     "unclaimed",
+     "balance_is_discipline",
+     "witness_not_judge"
+    ],
+    "not_this": [
+     "not_a_jedi_with_dark_powers_unlocked",
+     "not_immune_to_corruption",
+     "not_a_sith_in_grey_robes",
+     "not_neutral_about_everything"
+    ]
+   },
+   "entry": {
+    "unlock": "default",
+    "requirements": [
+     "force_sensitive",
+     "a_refusal_or_exile_in_the_past",
+     "no_order_membership"
+    ],
+    "starting_kit_refs": [
+     "START-EXIL-1",
+     "START-VAGA-1"
+    ],
+    "career_mapping": [
+     "independent_force_adept",
+     "nightsister_clan"
+    ],
+    "first_scene_hooks": [
+     "both_orders_send_an_envoy_in_the_same_week",
+     "a_defector_asks_for_neutral_ground",
+     "a_relic_answers_to_a_steady_hand"
+    ],
+    "refusal_routes": [
+     "join_an_order_and_leave_the_class",
+     "stay_unclaimed_without_a_title",
+     "teach_no_one"
+    ]
+   },
+   "consent_agency": {
+    "adults_only": true,
+    "fade_to_black": true,
+    "refusal_final": true,
+    "pc_never_forced": true,
+    "fees_never_buy_consent": true,
+    "romance_label": false,
+    "presentation_player_chosen": true,
+    "rule": "mind influence never compels intimacy, company or agreement; coercion is an Accord crime"
+   },
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Unclaimed",
+     "standing_min": 0,
+     "unlocks": [
+      "odd_job_board",
+      "fragment_lessons"
+     ],
+     "gate": "entry",
+     "witness": "an envoy is refused politely"
+    },
+    {
+     "rank": 2,
+     "title": "Line Walker",
+     "standing_min": 15,
+     "unlocks": [
+      "neutral_ground_cases",
+      "dual_doctrine_access"
+     ],
+     "gate": "rank_1_standing_and_witnessed_deed",
+     "witness": "both sides accept your mediation once"
+    },
+    {
+     "rank": 3,
+     "title": "Grey Witness",
+     "standing_min": 30,
+     "unlocks": [
+      "defector_escorts",
+      "relic_custody_cases"
+     ],
+     "gate": "rank_2_standing_and_witnessed_deed",
+     "witness": "a truth you carried changes a verdict"
+    },
+    {
+     "rank": 4,
+     "title": "Balance Keeper",
+     "standing_min": 50,
+     "unlocks": [
+      "storm_mediation",
+      "students_of_your_own"
+     ],
+     "gate": "rank_3_standing_and_witnessed_deed",
+     "witness": "a student chooses balance over power"
+    },
+    {
+     "rank": 5,
+     "title": "Storm Mediator",
+     "standing_min": 70,
+     "unlocks": [
+      "order_level_parley",
+      "a_rank_gate_cases"
+     ],
+     "gate": "rank_4_standing_and_witnessed_deed",
+     "witness": "Temple and tomb both sit at your table"
+    },
+    {
+     "rank": 6,
+     "title": "Neither Temple nor Tomb",
+     "standing_min": 90,
+     "unlocks": [
+      "s_rank_gate_cases",
+      "teaching_that_outlives_you"
+     ],
+     "gate": "rank_5_standing_and_witnessed_deed",
+     "witness": "your refusal becomes a road others can walk"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "balance_walker",
+     "name": "Balance Walker",
+     "focus": "light and dark tools held in deliberate proportion",
+     "verbs": [
+      "balance",
+      "cross",
+      "refuse"
+     ],
+     "tradeoff": "every dark tool asks a witnessed price",
+     "unlock_rank": 2
+    },
+    {
+     "id": "grey_paladin",
+     "name": "Grey Paladin",
+     "focus": "blaster and blade with minimal Force reliance",
+     "verbs": [
+      "shoot",
+      "guard",
+      "endure"
+     ],
+     "tradeoff": "orders call it cowardice, survivors call it sense",
+     "unlock_rank": 2
+    },
+    {
+     "id": "exile_witness",
+     "name": "Exile Witness",
+     "focus": "truth carried between hostile camps",
+     "verbs": [
+      "witness",
+      "carry",
+      "testify"
+     ],
+     "tradeoff": "neutrality makes every camp suspicious",
+     "unlock_rank": 3
+    },
+    {
+     "id": "storm_mediator",
+     "name": "Storm Mediator",
+     "focus": "parley where doctrine meets artillery",
+     "verbs": [
+      "mediate",
+      "calm",
+      "unnerve"
+     ],
+     "tradeoff": "a failed parley has your name on it",
+     "unlock_rank": 3
+    }
+   ],
+   "core_loop": {
+    "steps": [
+     "hear_both_sides",
+     "witness_the_truth",
+     "choose_the_proportionate_tool",
+     "pay_the_balance_cost",
+     "refuse_ownership",
+     "record_the_teaching"
+    ],
+    "verbs": [
+     "balance",
+     "refuse",
+     "cross",
+     "witness"
+    ],
+    "fail_forward": "a broken balance still reveals which side is pulling hardest"
+   },
+   "frc_synergies": [
+    {
+     "ability_id": "FRC-0009",
+     "alignment": "Universal",
+     "role": "core_sense",
+     "learned": true,
+     "balance_cost": "attention_draws_both_orders"
+    },
+    {
+     "ability_id": "FRC-0011",
+     "alignment": "Universal",
+     "role": "core_empathy",
+     "learned": true,
+     "balance_cost": "felt_grief_must_be_set_down"
+    },
+    {
+     "ability_id": "FRC-0012",
+     "alignment": "Light",
+     "role": "light_anchor",
+     "learned": true,
+     "balance_cost": "calm_can_become_avoidance"
+    },
+    {
+     "ability_id": "FRC-0013",
+     "alignment": "Universal",
+     "role": "ichor_bridge",
+     "learned": true,
+     "balance_cost": "clan_debt_and_old_rites"
+    },
+    {
+     "ability_id": "FRC-0007",
+     "alignment": "Universal",
+     "role": "kinetic_control",
+     "learned": true,
+     "balance_cost": "restraint_witnessed_by_bystanders"
+    },
+    {
+     "ability_id": "FRC-0021",
+     "alignment": "Light",
+     "role": "light_anchor",
+     "learned": true,
+     "balance_cost": "protection_invites_dependence"
+    },
+    {
+     "ability_id": "FRC-0023",
+     "alignment": "Dark",
+     "role": "dark_tool_witnessed_choice",
+     "learned": true,
+     "balance_cost": "fear_echoes_in_reputation"
+    },
+    {
+     "ability_id": "FRC-0034",
+     "alignment": "Dark",
+     "role": "dark_tool_witnessed_choice",
+     "learned": true,
+     "balance_cost": "lightning_is_never_forgotten_by_witnesses"
+    },
+    {
+     "ability_id": "FRC-0037",
+     "alignment": "Light",
+     "role": "light_anchor",
+     "learned": true,
+     "balance_cost": "stasis_delays_a_needed_choice"
+    },
+    {
+     "ability_id": "FRC-0088",
+     "alignment": "Universal",
+     "role": "balance_discipline",
+     "learned": true,
+     "balance_cost": "ebb_and_flow_demand_patience"
+    },
+    {
+     "ability_id": "FRC-0064",
+     "alignment": "Universal",
+     "role": "shatterpoint_witness",
+     "learned": true,
+     "balance_cost": "seeing_the_break_is_not_fixing_it"
+    },
+    {
+     "ability_id": "FRC-0092",
+     "alignment": "Universal",
+     "role": "crystal_attunement",
+     "learned": true,
+     "balance_cost": "the_crystal_remembers_every_hand"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "item_refs": [
+      {
+       "item_id": "WPN-3113",
+       "tier": "E"
+      },
+      {
+       "item_id": "CLO-6045",
+       "tier": "E"
+      },
+      {
+       "item_id": "CSM-1001",
+       "tier": "E"
+      }
+     ],
+     "sourcing": "starting_kit_or_vendor",
+     "note": "traveler staff, pathfinder cloak, bacta"
+    },
+    {
+     "tier": "D",
+     "item_refs": [
+      {
+       "item_id": "WPN-1002",
+       "tier": "D"
+      },
+      {
+       "item_id": "ARM-5005",
+       "tier": "D"
+      },
+      {
+       "item_id": "ENC-0001",
+       "tier": "D"
+      }
+     ],
+     "sourcing": "vendor_or_loot_pool",
+     "note": "training hilt, stealth cloak, crystal shard"
+    },
+    {
+     "tier": "C",
+     "item_refs": [
+      {
+       "item_id": "WPN-2056",
+       "tier": "C"
+      },
+      {
+       "item_id": "CLO-6059",
+       "tier": "C"
+      },
+      {
+       "item_id": "WVM-0015",
+       "tier": "C"
+      }
+     ],
+     "sourcing": "vendor_or_crafting",
+     "note": "vibro staff, archivist robe, attunement crystal"
+    },
+    {
+     "tier": "B",
+     "item_refs": [
+      {
+       "item_id": "WPN-1001",
+       "tier": "B"
+      },
+      {
+       "item_id": "ARM-5040",
+       "tier": "B"
+      },
+      {
+       "item_id": "CLO-6065",
+       "tier": "B"
+      }
+     ],
+     "sourcing": "loot_pool_or_crafting",
+     "note": "standard hilt earned not issued, vibro shield, field cloak"
+    },
+    {
+     "tier": "A",
+     "item_refs": [
+      {
+       "item_id": "WPN-2071",
+       "tier": "A"
+      },
+      {
+       "item_id": "MAT-3001",
+       "tier": "A"
+      },
+      {
+       "item_id": "ENM-0016",
+       "tier": "A"
+      }
+     ],
+     "sourcing": "loot_pool_or_hand_placed",
+     "note": "battlemaster staff, kyber crystal, resonance mod"
+    },
+    {
+     "tier": "S",
+     "item_refs": [],
+     "sourcing": "hand_placed_named_only",
+     "note": "named canon gear stays owner-bound and hand-placed, never class issue"
+    }
+   ],
+   "economy": {
+    "income_sources": [
+     "mediation_fee",
+     "defector_escort",
+     "relic_custody",
+     "odd_job_board",
+     "teaching_gift"
+    ],
+    "costs": [
+     "travel_between_camps",
+     "relic_containment",
+     "student_upkeep",
+     "refused_bribes"
+    ],
+    "pay_bands_ref": "class_unique_pay_bands",
+    "anti_exploit": "selling the same truth to both sides ends neutral standing by witnessed outcome"
+   },
+   "danger_failure": [
+    {
+     "id": "recruitment_pressure",
+     "trigger": "both orders decide unclaimed means available",
+     "failure_state": "envoys become escorts, escorts become hunters",
+     "recovery": "refuse in public, vanish, or accept a bounded task",
+     "reputation_effect": "unclaimed_standing_tested"
+    },
+    {
+     "id": "balance_drift",
+     "trigger": "dark tools start feeling easier than light ones",
+     "failure_state": "proportion slips and witnesses notice first",
+     "recovery": "meditation, service, surrender a tool for a season",
+     "reputation_effect": "grey_trust_at_risk"
+    },
+    {
+     "id": "student_imitation",
+     "trigger": "a student copies the dark half of the teaching",
+     "failure_state": "power without discipline in your name",
+     "recovery": "teach the cost, cut them loose, or answer for them",
+     "reputation_effect": "teaching_reputation_at_risk"
+    },
+    {
+     "id": "accord_file",
+     "trigger": "the Accord opens a file on an unregistered Force user",
+     "failure_state": "every port asks the same questions",
+     "recovery": "cooperate on crimes, refuse on doctrine",
+     "reputation_effect": "witness_standing_or_heat"
+    },
+    {
+     "id": "relic_provenance",
+     "trigger": "a custody relic carries a hungry history",
+     "failure_state": "the object starts choosing moments",
+     "recovery": "containment, provenance research, witnessed refusal",
+     "reputation_effect": "attunement_by_choice_only"
+    },
+    {
+     "id": "prophecy_ownership",
+     "trigger": "someone declares your future belongs to their cause",
+     "failure_state": "both orders want the prophecy, neither asks you",
+     "recovery": "refuse the script in front of witnesses",
+     "reputation_effect": "unclaimed_standing_deepens"
+    }
+   ],
+   "reputation": {
+    "tracks": [
+     "grey_trust",
+     "unclaimed_standing",
+     "balance_witness"
+    ],
+    "faction_interactions": [
+     {
+      "faction": "jedi_order",
+      "stance": "heretic_or_asset",
+      "interaction": "investigation, recruitment and reluctant respect"
+     },
+     {
+      "faction": "sith_collective",
+      "stance": "unfinished_recruit",
+      "interaction": "temptation, rivalry and succession games"
+     },
+     {
+      "faction": "nightsister_clan",
+      "stance": "ichor_kin_by_courtesy",
+      "interaction": "rites, debts and clan law"
+     },
+     {
+      "faction": "aegis_accord",
+      "stance": "unregistered_force_user",
+      "interaction": "crime cooperation, doctrine refusal"
+     },
+     {
+      "faction": "republic",
+      "stance": "useful_neutral",
+      "interaction": "defector and parley cases"
+     },
+     {
+      "faction": "separatist",
+      "stance": "useful_neutral",
+      "interaction": "defector and parley cases"
+     }
+    ]
+   },
+   "rival_hooks": [
+    {
+     "id": "RIV-GRY-1",
+     "archetype": "jedi_investigator",
+     "seed_npc_ref": null,
+     "style": "patient",
+     "escalation": "questions become a summons, then a test of your balance",
+     "resolution_routes": [
+      "answer_plainly",
+      "mediate_together",
+      "vanish"
+     ]
+    },
+    {
+     "id": "RIV-GRY-2",
+     "archetype": "sith_recruiter",
+     "seed_npc_ref": null,
+     "style": "generous",
+     "escalation": "gifts arrive with provenance attached",
+     "resolution_routes": [
+      "refuse_the_gift",
+      "return_it_witnessed",
+      "name_the_price"
+     ]
+    },
+    {
+     "id": "RIV-GRY-3",
+     "archetype": "former_master",
+     "seed_npc_ref": null,
+     "style": "grieving",
+     "escalation": "every meeting reopens the refusal that made you",
+     "resolution_routes": [
+      "parley",
+      "duel_of_words",
+      "shared_rescue"
+     ]
+    },
+    {
+     "id": "RIV-GRY-4",
+     "archetype": "dark_student",
+     "seed_npc_ref": null,
+     "style": "hungry",
+     "escalation": "your teaching in a darker mouth",
+     "resolution_routes": [
+      "teach_the_cost",
+      "cut_loose",
+      "answer_for_them"
+     ]
+    },
+    {
+     "id": "RIV-GRY-5",
+     "archetype": "accord_agent",
+     "seed_npc_ref": "AEGI013",
+     "style": "procedural",
+     "escalation": "a file becomes a warrant only if crimes follow",
+     "resolution_routes": [
+      "cooperate_on_crime",
+      "refuse_on_doctrine",
+      "witness_protection"
+     ]
+    },
+    {
+     "id": "RIV-GRY-6",
+     "archetype": "grey_impostor",
+     "seed_npc_ref": null,
+     "style": "convincing",
+     "escalation": "someone sells your neutrality to both sides",
+     "resolution_routes": [
+      "expose",
+      "out_mediate",
+      "let_the_mask_slip"
+     ]
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-GRY-01",
+     "title": "Neutral Ground",
+     "tier": "E",
+     "location_id": "LOC023",
+     "issuer": "smuggler_captain",
+     "objective": "host a parley neither side will hold on its own ground",
+     "complication": "both sides brought hidden weapons",
+     "base_credits": 200,
+     "rank_min": 1,
+     "reward_band": "pay_e",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-02",
+     "title": "Defector Escort",
+     "tier": "E",
+     "location_id": "LOC007",
+     "issuer": "independent_force_adept",
+     "objective": "walk a defector past two checkpoints",
+     "complication": "the defector is lying about why they left",
+     "base_credits": 230,
+     "rank_min": 1,
+     "reward_band": "pay_e",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-03",
+     "title": "Both Sides Table",
+     "tier": "D",
+     "location_id": "LOC034",
+     "issuer": "district_council",
+     "objective": "mediate a water dispute with armed cousins",
+     "complication": "one side wants your dark reputation, not your fairness",
+     "base_credits": 600,
+     "rank_min": 1,
+     "reward_band": "pay_d",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-04",
+     "title": "Relic Custody",
+     "tier": "D",
+     "location_id": "LOC031",
+     "issuer": "archivist",
+     "objective": "carry a sealed relic to neutral custody",
+     "complication": "the relic provenance names a living claimant",
+     "base_credits": 650,
+     "rank_min": 1,
+     "reward_band": "pay_d",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-05",
+     "title": "Temple and Tomb Keys",
+     "tier": "C",
+     "location_id": "LOC029",
+     "issuer": "gate_warden",
+     "objective": "open a gate sealed by rival doctrines",
+     "complication": "each seal wants a different confession",
+     "base_credits": 1600,
+     "rank_min": 2,
+     "reward_band": "pay_c",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-06",
+     "title": "The Exile Pilgrim",
+     "tier": "C",
+     "location_id": "LOC023",
+     "issuer": "refugee_column",
+     "objective": "guide pilgrims who trust no order",
+     "complication": "a recruiter travels inside the column",
+     "base_credits": 1400,
+     "rank_min": 2,
+     "reward_band": "pay_c",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-07",
+     "title": "Storm Parley",
+     "tier": "B",
+     "location_id": "LOC025",
+     "issuer": "front_commanders",
+     "objective": "stop a bombardment with one table and no guards",
+     "complication": "a sniper answers to neither commander",
+     "base_credits": 4800,
+     "rank_min": 3,
+     "reward_band": "pay_b",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-08",
+     "title": "Student of the Line",
+     "tier": "B",
+     "location_id": "LOC007",
+     "issuer": "former_master",
+     "objective": "find a student imitating your dark tools",
+     "complication": "the student is protecting someone you failed",
+     "base_credits": 5200,
+     "rank_min": 3,
+     "reward_band": "pay_b",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-09",
+     "title": "Shatterpoint Witness",
+     "tier": "A",
+     "location_id": "LOC034",
+     "issuer": "senate_aide",
+     "objective": "testify to what the Force showed before a disaster",
+     "complication": "both orders want the testimony edited",
+     "base_credits": 14000,
+     "rank_min": 4,
+     "reward_band": "pay_a",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-10",
+     "title": "Custody of the Hungry Relic",
+     "tier": "A",
+     "location_id": "LOC031",
+     "issuer": "aegis_accord",
+     "objective": "contain a relic whose custody chain ends in hunger",
+     "complication": "containment needs a witnessed refusal, yours",
+     "base_credits": 16000,
+     "rank_min": 4,
+     "reward_band": "pay_a",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-11",
+     "title": "Prophecy Without Owner",
+     "tier": "S",
+     "location_id": "LOC029",
+     "issuer": "gate_warden",
+     "objective": "enter a gate that prophecy claims for one order",
+     "complication": "the gate opens only for the unclaimed",
+     "base_credits": 42000,
+     "rank_min": 5,
+     "reward_band": "pay_s",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-GRY-12",
+     "title": "Neither Temple nor Tomb",
+     "tier": "S",
+     "location_id": "LOC025",
+     "issuer": "front_commanders",
+     "objective": "end a Force feud before it becomes a war",
+     "complication": "victory means both sides call you traitor",
+     "base_credits": 50000,
+     "rank_min": 5,
+     "reward_band": "pay_s",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "both_orders",
+     "trigger": "envoys, recruiters or investigators appear",
+     "cue": "Both orders want allegiance. Neither gets it.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "balance_cost",
+     "trigger": "a dark tool is chosen deliberately",
+     "cue": "The dark offers. The light lectures. The walker keeps walking, and pays.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "grey_mercy",
+     "trigger": "mercy and severity trade places",
+     "cue": "Spare where the Code forbids. Strike where it hesitates.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "witness",
+     "trigger": "factions share secrets with the unclaimed",
+     "cue": "Factions tell the witness things because she belongs to none of them.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "refusal",
+     "trigger": "a demand, advance or doctrine is refused",
+     "cue": "Refusal is final here. Balance is not consent.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "student",
+     "trigger": "teaching or imitation surfaces",
+     "cue": "Students copy the power first and the discipline last, unless taught otherwise.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "relic",
+     "trigger": "an artifact or crystal changes hands",
+     "cue": "Provenance is the price tag. The object remembers every hand.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "prophecy",
+     "trigger": "destiny is claimed by a faction",
+     "cue": "Both orders want the future. Neither owns it.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    }
+   ],
+   "ambition_steps": [
+    {
+     "id": "AMB-1",
+     "exercise": "Sit between two arguing strangers and repeat both sides fairly",
+     "preparation": "choose a public bench and no weapons",
+     "verification": "both strangers accept the summary"
+    },
+    {
+     "id": "AMB-2",
+     "exercise": "Practice a light tool and a dark tool on training targets in one session",
+     "preparation": "set witnesses and a stop word first",
+     "verification": "stop exactly when the word is spoken"
+    },
+    {
+     "id": "AMB-3",
+     "exercise": "Carry a sealed message without reading it",
+     "preparation": "seal it in front of the sender",
+     "verification": "the seal arrives unbroken"
+    },
+    {
+     "id": "AMB-4",
+     "exercise": "Refuse a generous gift with provenance attached",
+     "preparation": "name the price aloud before refusing",
+     "verification": "the giver admits the price"
+    },
+    {
+     "id": "AMB-5",
+     "exercise": "Meditate where the war is loudest and stay unclaimed",
+     "preparation": "tell a friend where you will be",
+     "verification": "rise without choosing a side"
+    },
+    {
+     "id": "AMB-6",
+     "exercise": "Teach a beginner the cost before the technique",
+     "preparation": "write the cost in plain words",
+     "verification": "the beginner repeats it back unprompted"
+    }
+   ],
+   "mastery": {
+    "endgame_title": "Free Master of the Line",
+    "mastery_routes": [
+     "storm_mediation",
+     "teaching_that_outlives_you",
+     "relic_custody_without_ownership"
+    ],
+    "legacy": "a road between orders that others can walk without kneeling"
+   },
+   "path_combos": [
+    {
+     "path_id": "PTH-01",
+     "path_name": "Violence",
+     "identity_name": "Grey Blade Mercy",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-01",
+     "playstyle": "restrained strikes and spared enemies",
+     "tension": "mercy reads as weakness to both orders"
+    },
+    {
+     "path_id": "PTH-02",
+     "path_name": "Social",
+     "identity_name": "Both Sides Table",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-02",
+     "playstyle": "neutral mediation as identity",
+     "tension": "enemies talk because neither owns your ear"
+    },
+    {
+     "path_id": "PTH-03",
+     "path_name": "Mystery",
+     "identity_name": "Doctrine Crack Finder",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-03",
+     "playstyle": "truth in the crack between teachings",
+     "tension": "every doctrine calls it heresy"
+    },
+    {
+     "path_id": "PTH-04",
+     "path_name": "Chaos",
+     "identity_name": "Storm Walking Balance",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-04",
+     "playstyle": "surge and control in one stride",
+     "tension": "chaos tests proportion daily"
+    },
+    {
+     "path_id": "PTH-05",
+     "path_name": "Power",
+     "identity_name": "Echo Eater",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-05",
+     "playstyle": "residual echoes absorbed with consequences",
+     "tension": "power from leftovers still has provenance"
+    },
+    {
+     "path_id": "PTH-06",
+     "path_name": "Roleplay",
+     "identity_name": "Exile Pilgrim Story",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-06",
+     "playstyle": "outsider rapport in every port",
+     "tension": "every port believes the exile it expected"
+    },
+    {
+     "path_id": "PTH-07",
+     "path_name": "Stealth",
+     "identity_name": "Between Orders Shadow",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-07",
+     "playstyle": "dimmed presence between hunters",
+     "tension": "being overlooked is not being safe"
+    },
+    {
+     "path_id": "PTH-08",
+     "path_name": "Codebreaker",
+     "identity_name": "Temple and Tomb Keys",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-08",
+     "playstyle": "rival seals, one steady hand",
+     "tension": "both orders want the keys back"
+    },
+    {
+     "path_id": "PTH-09",
+     "path_name": "Balance",
+     "identity_name": "Iron Will of the Void",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-09",
+     "playstyle": "domination and pain refused",
+     "tension": "endurance can become isolation"
+    },
+    {
+     "path_id": "PTH-10",
+     "path_name": "Scholar",
+     "identity_name": "Heresy With Footnotes",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-10",
+     "playstyle": "suppressed texts copied faithfully",
+     "tension": "footnotes make enemies literate"
+    },
+    {
+     "path_id": "PTH-11",
+     "path_name": "Chosen One",
+     "identity_name": "Prophecy Without Owner",
+     "signature_perk_ref": "PRK-SIG-CLS-13-PTH-11",
+     "playstyle": "unclaimed destiny",
+     "tension": "both orders want your future"
+    }
+   ],
+   "trait_affinities": [
+    {
+     "trait_id": "TR0020",
+     "role": "core",
+     "reason": "field arbitrator between hostile camps"
+    },
+    {
+     "trait_id": "TR0022",
+     "role": "core",
+     "reason": "still point under doctrinal pressure"
+    },
+    {
+     "trait_id": "TR0067",
+     "role": "core",
+     "reason": "quiet center of the balance discipline"
+    },
+    {
+     "trait_id": "TR0019",
+     "role": "support",
+     "reason": "terms of trust with both sides"
+    },
+    {
+     "trait_id": "TR0025",
+     "role": "support",
+     "reason": "independent sources before doctrine"
+    },
+    {
+     "trait_id": "TR0064",
+     "role": "support",
+     "reason": "patient broker at the both sides table"
+    },
+    {
+     "trait_id": "TR0073",
+     "role": "support",
+     "reason": "passion disciplined, neither denied nor obeyed"
+    },
+    {
+     "trait_id": "TR0010",
+     "role": "flaw",
+     "reason": "short fuse when recruiters will not hear refusal"
+    }
+   ],
+   "corruption_attunement": {
+    "automatic_corruption": false,
+    "provenance_only": true,
+    "attunement_refs": [
+     "AT0001",
+     "AT0002"
+    ],
+    "rules": [
+     "balance_is_not_immunity",
+     "dark_tool_use_is_a_witnessed_choice_not_automatic_corruption",
+     "corruption_follows_provenance_and_witnessed_choice_only",
+     "attunement_never_auto_corrupts"
+    ],
+    "recovery_routes": [
+     "meditation",
+     "service_without_audience",
+     "surrender_a_tool_for_a_season",
+     "witnessed_refusal"
+    ]
+   }
+  },
+  {
+   "class_id": "CLS-15",
+   "name": "Dark Jedi",
+   "roster_group": "frontline",
+   "tlc_group": "unique",
+   "description": "Power without masters.",
+   "description_status": "proposed_pending_nathan_confirmation",
+   "identity": {
+    "fantasy": "A fallen or self-taught dark side user who kneels to no council, no collective and no throne.",
+    "core_question": "Now that no master owns you, what is your power for?",
+    "verbs": [
+     "refuse",
+     "claim",
+     "endure",
+     "unnerve"
+    ],
+    "identity_tokens": [
+     "masterless",
+     "fallen_not_broken",
+     "power_in_own_name",
+     "throne_of_one"
+    ],
+    "not_this": [
+     "not_a_sith_by_default",
+     "not_automatically_corrupt",
+     "not_a_jedi_in_black",
+     "not_owned_by_the_dark_side"
+    ]
+   },
+   "entry": {
+    "unlock": "default",
+    "requirements": [
+     "force_sensitive",
+     "a_fall_exile_or_self_teaching",
+     "no_master_claiming_you"
+    ],
+    "starting_kit_refs": [
+     "START-EXIL-1",
+     "START-SITH-1"
+    ],
+    "career_mapping": [
+     "independent_force_adept",
+     "sith_collective"
+    ],
+    "first_scene_hooks": [
+     "the_temple_door_closes_and_you_walk_away_standing",
+     "a_sith_claims_you_as_an_apprentice_you_never_agreed_to_be",
+     "a_sealed_archive_opens_for_the_wrong_hand"
+    ],
+    "refusal_routes": [
+     "accept_a_master_and_leave_the_class",
+     "seek_redemption_without_erasing_the_fall",
+     "lay_the_blade_down"
+    ]
+   },
+   "consent_agency": {
+    "adults_only": true,
+    "fade_to_black": true,
+    "refusal_final": true,
+    "pc_never_forced": true,
+    "fees_never_buy_consent": true,
+    "romance_label": false,
+    "presentation_player_chosen": true,
+    "rule": "domination and mind influence never compel intimacy, company or agreement; coercion is an Accord crime"
+   },
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Cast Out",
+     "standing_min": 0,
+     "unlocks": [
+      "odd_job_board",
+      "exile_routes"
+     ],
+     "gate": "entry",
+     "witness": "a door closes and you remain standing"
+    },
+    {
+     "rank": 2,
+     "title": "Fallen",
+     "standing_min": 15,
+     "unlocks": [
+      "dark_teaching_access",
+      "feared_reputation"
+     ],
+     "gate": "rank_1_standing_and_witnessed_deed",
+     "witness": "a challenger names you fallen and survives the answer"
+    },
+    {
+     "rank": 3,
+     "title": "Dark Adept",
+     "standing_min": 30,
+     "unlocks": [
+      "own_cell_or_territory",
+      "relic_cases"
+     ],
+     "gate": "rank_2_standing_and_witnessed_deed",
+     "witness": "others seek your teaching or your mercy"
+    },
+    {
+     "rank": 4,
+     "title": "Unbound Blade",
+     "standing_min": 50,
+     "unlocks": [
+      "students_of_your_own",
+      "a_rank_gate_cases"
+     ],
+     "gate": "rank_3_standing_and_witnessed_deed",
+     "witness": "a master claims you and is refused in public"
+    },
+    {
+     "rank": 5,
+     "title": "Power in Own Name",
+     "standing_min": 70,
+     "unlocks": [
+      "territory_that_answers_to_you",
+      "order_level_challenges"
+     ],
+     "gate": "rank_4_standing_and_witnessed_deed",
+     "witness": "Temple and collective both negotiate instead of command"
+    },
+    {
+     "rank": 6,
+     "title": "Throne of One",
+     "standing_min": 90,
+     "unlocks": [
+      "s_rank_gate_cases",
+      "a_teaching_without_a_master"
+     ],
+     "gate": "rank_5_standing_and_witnessed_deed",
+     "witness": "your name alone ends a challenge"
+    }
+   ],
+   "specializations": [
+    {
+     "id": "fallen_duelist",
+     "name": "Fallen Duelist",
+     "focus": "blade work sharpened by exile and anger aimed",
+     "verbs": [
+      "duel",
+      "punish",
+      "endure"
+     ],
+     "tradeoff": "every duel advertises your location",
+     "unlock_rank": 2
+    },
+    {
+     "id": "self_taught_ritualist",
+     "name": "Self-Taught Ritualist",
+     "focus": "sealed archives instead of a master",
+     "verbs": [
+      "research",
+      "bind",
+      "unnerve"
+     ],
+     "tradeoff": "self-teaching leaves gaps that bite",
+     "unlock_rank": 2
+    },
+    {
+     "id": "warlord_without_banner",
+     "name": "Warlord Without Banner",
+     "focus": "territory and followers without an order",
+     "verbs": [
+      "claim",
+      "hold",
+      "command"
+     ],
+     "tradeoff": "holding ground makes you a target with an address",
+     "unlock_rank": 3
+    },
+    {
+     "id": "shadow_exile",
+     "name": "Shadow Exile",
+     "focus": "muted signature, quiet power, no throne",
+     "verbs": [
+      "vanish",
+      "watch",
+      "strike"
+     ],
+     "tradeoff": "hunters look for a Sith and miss you, until they learn",
+     "unlock_rank": 3
+    }
+   ],
+   "core_loop": {
+    "steps": [
+     "claim_the_objective",
+     "gather_leverage",
+     "strike_or_decide",
+     "hold_what_you_took",
+     "answer_challengers",
+     "choose_what_power_is_for"
+    ],
+    "verbs": [
+     "refuse",
+     "claim",
+     "endure",
+     "unnerve"
+    ],
+    "fail_forward": "a lost claim still teaches who fears you and who follows you"
+   },
+   "frc_synergies": [
+    {
+     "ability_id": "FRC-0014",
+     "alignment": "Universal",
+     "role": "core_grip",
+     "learned": true,
+     "balance_cost": "witnessed_cruelty_feeds_reputation_and_heat"
+    },
+    {
+     "ability_id": "FRC-0023",
+     "alignment": "Dark",
+     "role": "core_scream",
+     "learned": true,
+     "balance_cost": "fear_echoes_in_reputation"
+    },
+    {
+     "ability_id": "FRC-0024",
+     "alignment": "Dark",
+     "role": "core_wound",
+     "learned": true,
+     "balance_cost": "harm_chosen_is_witnessed_choice"
+    },
+    {
+     "ability_id": "FRC-0025",
+     "alignment": "Dark",
+     "role": "dread_presence",
+     "learned": true,
+     "balance_cost": "rooms_make_space_then_wish_they_had_not"
+    },
+    {
+     "ability_id": "FRC-0004",
+     "alignment": "Dark",
+     "role": "choke",
+     "learned": true,
+     "balance_cost": "accord_heat_for_crime_not_for_thought"
+    },
+    {
+     "ability_id": "FRC-0034",
+     "alignment": "Dark",
+     "role": "lightning",
+     "learned": true,
+     "balance_cost": "lightning_is_never_forgotten_by_witnesses"
+    },
+    {
+     "ability_id": "FRC-0038",
+     "alignment": "Dark",
+     "role": "horror",
+     "learned": true,
+     "balance_cost": "terror_leaves_witnesses_who_talk"
+    },
+    {
+     "ability_id": "FRC-0040",
+     "alignment": "Dark",
+     "role": "drain",
+     "learned": true,
+     "balance_cost": "taken_life_has_provenance"
+    },
+    {
+     "ability_id": "FRC-0041",
+     "alignment": "Dark",
+     "role": "rage_aimed",
+     "learned": true,
+     "balance_cost": "anger_aimed_or_anger_owning"
+    },
+    {
+     "ability_id": "FRC-0048",
+     "alignment": "Dark",
+     "role": "dominate_mind",
+     "learned": true,
+     "balance_cost": "never_compels_intimacy_or_agreement"
+    },
+    {
+     "ability_id": "FRC-0051",
+     "alignment": "Dark",
+     "role": "crush_opposition",
+     "learned": true,
+     "balance_cost": "crushed_opposition_recruits_avengers"
+    },
+    {
+     "ability_id": "FRC-0058",
+     "alignment": "Dark",
+     "role": "maelstrom",
+     "learned": true,
+     "balance_cost": "storm_power_draws_order_level_response"
+    }
+   ],
+   "gear_progression": [
+    {
+     "tier": "E",
+     "item_refs": [
+      {
+       "item_id": "ARM-5074",
+       "tier": "E"
+      },
+      {
+       "item_id": "CLO-6046",
+       "tier": "E"
+      },
+      {
+       "item_id": "WPN-3121",
+       "tier": "E"
+      }
+     ],
+     "sourcing": "starting_kit_or_vendor",
+     "note": "war mask, cultist robe, ritual dagger from the canonical tables"
+    },
+    {
+     "tier": "D",
+     "item_refs": [
+      {
+       "item_id": "WPN-1002",
+       "tier": "D"
+      },
+      {
+       "item_id": "WVM-0001",
+       "tier": "D"
+      },
+      {
+       "item_id": "CSM-2002",
+       "tier": "D"
+      }
+     ],
+     "sourcing": "vendor_or_loot_pool",
+     "note": "training hilt, crimson emitter, stim shot"
+    },
+    {
+     "tier": "C",
+     "item_refs": [
+      {
+       "item_id": "WPN-2003",
+       "tier": "C"
+      },
+      {
+       "item_id": "ARM-5036",
+       "tier": "C"
+      },
+      {
+       "item_id": "WVM-0016",
+       "tier": "C"
+      }
+     ],
+     "sourcing": "vendor_or_crafting",
+     "note": "vibrosword, armorweave vest, attunement crystal"
+    },
+    {
+     "tier": "B",
+     "item_refs": [
+      {
+       "item_id": "WPN-1001",
+       "tier": "B"
+      },
+      {
+       "item_id": "ARM-5034",
+       "tier": "B"
+      },
+      {
+       "item_id": "CSM-9111",
+       "tier": "B"
+      }
+     ],
+     "sourcing": "loot_pool_or_crafting",
+     "note": "standard hilt taken not granted, cortosis weave, war stim"
+    },
+    {
+     "tier": "A",
+     "item_refs": [
+      {
+       "item_id": "WPN-2070",
+       "tier": "A"
+      },
+      {
+       "item_id": "MAT-3001",
+       "tier": "A"
+      },
+      {
+       "item_id": "ENM-0017",
+       "tier": "A"
+      }
+     ],
+     "sourcing": "loot_pool_or_hand_placed",
+     "note": "dueling warblade, kyber crystal, rift taint mod by provenance"
+    },
+    {
+     "tier": "S",
+     "item_refs": [],
+     "sourcing": "hand_placed_named_only",
+     "note": "named canon gear stays owner-bound and hand-placed, never class issue"
+    }
+   ],
+   "economy": {
+    "income_sources": [
+     "territory_tribute_by_agreement",
+     "dark_teaching_fee",
+     "relic_retrieval",
+     "protection_contract",
+     "seized_salvage"
+    ],
+    "costs": [
+     "territory_upkeep",
+     "student_upkeep",
+     "relic_containment",
+     "hunter_bribes_refused"
+    ],
+    "pay_bands_ref": "class_unique_pay_bands",
+    "anti_exploit": "extortion and coercion are crimes with Accord heat, not income"
+   },
+   "danger_failure": [
+    {
+     "id": "sith_succession_claim",
+     "trigger": "the collective decides masterless means available",
+     "failure_state": "an apprentice slot with your name already written",
+     "recovery": "refuse in public, duel the claimant, or vanish",
+     "reputation_effect": "feared_reputation_tested"
+    },
+    {
+     "id": "jedi_hunt",
+     "trigger": "the Order sends a hunter who knew you before",
+     "failure_state": "every old route is watched",
+     "recovery": "parley, surrender terms, or break the trail",
+     "reputation_effect": "fallen_standing_at_risk"
+    },
+    {
+     "id": "student_betrayal",
+     "trigger": "a student learns the lesson too well",
+     "failure_state": "your teaching returns with a blade",
+     "recovery": "teach the cost, cut loose, or answer the challenge",
+     "reputation_effect": "teaching_reputation_at_risk"
+    },
+    {
+     "id": "accord_warrant",
+     "trigger": "crimes, not thoughts, earn a warrant",
+     "failure_state": "hunters and agents price your capture",
+     "recovery": "surrender terms, restitution, or exile",
+     "reputation_effect": "heat_by_witnessed_crime"
+    },
+    {
+     "id": "relic_custody",
+     "trigger": "a taken relic carries a hungry provenance",
+     "failure_state": "the object starts choosing moments",
+     "recovery": "containment, provenance research, witnessed refusal",
+     "reputation_effect": "attunement_by_choice_only"
+    },
+    {
+     "id": "power_owning_you",
+     "trigger": "rage stops feeling aimed",
+     "failure_state": "decisions narrow to the darkest tool",
+     "recovery": "meditation, service, lay the blade down for a season",
+     "reputation_effect": "redemption_route_stays_open"
+    }
+   ],
+   "reputation": {
+    "tracks": [
+     "feared_reputation",
+     "masterless_standing",
+     "territory_loyalty"
+    ],
+    "faction_interactions": [
+     {
+      "faction": "jedi_order",
+      "stance": "fallen_to_be_recovered_or_stopped",
+      "interaction": "hunters, parley and redemption offers"
+     },
+     {
+      "faction": "sith_collective",
+      "stance": "apprentice_material_or_rival",
+      "interaction": "succession claims and temptation"
+     },
+     {
+      "faction": "nightsister_clan",
+      "stance": "dark_kin_by_courtesy",
+      "interaction": "rites, debts and clan law"
+     },
+     {
+      "faction": "aegis_accord",
+      "stance": "crimes_not_thoughts",
+      "interaction": "warrants for witnessed crime, custody classes for Force users"
+     },
+     {
+      "faction": "hutt_cartel",
+      "stance": "expensive_problem",
+      "interaction": "protection contracts and bounty risk"
+     },
+     {
+      "faction": "independent_force_adept",
+      "stance": "warning_and_road",
+      "interaction": "students, rivals and mutual shelter"
+     }
+    ]
+   },
+   "rival_hooks": [
+    {
+     "id": "RIV-DRK-1",
+     "archetype": "sith_claimant",
+     "seed_npc_ref": null,
+     "style": "certain",
+     "escalation": "your name appears in a succession ledger",
+     "resolution_routes": [
+      "refuse_in_public",
+      "duel_the_claimant",
+      "burn_the_ledger"
+     ]
+    },
+    {
+     "id": "RIV-DRK-2",
+     "archetype": "jedi_hunter_who_knew_you",
+     "seed_npc_ref": null,
+     "style": "grieving",
+     "escalation": "old routes watched, old mercy tested",
+     "resolution_routes": [
+      "parley",
+      "surrender_terms",
+      "break_the_trail"
+     ]
+    },
+    {
+     "id": "RIV-DRK-3",
+     "archetype": "former_student",
+     "seed_npc_ref": null,
+     "style": "hungry",
+     "escalation": "your lesson returns sharpened",
+     "resolution_routes": [
+      "teach_the_cost",
+      "cut_loose",
+      "answer_the_challenge"
+     ]
+    },
+    {
+     "id": "RIV-DRK-4",
+     "archetype": "accord_agent",
+     "seed_npc_ref": "AEGI014",
+     "style": "procedural",
+     "escalation": "a warrant priced by witnessed crime only",
+     "resolution_routes": [
+      "surrender_terms",
+      "restitution",
+      "exile"
+     ]
+    },
+    {
+     "id": "RIV-DRK-5",
+     "archetype": "bounty_hunter",
+     "seed_npc_ref": "CRIM011",
+     "style": "professional",
+     "escalation": "a contract with your name and alive terms",
+     "resolution_routes": [
+      "negotiate_terms",
+      "be_too_expensive",
+      "vanish"
+     ]
+    },
+    {
+     "id": "RIV-DRK-6",
+     "archetype": "mirror_fallen",
+     "seed_npc_ref": null,
+     "style": "familiar",
+     "escalation": "another masterless blade claims your territory",
+     "resolution_routes": [
+      "duel",
+      "divide_the_ground",
+      "uneasy_alliance"
+     ]
+    }
+   ],
+   "seed_jobs": [
+    {
+     "id": "JOB-DRK-01",
+     "title": "Door Closed Standing",
+     "tier": "E",
+     "location_id": "LOC023",
+     "issuer": "exile_network",
+     "objective": "escort a cast-out adept past temple watchers",
+     "complication": "the adept wants revenge, not escape",
+     "base_credits": 220,
+     "rank_min": 1,
+     "reward_band": "pay_e",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-02",
+     "title": "Sealed Stacks",
+     "tier": "E",
+     "location_id": "LOC007",
+     "issuer": "archivist",
+     "objective": "retrieve a teaching from a sealed archive",
+     "complication": "the seal records every hand that touches it",
+     "base_credits": 240,
+     "rank_min": 1,
+     "reward_band": "pay_e",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-03",
+     "title": "No Master No Leash",
+     "tier": "D",
+     "location_id": "LOC034",
+     "issuer": "independent_force_adept",
+     "objective": "refuse a succession claim in front of witnesses",
+     "complication": "the claimant brought a student of yours",
+     "base_credits": 680,
+     "rank_min": 1,
+     "reward_band": "pay_d",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-04",
+     "title": "Anger Aimed",
+     "tier": "D",
+     "location_id": "LOC025",
+     "issuer": "front_commanders",
+     "objective": "break a siege line without harming the surrendered",
+     "complication": "rage offers a faster, uglier route",
+     "base_credits": 700,
+     "rank_min": 1,
+     "reward_band": "pay_d",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-05",
+     "title": "Court of the Fallen",
+     "tier": "C",
+     "location_id": "LOC023",
+     "issuer": "hutt_cartel",
+     "objective": "hold court for exiles seeking protection",
+     "complication": "protection priced in obedience crosses a line",
+     "base_credits": 1900,
+     "rank_min": 2,
+     "reward_band": "pay_c",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-06",
+     "title": "Relic Taken Not Granted",
+     "tier": "C",
+     "location_id": "LOC031",
+     "issuer": "relic_broker",
+     "objective": "take custody of a hungry relic before the collective does",
+     "complication": "custody chain names you already",
+     "base_credits": 2000,
+     "rank_min": 2,
+     "reward_band": "pay_c",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-07",
+     "title": "Warlord Without Banner",
+     "tier": "B",
+     "location_id": "LOC025",
+     "issuer": "territory_council",
+     "objective": "hold a district that answers to no order",
+     "complication": "holding ground gives hunters an address",
+     "base_credits": 5800,
+     "rank_min": 3,
+     "reward_band": "pay_b",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-08",
+     "title": "Student Betrayal",
+     "tier": "B",
+     "location_id": "LOC007",
+     "issuer": "former_student",
+     "objective": "answer a student who learned too well",
+     "complication": "the student is protecting your old home",
+     "base_credits": 6000,
+     "rank_min": 3,
+     "reward_band": "pay_b",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-09",
+     "title": "Throne of One",
+     "tier": "A",
+     "location_id": "LOC034",
+     "issuer": "senate_aide",
+     "objective": "negotiate with orders that once commanded you",
+     "complication": "both offers come with a leash in fine print",
+     "base_credits": 17000,
+     "rank_min": 4,
+     "reward_band": "pay_a",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-10",
+     "title": "Custody of the Drowned Temple",
+     "tier": "A",
+     "location_id": "LOC031",
+     "issuer": "aegis_accord",
+     "objective": "contain a temple relic whose provenance is hunger",
+     "complication": "containment needs a witnessed refusal, yours",
+     "base_credits": 18000,
+     "rank_min": 4,
+     "reward_band": "pay_a",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-11",
+     "title": "Prophecy Refused",
+     "tier": "S",
+     "location_id": "LOC029",
+     "issuer": "gate_warden",
+     "objective": "enter a gate prophecy reserves for a master",
+     "complication": "the gate opens for the masterless and remembers it",
+     "base_credits": 55000,
+     "rank_min": 5,
+     "reward_band": "pay_s",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    },
+    {
+     "id": "JOB-DRK-12",
+     "title": "Power in Own Name",
+     "tier": "S",
+     "location_id": "LOC025",
+     "issuer": "front_commanders",
+     "objective": "end a Force feud by claiming the ground between armies",
+     "complication": "victory makes you the next problem both sides name",
+     "base_credits": 60000,
+     "rank_min": 5,
+     "reward_band": "pay_s",
+     "reputation_effect": "standing_by_witnessed_outcome",
+     "consent_guard": "refusal_final_pc_never_forced"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "masterless",
+     "trigger": "an order, council or claimant asserts ownership",
+     "cue": "Orders are suggestions. Hers are the ones that count.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "fallen_not_broken",
+     "trigger": "the fall or exile is named by others",
+     "cue": "The Temple door closed. She walked away standing.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "anger_aimed",
+     "trigger": "rage rises in a scene",
+     "cue": "Rage is a weapon. She keeps hers sighted, or the scene shows the cost.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "taken_not_granted",
+     "trigger": "power, gear or ground changes hands",
+     "cue": "What she holds, she took. What she took, she keeps, and answers for.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "refusal",
+     "trigger": "a demand, advance or doctrine is refused",
+     "cue": "Refusal is final here. Power is not consent.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "student",
+     "trigger": "teaching or betrayal surfaces",
+     "cue": "Students learn the lesson and the loophole in the same hour.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "relic",
+     "trigger": "an artifact or crystal changes hands",
+     "cue": "Provenance is the price tag. Hunger in an object is a history, not a template.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    },
+    {
+     "id": "redemption_route",
+     "trigger": "mercy or return is offered",
+     "cue": "The road back exists. It does not erase the road taken.",
+     "never": [
+      "no_pc_speech",
+      "no_hidden_modifiers",
+      "no_forced_intimacy"
+     ]
+    }
+   ],
+   "ambition_steps": [
+    {
+     "id": "AMB-1",
+     "exercise": "Hold a training blade through a full anger drill without striking",
+     "preparation": "set witnesses and a stop word first",
+     "verification": "stop exactly when the word is spoken"
+    },
+    {
+     "id": "AMB-2",
+     "exercise": "Copy a sealed teaching by hand and note every gap",
+     "preparation": "work only from a lawful copy",
+     "verification": "the gaps are listed, not guessed"
+    },
+    {
+     "id": "AMB-3",
+     "exercise": "Refuse a generous gift with provenance attached",
+     "preparation": "name the price aloud before refusing",
+     "verification": "the giver admits the price"
+    },
+    {
+     "id": "AMB-4",
+     "exercise": "Walk an old route home and leave it unwatched behind you",
+     "preparation": "tell no one the hour",
+     "verification": "arrive without being followed"
+    },
+    {
+     "id": "AMB-5",
+     "exercise": "Teach a beginner the cost before the technique",
+     "preparation": "write the cost in plain words",
+     "verification": "the beginner repeats it back unprompted"
+    },
+    {
+     "id": "AMB-6",
+     "exercise": "Sit with a relic in containment and choose nothing",
+     "preparation": "seal the case in front of a witness",
+     "verification": "the seal stays unbroken by your hand"
+    }
+   ],
+   "mastery": {
+    "endgame_title": "Throne of One",
+    "mastery_routes": [
+     "territory_without_an_order",
+     "teaching_without_a_master",
+     "redemption_without_erasure"
+    ],
+    "legacy": "proof that power without masters still answers for itself"
+   },
+   "path_combos": [
+    {
+     "path_id": "PTH-01",
+     "path_name": "Violence",
+     "identity_name": "Blade Without Permission",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-01",
+     "playstyle": "dark form and violent surge",
+     "tension": "no master approved the strike or the cost"
+    },
+    {
+     "path_id": "PTH-02",
+     "path_name": "Social",
+     "identity_name": "Court of the Fallen",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-02",
+     "playstyle": "intimidate and charm in one room",
+     "tension": "rooms make space, then wish they had not"
+    },
+    {
+     "path_id": "PTH-03",
+     "path_name": "Mystery",
+     "identity_name": "Secrets the Temple Buried",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-03",
+     "playstyle": "forbidden text and dark echo",
+     "tension": "sealed things whisper names back"
+    },
+    {
+     "path_id": "PTH-04",
+     "path_name": "Chaos",
+     "identity_name": "Storm Unleashed",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-04",
+     "playstyle": "surge and unpredictable dueling",
+     "tension": "plans break around you, formations too"
+    },
+    {
+     "path_id": "PTH-05",
+     "path_name": "Power",
+     "identity_name": "Throne of One",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-05",
+     "playstyle": "dominate and self rule",
+     "tension": "kneel to no order, council or throne"
+    },
+    {
+     "path_id": "PTH-06",
+     "path_name": "Roleplay",
+     "identity_name": "The Fallen Mask",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-06",
+     "playstyle": "fallen persona and reading fear",
+     "tension": "every face worn has survived a fall"
+    },
+    {
+     "path_id": "PTH-07",
+     "path_name": "Stealth",
+     "identity_name": "Shadow of the Exile",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-07",
+     "playstyle": "dark concealment, muted signature",
+     "tension": "hunters look for a Sith, quieter is worse"
+    },
+    {
+     "path_id": "PTH-08",
+     "path_name": "Codebreaker",
+     "identity_name": "Seals Broken Open",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-08",
+     "playstyle": "temple seals and lock breaking",
+     "tension": "old seals were written to keep you out, past tense"
+    },
+    {
+     "path_id": "PTH-09",
+     "path_name": "Balance",
+     "identity_name": "Dark Held Steady",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-09",
+     "playstyle": "dark control and endured temptation",
+     "tension": "the dark pulls, you decide how far"
+    },
+    {
+     "path_id": "PTH-10",
+     "path_name": "Scholar",
+     "identity_name": "Heresy Self-Taught",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-10",
+     "playstyle": "fallen teaching from sealed stacks",
+     "tension": "no master taught you, the stacks did"
+    },
+    {
+     "path_id": "PTH-11",
+     "path_name": "Chosen One",
+     "identity_name": "Prophecy Refused",
+     "signature_perk_ref": "PRK-SIG-CLS-15-PTH-11",
+     "playstyle": "refused prophecy, dark timing",
+     "tension": "destiny offered a script, you burned your copy"
+    }
+   ],
+   "trait_affinities": [
+    {
+     "trait_id": "TR0021",
+     "role": "core",
+     "reason": "measured distance in the duel"
+    },
+    {
+     "trait_id": "TR0066",
+     "role": "core",
+     "reason": "opening reader, challengers regret the first move"
+    },
+    {
+     "trait_id": "TR0022",
+     "role": "support",
+     "reason": "still point before the strike"
+    },
+    {
+     "trait_id": "TR0039",
+     "role": "support",
+     "reason": "even temper makes feared reputation colder"
+    },
+    {
+     "trait_id": "TR0055",
+     "role": "support",
+     "reason": "second look at provenance and claims"
+    },
+    {
+     "trait_id": "TR0073",
+     "role": "support",
+     "reason": "passion disciplined into aimed anger"
+    },
+    {
+     "trait_id": "TR0010",
+     "role": "flaw",
+     "reason": "short fuse when ownership is asserted"
+    },
+    {
+     "trait_id": "TR0047",
+     "role": "flaw",
+     "reason": "quick temper under public challenge"
+    }
+   ],
+   "corruption_attunement": {
+    "automatic_corruption": false,
+    "provenance_only": true,
+    "attunement_refs": [
+     "AT0001",
+     "AT0003"
+    ],
+    "rules": [
+     "dark_alignment_is_not_automatic_corruption",
+     "corruption_follows_provenance_and_witnessed_choice_only",
+     "attunement_never_auto_corrupts",
+     "accord_heat_follows_witnessed_crime_not_thought"
+    ],
+    "recovery_routes": [
+     "meditation",
+     "service_without_audience",
+     "lay_the_blade_down_for_a_season",
+     "witnessed_refusal",
+     "redemption_without_erasure"
+    ]
+   }
+  }
+ ],
+ "counts": {
+  "classes": 3,
+  "ranks": 18,
+  "specializations": 12,
+  "seed_jobs": 36,
+  "narrator_cards": 24,
+  "ambition_steps": 18,
+  "path_combos": 33,
+  "trait_affinities": 24,
+  "rival_hooks": 18,
+  "danger_states": 18,
+  "gear_tier_rows": 18,
+  "frc_synergy_rows": 27
+ }
+}

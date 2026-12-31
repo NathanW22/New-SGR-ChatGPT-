@@ -7987,7 +7987,7 @@ def check(root):
                 (classes_frontline_errors(front_fixture) + class_gear_errors(front_fixture,root)):
             rep.error(check_name, key, message)
 
-    for name in ('generator_compat', 'native_layout'):
+    for name in ('generator_compat', 'native_layout', 'device_exchange'):
         source = _read(root, f'test/fixtures/{name}.v1.json')
         if source or _read(root, 'lib/core/generator_contract.dart'):
             try:
@@ -8002,6 +8002,21 @@ def check(root):
 
 
 def check_client_fixture(root, name, obj):
+    if name == 'device_exchange':
+        outcomes = {'fresh':'accept', 'repeat':'unchanged', 'stale':'hold',
+                    'diverged':'hold', 'partial':'reject', 'pending_edit':'reject'}
+        required = {(d,s) for d in ('to_device','from_device') for s in outcomes}
+        if (set(obj) != {'schema','source','revision','rows'} or obj['schema'] != 'device.exchange.v1'
+                or obj['source'] != 'tools/campaign_handoff.py' or obj['revision'] != '57d63e5'
+                or not isinstance(obj['rows'], list) or len(obj['rows']) != len(required)):
+            raise ValueError('Invalid device exchange fixture')
+        for n,row in enumerate(obj['rows'],1):
+            pair = (row['direction'],row['scenario'])
+            if (set(row) != {'id','direction','scenario','result'} or row['id'] != f'DX{n:03d}'
+                    or pair not in required or row['result'] != outcomes[pair[1]]):
+                raise ValueError('Invalid exchange case')
+            required.remove(pair)
+        return
     native = name == 'native_layout'
     rows = obj['rows']
     schema = 'native.layout.v1' if native else 'generator.compat.v1'

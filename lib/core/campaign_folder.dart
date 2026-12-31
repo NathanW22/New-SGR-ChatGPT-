@@ -161,6 +161,16 @@ class FolderCampaign {
     }
   }
 
+  /// Only materialize projections in a fresh, isolated exchange directory.
+  void projectExchange() {
+    final snapshot = load();
+    _check(
+        !file('pending_save_flush.json').existsSync() &&
+            !file('character.json').existsSync(),
+        'Stage into an empty campaign folder.');
+    _project(snapshot);
+  }
+
   void _project(JsonMap snapshot) {
     final records = snapshot['records'];
     for (final key in [

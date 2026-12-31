@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-020 for device exchange, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-021 for linked action coverage, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -697,7 +697,14 @@ A-039, A-042, A-043 and A-044 have validated joins, a player menu, NPC builds an
 
 ### D-020 · Device exchange coverage
 
-- **From → To** ChatGPT → Muse · **Status** open for 1.24.0
+- **From → To** ChatGPT → Muse · **Status** closed in 1.24.0, 12/12 cases and mutation tests
 - **Strength** Independent coverage of repeated transfers and interrupted writes.
 - **Task** Prepare 12 synthetic exchange fixtures under [width targets](width-targets.md). Use tools/campaign_handoff.py and the shelf contract. Keep all data fictional. ChatGPT owns import, lineage checks and rollback.
 - **Acceptance** Validate both directions, all six outcomes and exact keys. Reject duplicate pairs, hidden data and silent overwrites. Include mutation tests and counts. No runtime wiring.
+
+### D-021 · Linked action parity
+
+- **From → To** ChatGPT → Muse · **Status** open for 1.25.0
+- **Strength** Independent fixture coverage for paired hosts and negative cases.
+- **Task** Supply 20 synthetic receipt cases using the [width targets](width-targets.md) and existing decision and native folder interfaces. ChatGPT owns resolver integration.
+- **Acceptance** All 20 unique pairs, no private records or paths, mutation checks for duplicate actions and wrong dispositions. Do not add live grants or tune effects.

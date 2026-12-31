@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.24.0 · Private device transfers
+
+Use [device exchange](docs/device-exchange.md) for Galaxy and Windows clients. Run `python3 SGR.py send Departure.sgrsave` to prepare a private copy. Compare returns with `python3 SGR.py compare Return.sgrsave`. Only an explicit `python3 SGR.py receive Return.sgrsave Continued.zip` can write a new full game. Keep the original for rollback. Hold divergent histories, preserve both branches and never choose by timestamp. All three commands leave gameplay paused.
+
 ## 1.23.0 · Compatible generators and local campaigns
 
 Use the [versioned generator contract](skills/generator-compat.md) for exact build names and safe restoration of missing IDs. Keep established builds and inventory intact. [Stage a verified copy](docs/native-clients.md) with `python3 SGR.py device NEW_FOLDER` and open Local campaigns in the Flutter client. Keep a single active writer. Opening a folder or browsing offline spends no turn.

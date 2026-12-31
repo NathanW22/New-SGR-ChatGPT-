@@ -1,0 +1,75 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/trait_cards_121.json",
+      "sha256": "8a8bae07685f078a4fa8210e6281cf69fe17c81169cd191b341ef9a58096c77e",
+      "size": 64607
+    },
+    {
+      "path": "inputs/001/trait_lab.py",
+      "sha256": "daecb6b42dc6a32da74a4174c4c9b7971e1cc7179ffc20bb206f7b7eac292c9d",
+      "size": 26454
+    },
+    {
+      "path": "inputs/002/traits-121.md",
+      "sha256": "8ad316ca568cc2bed724d3603d4b1c7bc437c342de401019a8bb3a04c274e4b4",
+      "size": 5199
+    },
+    {
+      "path": "inputs/003/trait_lab.json",
+      "sha256": "39d9018bdc0c72d3f8b894c4bc8522774e3ca800e042e56dc1a64bb202295fc7",
+      "size": 753
+    },
+    {
+      "path": "inputs/004/trait_milestone.json",
+      "sha256": "d4106f446af5eb16402886d1909e5cb80ed9d007dc29f02bdfd5c40da5b6615c",
+      "size": 295
+    },
+    {
+      "path": "inputs/005/trait_draft.json",
+      "sha256": "7c66dcbc38bb2d0ad6f07be4089431fe5d56153cff406d2881b07059ad9a2f33",
+      "size": 85
+    },
+    {
+      "path": "inputs/006/trait_quote.json",
+      "sha256": "beb96d2c88c7f8b5a77f3cf23da729bf8eb8412379ad158e2887c6275fa96382",
+      "size": 299
+    }
+  ],
+  "output": {
+    "path": "output/trait_bank.v1.json",
+    "sha256": "8a8bae07685f078a4fa8210e6281cf69fe17c81169cd191b341ef9a58096c77e",
+    "size": 64607
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/trait_bank_121.py",
+    "sha256": "e2ed42699d19564e4684799ab652eeaf3129186cad22229840ff4d986c9fc2ea",
+    "size": 977
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B skills/trait_bank_121.py then --verify. Run the trait lab tests and check every incident link.",
+    "name": "trait-bank-1240",
+    "provenance": "source",
+    "roles": {
+      "data": "Validated background, milestone and efficiency cards with source, resolver and reproduction examples."
+    },
+    "settings": {
+      "paths": [
+        "skills/trait_cards_121.json",
+        "tools/trait_lab.py",
+        "skills/traits-121.md",
+        "examples/trait_lab.json",
+        "examples/trait_milestone.json",
+        "examples/trait_draft.json",
+        "examples/trait_quote.json"
+      ],
+      "release": "1.24.0",
+      "source": "skills/trait_bank_121.py",
+      "target": "test/fixtures/trait_bank.v1.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

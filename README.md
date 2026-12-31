@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.23.0
+# Star Gate Runner · 1.24.0
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## 1.24.0 · Private device transfers
+
+Use [device exchange](docs/device-exchange.md) for Galaxy and Windows clients. Run `python3 SGR.py send Departure.sgrsave` to prepare a private copy. Compare returns with `python3 SGR.py compare Return.sgrsave`. Only an explicit `python3 SGR.py receive Return.sgrsave Continued.zip` can write a new full game. Keep the original for rollback. Hold divergent histories, preserve both branches and never choose by timestamp. All three commands leave gameplay paused.
 
 ## 1.23.0 · Compatible generators and local campaigns
 

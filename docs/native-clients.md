@@ -2,14 +2,18 @@
 
 [Roadmap](../ROADMAP.md) · [Replay and transfer](parity-matrix.md) · [Render a layout](../skills/native-campaign.md)
 
-## Local campaigns in 1.23.0
+## Private transfers in 1.24.0
+
+Use [device exchange](device-exchange.md) for the app import and export controls, comparison rules and recovery. Both clients have platform picker source and a shared Dart validator. The file picker bridge is covered with simulated responses. Installation and platform qualification remain open.
+
+## Local folders since 1.23.0
 
 1. Close writers, finish UI edits, verify the portable save and keep a rollback archive. Create the parent directory first. From the extracted game run `python3 SGR.py device C:/SGR/campaigns/First` using a fresh destination. The command verifies a canonical data exchange, including any observed portrait assets. It leaves the source and its engine in place.
 2. For Windows run `flutter run -d windows --dart-define=SGR_CAMPAIGN_LIBRARY=C:/SGR/campaigns`. For Android copy the staged folder into a writable app-local campaigns directory on the device using development tooling. Use that parent as SGR_CAMPAIGN_LIBRARY or the campaigns directory beside universe.sqlite shown in Local campaigns. Avoid linked paths. No executable core or credentials belong there.
 3. In Local campaigns compare folder, name, clock, location and checkpoint with `python3 SGR.py resume`. Refresh after a transfer. Each open verifies the full checkpoint and UI digest. Review offline keeps the AI disconnected. Link a narrator separately to enable Play with linked AI. Back returns to the list and refreshes it. The selection never replaces the default campaign.
 4. Keep the source paused during native play. To bring the full staged data back, copy the folder off the device, run `python3 SGR.py transfer Return.zip RETURNED_FOLDER` and `python3 SGR.py restore Return.zip FRESH_FOLDER`. Compare checkpoints and lineage before adopting either copy. Retain both branches on divergence. Never merge by modification time.
 
-This milestone supports manual staging and a private local directory. The system picker, automated conflict resolution, cross-device sync and signed installation remain future work. The 18 device fixtures exercise logical viewport sizes including reduced keyboard space. Hardware, IME events and deployment need separate qualification.
+Manual staging remains available alongside the new picker flow. Conflicts require review. Automatic sync and signed builds remain future work. The 18 device fixtures exercise logical viewport sizes including reduced keyboard space. Hardware, IME events and deployment need separate qualification.
 
 ## Direct campaign route
 
@@ -47,7 +51,7 @@ Engine → narrator uses the existing selected context in lib/core/campaign_play
 
 ## Next build gates
 
-1. **Import and portability.** Android document picker and Windows file picker stage a verified data-only transfer in application storage. Reject archive traversal, links, size overruns, unexpected executables and incompatible schemas. Verify with trusted installed code, show character, day, turn, location and digest, retain rollback, then activate. Never execute code from a save on a device. Round-trip folder → phone → tablet → Windows → folder with all six choices, portrait revisions, UI and ledger equal.
+1. **Hardware qualification of import and portability.** Android document picker and Windows file picker stage a verified data-only transfer in application storage. Reject archive traversal, links, size overruns, unexpected executables and incompatible schemas. Verify with trusted installed code, show character, day, turn, location and digest, retain rollback, then activate. Never execute code from a save on a device. Round-trip folder → phone → tablet → Windows → folder with all six choices, portrait revisions, UI and ledger equal.
 2. **Engine parity.** Complete the shared resolver or a paired host for mechanical actions. Tie every proposal to a checkpoint and action ID. Verify retries, cancellation, interruptions, recovery and two rapid taps produce at most one commit. Add one cross-device test each for equipment, NPC memory, a Gate, public events, and a returning contact. Replay the 1.23.0 generator fixtures after each migration.
 3. **Local-first continuation.** Validate and persist every local turn first. Opt-in GitHub backup uses a separate private save destination, separate scoped authorization and an outbox of validated snapshots. Sync only after checking campaign ID, last shared ancestor, schema, digest and remote revision. Fast-forward only from a known parent. Preserve diverging branches and show a checkpoint comparison. Never merge narrative ledgers line by line or select a winner by timestamp. Fail offline without blocking play. Rehearse revoked access, interrupted uploads, stale devices and restore from backup. No automatic uploads in this patch.
 4. **Provider qualification.** Pair a PC narrator over an authenticated channel. Add optional discovery with explicit confirmation, device credential storage, cost controls and redacted diagnostics. Test each adapter with a valid scene, invalid choices, a refusal, flags, a timeout, an interrupted connection and a stale receipt. A failed request cannot commit. No live service qualification is claimed by the local transport tests.

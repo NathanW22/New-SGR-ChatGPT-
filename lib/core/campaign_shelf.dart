@@ -11,19 +11,24 @@ class CampaignCard {
   CampaignCard(this.folder, this.name, this.when, this.location,
       this.checkpoint, this.layout);
 
-  static (JsonMap, JsonMap?) inspect(Directory dir) {
+  static (JsonMap, JsonMap?) inspect(Directory dir, {bool installed = false}) {
     bool isFolder(Directory d) =>
         FileSystemEntity.typeSync(d.path, followLinks: false) ==
         FileSystemEntityType.directory;
     if (!isFolder(dir.parent) ||
         !isFolder(dir) ||
         dir
-            .listSync(recursive: true, followLinks: false)
+            .listSync(recursive: !installed, followLinks: false)
             .any((e) => e is Link)) {
       throw const FormatException('Use a local folder without links.');
     }
     final save = FolderCampaign(dir);
-    if (['SGR-Core', '.campaign-write.lock'].any((k) =>
+    if (installed &&
+        (FileSystemEntity.isLinkSync(save.file('ui/ui_state.json').path) ||
+            FileSystemEntity.isLinkSync(save.file('appearance/assets').path))) {
+      throw const FormatException('Use local campaign files.');
+    }
+    if ([if (!installed) 'SGR-Core', '.campaign-write.lock'].any((k) =>
             FileSystemEntity.typeSync(save.file(k).path) !=
             FileSystemEntityType.notFound) ||
         campaignJson(jsonDecode(

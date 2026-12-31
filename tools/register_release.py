@@ -37,9 +37,9 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
         files = list(dict.fromkeys([*files, 'tools/pursuits.py', 'tools/transit.py', 'tools/trait_lab.py', 'test/fixtures/trait_bank.v1.json']))
     if 'tools/public_events.py' in files and target!='assets/public_events.json':
         files=list(dict.fromkeys([*files,'tools/trigger_automation.py','assets/public_events.json']))
-    spec = dict(name=name+'-1230', kind=kind, tool='Dart 3.14.4 and Python 3',
+    spec = dict(name=name+'-1240', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.23.0'))
+                settings=dict(paths=files, source=source, target=target, release='1.24.0'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
@@ -98,6 +98,15 @@ freeze('gear-contract','lib/core/gear_contract.dart','skills/gear_contract_123.p
        ['tools/gear_import.py','assets/gear_registry.json','assets/gate_loot_pools.json','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','test/fixtures/polish_pack.json'],
        'Verify the pinned inputs, then reproduce the paired asset digests and revision.',
        {'data':'Validate every gear reference before binding the two files.'},kind='data')
+freeze('device-exchange','test/fixtures/device_exchange.v1.json','skills/exchange_cases_124.py',
+       ['skills/device-exchange.md','docs/device-exchange.md','lib/core/device_exchange.dart','lib/core/campaign_folder.dart',
+        'lib/core/campaign_shelf.dart','lib/campaign_shelf.dart','lib/core/contact_book.dart','tools/device_exchange.py',
+        'tools/exchange.dart','tools/chat_entry.py','tools/host.dart','tools/local_host.py','tools/portable.py','tools/campaign_handoff.py',
+        'android/app/src/main/kotlin/com/sgrgame/star_gate_runner/MainActivity.kt','windows/runner/flutter_window.cpp',
+        'windows/runner/flutter_window.h','windows/runner/CMakeLists.txt','test/device_exchange_test.dart',
+        'test/exchange_picker_test.dart','tools/test_device_exchange.py','tools/cross_reference.py'],
+       'Follow skills/device-exchange.md. Regenerate the twelve synthetic cases and test both hosts before packaging.',
+       {'data':'Lock the decision vocabulary and case counts.','workflow':'Compare and publish a new copy only.'},kind='data')
 freeze('native-campaign','lib/campaign_deck.dart','tools/native_preview_test.dart',
        ['skills/native-campaign.md','docs/native-clients.md','lib/play.dart','lib/main.dart','lib/ai_center.dart',
         'lib/contacts.dart','lib/narrator.dart','lib/core/contact_book.dart','lib/core/campaign_play.dart','pubspec.yaml',
@@ -166,7 +175,7 @@ freeze('class-options','lib/core/class_options.dart','skills/class_options_122.p
 freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
        ['lib/creator.dart','test/class_build_test.dart','tools/test_class_menu.py','tools/test_reunions.py','test/reunions_test.dart','test/fixtures/reunion_evidence.v1.json','docs/reunions.md','docs/creation-defaults.md','tools/test_transit.py','tools/transit_demo.py','docs/transit.md','docs/start-here.md','tools/test_trigger_automation.py','tools/test_rotation.py','test/fixtures/trigger_automation.v1.json',
         'test/fixtures/local_leads.v1.json','test/fixtures/intervention_time.v1.json',
-        'test/fixtures/table_manifest.v1.json','tools/host.dart','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.23.0.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
+        'test/fixtures/table_manifest.v1.json','tools/host.dart','tools/exchange.dart','tools/device_exchange.py','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.24.0.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
         'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',
         'pubspec.yaml','pubspec.lock','tools/HOST-LICENSES.txt','lib/narrator.dart',*core],
        'On Linux x64 run flutter pub get with the locked packages and python3 tools/build_host.py using Dart 3.14.4. Retain original binary for byte identity.',
