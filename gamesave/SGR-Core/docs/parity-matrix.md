@@ -1,6 +1,6 @@
 # Parity host matrix — 1.17 fixture (Batch 3)
 
-> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
+> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
 
 ROADMAP 1.17 PARITY: same decisions and mechanical outcomes on both
 hosts. Machine-readable matrix: `test/fixtures/parity_matrix.json`
@@ -66,4 +66,4 @@ Portable and native gear commands call the same Python implementation. Compare -
 
 ## Trait framework · 1.20.2
 
-Portable trait projections read existing records. Native character stats, choices and costs stay unchanged. No host settles an efficiency discount. See [the 1.21 plan](traits.md).
+Portable trait projections read existing records. Native character stats, choices and costs stay unchanged. As of 1.20.3 the file campaign resolver settles eligible intervention minutes. Linked clients must use that same checkpoint and request. Standalone native and offline exercises cannot issue a discounted receipt. See [the 1.21 plan](traits.md).

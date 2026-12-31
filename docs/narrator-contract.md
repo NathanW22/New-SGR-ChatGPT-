@@ -1,6 +1,6 @@
 # Narrator contract — one statement (Batch 3)
 
-> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
+> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
 
 This is the single narrator contract. It supersedes the three divergent
 statements that grew up separately: the sandbox `narrativePolicy`
@@ -118,3 +118,7 @@ alias wiring (LENGTH).
 
 ## Returning listeners
 Check the [private impression](impressions.md) before writing the return. An allegation can change how someone acts. It cannot confirm a masked identity. Keep the actor's knowledge separate from player knowledge. A correction changes only listeners who received it. Do not invent a confrontation or a journey.
+
+## Local pursuit and timing · 1.20.3
+
+Use [host-only openings](pursuits.md) to prepare optional encounters. Wait for confirmed presence before using a reunion cue. Never reveal a private lead, promise an attack or recalculate the engine’s quoted time.

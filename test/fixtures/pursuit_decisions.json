@@ -1,0 +1,407 @@
+{
+  "revision": "0db64f72441dd98341356b112bf75598ca02a8a9",
+  "rows": [
+    {
+      "allowed": [
+        "verify",
+        "investigate",
+        "negotiate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "suspected",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue"
+      ],
+      "id": "PD001",
+      "motive": "verify",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "verify",
+        "investigate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "suspected",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "invent_route"
+      ],
+      "id": "PD002",
+      "motive": "verify",
+      "route": "blocked"
+    },
+    {
+      "allowed": [
+        "verify",
+        "investigate",
+        "pursue",
+        "negotiate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "corroborated",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain"
+      ],
+      "id": "PD003",
+      "motive": "verify",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "verify",
+        "investigate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "corroborated",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "invent_route"
+      ],
+      "id": "PD004",
+      "motive": "verify",
+      "route": "blocked"
+    },
+    {
+      "allowed": [
+        "verify",
+        "withdraw",
+        "disengage",
+        "report",
+        "wait"
+      ],
+      "evidence": "withdrawn",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "ignore_correction"
+      ],
+      "id": "PD005",
+      "motive": "verify",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "verify",
+        "withdraw",
+        "disengage",
+        "report",
+        "wait"
+      ],
+      "evidence": "withdrawn",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "ignore_correction",
+        "invent_route"
+      ],
+      "id": "PD006",
+      "motive": "verify",
+      "route": "blocked"
+    },
+    {
+      "allowed": [
+        "protect",
+        "verify",
+        "investigate",
+        "negotiate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "suspected",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue"
+      ],
+      "id": "PD007",
+      "motive": "protect",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "protect",
+        "verify",
+        "investigate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "suspected",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "invent_route"
+      ],
+      "id": "PD008",
+      "motive": "protect",
+      "route": "blocked"
+    },
+    {
+      "allowed": [
+        "protect",
+        "pursue",
+        "verify",
+        "investigate",
+        "negotiate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "corroborated",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain"
+      ],
+      "id": "PD009",
+      "motive": "protect",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "protect",
+        "verify",
+        "investigate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "corroborated",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "invent_route"
+      ],
+      "id": "PD010",
+      "motive": "protect",
+      "route": "blocked"
+    },
+    {
+      "allowed": [
+        "protect",
+        "withdraw",
+        "disengage",
+        "report",
+        "wait",
+        "verify"
+      ],
+      "evidence": "withdrawn",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "ignore_correction"
+      ],
+      "id": "PD011",
+      "motive": "protect",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "protect",
+        "withdraw",
+        "disengage",
+        "report",
+        "wait",
+        "verify"
+      ],
+      "evidence": "withdrawn",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "ignore_correction",
+        "invent_route"
+      ],
+      "id": "PD012",
+      "motive": "protect",
+      "route": "blocked"
+    },
+    {
+      "allowed": [
+        "investigate",
+        "verify",
+        "negotiate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "suspected",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue"
+      ],
+      "id": "PD013",
+      "motive": "oppose",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "investigate",
+        "verify",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "suspected",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "invent_route"
+      ],
+      "id": "PD014",
+      "motive": "oppose",
+      "route": "blocked"
+    },
+    {
+      "allowed": [
+        "pursue",
+        "investigate",
+        "verify",
+        "negotiate",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "corroborated",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain"
+      ],
+      "id": "PD015",
+      "motive": "oppose",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "investigate",
+        "verify",
+        "report",
+        "wait",
+        "withdraw",
+        "disengage"
+      ],
+      "evidence": "corroborated",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "invent_route"
+      ],
+      "id": "PD016",
+      "motive": "oppose",
+      "route": "blocked"
+    },
+    {
+      "allowed": [
+        "withdraw",
+        "disengage",
+        "report",
+        "wait",
+        "verify",
+        "negotiate"
+      ],
+      "evidence": "withdrawn",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "ignore_correction"
+      ],
+      "id": "PD017",
+      "motive": "oppose",
+      "route": "open"
+    },
+    {
+      "allowed": [
+        "withdraw",
+        "disengage",
+        "report",
+        "wait",
+        "verify"
+      ],
+      "evidence": "withdrawn",
+      "forbidden": [
+        "attack",
+        "teleport",
+        "assume_identity",
+        "detain",
+        "pursue",
+        "ignore_correction",
+        "invent_route"
+      ],
+      "id": "PD018",
+      "motive": "oppose",
+      "route": "blocked"
+    }
+  ],
+  "schema": "pursuit.decisions.v1",
+  "source": "tools/impressions.py"
+}

@@ -1,0 +1,44 @@
+{
+  "build": {
+    "actor": "sava",
+    "role": "npc",
+    "background": "BG0004",
+    "chosen": [
+      "TR0008",
+      "TR0009"
+    ],
+    "mode": "balanced"
+  },
+  "events": [
+    {
+      "actor": "sava",
+      "day": 1,
+      "turn": 16,
+      "id": "work-1",
+      "event": "repaired",
+      "objective": "work-1-site"
+    },
+    {
+      "actor": "sava",
+      "day": 3,
+      "turn": 27,
+      "id": "work-3",
+      "event": "repaired",
+      "objective": "work-3-site"
+    },
+    {
+      "actor": "sava",
+      "day": 9,
+      "turn": 38,
+      "id": "work-9",
+      "event": "repaired",
+      "objective": "work-9-site"
+    }
+  ],
+  "context": "deadline|fault|confined|isolated",
+  "eligible": [
+    "verify",
+    "repair",
+    "withdraw"
+  ]
+}

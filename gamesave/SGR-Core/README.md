@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.20.2
+# Star Gate Runner · 1.20.3
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.20.3 · Following a lead
+
+Try `python3 -B SGR.py pursuits demo` for five disposable outcomes. [The local pursuit engine](docs/pursuits.md) checks motive, delivered information, prior contact, availability and a shared place. The new bank includes 72 cards, 12 backgrounds, 48 efficiency rules and 36 evidence scenarios. Earned efficiencies now settle time on eligible public interventions. `events` and `traits efficiencies` remain read-only. No maintenance turn is spent.
 
 ## New in 1.20.2 · Trait framework for 1.21
 
@@ -213,7 +217,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.20.2 release verification
+## SGR 1.20.3 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

@@ -39,10 +39,16 @@ Efficiency rule units are minutes, effort and materials. Single methods allow 1â
 
 | Surface | Now | Target | Acceptance |
 | --- | ---: | ---: | --- |
-| Traits | 30 | 72 | 12 backgrounds, 12 aptitudes, 12 burdens, 12 learned, 24 milestones |
-| Background bundles | 4 | 12 | Civilian, trade, field, relief, intelligence and diplomacy coverage. Include unaffiliated work. |
-| Efficiency rules | 16 | 48 | 24 single and 24 paired. Cover all three units. |
+| Traits | 72 | 72 | 12 backgrounds, 12 aptitudes, 12 burdens, 12 learned, 24 milestones |
+| Background bundles | 12 | 12 | Civilian, trade, field, relief, intelligence and diplomacy coverage. Include unaffiliated work. |
+| Efficiency rules | 48 | 48 | 24 single and 24 paired. Cover all three units. |
 | Incident links | 4 | All live IDs | Do not activate provisional event rows. |
-| Evidence scenarios | 0 dedicated rows | 36 | 12 qualifying, 12 near misses, 12 disallowed or replayed. Include correction, time skip, transfer and a locked role. |
+| Evidence scenarios | 36 | 36 | 12 qualifying, 12 near misses, 12 disallowed or replayed. Include correction, time skip, transfer and a locked role. |
 
-Use TR0031, BG0005 and EF0017 onward after checking main for collisions. Baseline counts are fixed for this handoff. Report actual deltas and missing examples. Add one negative mutation per novel rule family. No new verbs, live grants, mandatory creation budget, UI edits or changes to old character sheets. Escalate missing seams with reproducible examples.
+Use TR0073, BG0013 and EF0049 onward after checking main for collisions. Baseline counts are fixed for this handoff. Report actual deltas and missing examples. Add one negative mutation per novel rule family. No new verbs, live grants, mandatory creation budget, UI edits or changes to old character sheets. Escalate missing seams with reproducible examples.
+
+## Integration review Â· 1.20.3
+
+The bank is now pilot_b1. All prior IDs are retained. Use composure_drill and field_treatment for the two specialized learned traits. Generic training alone cannot teach both. Pursuit discounts assume danger on an independently authorized route. A quote cannot authorize pursuit. Higher milestones retain prior methods within one role and path. Only the strongest single and strongest pair can contribute.
+
+Validate with test_trait_lab, test_pursuits and test_cross_reference. Replay the matrix in the file campaign. The old pilot_a recipe remains archived. Never pass a draft with a stale bank pin to the new bank.

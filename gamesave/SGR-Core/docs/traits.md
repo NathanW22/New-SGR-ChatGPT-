@@ -1,6 +1,6 @@
 # Living traits · 1.21 development contract
 
-Shipped for testing in 1.20.2. This is the first integration with confirmed attendance, impressions, public events, player checks and NPC careers. No new saved field, cost, command on the player's behalf or change to the character creation screen. The narrator can use a private cue. Only the owning engine may authorize actions, apply costs or advance the clock.
+The original 1.20.2 design follows. [Version 1.20.3](pursuits.md) supersedes the preview-only rules for public intervention minutes and local NPC verification. Other proposals still run as exercises. This is the first integration with confirmed attendance, impressions, public events, player checks and NPC careers. No new saved field, cost, command on the player's behalf or change to the character creation screen. The narrator can use a private cue. Only the owning engine may authorize actions, apply costs or advance the clock.
 
 ## Try the same scene three ways
 
@@ -40,7 +40,7 @@ The player adapter matches each successful check to positive XP for the same act
 | Three NPC intelligence projects | Independent sources | Question an uncertain report in the present scene |
 | Three distinct protection outcomes on three days in the exercise | Rear guard | Protect a partner at the cost of an easy retreat |
 
-A 20-minute repair under a deadline falls to 16 with Contingency planner. Field arbitrator qualifies for a further saving of one minute on the same original quote. The engine keeps the strongest single method and one eligible pair per unit, then caps the sum at 25 percent and rounds savings down. Preserve the owning system's protected minimum. A one-minute job stays one minute. No banked fractions or chained discounts. The same logic handles effort and materials in exercises. It never discounts unique items, credentials, cooldowns, currency, Force costs, XP or relationship consequences. Public responses still commit their original time.
+A 20-minute repair under a deadline falls to 16 with Contingency planner. Field arbitrator qualifies for a further saving of one minute on the same original quote. The engine keeps the strongest single method and one eligible pair per unit, then caps the sum at 25 percent and rounds savings down. Preserve the owning system's protected minimum. A one-minute job stays one minute. No banked fractions or chained discounts. The same logic handles effort and materials in exercises. It never discounts unique items, credentials, cooldowns, currency, Force costs, XP or relationship consequences. Use the offered public response time when committing in 1.20.3.
 
 ## Interface and migration
 

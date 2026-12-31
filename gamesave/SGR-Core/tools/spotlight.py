@@ -59,6 +59,10 @@ def notes(r,ids):
             previous=encounter.get('beforeEntry')
             if previous:
                 brief['impression']['newSinceMeeting']=belief['evidence']['learned']>previous['turn']
+        from pursuits import hook
+        lead=hook(r,who)
+        if lead and lead['status']=='met':
+            brief['reunionLead']=lead
         if goal:
             brief['longTermAim']=goal
         if text(role):
@@ -121,4 +125,8 @@ def focus(root,snap,args):
         output['nearby']=nearby[:2]
     if host:
         output['hostOnly']=notes(r,ids)
+        from pursuits import opportunities
+        windows=opportunities(r)
+        if windows:
+            output['hostOnly']['openings']=windows
     return output

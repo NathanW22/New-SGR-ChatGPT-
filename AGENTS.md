@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.20.3 · Local follow-up
+
+Follow [the current contract](docs/pursuits.md) before preparing a scene. Private openings are opportunities only. Confirm scene entry separately. Never infer travel, an attack, shared knowledge or dialogue. Public intervention minutes are now settled from the reviewed offer, including earned efficiencies. Never reduce them twice. Historical release notes below describe earlier behavior.
+
 ## 1.20.2 · 1.21 development
 
 Use [earned approaches](docs/traits.md) in private scene preparation. Only confirmed cast members can have a contextual earnedApproach cue. Traits do not identify a suspect or authorize movement. The player can inspect earned milestones without advancing time. No discounted settlement, stat edits or permanent new traits from lab drafts. Muse has [D-014](skills/traits-121.md).
