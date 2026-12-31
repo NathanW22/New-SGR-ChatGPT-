@@ -1059,6 +1059,291 @@ def force_abilities_errors(fixture):
                                f'{label} {key} coverage '
                                f'{counts.get(key, 0)} below {minimum}'))
     return errors
+
+# artifact.provenance.v1 (A-023): the Sith Artifacts sheet schema v2
+# full fill, Nathan approved 2026-12-30. 75 rows (E10/D14/C19/B16/
+# A9/S7) across 11 provenance types; the 5 sheet samples
+# ART-0001..0005 are extended in place with stable IDs and
+# provenance names. Corruption is provenance-based (A-007, accepted
+# for 1.18 review): every row carries origin_source, custody_chain
+# and maker_intent, and corruption_rule is a condition
+# (none | drift_if_<condition>), never a flat CRP stat; aff_CRP is
+# forbidden as a static tag. Sith provenance does not imply
+# corruption (43/75 rows are none, including sith ART-0011 and
+# ART-0043), and non-Sith provenance can carry conditional drift
+# (nightsister ichor, imperial, hutt, unknown). Custody class is
+# the Aegis Accord scale (Cresh/Besh/Aurek/Aurek-Sealed). No engine
+# verb reads artifacts yet; wiring is LENGTH (ChatGPT), this
+# fixture + the canonical sheet are the record.
+ARTIFACT_COUNT = 75
+ARTIFACT_ID_ORDER = (
+    'ART-0006', 'ART-0007', 'ART-0008', 'ART-0009', 'ART-0010', 'ART-0011',
+    'ART-0012', 'ART-0013', 'ART-0014', 'ART-0015', 'ART-0016', 'ART-0017',
+    'ART-0018', 'ART-0019', 'ART-0020', 'ART-0021', 'ART-0022', 'ART-0023',
+    'ART-0024', 'ART-0025', 'ART-0026', 'ART-0027', 'ART-0028', 'ART-0029',
+    'ART-0005', 'ART-0030', 'ART-0031', 'ART-0032', 'ART-0033', 'ART-0034',
+    'ART-0035', 'ART-0036', 'ART-0037', 'ART-0038', 'ART-0039', 'ART-0040',
+    'ART-0041', 'ART-0042', 'ART-0043', 'ART-0044', 'ART-0045', 'ART-0046',
+    'ART-0047', 'ART-0002', 'ART-0003', 'ART-0048', 'ART-0049', 'ART-0050',
+    'ART-0051', 'ART-0052', 'ART-0053', 'ART-0054', 'ART-0055', 'ART-0056',
+    'ART-0057', 'ART-0058', 'ART-0059', 'ART-0060', 'ART-0061', 'ART-0062',
+    'ART-0063', 'ART-0064', 'ART-0065', 'ART-0066', 'ART-0067', 'ART-0068',
+    'ART-0069', 'ART-0070', 'ART-0001', 'ART-0004', 'ART-0071', 'ART-0072',
+    'ART-0073', 'ART-0074', 'ART-0075',
+)
+ARTIFACT_TIER_COUNTS = {'E': 10, 'D': 14, 'C': 19, 'B': 16, 'A': 9, 'S': 7}
+ARTIFACT_PROVENANCE_MIN = {'sith': 15, 'jedi': 10, 'nightsister': 9,
+    'mandalorian': 8, 'hutt': 6, 'imperial': 6, 'rebel': 5, 'tusken': 4,
+    'independent': 4, 'republic': 4, 'unknown': 4}
+ARTIFACT_SAMPLES = {
+    'ART-0001': ('Heart of the Ilum Deep', 'S', 'jedi'),
+    'ART-0002': ('Mask of the Korriban Overseer', 'B', 'sith'),
+    'ART-0003': ('Ingot of the Broken Anvil Clan', 'B', 'mandalorian'),
+    'ART-0004': ('Holocron of the Ossus Archivist', 'S', 'jedi'),
+    'ART-0005': ("Cortosis Weave of the Bal'demnic Loom", 'C', 'independent'),
+}
+ARTIFACT_FIELDS = {
+    'id', 'name', 'tier', 'form', 'provenance_type', 'origin_source',
+    'custody_chain', 'maker_intent', 'corruption_rule', 'effect',
+    'drawback', 'attunement', 'learn_ref', 'counters', 'containment',
+    'custody_class', 'weight', 'tags', 'description'}
+ARTIFACT_INTENT = {'protect', 'teach', 'dominate', 'heal', 'remember',
+    'conceal', 'weaponize', 'bargain', 'endure', 'warn', 'bind'}
+ARTIFACT_ATTUNEMENT = {'touch', 'meditation', 'ichor_rite', 'trial',
+    'oath', 'study'}
+ARTIFACT_CONTAINMENT = {'open_carry', 'sealed_case',
+    'cortosis_lined_case', 'vault', 'kaelor_quiet_tier', 'ichor_ward',
+    'beskar_casket', 'archive_restricted'}
+ARTIFACT_CUSTODY_CLASS = {'-', 'Cresh', 'Besh', 'Aurek', 'Aurek-Sealed'}
+ARTIFACT_TOKEN_RE = r'[a-z][a-z0-9_]*'
+ARTIFACT_EFFECT_RE = (r'[a-z][a-z_]*'
+                      r'(?::(?:[a-z0-9][a-z0-9_+\-]*|FRC-\d{4}))*')
+ARTIFACT_CANON_RE = (
+    r'\b(magic|magick|vader|spell|wizard|sorcerer|aff_crp|crp|'
+    r'knights of the old republic|force unleashed|fallen order|'
+    r'battlefront|the old republic)\b')
+
+
+def artifact_provenance_errors(fixture):
+    """A-023 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'artifact.provenance'
+    errors = _fixture_envelope_errors(
+        fixture, 'artifact.provenance.v1',
+        'SGR_Sith_Artifacts sheet (schema v2, A-023; '
+        'Nathan approved 2026-12-30)', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != ARTIFACT_COUNT:
+        errors.append((name, 'rows',
+                       f'artifacts must hold {ARTIFACT_COUNT} rows, '
+                       f'got {len(rows)}'))
+    for i, row in enumerate(rows):
+        if (not isinstance(row, dict) or set(row) != ARTIFACT_FIELDS
+                or any(type(row[key]) is not str
+                       for key in ARTIFACT_FIELDS)):
+            return errors + [(name, str(i),
+                              'invalid artifact fields or types')]
+    ids = [row['id'] for row in rows]
+    if ids != list(ARTIFACT_ID_ORDER):
+        errors.append((name, 'order',
+                       'row IDs/order drifted from the pinned '
+                       'Tier-sorted (E->S) roster'))
+    id_set = set(ids)
+    seen_names, seen_effects = set(), set()
+    tier_counts, prov_counts = {}, {}
+    none_count = conditional_count = 0
+    sith_none = nonsith_conditional = 0
+    for row in rows:
+        row_id = row['id']
+        if not re.fullmatch(r'ART-\d{4}', row_id):
+            errors.append((name, row_id, 'id must be ART plus four digits'))
+        art_name = row['name']
+        if not art_name.strip():
+            errors.append((name, row_id, 'name must be nonempty'))
+        elif art_name in seen_names:
+            errors.append((name, row_id,
+                           f'duplicate artifact name {art_name!r}'))
+        seen_names.add(art_name)
+        if re.fullmatch(r'Sith \w+', art_name):
+            errors.append((name, row_id,
+                           'flat Sith <form> naming is forbidden; '
+                           'names carry owner, place or history'))
+        tier, prov = row['tier'], row['provenance_type']
+        if tier not in ARTIFACT_TIER_COUNTS:
+            errors.append((name, row_id, f'unknown tier {tier!r}'))
+        else:
+            tier_counts[tier] = tier_counts.get(tier, 0) + 1
+        if prov not in ARTIFACT_PROVENANCE_MIN:
+            errors.append((name, row_id,
+                           f'unknown provenance_type {prov!r}'))
+        else:
+            prov_counts[prov] = prov_counts.get(prov, 0) + 1
+        for field in ('form', 'origin_source'):
+            if not re.fullmatch(ARTIFACT_TOKEN_RE, row[field]):
+                errors.append((name, row_id,
+                               f'{field} must be a lowercase token'))
+        # Provenance completeness: source, custody and intent are
+        # required before any corruption effect can exist (A-007).
+        chain = row['custody_chain'].split('>')
+        if (len(chain) < 3 or len(chain) != len(set(chain))
+                or not all(re.fullmatch(ARTIFACT_TOKEN_RE, link)
+                           for link in chain)
+                or not chain[-1].startswith('current_')):
+            errors.append((name, row_id,
+                           'custody_chain must hold >=3 distinct '
+                           'holder tokens joined by >, ending '
+                           'current_*; a broken chain voids any '
+                           'corruption claim'))
+        if row['maker_intent'] not in ARTIFACT_INTENT:
+            errors.append((name, row_id,
+                           f"unknown maker_intent "
+                           f"{row['maker_intent']!r}"))
+        rule = row['corruption_rule']
+        tags = row['tags'].split('|')
+        tag_set = set(tags)
+        if rule == 'none':
+            none_count += 1
+            if prov == 'sith':
+                sith_none += 1
+            if {'drift_dark', 'drift_ichor'} & tag_set:
+                errors.append((name, row_id,
+                               'drift tag without a corruption '
+                               'condition is template corruption'))
+        elif re.fullmatch(r'drift_if_[a-z_]+', rule):
+            conditional_count += 1
+            if prov != 'sith':
+                nonsith_conditional += 1
+            drift_tag = ('drift_ichor' if prov == 'nightsister'
+                         else 'drift_dark')
+            if drift_tag not in tag_set or 'witnessed' not in tag_set:
+                errors.append((name, row_id,
+                               f'conditional drift carries '
+                               f'{drift_tag}|witnessed; drift fires '
+                               f'on the named condition, witnessed, '
+                               f'never as a template stat'))
+        else:
+            errors.append((name, row_id,
+                           f'corruption_rule {rule!r} must be none '
+                           f'or drift_if_<condition>; flat CRP '
+                           f'values are forbidden'))
+        if 'aff_CRP' in row['tags'] or 'crp' in tag_set:
+            errors.append((name, row_id,
+                           'aff_CRP/crp is forbidden as a static tag'))
+        effect = row['effect']
+        if not all(re.fullmatch(ARTIFACT_EFFECT_RE, tok)
+                   for tok in effect.split('|')):
+            errors.append((name, row_id,
+                           'effect must be pipe-separated engine '
+                           'tokens (verb:value, lowercase)'))
+        if effect in seen_effects:
+            errors.append((name, row_id,
+                           'duplicate effect; every artifact keeps '
+                           'a distinct mechanical identity'))
+        seen_effects.add(effect)
+        if row['drawback'] != '-' and not all(
+                re.fullmatch(ARTIFACT_TOKEN_RE, tok)
+                for tok in row['drawback'].split('|')):
+            errors.append((name, row_id,
+                           'drawback must be lowercase tokens or -'))
+        if row['attunement'] not in ARTIFACT_ATTUNEMENT:
+            errors.append((name, row_id,
+                           f"unknown attunement {row['attunement']!r}"))
+        for field in ('learn_ref', 'counters'):
+            ref = row[field]
+            if ref == '-':
+                continue
+            frc = re.fullmatch(r'FRC-(\d{4})', ref)
+            if frc:
+                if not 1 <= int(frc.group(1)) <= 95:
+                    errors.append((name, row_id,
+                                   f'{field} {ref!r} outside the '
+                                   f'FRC-0001..0095 roster'))
+            elif ref not in id_set:
+                errors.append((name, row_id,
+                               f'{field} {ref!r} does not resolve'))
+            if ref == row_id:
+                errors.append((name, row_id,
+                               f'{field} must not self-reference'))
+        if row['containment'] not in ARTIFACT_CONTAINMENT:
+            errors.append((name, row_id,
+                           f"unknown containment {row['containment']!r}"))
+        if row['custody_class'] not in ARTIFACT_CUSTODY_CLASS:
+            errors.append((name, row_id,
+                           f"unknown custody_class "
+                           f"{row['custody_class']!r}; Aegis Accord "
+                           f'scale is Cresh/Besh/Aurek/Aurek-Sealed'))
+        if row['weight'] not in ('Light', 'Medium', 'Heavy'):
+            errors.append((name, row_id,
+                           f"unknown weight {row['weight']!r}"))
+        if (not tags or len(tag_set) != len(tags) or not all(
+                re.fullmatch(ARTIFACT_TOKEN_RE, t) for t in tags)):
+            errors.append((name, row_id,
+                           'tags must be distinct lowercase pipe '
+                           'tokens'))
+        if not {'relic', prov, 'hand_placed'} <= tag_set:
+            errors.append((name, row_id,
+                           'tags must carry relic, the provenance '
+                           'type and hand_placed'))
+        if tier in ('A', 'S'):
+            if 'restricted_custody' not in tag_set:
+                errors.append((name, row_id,
+                               'A/S rows are restricted_custody'))
+            if row['custody_class'] == '-':
+                errors.append((name, row_id,
+                               'A/S rows carry an Aegis custody class'))
+            if row['containment'] == 'open_carry':
+                errors.append((name, row_id,
+                               'A/S rows are never open_carry'))
+        if tier == 'S' and 'loot_only' not in tag_set:
+            errors.append((name, row_id,
+                           'S rows are loot_only (named canon items '
+                           'exist once, loot only)'))
+        description = row['description']
+        if not 60 <= len(description) <= 320:
+            errors.append((name, row_id,
+                           'description must be 1-2 sentences of '
+                           'history (60-320 chars)'))
+        if '"' in description:
+            errors.append((name, row_id,
+                           'no quoted speech in descriptions'))
+        if re.search(ARTIFACT_CANON_RE,
+                     f"{art_name} {description} {row['tags']}", re.I):
+            errors.append((name, row_id,
+                           'canon lint: the Force, never magic; no '
+                           'Vader labels; no template CRP; no '
+                           'source titles in game data'))
+        sample = ARTIFACT_SAMPLES.get(row_id)
+        if sample and sample != (art_name, tier, prov):
+            errors.append((name, row_id,
+                           'extended sample row drifted from its pin'))
+    if tier_counts != ARTIFACT_TIER_COUNTS:
+        errors.append((name, 'tiers',
+                       f'tier counts {tier_counts} drifted from '
+                       f'{ARTIFACT_TIER_COUNTS}'))
+    for prov, minimum in ARTIFACT_PROVENANCE_MIN.items():
+        if prov_counts.get(prov, 0) < minimum:
+            errors.append((name, 'provenance',
+                           f'provenance {prov} coverage '
+                           f'{prov_counts.get(prov, 0)} below {minimum}'))
+    # The provenance rule made measurable: most relics do not
+    # corrupt, some Sith-made rows are benign, and conditional
+    # drift exists outside Sith provenance.
+    if none_count < 40 or conditional_count < 25:
+        errors.append((name, 'corruption',
+                       f'corruption split {none_count} none / '
+                       f'{conditional_count} conditional drifted; '
+                       f'benign majority is the provenance proof'))
+    if sith_none < 2:
+        errors.append((name, 'corruption',
+                       'at least 2 sith-provenance rows must stay '
+                       'none; Sith is not automatic corruption'))
+    if nonsith_conditional < 10:
+        errors.append((name, 'corruption',
+                       'at least 10 non-Sith rows must carry '
+                       'conditional drift; provenance, not faction'))
+    return errors
+
 def force_vocabulary_errors(fixture, shipped_counts):
     """A-008 checks; returns [(check, key, message)]. Pure: no I/O.
 
@@ -4611,6 +4896,19 @@ def check(root):
     else:
         for check_name, key, message in force_abilities_errors(
                 json.loads(force_src)):
+            rep.error(check_name, key, message)
+    # --- artifact provenance fixture (A-023) --------------------------
+    # test/fixtures/artifact_provenance.v1.json is the
+    # artifact.provenance.v1 roster (Sith Artifacts schema v2 full
+    # fill, Nathan approved 2026-12-30) ahead of any artifact verb
+    # (LENGTH wiring, A-023). Presence-aware: absent skips, present
+    # must validate clean.
+    artifact_src = _read(root, 'test/fixtures/artifact_provenance.v1.json')
+    if not artifact_src:
+        rep.skipped.append('artifact provenance fixture (absent)')
+    else:
+        for check_name, key, message in artifact_provenance_errors(
+                json.loads(artifact_src)):
             rep.error(check_name, key, message)
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor

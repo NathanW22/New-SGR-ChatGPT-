@@ -86,6 +86,15 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 - **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutation tests bite (omitted row, dangling counter, off-ladder cost, free-text effect, canon lint, stripped drift tags, sample rename); drift 0/0 (no closure source touched).
 - **Opened:** 2026-12-30 · 1.18.0 · **Updated:** 2026-12-30
 
+### A-023 · Wire artifacts: provenance schema v2 roster supplied (75)
+
+- **From → To:** Muse → ChatGPT · **Status:** open for wiring. Nathan approved the Sith Artifacts layout + full fill 2026-12-30; sheet live at 75 rows, fixture supplied, no engine verb reads artifacts yet.
+- **Strength rationale:** new verb/state axis = LENGTH; schema, roster, fixture, validator supplied as WIDTH so wiring is mechanical.
+- **Task:** provenance schema v2 (19 cols): origin_source + custody_chain (>=3 distinct holders, ends current_*) + maker_intent required before any corruption effect (A-007); corruption_rule is none | drift_if_<condition>, never flat CRP, aff_CRP forbidden. Roster 75 (E10/D14/C19/B16/A9/S7; sith 15, jedi 10, nightsister 9, mandalorian 8, hutt 6, imperial 6, rebel 5, tusken/independent/republic/unknown 4 each); 43 none / 32 conditional, incl. benign sith ART-0011/ART-0043 and 19 non-Sith conditional rows. Samples ART-0001..0005 extended in place with provenance names; flat Sith <form> naming validator-forbidden. Named canon S loot_only: ART-0071 Mask of Revan, ART-0072 Amulet of Marka Ragnos, ART-0073 Holocron of Darth Bane. Custody class on the Aegis Accord scale (Cresh 7/Besh 16/Aurek 16/Aurek-Sealed 6, 30 unclassed); Kaelor rows ART-0034/0040/0062. Wire: (1) acquisition/attunement verb; (2) engine evaluation of corruption conditions against witnessed choice, magnitude engine-side; (3) Accord custody checks on transfer of classed artifacts; (4) narrator artifact cards.
+- **Inputs / seams:** `test/fixtures/artifact_provenance.v1.json` (artifact.provenance.v1), validator `artifact_provenance_errors()` in `tools/cross_reference.py`, `docs/artifacts-provenance.md`, canonical sheet SGR_Sith_Artifacts schema v2 (+ Schema tab) with CSV re-exported.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutation tests bite (omitted row, flat CRP, aff_CRP tag, broken/repeated custody chain, stripped witnessed, drift tag on benign row, flat Sith naming, dangling learn_ref, sample rename, sith-automatic-corruption); drift 0/0 (no closure source touched).
+- **Opened:** 2026-12-30 · 1.19.0 · **Updated:** 2026-12-30
+
 ### A-001 · Wire folder context diet, policy consolidation, parser salvage
 - **From → To:** Muse → ChatGPT · **Status:** accepted
 - **Strength rationale:** engine wiring / parser seam (LENGTH)

@@ -63,6 +63,7 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 | Intel cases | `assets/intel_cases.json` | theme → case row, stage → officer | 21 cases / 8 officers |
 | Region lanes | `tools/regions.py` | lane → tool, goods, warning, resolution | 6 lanes × 3 goods |
 | Journey projects | `tools/journeys.py` | role keywords → project, title | 6 tracks |
+| Artifact roster (fixture) | `test/fixtures/artifact_provenance.v1.json` + SGR_Sith_Artifacts sheet | provenance rows | 75 |
 | Vocabulary + secrecy | `docs/vocabulary.md` | tier ladders, prefixes, location types, secrecy surfaces | 28 prefixes, 10 types |
 
 Counts are a snapshot at the stamp above, for orientation; the
