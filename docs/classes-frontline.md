@@ -1,4 +1,4 @@
-# Frontline class TLC · A-043
+# Frontline class TLC · A-044
 
 Nathan directive 2026-12-31: all classes get the bounty-hunter revamp
 TLC. This group: Berserker, Guardian, Fighter, Jedi Knight, Sith
@@ -15,8 +15,7 @@ final names and stable CLS IDs only, so it merges after #76 and the
 name fix in any order relative to sibling class groups; union rebase
 expected on assignments, fixtures README, cross_reference and tests
 (A-042 stealth/support class TLC, PR #78, is the sibling pattern).
-Dark Jedi (CLS-15, frontline group in the corrected table) was not in
-this group's assignment and still needs its TLC pass.
+Dark Jedi (CLS-15) is covered by the unique group (PR #80).
 
 ## Audit before
 

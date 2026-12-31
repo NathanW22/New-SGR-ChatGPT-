@@ -1646,7 +1646,7 @@ class TableManifestTests(unittest.TestCase):
 
 
 class ClassesFrontlineTests(unittest.TestCase):
-    """A-043: frontline class TLC + bounty gap-fill; mutations bite."""
+    """A-044: frontline class TLC + bounty gap-fill; mutations bite."""
 
     def _fixture(self):
         return json.loads((ROOT / 'test/fixtures/classes_frontline.v1.json')

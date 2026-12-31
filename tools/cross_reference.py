@@ -7735,7 +7735,7 @@ def check(root):
         except (ValueError, TypeError, AttributeError, KeyError) as exc:
             rep.error('table.manifest', 'shape', str(exc))
 
-    # --- frontline class TLC fixture (A-043) -------------------------
+    # --- frontline class TLC fixture (A-044) -------------------------
     # Presence-aware; class verb/rank wiring is ChatGPT LENGTH.
     front_src = _read(root, 'test/fixtures/classes_frontline.v1.json')
     if front_src:
@@ -10628,7 +10628,7 @@ def table_manifest_errors(fixture, existing_paths=None):
     return errors
 
 
-# --- frontline class TLC (A-043) --------------------------------------
+# --- frontline class TLC (A-044) --------------------------------------
 # classes.frontline.v1: Berserker/Guardian/Fighter/Jedi Knight/Sith
 # Warrior at bounty-hunter template depth plus Bounty Hunter gap-fill
 # against bounty.hunting.v1 (A-029). Final class names per Nathan
@@ -10674,7 +10674,7 @@ def _classes_frontline_prose_errors(check, node, errors):
 
 
 def classes_frontline_errors(fixture):
-    """A-043: frontline class TLC depth (classes.frontline.v1)."""
+    """A-044: frontline class TLC depth (classes.frontline.v1)."""
     errors = []
     check = 'classes.frontline'
     if not isinstance(fixture, dict) or \

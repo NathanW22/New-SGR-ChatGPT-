@@ -1,6 +1,6 @@
 {
   "schema": "classes.frontline.v1",
-  "source": "A-043 class TLC frontline group (Nathan directive 2026-12-31: all classes get bounty-hunter revamp TLC)",
+  "source": "A-044 class TLC frontline group (Nathan directive 2026-12-31: all classes get bounty-hunter revamp TLC)",
   "revision": "2026-12-31",
   "status": "provisional fixture; class verbs/rank progression wiring is ChatGPT LENGTH (docs/classes-frontline.md)",
   "depends_on": "A-039 creation defaults (PR #76) plus Nathan class-name correction: final names Berserker, Guardian, Fighter, Jedi Knight, Sith Warrior, Bounty Hunter; CLS IDs stable",
