@@ -83,8 +83,9 @@ silently. Rows are in owning-table shape so ChatGPT can lift them into
   place is their seed loc, never routed publicly.
 - **#33 Doc fossils** — `docs/next-milestone.md` replaced with a pointer
   to ROADMAP.md (was the pre-1.5 "playable opening" plan).
-  `docs/dispatch.md` "28 named roster" flagged, not edited: roster is
-  196, but the timeline-lab subset size needs ChatGPT confirmation.
+  `docs/dispatch.md` "28 named roster" flagged, not edited: the roster
+  now reads 211, matching the seed; the timeline-lab subset size
+  still needs ChatGPT confirmation.
 - **#34 Examples pack** — 8 minimal valid examples (social observe/
   promise, disposition event, mission/warrant/debt/condition records,
   reason-op buy), shape-checked by the validator.

@@ -8,6 +8,12 @@
 
 Run the Python and Flutter suites and verify the [source catalog](SKILLS.md) when changing the tables. Preserve existing Gate inventory and depleted items during updates. A registry entry never grants an item to the player.
 
+## Pool reachability and named tiers (2026-12-30 audit)
+
+Every unnamed registry item must appear in at least one loot pool. CLO-6033 Echani Duelist Silks (B, rare) was the one exception: it is the only duel-effect accessory, and no pool role admitted duel accessories, so it was unreachable. The compiler's Elite role now admits duel-effect accessories alongside Blade/Vibro weapons (Guardian stays Force/blade); regeneration added exactly four entries — Echani Duelist Silks in the B/A/S/EX Elite pools (weights 30/15/6/6) — for 1,230 pool entries, with the registry byte-identical and the pinned sheet input untouched. No sheet sync is needed for this fix; it is a compiler eligibility rule, not a sheet value. The validator (`tools/cross_reference.py`) now fails on any unnamed item in no pool without a reviewed `POOL_EXCLUSION_REVIEW` record (empty today), and on stale exclusion records.
+
+Registry `named` means the sheet row carries the `legendary` tag; Nathan's S-rank rule applies to named canon-owner items. Of 57 named rows, 52 are S and 5 are A legendary generics with no canon owner (WPN-2041 Amphistaff, ARM-5065 Droideka Shield Generator (Salvaged), ARM-5024/ARM-5014 Mandalorian beskar plate/helmet, CLO-6034 Naboo Royal Gown); they stay A (bonus 12 with the named bump, under named-canon S at 15) and hand-placed. The 11 unnamed S rows are all rare heavy/sniper military weapon models with no owner, pooled as endgame generics. All 16 are recorded per item in the validator's `NAMED_TIER_REVIEW`; a new named row below S, a new unnamed S row, or a stale record (renamed/re-tiered/re-tagged item) fails validation until reviewed or fixed in the sheets. If Nathan or ChatGPT instead want any of the five A legendary generics re-tiered to S or pooled, that is a sheet edit first (Tier/Tags on the rows above), then a new pinned input revision and regeneration — do not edit the registry or pools directly.
+
 ## Regenerate
 
 ```sh

@@ -68,6 +68,32 @@ class GearImportTests(unittest.TestCase):
             for key in row:
                 self.assertNotRegex(key, r'(?i)crp|corrupt|label')
 
+    def test_every_unnamed_item_is_pooled(self):
+        # CLO-6033 Echani Duelist Silks (the only duel-effect
+        # accessory) matched no pool role and was unreachable; the
+        # Elite role now admits duel accessories. Guard the whole
+        # class, not just that row: no unnamed generic may be
+        # orphaned by a role/band rule again.
+        registry = json.loads(
+            (ROOT / 'assets/gear_registry.json').read_text(
+                encoding='utf-8'))['gear']
+        pools = json.loads(
+            (ROOT / 'assets/gate_loot_pools.json').read_text(
+                encoding='utf-8'))['pools']
+        pooled = {entry['name'] for by_role in pools.values()
+                  for entries in by_role.values() for entry in entries}
+        self.assertEqual(
+            sorted(name for name, row in registry.items()
+                   if not row['named'] and name not in pooled), [])
+        self.assertEqual(
+            sorted(rank for rank, by_role in pools.items()
+                   if any(e['name'] == 'Echani Duelist Silks'
+                          for e in by_role['Elite'])),
+            ['A', 'B', 'EX', 'S'])
+        self.assertEqual(
+            sorted(name for name in pooled if registry[name]['named']),
+            [])
+
     def test_registry_provenance_and_dropped_duplicates(self):
         registry = json.loads(
             (ROOT / 'assets/gear_registry.json').read_text(

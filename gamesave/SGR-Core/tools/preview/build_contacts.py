@@ -15,7 +15,7 @@ swap(key, "if(!locks.faction&&eligible.some(k=>!extraFactions[k])){for(let j=eli
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)/'bridge.js'
     subprocess.run(['dart','compile','js','-O2','--no-source-maps',str(p/'web_contacts.dart'),'-o',str(path)],check=True)
-    swap('<script>const rows=',"""<!-- SGR 1.16.1 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
+    swap('<script>const rows=',"""<!-- SGR 1.17.0 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
 <script>"""+(p/'npc-web.js').read_text()+"\n"+path.read_text().replace('</script','<\\/script')+"\n</script><script>const rows=")
 swap("field('advanced','name','Name');","field('locks','knownContacts','Known contacts',null,'number');fields.knownContacts.min=0;fields.knownContacts.max=80;fields.knownContacts.placeholder='Automatic by age';field('advanced','name','Name');")
 swap("['age','CRP'].includes(k)","['age','CRP','knownContacts'].includes(k)")

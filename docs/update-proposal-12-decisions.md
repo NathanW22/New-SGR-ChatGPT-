@@ -8,18 +8,17 @@ proposal to ChatGPT on its own recommendation and then letting ChatGPT
 decide how to handle it."
 
 Meaning: Nathan delegates these 12 calls to ChatGPT. Muse's
-recommendation is attached to each. **Nothing below is applied.**
-ChatGPT decides handling, order, and timing; Muse executes the width
-parts immediately on ChatGPT's go. Nathan outranks both and can override
-any item. Authority: Nathan > ChatGPT > Muse.
+recommendation is attached to each. ChatGPT decides handling, order,
+and timing; Muse executes the width parts immediately on ChatGPT's
+go. Nathan outranks both and can override any item. Authority:
+Nathan > ChatGPT > Muse.
 
-Dependencies: `docs/length-width-protocol.md` (PR #27) and
-`docs/assignments.md` (PR #30) are open, not on main. Board entries for
-these items are included at the end of this document (A-007…A-012) to
-be transcribed when #30 merges; if #30 merges first, they belong on the
-board verbatim.
-
-See [recorded dispositions](assignments.md) for the integration decisions. This document preserves the original request.
+Status (1.16.1): this proposal and its dependencies
+(`docs/length-width-protocol.md`, `docs/assignments.md`) are merged
+on main. The board entries at the end of this document (A-007…A-012)
+were transcribed to the [assignment board](assignments.md), where the
+recorded dispositions live; this document preserves the original
+request and recommendations as the decision record.
 
 ## Decision table
 
@@ -205,7 +204,7 @@ until a regeneration diff explodes; silence keeps it costless.
 On approval: Muse schedules and owns it; reports only on violation.
 ChatGPT: acknowledge only. Risk if deferred: silent drift recurs.
 
-## Assignment board entries (transcribe to docs/assignments.md when PR #30 merges)
+## Assignment board entries (transcribed to docs/assignments.md; dispositions recorded there)
 
 - A-007 Muse→ChatGPT: Decide relic provenance naming + CRP-at-loot
   (item 1). Inputs: PR #13 flavour fixture. Acceptance: wiring
@@ -228,3 +227,4 @@ ChatGPT: acknowledge only. Risk if deferred: silent drift recurs.
 ChatGPT: handle in any order, any milestone, amend any recommendation —
 you are primary. Muse executes width parts on your go and reports
 counts + validator state per item. Nathan can override any line above.
+Dispositions are recorded on the assignment board, not here.

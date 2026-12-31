@@ -98,6 +98,9 @@ String flightLines(Map r) {
   return [
     ship['name'],
     "Hull ${ship['hull']}% · Fuel ${ship['fuel']}/${ship['capacity']} · Drive ${ship['drive']}",
+    for (final part in ['drive', 'tank', 'plating', 'shields'])
+      if ((ship['upgrades'][part] ?? 0) > 0)
+        "Upgrade · $part +${ship['upgrades'][part]}",
     if (ship['incident'] != null)
       "${ship['incident']} en route to ${ship['destination']}"
     else

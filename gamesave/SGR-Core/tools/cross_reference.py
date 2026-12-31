@@ -16,7 +16,8 @@ focus, capabilities, consequences, casebook, world sim,
 decision), crate-theme resolution, vocabulary/secrecy agreement,
 the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
-salvage corpus, unified policy), and the engine input fixtures. It
+salvage corpus, unified policy), the engine input fixtures, and the
+portrait observation fixture (D-007 synthetic 5x4 matrix). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -102,6 +103,80 @@ SPECIES_REVIEW = {
     'Various': ('group', 'Group entry, not one body or species.'),
 }
 
+# Reviewed gear tier/pool records (2026-12-30, Move 5 audit).
+# Registry `named` means the sheet row carries the `legendary` tag; it
+# does not by itself prove a canon owner. Nathan's rule is narrower:
+# a named canon-owner item is always S rank and hand-placed loot only.
+# The 57 named rows split 52 S (canon-owner hilts/robes/gear) + 5 A.
+# Each A row below was reviewed against its name/lore/description and
+# has no canon owner: it is a legendary generic (species weapon,
+# salvaged droid part, faction beskar, royal regalia), so A tier with
+# the +3 named bump (bonus 12, one step under named-canon S at 15) is
+# legitimate and no sheet tier change is made. Any future named row
+# below S must either be re-tiered S in the sheets or gain a record
+# here with the no-canon-owner reasoning; an unrecorded one fails.
+# Symmetrically, unnamed S rows are endgame generics only when
+# reviewed: the 11 below are all rare heavy/sniper military weapons
+# with no owner in name or lore. A new unnamed S row fails until it
+# is reviewed here (or, if it is canon-owner gear, given the
+# `legendary` tag in the sheets so it becomes named S hand-placed).
+# Records are keyed by stable sheet ID and carry the registry name:
+# a renamed, re-tiered, re-tagged or deleted item makes its record
+# stale and fails, so the set cannot fossilize.
+# value: (registry name, classification, reason)
+NAMED_TIER_REVIEW = {
+    'WPN-2041': ('Amphistaff', 'legendary-generic',
+                 'Yuuzhan Vong species weapon type, no individual '
+                 'owner in name or lore; A legendary hand-placed.'),
+    'ARM-5065': ('Droideka Shield Generator (Salvaged)',
+                 'legendary-generic',
+                 'Salvaged destroyer-droid part, generic by '
+                 'construction; no canon owner.'),
+    'ARM-5024': ('Mandalorian Chest Plate (Beskar)',
+                 'legendary-generic',
+                 'Faction beskar plate with no named wearer; not a '
+                 'canon character\'s armor as sheeted.'),
+    'ARM-5014': ('Mandalorian Helmet (Beskar)', 'legendary-generic',
+                 'Faction beskar helmet with no named wearer; not a '
+                 'canon character\'s helmet as sheeted.'),
+    'CLO-6034': ('Naboo Royal Gown', 'legendary-generic',
+                 'Theed royal regalia as a class of garment; no '
+                 'named queen/owner in name or lore.'),
+    'WPN-3082': ('Baragwin Assault Gun', 'unnamed-s-rare',
+                 'Old Republic era heavy weapon class, no owner.'),
+    'WPN-3060': ('DC-15x Sniper Rifle', 'unnamed-s-rare',
+                 'Clone sniper rifle model, issued gear, no owner.'),
+    'WPN-3086': ('FWMB-10 Megablaster', 'unnamed-s-rare',
+                 'Merr-Sonn repeater model, issued gear, no owner.'),
+    'WPN-3075': ('HH-15 Projectile Launcher', 'unnamed-s-rare',
+                 'Merr-Sonn launcher model, issued gear, no owner.'),
+    'WPN-3088': ('Heavy Repeating Blaster', 'unnamed-s-rare',
+                 'Emplaced squad repeater; description says generic.'),
+    'WPN-3096': ('Long-Range Sniper Rifle', 'unnamed-s-rare',
+                 'Agent long-rifle class, no named marksman.'),
+    'WPN-3089': ('Mandalorian Heavy Repeater', 'unnamed-s-rare',
+                 'Neo-Crusader support weapon class, no owner.'),
+    'WPN-3072': ('NT-242 Long-Range Rifle', 'unnamed-s-rare',
+                 'Rebel marksman rifle model, issued gear, no owner.'),
+    'WPN-3076': ('PLX-1 Portable Missile Launcher', 'unnamed-s-rare',
+                 'Plex launcher model, issued gear, no owner.'),
+    'WPN-3071': ('Valken-38x Sniper Rifle', 'unnamed-s-rare',
+                 'Imperial sniper rifle model, issued gear, no owner.'),
+    'WPN-3085': ('Z-6 Rotary Blaster Cannon', 'unnamed-s-rare',
+                 'Clone rotary cannon model, issued gear, no owner.'),
+}
+NAMED_TIER_CLASSES = {'legendary-generic', 'unnamed-s-rare'}
+
+# Reviewed pool exclusions: unnamed registry items deliberately in no
+# loot pool. Empty today -- after the duel-accessory Elite role fix
+# (tools/gear_import.py) every unnamed item is pooled, and CLO-6033
+# Echani Duelist Silks, previously the only unreachable generic, is
+# in the B/A/S/EX Elite pools. An unnamed item that drops out of
+# every pool fails unless recorded here with a reason; a record for
+# an item that is pooled, named, renamed or deleted is stale.
+# value: (registry name, reason)
+POOL_EXCLUSION_REVIEW = {}
+
 TIERS = {'E', 'D', 'C', 'B', 'A', 'S'}
 RARITIES = {'common', 'uncommon', 'rare', 'legendary'}
 GRADES = {'Worn', 'Serviceable', 'Reinforced', 'Precision', 'Masterwork',
@@ -186,10 +261,11 @@ SECRECY_SURFACES = [
 # main version they were last reviewed against. A count without a
 # stamp is a fossil waiting to happen (see docs/vocabulary.md).
 DOC_STAMP_RE = (r'Stamp: last reviewed against main '
-                r'\d+\.\d+\.\d+\+\d+ \([0-9a-f]{7,40}\), '
+                r'(\d+\.\d+\.\d+\+\d+) \([0-9a-f]{7,40}\), '
                 r'\d{4}-\d{2}-\d{2}')
-STAMPED_DOCS = ['docs/data-authoring.md', 'docs/vocabulary.md',
-                'test/fixtures/README.md']
+STAMPED_DOCS = ['docs/data-authoring.md', 'docs/error-messages.md',
+                'docs/narrator-contract.md', 'docs/parity-matrix.md',
+                'docs/vocabulary.md', 'test/fixtures/README.md']
 
 
 class Report:
@@ -256,6 +332,278 @@ def _catalog_classes(catalog_src):
         if cm:
             classes[m.group(1)] = re.findall(r'"([^"]+)"', cm.group(1))
     return classes
+
+
+# --- D-006 / D-008 pre-fill fixtures (docs/width-targets.md) -------------
+# career.exercises.v1 pins the alternate exercise per aim by approved ID:
+# preparation, constrained rehearsal, verification, in that order. The
+# live PATHS/GENERAL sequences in tools/ambitions.py stay the default
+# until ChatGPT wires versioned selection with a legacy default.
+CAREER_EXISTING_PATHS = {
+    'Build a business': ('Cost a pilot order', 'Estimate break-even volume',
+                         'Draft a supplier fallback'),
+    'Master a discipline': ('Isolate a weak technique',
+                            'Repeat it under time pressure',
+                            'Run a blind proficiency test'),
+    'Protect family': ('Map evacuation routes', 'Run a blackout drill',
+                       'Rehearse a failed rendezvous'),
+    'Discover lost knowledge': ('Index practice fragments',
+                                'Compare contradictory copies',
+                                'Build a translation key'),
+    'Earn recognition': ('Rehearse a demonstration', 'Prepare a portfolio',
+                         'Practice answering objections'),
+    'Pay off a debt': ('Review expenses', 'Draft an installment budget',
+                       'Test a reduced-income plan'),
+    'Find a missing friend': ('Rehearse a trace on invented records',
+                              'Test a false lead',
+                              'Practice a discreet inquiry'),
+    'Secure a home': ('Compare sample leases', 'Model a deposit plan',
+                      'Check a mock housing contract'),
+    'Explore distant worlds': ('Chart a simulated jump',
+                               'Model a fuel shortage',
+                               'Plot an emergency return'),
+    'Mentor a successor': ('Draft an introductory lesson',
+                           'Design a supervised drill',
+                           'Prepare a final assessment'),
+    'Expose corruption': ('Audit a practice ledger',
+                          'Test a false allegation',
+                          'Rehearse witness protection'),
+    'Retire peacefully': ('Review recurring costs',
+                          'Price a reduced workload',
+                          'Design a handover checklist'),
+}
+CAREER_GENERAL = ('Practice a core technique', 'Identify a recurring error',
+                  'Retest under pressure')
+CAREER_INCOME = {'Build a business', 'Pay off a debt', 'Secure a home',
+                 'Retire peacefully'}
+CAREER_APPROVED = {
+    'EX001': ('Build a business', ('Sketch a sample offer', 'Rehearse a supply delay', 'Audit a mock invoice')),
+    'EX002': ('Master a discipline', ('Record a baseline attempt', 'Practice with a handicap', 'Compare a timed retest')),
+    'EX003': ('Protect family', ('List essential contacts', 'Drill a silent departure', 'Verify contact check-ins')),
+    'EX004': ('Discover lost knowledge', ('Sort sample excerpts', 'Reconcile variant spellings', 'Test the key on a passage')),
+    'EX005': ('Earn recognition', ('Outline a sample talk', 'Present to a mock panel', 'Review recorded feedback')),
+    'EX006': ('Pay off a debt', ('Catalogue sample obligations', 'Simulate a missed payment', 'Verify a revised schedule')),
+    'EX007': ('Find a missing friend', ('Build a mock timeline', 'Follow a decoy trail', 'Check an inquiry script')),
+    'EX008': ('Secure a home', ('List housing requirements', 'Inspect a sample dwelling', 'Verify sample occupancy terms')),
+    'EX009': ('Explore distant worlds', ('Prepare a sample manifest', 'Navigate a simulated detour', 'Verify return contingencies')),
+    'EX010': ('Mentor a successor', ('Assess sample starting skills', 'Coach a timed exercise', 'Review a learner self-assessment')),
+    'EX011': ('Expose corruption', ('Map sample approval chains', 'Trace a planted discrepancy', 'Verify a redacted summary')),
+    'EX012': ('Retire peacefully', ('Inventory sample commitments', 'Trial a lighter schedule', 'Verify a succession note')),
+}
+# transfer.parity.v1 pins one synthetic round trip per view x direction.
+# Owners: tools/campaign_handoff.py + lib/core/campaign_folder.dart;
+# ChatGPT owns the transfer adapters. No new runtime verbs.
+TRANSFER_PRESERVE = 'clock|resources|actors|knowledge|choices|ui'
+TRANSFER_VIEWS = ('Intel', 'Galaxy', 'Missions', 'Ship', 'History')
+TRANSFER_DIRECTIONS = ('portable-to-linked', 'linked-to-portable')
+TRANSFER_SCENARIOS = ('resume', 'interrupted', 'retry')
+TRANSFER_APPROVED = {
+    'TP001': ('Intel', 'portable-to-linked', 'resume'),
+    'TP002': ('Galaxy', 'portable-to-linked', 'interrupted'),
+    'TP003': ('Missions', 'portable-to-linked', 'retry'),
+    'TP004': ('Ship', 'portable-to-linked', 'resume'),
+    'TP005': ('History', 'portable-to-linked', 'interrupted'),
+    'TP006': ('Intel', 'linked-to-portable', 'retry'),
+    'TP007': ('Galaxy', 'linked-to-portable', 'resume'),
+    'TP008': ('Missions', 'linked-to-portable', 'interrupted'),
+    'TP009': ('Ship', 'linked-to-portable', 'retry'),
+    'TP010': ('History', 'linked-to-portable', 'resume'),
+}
+
+
+def _fixture_envelope_errors(fixture, schema, source, check_name):
+    errors = []
+    if not isinstance(fixture, dict):
+        return [(check_name, 'fixture', 'fixture must be a JSON object')]
+    if fixture.get('schema') != schema:
+        errors.append((check_name, 'schema',
+                       f"schema must be {schema!r}, got "
+                       f"{fixture.get('schema')!r}"))
+    if fixture.get('source') != source:
+        errors.append((check_name, 'source',
+                       f"source must be {source!r}, got "
+                       f"{fixture.get('source')!r}"))
+    revision = fixture.get('revision')
+    if not (isinstance(revision, str)
+            and re.fullmatch(r'[0-9a-f]{40}', revision)):
+        errors.append((check_name, 'revision',
+                       'revision must be the 40-hex source commit'))
+    if not isinstance(fixture.get('rows'), list):
+        errors.append((check_name, 'rows', 'rows must be a list'))
+    return errors
+
+
+def career_exercise_errors(fixture, paths, general, income):
+    """D-006 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'career.exercises'
+    errors = _fixture_envelope_errors(
+        fixture, 'career.exercises.v1', 'tools/ambitions.py', name)
+    # Existing sequences are preserved verbatim until selection is wired.
+    if paths != CAREER_EXISTING_PATHS:
+        errors.append((name, 'PATHS',
+                       'live PATHS drifted from the preserved 12x3 '
+                       'sequences; alternates never rewrite the default'))
+    if tuple(general or ()) != CAREER_GENERAL:
+        errors.append((name, 'GENERAL',
+                       'GENERAL fallback drifted from its preserved steps'))
+    if set(income or ()) != CAREER_INCOME:
+        errors.append((name, 'INCOME', 'INCOME aim set drifted'))
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 12:
+        errors.append((name, 'rows',
+                       f'career exercises must hold 12 rows, got {len(rows)}'))
+    existing = {step.strip().lower()
+                for seq in CAREER_EXISTING_PATHS.values() for step in seq}
+    existing |= {step.strip().lower() for step in CAREER_GENERAL}
+    seen_ids, seen_aims, seen_steps = set(), set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'career row must be an object'))
+            continue
+        row_id, aim = row.get('id'), row.get('aim')
+        steps, tags = row.get('steps'), row.get('tags')
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'EX\d{3}', row_id)) or row_id == 'EX000':
+            errors.append((name, str(row_id),
+                           'id must be EX plus three digits, never the '
+                           'EX000 example'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id), 'duplicate exercise id'))
+        seen_ids.add(row_id)
+        if aim not in CAREER_EXISTING_PATHS:
+            errors.append((name, str(row_id),
+                           f'unknown aim {aim!r}; aims are the exact '
+                           f'PATHS strings'))
+        if aim in seen_aims:
+            errors.append((name, str(row_id), f'duplicate aim {aim!r}'))
+        seen_aims.add(aim)
+        if tags != 'practice|alternate':
+            errors.append((name, str(row_id),
+                           "tags must be the literal 'practice|alternate'"))
+        if not (isinstance(steps, list) and len(steps) == 3
+                and all(isinstance(s, str) and s.strip() for s in steps)):
+            errors.append((name, str(row_id),
+                           'steps must be three distinct ordered strings'))
+            continue
+        if len({s.strip().lower() for s in steps}) != 3:
+            errors.append((name, str(row_id), 'steps must be distinct'))
+        # Phase order is pinned by approved ID: preparation, constrained
+        # rehearsal, verification. A reordered stage fails here.
+        if CAREER_APPROVED.get(row_id) != (aim, tuple(steps)):
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(aim or preparation/rehearsal/verification '
+                           'order)'))
+        for step in steps:
+            key = step.strip().lower()
+            if key in existing:
+                errors.append((name, str(row_id),
+                               f'step {step!r} repeats an existing or '
+                               f'fallback step'))
+            if key in seen_steps:
+                errors.append((name, str(row_id),
+                               f'step {step!r} repeats within the '
+                               f'alternate set'))
+            seen_steps.add(key)
+            if re.search(r'\b(xp|rank|credits?)\b', key):
+                errors.append((name, str(row_id),
+                               f'step {step!r} grants XP, rank or money; '
+                               f'exercises are practice only'))
+    for aim in sorted(set(CAREER_EXISTING_PATHS) - seen_aims):
+        errors.append((name, aim, f'omitted aim {aim!r}: 12 aims x 3 '
+                                  f'alternate steps required'))
+    for row_id in sorted(set(CAREER_APPROVED) - seen_ids):
+        errors.append((name, row_id, f'omitted approved exercise {row_id}'))
+    return errors
+
+
+def transfer_parity_errors(fixture):
+    """D-008 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'transfer.parity'
+    errors = _fixture_envelope_errors(
+        fixture, 'transfer.parity.v1', 'tools/campaign_handoff.py', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 10:
+        errors.append((name, 'rows',
+                       f'transfer parity must hold 10 rows, got {len(rows)}'))
+    seen_ids, seen_combos, seen_markers = set(), set(), set()
+    scenarios = {direction: set() for direction in TRANSFER_DIRECTIONS}
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'transfer row must be an object'))
+            continue
+        row_id = row.get('id')
+        view, direction = row.get('view'), row.get('direction')
+        scenario = row.get('scenario')
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'TP\d{3}', row_id)):
+            errors.append((name, str(row_id),
+                           'id must be TP plus three digits'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id), 'duplicate transfer id'))
+        seen_ids.add(row_id)
+        if view not in TRANSFER_VIEWS:
+            errors.append((name, str(row_id),
+                           f'unknown view {view!r}; views are '
+                           f'{list(TRANSFER_VIEWS)}'))
+        if direction not in TRANSFER_DIRECTIONS:
+            errors.append((name, str(row_id),
+                           f'unknown direction {direction!r}'))
+        if scenario not in TRANSFER_SCENARIOS:
+            errors.append((name, str(row_id),
+                           f'unknown scenario {scenario!r}'))
+        combo = (view, direction)
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate combination {view} x {direction}'))
+        seen_combos.add(combo)
+        if direction in scenarios and scenario in TRANSFER_SCENARIOS:
+            scenarios[direction].add(scenario)
+        if TRANSFER_APPROVED.get(row_id) != (view, direction, scenario):
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(view/direction/scenario)'))
+        if row.get('preserve') != TRANSFER_PRESERVE:
+            errors.append((name, str(row_id),
+                           f'preserve must be exactly '
+                           f'{TRANSFER_PRESERVE!r} in that order'))
+        forbidden = row.get('forbidden')
+        if not (isinstance(forbidden, list) and forbidden
+                and all(isinstance(m, str)
+                        and re.fullmatch(r'[A-Z][A-Z0-9_]+', m)
+                        for m in forbidden)):
+            errors.append((name, str(row_id),
+                           'forbidden must be a nonempty list of private '
+                           'marker strings'))
+        else:
+            if len(set(forbidden)) != len(forbidden):
+                errors.append((name, str(row_id),
+                               'forbidden markers must be distinct'))
+            for marker in forbidden:
+                if marker in seen_markers:
+                    errors.append((name, str(row_id),
+                                   f'forbidden marker {marker} repeats '
+                                   f'across rows'))
+                seen_markers.add(marker)
+    expected = {(v, d) for v in TRANSFER_VIEWS
+                for d in TRANSFER_DIRECTIONS}
+    for view, direction in sorted(expected - seen_combos):
+        errors.append((name, f'{view}|{direction}',
+                       f'missing combination {view} x {direction}'))
+    for direction in TRANSFER_DIRECTIONS:
+        missing = set(TRANSFER_SCENARIOS) - scenarios[direction]
+        if missing:
+            errors.append((name, direction,
+                           f'scenario coverage for {direction} misses '
+                           f'{sorted(missing)}; resume, interrupted and '
+                           f'retry each appear at least once per direction'))
+    for row_id in sorted(set(TRANSFER_APPROVED) - seen_ids):
+        errors.append((name, row_id, f'omitted approved transfer {row_id}'))
+    return errors
 
 
 def check(root):
@@ -545,6 +893,7 @@ def check(root):
             rep.error('pools.duplicate_key', key,
                       f'duplicate JSON key {key!r} in gate_loot_pools.json')
         pools = pool_doc.get('pools', {})
+        pooled_names = set()
         pool_meta = pool_doc.get('meta', {})
         ranks = pool_meta.get('ranks', [])
         roles = pool_meta.get('roles', [])
@@ -570,6 +919,7 @@ def check(root):
                                   f'{pname} appears twice in pool '
                                   f'{rank}/{role}')
                     seen_pool.add(pname)
+                    pooled_names.add(pname)
                     weight = entry.get('weight')
                     if not isinstance(weight, int) or weight <= 0:
                         rep.error('pools.weight', f'{rank}/{role}',
@@ -590,6 +940,82 @@ def check(root):
                         rep.error('pools.tier_band', f'{rank}/{role}',
                                   f"{pname} tier {item.get('tier')} "
                                   f'outside {rank} band {bands[rank]}')
+        # Reachability + named-tier review (see NAMED_TIER_REVIEW /
+        # POOL_EXCLUSION_REVIEW above). Named items are hand-placed
+        # and already barred from pools; every unnamed item must be
+        # reachable in at least one pool or carry a reviewed
+        # exclusion, so a role/band rule change cannot silently
+        # orphan a generic again (CLO-6033 was the one case).
+        by_id = {row.get('id'): (name, row)
+                 for name, row in registry.items()}
+        for name, row in sorted(registry.items()):
+            iid = row.get('id')
+            record = NAMED_TIER_REVIEW.get(iid)
+            if row.get('named') and row.get('tier') != 'S':
+                if not record or record[1] != 'legendary-generic':
+                    rep.error(
+                        'registry.named_tier', iid,
+                        f'named item {name} ({iid}) is tier '
+                        f"{row.get('tier')}, not S: named canon-owner "
+                        f'gear is always S rank; re-tier in the sheets '
+                        f'or record a reviewed legendary-generic '
+                        f'(no canon owner) in NAMED_TIER_REVIEW')
+            if not row.get('named') and row.get('tier') == 'S':
+                if not record or record[1] != 'unnamed-s-rare':
+                    rep.error(
+                        'registry.unnamed_s', iid,
+                        f'unnamed S item {name} ({iid}) has no '
+                        f'reviewed unnamed-s-rare record in '
+                        f'NAMED_TIER_REVIEW; review it as an endgame '
+                        f'generic or, if canon-owner gear, tag it '
+                        f'legendary in the sheets')
+            if not row.get('named') and name not in pooled_names:
+                exclusion = POOL_EXCLUSION_REVIEW.get(iid)
+                if not exclusion or exclusion[0] != name:
+                    rep.error(
+                        'pools.unreachable', iid,
+                        f'unnamed item {name} ({iid}, tier '
+                        f"{row.get('tier')}) is in no loot pool and "
+                        f'has no POOL_EXCLUSION_REVIEW record; fix '
+                        f'the pool eligibility rule or record a '
+                        f'reviewed exclusion')
+        for iid, (rname, cls, reason) in sorted(
+                NAMED_TIER_REVIEW.items()):
+            if cls not in NAMED_TIER_CLASSES or not reason.strip():
+                rep.error('registry.named_tier_review', iid,
+                          f'NAMED_TIER_REVIEW {iid} classification '
+                          f'{cls!r} unknown or reason empty')
+                continue
+            found = by_id.get(iid)
+            if found is None or found[0] != rname:
+                rep.error('registry.named_tier_review', iid,
+                          f'NAMED_TIER_REVIEW record {iid} {rname!r} '
+                          f'is stale: no such registry item')
+                continue
+            row = found[1]
+            live = ('legendary-generic'
+                    if row.get('named') and row.get('tier') != 'S'
+                    else 'unnamed-s-rare'
+                    if not row.get('named') and row.get('tier') == 'S'
+                    and row.get('rarity') == 'rare'
+                    else None)
+            if live != cls:
+                rep.error('registry.named_tier_review', iid,
+                          f'NAMED_TIER_REVIEW record {iid} {rname} '
+                          f'class {cls!r} is stale: item is now '
+                          f"named={row.get('named')} tier "
+                          f"{row.get('tier')} rarity "
+                          f"{row.get('rarity')}")
+        for iid, (rname, reason) in sorted(
+                POOL_EXCLUSION_REVIEW.items()):
+            found = by_id.get(iid)
+            if (found is None or found[0] != rname
+                    or found[1].get('named') or rname in pooled_names
+                    or not reason.strip()):
+                rep.error('pools.exclusion_review', iid,
+                          f'POOL_EXCLUSION_REVIEW record {iid} '
+                          f'{rname!r} is stale: item is missing, '
+                          f'renamed, named, pooled, or reasonless')
 
     # --- generic STOCK ----------------------------------------------------
     factions_src = _read(root, 'tools/factions.py')
@@ -3322,14 +3748,28 @@ def check(root):
                       'shipped fixture journeys snapshot drifted '
                       'from tools/journeys.py')
 
-    # Doc stamps on contributor docs.
+    # Doc stamps on contributor docs: present, and the stamped
+    # version+build must match pubspec.yaml, so a release bump
+    # forces a re-review/re-stamp instead of leaving a fossil.
+    pubspec_match = re.search(r'^version:\s*(\d+\.\d+\.\d+\+\d+)',
+                              _read(root, 'pubspec.yaml'), re.M)
+    current_version = pubspec_match.group(1) if pubspec_match else None
     for rel in STAMPED_DOCS:
         doc_src = _read(root, rel)
-        if doc_src and not re.search(DOC_STAMP_RE, doc_src):
+        if not doc_src:
+            continue
+        stamp_match = re.search(DOC_STAMP_RE, doc_src)
+        if not stamp_match:
             rep.error('doc.stamp', rel,
                       f'{rel} carries no doc stamp (Stamp: last '
                       f'reviewed against main <version> (<sha>), '
                       f'<date>)')
+        elif current_version and \
+                stamp_match.group(1) != current_version:
+            rep.error('doc.stamp', rel,
+                      f'{rel} stamp {stamp_match.group(1)} is stale; '
+                      f're-review against main {current_version} '
+                      f'and re-stamp')
 
     # --- Batch 3 contract convergence -----------------------------------
     # One narrator contract, parity matrix, error catalogue, live pool
@@ -3535,6 +3975,249 @@ def check(root):
             rep.error('qol.menu', 'menu_complete',
                       'QoL /menu example disagrees with live '
                       'readCommands')
+
+
+    # D-006 career exercises + D-008 transfer parity pre-fills
+    # The runtime exercise library must match the reviewed fixture.
+    career_src = _read(root, 'test/fixtures/career_exercises.json')
+    if not career_src or _read(root,'assets/career_exercises.json') != career_src:
+        rep.error('career.runtime','assets/career_exercises.json','Rebuild from approved exercises')
+    if not career_src:
+        rep.skipped.append('career exercises fixture (absent)')
+    else:
+        ambitions_src = _read(root, 'tools/ambitions.py')
+        for check_name, key, message in career_exercise_errors(
+                json.loads(career_src),
+                _py_literal(ambitions_src, 'PATHS'),
+                _py_literal(ambitions_src, 'GENERAL'),
+                _py_literal(ambitions_src, 'INCOME')):
+            rep.error(check_name, key, message)
+
+    transfer_src = _read(root, 'test/fixtures/transfer_parity.json')
+    if not transfer_src:
+        rep.skipped.append('transfer parity fixture (absent)')
+    else:
+        for check_name, key, message in transfer_parity_errors(
+                json.loads(transfer_src)):
+            rep.error(check_name, key, message)
+        folder_src = _read(root, 'lib/core/campaign_folder.dart')
+        if 'campaignRecords' not in folder_src:
+            rep.error('transfer.parity', 'campaign_folder.dart',
+                      'co-owner lib/core/campaign_folder.dart no longer '
+                      'declares campaignRecords; re-review D-008 owners')
+    # --- portrait observation fixture (D-007) ----------------------------
+    # test/fixtures/portrait_observations.json is the synthetic
+    # portrait.observation.v1 matrix (docs/width-targets.md): five
+    # display categories crossed with four observation events, 20
+    # cases. Expected display is the last observed state, never the
+    # latest hidden state: details(before) for unseen/unchanged,
+    # details(after) for observed/cleared, where details() replicates
+    # tools/portrait_view.py from reading (a disguise suppresses the
+    # kit; private/hidden equipment and healed/removed records never
+    # display). Each forbidden marker sits in the concealed input and
+    # must stay out of the expected display. Presence-aware.
+    portrait_src = _read(root, 'test/fixtures/portrait_observations.json')
+    if not portrait_src:
+        rep.skipped.append('portrait observation fixture (absent)')
+    else:
+        portrait, portrait_dupes = _json_no_dupes(portrait_src)
+        if portrait_dupes:
+            rep.error('portrait.json', 'portrait_observations',
+                      f'fixture has duplicate keys {portrait_dupes}')
+        if set(portrait) != {'schema', 'source', 'revision', 'rows'} or \
+                portrait.get('schema') != 'portrait.observation.v1' or \
+                portrait.get('source') != 'tools/portrait_view.py' or \
+                not re.fullmatch(r'[0-9a-f]{40}',
+                                 str(portrait.get('revision', ''))):
+            rep.error('portrait.schema', 'portrait_observations',
+                      'fixture needs schema portrait.observation.v1, '
+                      'source tools/portrait_view.py, a full source '
+                      'commit as revision, and rows')
+
+        def _pv_visible(part):
+            return (isinstance(part, dict)
+                    and part.get('visible') is not False
+                    and not part.get('hidden')
+                    and not part.get('private')
+                    and part.get('known') is not False
+                    and part.get('visibility') in
+                    (None, 'player', 'public', 'observed'))
+
+        def _pv_string(x):
+            return x.strip() if isinstance(x, str) and x.strip() else None
+
+        def _pv_details(visual):
+            if not isinstance(visual, dict):
+                return []
+            out = []
+            mask = visual.get('disguise')
+            if mask is not None and mask is not False:
+                desc = mask.get('visible_description') \
+                    if isinstance(mask, dict) else mask
+                out.append(['Disguise',
+                            _pv_string(desc) or 'Concealing attire'])
+                return out
+            kit = visual.get('equipment')
+            parts = kit.values() if isinstance(kit, dict) else \
+                kit if isinstance(kit, list) else [kit]
+            for part in parts:
+                if isinstance(part, dict):
+                    part = part.get('name') if _pv_visible(part) else None
+                if _pv_string(part):
+                    out.append(['Equipped', _pv_string(part)])
+            for key, label in [('injuries', 'Injury'),
+                               ('cybernetics', 'Cybernetic')]:
+                for part in visual.get(key, []) \
+                        if isinstance(visual.get(key), list) else []:
+                    if not _pv_visible(part) or \
+                            part.get('status') in ('healed', 'removed'):
+                        continue
+                    line = ' · '.join(filter(None, [
+                        _pv_string(part.get('location')),
+                        _pv_string(part.get('visible_description'))]))
+                    if line:
+                        out.append([label, line])
+            if _pv_string(visual.get('condition')):
+                out.append(['Condition',
+                            _pv_string(visual['condition'])])
+            return out
+
+        pv_categories = ['Equipped', 'Injury', 'Cybernetic',
+                         'Condition', 'Disguise']
+        pv_events = ['observed', 'unseen', 'unchanged', 'cleared']
+        pv_rows = portrait.get('rows')
+        if not isinstance(pv_rows, list):
+            pv_rows = []
+            rep.error('portrait.schema', 'rows',
+                      'portrait fixture rows must be a list')
+        pv_pairs = [(r.get('category'), r.get('event'))
+                    for r in pv_rows if isinstance(r, dict)]
+        pv_want = {(c, e) for c in pv_categories for e in pv_events}
+        if len(pv_rows) != 20 or set(pv_pairs) != pv_want or \
+                len(pv_pairs) != len(set(pv_pairs)):
+            rep.error('portrait.coverage', 'rows',
+                      'portrait fixture must hold exactly the 20 '
+                      'category x event pairs, each once; missing '
+                      f'{sorted(pv_want - set(pv_pairs))}, extra '
+                      f'{sorted(set(pv_pairs) - pv_want)}')
+        pv_ids = [r.get('id') for r in pv_rows if isinstance(r, dict)]
+        if len(pv_ids) != len(set(pv_ids)) or any(
+                not re.fullmatch(r'PV\d{3}', str(i)) for i in pv_ids):
+            rep.error('portrait.id', 'ids',
+                      'portrait ids must be unique PV plus three digits')
+        for pv_row in pv_rows:
+            if not isinstance(pv_row, dict):
+                rep.error('portrait.shape', 'rows',
+                          'portrait row is not an object')
+                continue
+            pv_id = pv_row.get('id')
+            category, event = pv_row.get('category'), pv_row.get('event')
+            before, after = pv_row.get('before'), pv_row.get('after')
+            expected = pv_row.get('expected')
+            if set(pv_row) != {'id', 'category', 'event', 'before',
+                               'after', 'expected', 'revision',
+                               'forbidden'} or \
+                    category not in pv_categories or \
+                    event not in pv_events or \
+                    not isinstance(before, dict) or \
+                    not isinstance(after, dict):
+                rep.error('portrait.shape', pv_id,
+                          'portrait row needs id, category, event, '
+                          'before, after, expected, revision, forbidden '
+                          'with a known category and event')
+                continue
+            if not isinstance(expected, list) or not expected or any(
+                    not isinstance(pair, list) or len(pair) != 2 or
+                    pair[0] not in pv_categories or
+                    not _pv_string(pair[1]) for pair in expected):
+                rep.error('portrait.shape', pv_id,
+                          'expected must be a nonempty ordered list of '
+                          '[display category, visible text] pairs')
+                continue
+            want_revision = 'keep' if event in ('unseen', 'unchanged') \
+                else 'replace'
+            if pv_row.get('revision') != want_revision:
+                rep.error('portrait.revision', pv_id,
+                          f'{event} case revision must be '
+                          f'{want_revision}, not '
+                          f'{pv_row.get("revision")!r}')
+            source_visual = before if event in ('unseen', 'unchanged') \
+                else after
+            if expected != _pv_details(source_visual):
+                rep.error('portrait.expected', pv_id,
+                          'expected display is not the last observed '
+                          f'state for a {event} {category} case')
+            before_display = _pv_details(before)
+            after_display = _pv_details(after)
+            if event == 'unchanged' and before != after:
+                rep.error('portrait.shape', pv_id,
+                          'unchanged case before and after must match')
+            if event in ('observed', 'cleared') and \
+                    expected == before_display:
+                rep.error('portrait.expected', pv_id,
+                          f'{event} case display must change')
+            if event == 'unseen' and after_display == before_display:
+                rep.error('portrait.shape', pv_id,
+                          'unseen case must carry a real hidden change')
+            if event == 'observed' and category not in \
+                    [pair[0] for pair in expected]:
+                rep.error('portrait.expected', pv_id,
+                          'observed case must show its category')
+            if event == 'cleared':
+                if category not in [pair[0] for pair in before_display]:
+                    rep.error('portrait.shape', pv_id,
+                              'cleared case must start with its '
+                              'category on display')
+                if category == 'Equipped':
+                    shown = [pair[1] for pair in expected
+                             if pair[0] == 'Equipped']
+                    was = [pair[1] for pair in before_display
+                           if pair[0] == 'Equipped']
+                    if not set(was) - set(shown) or \
+                            not set(shown) <= set(was):
+                        rep.error('portrait.expected', pv_id,
+                                  'cleared Equipped case must drop an '
+                                  'item and keep the rest')
+                elif category in [pair[0] for pair in expected]:
+                    rep.error('portrait.expected', pv_id,
+                              'cleared case still shows its category')
+            forbidden = pv_row.get('forbidden')
+            if not isinstance(forbidden, list) or not forbidden or \
+                    len(forbidden) != len(set(forbidden)) or any(
+                        not _pv_string(marker) for marker in forbidden):
+                rep.error('portrait.forbidden', pv_id,
+                          'forbidden must be a nonempty list of unique '
+                          'private markers')
+                continue
+            for marker in forbidden:
+                if marker not in json.dumps(after):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} is not in '
+                              'the concealed input')
+                if marker in json.dumps(expected):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} leaked into '
+                              'the expected display')
+                if event == 'unchanged' and \
+                        marker not in json.dumps(before):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} must be '
+                              'concealed in both states')
+                if event != 'unchanged' and \
+                        marker in json.dumps(before):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} must arrive '
+                              'with the change, not precede it')
+                if event != 'unseen' and \
+                        marker in json.dumps(after_display):
+                    rep.error('portrait.forbidden', pv_id,
+                              f'forbidden marker {marker} is not '
+                              'concealed in the latest state')
+        pv_text = json.dumps(pv_rows).lower()
+        if 'magic' in pv_text or '/home/' in pv_text:
+            rep.error('portrait.canon', 'portrait_observations',
+                      'fixture breaks canon locks (the Force, never '
+                      'magic; no local paths in prose)')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),

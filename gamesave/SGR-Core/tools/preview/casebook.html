@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<!-- SGR casebook-1161 · tools/casebook.py uses investigation-bank-1161 and tools/intel.py.
+<!-- SGR casebook-1170 · tools/casebook.py uses investigation-bank-1170 and tools/intel.py.
 Exercise branches are generated locally. Snapshot mode includes only the saved public projection. -->
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>SGR · Intelligence casebook</title>
@@ -28,7 +28,7 @@ footer{margin-top:24px;padding-top:18px;border-top:1px solid #314750;font-size:1
 <section class="hero"><span class="label" id="eyebrow"></span><h1 id="title"></h1><p id="subtitle"></p></section>
 <p id="story" aria-live="polite"></p><nav id="nav"><button id="back">← Back</button><button id="restart">Restart exercise</button></nav>
 <div class="wrap"><section><h2 id="left"></h2><div id="actions"></div><div id="facts"></div></section><section><h2 id="right"></h2><div id="ledger"></div></section></div>
-<footer>Star Gate Runner　1.16.1<span id="stamp"></span></footer>
+<footer>Star Gate Runner　1.17.0<span id="stamp"></span></footer>
 <script>
 const data=/*PUBLIC_DATA*/,el=id=>document.getElementById(id),set=(id,t)=>el(id).textContent=t;
 function put(p,tag,txt,cls){let n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;p.append(n);return n}

@@ -1,0 +1,207 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/flight-deck.html",
+      "sha256": "c7368afb73e570db9d892ff64f49bcc7175873b67bab6bbbc727934481071bbf",
+      "size": 6112
+    },
+    {
+      "path": "inputs/001/ninth-berth.html",
+      "sha256": "2ecd5a622d5fbd2066025764de82a80ec24ea077907771906d4bc0a27adcb960",
+      "size": 7271
+    },
+    {
+      "path": "inputs/002/progression.py",
+      "sha256": "44d22b0f66bed954140fd46644eb70b46e75643fe87945fe89d59d9ee6efe99f",
+      "size": 26248
+    },
+    {
+      "path": "inputs/003/campaign_save.py",
+      "sha256": "9483a68d0f71bea610c0a7566d10f8650ba1fb25136046908d481c37b57a6fae",
+      "size": 13015
+    },
+    {
+      "path": "inputs/004/world_sim.py",
+      "sha256": "af99cdad94a5c5be362319308409be9bd86a64b1aae8ca28afbe454c22277147",
+      "size": 9988
+    },
+    {
+      "path": "inputs/005/demo_campaign.py",
+      "sha256": "8b316cbbd83bf598027b5114c6788476001f70672e2fd294100ad3b64ba0f254",
+      "size": 3333
+    },
+    {
+      "path": "inputs/006/appearance.py",
+      "sha256": "6303697440267cd7e2b0a5fed2a4532aed57b1dc3ef3fae89fcda239db2cfd6a",
+      "size": 12196
+    },
+    {
+      "path": "inputs/007/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/008/social.py",
+      "sha256": "46d82ac1e188317f728204865cf5efecce74aa9269fb9e5c385fc92c4e5443c1",
+      "size": 20533
+    },
+    {
+      "path": "inputs/009/flight.py",
+      "sha256": "78ac52f9cfe516d82439a70f1a1f567c6d7b4f8a5def9ddb1437ae2789d53f32",
+      "size": 16669
+    },
+    {
+      "path": "inputs/010/gear_registry.json",
+      "sha256": "fa927d9902cf7a35939c6ec0dfc63ff5951d1ed2e5efda7acd61ad2788d9fbaf",
+      "size": 176317
+    },
+    {
+      "path": "inputs/011/faction_gear.py",
+      "sha256": "c2f0587e998fb6b0c322e37037fd0dbc4b75830faf9d73dc595e31077c5ec1aa",
+      "size": 8558
+    },
+    {
+      "path": "inputs/012/factions.py",
+      "sha256": "2c6477ed63e3069f1534d387efa949e8a50a22cd35396592f692eb9072c39420",
+      "size": 14860
+    },
+    {
+      "path": "inputs/013/faction_names.json",
+      "sha256": "b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214",
+      "size": 709
+    },
+    {
+      "path": "inputs/014/portrait_brief.py",
+      "sha256": "c98c72d85ef79ef0522797409ebe7fa750291f471618cc1960e24c9080bb7f12",
+      "size": 4490
+    },
+    {
+      "path": "inputs/015/asset_bridge.py",
+      "sha256": "b3235f4adeecf52df5dfa9e080266afa4dc57a46c0948aad94491291a0ae17b2",
+      "size": 4362
+    },
+    {
+      "path": "inputs/016/asset_skills.py",
+      "sha256": "9dbacf7d5f99c70d79ef4acd9a5f1107ce15d67c0c6dafcf12191f122502ac86",
+      "size": 12091
+    },
+    {
+      "path": "inputs/017/social_life.py",
+      "sha256": "78abf16dbaeb277779c30b53fe47e56ccdf42fcc0f407119e6610eba9763ad31",
+      "size": 10485
+    },
+    {
+      "path": "inputs/018/consequences.py",
+      "sha256": "c85d2eeeaac625cecad7425a7c77cbfdf70bc73632193f19e436abd6181a8554",
+      "size": 11733
+    },
+    {
+      "path": "inputs/019/regions.py",
+      "sha256": "7a497c4b9062da50f55cbbc8f032cfe5e3c98b60186d287076c4b7c19e167e5a",
+      "size": 14032
+    },
+    {
+      "path": "inputs/020/journeys.py",
+      "sha256": "5fec1a83e05ae7432e667f7a8a1c1df182d45447ded34deeb520160aa7834f96",
+      "size": 8613
+    },
+    {
+      "path": "inputs/021/spotlight.py",
+      "sha256": "cb28b58063ba190abbe053b41210aab226f66fb52c194be21646b50f03401e3b",
+      "size": 4497
+    },
+    {
+      "path": "inputs/022/corellia.py",
+      "sha256": "6efb2995c802acfd299f474610ca6b9b52b22faf44d55b56d0367f1427daff9c",
+      "size": 5172
+    },
+    {
+      "path": "inputs/023/intel.py",
+      "sha256": "adeb41858ef0c6879bb6bebcca0a32396b15b221156eb595b3a3eb60277bba26",
+      "size": 16777
+    },
+    {
+      "path": "inputs/024/intel_cases.json",
+      "sha256": "1756e086c73b9a450977c3413ff9e23c1731f991420ccc7e56f0dc4d50a1ea0a",
+      "size": 9325
+    },
+    {
+      "path": "inputs/025/ambitions.py",
+      "sha256": "e7fed5b008cc7b135d310bf5cc79b260030d4b970c259890878ee48f9226dc7e",
+      "size": 17251
+    },
+    {
+      "path": "inputs/026/career_exercises.json",
+      "sha256": "57f8a1e7a0dd3dab7822eb5b928e9ce07aa18367bb9c5c1a5875d3f85c0310ea",
+      "size": 3003
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Flight-Deck.html",
+    "sha256": "53d338f25adebd3924e3867e7df4e2986712be4d2f4030369bf30423f05cab7a",
+    "size": 52462
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/flight_deck.py",
+    "sha256": "4f0d5d3e92f475639d0d1c96195750223647101bcda19afb635b99a67c8d196a",
+    "size": 3373
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 tools/flight_deck.py to assemble both crews, six routes and every interception branch from isolated previews.",
+    "name": "flight-deck-1170",
+    "provenance": "source",
+    "roles": {
+      "mechanics": "Verified voyage quotes, incidents and settlements.",
+      "story": "Last Light delivery exercise."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/flight-deck.html",
+        "tools/preview/ninth-berth.html",
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/world_sim.py",
+        "tools/demo_campaign.py",
+        "tools/appearance.py",
+        "tools/ui_edit.py",
+        "tools/social.py",
+        "tools/flight.py",
+        "assets/gear_registry.json",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json",
+        "tools/portrait_brief.py",
+        "tools/asset_bridge.py",
+        "tools/asset_skills.py",
+        "tools/social_life.py",
+        "tools/consequences.py",
+        "tools/regions.py",
+        "tools/journeys.py",
+        "tools/spotlight.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json",
+        "tools/ambitions.py",
+        "assets/career_exercises.json"
+      ],
+      "release": "1.17.0",
+      "source": "tools/flight_deck.py",
+      "target": "docs/SGR-Flight-Deck.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Reuse the offline deck layout.",
+        "role": "layout",
+        "skill": "ninth-berth-1170@38112f67d8c2bd5c1b42590eddd1c81d1dc5d20b55cc79e8188cf4c78f7df238"
+      },
+      {
+        "how": "Preview each decision on isolated state.",
+        "role": "mechanics",
+        "skill": "field-trial-1170@3c7d8561d466483c949dcae42aaf50542d1e308ea4baa1a3f4f787662c36b35c"
+      }
+    ]
+  }
+}

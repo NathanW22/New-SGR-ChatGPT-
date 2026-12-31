@@ -1,0 +1,129 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/casebook.html",
+      "sha256": "d84f117155d952b69d84a6503bbb181016b11a51f5b7757e06beb7128c81eef4",
+      "size": 6474
+    },
+    {
+      "path": "inputs/001/decision.py",
+      "sha256": "0d9b7a0598ad6450e564d80da55f71fcf7544c5ea317268aa05589b517017260",
+      "size": 7268
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "9483a68d0f71bea610c0a7566d10f8650ba1fb25136046908d481c37b57a6fae",
+      "size": 13015
+    },
+    {
+      "path": "inputs/003/social.py",
+      "sha256": "46d82ac1e188317f728204865cf5efecce74aa9269fb9e5c385fc92c4e5443c1",
+      "size": 20533
+    },
+    {
+      "path": "inputs/004/social_life.py",
+      "sha256": "78abf16dbaeb277779c30b53fe47e56ccdf42fcc0f407119e6610eba9763ad31",
+      "size": 10485
+    },
+    {
+      "path": "inputs/005/consequences.py",
+      "sha256": "c85d2eeeaac625cecad7425a7c77cbfdf70bc73632193f19e436abd6181a8554",
+      "size": 11733
+    },
+    {
+      "path": "inputs/006/regions.py",
+      "sha256": "7a497c4b9062da50f55cbbc8f032cfe5e3c98b60186d287076c4b7c19e167e5a",
+      "size": 14032
+    },
+    {
+      "path": "inputs/007/journeys.py",
+      "sha256": "5fec1a83e05ae7432e667f7a8a1c1df182d45447ded34deeb520160aa7834f96",
+      "size": 8613
+    },
+    {
+      "path": "inputs/008/spotlight.py",
+      "sha256": "cb28b58063ba190abbe053b41210aab226f66fb52c194be21646b50f03401e3b",
+      "size": 4497
+    },
+    {
+      "path": "inputs/009/world_sim.py",
+      "sha256": "af99cdad94a5c5be362319308409be9bd86a64b1aae8ca28afbe454c22277147",
+      "size": 9988
+    },
+    {
+      "path": "inputs/010/corellia.py",
+      "sha256": "6efb2995c802acfd299f474610ca6b9b52b22faf44d55b56d0367f1427daff9c",
+      "size": 5172
+    },
+    {
+      "path": "inputs/011/intel.py",
+      "sha256": "adeb41858ef0c6879bb6bebcca0a32396b15b221156eb595b3a3eb60277bba26",
+      "size": 16777
+    },
+    {
+      "path": "inputs/012/intel_cases.json",
+      "sha256": "1756e086c73b9a450977c3413ff9e23c1731f991420ccc7e56f0dc4d50a1ea0a",
+      "size": 9325
+    },
+    {
+      "path": "inputs/013/ambitions.py",
+      "sha256": "e7fed5b008cc7b135d310bf5cc79b260030d4b970c259890878ee48f9226dc7e",
+      "size": 17251
+    },
+    {
+      "path": "inputs/014/career_exercises.json",
+      "sha256": "57f8a1e7a0dd3dab7822eb5b928e9ce07aa18367bb9c5c1a5875d3f85c0310ea",
+      "size": 3003
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Casebook.html",
+    "sha256": "eb8dd203311dc9fff54af2432882aeda2c9d3b54f7b06f9ddd40de7e6e168b91",
+    "size": 72193
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/casebook.py",
+    "sha256": "ddad21f2e9006a7dcf6c56e69f1361197b548b22db81162d0824b0f0045ad765",
+    "size": 2535
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 -B tools/casebook.py to build the public exercise. For a private projection pass --save DIRECTORY --html FILE.",
+    "name": "casebook-1170",
+    "provenance": "source",
+    "roles": {
+      "mechanics": "Replay original and recording routes on the same case."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/casebook.html",
+        "tools/decision.py",
+        "tools/campaign_save.py",
+        "tools/social.py",
+        "tools/social_life.py",
+        "tools/consequences.py",
+        "tools/regions.py",
+        "tools/journeys.py",
+        "tools/spotlight.py",
+        "tools/world_sim.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json",
+        "tools/ambitions.py",
+        "assets/career_exercises.json"
+      ],
+      "release": "1.17.0",
+      "source": "tools/casebook.py",
+      "target": "docs/SGR-Casebook.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Read the pinned evidence definitions and stage owners.",
+        "role": "data",
+        "skill": "investigation-bank-1170@962ec8dad1810bc81477e870674a9c3cf2e52575f9c4e02960d54b3bf9548895"
+      }
+    ]
+  }
+}

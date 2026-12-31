@@ -31,12 +31,12 @@ const readCommands = {
 bool isMenu(String? s) => readCommands.contains(s?.trim().toLowerCase());
 
 String campaignMenu(FolderCampaign folder, String action) {
-  final s = folder.load(),
-      r = s['records'],
-      pc = r['character'],
-      clock = r['clock_state'];
+  return snapshotMenu(folder.load(), folder.ui()?['layout'], action);
+}
+
+String snapshotMenu(JsonMap s, Map? layout, String action) {
+  final r = s['records'], pc = r['character'], clock = r['clock_state'];
   final cmd = action.trim().toLowerCase();
-  final layout = folder.ui()?['layout'];
   final names = layout?['menus']?['items'] ??
       [
         'Character',
@@ -54,8 +54,10 @@ String campaignMenu(FolderCampaign folder, String action) {
     case '/brief':
       return briefText(presentedBrief(s));
     case '/menu':
-      return lines(
-          [for (final name in names) '/${name.toString().toLowerCase()}']);
+      return lines({
+        for (final name in names) '/${name.toString().toLowerCase()}',
+        ...readCommands.where((c) => c != '/menu')
+      });
     case '/save':
       return "Revision ${s['revision']} · Day ${clock['day']} · Turn ${clock['turn']}\n${r['context_pack']['loc']}\n${savedScene(s)['objective']}";
     case '/character':
@@ -77,11 +79,7 @@ String campaignMenu(FolderCampaign folder, String action) {
     case '/missions':
       return lines([
         for (final m in r['missions']['records'] ?? [])
-          if (m is Map &&
-              m['hidden'] != true &&
-              m['known'] != false &&
-              m['private'] != true)
-            "${m['title'] ?? m['objective'] ?? m['id'] ?? 'Mission'} · ${m['status'] ?? 'unconfirmed'}"
+          if (m is Map && sceneVisible(m)) _missionLine(m)
       ]);
     case '/contacts':
       return contactLines(contactBook(s, layout: layout, withArt: false));
@@ -92,18 +90,55 @@ String campaignMenu(FolderCampaign folder, String action) {
       final view = factionLines(r).trim();
       return view.isEmpty ? 'No confirmed faction standing.' : view;
     case '/galaxy':
-      return "${r['context_pack']['loc']} · Day ${clock['day']} · ${clock['local_time'] ?? ''}${factionLines(r)}";
+      return lines([
+        "${r['context_pack']['loc']} · Day ${clock['day']} · ${clock['local_time'] ?? ''}${factionLines(r)}",
+        ...worldReports(r)
+      ]);
     case '/history':
       return lines((r['history']['events'] as List)
           .reversed
           .whereType<Map>()
           .where(visibleEvent)
+          .where((e) => e['event'] is String)
           .take(10)
-          .map((e) => e['event'])
-          .whereType<String>());
+          .map((e) => [
+                if (e['day'] is int) "Day ${e['day']}",
+                if (e['turn'] is int) "Turn ${e['turn']}",
+                e['event']
+              ].join(' · ')));
     default:
       throw const FormatException('Unknown menu');
   }
+}
+
+// Older missions are sparse records without public titles. Never display a
+// private ID as a fallback, or convert an old observation into a live timer.
+String _missionLine(Map m) {
+  final findings = _strings(m['findings']);
+  final estimate = m['departure_window_seconds_estimate'];
+  final heading = [
+    m['title'],
+    m['objective'],
+    m['location'],
+    if (m['recording_secured'] == true) 'Recording secured',
+    if (findings.isNotEmpty) 'Reported findings',
+    'Mission'
+  ].whereType<String>().firstWhere((s) => s.trim().isNotEmpty);
+  final summary = <String>{
+    heading,
+    if (m['status'] is String) m['status'] else 'unconfirmed',
+    for (final key in ['objective', 'stage', 'location', 'meeting', 'deadline'])
+      if (m[key] is String && (m[key] as String).trim().isNotEmpty) m[key],
+    if (m['recording_secured'] == true) 'Recording secured',
+    if (m['briefcase_secured'] is bool)
+      m['briefcase_secured'] ? 'Briefcase secured' : 'Briefcase outstanding',
+    if (estimate is int && estimate > 0 && m['briefcase_secured'] != true)
+      'Departure estimate when observed · $estimate seconds',
+    if (m['outstanding_payment'] is int)
+      "Outstanding · ${m['outstanding_payment']} cr",
+  };
+  return [summary.join(' · '), for (final item in findings) '  • $item']
+      .join('\n');
 }
 
 bool isUiEdit(String? text) => RegExp(r'^/editui(?:\s|$)', caseSensitive: false)
@@ -122,10 +157,15 @@ List<String> worldReports(Map r) {
   final list = r['world_sim']?['reports'] as List? ?? [];
   String pad(int n) => n.toString().padLeft(2, '0');
   return [
-    for (final report in list.reversed.take(12).toList().reversed)
-      if (report is Map &&
-          report['message'] is String &&
-          report['minute'] is int)
+    for (final report in list
+        .whereType<Map>()
+        .where(sceneVisible)
+        .toList()
+        .reversed
+        .take(12)
+        .toList()
+        .reversed)
+      if (report['message'] is String && report['minute'] is int)
         "Day ${report['minute'] ~/ 1440} · ${pad(report['minute'] % 1440 ~/ 60)}:${pad(report['minute'] % 60)} · ${report['message']}"
   ];
 }

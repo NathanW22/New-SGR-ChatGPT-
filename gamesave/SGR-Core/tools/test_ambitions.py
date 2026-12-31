@@ -171,7 +171,8 @@ class Careers(unittest.TestCase):
         plan=a.inspect(r,A)['plan']
         self.assertEqual((plan['replaced'],plan['finished']),('Pay off a debt',0))
         self.assertEqual(a.inspect(r,A)['xp'],250)
-        self.assertEqual(plan['next'],'Chart a simulated jump')
+        self.assertEqual(r['world_sim']['journeys'][A]['foundation']['exercise'],'EX009')
+        self.assertEqual(plan['next'],'Prepare a sample manifest')
 
     def test_mutual_backing_and_service_eligibility(self):
         for n in self.group:

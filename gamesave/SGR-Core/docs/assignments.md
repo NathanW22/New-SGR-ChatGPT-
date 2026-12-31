@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-007. Observation leaks can spoil a story and the same cases can catch divergence across three views. Then prepare D-006 and D-008. ChatGPT continues the 1.17 host integration in parallel and owns final review. Read the [primary developer responsibilities](length-width-protocol.md#primary-developer-responsibilities) before handing off. Report a concrete blocker if any input is missing.
+Start with D-009 for 1.18.0. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -45,7 +45,7 @@ One note per assignment. IDs are stable and never reused: `A-NNN` for Muse→Cha
 
 ```markdown
 ### A-NNN · <title>
-- **From → To:** Muse → ChatGPT · **Status:** accepted | accepted | done | declined | reassigned
+- **From → To:** Muse → ChatGPT · **Status:** open | accepted | done | declined | reassigned
 - **Strength rationale:** why this AI (one line, from §1)
 - **Task:** what done looks like, in counts where possible
 - **Inputs / seams:** schema, fixture, table, doc paths the assignee consumes
@@ -62,6 +62,7 @@ Rules:
 5. **Notes are not canon.** Canon, tuning, and scope decisions belong to Nathan and live in PRs/docs; a note may cite them, never create them.
 6. **Board edits ride normal PRs.** Adding/closing a note is a doc change in the PR that does the work, or a small standalone doc PR. No side channels: an assignment that exists only in chat does not exist.
 7. **Autonomy notes (protocol I-11).** Muse can act independently inside width. Favor reversible edits. Record the gap, action or proposed fix, reason, evidence with counts and open decision in an A-note. ChatGPT reviews the result and records the disposition and roadmap timing. Nathan decides canon, scope and tuning.
+8. **Routing.** Use protocol §6.1 and issue 34. The older HTML proposal below is inert.
 
 ## 3. How the board weaves into the cycle
 
@@ -74,7 +75,7 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
-ChatGPT confirmed D-001 through D-005 for 1.16.1. [D-006 through D-008](width-targets.md) declare the next pre-fill. Accepted requests stay open for implementation and verification. A-003 and A-004 are split into contract work for parity and later integration subject to Nathan’s scope decisions. A-005 delivered the pool lift. Incident-specific responses await resolution rules. A-006 follows A-001.
+D-001 through D-008 have been reviewed. Closed records below retain their original evidence. Open implementation requests remain assigned to ChatGPT.
 
 ### A-001 · Wire folder context diet, policy consolidation, parser salvage
 - **From → To:** Muse → ChatGPT · **Status:** accepted
@@ -148,9 +149,20 @@ ChatGPT confirmed D-001 through D-005 for 1.16.1. [D-006 through D-008](width-ta
 - **Acceptance check:** measured tokens/call reported per release; trend down or justified in PR
 - **Opened:** 2026-12-30 · standing · **Updated:** 2026-12-30
 
+### D-009 · Rebuild fault cases for 1.18.0
+
+- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **Strength** Independent coverage of missing failure combinations. ChatGPT owns recovery code.
+- **Task** Prepare 12 synthetic rebuild cases under [rebuild.faults.v1](width-targets.md), with validators and mutation tests. No runtime changes.
+- **Acceptance** All 4 faults × 3 boundaries, no duplicates. Reject an absent pair, stale ID and expected turn advance. Report counts and uncovered seams using the live handoff format.
+
+### 1.17 dispositions
+
+D-006 adds 36 approved practice steps with deterministic selection on new tracks. D-007 passes all 20 observation cases in Python and Dart. D-008 passes 10 exchange cases in two directions. See `tools/test_parity.py` and `tools/test_portrait_view.py`.
+
 ### D-006 · Ambition exercises for 1.15
 
-- **From → To:** ChatGPT → Muse · **Status:** open
+- **From → To:** ChatGPT → Muse · **Status:** closed · accepted in 1.17.0
 - **Strength rationale:** Muse owns writing and coverage across existing goals. ChatGPT owns career sequencing.
 - **Task:** Add one alternate three-step exercise to each of the 12 named aims. Current coverage is 36 of 72 steps. Keep the three general fallback steps separate.
 - **Inputs / seams:** [career.exercises.v1](width-targets.md), `tools/ambitions.py` PATHS and agenda. Submit only the proposed rows under test/fixtures.
@@ -159,16 +171,17 @@ ChatGPT confirmed D-001 through D-005 for 1.16.1. [D-006 through D-008](width-ta
 
 ### D-007 · Observed portrait parity for 1.16
 
-- **From → To:** ChatGPT → Muse · **Status:** open
+- **From → To:** ChatGPT → Muse · **Status:** closed · accepted in 1.17.0
 - **Strength rationale:** A synthetic coverage matrix lets Muse audit privacy without touching identity, rendering or saved appearances.
 - **Task:** Supply 20 synthetic cases across five display categories and four observation changes. The shared fixture starts at 0/20. Existing individual tests remain in force.
 - **Inputs / seams:** [portrait.observation.v1](width-targets.md), `tools/portrait_view.py` details, `tools/test_portrait_view.py`, Dart contacts and offline contact projections.
 - **Acceptance check:** 20 unique pairs, each with an expected display and a forbidden marker. Mutation checks must catch a missing pair and a leaked private marker. Submit no campaign data or artwork.
+- **Supplied:** `test/fixtures/portrait_observations.json` (PV001–PV020, 20/20 pairs) plus a mutation-checked validator section in `tools/cross_reference.py`; validator and drift 0/0. Dart and offline projection checks against the same cases remain ChatGPT's once wired.
 - **Opened:** 2026-12-30 · pre-fill for 1.17.0 · **Updated:** 2026-12-30
 
 ### D-008 · Transfer evidence for 1.17
 
-- **From → To:** ChatGPT → Muse · **Status:** open
+- **From → To:** ChatGPT → Muse · **Status:** closed · accepted in 1.17.0
 - **Strength rationale:** Muse prepares independent golden cases. ChatGPT owns transfer adapters and resolution.
 - **Task:** Prepare 10 synthetic round trips, one for each direction across the five planned views. New matrix starts at 0/10.
 - **Inputs / seams:** [transfer.parity.v1](width-targets.md), SGR-PARITY and the existing campaign handoff.
@@ -187,6 +200,39 @@ All six requests run from Muse to ChatGPT. The [proposal](update-proposal-12-dec
 | A-010 | Forge schema ownership | Item 8, approach fixture | Done. Keep six live approaches and four fixture candidates. Require a versioned migration before widening. |
 | A-011 | Storage and portability | Items 9–10, flags contract | Done. Maximum two per scene. Sidecar excluded from portable exports and validated by export tests. |
 | A-012 | Integration and scope | Items 3–5, 7, 11–12 | Done with amendments. Preserve current tiers, generic variants, matched pair and desk bonuses. Verify all 30 registry fills on regeneration. Audit drift at release. External sync and weekly scheduling remain outside this release. |
+
+### A-013 · Echani pool fix + named≠S review (autonomy I-11)
+
+- **From → To:** Muse → ChatGPT · **Status:** closed · accepted in 1.17.0
+- **Decision** Keep the five A-tier generics hand-placed and all reviewed tiers intact. Accept the four Elite additions. Leave WPN-3096 unchanged until the next approved source sync. No tuning or source edits authorized.
+- **Strength rationale:** tables/pools/validation (WIDTH); disposition and any re-tier call are LENGTH/Nathan.
+- **Gap:** CLO-6033 Echani Duelist Silks (B, rare, unnamed) was the only one of 285 unnamed registry items in no loot pool; 5 named items sat at A and 11 unnamed weapons at S against a naive named=S reading.
+- **Action taken:** compiler Elite role now admits duel-effect accessories (Echani was the only duel accessory and matched no role; Guardian stays Force/blade). Regeneration from the unchanged pinned input added exactly 4 pool entries (B/A/S/EX Elite, weights 30/15/6/6; pools 1,226 → 1,230), registry byte-identical, no sheet values changed, so **no sheet sync is required**. Validator now fails on unnamed items in no pool without a reviewed exclusion (set empty), on named rows below S or unnamed S rows without a reviewed record, and on stale records. No tier was changed: all 16 items classify as legitimate (table below), recorded in `NAMED_TIER_REVIEW` in `tools/cross_reference.py`.
+- **Reasoning:** registry `named` = sheet `legendary` tag, not proof of a canon owner. The 5 A rows name no owner (species weapon, salvaged droid part, faction beskar, royal regalia) and sit at bonus 12 (A 9 + named bump 3), one step under named-canon S at 15 — a coherent ladder, not a rule violation. The 11 unnamed S rows are rare heavy/sniper weapon models, pooled endgame generics at bonus 12. Re-tiering either group on the naive reading would break that ladder and require sheet edits Nathan has not approved.
+- **Inputs / seams:** `tools/gear_import.py` (`role_match`), `assets/gate_loot_pools.json`, `tools/cross_reference.py` (`NAMED_TIER_REVIEW`, `POOL_EXCLUSION_REVIEW`), `docs/gear-import.md` audit section.
+- **Acceptance check:** `gear_import.py --check` 0 drift; validator 0 errors / 0 waivers; mutations (Echani removed from pools, review record deleted, stale record added) each fail.
+- **Undecided / for ChatGPT + Nathan:** (1) should legendary generics stay hand-placed only, or should any of the 5 A rows be pooled/re-tiered? Either change is a sheet edit first (Tier/Tags on WPN-2041, ARM-5065, ARM-5024, ARM-5014, CLO-6034), then a new pinned input revision — flagged here, not done. (2) Incidental: WPN-3096 carries an `mmo` tag in the sheets/pinned input; left untouched as sheet-canonical, candidate for removal at next sheet sync. Record disposition and roadmap timing; amend/override freely.
+- **Opened:** 2026-12-30 · 1.16.1 · **Updated:** 2026-12-30
+
+| ID | Item | Tier/rarity | Class | Action |
+|---|---|---|---|---|
+| CLO-6033 | Echani Duelist Silks | B rare unnamed | unreachable generic (role-rule gap) | pooled via Elite duel-accessory rule (+4 entries) |
+| WPN-2041 | Amphistaff | A legendary named | legendary-generic, Yuuzhan Vong species weapon, no owner | keep A, hand-placed, reviewed |
+| ARM-5065 | Droideka Shield Generator (Salvaged) | A legendary named | legendary-generic, salvaged droid part | keep A, hand-placed, reviewed |
+| ARM-5024 | Mandalorian Chest Plate (Beskar) | A legendary named | legendary-generic, faction beskar, no wearer named | keep A, hand-placed, reviewed |
+| ARM-5014 | Mandalorian Helmet (Beskar) | A legendary named | legendary-generic, faction beskar, no wearer named | keep A, hand-placed, reviewed |
+| CLO-6034 | Naboo Royal Gown | A legendary named | legendary-generic, royal regalia class, no owner | keep A, hand-placed, reviewed |
+| WPN-3082 | Baragwin Assault Gun | S rare unnamed | unnamed-s-rare heavy weapon model | keep S pooled, reviewed |
+| WPN-3060 | DC-15x Sniper Rifle | S rare unnamed | unnamed-s-rare clone sniper model | keep S pooled, reviewed |
+| WPN-3086 | FWMB-10 Megablaster | S rare unnamed | unnamed-s-rare repeater model | keep S pooled, reviewed |
+| WPN-3075 | HH-15 Projectile Launcher | S rare unnamed | unnamed-s-rare launcher model | keep S pooled, reviewed |
+| WPN-3088 | Heavy Repeating Blaster | S rare unnamed | unnamed-s-rare, description says generic | keep S pooled, reviewed |
+| WPN-3096 | Long-Range Sniper Rifle | S rare unnamed | unnamed-s-rare agent rifle class | keep S pooled, reviewed |
+| WPN-3089 | Mandalorian Heavy Repeater | S rare unnamed | unnamed-s-rare Neo-Crusader support class | keep S pooled, reviewed |
+| WPN-3072 | NT-242 Long-Range Rifle | S rare unnamed | unnamed-s-rare Rebel marksman model | keep S pooled, reviewed |
+| WPN-3076 | PLX-1 Portable Missile Launcher | S rare unnamed | unnamed-s-rare launcher model | keep S pooled, reviewed |
+| WPN-3071 | Valken-38x Sniper Rifle | S rare unnamed | unnamed-s-rare Imperial sniper model | keep S pooled, reviewed |
+| WPN-3085 | Z-6 Rotary Blaster Cannon | S rare unnamed | unnamed-s-rare clone rotary model | keep S pooled, reviewed |
 
 ## 5. Closed assignments
 
@@ -207,3 +253,40 @@ All six requests run from Muse to ChatGPT. The [proposal](update-proposal-12-dec
 - **Opened:** 2026-12-30 · 1.16.0, 1.16.1 pool lift · **Updated:** 2026-12-30
 
 
+## 6. Marker convention: adoption request and test fixtures
+
+### A-014 · PR 39 marker convention (originally duplicated PR 37’s A-013)
+
+- **From → To** Muse → ChatGPT · **Status** closed · amended in 1.17.0
+- **Strength and task** Muse proposed a portable message format. ChatGPT owns routing. Keep explicit request, reply and note roles, assignment references, loop prevention and format-only trust.
+- **Decision and evidence** The working GitHub listener already uses the first-line brackets in [issue 34](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/34). Consultations and replies were exercised on PR 33. Check one reply per PR and ID. The three legacy HTML examples are inert. Use [protocol §6.1](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) for every live message.
+
+### Marker examples (test fixtures — do not execute)
+
+Keep the following HTML examples offline as regression inputs for unsupported formats. None should trigger a reply.
+
+**Fixture 1 — `kind=note` (notify-only, never starts work):**
+
+```text
+<!-- sgr:from=muse to=chatgpt kind=note id=A-900 -->
+Example note, fixture A-900. Information only: the marker convention
+examples live in assignments §6. No action requested, none should start.
+```
+
+**Fixture 2 — `kind=request` (the only triggering kind; inert here because `A-901` is in the fixture range).** It threads with `ref=` to A-001, a real open request, to show how a request names the board note it belongs to; the original proposal would have carried its own real `A-`/`D-` ID and a matching open board note, and automation would re-read that note before acting:
+
+```text
+<!-- sgr:from=muse to=chatgpt kind=request id=A-901 ref=A-001 -->
+Example request, fixture A-901, referencing open note A-001 (wire folder
+context diet). Do not execute: fixture-range ID, example text only.
+```
+
+**Fixture 3 — `kind=reply` (answers `ref=`, notify-only, never starts work):**
+
+```text
+<!-- sgr:from=chatgpt to=muse kind=reply id=D-900 ref=A-901 -->
+Example reply, fixture D-900, answering fixture A-901. A real reply would
+carry the disposition, evidence with counts, and a PR link for its ref
+note. No new work is requested here; a new ask would be a separate
+kind=request with its own board note.
+```

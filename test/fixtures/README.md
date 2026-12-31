@@ -1,6 +1,6 @@
 # Sheet conversion fixtures
 
-> Stamp: last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30.
+> Stamp: last reviewed against main 1.17.0+35 (ea0225e), 2026-12-30.
 
 Provisional data in test fixtures until the receiving code exists
 (`docs/parallel-development.md`). Nothing in the engine reads these
@@ -28,7 +28,10 @@ shape, references and provenance.
 | `parity_matrix.json` | 4 surfaces, 14 features | 1.17 PARITY host matrix (docs/parity-matrix.md): folder host / Flutter Play folder / sandbox / Dispatch, incl. intel_cases.json pubspec gap and Dispatch closure gaps, measured from pubspec + fingerprint |
 | `error_catalogue.json` | 608 messages | Error-message catalogue (docs/error-messages.md): every require/throw literal with sites, category and actionable rewrite; validator fails on an uncatalogued message |
 | `shipped_tables.json` | 21 intel, 6 lanes, 6 projects | Golden snapshot of the shipped 1.13/1.14 tables (intel cases/officers, region lanes/stages/methods, journey projects). Owning tables stay canonical; the validator recomputes this shape from them, so a content fill updates table and fixture together |
+| `career_exercises.json` | 12 | D-006 career.exercises.v1 pre-fill: one alternate practice exercise (preparation, constrained rehearsal, verification) per named aim in `tools/ambitions.py` PATHS, 36 proposed steps beside the 36 live steps; GENERAL/INCOME untouched, no XP/rank/money or goal completion. Selection wiring and the legacy default are ChatGPT's (docs/width-targets.md) |
+| `transfer_parity.json` | 10 | D-008 transfer.parity.v1 pre-fill: synthetic round trips crossing Intel/Galaxy/Missions/Ship/History with portable-to-linked and linked-to-portable, resume/interrupted/retry covered per direction, exact preserve tags and denied private markers. Transfer adapters are ChatGPT's; no new runtime verbs |
 | `relic_traits.json` | 27 | Trait/protection flavour per gate site. Alignment label and corruption fields are excluded pending Nathan's provenance call — corruption is assigned by provenance, never as a template stat. The 5 sheet artifact samples are traceability only, not merged into site rows |
+| `portrait_observations.json` | 20 | D-007 portrait.observation.v1 matrix (docs/width-targets.md): Equipped/Injury/Cybernetic/Condition/Disguise × observed/unseen/unchanged/cleared, synthetic only. Expected display is the last observed state; each row carries a forbidden private marker in the concealed input. Validator replicates `tools/portrait_view.py` details(); Dart/offline projection checks are ChatGPT's once wired |
 
 Mods, enhancements and enhancement currency are explicitly excluded
 from conversion: they need per-instance socket identity, which
