@@ -8,6 +8,8 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              career_exercise_errors,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
+                             FORCE_VOCAB_SHIPPED,
+                             force_vocabulary_errors,
                              transfer_parity_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -184,6 +186,41 @@ class PrefillFixtureTests(unittest.TestCase):
         mutated['rows'][2]['forbidden'] = []
         self.assertIn('reunion.knowledge',
                       self._checks(reunion_knowledge_errors(mutated)))
+
+
+    def test_force_vocabulary_addition_and_mutations(self):
+        import copy
+        fixture = self._load('force_vocabulary.json')
+        shipped = copy.deepcopy(FORCE_VOCAB_SHIPPED)
+        self.assertEqual(
+            force_vocabulary_errors(fixture, shipped), [])
+        self.assertEqual(len(fixture['rows']), 4)
+        self.assertEqual(len(fixture['alias_cases']), 10)
+        # Omitted rename row fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(mutated, shipped)))
+        # Changed replacement wording fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][1]['new'] = 'Sith Adept'
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(mutated, shipped)))
+        # Alias case resolving to the old term fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['alias_cases'][0]['resolved'] = 'Sorcerer'
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(mutated, shipped)))
+        # A new shipped occurrence fails.
+        grown = copy.deepcopy(shipped)
+        grown['lib/core/sites.dart']['magick'] += 1
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(fixture, grown)))
+        # A landed rename makes the record stale and fails.
+        shrunk = copy.deepcopy(shipped)
+        shrunk['lib/core/npc_catalog.dart']['sorcerer'] -= 1
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(fixture, shrunk)))
 
 
 if __name__ == '__main__':

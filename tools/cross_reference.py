@@ -17,8 +17,10 @@ decision), crate-theme resolution, vocabulary/secrecy agreement,
 the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
 salvage corpus, unified policy), the engine input fixtures, and the
-portrait observation fixture (D-007 synthetic 5x4 matrix), and the
-reunion knowledge fixture (D-010 synthetic 3x2x2 matrix). It
+portrait observation fixture (D-007 synthetic 5x4 matrix), the
+reunion knowledge fixture (D-010 synthetic 3x2x2 matrix), and the
+A-008 Force/ichor vocabulary fixture (drafted renames, alias cases,
+exact shipped magick/sorcerer counts). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -410,6 +412,55 @@ TRANSFER_APPROVED = {
     'TP009': ('Ship', 'linked-to-portable', 'retry'),
     'TP010': ('History', 'linked-to-portable', 'resume'),
 }
+# A-008 force.vocabulary.v1: Force/ichor wording draft accepted for
+# 1.17 (docs/assignments.md). ChatGPT: draft wording, preserve legacy
+# IDs, test aliases before renaming. The four old values below are
+# still the shipped catalog/site strings; renaming them touches the
+# Dispatch closure (rebuild + fingerprint, LENGTH) and saved
+# class/path/foe-family strings (alias resolution on load), so this
+# record pins the replacement wording and the exact shipped counts.
+# Any new magick/sorcerer occurrence fails; a count dropping below
+# the record means a rename landed and the record is stale.
+# value: (old, new, kind, owner)
+FORCE_VOCAB_APPROVED = {
+    'FV001': ('Sorcerer', 'Dark Ritualist', 'class', 'SITH'),
+    'FV002': ('Sith Sorcerer', 'Sith Ritualist', 'class', 'SITH'),
+    'FV003': ('Dathomiri Magick', 'Dathomiri Ichor', 'path', 'NIGH'),
+    'FV004': ('magick-twisted sentries', 'ichor-twisted sentries',
+              'foe-family', 'LOC005'),
+}
+# Exact magick/sorcerer occurrence counts in shipped surfaces at
+# 1.18.0+36 (e3fa50a). Historical docs (update-proposal), the
+# gamesave mirror and assets/workshop archives are excluded: they
+# are provenance records, never edited. Compiled HTML counts are
+# the Dispatch/NPC-compiler/portrait-studio builds of the lib rows.
+FORCE_VOCAB_SHIPPED = {
+    'lib/core/npc_catalog.dart': {'magick': 1, 'sorcerer': 2},
+    'lib/core/inhabitants.dart': {'magick': 1, 'sorcerer': 0},
+    'lib/core/sites.dart': {'magick': 1, 'sorcerer': 0},
+    'SGR-Gate-Dispatch.html': {'magick': 3, 'sorcerer': 2},
+    'docs/SGR-NPC-Compiler.html': {'magick': 2, 'sorcerer': 4},
+    'docs/SGR-Portrait-Studio.html': {'magick': 1, 'sorcerer': 2},
+    'tools/preview/npc-original.html': {'magick': 1, 'sorcerer': 2},
+}
+# Alias resolution contract for saved strings: exact, case-sensitive
+# old value resolves to the new value; the new value and every
+# unrelated value resolve to themselves (FV110 pins case-sensitivity
+# so a lowercase free-text mention is never rewritten).
+FORCE_VOCAB_ALIASES = {
+    'FV101': ('class', 'Sorcerer', 'Dark Ritualist'),
+    'FV102': ('class', 'Sith Sorcerer', 'Sith Ritualist'),
+    'FV103': ('class', 'Dark Ritualist', 'Dark Ritualist'),
+    'FV104': ('class', 'Sith Ritualist', 'Sith Ritualist'),
+    'FV105': ('path', 'Dathomiri Magick', 'Dathomiri Ichor'),
+    'FV106': ('path', 'Dathomiri Ichor', 'Dathomiri Ichor'),
+    'FV107': ('foe-family', 'magick-twisted sentries',
+              'ichor-twisted sentries'),
+    'FV108': ('foe-family', 'ichor-twisted sentries',
+              'ichor-twisted sentries'),
+    'FV109': ('class', 'Warrior', 'Warrior'),
+    'FV110': ('class', 'sorcerer', 'sorcerer'),
+}
 
 
 def _fixture_envelope_errors(fixture, schema, source, check_name):
@@ -771,6 +822,103 @@ def reunion_knowledge_errors(fixture):
     for row_id in sorted(set(canonical) - seen_ids):
         errors.append((name, row_id,
                        f'omitted approved reunion case {row_id}'))
+def force_vocabulary_errors(fixture, shipped_counts):
+    """A-008 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    shipped_counts maps each FORCE_VOCAB_SHIPPED surface to its
+    {'magick': n, 'sorcerer': n} occurrence counts, measured by the
+    caller so mutations can simulate a new occurrence (excess) and
+    a landed rename (stale record) without touching the tree.
+    """
+    name = 'force.vocabulary'
+    errors = _fixture_envelope_errors(
+        fixture, 'force.vocabulary.v1', 'docs/vocabulary.md', name)
+    if errors:
+        return errors
+    rows = fixture['rows']
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'each row must be an object'))
+            continue
+        row_id = row.get('id')
+        if row_id in seen:
+            errors.append((name, str(row_id),
+                           f'duplicate force vocabulary row {row_id}'))
+        seen.add(row_id)
+        approved = FORCE_VOCAB_APPROVED.get(row_id)
+        if approved is None:
+            errors.append((name, str(row_id),
+                           f'unknown force vocabulary row {row_id}'))
+            continue
+        old, new, kind, owner = approved
+        if (row.get('old'), row.get('new'), row.get('kind'),
+                row.get('owner')) != approved:
+            errors.append((name, row_id,
+                           f'{row_id} must pin {old!r} -> {new!r} '
+                           f'({kind}, {owner}), got '
+                           f"{row.get('old')!r} -> {row.get('new')!r} "
+                           f"({row.get('kind')}, {row.get('owner')})"))
+        if not str(row.get('preserved', '')).strip():
+            errors.append((name, row_id,
+                           f'{row_id} must state the preserved ID'))
+        surfaces = str(row.get('surfaces', '')).split('|')
+        if not surfaces or any(s not in FORCE_VOCAB_SHIPPED
+                               for s in surfaces):
+            errors.append((name, row_id,
+                           f'{row_id} surfaces must name shipped '
+                           f'surfaces only, got {surfaces}'))
+    for row_id in sorted(set(FORCE_VOCAB_APPROVED) - seen):
+        errors.append((name, row_id,
+                       f'omitted approved vocabulary row {row_id}'))
+    cases = fixture.get('alias_cases')
+    if not isinstance(cases, list):
+        errors.append((name, 'alias_cases',
+                       'alias_cases must be a list'))
+        cases = []
+    seen_cases = set()
+    resolve = {old: new for old, new, _k, _o
+               in FORCE_VOCAB_APPROVED.values()}
+    for case in cases:
+        if not isinstance(case, dict):
+            errors.append((name, 'alias_case',
+                           'each alias case must be an object'))
+            continue
+        case_id = case.get('id')
+        if case_id in seen_cases:
+            errors.append((name, str(case_id),
+                           f'duplicate alias case {case_id}'))
+        seen_cases.add(case_id)
+        approved = FORCE_VOCAB_ALIASES.get(case_id)
+        if approved is None:
+            errors.append((name, str(case_id),
+                           f'unknown alias case {case_id}'))
+            continue
+        field, given, resolved = approved
+        if (case.get('field'), case.get('input'),
+                case.get('resolved')) != approved:
+            errors.append((name, case_id,
+                           f'{case_id} must pin {field} {given!r} '
+                           f'-> {resolved!r}'))
+        if resolve.get(given, given) != resolved:
+            errors.append((name, case_id,
+                           f'{case_id} alias {given!r} does not '
+                           f'resolve to {resolved!r}'))
+    for case_id in sorted(set(FORCE_VOCAB_ALIASES) - seen_cases):
+        errors.append((name, case_id,
+                       f'omitted alias case {case_id}'))
+    for surface, want in FORCE_VOCAB_SHIPPED.items():
+        got = shipped_counts.get(surface)
+        if got != want:
+            errors.append((name, surface,
+                           f'{surface} magick/sorcerer counts are '
+                           f'{got}, recorded {want}: a new occurrence '
+                           f'breaks the Force lock, a drop means the '
+                           f'rename landed and this record is stale'))
+    for surface in sorted(set(shipped_counts)
+                          - set(FORCE_VOCAB_SHIPPED)):
+        errors.append((name, surface,
+                       f'unrecorded shipped surface {surface}'))
     return errors
 
 
@@ -4209,6 +4357,36 @@ def check(root):
             rep.error('reunion.knowledge', 'intel.py',
                       'source tools/intel.py no longer declares '
                       'proof()/custody; re-review D-010 owners')
+    # --- Force vocabulary fixture (A-008) ------------------------------
+    # test/fixtures/force_vocabulary.json pins the drafted Force/ichor
+    # replacements and the exact magick/sorcerer counts still shipped,
+    # so the terms cannot spread before ChatGPT wires the rename
+    # (Dispatch rebuild + saved-string alias resolution, LENGTH) and
+    # the record goes stale the moment the rename lands.
+    force_src = _read(root, 'test/fixtures/force_vocabulary.json')
+    if not force_src:
+        rep.skipped.append('force vocabulary fixture (absent)')
+    else:
+        force_fixture, force_dupes = _json_no_dupes(force_src)
+        if force_dupes:
+            rep.error('force.vocabulary', 'force_vocabulary',
+                      f'fixture has duplicate keys {force_dupes}')
+        shipped_counts = {
+            surface: {'magick': len(re.findall(
+                          'magick', _read(root, surface), re.I)),
+                      'sorcerer': len(re.findall(
+                          'sorcerer', _read(root, surface), re.I))}
+            for surface in FORCE_VOCAB_SHIPPED}
+        for check_name, key, message in force_vocabulary_errors(
+                force_fixture, shipped_counts):
+            rep.error(check_name, key, message)
+        vocab_doc = _read(root, 'docs/vocabulary.md')
+        for old, new, _kind, _owner in FORCE_VOCAB_APPROVED.values():
+            if old not in vocab_doc or new not in vocab_doc:
+                rep.error('force.vocabulary', old,
+                          f'docs/vocabulary.md must record the '
+                          f'A-008 alias {old!r} -> {new!r}')
+
     # --- portrait observation fixture (D-007) ----------------------------
     # test/fixtures/portrait_observations.json is the synthetic
     # portrait.observation.v1 matrix (docs/width-targets.md): five
