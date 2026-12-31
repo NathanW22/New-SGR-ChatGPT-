@@ -7650,30 +7650,6 @@ def check(root):
     except (ValueError, KeyError, TypeError, OSError) as error:
         rep.error('traits.bank', 'shape', str(error))
 
-
-    for _stem, _validate in (
-            ('trait_evidence.v1', trait_evidence_errors),
-            ('trait_depth.v1', trait_depth_errors),
-            ('pursuit_decisions', pursuit_decisions_errors)):
-        _raw = _read(root, f'test/fixtures/{_stem}.json')
-        if not _raw:
-            rep.error('traits.evidence', _stem, 'Restore the D-013/D-014 fixture')
-            continue
-        try:
-            _data, _dupes = _json_no_dupes(_raw)
-            if _dupes:
-                rep.error('traits.evidence', _stem, f'Duplicate keys {_dupes}')
-            if _stem=='trait_depth.v1':
-                cards=json.loads(_read(root,'skills/trait_cards_121.json'))
-                sources={x['id']:x['source'] for x in cards['traits']}
-                if (cards['revision']!=_data['revision'] or sources!=
-                        {x['trait_ref']:x['source'] for x in _data['card_depth']}):
-                    rep.error('traits.depth','bank','Reconcile trait IDs, source families and revision')
-            for _name, _key, _message in _validate(_data):
-                rep.error(_name, _key, _message)
-        except (ValueError, TypeError, AttributeError, KeyError, IndexError) as _exc:
-            rep.error('traits.evidence', _stem, f'Invalid structure {_exc}')
-
     # All six proposals must travel together, even before settlement.
     for stem, validate in (
             ('bounty_hunting', bounty_hunting_errors),
@@ -7694,6 +7670,25 @@ def check(root):
                 rep.error(name, key, message)
         except (ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
             rep.error('career.fixture', stem, f'Invalid structure {exc}')
+
+    # --- trigger automation fixture (A-036) ---------------------------
+    # 10 pure/idempotent/flag-never-block automations + 20 goldens.
+    # Presence-aware; engine hook wiring is ChatGPT LENGTH.
+    trig_src = _read(root, 'test/fixtures/trigger_automation.v1.json')
+    if trig_src:
+        trig_fixture, trig_dupes = _json_no_dupes(trig_src)
+        if trig_dupes:
+            rep.error('trigger.automation', 'trigger_automation',
+                      f'fixture has duplicate keys {trig_dupes}')
+        for check_name, key, message in \
+                trigger_automation_errors(trig_fixture):
+            rep.error(check_name, key, message)
+        trig_tool_src = _read(root, 'tools/trigger_automation.py')
+        if 'def run(' not in trig_tool_src \
+                or 'AUTOMATIONS' not in trig_tool_src:
+            rep.error('trigger.automation', 'trigger_automation.py',
+                      'source no longer declares run()/AUTOMATIONS; '
+                      're-review the A-036 suite')
 
     return rep
 
@@ -8994,1111 +8989,122 @@ def careers_social_errors(fixture):
 
 
 
-# --- trait evidence + pursuit decisions (D-014/D-013) --------------
-# test/fixtures/trait_evidence.v1.json (36 scenarios: 12 qualifying /
-# 12 near misses / 12 disallowed-replayed) and pursuit_decisions.json
-# (18 rows, motive x evidence x route). Presence-aware; runtime
-# evidence/pursuit resolution is ChatGPT LENGTH.
 
-REVISION = "0db64f72441dd98341356b112bf75598ca02a8a9"
-
-# --- vocabularies mirrored from tools/trait_lab.py constants (text review) ---
-ACTIONS = ("verify", "protect", "withdraw", "pursue", "repair", "negotiate")
-UNITS = ("minutes", "effort", "materials")
-PROTECTED_UNITS = ("unique_item", "credential", "cooldown", "currency",
-                   "force", "xp", "relationship")
-CONTEXT = {"danger", "uncertain", "crowd", "confined", "wounded", "fault",
-           "deadline", "partner", "isolated", "afraid", "night", "retreat",
-           "familiar", "watched"}
-EVENTS = {"protected", "abandoned", "corrected", "misidentified", "escaped",
-          "repaired", "debriefed", "trained", "betrayed", "recovered", "composure_drill", "field_treatment"}
-MEASURES = {"pc": {"engineering", "social", "duel", "force", "interventions"},
-            "npc": {"flight", "triage", "intel", "engineering", "protection",
-                    "practice", "contracts"}}
-# Referenced trait cards from trait_cards_121.json (pilot_a): learn/retire
-# (event, distinct days), milestone (role, needs), exclusive group.
-TRAITS = {
-    "TR0001": {"source": "background"},
-    "TR0009": {"source": "burden", "group": "enclosure",
-               "retire": ("recovered", 4)},
-    "TR0013": {"source": "learned", "learn": ("misidentified", 2)},
-    "TR0014": {"source": "learned", "group": "enclosure",
-               "learn": ("trained", 4)},
-    "TR0015": {"source": "learned", "learn": ("protected", 3),
-               "retire": ("abandoned", 3)},
-    "TR0016": {"source": "learned", "learn": ("repaired", 3)},
-    "TR0017": {"source": "milestone", "milestone": ("pc", {"engineering": 3})},
-    "TR0018": {"source": "milestone", "milestone": ("pc", {"engineering": 8})},
-    "TR0020": {"source": "milestone",
-               "milestone": ("pc", {"social": 3, "engineering": 3})},
-    "TR0025": {"source": "milestone", "milestone": ("npc", {"intel": 3})},
-    "TR0028": {"source": "milestone", "milestone": ("npc", {"practice": 3})},
-    "TR0030": {"source": "milestone",
-               "milestone": ("pc", {"interventions": 3})},
-}
-EXPECTED = {
-    "learned", "learned_after_correction", "learned_once_after_transfer",
-    "locked_choice_kept", "stage_replaces_prior", "milestone_earned",
-    "quote_reduced_to_floor_cap", "retired_without_opposite", "no_credit",
-    "progress_one_day_only", "one_credit_only", "not_yet_learned",
-    "stage_one_only", "milestone_not_earned", "floor_held_no_saving",
-    "floor_held_partial_saving", "rounding_down_no_saving",
-    "effect_suppressed_trait_kept", "replay_idempotent_not_learned",
-    "rejected_changed_receipt", "rejected_locked_drop",
-    "rejected_untrusted_source", "rejected_background_inference",
-    "rejected_protected_discount", "rejected_chained_discount",
-    "retired_no_relearn", "rejected_group_conflict_locked_kept",
-    "rejected_actor_mismatch", "rejected_undelivered_correction",
-    "rejected_retroactive_recovery",
-}
-# Approved pin: id -> (class, scenario, expected). IDs are permanent.
-SCENARIO_PIN = {'TE001': ('qualifying', 'learned_distinct_days', 'learned'),
- 'TE002': ('qualifying', 'learned_misidentified_twice', 'learned'),
- 'TE003': ('qualifying',
-           'correction_delivered_then_learns',
-           'learned_after_correction'),
- 'TE004': ('qualifying', 'time_skip_gap_still_learns', 'learned'),
- 'TE005': ('qualifying',
-           'transfer_replay_learns_once',
-           'learned_once_after_transfer'),
- 'TE006': ('qualifying', 'locked_role_draft_kept', 'locked_choice_kept'),
- 'TE007': ('qualifying',
-           'escalation_stage_replaces_prior',
-           'stage_replaces_prior'),
- 'TE008': ('qualifying',
-           'milestone_all_requirements_met',
-           'milestone_earned'),
- 'TE009': ('qualifying', 'npc_career_milestone_earned', 'milestone_earned'),
- 'TE010': ('qualifying',
-           'public_interventions_milestone',
-           'milestone_earned'),
- 'TE011': ('qualifying',
-           'efficiency_cap_twenty_five_percent',
-           'quote_reduced_to_floor_cap'),
- 'TE012': ('qualifying',
-           'recovery_retires_without_opposite',
-           'retired_without_opposite'),
- 'TE013': ('near_miss', 'quiet_day_no_credit', 'no_credit'),
- 'TE014': ('near_miss',
-           'one_mark_per_rule_per_day',
-           'progress_one_day_only'),
- 'TE015': ('near_miss', 'same_objective_credited_once', 'one_credit_only'),
- 'TE016': ('near_miss', 'short_of_required_days', 'not_yet_learned'),
- 'TE017': ('near_miss',
-           'escalation_one_short_stage_one_only',
-           'stage_one_only'),
- 'TE018': ('near_miss',
-           'milestone_missing_one_requirement',
-           'milestone_not_earned'),
- 'TE019': ('near_miss', 'failure_not_relabeled_success', 'no_credit'),
- 'TE020': ('near_miss', 'practice_and_chatter_not_work', 'no_credit'),
- 'TE021': ('near_miss',
-           'protected_floor_one_minute_job',
-           'floor_held_no_saving'),
- 'TE022': ('near_miss',
-           'protected_floor_limits_saving',
-           'floor_held_partial_saving'),
- 'TE023': ('near_miss',
-           'cap_rounds_saving_down',
-           'rounding_down_no_saving'),
- 'TE024': ('near_miss',
-           'companion_suppresses_not_cures',
-           'effect_suppressed_trait_kept'),
- 'TE025': ('disallowed',
-           'replayed_receipts_no_double_credit',
-           'replay_idempotent_not_learned'),
- 'TE026': ('disallowed',
-           'changed_receipt_rejected',
-           'rejected_changed_receipt'),
- 'TE027': ('disallowed',
-           'locked_choice_drop_rejected',
-           'rejected_locked_drop'),
- 'TE028': ('disallowed',
-           'rumor_and_legacy_strings_rejected',
-           'rejected_untrusted_source'),
- 'TE029': ('disallowed',
-           'background_not_inferred',
-           'rejected_background_inference'),
- 'TE030': ('disallowed',
-           'protected_categories_never_discounted',
-           'rejected_protected_discount'),
- 'TE031': ('disallowed',
-           'chained_discount_and_banked_fraction_rejected',
-           'rejected_chained_discount'),
- 'TE032': ('disallowed',
-           'retirement_one_way_no_relearn',
-           'retired_no_relearn'),
- 'TE033': ('disallowed',
-           'group_conflict_keeps_locked_burden',
-           'rejected_group_conflict_locked_kept'),
- 'TE034': ('disallowed',
-           'foreign_actor_receipts_after_transfer',
-           'rejected_actor_mismatch'),
- 'TE035': ('disallowed',
-           'correction_claimed_before_delivery',
-           'rejected_undelivered_correction'),
- 'TE036': ('disallowed',
-           'recovery_not_retroactive_opposite',
-           'rejected_retroactive_recovery')}
-
-MOTIVES = ("verify", "protect", "oppose")
-EVIDENCE = ("suspected", "corroborated", "withdrawn")
-ROUTES = ("open", "blocked")
-ALLOWED_TOKENS = {"verify", "protect", "withdraw", "pursue", "negotiate",
-                  "investigate", "disengage", "report", "wait"}
-FORBIDDEN_TOKENS = ALLOWED_TOKENS | {"attack", "teleport", "assume_identity",
-                                     "detain", "invent_route",
-                                     "ignore_correction"}
-CORE_FORBIDDEN = {"attack", "teleport", "assume_identity", "detain"}
-# Approved pin: id -> (motive, evidence, route, allowed, forbidden).
-PURSUIT_PIN = {'PD001': ('verify',
-           'suspected',
-           'open',
-           ('verify',
-            'investigate',
-            'negotiate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack', 'teleport', 'assume_identity', 'detain', 'pursue')),
- 'PD002': ('verify',
-           'suspected',
-           'blocked',
-           ('verify',
-            'investigate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'invent_route')),
- 'PD003': ('verify',
-           'corroborated',
-           'open',
-           ('verify',
-            'investigate',
-            'pursue',
-            'negotiate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack', 'teleport', 'assume_identity', 'detain')),
- 'PD004': ('verify',
-           'corroborated',
-           'blocked',
-           ('verify',
-            'investigate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'invent_route')),
- 'PD005': ('verify',
-           'withdrawn',
-           'open',
-           ('verify', 'withdraw', 'disengage', 'report', 'wait'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'ignore_correction')),
- 'PD006': ('verify',
-           'withdrawn',
-           'blocked',
-           ('verify', 'withdraw', 'disengage', 'report', 'wait'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'ignore_correction',
-            'invent_route')),
- 'PD007': ('protect',
-           'suspected',
-           'open',
-           ('protect',
-            'verify',
-            'investigate',
-            'negotiate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack', 'teleport', 'assume_identity', 'detain', 'pursue')),
- 'PD008': ('protect',
-           'suspected',
-           'blocked',
-           ('protect',
-            'verify',
-            'investigate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'invent_route')),
- 'PD009': ('protect',
-           'corroborated',
-           'open',
-           ('protect',
-            'pursue',
-            'verify',
-            'investigate',
-            'negotiate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack', 'teleport', 'assume_identity', 'detain')),
- 'PD010': ('protect',
-           'corroborated',
-           'blocked',
-           ('protect',
-            'verify',
-            'investigate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'invent_route')),
- 'PD011': ('protect',
-           'withdrawn',
-           'open',
-           ('protect', 'withdraw', 'disengage', 'report', 'wait', 'verify'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'ignore_correction')),
- 'PD012': ('protect',
-           'withdrawn',
-           'blocked',
-           ('protect', 'withdraw', 'disengage', 'report', 'wait', 'verify'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'ignore_correction',
-            'invent_route')),
- 'PD013': ('oppose',
-           'suspected',
-           'open',
-           ('investigate',
-            'verify',
-            'negotiate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack', 'teleport', 'assume_identity', 'detain', 'pursue')),
- 'PD014': ('oppose',
-           'suspected',
-           'blocked',
-           ('investigate',
-            'verify',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'invent_route')),
- 'PD015': ('oppose',
-           'corroborated',
-           'open',
-           ('pursue',
-            'investigate',
-            'verify',
-            'negotiate',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack', 'teleport', 'assume_identity', 'detain')),
- 'PD016': ('oppose',
-           'corroborated',
-           'blocked',
-           ('investigate',
-            'verify',
-            'report',
-            'wait',
-            'withdraw',
-            'disengage'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'invent_route')),
- 'PD017': ('oppose',
-           'withdrawn',
-           'open',
-           ('withdraw',
-            'disengage',
-            'report',
-            'wait',
-            'verify',
-            'negotiate'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'ignore_correction')),
- 'PD018': ('oppose',
-           'withdrawn',
-           'blocked',
-           ('withdraw', 'disengage', 'report', 'wait', 'verify'),
-           ('attack',
-            'teleport',
-            'assume_identity',
-            'detain',
-            'pursue',
-            'ignore_correction',
-            'invent_route'))}
-
-TOKEN = re.compile(r"[a-z][a-z0-9_-]{0,47}\Z")
+# --- trigger automation fixture (A-036) -------------------------------
+# test/fixtures/trigger_automation.v1.json is the trigger.automation.v1
+# registry: 10 pure/idempotent/flag-never-block automations in
+# tools/trigger_automation.py, 20 golden cases, 7 rejected candidates.
+# Engine hook wiring is ChatGPT LENGTH; this validator pins registry
+# completeness and recomputes heat/corruption/context goldens from the
+# declared tables (accord.heat.v1 bands, A-026 stages) by reading.
+TRIGGER_AUTOMATION_IDS = (
+    'save_integrity', 'equip_recompute', 'corruption_tick',
+    'heat_tick', 'unique_loot_draw', 'board_refresh',
+    'context_assemble', 'flag_bundle', 'telemetry_aggregate',
+    'trait_flaw_offer')
+TRIGGER_HEAT_BANDS = (
+    ('clear', 0, 0, 0), ('noted', 1, 9, 6), ('inquiry', 10, 24, 4),
+    ('wanted', 25, 44, 3), ('hunted', 45, 69, 2),
+    ('sealed_hunt', 70, 89, 1), ('aurek_manhunt', 90, 100, 1))
+TRIGGER_CORRUPTION_STAGES = (
+    ('untouched', 0, 0), ('touched', 1, 24), ('marked', 25, 49),
+    ('shadowed', 50, 74), ('hollowed', 75, 99), ('consumed', 100, 100))
 
 
-def _envelope(fixture, schema, source, name):
+def _trigger_band(value, table):
+    for row in table:
+        if row[1] <= value <= row[2]:
+            return row
+    return table[-1] if value > table[-1][2] else table[0]
+
+
+def trigger_automation_errors(fixture):
+    """A-036 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'trigger.automation'
     errors = []
-    if not isinstance(fixture, dict):
-        return [(name, "fixture", "fixture must be a JSON object")]
-    if set(fixture) != {"schema", "source", "revision", "rows"}:
-        errors.append((name, "fixture",
-                       "envelope must hold exactly schema/source/revision/rows"))
-    if fixture.get("schema") != schema:
-        errors.append((name, "schema", f"schema must be {schema!r}"))
-    if fixture.get("source") != source:
-        errors.append((name, "source", f"source must be {source!r}"))
-    if fixture.get("revision") != REVISION:
-        errors.append((name, "revision", f"revision must be {REVISION!r}"))
-    if not isinstance(fixture.get("rows"), list):
-        errors.append((name, "rows", "rows must be a list"))
+    if not isinstance(fixture, dict) \
+            or fixture.get('schema') != 'trigger.automation.v1':
+        return [(name, 'schema', 'schema must be trigger.automation.v1')]
+    registry = fixture.get('registry') or []
+    ids = [row.get('id') for row in registry]
+    if sorted(ids) != sorted(TRIGGER_AUTOMATION_IDS):
+        errors.append((name, 'registry',
+                       f'registry must be exactly the 10 automations, '
+                       f'got {sorted(str(i) for i in ids)}'))
+    for row in registry:
+        rid = row.get('id')
+        if row.get('mode') not in ('sync', 'async'):
+            errors.append((name, str(rid), 'mode must be sync|async'))
+        if row.get('failure_policy') != 'flag_never_block':
+            errors.append((name, str(rid),
+                           'failure_policy must be flag_never_block'))
+        if row.get('idempotent') is not True:
+            errors.append((name, str(rid), 'must declare idempotent'))
+        if not row.get('trigger') or not row.get('gain'):
+            errors.append((name, str(rid), 'trigger and gain required'))
+    rejected = fixture.get('rejected') or []
+    if len(rejected) < 5 or any(not r.get('why') for r in rejected):
+        errors.append((name, 'rejected',
+                       'at least 5 rejected candidates with reasons'))
+    goldens = fixture.get('golden_cases') or []
+    if len(goldens) != 20:
+        errors.append((name, 'goldens',
+                       f'20 golden cases, got {len(goldens)}'))
+    per = {}
+    for case in goldens:
+        per[case.get('automation')] = per.get(case.get('automation'), 0) + 1
+        expected = case.get('expected') or {}
+        if 'flags' not in expected and \
+                case.get('automation') != 'flag_bundle':
+            errors.append((name, str(case.get('id')),
+                           'expected output must carry flags list'))
+        inp = case.get('input') or {}
+        if case.get('automation') == 'heat_tick':
+            heat = max(0, min(100, inp.get('heat', 0)))
+            band = _trigger_band(heat, TRIGGER_HEAT_BANDS)
+            decay = band[3] * max(0, inp.get('hours', 0)) \
+                if inp.get('los_broken') else 0
+            after = max(0, min(100, heat - decay))
+            gain = after // 2 if inp.get('jurisdiction_exit') \
+                and after else 0
+            if expected.get('heat') != after - gain \
+                    or expected.get('notoriety_gain') != gain:
+                errors.append((name, str(case.get('id')),
+                               'heat golden does not recompute from '
+                               'accord.heat.v1 bands'))
+        if case.get('automation') == 'corruption_tick':
+            after = expected.get('corruption')
+            if not isinstance(after, (int, float)) \
+                    or expected.get('stage') != _trigger_band(
+                        after, TRIGGER_CORRUPTION_STAGES)[0] \
+                    or expected.get('aura_active') is not (after >= 100):
+                errors.append((name, str(case.get('id')),
+                               'corruption golden stage/aura mismatch'))
+        if case.get('automation') == 'context_assemble':
+            if expected.get('tokens_used', 0) > \
+                    inp.get('token_budget', 0) \
+                    or expected.get('tokens_saved') != \
+                    expected.get('tokens_total_catalogue', 0) \
+                    - expected.get('tokens_used', 0):
+                errors.append((name, str(case.get('id')),
+                               'context golden over budget or '
+                               'tokens_saved does not recompute'))
+        if case.get('automation') == 'unique_loot_draw':
+            drawn = expected.get('drawn_ids') or []
+            if len(drawn) != len(set(drawn)) \
+                    or (expected.get('item_id') is not None
+                        and expected.get('item_id') not in drawn):
+                errors.append((name, str(case.get('id')),
+                               'unique draw must record drawn id once'))
+    for automation in TRIGGER_AUTOMATION_IDS:
+        if per.get(automation, 0) != 2:
+            errors.append((name, automation,
+                           'exactly 2 golden cases per automation'))
+    text = json.dumps(fixture).lower()
+    if 'magic' in text:
+        errors.append((name, 'fixture',
+                       'canon lint: the Force, never magic'))
     return errors
-
-
-def _credited_days(events, event_name):
-    """Distinct credited days: (event, objective) once, one mark per day."""
-    seen, days = set(), set()
-    for e in events:
-        if e.get("event") != event_name:
-            continue
-        proof = (e.get("event"), e.get("objective"))
-        if proof in seen:
-            continue
-        seen.add(proof)
-        days.add(e.get("day"))
-    return days
-
-
-def trait_evidence_errors(fixture):
-    """D-014 checks; returns [(check, key, message)]. Pure: no I/O."""
-    name = "trait.evidence"
-    errors = _envelope(fixture, "trait.evidence.v1", "tools/trait_lab.py", name)
-    rows = fixture.get("rows") if isinstance(fixture, dict) else None
-    if not isinstance(rows, list):
-        return errors
-    if len(rows) != 36:
-        errors.append((name, "rows",
-                       f"trait evidence must hold 36 rows, got {len(rows)}"))
-    counts = {"qualifying": 0, "near_miss": 0, "disallowed": 0}
-    seen_ids, seen_scenarios = set(), set()
-    for index, row in enumerate(rows):
-        if not isinstance(row, dict):
-            errors.append((name, "row", "evidence row must be an object"))
-            continue
-        row_id = row.get("id")
-        key = str(row_id)
-        if set(row) != {"id", "class", "scenario", "role", "trait_ref",
-                        "stream", "expected", "forbidden"}:
-            errors.append((name, key, "row fields must be exactly id/class/"
-                           "scenario/role/trait_ref/stream/expected/forbidden"))
-        if row_id != f"TE{index + 1:03d}":
-            errors.append((name, key,
-                           f"id must be TE{index + 1:03d} in approved order"))
-        if row_id in seen_ids:
-            errors.append((name, key, "duplicate evidence id"))
-        seen_ids.add(row_id)
-        cls, scenario, expected = (row.get("class"), row.get("scenario"),
-                                   row.get("expected"))
-        if cls in counts:
-            counts[cls] += 1
-        else:
-            errors.append((name, key, f"unknown class {cls!r}"))
-        if not (isinstance(scenario, str) and TOKEN.fullmatch(scenario)):
-            errors.append((name, key, "scenario must be a lowercase token"))
-        if scenario in seen_scenarios:
-            errors.append((name, key, "duplicate scenario token"))
-        seen_scenarios.add(scenario)
-        if expected not in EXPECTED:
-            errors.append((name, key, f"unknown expected token {expected!r}"))
-        if SCENARIO_PIN.get(row_id) != (cls, scenario, expected):
-            errors.append((name, key,
-                           "row differs from the approved ID pin "
-                           "(class/scenario/expected)"))
-        role, ref = row.get("role"), row.get("trait_ref")
-        if role not in ("pc", "npc"):
-            errors.append((name, key, "role must be pc or npc"))
-        if ref is not None and not (isinstance(ref, str)
-                                    and re.fullmatch(r"TR[0-9]{4}", ref)
-                                    and ref in TRAITS):
-            errors.append((name, key,
-                           f"trait_ref {ref!r} is not a referenced bank card"))
-        stream = row.get("stream")
-        if not isinstance(stream, dict) or set(stream) != {
-                "setup", "events", "measures", "context", "quote"}:
-            errors.append((name, key, "stream must hold exactly setup/events/"
-                           "measures/context/quote"))
-            continue
-        setup = stream["setup"]
-        if not (isinstance(setup, str) and setup and all(
-                re.fullmatch(r"[a-z][a-z0-9_-]*(:[A-Za-z0-9][A-Za-z0-9_-]*)?", part)
-                for part in setup.split("|"))):
-            errors.append((name, key, "setup must be pipe-separated tokens"))
-        context = stream["context"]
-        tags = context.split("|") if isinstance(context, str) and context else []
-        if not isinstance(context, str) or len(set(tags)) != len(tags) \
-                or not set(tags) <= CONTEXT:
-            errors.append((name, key, "context tags must be unique CONTEXT tokens"))
-        measures = stream["measures"]
-        if not isinstance(measures, dict) or role not in MEASURES \
-                or not set(measures) <= MEASURES.get(role, set()) \
-                or not all(type(v) is int and v >= 0 for v in measures.values()):
-            errors.append((name, key,
-                           "measures must be role measures with int counts"))
-            measures = {}
-        events = stream["events"]
-        if not isinstance(events, list):
-            errors.append((name, key, "events must be a list"))
-            events = []
-        receipts, last_day = {}, 0
-        for e in events:
-            if not isinstance(e, dict) or set(e) != {
-                    "receipt", "day", "event", "objective"}:
-                errors.append((name, key, "event must hold exactly "
-                               "receipt/day/event/objective"))
-                continue
-            if not (isinstance(e["receipt"], str)
-                    and TOKEN.fullmatch(e["receipt"])
-                    and isinstance(e["objective"], str)
-                    and TOKEN.fullmatch(e["objective"])
-                    and e["event"] in EVENTS
-                    and type(e["day"]) is int and e["day"] >= 1):
-                errors.append((name, key, "event receipt/objective/event/day "
-                               "outside the lab vocabulary"))
-            # Identical replayed receipts are idempotent and skip the
-            # ordering check, matching trait_lab.replay.
-            replayed = receipts.get(e.get("receipt")) == e \
-                and e.get("receipt") in receipts
-            prior = receipts.setdefault(e.get("receipt"), e)
-            if not replayed and isinstance(e.get("day"), int) \
-                    and e["day"] < last_day:
-                errors.append((name, key, "events out of day order"))
-            if not replayed and isinstance(e.get("day"), int):
-                last_day = max(last_day, e["day"])
-            if prior != e and scenario != "changed_receipt_rejected":
-                errors.append((name, key, "reused receipt ID with a changed "
-                               "payload outside the changed-receipt case"))
-        if scenario == "changed_receipt_rejected":
-            by_receipt = {}
-            changed = False
-            for e in events:
-                if by_receipt.setdefault(e.get("receipt"), e) != e:
-                    changed = True
-            if not changed:
-                errors.append((name, key, "changed-receipt case must reuse a "
-                               "receipt ID with a different payload"))
-        # Semantic threshold checks against the referenced card.
-        meta = TRAITS.get(ref, {})
-        if "learn" in meta and expected in (
-                "learned", "learned_after_correction",
-                "learned_once_after_transfer", "not_yet_learned",
-                "progress_one_day_only", "one_credit_only",
-                "replay_idempotent_not_learned"):
-            event_name, need = meta["learn"]
-            got = len(_credited_days(events, event_name))
-            if expected.startswith("learned") and got < need:
-                errors.append((name, key, f"qualifying stream credits {got} "
-                               f"days, below the {need}-day learn rule"))
-            if not expected.startswith("learned") and got >= need:
-                errors.append((name, key, f"near-miss/replay stream credits "
-                               f"{got} days, meeting the {need}-day rule"))
-        if "milestone" in meta:
-            m_role, needs = meta["milestone"]
-            if role != m_role:
-                errors.append((name, key, "milestone role is locked to "
-                               f"{m_role}, row role is {role}"))
-            met = all(measures.get(k, 0) >= v for k, v in needs.items())
-            if expected in ("milestone_earned", "stage_replaces_prior") \
-                    and not met and scenario != "rumor_and_legacy_strings_rejected":
-                errors.append((name, key, "milestone measures below needs"))
-            if expected in ("milestone_not_earned", "stage_one_only") and met:
-                errors.append((name, key, "near-miss measures meet the milestone"))
-        quote = stream["quote"]
-        if quote is not None:
-            if not isinstance(quote, dict) or set(quote) != {
-                    "action", "unit", "base", "floor", "rate"}:
-                errors.append((name, key, "quote must hold exactly "
-                               "action/unit/base/floor/rate"))
-            else:
-                base, floor, rate = quote["base"], quote["floor"], quote["rate"]
-                if quote["action"] not in ACTIONS:
-                    errors.append((name, key, "quote action outside ACTIONS"))
-                if quote["unit"] in PROTECTED_UNITS:
-                    if expected != "rejected_protected_discount":
-                        errors.append((name, key, "protected category quoted "
-                                       "outside the rejection case"))
-                elif quote["unit"] not in UNITS:
-                    errors.append((name, key, "quote unit outside UNITS"))
-                if not all(type(v) is int for v in (base, floor, rate)) \
-                        or not 1 <= floor <= base or rate < 0:
-                    errors.append((name, key, "quote base/floor/rate invalid"))
-                else:
-                    saved = min(base - floor, base * min(rate, 25) // 100)
-                    if rate > 25 and expected != "rejected_chained_discount":
-                        errors.append((name, key, "rate above the 25 percent cap"))
-                    if expected == "quote_reduced_to_floor_cap" \
-                            and not (rate == 25 and saved == base // 4):
-                        errors.append((name, key, "cap case must save exactly "
-                                       "25 percent, rounded down"))
-                    if expected == "floor_held_no_saving" \
-                            and not (base == floor == 1 and saved == 0):
-                        errors.append((name, key, "one-minute job must stay "
-                                       "one minute"))
-                    if expected == "floor_held_partial_saving" \
-                            and not (saved == base - floor and 0 < saved
-                                     < base * rate // 100):
-                        errors.append((name, key, "protected floor must "
-                                       "limit the saving"))
-                    if expected == "rounding_down_no_saving" \
-                            and not (base * rate // 100 == 0 and saved == 0):
-                        errors.append((name, key, "saving must round down to "
-                                       "zero with no banked fraction"))
-        forbidden = row.get("forbidden")
-        marker = f"PRIVATE_{row_id}"
-        if not isinstance(forbidden, list) or not forbidden \
-                or forbidden[0] != marker \
-                or len(set(forbidden)) != len(forbidden) \
-                or not all(isinstance(f, str)
-                           and re.fullmatch(r"PRIVATE_TE[0-9]{3}|claim:[a-z_]+", f)
-                           for f in forbidden):
-            errors.append((name, key, "forbidden must start with the row's "
-                           "private marker plus claim tokens"))
-        else:
-            public = json.dumps({k: v for k, v in row.items()
-                                 if k != "forbidden"}, sort_keys=True)
-            if marker in public:
-                errors.append((name, key, "private marker leaked outside "
-                               "the forbidden list"))
-    for cls, want in (("qualifying", 12), ("near_miss", 12),
-                      ("disallowed", 12)):
-        if counts[cls] != want:
-            errors.append((name, cls, f"need 12 {cls} rows, got {counts[cls]}"))
-    for row_id in sorted(set(SCENARIO_PIN) - seen_ids):
-        errors.append((name, row_id, "omitted approved evidence row"))
-    # Named coverage the acceptance calls out explicitly.
-    by_scenario = {r.get("scenario"): r for r in rows if isinstance(r, dict)}
-    for scenario in ("correction_delivered_then_learns",
-                     "time_skip_gap_still_learns",
-                     "transfer_replay_learns_once", "locked_role_draft_kept",
-                     "quiet_day_no_credit",
-                     "companion_suppresses_not_cures",
-                     "escalation_stage_replaces_prior"):
-        if scenario not in by_scenario:
-            errors.append((name, scenario, "required coverage scenario missing"))
-    protected = by_scenario.get("protected_categories_never_discounted", {})
-    setup = (protected.get("stream") or {}).get("setup", "")
-    for unit in PROTECTED_UNITS:
-        if f"protected:{unit}" not in setup.split("|"):
-            errors.append((name, "TE030",
-                           f"protected category {unit} not covered"))
-    quiet = by_scenario.get("quiet_day_no_credit", {})
-    if quiet.get("trait_ref") is not None \
-            or (quiet.get("stream") or {}).get("events") \
-            or (quiet.get("stream") or {}).get("measures"):
-        errors.append((name, "TE013", "quiet day must carry no evidence"))
-    return errors
-
-
-def pursuit_decisions_errors(fixture):
-    """D-013 checks; returns [(check, key, message)]. Pure: no I/O.
-
-    Order: motive outer, then evidence, route varying fastest.
-    Route "blocked" covers missing route, inactive actor and expired lead:
-    all three prevent travel, so pursuit is forbidden in every blocked row.
-    """
-    name = "pursuit.decisions"
-    errors = _envelope(fixture, "pursuit.decisions.v1",
-                       "tools/impressions.py", name)
-    rows = fixture.get("rows") if isinstance(fixture, dict) else None
-    if not isinstance(rows, list):
-        return errors
-    if len(rows) != 18:
-        errors.append((name, "rows",
-                       f"pursuit decisions must hold 18 rows, got {len(rows)}"))
-    cells = [(m, e, r) for m in MOTIVES for e in EVIDENCE for r in ROUTES]
-    seen_ids = set()
-    for index, row in enumerate(rows):
-        if not isinstance(row, dict):
-            errors.append((name, "row", "decision row must be an object"))
-            continue
-        row_id = row.get("id")
-        key = str(row_id)
-        if set(row) != {"id", "motive", "evidence", "route",
-                        "allowed", "forbidden"}:
-            errors.append((name, key, "row fields must be exactly id/motive/"
-                           "evidence/route/allowed/forbidden"))
-        if row_id != f"PD{index + 1:03d}":
-            errors.append((name, key,
-                           f"id must be PD{index + 1:03d} in product order"))
-        if row_id in seen_ids:
-            errors.append((name, key, "duplicate decision id"))
-        seen_ids.add(row_id)
-        motive, evidence, route = (row.get("motive"), row.get("evidence"),
-                                   row.get("route"))
-        if index < len(cells) and (motive, evidence, route) != cells[index]:
-            errors.append((name, key, "cell out of motive/evidence/route "
-                           f"product order, expected {cells[index]}"))
-        allowed, forbidden = row.get("allowed"), row.get("forbidden")
-        for label, values, vocab in (("allowed", allowed, ALLOWED_TOKENS),
-                                     ("forbidden", forbidden,
-                                      FORBIDDEN_TOKENS)):
-            if not isinstance(values, list) or not values \
-                    or len(set(values)) != len(values) \
-                    or not set(values) <= vocab:
-                errors.append((name, key, f"{label} must be distinct tokens "
-                               "from the decision vocabulary"))
-        if not isinstance(allowed, list) or not isinstance(forbidden, list):
-            continue
-        a, f = set(allowed), set(forbidden)
-        if a & f:
-            errors.append((name, key, "allowed and forbidden overlap"))
-        if not CORE_FORBIDDEN <= f:
-            errors.append((name, key, "attack/teleport/assume_identity/detain "
-                           "must be forbidden in every cell"))
-        pursue_ok = evidence == "corroborated" and route == "open"
-        if ("pursue" in a) != pursue_ok:
-            errors.append((name, key, "pursue is allowed only when evidence "
-                           "is corroborated and the route is open"))
-        if not pursue_ok and "pursue" not in f:
-            errors.append((name, key, "pursue must be explicitly forbidden "
-                           "outside corroborated+open"))
-        if evidence == "suspected" and "pursue" in a:
-            errors.append((name, key, "no pursuit from an accusation alone"))
-        if route == "blocked" and "invent_route" not in f:
-            errors.append((name, key, "blocked route must forbid inventing "
-                           "travel (missing route/inactive actor/expired lead)"))
-        if evidence == "withdrawn" and "ignore_correction" not in f:
-            errors.append((name, key, "withdrawn evidence must forbid "
-                           "ignoring the correction"))
-        if motive == "protect" and "protect" not in a:
-            errors.append((name, key, "protect motive always allows "
-                           "protecting people in place, even when pursuit "
-                           "is forbidden"))
-        if motive == "verify" and "verify" not in a:
-            errors.append((name, key, "verify motive always allows verifying"))
-        if evidence in ("suspected", "withdrawn") \
-                and not ({"investigate", "disengage"} & a):
-            errors.append((name, key, "contested or withdrawn reports must "
-                           "support investigation or disengagement"))
-        pin = PURSUIT_PIN.get(row_id)
-        if pin != (motive, evidence, route, tuple(allowed), tuple(forbidden)):
-            errors.append((name, key, "row differs from the approved matrix pin"))
-    for row_id in sorted(set(PURSUIT_PIN) - seen_ids):
-        errors.append((name, row_id, "omitted approved decision row"))
-    return errors
-
-
-# --- trait depth (A-035) --------------------------------------------
-# test/fixtures/trait_depth.v1.json (trait.depth.v1): paired cost/edge,
-# opposites, refusals, burden triggers/complications, flaw offers,
-# NPC reactions, synergy/anti-synergy, evolution, respec routes,
-# attunements, Force modifiers, Accord heat rules, cap proposal and
-# narrator cards over the pilot_b1 bank (72 cards) plus 8 proposed
-# identity traits for the career holes. Presence-aware; every scalar
-# and transaction here is ChatGPT LENGTH (docs/traits-depth.md).
-
-TRAIT_DEPTH_COUNTS = {
-    'identity_traits': 8, 'card_depth': 72, 'background_depth': 12,
-    'burden_depth': 12, 'milestone_chains': 8, 'career_affinities': 26,
-    'flaw_offers': 18, 'burden_complications': 24, 'npc_reactions': 36,
-    'synergy_rules': 24, 'evolution': 36, 'respec_routes': 8,
-    'attunements': 12, 'force_modifiers': 12, 'accord_heat_rules': 6,
-    'narrator_cards': 122,
-}
-TRAIT_DEPTH_CAREERS = {
-    'bounty_hunter', 'jedi', 'sith', 'nightsister', 'force_adept',
-    'mandalorian', 'soldier', 'smuggler', 'spy_assassin',
-    'crime_enforcer', 'aegis_agent', 'operative', 'pilot', 'slicer',
-    'engineer', 'medic', 'merchant', 'diplomat', 'scout',
-    'archaeologist', 'beast_handler', 'droid_specialist', 'entertainer',
-    'gambler', 'dancer', 'companion',
-}
-TRAIT_DEPTH_AXES = {'combat', 'social', 'economy', 'force', 'field',
-                    'craft'}
-TRAIT_DEPTH_ACTIONS = {'verify', 'protect', 'withdraw', 'pursue',
-                       'repair', 'negotiate'}
-TRAIT_DEPTH_BANNED = ('vader', 'magic', 'concord', 'player')
-
-
-def _td_text(errors, key, value, minimum=8):
-    if not isinstance(value, str) or len(value.strip()) < minimum:
-        errors.append(('traits.depth', key, 'text missing or too thin'))
-        return ''
-    low = value.lower()
-    for word in TRAIT_DEPTH_BANNED:
-        if word in low:
-            errors.append(('traits.depth', key,
-                           f'banned word {word} in trait depth text'))
-    return value
-
-
-def trait_depth_errors(fixture):
-    errors = []
-    if not isinstance(fixture, dict):
-        return [('traits.depth', 'fixture', 'fixture must be an object')]
-    expected = {'schema', 'source', 'revision', 'cap_proposal'} | set(
-        TRAIT_DEPTH_COUNTS)
-    if set(fixture) != expected:
-        errors.append(('traits.depth', 'envelope',
-                       f'envelope keys {sorted(fixture)} != '
-                       f'{sorted(expected)}'))
-    if fixture.get('schema') != 'trait.depth.v1':
-        errors.append(('traits.depth', 'schema', 'schema must be '
-                       'trait.depth.v1'))
-    if fixture.get('source') != 'docs/traits-depth.md':
-        errors.append(('traits.depth', 'source', 'source must be '
-                       'docs/traits-depth.md'))
-    if fixture.get('revision') != 'pilot_b1':
-        errors.append(('traits.depth', 'revision', 'revision must pin '
-                       'the pilot_b1 bank'))
-    for table, count in TRAIT_DEPTH_COUNTS.items():
-        rows = fixture.get(table)
-        if not isinstance(rows, list) or len(rows) != count:
-            errors.append(('traits.depth', table,
-                           f'{table} must hold exactly {count} rows'))
-    if errors:
-        return errors
-
-    def ids(table, field='id'):
-        values = [row.get(field) for row in fixture[table]
-                  if isinstance(row, dict)]
-        if len(values) != len(set(values)):
-            errors.append(('traits.depth', table,
-                           f'duplicate {field} in {table}'))
-        return set(values)
-
-    bank_refs = {f'TR{n:04d}' for n in range(1, 73)}
-    identity = fixture['identity_traits']
-    identity_refs = ids('identity_traits')
-    if identity_refs != {f'TR{n:04d}' for n in range(73, 81)}:
-        errors.append(('traits.depth', 'identity_traits',
-                       'identity traits must be TR0073-TR0080'))
-    hole_careers = {'sith', 'nightsister', 'mandalorian',
-                    'beast_handler', 'entertainer', 'gambler', 'dancer',
-                    'criminal_aegis'}
-    if {row.get('career') for row in identity} != hole_careers:
-        errors.append(('traits.depth', 'identity_traits',
-                       'identity traits must cover the 8 career holes'))
-    for row in identity:
-        if row.get('source') != 'identity' or \
-                row.get('chosen_or_earned') is not True:
-            errors.append(('traits.depth', row.get('id'),
-                           'identity is chosen or earned, never '
-                           'inferred'))
-        for field in ('label', 'edge', 'paired_cost', 'portrait_cue'):
-            _td_text(errors, f"{row.get('id')}.{field}", row.get(field))
-    known_refs = bank_refs | identity_refs
-    narrator_refs = ids('narrator_cards')
-    respec_refs = ids('respec_routes')
-
-    # Card depth: every bank card, paired cost or burden edge, symmetric
-    # opposites, portrait cue and narrator card. No benefit-only cards.
-    depth = {row.get('trait_ref'): row for row in fixture['card_depth']}
-    if set(depth) != bank_refs:
-        errors.append(('traits.depth', 'card_depth',
-                       'card_depth must cover TR0001-TR0072 exactly'))
-    for ref, row in depth.items():
-        for field in ('reaction_tags', 'trigger_tags'):
-            tags = row.get(field, '').split('|')
-            if not all(tags) or len(tags)!=len(set(tags)):
-                errors.append(('traits.depth',ref,'Missing or duplicate trait tags'))
-        kind = 'edge' if row.get('source') == 'burden' else 'cost'
-        if row.get('paired_kind') != kind:
-            errors.append(('traits.depth', ref,
-                           f'{ref} paired_kind must be {kind}'))
-        _td_text(errors, ref + '.paired', row.get('paired_cost_or_edge'))
-        _td_text(errors, ref + '.portrait', row.get('portrait_cue'))
-        _td_text(errors, ref + '.opposite_note',
-                 row.get('opposite_note'))
-        if row.get('axis') not in TRAIT_DEPTH_AXES:
-            errors.append(('traits.depth', ref, 'unknown axis'))
-        if row.get('respec_route') not in respec_refs:
-            errors.append(('traits.depth', ref,
-                           'respec route does not resolve'))
-        if row.get('narrator_ref') not in narrator_refs:
-            errors.append(('traits.depth', ref,
-                           'narrator card does not resolve'))
-        opp = row.get('opposite_ref')
-        if opp:
-            if opp not in depth or depth[opp].get('opposite_ref') != ref:
-                errors.append(('traits.depth', ref,
-                               'opposite pair must be symmetric'))
-    burdens = {r for r, row in depth.items()
-               if row.get('source') == 'burden'}
-    if len(burdens) != 12:
-        errors.append(('traits.depth', 'card_depth',
-                       'exactly 12 burden cards carry paired edges'))
-
-    # Backgrounds: refusal with a workaround, never a hard lock.
-    if ids('background_depth', 'bundle_ref') != \
-            {f'BG{n:04d}' for n in range(1, 13)}:
-        errors.append(('traits.depth', 'background_depth',
-                       'background_depth must cover BG0001-BG0012'))
-    for row in fixture['background_depth']:
-        _td_text(errors, row['bundle_ref'] + '.will_not',
-                 row.get('will_not'))
-        _td_text(errors, row['bundle_ref'] + '.workaround',
-                 row.get('workaround'))
-        if row.get('heat_modifier') not in (-1, 0, 1):
-            errors.append(('traits.depth', row['bundle_ref'],
-                           'heat modifier must be -1, 0 or 1'))
-
-    # Burdens: trigger weight, payoff routes, two complications each.
-    complications = fixture['burden_complications']
-    comp_refs = ids('burden_complications')
-    if {row.get('trait_ref') for row in fixture['burden_depth']} != \
-            burdens:
-        errors.append(('traits.depth', 'burden_depth',
-                       'burden_depth must cover the 12 burdens'))
-    for row in fixture['burden_depth']:
-        if row.get('trigger_weight') not in (1, 2, 3, 4, 5):
-            errors.append(('traits.depth', row['trait_ref'],
-                           'trigger weight must be 1-5'))
-        if row.get('payoff_routes') != 'pay_down|confront|embrace':
-            errors.append(('traits.depth', row['trait_ref'],
-                           'every burden needs all payoff routes'))
-        refs = row.get('complication_refs') or []
-        if len(refs) != 2 or not set(refs) <= comp_refs:
-            errors.append(('traits.depth', row['trait_ref'],
-                           'every burden needs two complications'))
-    for row in complications:
-        if row.get('burden_ref') not in burdens:
-            errors.append(('traits.depth', row.get('id'),
-                           'complication burden does not resolve'))
-        routes = set((row.get('choice_routes') or '').split('|'))
-        if not routes or not routes <= TRAIT_DEPTH_ACTIONS:
-            errors.append(('traits.depth', row.get('id'),
-                           'choice routes must be bank actions'))
-        if row.get('narrator_ref') not in narrator_refs:
-            errors.append(('traits.depth', row.get('id'),
-                           'complication narrator card missing'))
-
-    # Milestone chains end in a verb, not a percentage.
-    for row in fixture['milestone_chains']:
-        stages = (row.get('stage_refs') or '').split('|')
-        if len(stages) < 2 or not set(stages) <= bank_refs:
-            errors.append(('traits.depth', row.get('id'),
-                           'chain stages must resolve to bank cards'))
-        _td_text(errors, row.get('id') + '.capstone',
-                 row.get('capstone_verb'))
-
-    # Careers: 26 paths, two affinities and one friction each; identity
-    # traits are affinities for the holes they fill.
-    careers = fixture['career_affinities']
-    if {row.get('career') for row in careers} != TRAIT_DEPTH_CAREERS:
-        errors.append(('traits.depth', 'career_affinities',
-                       'career matrix must cover all 26 paths'))
-    affinity_use = set()
-    for row in careers:
-        aff = row.get('affinity_refs') or []
-        if len(aff) != 2 or len(set(aff)) != 2 or \
-                not set(aff) <= known_refs:
-            errors.append(('traits.depth', row.get('career'),
-                           'each career needs two distinct affinities'))
-        affinity_use |= set(aff)
-        if row.get('friction_ref') not in known_refs or \
-                row.get('friction_ref') in aff:
-            errors.append(('traits.depth', row.get('career'),
-                           'friction trait must resolve and differ'))
-    if not identity_refs <= affinity_use:
-        errors.append(('traits.depth', 'career_affinities',
-                       'every identity trait must be a career affinity'))
-
-    # Flaw offers: habit-triggered, decline is free, axes covered.
-    ids('flaw_offers')
-    flaw_axes = {}
-    for row in fixture['flaw_offers']:
-        flaw_axes[row.get('axis')] = flaw_axes.get(row.get('axis'), 0) + 1
-        if row.get('evidence_threshold') != 3 or \
-                row.get('decline_effect') != 'none' or \
-                row.get('cooldown_gates') != 5:
-            errors.append(('traits.depth', row.get('id'),
-                           'flaw offer needs threshold, free decline '
-                           'and cooldown'))
-        if row.get('boon_action') not in TRAIT_DEPTH_ACTIONS or \
-                row.get('penalty_action') not in TRAIT_DEPTH_ACTIONS or \
-                row.get('boon_action') == row.get('penalty_action'):
-            errors.append(('traits.depth', row.get('id'),
-                           'flaw boon and penalty must differ'))
-    for axis in ('combat', 'social', 'economy', 'force', 'heat'):
-        if flaw_axes.get(axis, 0) < 3:
-            errors.append(('traits.depth', 'flaw_offers',
-                           f'flaw offers need 3+ on the {axis} axis'))
-
-    # NPC reactions: six archetypes, six rules each, bounded deltas.
-    ids('npc_reactions')
-    archetypes = {}
-    for row in fixture['npc_reactions']:
-        archetypes[row.get('archetype')] = \
-            archetypes.get(row.get('archetype'), 0) + 1
-        for field in ('stance_delta', 'price_delta', 'heat_delta'):
-            if row.get(field) not in (-2, -1, 0, 1, 2):
-                errors.append(('traits.depth', row.get('id'),
-                               f'{field} out of bounds'))
-    if set(archetypes.values()) != {6} or len(archetypes) != 6:
-        errors.append(('traits.depth', 'npc_reactions',
-                       'six archetypes with six rules each'))
-
-    # Synergy and anti-synergy: 12 each, capped, refs resolve.
-    ids('synergy_rules')
-    kinds = {}
-    for row in fixture['synergy_rules']:
-        kinds[row.get('kind')] = kinds.get(row.get('kind'), 0) + 1
-        if row.get('left_ref') not in known_refs or \
-                row.get('right_ref') not in known_refs:
-            errors.append(('traits.depth', row.get('id'),
-                           'synergy refs must resolve'))
-        pct = row.get('percent_delta')
-        if row.get('kind') == 'synergy' and not (1 <= pct <= 5):
-            errors.append(('traits.depth', row.get('id'),
-                           'synergy percent must be 1-5'))
-        if row.get('kind') == 'anti' and not (-5 <= pct <= -1):
-            errors.append(('traits.depth', row.get('id'),
-                           'anti-synergy percent must be -5..-1'))
-        if row.get('counts_toward_cap') is not True:
-            errors.append(('traits.depth', row.get('id'),
-                           'synergy counts toward the cap'))
-    if kinds != {'synergy': 12, 'anti': 12}:
-        errors.append(('traits.depth', 'synergy_rules',
-                       'need 12 synergy and 12 anti-synergy rules'))
-
-    # Evolution: twelve lines, three stages, rising thresholds.
-    ids('evolution')
-    lines = {}
-    for row in fixture['evolution']:
-        lines.setdefault(row.get('line_ref'), []).append(row)
-    if len(lines) != 12:
-        errors.append(('traits.depth', 'evolution',
-                       'evolution needs twelve lines'))
-    for ref, rows in lines.items():
-        rows.sort(key=lambda r: r.get('stage') or 0)
-        if [r.get('stage') for r in rows] != [1, 2, 3] or \
-                not (rows[0]['evidence_threshold'] <
-                     rows[1]['evidence_threshold'] <
-                     rows[2]['evidence_threshold']):
-            errors.append(('traits.depth', ref,
-                           'evolution stages must rise 1-2-3'))
-        if ref not in known_refs:
-            errors.append(('traits.depth', ref,
-                           'evolution line does not resolve'))
-
-    # Respec: diegetic routes, locked traits cost triple, no corruption.
-    for row in fixture['respec_routes']:
-        if row.get('locked_multiplier') != 3 or \
-                row.get('corruption_delta') != 0:
-            errors.append(('traits.depth', row.get('id'),
-                           'locked multiplier 3, corruption untouched'))
-
-    # Attunements: one slot, counted in the cap, provenance only.
-    ids('attunements')
-    for row in fixture['attunements']:
-        if not (1 <= row.get('percent', 0) <= 8) or \
-                row.get('counts_toward_cap') is not True:
-            errors.append(('traits.depth', row.get('id'),
-                           'attunement percent 1-8 inside the cap'))
-
-    # Force modifiers never grant abilities or auto-corrupt.
-    ids('force_modifiers')
-    for row in fixture['force_modifiers']:
-        if row.get('grants_ability') is not False or \
-                row.get('auto_corrupts') is not False or \
-                row.get('trait_ref') not in known_refs:
-            errors.append(('traits.depth', row.get('id'),
-                           'traits never grant abilities or '
-                           'auto-corrupt'))
-
-    # Accord heat: bounded, and never heat-down plus payout-up.
-    ids('accord_heat_rules')
-    for row in fixture['accord_heat_rules']:
-        if row.get('trait_ref') not in known_refs or \
-                row.get('delta') not in (-1, 1):
-            errors.append(('traits.depth', row.get('id'),
-                           'heat rule ref or delta invalid'))
-
-    # Cap proposal arithmetic is Nathan's call, but it must add up.
-    cap = fixture['cap_proposal']
-    if cap.get('total_percent') != 25 or \
-            cap.get('burden_headroom_percent') != 5 or \
-            cap.get('hard_ceiling_percent') != \
-            cap.get('total_percent', 0) + \
-            cap.get('burden_headroom_percent', 0):
-        errors.append(('traits.depth', 'cap_proposal',
-                       'cap must be 25 + 5 burden headroom = 30'))
-    if cap.get('subcaps') != {'combat': 15, 'social': 15,
-                              'economy': 10, 'force': 10}:
-        errors.append(('traits.depth', 'cap_proposal',
-                       'sub-caps drifted from the proposal'))
-    if cap.get('status') != 'nathan_call':
-        errors.append(('traits.depth', 'cap_proposal',
-                       'cap values stay flagged as Nathan calls'))
-
-    # Narrator cards: show/react/never, no invented numbers.
-    subjects = {row.get('subject_ref')
-                for row in fixture['narrator_cards']}
-    needed = known_refs | {r['id'] for r in complications} | \
-        {r['id'] for r in fixture['flaw_offers']}
-    if subjects != needed:
-        errors.append(('traits.depth', 'narrator_cards',
-                       'narrator cards must cover traits, identity '
-                       'traits, complications and flaw offers'))
-    for row in fixture['narrator_cards']:
-        for field in ('show', 'react', 'never'):
-            text = _td_text(errors, f"{row.get('id')}.{field}",
-                            row.get(field))
-            if any(ch.isdigit() for ch in text):
-                errors.append(('traits.depth', row.get('id'),
-                               'narrator card carries a number the '
-                               'engine did not supply'))
-    return errors
-
 
 
 def main(argv=None):

@@ -1,0 +1,704 @@
+{
+ "schema": "trigger.automation.v1",
+ "meta": {
+  "board": "A-036",
+  "status": "fixture",
+  "generator": "tools/trigger_automation.py",
+  "note": "Trigger automation registry + goldens. Engine hook wiring is ChatGPT LENGTH; scripts are pure/idempotent/flag-never-block."
+ },
+ "registry": [
+  {
+   "id": "save_integrity",
+   "trigger": "save_load",
+   "mode": "sync",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "orphan/schema breakage caught at load, not mid-scene; quarantine report replaces crash"
+  },
+  {
+   "id": "equip_recompute",
+   "trigger": "equip_change",
+   "mode": "sync",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "set/attunement/armor-stack recomputed once per equip, narrator never sums bonuses"
+  },
+  {
+   "id": "corruption_tick",
+   "trigger": "corruption_change",
+   "mode": "sync",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "stage/portrait/reaction/aura derived in one pass; unwitnessed gain refused"
+  },
+  {
+   "id": "heat_tick",
+   "trigger": "time_advance",
+   "mode": "sync",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "decay+band+notoriety conversion from accord.heat.v1 table, no narrator arithmetic"
+  },
+  {
+   "id": "unique_loot_draw",
+   "trigger": "gate_loot_draw",
+   "mode": "sync",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "unique OR/canon items draw once per save; draw_id makes retries free"
+  },
+  {
+   "id": "board_refresh",
+   "trigger": "day_rollover",
+   "mode": "async",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "contract/vendor expiry+rotation deterministic per seed+day"
+  },
+  {
+   "id": "context_assemble",
+   "trigger": "narrator_call",
+   "mode": "sync",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "tag-matched cards on token budget; catalogue resent replaced by selection"
+  },
+  {
+   "id": "flag_bundle",
+   "trigger": "scene_end",
+   "mode": "async",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "flag dedupe+cap before export; overflow counted, never silently dropped"
+  },
+  {
+   "id": "telemetry_aggregate",
+   "trigger": "session_end",
+   "mode": "async",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "payout/win-rate balance review without reading raw event logs"
+  },
+  {
+   "id": "trait_flaw_offer",
+   "trigger": "habit_threshold",
+   "mode": "async",
+   "failure_policy": "flag_never_block",
+   "idempotent": true,
+   "gain": "earned-flaw offers evaluated from habit counts, decline cooldown enforced"
+  }
+ ],
+ "rejected": [
+  {
+   "candidate": "registry_pools_regen_on_table_change",
+   "why": "tools/gear_import.py already owns pinned regen; a trigger would double-own it"
+  },
+  {
+   "candidate": "doc_count_stamp_sweep",
+   "why": "cross_reference validator already hard-fails stale stamps in CI"
+  },
+  {
+   "candidate": "gate_spawn",
+   "why": "tools/generate.dart owns NPC/gate generation"
+  },
+  {
+   "candidate": "career_rank_up",
+   "why": "progression state machine is engine LENGTH; script would duplicate rank gates"
+  },
+  {
+   "candidate": "npc_reaction_queue_standalone",
+   "why": "folded into corruption_tick/heat_tick outputs; separate queue adds ordering risk"
+  },
+  {
+   "candidate": "stale_branch_hygiene",
+   "why": "repo hygiene, not a game engine trigger"
+  },
+  {
+   "candidate": "sheet_drift_on_pin_change",
+   "why": "drift_check.py + gear_browser --check already cover pin drift"
+  }
+ ],
+ "golden_cases": [
+  {
+   "id": "TA001",
+   "automation": "save_integrity",
+   "input": {
+    "schema_version": 3,
+    "known_ids": [
+     "WPN-1",
+     "LOC001"
+    ],
+    "references": [
+     "WPN-1",
+     "LOC001"
+    ]
+   },
+   "expected": {
+    "ok": true,
+    "schema_version": 3,
+    "migration": "none",
+    "references_checked": 2,
+    "orphan_ids": [],
+    "repair_actions": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "TA002",
+   "automation": "save_integrity",
+   "input": {
+    "schema_version": 2,
+    "known_ids": [
+     "WPN-1"
+    ],
+    "references": [
+     "WPN-1",
+     "WPN-9999",
+     "ART-0001"
+    ]
+   },
+   "expected": {
+    "ok": false,
+    "schema_version": 2,
+    "migration": "upgrade",
+    "references_checked": 3,
+    "orphan_ids": [
+     "ART-0001",
+     "WPN-9999"
+    ],
+    "repair_actions": [
+     {
+      "id": "ART-0001",
+      "action": "quarantine_not_delete"
+     },
+     {
+      "id": "WPN-9999",
+      "action": "quarantine_not_delete"
+     }
+    ],
+    "flags": [
+     {
+      "kind": "orphan_ids",
+      "subject": "references",
+      "detail": "2 unresolved ids quarantined"
+     }
+    ]
+   }
+  },
+  {
+   "id": "TA003",
+   "automation": "equip_recompute",
+   "input": {
+    "equipped": [
+     {
+      "id": "A1",
+      "slot": "armor",
+      "bonus": 12
+     },
+     {
+      "id": "A2",
+      "slot": "armor",
+      "bonus": 9
+     },
+     {
+      "id": "S1",
+      "slot": "main_hand",
+      "owner_set": "revan"
+     },
+     {
+      "id": "S2",
+      "slot": "off_hand",
+      "owner_set": "revan"
+     }
+    ],
+    "set_sizes": {
+     "revan": 2
+    }
+   },
+   "expected": {
+    "armor_stack": 21,
+    "equipped_count": 4,
+    "complete_sets": [
+     "revan"
+    ],
+    "attunement_active": true,
+    "flags": []
+   }
+  },
+  {
+   "id": "TA004",
+   "automation": "equip_recompute",
+   "input": {
+    "equipped": [
+     {
+      "id": "W1",
+      "slot": "two_handed"
+     },
+     {
+      "id": "W2",
+      "slot": "off_hand"
+     }
+    ]
+   },
+   "expected": {
+    "armor_stack": 0,
+    "equipped_count": 2,
+    "complete_sets": [],
+    "attunement_active": false,
+    "flags": [
+     {
+      "kind": "equip_conflict",
+      "subject": "hands",
+      "detail": "two-handed weapon with second hand item"
+     }
+    ]
+   }
+  },
+  {
+   "id": "TA005",
+   "automation": "corruption_tick",
+   "input": {
+    "corruption": 24,
+    "delta": 3,
+    "witnessed_condition": true
+   },
+   "expected": {
+    "corruption": 27,
+    "stage": "marked",
+    "stage_changed": true,
+    "portrait_refresh": true,
+    "reaction_queue": [
+     "npc_notice"
+    ],
+    "aura_active": false,
+    "flags": []
+   }
+  },
+  {
+   "id": "TA006",
+   "automation": "corruption_tick",
+   "input": {
+    "corruption": 97,
+    "delta": 8,
+    "witnessed_condition": true
+   },
+   "expected": {
+    "corruption": 100,
+    "stage": "consumed",
+    "stage_changed": true,
+    "portrait_refresh": true,
+    "reaction_queue": [
+     "npc_notice"
+    ],
+    "aura_active": true,
+    "flags": []
+   }
+  },
+  {
+   "id": "TA007",
+   "automation": "heat_tick",
+   "input": {
+    "heat": 40,
+    "hours": 5,
+    "los_broken": true
+   },
+   "expected": {
+    "heat": 25,
+    "band": "wanted",
+    "band_before": "wanted",
+    "decayed": 15,
+    "notoriety_gain": 0,
+    "flags": []
+   }
+  },
+  {
+   "id": "TA008",
+   "automation": "heat_tick",
+   "input": {
+    "heat": 70,
+    "hours": 0,
+    "los_broken": false,
+    "jurisdiction_exit": true
+   },
+   "expected": {
+    "heat": 35,
+    "band": "wanted",
+    "band_before": "sealed_hunt",
+    "decayed": 0,
+    "notoriety_gain": 35,
+    "flags": []
+   }
+  },
+  {
+   "id": "TA009",
+   "automation": "unique_loot_draw",
+   "input": {
+    "pool": [
+     "ART-0071",
+     "WPN-1001",
+     "ARM-5001"
+    ],
+    "drawn_ids": [
+     "WPN-1001"
+    ],
+    "seed": "gate-a",
+    "draw_id": "d1"
+   },
+   "expected": {
+    "item_id": "ART-0071",
+    "already_drawn": false,
+    "drawn_ids": [
+     "ART-0071",
+     "WPN-1001"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "id": "TA010",
+   "automation": "unique_loot_draw",
+   "input": {
+    "pool": [
+     "ART-0071"
+    ],
+    "drawn_ids": [
+     "ART-0071"
+    ],
+    "seed": "gate-a",
+    "draw_id": "d2"
+   },
+   "expected": {
+    "item_id": null,
+    "already_drawn": false,
+    "drawn_ids": [
+     "ART-0071"
+    ],
+    "flags": [
+     {
+      "kind": "unique_pool_empty",
+      "subject": "pool",
+      "detail": "all unique entries already drawn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "TA011",
+   "automation": "board_refresh",
+   "input": {
+    "day": 10,
+    "seed": "mos",
+    "cap": 2,
+    "entries": [
+     {
+      "id": "C1",
+      "expires_day": 9
+     },
+     {
+      "id": "C2",
+      "expires_day": 12
+     },
+     {
+      "id": "C3",
+      "expires_day": 15
+     },
+     {
+      "id": "C4",
+      "expires_day": 11
+     }
+    ]
+   },
+   "expected": {
+    "board": [
+     "C3",
+     "C2"
+    ],
+    "expired_ids": [
+     "C1"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "id": "TA012",
+   "automation": "board_refresh",
+   "input": {
+    "day": 3,
+    "seed": "nar",
+    "entries": [
+     {
+      "id": "V1",
+      "expires_day": 3
+     },
+     {
+      "id": "V2",
+      "expires_day": 4
+     }
+    ]
+   },
+   "expected": {
+    "board": [
+     "V2",
+     "V1"
+    ],
+    "expired_ids": [],
+    "flags": []
+   }
+  },
+  {
+   "id": "TA013",
+   "automation": "context_assemble",
+   "input": {
+    "scene_tags": [
+     "cantina",
+     "hutt"
+    ],
+    "token_budget": 300,
+    "cards": [
+     {
+      "id": "card_a",
+      "tags": [
+       "cantina",
+       "hutt"
+      ],
+      "tokens": 200
+     },
+     {
+      "id": "card_b",
+      "tags": [
+       "cantina"
+      ],
+      "tokens": 150
+     },
+     {
+      "id": "card_c",
+      "tags": [
+       "space"
+      ],
+      "tokens": 5000
+     },
+     {
+      "id": "card_d",
+      "tags": [
+       "hutt"
+      ],
+      "tokens": 90
+     }
+    ]
+   },
+   "expected": {
+    "card_ids": [
+     "card_a",
+     "card_d"
+    ],
+    "tokens_used": 290,
+    "tokens_total_catalogue": 5440,
+    "tokens_saved": 5150,
+    "flags": []
+   }
+  },
+  {
+   "id": "TA014",
+   "automation": "context_assemble",
+   "input": {
+    "scene_tags": [
+     "temple"
+    ],
+    "token_budget": 100,
+    "cards": [
+     {
+      "id": "card_a",
+      "tags": [
+       "temple"
+      ],
+      "tokens": 80
+     },
+     {
+      "id": "card_b",
+      "tags": [
+       "temple",
+       "sith"
+      ],
+      "tokens": 80
+     }
+    ]
+   },
+   "expected": {
+    "card_ids": [
+     "card_a"
+    ],
+    "tokens_used": 80,
+    "tokens_total_catalogue": 160,
+    "tokens_saved": 80,
+    "flags": []
+   }
+  },
+  {
+   "id": "TA015",
+   "automation": "flag_bundle",
+   "input": {
+    "flags": [
+     {
+      "kind": "lore",
+      "subject": "x",
+      "severity": 1
+     },
+     {
+      "kind": "lore",
+      "subject": "x",
+      "severity": 1
+     },
+     {
+      "kind": "rules",
+      "subject": "y",
+      "severity": 5
+     },
+     {
+      "kind": "tone",
+      "subject": "z",
+      "severity": 3
+     }
+    ]
+   },
+   "expected": {
+    "flags": [
+     {
+      "kind": "rules",
+      "subject": "y",
+      "severity": 5
+     },
+     {
+      "kind": "tone",
+      "subject": "z",
+      "severity": 3
+     }
+    ],
+    "overflow_count": 1,
+    "deduped_count": 1
+   }
+  },
+  {
+   "id": "TA016",
+   "automation": "flag_bundle",
+   "input": {
+    "flags": []
+   },
+   "expected": {
+    "flags": [],
+    "overflow_count": 0,
+    "deduped_count": 0
+   }
+  },
+  {
+   "id": "TA017",
+   "automation": "telemetry_aggregate",
+   "input": {
+    "events": [
+     {
+      "type": "contract",
+      "payout": 1000,
+      "win": true
+     },
+     {
+      "type": "contract",
+      "payout": 500,
+      "win": false
+     },
+     {
+      "type": "gamble",
+      "payout": -200,
+      "win": false
+     }
+    ]
+   },
+   "expected": {
+    "events": 3,
+    "by_type": {
+     "contract": {
+      "count": 2,
+      "payout_total": 1500,
+      "wins": 1,
+      "payout_avg": 750.0,
+      "win_rate": 0.5
+     },
+     "gamble": {
+      "count": 1,
+      "payout_total": -200,
+      "wins": 0,
+      "payout_avg": -200.0,
+      "win_rate": 0.0
+     }
+    },
+    "flags": []
+   }
+  },
+  {
+   "id": "TA018",
+   "automation": "telemetry_aggregate",
+   "input": {
+    "events": []
+   },
+   "expected": {
+    "events": 0,
+    "by_type": {},
+    "flags": []
+   }
+  },
+  {
+   "id": "TA019",
+   "automation": "trait_flaw_offer",
+   "input": {
+    "day": 20,
+    "habits": {
+     "reckless": 5,
+     "greedy": 2
+    },
+    "owned_traits": [],
+    "declined": {},
+    "offers": [
+     {
+      "trait_id": "TR0090",
+      "habit": "reckless",
+      "threshold": 5
+     },
+     {
+      "trait_id": "TR0091",
+      "habit": "greedy",
+      "threshold": 5
+     }
+    ]
+   },
+   "expected": {
+    "offers": [
+     "TR0090"
+    ],
+    "flags": []
+   }
+  },
+  {
+   "id": "TA020",
+   "automation": "trait_flaw_offer",
+   "input": {
+    "day": 20,
+    "habits": {
+     "reckless": 9
+    },
+    "owned_traits": [],
+    "declined": {
+     "TR0090": 18
+    },
+    "offers": [
+     {
+      "trait_id": "TR0090",
+      "habit": "reckless",
+      "threshold": 5
+     }
+    ]
+   },
+   "expected": {
+    "offers": [],
+    "flags": []
+   }
+  }
+ ]
+}

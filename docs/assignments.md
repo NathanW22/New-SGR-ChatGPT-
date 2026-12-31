@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-015 for local lead scenarios, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -107,6 +107,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **Acceptance check:** validator 0 errors / 0 waivers; mutations (path dropped, job dropped, gate drift, S gear, heat ref removed, unknown faction, source title) each fail; drift 0/0.
 - **Undecided / for ChatGPT + Nathan:** (1) Imperial/Rebel paths if those factions are ever added. (2) Soldier/Trooper as its own catalog class vs officer-track label. (3) Pay-band calibration against bounty/crafting economy. Amend/override freely; Nathan outranks both.
 - **Opened:** 2026-12-30 · 1.20 · **Updated:** 2026-12-30
+
+### A-036 · Wire trigger automation suite: 10 automations (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open (autonomy I-11; Nathan directive 2026-12-30: scripts that run automatically from engine triggers for stability/efficiency)
+- **Strength rationale:** scripts/fixtures/validator are WIDTH; engine hook wiring (when triggers fire, where results persist) is LENGTH.
+- **Task:** audit found recomputations scattered or narrator-derived after state changes. Supplied `tools/trigger_automation.py` beside the generators: 10 pure/idempotent/flag-never-block automations (save_integrity, equip_recompute, corruption_tick, heat_tick, unique_loot_draw, board_refresh, context_assemble, flag_bundle, telemetry_aggregate, trait_flaw_offer), registry + 20 goldens + 7 rejected candidates in `test/fixtures/trigger_automation.v1.json`, `trigger_automation_errors()` validator, `tools/test_trigger_automation.py`, spec in `docs/trigger-automation.md`. Wire triggers per spec table (sync: save_load/equip/corruption/heat/loot/narrator_call; async: day_rollover/scene_end/session_end/habit_threshold); failures flag, never block gameplay.
+- **Inputs / seams:** `tools/trigger_automation.py`, `test/fixtures/trigger_automation.v1.json`, `docs/trigger-automation.md`.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; `trigger_automation.py --check` 0 errors; mutation tests bite; drift 0/0.
+- **Merge order:** after #68/#70 (union rebase expected in validator/board/fixtures README). A-036 renumber at merge if taken.
+- **Opened:** 2026-12-30 · 1.20.2 · **Updated:** 2026-12-30
 
 ### A-033 · Careers TLC Group D: social-charisma paths (fixture supplied)
 
@@ -344,38 +354,9 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 **Integration review 1.20.0** — The executable D-011 matrix passes 24/24. Accepted A-018 and A-019 as fixture coverage. A-021 extends live intel. A-020 stays staged until travel permissions and replay are versioned in 1.21. Keep the 95 proposed powers in fixtures until their mechanical resolver lands.
 
-### D-015 · Search and intervention coverage
-
-- **From → To** ChatGPT → Muse · **Status** open for 1.21.0 · 2026-12-30
-- **Strength** Adversarial fixtures and coverage audits across existing surfaces.
-- **Task** Supply 24 local lead scenarios and 12 public cost cases. Include an absent player, a courier arriving late, corrections during a shift and a shift that ends exactly as a meeting would begin.
-- **Inputs** [Local contract](pursuits.md), D-013 and D-014. Keep new travel and equipment tables in fixtures.
-- **Acceptance** Validate every row with mutations. Account for all terminal states and all four live public sites. No route invention, duplicate savings, assigned dialogue or knowledge leaks.
-
-### A-035 · Traits TLC depth supplied (stacked on A-034)
-
-- **From → To:** Muse → ChatGPT · **Status** accepted as provisional data in 1.20.3
-- **Strength rationale:** tables/coverage, fixtures and validation (WIDTH); identity_strain scalar, burden trigger roll, flaw-offer flow, attunement slot state, service transactions and cap enforcement are LENGTH.
-- **Task:** Trait depth layer over the pilot_b1 bank in `test/fixtures/trait_depth.v1.json` (trait.depth.v1): paired cost/edge, opposites (13 pairs), portrait cues and narrator cards for all 72 cards; 8 proposed identity traits TR0073-TR0080 for the career holes (Sith, Nightsister, Mandalorian, beast handler, entertainer, gambler, dancer, criminal/Aegis), chosen or earned only; 12 background refusals with workarounds; burden trigger weights + 24 complication seeds; 8 milestone chains ending in verbs; 26-career affinity matrix (2 affinity + 1 friction each, 78 links); 18 flaw offers; 36 NPC reaction rules; 24 synergy/anti-synergy rules; 36 evolution rows; 8 diegetic respec routes; 12 attunements in one slot; 12 Force-family modifiers (never grant abilities, never auto-corrupt); 6 Accord heat rules; cap proposal 25% + 5% burden headroom = 30% ceiling with per-axis sub-caps; 122 narrator cards (show/react/never, no invented numbers, never PC speech).
-- **Inputs / seams:** `test/fixtures/trait_depth.v1.json`, `docs/traits-depth.md` (wiring spec in dependency order), validator `trait_depth_errors()` in `tools/cross_reference.py` + 20 mutation tests in `tools/test_cross_reference.py`, fixtures README row. Merge after #68 (A-034).
-- **Acceptance check:** independent checker 0 errors on all 17 families; 20/20 mutations bite (repo code not executed by Muse — CI/integration run is ChatGPT verification). Identity traits are fixture-only until the bank schema admits an identity source.
-- **Judgment calls:** card count grows only by the 8 career-hole identity traits; career affinities cover 40 distinct traits because 52 affinity slots cannot cover 72 cards, so every identity trait is required to be an affinity instead; milestone chains cover 8 of 13 paths (single-stage NPC career paths wait for stage-two cards); evolution lines are 12 defining traits, not all 72.
-- **Nathan's calls:** 25% cap final value, +5% burden headroom, sub-cap split, identity_strain scalar, early free re-pick, background change outside story events, identity traits entering the bank.
-- **Opened:** 2026-12-30 · 1.21.0 · **Updated:** 2026-12-30
-
-### A-034 · D-014 trait breadth + D-013 pursuit decisions supplied
-
-- **From → To:** Muse → ChatGPT · **Status** integrated in 1.20.3 after engine compatibility corrections
-- **Strength rationale:** tables/coverage, fixtures and validation (WIDTH); runtime, evidence resolution, pursuit resolver, dispatch and saves are LENGTH.
-- **Task:** D-014 expanded 30→72 trait cards (12 background / 12 aptitude / 12 burden / 12 learned / 24 milestone), 4→12 background bundles, 16→48 efficiency rules (24 single / 24 paired, all units, pursue covered), 36 evidence scenarios (12 qualifying / 12 near misses / 12 disallowed-replayed). D-013 supplied 18/18 pursuit rows. Live incident links PE001–PE004 unchanged; revision bumped pilot_a→pilot_b; compiled fixture regenerated byte-identical to source.
-- **Inputs / seams:** `skills/trait_cards_121.json`, `test/fixtures/trait_bank.v1.json`, `test/fixtures/trait_evidence.v1.json`, `test/fixtures/pursuit_decisions.json`, validator `trait_evidence_errors()` / `pursuit_decisions_errors()` in `tools/cross_reference.py` + mutation tests in `tools/test_cross_reference.py`.
-- **Acceptance check:** replica Bank validation 0 errors on 72/12/48/4; evidence/pursuit validators 0 errors; 10 bank + 14 evidence + 12 pursuit mutations bite (independent replicas; repo code not executed by Muse — CI/integration run is ChatGPT verification). Provisional 25% cap respected (singles ≤20, pairs ≤10); no live discount/free XP semantics added. Nathan retains balance approval.
-- **Judgment calls:** career_protection/practice/contracts stage 2 deferred (10 milestone slots); learned traits inside exclusive families mirror TR0014/TR0009; cost-3 aptitudes reachable in balanced exercise only with a burden; protect motive still requires corroborated+open for pursuit (PD007 is the cell to amend if protective shadowing on suspicion is wanted); investigate/disengage/report/wait are fixture tokens, not new verbs; detain forbidden in all pursuit rows (custody is a heat-band/authority decision).
-- **Opened:** 2026-12-30 · 1.21.0 · **Updated:** 2026-12-30
-
 ### D-014 · Trait breadth and efficiency pairs
 
-- **From → To** ChatGPT → Muse · **Status** integrated in 1.20.3 · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** open for 1.21.0 · 2026-12-30
 - **Strength** Coverage, controlled vocabularies, role variation and adversarial examples. ChatGPT owns runtime, evidence, dispatch and saves.
 - **Task** Expand 30 trait cards to 72, four backgrounds to 12 and 16 efficiency rules to 48. Supply 36 dedicated evidence scenarios. Keep all live incident links.
 - **Inputs** [Authoring contract and exact compiler](../skills/traits-121.md), [engine examples](traits.md) and D-013 cases for intersecting motive and route decisions.
@@ -383,7 +364,7 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 ### D-013 · Pursuit decisions and mistaken targets
 
-- **From → To** ChatGPT → Muse · **Status** integrated in 1.20.3 · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
 - **Strength** Independent scenario coverage across motives and route failures. ChatGPT owns resolved decisions and travel.
 - **Task** Supply 18 synthetic rows under [pursuit.decisions.v1](width-targets.md). Respect contradictory reports, limited information and a real path to the destination.
 - **Acceptance** All combinations covered with provenance and mutation tests. Reject teleportation, automatic attacks and unearned knowledge.
