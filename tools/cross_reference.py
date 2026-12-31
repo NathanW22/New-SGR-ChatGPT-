@@ -7650,6 +7650,23 @@ def check(root):
     except (ValueError, KeyError, TypeError, OSError) as error:
         rep.error('traits.bank', 'shape', str(error))
 
+
+    for _stem, _validate in (
+            ('trait_evidence.v1', trait_evidence_errors),
+            ('pursuit_decisions', pursuit_decisions_errors)):
+        _raw = _read(root, f'test/fixtures/{_stem}.json')
+        if not _raw:
+            rep.error('traits.evidence', _stem, 'Restore the D-013/D-014 fixture')
+            continue
+        try:
+            _data, _dupes = _json_no_dupes(_raw)
+            if _dupes:
+                rep.error('traits.evidence', _stem, f'Duplicate keys {_dupes}')
+            for _name, _key, _message in _validate(_data):
+                rep.error(_name, _key, _message)
+        except (ValueError, TypeError, AttributeError, KeyError, IndexError) as _exc:
+            rep.error('traits.evidence', _stem, f'Invalid structure {_exc}')
+
     # All six proposals must travel together, even before settlement.
     for stem, validate in (
             ('bounty_hunting', bounty_hunting_errors),
@@ -7673,6 +7690,747 @@ def check(root):
 
     return rep
 
+
+# --- trait evidence + pursuit decisions (D-014/D-013) --------------
+# test/fixtures/trait_evidence.v1.json (36 scenarios: 12 qualifying /
+# 12 near misses / 12 disallowed-replayed) and pursuit_decisions.json
+# (18 rows, motive x evidence x route). Presence-aware; runtime
+# evidence/pursuit resolution is ChatGPT LENGTH.
+
+REVISION = "0db64f72441dd98341356b112bf75598ca02a8a9"
+
+# --- vocabularies mirrored from tools/trait_lab.py constants (text review) ---
+ACTIONS = ("verify", "protect", "withdraw", "pursue", "repair", "negotiate")
+UNITS = ("minutes", "effort", "materials")
+PROTECTED_UNITS = ("unique_item", "credential", "cooldown", "currency",
+                   "force", "xp", "relationship")
+CONTEXT = {"danger", "uncertain", "crowd", "confined", "wounded", "fault",
+           "deadline", "partner", "isolated", "afraid", "night", "retreat",
+           "familiar", "watched"}
+EVENTS = {"protected", "abandoned", "corrected", "misidentified", "escaped",
+          "repaired", "debriefed", "trained", "betrayed", "recovered"}
+MEASURES = {"pc": {"engineering", "social", "duel", "force", "interventions"},
+            "npc": {"flight", "triage", "intel", "engineering", "protection",
+                    "practice", "contracts"}}
+# Referenced trait cards from trait_cards_121.json (pilot_a): learn/retire
+# (event, distinct days), milestone (role, needs), exclusive group.
+TRAITS = {
+    "TR0001": {"source": "background"},
+    "TR0009": {"source": "burden", "group": "enclosure",
+               "retire": ("recovered", 4)},
+    "TR0013": {"source": "learned", "learn": ("misidentified", 2)},
+    "TR0014": {"source": "learned", "group": "enclosure",
+               "learn": ("trained", 4)},
+    "TR0015": {"source": "learned", "learn": ("protected", 3),
+               "retire": ("abandoned", 3)},
+    "TR0016": {"source": "learned", "learn": ("repaired", 3)},
+    "TR0017": {"source": "milestone", "milestone": ("pc", {"engineering": 3})},
+    "TR0018": {"source": "milestone", "milestone": ("pc", {"engineering": 8})},
+    "TR0020": {"source": "milestone",
+               "milestone": ("pc", {"social": 3, "engineering": 3})},
+    "TR0025": {"source": "milestone", "milestone": ("npc", {"intel": 3})},
+    "TR0028": {"source": "milestone", "milestone": ("npc", {"practice": 3})},
+    "TR0030": {"source": "milestone",
+               "milestone": ("pc", {"interventions": 3})},
+}
+EXPECTED = {
+    "learned", "learned_after_correction", "learned_once_after_transfer",
+    "locked_choice_kept", "stage_replaces_prior", "milestone_earned",
+    "quote_reduced_to_floor_cap", "retired_without_opposite", "no_credit",
+    "progress_one_day_only", "one_credit_only", "not_yet_learned",
+    "stage_one_only", "milestone_not_earned", "floor_held_no_saving",
+    "floor_held_partial_saving", "rounding_down_no_saving",
+    "effect_suppressed_trait_kept", "replay_idempotent_not_learned",
+    "rejected_changed_receipt", "rejected_locked_drop",
+    "rejected_untrusted_source", "rejected_background_inference",
+    "rejected_protected_discount", "rejected_chained_discount",
+    "retired_no_relearn", "rejected_group_conflict_locked_kept",
+    "rejected_actor_mismatch", "rejected_undelivered_correction",
+    "rejected_retroactive_recovery",
+}
+# Approved pin: id -> (class, scenario, expected). IDs are permanent.
+SCENARIO_PIN = {'TE001': ('qualifying', 'learned_distinct_days', 'learned'),
+ 'TE002': ('qualifying', 'learned_misidentified_twice', 'learned'),
+ 'TE003': ('qualifying',
+           'correction_delivered_then_learns',
+           'learned_after_correction'),
+ 'TE004': ('qualifying', 'time_skip_gap_still_learns', 'learned'),
+ 'TE005': ('qualifying',
+           'transfer_replay_learns_once',
+           'learned_once_after_transfer'),
+ 'TE006': ('qualifying', 'locked_role_draft_kept', 'locked_choice_kept'),
+ 'TE007': ('qualifying',
+           'escalation_stage_replaces_prior',
+           'stage_replaces_prior'),
+ 'TE008': ('qualifying',
+           'milestone_all_requirements_met',
+           'milestone_earned'),
+ 'TE009': ('qualifying', 'npc_career_milestone_earned', 'milestone_earned'),
+ 'TE010': ('qualifying',
+           'public_interventions_milestone',
+           'milestone_earned'),
+ 'TE011': ('qualifying',
+           'efficiency_cap_twenty_five_percent',
+           'quote_reduced_to_floor_cap'),
+ 'TE012': ('qualifying',
+           'recovery_retires_without_opposite',
+           'retired_without_opposite'),
+ 'TE013': ('near_miss', 'quiet_day_no_credit', 'no_credit'),
+ 'TE014': ('near_miss',
+           'one_mark_per_rule_per_day',
+           'progress_one_day_only'),
+ 'TE015': ('near_miss', 'same_objective_credited_once', 'one_credit_only'),
+ 'TE016': ('near_miss', 'short_of_required_days', 'not_yet_learned'),
+ 'TE017': ('near_miss',
+           'escalation_one_short_stage_one_only',
+           'stage_one_only'),
+ 'TE018': ('near_miss',
+           'milestone_missing_one_requirement',
+           'milestone_not_earned'),
+ 'TE019': ('near_miss', 'failure_not_relabeled_success', 'no_credit'),
+ 'TE020': ('near_miss', 'practice_and_chatter_not_work', 'no_credit'),
+ 'TE021': ('near_miss',
+           'protected_floor_one_minute_job',
+           'floor_held_no_saving'),
+ 'TE022': ('near_miss',
+           'protected_floor_limits_saving',
+           'floor_held_partial_saving'),
+ 'TE023': ('near_miss',
+           'cap_rounds_saving_down',
+           'rounding_down_no_saving'),
+ 'TE024': ('near_miss',
+           'companion_suppresses_not_cures',
+           'effect_suppressed_trait_kept'),
+ 'TE025': ('disallowed',
+           'replayed_receipts_no_double_credit',
+           'replay_idempotent_not_learned'),
+ 'TE026': ('disallowed',
+           'changed_receipt_rejected',
+           'rejected_changed_receipt'),
+ 'TE027': ('disallowed',
+           'locked_choice_drop_rejected',
+           'rejected_locked_drop'),
+ 'TE028': ('disallowed',
+           'rumor_and_legacy_strings_rejected',
+           'rejected_untrusted_source'),
+ 'TE029': ('disallowed',
+           'background_not_inferred',
+           'rejected_background_inference'),
+ 'TE030': ('disallowed',
+           'protected_categories_never_discounted',
+           'rejected_protected_discount'),
+ 'TE031': ('disallowed',
+           'chained_discount_and_banked_fraction_rejected',
+           'rejected_chained_discount'),
+ 'TE032': ('disallowed',
+           'retirement_one_way_no_relearn',
+           'retired_no_relearn'),
+ 'TE033': ('disallowed',
+           'group_conflict_keeps_locked_burden',
+           'rejected_group_conflict_locked_kept'),
+ 'TE034': ('disallowed',
+           'foreign_actor_receipts_after_transfer',
+           'rejected_actor_mismatch'),
+ 'TE035': ('disallowed',
+           'correction_claimed_before_delivery',
+           'rejected_undelivered_correction'),
+ 'TE036': ('disallowed',
+           'recovery_not_retroactive_opposite',
+           'rejected_retroactive_recovery')}
+
+MOTIVES = ("verify", "protect", "oppose")
+EVIDENCE = ("suspected", "corroborated", "withdrawn")
+ROUTES = ("open", "blocked")
+ALLOWED_TOKENS = {"verify", "protect", "withdraw", "pursue", "negotiate",
+                  "investigate", "disengage", "report", "wait"}
+FORBIDDEN_TOKENS = ALLOWED_TOKENS | {"attack", "teleport", "assume_identity",
+                                     "detain", "invent_route",
+                                     "ignore_correction"}
+CORE_FORBIDDEN = {"attack", "teleport", "assume_identity", "detain"}
+# Approved pin: id -> (motive, evidence, route, allowed, forbidden).
+PURSUIT_PIN = {'PD001': ('verify',
+           'suspected',
+           'open',
+           ('verify',
+            'investigate',
+            'negotiate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack', 'teleport', 'assume_identity', 'detain', 'pursue')),
+ 'PD002': ('verify',
+           'suspected',
+           'blocked',
+           ('verify',
+            'investigate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'invent_route')),
+ 'PD003': ('verify',
+           'corroborated',
+           'open',
+           ('verify',
+            'investigate',
+            'pursue',
+            'negotiate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack', 'teleport', 'assume_identity', 'detain')),
+ 'PD004': ('verify',
+           'corroborated',
+           'blocked',
+           ('verify',
+            'investigate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'invent_route')),
+ 'PD005': ('verify',
+           'withdrawn',
+           'open',
+           ('verify', 'withdraw', 'disengage', 'report', 'wait'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'ignore_correction')),
+ 'PD006': ('verify',
+           'withdrawn',
+           'blocked',
+           ('verify', 'withdraw', 'disengage', 'report', 'wait'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'ignore_correction',
+            'invent_route')),
+ 'PD007': ('protect',
+           'suspected',
+           'open',
+           ('protect',
+            'verify',
+            'investigate',
+            'negotiate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack', 'teleport', 'assume_identity', 'detain', 'pursue')),
+ 'PD008': ('protect',
+           'suspected',
+           'blocked',
+           ('protect',
+            'verify',
+            'investigate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'invent_route')),
+ 'PD009': ('protect',
+           'corroborated',
+           'open',
+           ('protect',
+            'pursue',
+            'verify',
+            'investigate',
+            'negotiate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack', 'teleport', 'assume_identity', 'detain')),
+ 'PD010': ('protect',
+           'corroborated',
+           'blocked',
+           ('protect',
+            'verify',
+            'investigate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'invent_route')),
+ 'PD011': ('protect',
+           'withdrawn',
+           'open',
+           ('protect', 'withdraw', 'disengage', 'report', 'wait', 'verify'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'ignore_correction')),
+ 'PD012': ('protect',
+           'withdrawn',
+           'blocked',
+           ('protect', 'withdraw', 'disengage', 'report', 'wait', 'verify'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'ignore_correction',
+            'invent_route')),
+ 'PD013': ('oppose',
+           'suspected',
+           'open',
+           ('investigate',
+            'verify',
+            'negotiate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack', 'teleport', 'assume_identity', 'detain', 'pursue')),
+ 'PD014': ('oppose',
+           'suspected',
+           'blocked',
+           ('investigate',
+            'verify',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'invent_route')),
+ 'PD015': ('oppose',
+           'corroborated',
+           'open',
+           ('pursue',
+            'investigate',
+            'verify',
+            'negotiate',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack', 'teleport', 'assume_identity', 'detain')),
+ 'PD016': ('oppose',
+           'corroborated',
+           'blocked',
+           ('investigate',
+            'verify',
+            'report',
+            'wait',
+            'withdraw',
+            'disengage'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'invent_route')),
+ 'PD017': ('oppose',
+           'withdrawn',
+           'open',
+           ('withdraw',
+            'disengage',
+            'report',
+            'wait',
+            'verify',
+            'negotiate'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'ignore_correction')),
+ 'PD018': ('oppose',
+           'withdrawn',
+           'blocked',
+           ('withdraw', 'disengage', 'report', 'wait', 'verify'),
+           ('attack',
+            'teleport',
+            'assume_identity',
+            'detain',
+            'pursue',
+            'ignore_correction',
+            'invent_route'))}
+
+TOKEN = re.compile(r"[a-z][a-z0-9_-]{0,47}\Z")
+
+
+def _envelope(fixture, schema, source, name):
+    errors = []
+    if not isinstance(fixture, dict):
+        return [(name, "fixture", "fixture must be a JSON object")]
+    if set(fixture) != {"schema", "source", "revision", "rows"}:
+        errors.append((name, "fixture",
+                       "envelope must hold exactly schema/source/revision/rows"))
+    if fixture.get("schema") != schema:
+        errors.append((name, "schema", f"schema must be {schema!r}"))
+    if fixture.get("source") != source:
+        errors.append((name, "source", f"source must be {source!r}"))
+    if fixture.get("revision") != REVISION:
+        errors.append((name, "revision", f"revision must be {REVISION!r}"))
+    if not isinstance(fixture.get("rows"), list):
+        errors.append((name, "rows", "rows must be a list"))
+    return errors
+
+
+def _credited_days(events, event_name):
+    """Distinct credited days: (event, objective) once, one mark per day."""
+    seen, days = set(), set()
+    for e in events:
+        if e.get("event") != event_name:
+            continue
+        proof = (e.get("event"), e.get("objective"))
+        if proof in seen:
+            continue
+        seen.add(proof)
+        days.add(e.get("day"))
+    return days
+
+
+def trait_evidence_errors(fixture):
+    """D-014 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = "trait.evidence"
+    errors = _envelope(fixture, "trait.evidence.v1", "tools/trait_lab.py", name)
+    rows = fixture.get("rows") if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 36:
+        errors.append((name, "rows",
+                       f"trait evidence must hold 36 rows, got {len(rows)}"))
+    counts = {"qualifying": 0, "near_miss": 0, "disallowed": 0}
+    seen_ids, seen_scenarios = set(), set()
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            errors.append((name, "row", "evidence row must be an object"))
+            continue
+        row_id = row.get("id")
+        key = str(row_id)
+        if set(row) != {"id", "class", "scenario", "role", "trait_ref",
+                        "stream", "expected", "forbidden"}:
+            errors.append((name, key, "row fields must be exactly id/class/"
+                           "scenario/role/trait_ref/stream/expected/forbidden"))
+        if row_id != f"TE{index + 1:03d}":
+            errors.append((name, key,
+                           f"id must be TE{index + 1:03d} in approved order"))
+        if row_id in seen_ids:
+            errors.append((name, key, "duplicate evidence id"))
+        seen_ids.add(row_id)
+        cls, scenario, expected = (row.get("class"), row.get("scenario"),
+                                   row.get("expected"))
+        if cls in counts:
+            counts[cls] += 1
+        else:
+            errors.append((name, key, f"unknown class {cls!r}"))
+        if not (isinstance(scenario, str) and TOKEN.fullmatch(scenario)):
+            errors.append((name, key, "scenario must be a lowercase token"))
+        if scenario in seen_scenarios:
+            errors.append((name, key, "duplicate scenario token"))
+        seen_scenarios.add(scenario)
+        if expected not in EXPECTED:
+            errors.append((name, key, f"unknown expected token {expected!r}"))
+        if SCENARIO_PIN.get(row_id) != (cls, scenario, expected):
+            errors.append((name, key,
+                           "row differs from the approved ID pin "
+                           "(class/scenario/expected)"))
+        role, ref = row.get("role"), row.get("trait_ref")
+        if role not in ("pc", "npc"):
+            errors.append((name, key, "role must be pc or npc"))
+        if ref is not None and not (isinstance(ref, str)
+                                    and re.fullmatch(r"TR[0-9]{4}", ref)
+                                    and ref in TRAITS):
+            errors.append((name, key,
+                           f"trait_ref {ref!r} is not a referenced bank card"))
+        stream = row.get("stream")
+        if not isinstance(stream, dict) or set(stream) != {
+                "setup", "events", "measures", "context", "quote"}:
+            errors.append((name, key, "stream must hold exactly setup/events/"
+                           "measures/context/quote"))
+            continue
+        setup = stream["setup"]
+        if not (isinstance(setup, str) and setup and all(
+                re.fullmatch(r"[a-z][a-z0-9_-]*(:[A-Za-z0-9][A-Za-z0-9_-]*)?", part)
+                for part in setup.split("|"))):
+            errors.append((name, key, "setup must be pipe-separated tokens"))
+        context = stream["context"]
+        tags = context.split("|") if isinstance(context, str) and context else []
+        if not isinstance(context, str) or len(set(tags)) != len(tags) \
+                or not set(tags) <= CONTEXT:
+            errors.append((name, key, "context tags must be unique CONTEXT tokens"))
+        measures = stream["measures"]
+        if not isinstance(measures, dict) or role not in MEASURES \
+                or not set(measures) <= MEASURES.get(role, set()) \
+                or not all(type(v) is int and v >= 0 for v in measures.values()):
+            errors.append((name, key,
+                           "measures must be role measures with int counts"))
+            measures = {}
+        events = stream["events"]
+        if not isinstance(events, list):
+            errors.append((name, key, "events must be a list"))
+            events = []
+        receipts, last_day = {}, 0
+        for e in events:
+            if not isinstance(e, dict) or set(e) != {
+                    "receipt", "day", "event", "objective"}:
+                errors.append((name, key, "event must hold exactly "
+                               "receipt/day/event/objective"))
+                continue
+            if not (isinstance(e["receipt"], str)
+                    and TOKEN.fullmatch(e["receipt"])
+                    and isinstance(e["objective"], str)
+                    and TOKEN.fullmatch(e["objective"])
+                    and e["event"] in EVENTS
+                    and type(e["day"]) is int and e["day"] >= 1):
+                errors.append((name, key, "event receipt/objective/event/day "
+                               "outside the lab vocabulary"))
+            # Identical replayed receipts are idempotent and skip the
+            # ordering check, matching trait_lab.replay.
+            replayed = receipts.get(e.get("receipt")) == e \
+                and e.get("receipt") in receipts
+            prior = receipts.setdefault(e.get("receipt"), e)
+            if not replayed and isinstance(e.get("day"), int) \
+                    and e["day"] < last_day:
+                errors.append((name, key, "events out of day order"))
+            if not replayed and isinstance(e.get("day"), int):
+                last_day = max(last_day, e["day"])
+            if prior != e and scenario != "changed_receipt_rejected":
+                errors.append((name, key, "reused receipt ID with a changed "
+                               "payload outside the changed-receipt case"))
+        if scenario == "changed_receipt_rejected":
+            by_receipt = {}
+            changed = False
+            for e in events:
+                if by_receipt.setdefault(e.get("receipt"), e) != e:
+                    changed = True
+            if not changed:
+                errors.append((name, key, "changed-receipt case must reuse a "
+                               "receipt ID with a different payload"))
+        # Semantic threshold checks against the referenced card.
+        meta = TRAITS.get(ref, {})
+        if "learn" in meta and expected in (
+                "learned", "learned_after_correction",
+                "learned_once_after_transfer", "not_yet_learned",
+                "progress_one_day_only", "one_credit_only",
+                "replay_idempotent_not_learned"):
+            event_name, need = meta["learn"]
+            got = len(_credited_days(events, event_name))
+            if expected.startswith("learned") and got < need:
+                errors.append((name, key, f"qualifying stream credits {got} "
+                               f"days, below the {need}-day learn rule"))
+            if not expected.startswith("learned") and got >= need:
+                errors.append((name, key, f"near-miss/replay stream credits "
+                               f"{got} days, meeting the {need}-day rule"))
+        if "milestone" in meta:
+            m_role, needs = meta["milestone"]
+            if role != m_role:
+                errors.append((name, key, "milestone role is locked to "
+                               f"{m_role}, row role is {role}"))
+            met = all(measures.get(k, 0) >= v for k, v in needs.items())
+            if expected in ("milestone_earned", "stage_replaces_prior") \
+                    and not met and scenario != "rumor_and_legacy_strings_rejected":
+                errors.append((name, key, "milestone measures below needs"))
+            if expected in ("milestone_not_earned", "stage_one_only") and met:
+                errors.append((name, key, "near-miss measures meet the milestone"))
+        quote = stream["quote"]
+        if quote is not None:
+            if not isinstance(quote, dict) or set(quote) != {
+                    "action", "unit", "base", "floor", "rate"}:
+                errors.append((name, key, "quote must hold exactly "
+                               "action/unit/base/floor/rate"))
+            else:
+                base, floor, rate = quote["base"], quote["floor"], quote["rate"]
+                if quote["action"] not in ACTIONS:
+                    errors.append((name, key, "quote action outside ACTIONS"))
+                if quote["unit"] in PROTECTED_UNITS:
+                    if expected != "rejected_protected_discount":
+                        errors.append((name, key, "protected category quoted "
+                                       "outside the rejection case"))
+                elif quote["unit"] not in UNITS:
+                    errors.append((name, key, "quote unit outside UNITS"))
+                if not all(type(v) is int for v in (base, floor, rate)) \
+                        or not 1 <= floor <= base or rate < 0:
+                    errors.append((name, key, "quote base/floor/rate invalid"))
+                else:
+                    saved = min(base - floor, base * min(rate, 25) // 100)
+                    if rate > 25 and expected != "rejected_chained_discount":
+                        errors.append((name, key, "rate above the 25 percent cap"))
+                    if expected == "quote_reduced_to_floor_cap" \
+                            and not (rate == 25 and saved == base // 4):
+                        errors.append((name, key, "cap case must save exactly "
+                                       "25 percent, rounded down"))
+                    if expected == "floor_held_no_saving" \
+                            and not (base == floor == 1 and saved == 0):
+                        errors.append((name, key, "one-minute job must stay "
+                                       "one minute"))
+                    if expected == "floor_held_partial_saving" \
+                            and not (saved == base - floor and 0 < saved
+                                     < base * rate // 100):
+                        errors.append((name, key, "protected floor must "
+                                       "limit the saving"))
+                    if expected == "rounding_down_no_saving" \
+                            and not (base * rate // 100 == 0 and saved == 0):
+                        errors.append((name, key, "saving must round down to "
+                                       "zero with no banked fraction"))
+        forbidden = row.get("forbidden")
+        marker = f"PRIVATE_{row_id}"
+        if not isinstance(forbidden, list) or not forbidden \
+                or forbidden[0] != marker \
+                or len(set(forbidden)) != len(forbidden) \
+                or not all(isinstance(f, str)
+                           and re.fullmatch(r"PRIVATE_TE[0-9]{3}|claim:[a-z_]+", f)
+                           for f in forbidden):
+            errors.append((name, key, "forbidden must start with the row's "
+                           "private marker plus claim tokens"))
+        else:
+            public = json.dumps({k: v for k, v in row.items()
+                                 if k != "forbidden"}, sort_keys=True)
+            if marker in public:
+                errors.append((name, key, "private marker leaked outside "
+                               "the forbidden list"))
+    for cls, want in (("qualifying", 12), ("near_miss", 12),
+                      ("disallowed", 12)):
+        if counts[cls] != want:
+            errors.append((name, cls, f"need 12 {cls} rows, got {counts[cls]}"))
+    for row_id in sorted(set(SCENARIO_PIN) - seen_ids):
+        errors.append((name, row_id, "omitted approved evidence row"))
+    # Named coverage the acceptance calls out explicitly.
+    by_scenario = {r.get("scenario"): r for r in rows if isinstance(r, dict)}
+    for scenario in ("correction_delivered_then_learns",
+                     "time_skip_gap_still_learns",
+                     "transfer_replay_learns_once", "locked_role_draft_kept",
+                     "quiet_day_no_credit",
+                     "companion_suppresses_not_cures",
+                     "escalation_stage_replaces_prior"):
+        if scenario not in by_scenario:
+            errors.append((name, scenario, "required coverage scenario missing"))
+    protected = by_scenario.get("protected_categories_never_discounted", {})
+    setup = (protected.get("stream") or {}).get("setup", "")
+    for unit in PROTECTED_UNITS:
+        if f"protected:{unit}" not in setup.split("|"):
+            errors.append((name, "TE030",
+                           f"protected category {unit} not covered"))
+    quiet = by_scenario.get("quiet_day_no_credit", {})
+    if quiet.get("trait_ref") is not None \
+            or (quiet.get("stream") or {}).get("events") \
+            or (quiet.get("stream") or {}).get("measures"):
+        errors.append((name, "TE013", "quiet day must carry no evidence"))
+    return errors
+
+
+def pursuit_decisions_errors(fixture):
+    """D-013 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    Order: motive outer, then evidence, route varying fastest.
+    Route "blocked" covers missing route, inactive actor and expired lead:
+    all three prevent travel, so pursuit is forbidden in every blocked row.
+    """
+    name = "pursuit.decisions"
+    errors = _envelope(fixture, "pursuit.decisions.v1",
+                       "tools/impressions.py", name)
+    rows = fixture.get("rows") if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 18:
+        errors.append((name, "rows",
+                       f"pursuit decisions must hold 18 rows, got {len(rows)}"))
+    cells = [(m, e, r) for m in MOTIVES for e in EVIDENCE for r in ROUTES]
+    seen_ids = set()
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            errors.append((name, "row", "decision row must be an object"))
+            continue
+        row_id = row.get("id")
+        key = str(row_id)
+        if set(row) != {"id", "motive", "evidence", "route",
+                        "allowed", "forbidden"}:
+            errors.append((name, key, "row fields must be exactly id/motive/"
+                           "evidence/route/allowed/forbidden"))
+        if row_id != f"PD{index + 1:03d}":
+            errors.append((name, key,
+                           f"id must be PD{index + 1:03d} in product order"))
+        if row_id in seen_ids:
+            errors.append((name, key, "duplicate decision id"))
+        seen_ids.add(row_id)
+        motive, evidence, route = (row.get("motive"), row.get("evidence"),
+                                   row.get("route"))
+        if index < len(cells) and (motive, evidence, route) != cells[index]:
+            errors.append((name, key, "cell out of motive/evidence/route "
+                           f"product order, expected {cells[index]}"))
+        allowed, forbidden = row.get("allowed"), row.get("forbidden")
+        for label, values, vocab in (("allowed", allowed, ALLOWED_TOKENS),
+                                     ("forbidden", forbidden,
+                                      FORBIDDEN_TOKENS)):
+            if not isinstance(values, list) or not values \
+                    or len(set(values)) != len(values) \
+                    or not set(values) <= vocab:
+                errors.append((name, key, f"{label} must be distinct tokens "
+                               "from the decision vocabulary"))
+        if not isinstance(allowed, list) or not isinstance(forbidden, list):
+            continue
+        a, f = set(allowed), set(forbidden)
+        if a & f:
+            errors.append((name, key, "allowed and forbidden overlap"))
+        if not CORE_FORBIDDEN <= f:
+            errors.append((name, key, "attack/teleport/assume_identity/detain "
+                           "must be forbidden in every cell"))
+        pursue_ok = evidence == "corroborated" and route == "open"
+        if ("pursue" in a) != pursue_ok:
+            errors.append((name, key, "pursue is allowed only when evidence "
+                           "is corroborated and the route is open"))
+        if not pursue_ok and "pursue" not in f:
+            errors.append((name, key, "pursue must be explicitly forbidden "
+                           "outside corroborated+open"))
+        if evidence == "suspected" and "pursue" in a:
+            errors.append((name, key, "no pursuit from an accusation alone"))
+        if route == "blocked" and "invent_route" not in f:
+            errors.append((name, key, "blocked route must forbid inventing "
+                           "travel (missing route/inactive actor/expired lead)"))
+        if evidence == "withdrawn" and "ignore_correction" not in f:
+            errors.append((name, key, "withdrawn evidence must forbid "
+                           "ignoring the correction"))
+        if motive == "protect" and "protect" not in a:
+            errors.append((name, key, "protect motive always allows "
+                           "protecting people in place, even when pursuit "
+                           "is forbidden"))
+        if motive == "verify" and "verify" not in a:
+            errors.append((name, key, "verify motive always allows verifying"))
+        if evidence in ("suspected", "withdrawn") \
+                and not ({"investigate", "disengage"} & a):
+            errors.append((name, key, "contested or withdrawn reports must "
+                           "support investigation or disengagement"))
+        pin = PURSUIT_PIN.get(row_id)
+        if pin != (motive, evidence, route, tuple(allowed), tuple(forbidden)):
+            errors.append((name, key, "row differs from the approved matrix pin"))
+    for row_id in sorted(set(PURSUIT_PIN) - seen_ids):
+        errors.append((name, row_id, "omitted approved decision row"))
+    return errors
 
 # --- gear browser fixture (A-024) -------------------------------------
 # test/fixtures/gear_browser.v1.json is the gear.browser.v1 dataset

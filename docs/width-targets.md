@@ -10,7 +10,7 @@ Submit each JSON file under `test/fixtures/` with `schema` equal to the exact co
 
 ## pursuit.decisions.v1
 
-D-013 · 1.21.0 · 0/18 · `test/fixtures/pursuit_decisions.json` · source `tools/impressions.py`. PD001–PD018. Full product of motive (verify, protect, oppose), evidence (suspected, corroborated, withdrawn) and route (open, blocked). Fields id, motive, evidence, route, allowed, forbidden. Synthetic tokens only. Never assume a successful attack, traversal without travel or a target's true identity. Fixture only until the pursuit resolver ships.
+D-013 · 1.21.0 · 18/18 supplied · `test/fixtures/pursuit_decisions.json` · source `tools/impressions.py`. PD001–PD018. Full product of motive (verify, protect, oppose), evidence (suspected, corroborated, withdrawn) and route (open, blocked). Fields id, motive, evidence, route, allowed, forbidden. Synthetic tokens only. Never assume a successful attack, traversal without travel or a target's true identity. Fixture only until the pursuit resolver ships.
 
 ## impression.sources.v1
 
@@ -86,4 +86,4 @@ Muse reports valid rows over target, missing keys, mutation names and token impa
 
 ## Trait framework · 1.20.2
 
-[D-014 trait coverage](../skills/traits-121.md) · 30 → 72 cards, 4 → 12 backgrounds, 16 → 48 efficiencies and 36 evidence scenarios.
+[D-014 trait coverage](../skills/traits-121.md) · 72 cards, 12 backgrounds, 48 efficiencies and 36 evidence scenarios supplied (A-034).

@@ -23,6 +23,10 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
+                             trait_evidence_errors,
+                             pursuit_decisions_errors,
+                             trait_evidence_errors,
+                             pursuit_decisions_errors,
                              impression_sources_fixture,
                              intel_coverage_errors,
                              reunion_knowledge_errors,
@@ -1407,6 +1411,52 @@ class CareersSocialTest(unittest.TestCase):
             fixture = copy.deepcopy(self._fixture())
             mutate(fixture)
             self.assertTrue(careers_social_errors(fixture))
+
+
+class TraitEvidencePursuitTests(unittest.TestCase):
+    """D-014 evidence scenarios (36) + D-013 pursuit decisions (18)."""
+
+    def _load(self, name):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / name)
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixtures_clean(self):
+        self.assertEqual(
+            trait_evidence_errors(self._load('trait_evidence.v1.json')), [])
+        self.assertEqual(
+            pursuit_decisions_errors(self._load('pursuit_decisions.json')),
+            [])
+
+    def test_trait_evidence_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m['rows'].pop(),
+            lambda m: m['rows'][0].update(**{'class': 'near_miss'}),
+            lambda m: m['rows'][1].update(id='TE001'),
+            lambda m: m['rows'][0].update(trait_ref='TR9999'),
+            lambda m: m['rows'][0].update(expected='no_credit'),
+            lambda m: m['rows'][0].update(forbidden=[]),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load('trait_evidence.v1.json'))
+            mutate(fixture)
+            self.assertTrue(trait_evidence_errors(fixture))
+
+    def test_pursuit_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m['rows'].pop(),
+            lambda m: m['rows'][0]['allowed'].append('pursue'),
+            lambda m: m['rows'][2]['allowed'].append('attack'),
+            lambda m: m['rows'][3]['forbidden'].remove('teleport'),
+            lambda m: m['rows'][1].update(route='open'),
+            lambda m: m['rows'][0].update(motive='oppose'),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load('pursuit_decisions.json'))
+            mutate(fixture)
+            self.assertTrue(pursuit_decisions_errors(fixture))
 
 
 
