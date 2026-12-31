@@ -1,0 +1,127 @@
+{
+  "schema": "career.exercises.v1",
+  "source": "tools/ambitions.py",
+  "revision": "ea0225e33958cd4c5c8a49ff9fecd5ac21694e70",
+  "rows": [
+    {
+      "id": "EX001",
+      "aim": "Build a business",
+      "steps": [
+        "Sketch a sample offer",
+        "Rehearse a supply delay",
+        "Audit a mock invoice"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX002",
+      "aim": "Master a discipline",
+      "steps": [
+        "Record a baseline attempt",
+        "Practice with a handicap",
+        "Compare a timed retest"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX003",
+      "aim": "Protect family",
+      "steps": [
+        "List essential contacts",
+        "Drill a silent departure",
+        "Verify contact check-ins"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX004",
+      "aim": "Discover lost knowledge",
+      "steps": [
+        "Sort sample excerpts",
+        "Reconcile variant spellings",
+        "Test the key on a passage"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX005",
+      "aim": "Earn recognition",
+      "steps": [
+        "Outline a sample talk",
+        "Present to a mock panel",
+        "Review recorded feedback"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX006",
+      "aim": "Pay off a debt",
+      "steps": [
+        "Catalogue sample obligations",
+        "Simulate a missed payment",
+        "Verify a revised schedule"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX007",
+      "aim": "Find a missing friend",
+      "steps": [
+        "Build a mock timeline",
+        "Follow a decoy trail",
+        "Check an inquiry script"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX008",
+      "aim": "Secure a home",
+      "steps": [
+        "List housing requirements",
+        "Inspect a sample dwelling",
+        "Verify sample occupancy terms"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX009",
+      "aim": "Explore distant worlds",
+      "steps": [
+        "Prepare a sample manifest",
+        "Navigate a simulated detour",
+        "Verify return contingencies"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX010",
+      "aim": "Mentor a successor",
+      "steps": [
+        "Assess sample starting skills",
+        "Coach a timed exercise",
+        "Review a learner self-assessment"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX011",
+      "aim": "Expose corruption",
+      "steps": [
+        "Map sample approval chains",
+        "Trace a planted discrepancy",
+        "Verify a redacted summary"
+      ],
+      "tags": "practice|alternate"
+    },
+    {
+      "id": "EX012",
+      "aim": "Retire peacefully",
+      "steps": [
+        "Inventory sample commitments",
+        "Trial a lighter schedule",
+        "Verify a succession note"
+      ],
+      "tags": "practice|alternate"
+    }
+  ]
+}

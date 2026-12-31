@@ -39,7 +39,11 @@ def notes(r,ids):
         actor=perspective(s,who)
         role=(d.get('Progression') or {}).get('class')
         goal=text(actor['objective']) or text((d.get('Psychology') or {}).get('ambition'))
+        from encounters import recall
         brief=dict(intent=actor['goal'])
+        encounter=recall(r,who)
+        if encounter:
+            brief['encounter']=encounter
         if goal:
             brief['longTermAim']=goal
         if text(role):
@@ -96,6 +100,10 @@ def focus(root,snap,args):
     require(set(ids)<={n['id'] for n in r['npcs']['records']},'Register the NPC before scene entry')
     output=json.loads(subprocess.check_output(command('brief')+[str(root),'--story',*args]))
     require(output['checkpoint']==snap['sha256'],'Refresh scene after checkpoint change')
+    from public_events import view
+    nearby=[item['cue'] for item in view(r)]
+    if nearby:
+        output['nearby']=nearby[:2]
     if host:
         output['hostOnly']=notes(r,ids)
     return output

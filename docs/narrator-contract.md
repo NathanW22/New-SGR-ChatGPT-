@@ -1,6 +1,6 @@
 # Narrator contract — one statement (Batch 3)
 
-> Stamp: last reviewed against main 1.18.0+36 (3dcb2b1), 2026-12-30.
+> Stamp: last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30.
 
 This is the single narrator contract. It supersedes the three divergent
 statements that grew up separately: the sandbox `narrativePolicy`
@@ -110,5 +110,8 @@ scans policy/template text for forbidden computed-value asks.
 
 Objective optional-from-AI vs fully engine-owned; flags excluded from the
 portable ZIP vs travelling with the save; open-flag count in narrator
-context (default omit) vs UI only; turn cap 2 vs 3; "magick" spelling in
-Nightsister-scoped text (unchanged, flag only).
+context (default omit) vs UI only; turn cap 2 vs 3. The "magick"
+spelling is no longer open: A-008 drafted Force/ichor replacements
+(docs/vocabulary.md, force.vocabulary.v1) and ChatGPT accepted the
+draft; the live rename waits on Dispatch rebuild + saved-string
+alias wiring (LENGTH).

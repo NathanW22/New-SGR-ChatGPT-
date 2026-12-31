@@ -29,8 +29,15 @@ def main():
     index=json.loads((ROOT/'CONTENTS.json').read_bytes())
     manifest='gamesave/SGR-Core/sgr-update.json'
     verify({manifest:index['files'][manifest]},ROOT)
-    verify(json.loads((CORE/'sgr-update.json').read_bytes())['files'],CORE)
+    meta=json.loads((CORE/'sgr-update.json').read_bytes())
     sys.path.insert(0,str(TOOLS))
+    verify({'tools/workshop_archive.py':meta['files']['tools/workshop_archive.py']},CORE)
+    from workshop_archive import aliases, restore
+    links=aliases(meta)
+    verify({n:h for n,h in meta['files'].items() if n not in links},CORE)
+    if any(not (CORE/n).exists() for n in links):
+        restore(CORE,meta)
+    verify({n:meta['files'][n] for n in links},CORE)
     from campaign_save import load, read, commit, require
     from campaign_handoff import resume
     from ui_edit import load as layout
@@ -69,6 +76,13 @@ def main():
     elif cmd=='portrait':
         from portrait_view import inspect as portraits
         data=portraits(SAVE,snap,args)
+    elif cmd=='events' and args[:1]==['demo'] and len(args)<=2:
+        from public_events import demo
+        data=demo(*args[1:])
+    elif cmd=='events':
+        from public_events import view, draft
+        require(len(args)<=1, 'Use events or events HANDLE')
+        data=draft(snap,args[0]) if args else {'nearby':view(snap['records'])}
     elif cmd=='region':
         from regions import view, draft, demo
         if not args:
@@ -169,7 +183,7 @@ def main():
         from campaign_save import digest
         require(args,'Supply a proposal file')
         proposal=read(Path(args[0]))
-        managed='decision' in proposal
+        managed='decision' in proposal or 'intervene' in proposal
         if managed and cmd=='commit':
             require(len(args)==2 and args[1]==digest(proposal),'Preview this exact decision before commit')
         else:
@@ -195,7 +209,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

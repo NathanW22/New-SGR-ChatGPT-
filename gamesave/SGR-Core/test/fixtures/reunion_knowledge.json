@@ -1,0 +1,139 @@
+{
+  "schema": "reunion.knowledge.v1",
+  "source": "tools/intel.py",
+  "revision": "e3fa50af4116e396b521cece27e1996370d7e3a9",
+  "rows": [
+    {
+      "id": "RK001",
+      "evidence": "original",
+      "deadline": "ahead",
+      "witness": "present",
+      "knowledge": "witnessed",
+      "subject": "synthetic-01",
+      "forbidden": [
+        "PRIVATE_RK001"
+      ]
+    },
+    {
+      "id": "RK002",
+      "evidence": "original",
+      "deadline": "ahead",
+      "witness": "uninformed",
+      "knowledge": "unknown",
+      "subject": "synthetic-02",
+      "forbidden": [
+        "PRIVATE_RK002"
+      ]
+    },
+    {
+      "id": "RK003",
+      "evidence": "original",
+      "deadline": "elapsed",
+      "witness": "present",
+      "knowledge": "witnessed",
+      "subject": "synthetic-03",
+      "forbidden": [
+        "PRIVATE_RK003"
+      ]
+    },
+    {
+      "id": "RK004",
+      "evidence": "original",
+      "deadline": "elapsed",
+      "witness": "uninformed",
+      "knowledge": "unknown",
+      "subject": "synthetic-04",
+      "forbidden": [
+        "PRIVATE_RK004"
+      ]
+    },
+    {
+      "id": "RK005",
+      "evidence": "duplicate",
+      "deadline": "ahead",
+      "witness": "present",
+      "knowledge": "witnessed",
+      "subject": "synthetic-05",
+      "forbidden": [
+        "PRIVATE_RK005"
+      ]
+    },
+    {
+      "id": "RK006",
+      "evidence": "duplicate",
+      "deadline": "ahead",
+      "witness": "uninformed",
+      "knowledge": "unknown",
+      "subject": "synthetic-06",
+      "forbidden": [
+        "PRIVATE_RK006"
+      ]
+    },
+    {
+      "id": "RK007",
+      "evidence": "duplicate",
+      "deadline": "elapsed",
+      "witness": "present",
+      "knowledge": "witnessed",
+      "subject": "synthetic-07",
+      "forbidden": [
+        "PRIVATE_RK007"
+      ]
+    },
+    {
+      "id": "RK008",
+      "evidence": "duplicate",
+      "deadline": "elapsed",
+      "witness": "uninformed",
+      "knowledge": "unknown",
+      "subject": "synthetic-08",
+      "forbidden": [
+        "PRIVATE_RK008"
+      ]
+    },
+    {
+      "id": "RK009",
+      "evidence": "testimony",
+      "deadline": "ahead",
+      "witness": "present",
+      "knowledge": "witnessed",
+      "subject": "synthetic-09",
+      "forbidden": [
+        "PRIVATE_RK009"
+      ]
+    },
+    {
+      "id": "RK010",
+      "evidence": "testimony",
+      "deadline": "ahead",
+      "witness": "uninformed",
+      "knowledge": "unknown",
+      "subject": "synthetic-10",
+      "forbidden": [
+        "PRIVATE_RK010"
+      ]
+    },
+    {
+      "id": "RK011",
+      "evidence": "testimony",
+      "deadline": "elapsed",
+      "witness": "present",
+      "knowledge": "witnessed",
+      "subject": "synthetic-11",
+      "forbidden": [
+        "PRIVATE_RK011"
+      ]
+    },
+    {
+      "id": "RK012",
+      "evidence": "testimony",
+      "deadline": "elapsed",
+      "witness": "uninformed",
+      "knowledge": "unknown",
+      "subject": "synthetic-12",
+      "forbidden": [
+        "PRIVATE_RK012"
+      ]
+    }
+  ]
+}

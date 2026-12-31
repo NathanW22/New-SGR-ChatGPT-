@@ -15,11 +15,11 @@ import tempfile
 import uuid
 import zipfile
 
-VERSION = "1.18.0"
+VERSION = "1.19.0"
 MANIFEST = "sgr-update.json"
 CORE = "SGR-Core"
 RESUME = "SGR-RESUME.json"
-LIMIT = 512 * 1024 * 1024
+from workshop_archive import MAX_BYTES as LIMIT, MAX_MEMBERS, expand
 
 
 def require(ok, why):
@@ -62,7 +62,7 @@ def release(archive):
             members=[item for item in members if item.filename.startswith(prefix)]
         else:
             prefix=''
-        require(len(members) <= 9600 and sum(i.file_size for i in members) <= LIMIT,
+        require(len(members) <= MAX_MEMBERS and sum(i.file_size for i in members) <= LIMIT,
                 "Release exceeds the supported package size")
         for i in members:
             n = i.filename[len(prefix):]
@@ -83,6 +83,7 @@ def release(archive):
     require(manifest["game"] == "star_gate_runner" and manifest["protocol"] == 1 and
             manifest["version"] == VERSION and manifest["sqlite"] == 3,
             "Use the trusted updater matching this release")
+    expand(data,manifest)
     require(manifest["files"] == {n:digest(b) for n,b in data.items() if n != MANIFEST},
             "File list or checksum mismatch")
     require({"lib/store.dart","lib/core/gate.dart","tools/update_game.py","tools/ambitions.py","AGENTS.md",

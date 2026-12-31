@@ -44,7 +44,7 @@ def choose(snapshot, slot, text=None):
 
 def narration(scene):
     require(isinstance(scene, dict) and {'prose','objective','choices'} <= set(scene)
-            and set(scene) <= {'prose','objective','choices','action_rules','action_requirements','scene_cast'},
+            and set(scene) <= {'prose','objective','choices','action_rules','action_requirements','scene_cast','scene_spoke'},
             'Supply scene prose, objective and choices')
     choices = scene['choices']
     require(isinstance(choices, list) and len(choices) >= 6 and
@@ -112,6 +112,8 @@ def prepare(snapshot, proposal):
     for key in ('action_rules','action_requirements'):
         context.pop(key,None)
     context.update({k:v for k,v in clock.items() if k in ('day','turn','local_time','o66')})
+    context.pop('scene_spoke',None)
+    require('scene_spoke' not in scene or 'scene_cast' in scene, 'Direct exchange needs a present participant')
     context.update(scene,prose_turn=clock['turn'])
     if 'scene_cast' in scene:
         cast=scene['scene_cast']

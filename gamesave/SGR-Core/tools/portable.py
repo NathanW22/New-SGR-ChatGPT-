@@ -49,7 +49,14 @@ def package(save, target, *, expected_checkpoint=None):
         (work/'RESUME.json').write_bytes(encode(card))
         payload={p.relative_to(work).as_posix():p for p in work.rglob('*')
                  if p.is_file() and p.name!='snapshot.zip'}
+        from workshop_archive import aliases
+        links=aliases(meta)
         for name in [*meta['files'],MANIFEST]:
+            if name in links:
+                p=core/name
+                require(not p.is_symlink() and digest(p.read_bytes())==meta['files'][name],
+                        'Workshop copy differs from its manifest')
+                continue
             payload['gamesave/SGR-Core/'+name]=core/name
         fixes=[]
         stamp=dict(owner='SGR',version=VERSION,format='folder',release=digest((core/MANIFEST).read_bytes()),

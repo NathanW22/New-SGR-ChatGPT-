@@ -48,9 +48,13 @@ def build(out):
     meta={"game":"star_gate_runner","version":VERSION,"protocol":1,"sqlite":3,
           "command":"update game","instructions":"UPDATE-GAME.md",
           "files":{n:digest(b) for n,b in content.items()}}
+    from workshop_archive import FORMAT, aliases
+    meta["workshop"]=FORMAT
+    links=aliases(meta)
     with ZipFile(out,"w",compression=ZIP_DEFLATED,compresslevel=9) as z:
         for n,b in content.items():
-            z.writestr(n,b)
+            if n not in links:
+                z.writestr(n,b)
         z.writestr(MANIFEST,json.dumps(meta,indent=2))
     release(out)
 
