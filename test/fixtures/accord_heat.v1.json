@@ -1,0 +1,761 @@
+{
+  "schema": "accord.heat.v1",
+  "revision": "2026-12-30",
+  "meta": {
+    "purpose": "Aegis Accord heat: realistic wanted/response model. Engine calculates every number; narrator receives band, responders and search state as results.",
+    "scale": "immediate_heat 0-100; notoriety 0-100 persistent; bounty_credits persistent until paid, served or sealed",
+    "migration": "Pre-existing heat values used an implicit 0-5 band scale. Rescaled x10 into 0-100: black-market heat floor 4 -> 40; consumed-corruption aura heat +5 -> +50 with floor 70 (sealed_hunt)."
+  },
+  "tracks": [
+    {
+      "id": "immediate_heat",
+      "range": [
+        0,
+        100
+      ],
+      "decays": "line-of-sight broken + outside search radius; rate by band; leaving jurisdiction pauses local response, heat converts to notoriety at 50%"
+    },
+    {
+      "id": "notoriety",
+      "range": [
+        0,
+        100
+      ],
+      "decays": "1/week clean in jurisdiction, 0 while bounty unpaid above 10000; drives poster level, hunter interest, witness recognition bonus"
+    },
+    {
+      "id": "bounty_credits",
+      "range": [
+        0,
+        null
+      ],
+      "decays": "paid in full at Accord office or via liaison; served custody clears proportionally; bounty hunters collect on live remand only, docked for injury"
+    }
+  ],
+  "bands": [
+    {
+      "id": "clear",
+      "low": 0,
+      "high": 0,
+      "response": "none",
+      "responders": "none",
+      "search_radius_m": 0,
+      "decay_per_hour_los_broken": 0,
+      "poster_level": "none",
+      "surrender_terms": "walk away"
+    },
+    {
+      "id": "noted",
+      "low": 1,
+      "high": 9,
+      "response": "observe",
+      "responders": "local_watch",
+      "search_radius_m": 150,
+      "decay_per_hour_los_broken": 6,
+      "poster_level": "none",
+      "surrender_terms": "comply and identify; citation or release"
+    },
+    {
+      "id": "inquiry",
+      "low": 10,
+      "high": 24,
+      "response": "patrol_inquiry",
+      "responders": "sector_patrol",
+      "search_radius_m": 400,
+      "decay_per_hour_los_broken": 4,
+      "poster_level": "internal_bulletin",
+      "surrender_terms": "comply and identify; citation or release"
+    },
+    {
+      "id": "wanted",
+      "low": 25,
+      "high": 44,
+      "response": "accord_agents",
+      "responders": "accord_field_agents",
+      "search_radius_m": 1200,
+      "decay_per_hour_los_broken": 3,
+      "poster_level": "sector_poster",
+      "surrender_terms": "surrender on record; alive is the contract; custody class by evaluation"
+    },
+    {
+      "id": "hunted",
+      "low": 45,
+      "high": 69,
+      "response": "strike_team",
+      "responders": "accord_strike_team",
+      "search_radius_m": 4000,
+      "decay_per_hour_los_broken": 2,
+      "poster_level": "system_poster",
+      "surrender_terms": "surrender on record; alive is the contract; custody class by evaluation"
+    },
+    {
+      "id": "sealed_hunt",
+      "low": 70,
+      "high": 89,
+      "response": "sealed_hunt",
+      "responders": "accord_hunters_named",
+      "search_radius_m": 12000,
+      "decay_per_hour_los_broken": 1,
+      "poster_level": "sector_holonet",
+      "surrender_terms": "surrender on record; alive is the contract; custody class by evaluation"
+    },
+    {
+      "id": "aurek_manhunt",
+      "low": 90,
+      "high": 100,
+      "response": "aurek_manhunt",
+      "responders": "accord_hunters_plus_republic_liaison",
+      "search_radius_m": 40000,
+      "decay_per_hour_los_broken": 1,
+      "poster_level": "galactic_holonet",
+      "surrender_terms": "surrender on record; alive is the contract; custody class by evaluation"
+    }
+  ],
+  "offenses": [
+    {
+      "id": "petty_theft",
+      "name": "Petty theft",
+      "base_heat": 6,
+      "bounty_credits": 150,
+      "custody_floor": "none",
+      "evaluation_delta": {
+        "harm": 0,
+        "provenance": 0
+      }
+    },
+    {
+      "id": "theft",
+      "name": "Theft",
+      "base_heat": 12,
+      "bounty_credits": 600,
+      "custody_floor": "cresh",
+      "evaluation_delta": {
+        "harm": 1,
+        "provenance": 0
+      }
+    },
+    {
+      "id": "grand_theft",
+      "name": "Grand theft / starship theft",
+      "base_heat": 24,
+      "bounty_credits": 5000,
+      "custody_floor": "besh",
+      "evaluation_delta": {
+        "harm": 2,
+        "provenance": 1
+      }
+    },
+    {
+      "id": "trespass_restricted",
+      "name": "Trespass in restricted zone",
+      "base_heat": 8,
+      "bounty_credits": 300,
+      "custody_floor": "cresh",
+      "evaluation_delta": {
+        "harm": 0,
+        "provenance": 0
+      }
+    },
+    {
+      "id": "smuggling",
+      "name": "Smuggling contraband",
+      "base_heat": 16,
+      "bounty_credits": 2500,
+      "custody_floor": "besh",
+      "evaluation_delta": {
+        "harm": 1,
+        "provenance": 2
+      }
+    },
+    {
+      "id": "artifact_trafficking",
+      "name": "Artifact trafficking",
+      "base_heat": 34,
+      "bounty_credits": 20000,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 2,
+        "provenance": 4
+      }
+    },
+    {
+      "id": "black_market_sale",
+      "name": "Black-market sale of provenance item",
+      "base_heat": 40,
+      "bounty_credits": 15000,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 2,
+        "provenance": 4
+      }
+    },
+    {
+      "id": "assault",
+      "name": "Assault",
+      "base_heat": 18,
+      "bounty_credits": 1500,
+      "custody_floor": "cresh",
+      "evaluation_delta": {
+        "harm": 2,
+        "provenance": 0
+      }
+    },
+    {
+      "id": "aggravated_assault",
+      "name": "Aggravated assault",
+      "base_heat": 30,
+      "bounty_credits": 6000,
+      "custody_floor": "besh",
+      "evaluation_delta": {
+        "harm": 3,
+        "provenance": 1
+      }
+    },
+    {
+      "id": "murder",
+      "name": "Murder",
+      "base_heat": 55,
+      "bounty_credits": 40000,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 5,
+        "provenance": 1
+      }
+    },
+    {
+      "id": "mass_casualty",
+      "name": "Mass-casualty attack",
+      "base_heat": 90,
+      "bounty_credits": 250000,
+      "custody_floor": "aurek_sealed",
+      "evaluation_delta": {
+        "harm": 5,
+        "provenance": 3
+      }
+    },
+    {
+      "id": "force_coercion",
+      "name": "Force coercion of officials",
+      "base_heat": 38,
+      "bounty_credits": 18000,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 3,
+        "provenance": 3
+      }
+    },
+    {
+      "id": "force_assault",
+      "name": "Force assault",
+      "base_heat": 42,
+      "bounty_credits": 22000,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 4,
+        "provenance": 2
+      }
+    },
+    {
+      "id": "dark_side_ritual",
+      "name": "Dark-side ritual / ichor rite causing harm",
+      "base_heat": 48,
+      "bounty_credits": 30000,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 4,
+        "provenance": 5
+      }
+    },
+    {
+      "id": "corruption_aura_exposure",
+      "name": "Consumed-corruption aura exposure",
+      "base_heat": 50,
+      "bounty_credits": 0,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 3,
+        "provenance": 5
+      }
+    },
+    {
+      "id": "resisting_capture",
+      "name": "Resisting capture",
+      "base_heat": 14,
+      "bounty_credits": 1000,
+      "custody_floor": "cresh",
+      "evaluation_delta": {
+        "harm": 1,
+        "provenance": 0
+      }
+    },
+    {
+      "id": "fleeing_patrol",
+      "name": "Fleeing patrol / checkpoint",
+      "base_heat": 10,
+      "bounty_credits": 500,
+      "custody_floor": "cresh",
+      "evaluation_delta": {
+        "harm": 0,
+        "provenance": 0
+      }
+    },
+    {
+      "id": "bribery",
+      "name": "Bribery of officials",
+      "base_heat": 20,
+      "bounty_credits": 4000,
+      "custody_floor": "besh",
+      "evaluation_delta": {
+        "harm": 1,
+        "provenance": 3
+      }
+    },
+    {
+      "id": "witness_intimidation",
+      "name": "Witness intimidation",
+      "base_heat": 26,
+      "bounty_credits": 8000,
+      "custody_floor": "besh",
+      "evaluation_delta": {
+        "harm": 2,
+        "provenance": 2
+      }
+    },
+    {
+      "id": "witness_harm",
+      "name": "Harming a witness",
+      "base_heat": 60,
+      "bounty_credits": 60000,
+      "custody_floor": "aurek_sealed",
+      "evaluation_delta": {
+        "harm": 5,
+        "provenance": 2
+      }
+    },
+    {
+      "id": "prison_break",
+      "name": "Prison break (Kaelor)",
+      "base_heat": 85,
+      "bounty_credits": 200000,
+      "custody_floor": "aurek_sealed",
+      "evaluation_delta": {
+        "harm": 4,
+        "provenance": 3
+      }
+    },
+    {
+      "id": "custody_escape",
+      "name": "Escape from custody",
+      "base_heat": 44,
+      "bounty_credits": 25000,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 2,
+        "provenance": 2
+      }
+    },
+    {
+      "id": "gate_tampering",
+      "name": "Gate tampering / bleed exploitation",
+      "base_heat": 52,
+      "bounty_credits": 35000,
+      "custody_floor": "aurek",
+      "evaluation_delta": {
+        "harm": 4,
+        "provenance": 4
+      }
+    },
+    {
+      "id": "treason_republic",
+      "name": "Treason against the Republic",
+      "base_heat": 65,
+      "bounty_credits": 100000,
+      "custody_floor": "aurek_sealed",
+      "evaluation_delta": {
+        "harm": 4,
+        "provenance": 4
+      }
+    }
+  ],
+  "witness_types": [
+    {
+      "id": "civilian",
+      "reliability": 0.6,
+      "report_delay_min": 25,
+      "interceptable": true,
+      "identification": "description"
+    },
+    {
+      "id": "faction_member",
+      "reliability": 0.75,
+      "report_delay_min": 15,
+      "interceptable": true,
+      "identification": "description_plus_affiliation"
+    },
+    {
+      "id": "law_officer",
+      "reliability": 0.95,
+      "report_delay_min": 2,
+      "interceptable": false,
+      "identification": "positive"
+    },
+    {
+      "id": "droid",
+      "reliability": 0.9,
+      "report_delay_min": 5,
+      "interceptable": true,
+      "identification": "recording"
+    },
+    {
+      "id": "sensor_camera",
+      "reliability": 1.0,
+      "report_delay_min": 1,
+      "interceptable": false,
+      "identification": "recording"
+    },
+    {
+      "id": "force_sensitive",
+      "reliability": 0.85,
+      "report_delay_min": 10,
+      "interceptable": true,
+      "identification": "presence_signature"
+    },
+    {
+      "id": "corruption_aura",
+      "reliability": 1.0,
+      "report_delay_min": 0,
+      "interceptable": false,
+      "identification": "presence_signature"
+    }
+  ],
+  "jurisdictions": [
+    {
+      "id": "republic_core",
+      "heat_multiplier": 1.2,
+      "response_delay_min": 5,
+      "extradition_to_accord": "automatic",
+      "bribe_susceptibility": 0.2
+    },
+    {
+      "id": "republic_frontier",
+      "heat_multiplier": 1.0,
+      "response_delay_min": 30,
+      "extradition_to_accord": "charter",
+      "bribe_susceptibility": 0.45
+    },
+    {
+      "id": "imperial_remnant",
+      "heat_multiplier": 1.1,
+      "response_delay_min": 15,
+      "extradition_to_accord": "negotiated",
+      "bribe_susceptibility": 0.5
+    },
+    {
+      "id": "hutt_space",
+      "heat_multiplier": 0.5,
+      "response_delay_min": 90,
+      "extradition_to_accord": "refused_unless_paid",
+      "bribe_susceptibility": 0.9
+    },
+    {
+      "id": "mandalorian",
+      "heat_multiplier": 0.8,
+      "response_delay_min": 20,
+      "extradition_to_accord": "honor_contract",
+      "bribe_susceptibility": 0.3
+    },
+    {
+      "id": "unclaimed_frontier",
+      "heat_multiplier": 0.7,
+      "response_delay_min": 180,
+      "extradition_to_accord": "none",
+      "bribe_susceptibility": 0.7
+    }
+  ],
+  "formula": {
+    "immediate_heat": "round(base_heat * witness_reliability * jurisdiction_multiplier * (1 - disguise)) * 1.25 if evidence_left, + min(repeat*5, 20), clamp 0-100, then offense floor if witnessed",
+    "unwitnessed": "immediate_heat 0; evidence_left creates a cold case that can surface at 50% heat when discovered",
+    "notoriety_gain": "expected_heat // 5 per reported offense, doubled if poster_level sector or above",
+    "floors": {
+      "black_market_sale": 40,
+      "corruption_aura_exposure": 70
+    }
+  },
+  "escalation": [
+    {
+      "trigger": "resisting_capture",
+      "heat_delta": 14,
+      "note": "each resisted capture attempt re-rolls responders one band up"
+    },
+    {
+      "trigger": "harming_responder",
+      "heat_delta": 30,
+      "note": "lethal force review by High Judge within a day"
+    },
+    {
+      "trigger": "witness_report_delivered",
+      "heat_delta": 0,
+      "note": "heat locks in; intercept window closes"
+    },
+    {
+      "trigger": "corruption_aura_sustained",
+      "heat_delta": 5,
+      "note": "per hour at 100% corruption in populated area, floor 70"
+    }
+  ],
+  "deescalation": [
+    {
+      "method": "break_line_of_sight",
+      "effect": "search radius shrinks 25%/10min unseen; decay starts"
+    },
+    {
+      "method": "hide",
+      "effect": "decay x2 while hidden and unreported; discovery resets search"
+    },
+    {
+      "method": "leave_jurisdiction",
+      "effect": "local response stands down; 50% heat -> notoriety; extradition rules apply on return"
+    },
+    {
+      "method": "disguise_change",
+      "effect": "identification quality drops one step until close inspection or Force sense"
+    },
+    {
+      "method": "surrender",
+      "effect": "heat -> 0, custody evaluation begins; cooperation -1 flight score"
+    },
+    {
+      "method": "pay_bounty",
+      "effect": "bounty -> 0, notoriety halves, warrant closes if no Aurek floor offense"
+    },
+    {
+      "method": "bribe",
+      "effect": "via named corruption hooks only; success suppresses report, failure adds bribery offense; audit trigger armed"
+    },
+    {
+      "method": "serve_custody",
+      "effect": "bounty and notoriety clear proportionally to class served"
+    }
+  ],
+  "bribe_channels": [
+    "quartermaster_cut",
+    "classification_for_sale",
+    "visitation_market",
+    "bounty_skimming",
+    "liaison_audit",
+    "quiet_tier_reviews"
+  ],
+  "bounty_hunters": {
+    "independent_of_accord": true,
+    "engagement_threshold_credits": 10000,
+    "alive_contract": true,
+    "note": "Hunters work the poster, not the warrant; Accord pays on live remand and docks for injuries. Mandalorian hunters honor surrender terms; others vary by notoriety."
+  },
+  "wanted_poster_fields": [
+    "subject_id",
+    "portrait_ref",
+    "poster_level",
+    "bounty_credits",
+    "offenses_of_record",
+    "custody_floor",
+    "last_jurisdiction",
+    "alive_contract",
+    "issuing_officer"
+  ],
+  "narrator_cards": [
+    {
+      "band": "clear",
+      "card": "No attention. Ordinary life."
+    },
+    {
+      "band": "noted",
+      "card": "A watchful glance, a name half-remembered. Nothing official yet."
+    },
+    {
+      "band": "inquiry",
+      "card": "A patrol has questions. Papers, purpose, where were you."
+    },
+    {
+      "band": "wanted",
+      "card": "Accord agents are looking, by name. Doors close politely."
+    },
+    {
+      "band": "hunted",
+      "card": "A strike team is hunting. Safehouses burn; friends go quiet."
+    },
+    {
+      "band": "sealed_hunt",
+      "card": "Named hunters, sealed orders. The sector knows the face."
+    },
+    {
+      "band": "aurek_manhunt",
+      "card": "Galactic holonet. Every port, every checkpoint, alive contract."
+    }
+  ],
+  "reconciliation": [
+    {
+      "surface": "black_market_listing",
+      "old_value": "heat >= 4",
+      "new_value": "heat floor 40 (wanted band)",
+      "rule": "x10 rescale"
+    },
+    {
+      "surface": "corruption_aura_100",
+      "old_value": "heat +5",
+      "new_value": "heat +50, floor 70 (sealed_hunt)",
+      "rule": "x10 rescale"
+    },
+    {
+      "surface": "vendor_stock_gate",
+      "old_value": "introduction_or_heat",
+      "new_value": "heat band wanted (25+) closes open vendors; black market opens at noted (1+) with introduction",
+      "rule": "band mapping"
+    }
+  ],
+  "golden_cases": [
+    {
+      "id": "GH001",
+      "offense": "murder",
+      "witness": "civilian",
+      "jurisdiction": "republic_core",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 40,
+      "expected_band": "wanted",
+      "note": "Witnessed murder in Republic core space"
+    },
+    {
+      "id": "GH002",
+      "offense": "petty_theft",
+      "witness": null,
+      "jurisdiction": "unclaimed_frontier",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 0,
+      "expected_band": "clear",
+      "note": "Unwitnessed petty theft on the frontier: no heat, evidence risk only"
+    },
+    {
+      "id": "GH003",
+      "offense": "corruption_aura_exposure",
+      "witness": "corruption_aura",
+      "jurisdiction": "republic_frontier",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 70,
+      "expected_band": "sealed_hunt",
+      "note": "Consumed-corruption aura in a market: passive witness, heat floor applies"
+    },
+    {
+      "id": "GH004",
+      "offense": "black_market_sale",
+      "witness": "faction_member",
+      "jurisdiction": "hutt_space",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 40,
+      "expected_band": "wanted",
+      "note": "Black-market provenance sale in Hutt space: floor 40 despite jurisdiction discount"
+    },
+    {
+      "id": "GH005",
+      "offense": "theft",
+      "witness": "sensor_camera",
+      "jurisdiction": "republic_core",
+      "disguise": 0.5,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 7,
+      "expected_band": "noted",
+      "note": "Masked theft on camera: disguise halves identification heat, recording persists"
+    },
+    {
+      "id": "GH006",
+      "offense": "assault",
+      "witness": "law_officer",
+      "jurisdiction": "republic_frontier",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 17,
+      "expected_band": "inquiry",
+      "note": "Assault in front of a patrol officer"
+    },
+    {
+      "id": "GH007",
+      "offense": "smuggling",
+      "witness": "droid",
+      "jurisdiction": "imperial_remnant",
+      "disguise": 0.25,
+      "evidence_left": true,
+      "repeat_offender": 1,
+      "expected_heat": 20,
+      "expected_band": "inquiry",
+      "note": "Smuggling recorded by a droid, evidence left, one prior"
+    },
+    {
+      "id": "GH008",
+      "offense": "force_coercion",
+      "witness": "force_sensitive",
+      "jurisdiction": "republic_core",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 39,
+      "expected_band": "wanted",
+      "note": "Force coercion sensed by another Force user"
+    },
+    {
+      "id": "GH009",
+      "offense": "prison_break",
+      "witness": "sensor_camera",
+      "jurisdiction": "republic_frontier",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 2,
+      "expected_heat": 95,
+      "expected_band": "aurek_manhunt",
+      "note": "Kaelor prison break on sensors, repeat offender"
+    },
+    {
+      "id": "GH010",
+      "offense": "bribery",
+      "witness": "faction_member",
+      "jurisdiction": "hutt_space",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 8,
+      "expected_band": "noted",
+      "note": "Bribe witnessed in Hutt space: cheap here, recorded elsewhere"
+    },
+    {
+      "id": "GH011",
+      "offense": "artifact_trafficking",
+      "witness": "civilian",
+      "jurisdiction": "mandalorian",
+      "disguise": 0.0,
+      "evidence_left": true,
+      "repeat_offender": 0,
+      "expected_heat": 20,
+      "expected_band": "inquiry",
+      "note": "Artifact trafficking with evidence left in Mandalorian space"
+    },
+    {
+      "id": "GH012",
+      "offense": "witness_harm",
+      "witness": "civilian",
+      "jurisdiction": "republic_core",
+      "disguise": 0.0,
+      "evidence_left": false,
+      "repeat_offender": 0,
+      "expected_heat": 43,
+      "expected_band": "wanted",
+      "note": "Harming a witness: the system answers hardest"
+    }
+  ]
+}

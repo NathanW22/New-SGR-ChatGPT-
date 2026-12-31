@@ -10,6 +10,8 @@ The Gear Browser indexes 1,173 rows in nine sheets and hides locked future ident
 
 The approved revision retires RCP-0355 and RCP-0375 and promotes the Naboo Royal Gown to S. [Ownership](docs/canon-ownership.md) and [artifact effects](docs/artifact-corruption.md) are validated proposals. They do not change saved equipment, portraits or character state.
 
+Additional proposals cover [unique Gate discoveries](docs/old-republic-gate-loot.md) and [Accord response](docs/accord-heat.md). These remain test data until a transaction can track custody and witnesses.
+
 ## New in 1.20.0
 
 [Who believes what](docs/impressions.md) tracks how reports travel, how mistaken identities affect a reunion and when corrections arrive. Run `python3 -B SGR.py impressions demo` from the extracted game for a Day 4 to Day 190 return that leaves the campaign untouched.

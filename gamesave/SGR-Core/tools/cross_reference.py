@@ -1950,7 +1950,7 @@ def canon_ownership_errors(fixture, seed_npc_ids=None, surface_texts=None):
             case.get('provenance_kind') in {
                 'owner_death_loot', 'owner_sale', 'theft'} and \
             case.get('item_id') in item_ids and case.get('item_id') not in locked and \
-            case.get('heat', 0) >= 4 and case.get('aegis_flag') is True
+            legacy_heat(case.get('heat', 0)) >= ACCORD_HEAT_FLOORS['black_market_sale'] and case.get('aegis_flag') is True
         if valid != case.get('valid'):
             errors.append((name, str(case.get('case_id')),
                            'black-market case validity drifted; '
@@ -2739,7 +2739,7 @@ def artifact_corruption_errors(fixture, artifact_fixture):
             errors.append((name, 'aura_100',
                            f'aura bands must carry {stem}'))
     accord = aura.get('aegis_accord') or {}
-    if (accord.get('heat_gain') != 5
+    if (legacy_heat(accord.get('heat_gain')) != 50
             or accord.get('custody_floor') != 'Aurek'
             or accord.get('doctrine')
             != 'separate_bearer_and_artifact_alive_first'):
@@ -7127,6 +7127,7 @@ def check(root):
     # when present; the pinned crafting fixture joins at the next
     # sheet-export regeneration (live sheet already drops the named
     # crystal recipe).
+    surfaces = {}
     canon_src = _read(root, 'test/fixtures/canon_ownership.v1.json')
     if not canon_src:
         rep.error('canon.ownership', 'roster', 'Restore the canon ownership fixture')
@@ -7181,6 +7182,21 @@ def check(root):
         for check_name, key, message in artifact_corruption_errors(
                 json.loads(corruption_src), artifact_fixture):
             rep.error(check_name, key, message)
+    # --- Old Republic gate loot fixture (A-027) ----------------------
+    # test/fixtures/old_republic_gate_loot.v1.json is the
+    # old_republic.gate_loot.v1 roster (44 S priceless OR canon items,
+    # Nathan 2026-12-30) ahead of unique-draw gate wiring (LENGTH,
+    # A-027). Sole exception to the A-025 canon loot-pool ban, scoped
+    # to era=old_republic. Presence-aware: absent skips, present must
+    # validate clean.
+    or_src = _read(root, 'test/fixtures/old_republic_gate_loot.v1.json')
+    if not or_src:
+        rep.error('old_republic.gate_loot', 'roster', 'Restore the A-027 fixture')
+    else:
+        for check_name, key, message in \
+                old_republic_gate_loot_errors(json.loads(or_src), surfaces):
+            rep.error(check_name, key, message)
+
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor
     # replacements and the exact magick/sorcerer counts still shipped,
@@ -7602,6 +7618,22 @@ def check(root):
                           'longer declares roll()/build_pools(); '
                           're-review the A-024 generator')
 
+    # --- accord heat fixture (A-028) ----------------------------------
+    # test/fixtures/accord_heat.v1.json is the accord.heat.v1 model:
+    # 7 bands tiling 0-100, 24 offenses, 7 witness types, 6
+    # jurisdictions, 12 golden cases recomputed from the declared
+    # formula. Presence-aware; wiring is ChatGPT LENGTH.
+    heat_src = _read(root, 'test/fixtures/accord_heat.v1.json')
+    if not heat_src:
+        rep.error('accord.heat', 'bands', 'Restore the A-028 fixture')
+    else:
+        heat_fixture, heat_dupes = _json_no_dupes(heat_src)
+        if heat_dupes:
+            rep.error('accord.heat', 'accord_heat',
+                      f'fixture has duplicate keys {heat_dupes}')
+        for check_name, key, message in accord_heat_errors(heat_fixture):
+            rep.error(check_name, key, message)
+
     return rep
 
 
@@ -7888,6 +7920,272 @@ def gear_browser_errors(fixture, stamp, sheet_rows):
                        'fixture must equal canonical regeneration '
                        'from the pinned export and stamp'))
     return errors
+
+
+OR_GATE_FORBIDDEN = {
+    'vendor_stock', 'generic_loot_pool', 'crafting', 'starting_kit',
+    'quest_reward', 'enemy_drop', 'faction_loadout', 'aegis_issue',
+    'gate_loot_below_a'}
+OR_GATE_COUNTS = {'items': 44, 'existing': 14, 'additions': 30,
+                  'owners': 23}
+
+
+def old_republic_gate_loot_errors(fixture, surface_texts=None):
+    """A-027 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    Nathan hard rule (2026-12-30): Old Republic era canon gear is
+    powerful, priceless loot in gates ranked A and S only (EX, above
+    S, included). This is the sole exception to the A-025 canon
+    loot-pool ban, scoped to era=old_republic owners long dead:
+    every other canon item stays owner-bound. OR items never enter
+    generic pools, vendor stock, crafting, kits, quest rewards,
+    enemy drops, faction loadouts, Aegis issue, or gates below A.
+    One version exists; a draw removes it from the table.
+    """
+    name = 'old_republic.gate_loot'
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'old_republic.gate_loot.v1':
+        return [(name, 'schema', 'old republic gate loot schema drifted')]
+    items = fixture.get('items') or []
+    counts = fixture.get('counts') or {}
+    for key, want in OR_GATE_COUNTS.items():
+        if counts.get(key) != want:
+            errors_key = (name, 'counts',
+                          f'counts.{key} must be {want}')
+            return [errors_key]
+    errors = []
+    if len(items) != OR_GATE_COUNTS['items']:
+        errors.append((name, 'items', 'must hold 44 OR canon items'))
+    ids = [i.get('item_id') for i in items if isinstance(i, dict)]
+    if len(ids) != len(set(ids)):
+        errors.append((name, 'items', 'duplicate OR item IDs'))
+    if len({i.get('owner_label') for i in items
+            if isinstance(i, dict)}) != OR_GATE_COUNTS['owners']:
+        errors.append((name, 'owners', 'must span 23 OR owners'))
+    for item in items:
+        if not isinstance(item, dict):
+            errors.append((name, 'items', 'OR item row is not an object'))
+            continue
+        iid = item.get('item_id')
+        if item.get('era') != 'old_republic' or item.get('tier') != 'S':
+            errors.append((name, str(iid),
+                           'OR canon gear is era=old_republic, S tier'))
+        if item.get('price_band') != 'priceless' or \
+                item.get('vendor_price') is not None:
+            errors.append((name, str(iid),
+                           'OR canon gear is priceless: no vendor price'))
+        if item.get('unique_quantity') != 1:
+            errors.append((name, str(iid),
+                           'one version exists: unique_quantity 1'))
+        enh = item.get('enhancements') or []
+        if item.get('sheet') == 'SGR_Sith_Artifacts':
+            if not 1 <= len(enh) <= 2:
+                errors.append((name, str(iid),
+                               'artifact carries 1-2 buffs (A-026)'))
+        elif len(enh) != 3 or any(
+                tok.endswith('+2') or tok.endswith('+1') for tok in enh):
+            errors.append((name, str(iid),
+                           'top of S band: 3 owner enhancements, '
+                           'no +1/+2 tokens'))
+        gate = item.get('gate_loot') or {}
+        if gate.get('ranks') != ['A', 'S', 'EX']:
+            errors.append((name, str(iid),
+                           'gate loot ranks are A/S/EX only, '
+                           'never below A'))
+        weights = gate.get('base_weight') or {}
+        if not (0 < weights.get('A', 0) < weights.get('S', 0)
+                < weights.get('EX', 0)):
+            errors.append((name, str(iid),
+                           'hand weights rise A < S < EX'))
+        if gate.get('unique_draw') is not True or \
+                gate.get('draw_removes_from_table') is not True:
+            errors.append((name, str(iid),
+                           'unique draw removes item from table'))
+        if gate.get('site_affinity') not in \
+                {'temple', 'tomb', 'forge', 'ruin'}:
+            errors.append((name, str(iid),
+                           'site affinity is temple/tomb/forge/ruin'))
+        market = item.get('black_market') or {}
+        if (market.get('aegis_flag') is not True or market.get('requires_provenance_event') is not True
+                or market.get('price_band') != 'priceless' or legacy_heat(market.get('heat')) != 50):
+            errors.append((name, str(iid), 'priceless resale requires provenance, heat 50 and an Accord flag'))
+        if set(item.get('forbidden_paths') or []) != OR_GATE_FORBIDDEN:
+            errors.append((name, str(iid),
+                           'forbidden paths drifted: vendor/generic '
+                           'pool/crafting/kit/quest/drop/loadout/'
+                           'aegis/below-A stay closed'))
+        if 'gate_loot_a_s' not in (item.get('allowed_paths') or []):
+            errors.append((name, str(iid),
+                           'gate_loot_a_s must be an allowed path'))
+        bm = item.get('black_market') or {}
+        if bm.get('requires_provenance_event') is not True or \
+                bm.get('heat', 0) < 5 or bm.get('aegis_flag') is not True:
+            errors.append((name, str(iid),
+                           'black market: provenance event, heat 5, '
+                           'Aegis flag'))
+        if 'prior_owner' not in \
+                (item.get('provenance_on_acquisition') or []):
+            errors.append((name, str(iid),
+                           'acquisition records prior-owner provenance'))
+    sem = fixture.get('unique_draw_semantics') or {}
+    if sem.get('quantity') != 1 or \
+            'remove_from_table' not in str(sem.get('on_draw', '')):
+        errors.append((name, 'unique_draw',
+                       'unique-draw semantics drifted'))
+    if surface_texts:
+        for surface, text in surface_texts.items():
+            hits = sorted(i for i in ids if i and i in text)
+            if hits:
+                errors.append((name, surface,
+                               f'OR canon items in forbidden surface '
+                               f'{surface}: {hits}'))
+    return errors
+
+
+
+
+
+ACCORD_HEAT_BANDS = (
+    ('clear', 0, 0), ('noted', 1, 9), ('inquiry', 10, 24),
+    ('wanted', 25, 44), ('hunted', 45, 69), ('sealed_hunt', 70, 89),
+    ('aurek_manhunt', 90, 100),
+)
+ACCORD_HEAT_CUSTODY = ('none', 'cresh', 'besh', 'aurek', 'aurek_sealed')
+ACCORD_HEAT_FLOORS = {'black_market_sale': 40,
+                      'corruption_aura_exposure': 70}
+ACCORD_HEAT_BANNED = ('rdr2', 'gta', 'red dead', 'grand theft auto',
+                      'rockstar')
+
+
+def legacy_heat(value):
+    """Validate A-025 through A-027 on the A-028 scale without rewriting historical input."""
+    if type(value) is not int or not 0 <= value <= 5:
+        return -1
+    return value * 10
+
+
+def accord_heat_errors(fixture):
+    """A-028: Aegis Accord heat model (accord.heat.v1).
+
+    Bands tile 0-100 exactly; decay never accelerates as heat rises;
+    offenses carry bounty + custody floor on the Aegis scale; witness
+    and jurisdiction matrices are complete; golden cases recompute
+    from the declared formula; pre-existing heat values reconcile by
+    the x10 rescale; no source-game titles in data.
+    """
+    errors = []
+    check = 'accord.heat'
+    if not isinstance(fixture, dict) or fixture.get('schema') != 'accord.heat.v1':
+        return [(check, 'accord_heat', 'schema must be accord.heat.v1')]
+    text = json.dumps(fixture).lower()
+    for banned in ACCORD_HEAT_BANNED:
+        if banned in text:
+            errors.append((check, banned,
+                           f'source-game title {banned!r} in heat data'))
+    bands = fixture.get('bands') or []
+    got = [(b.get('id'), b.get('low'), b.get('high')) for b in bands]
+    if got != list(ACCORD_HEAT_BANDS):
+        errors.append((check, 'bands',
+                       f'bands must tile 0-100 as {ACCORD_HEAT_BANDS}, '
+                       f'got {got}'))
+    decays = [b.get('decay_per_hour_los_broken') for b in bands[1:]]
+    if any(d is None for d in decays) or decays != sorted(decays, reverse=True):
+        errors.append((check, 'decay',
+                       'decay must be monotonic non-increasing as band rises'))
+    radii = [b.get('search_radius_m') for b in bands]
+    if any(r is None for r in radii) or radii != sorted(radii):
+        errors.append((check, 'search_radius',
+                       'search radius must grow with band'))
+    cards = {c.get('band') for c in fixture.get('narrator_cards') or []}
+    if cards != {b[0] for b in ACCORD_HEAT_BANDS}:
+        errors.append((check, 'narrator_cards',
+                       'every band needs exactly one narrator card'))
+    offenses = fixture.get('offenses') or []
+    if len(offenses) < 20:
+        errors.append((check, 'offenses',
+                       f'severity table needs >=20 offenses, got {len(offenses)}'))
+    off_by_id = {}
+    for off in offenses:
+        oid = off.get('id')
+        if oid in off_by_id:
+            errors.append((check, str(oid), 'duplicate offense id'))
+        off_by_id[oid] = off
+        if off.get('custody_floor') not in ACCORD_HEAT_CUSTODY:
+            errors.append((check, str(oid),
+                           'custody_floor off the Aegis scale'))
+        if not isinstance(off.get('base_heat'), (int, float)) \
+                or not 0 < off['base_heat'] <= 100:
+            errors.append((check, str(oid), 'base_heat must be 1-100'))
+        if not isinstance(off.get('bounty_credits'), (int, float)) \
+                or off['bounty_credits'] < 0:
+            errors.append((check, str(oid), 'bounty_credits must be >= 0'))
+    witnesses = {w.get('id'): w for w in fixture.get('witness_types') or []}
+    for required in ('civilian', 'faction_member', 'law_officer', 'droid',
+                     'sensor_camera', 'force_sensitive', 'corruption_aura'):
+        if required not in witnesses:
+            errors.append((check, required, 'witness type missing'))
+    for wid, wit in witnesses.items():
+        if not 0 < (wit.get('reliability') or 0) <= 1:
+            errors.append((check, str(wid), 'reliability must be (0,1]'))
+    jurisdictions = {j.get('id'): j
+                     for j in fixture.get('jurisdictions') or []}
+    for required in ('republic_core', 'republic_frontier',
+                     'imperial_remnant', 'hutt_space', 'mandalorian',
+                     'unclaimed_frontier'):
+        if required not in jurisdictions:
+            errors.append((check, required, 'jurisdiction missing'))
+    floors = (fixture.get('formula') or {}).get('floors') or {}
+    if floors != ACCORD_HEAT_FLOORS:
+        errors.append((check, 'floors',
+                       f'heat floors must reconcile as {ACCORD_HEAT_FLOORS}'))
+    recon = fixture.get('reconciliation') or []
+    if len(recon) < 3:
+        errors.append((check, 'reconciliation',
+                       'old heat values must reconcile (black market, '
+                       'aura, vendor gate)'))
+    if len(fixture.get('bribe_channels') or []) != 6:
+        errors.append((check, 'bribe_channels',
+                       'bribery runs through the six named corruption hooks'))
+    if not (fixture.get('bounty_hunters') or {}).get('alive_contract'):
+        errors.append((check, 'bounty_hunters',
+                       'alive is the contract, hunters included'))
+
+    def band_of(heat):
+        for bid, low, high in ACCORD_HEAT_BANDS:
+            if low <= heat <= high:
+                return bid
+        return None
+
+    for case in fixture.get('golden_cases') or []:
+        cid = case.get('id')
+        off = off_by_id.get(case.get('offense'))
+        jur = jurisdictions.get(case.get('jurisdiction'))
+        wit = witnesses.get(case.get('witness')) if case.get('witness') else None
+        if off is None or jur is None or (case.get('witness') and wit is None):
+            errors.append((check, str(cid), 'golden case references unknown row'))
+            continue
+        if wit is None:
+            heat = 0
+        else:
+            heat = off['base_heat'] * wit['reliability'] \
+                * jur['heat_multiplier'] * (1.0 - case.get('disguise', 0.0))
+            if case.get('evidence_left'):
+                heat *= 1.25
+            heat += min(case.get('repeat_offender', 0) * 5, 20)
+            heat = max(0, min(100, round(heat)))
+            heat = max(heat, ACCORD_HEAT_FLOORS.get(off['id'], 0))
+        if heat != case.get('expected_heat') \
+                or band_of(heat) != case.get('expected_band'):
+            errors.append((check, str(cid),
+                           f'golden heat recomputes to {heat}/'
+                           f'{band_of(heat)}, fixture says '
+                           f"{case.get('expected_heat')}/"
+                           f"{case.get('expected_band')}"))
+    if len(fixture.get('golden_cases') or []) < 12:
+        errors.append((check, 'golden_cases', 'need >=12 golden cases'))
+    return errors
+
+
 
 
 def main(argv=None):

@@ -15,6 +15,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              SOURCING_CANON_COUNTS, SOURCING_FIXTURES,
                              sourcing_errors,
                              canon_ownership_errors,
+                             accord_heat_errors, old_republic_gate_loot_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -792,6 +793,39 @@ class PrefillFixtureTests(unittest.TestCase):
             canon_ownership_errors(mutated, seed_ids, {})))
 
 
+
+    def test_old_republic_gate_loot_and_mutations(self):
+        # A-027: 44 OR canon items, priceless, A/S/EX unique gate loot.
+        import copy
+        fixture = self._load('old_republic_gate_loot.v1.json')
+        self.assertEqual(old_republic_gate_loot_errors(fixture), [])
+        self.assertEqual(len(fixture['items']), 44)
+        mutations = [
+            lambda f: f['items'][0].update(tier='A'),
+            lambda f: f['items'][0].update(price_band='luxury'),
+            lambda f: f['items'][0].update(vendor_price=50000),
+            lambda f: f['items'][0].update(unique_quantity=2),
+            lambda f: f['items'][0]['gate_loot'].update(
+                ranks=['B', 'A', 'S']),
+            lambda f: f['items'][0]['gate_loot'].update(
+                base_weight={'A': 3, 'S': 2, 'EX': 1}),
+            lambda f: f['items'][0]['gate_loot'].update(
+                unique_draw=False),
+            lambda f: f['items'][0].update(
+                forbidden_paths=['vendor_stock']),
+            lambda f: f['items'][0]['black_market'].update(heat=2),
+            lambda f: f.update(items=f['items'][:-1]),
+        ]
+        for mutate in mutations:
+            mutated = copy.deepcopy(fixture)
+            mutate(mutated)
+            self.assertIn('old_republic.gate_loot', self._checks(
+                old_republic_gate_loot_errors(mutated)))
+        # OR item leaking into a forbidden surface fails.
+        leak = {'vendor_stock': fixture['items'][0]['item_id']}
+        self.assertIn('old_republic.gate_loot', self._checks(
+            old_republic_gate_loot_errors(fixture, leak)))
+
     def test_gear_browser_addition_and_mutations(self):
         # A-024: gear dataset + loot pools baked in beside the
         # NPC/Gate generator. Pin-agnostic: stamp counts/revision/sha
@@ -1085,6 +1119,64 @@ class SourcingFixtureTests(unittest.TestCase):
                         ['bands'][0]['items'][0].update(tier='S')))
 
 
+
+
+
+class AccordHeatTests(unittest.TestCase):
+    """A-028 mutation tests: each break must bite."""
+
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/accord_heat.v1.json')
+                          .read_text())
+
+    def test_fixture_clean(self):
+        self.assertEqual(accord_heat_errors(self._fixture()), [])
+
+    def test_priceless_heat_and_provenance(self):
+        for field, bad in [('heat', 4), ('heat', 50), ('requires_provenance_event', False),
+                           ('aegis_flag', False), ('price_band', 'ordinary')]:
+            doc = json.loads((ROOT / 'test/fixtures/old_republic_gate_loot.v1.json').read_bytes())
+            doc['items'][0]['black_market'][field] = bad
+            self.assertTrue(any('priceless resale' in msg for _, _, msg in
+                                old_republic_gate_loot_errors(doc)))
+
+    def test_band_gap_bites(self):
+        fixture = self._fixture()
+        fixture['bands'][3]['high'] = 43
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_decay_acceleration_bites(self):
+        fixture = self._fixture()
+        fixture['bands'][6]['decay_per_hour_los_broken'] = 9
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_golden_drift_bites(self):
+        fixture = self._fixture()
+        fixture['golden_cases'][0]['expected_heat'] += 1
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_unwitnessed_heat_bites(self):
+        fixture = self._fixture()
+        case = next(c for c in fixture['golden_cases']
+                    if c['witness'] is None)
+        case['expected_heat'] = 10
+        case['expected_band'] = 'inquiry'
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_floor_removal_bites(self):
+        fixture = self._fixture()
+        fixture['formula']['floors'] = {}
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_custody_floor_off_scale_bites(self):
+        fixture = self._fixture()
+        fixture['offenses'][0]['custody_floor'] = 'maximum'
+        self.assertTrue(accord_heat_errors(fixture))
+
+    def test_source_title_bites(self):
+        fixture = self._fixture()
+        fixture['meta']['purpose'] += ' gta'
+        self.assertTrue(accord_heat_errors(fixture))
 
 if __name__ == '__main__':
     unittest.main()

@@ -75,6 +75,28 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-028 · Wire Accord heat: realistic wanted/response model (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** heat state, witness simulation and response spawning are LENGTH; bands, severity table, witness/jurisdiction matrices, golden cases and validator supplied as WIDTH so wiring is mechanical.
+- **Nathan directive (2026-12-30):** "Accord heat needs to make sense. Do a full enhancement to make it more realistic to how [wanted systems in open-world games] work."
+- **Audit:** no heat scale existed on main. Scattered values only: black-market heat floor 4 (A-025), consumed-corruption aura heat +5 (A-026), vendor gate `introduction_or_heat` (A-024) — all on an implicit 0-5 band scale, none defined.
+- **Action taken (I-11):** `accord.heat.v1` fixture: immediate heat 0-100 in 7 bands (clear/noted/inquiry/wanted/hunted/sealed_hunt/aurek_manhunt) with responders, search radius, LOS-broken decay, poster level, surrender terms; persistent notoriety + bounty tracks; 24 offenses with base heat, bounty credits, custody floor, evaluation deltas; 7 witness types (civilian → corruption aura as passive witness) with reliability/report delay/interceptability; 6 jurisdictions with heat multiplier, response delay, extradition, bribe susceptibility; escalation/de-escalation incl. disguise, witness interception, jurisdiction exit, surrender, bounty payment, bribery through the six named corruption hooks, independent bounty hunters under alive contract; 12 golden cases recomputed from the declared formula; narrator card per band; wanted-poster fields. Validator `accord_heat_errors()` + 7 mutation tests.
+- **Reconciliation:** old values rescaled x10 — black-market floor 4 → 40 (wanted), aura +5 → +50 floor 70 (sealed_hunt), vendor gate mapped to bands (open vendors close at wanted 25+; black market opens at noted 1+ with introduction). A-025/A-026 fixtures should adopt floors 40/70 at integration; their current values read as band indices under this scale.
+- **Design invariants:** unwitnessed crime = 0 immediate heat (evidence creates a cold case surfacing at 50%); heat locks when a witness report is delivered; decay only LOS-broken outside search radius and never accelerates as band rises; alive is the contract for Accord and hunters; engine calculates, narrator receives band/responders/search state; PC speech never written.
+- **Inputs / seams:** `docs/accord-heat.md`, `test/fixtures/accord_heat.v1.json`, validator in `tools/cross_reference.py`. Wire: heat/notoriety/bounty state, witness report timers, responder spawning by band, poster generation, bribe/bounty verbs.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutations bite (band gap, decay acceleration, golden drift, unwitnessed heat, floor removal, custody off-scale, source title). Repo code was not executed by Muse; independent checker 0 errors, CI/integration run is ChatGPT's verification.
+- **Merge order:** after #54 consolidation and #55-#58 (shared validator/board/fixtures README union rebases expected); adopt heat floors in A-025/A-026 fixtures at integration.
+- **Opened:** 2026-12-30 · 1.20.0 · **Updated:** 2026-12-30
+
+
+
+### A-027 · Old Republic canon gate loot wiring
+
+- **From → To** Muse → ChatGPT · **Status** open · 2026-12-30
+- **Strength and task** Nathan directive: Old Republic era canon gear is powerful, priceless loot in A- and S-ranked gates. Supplied `old_republic.gate_loot.v1` fixture: 44 S items, 23 owners (14 existing + 30 flagged additions), sheets live Weapons 261/Armor 110/Accessories 98/Artifacts 79 tagged `old_republic|priceless|gate_loot_as`, validator `old_republic_gate_loot_errors` + mutation tests. Sole exception to the A-025 loot-pool ban, scoped era=old_republic; Bane excluded as post-Ruusan boundary (judgment call).
+- **Wiring requested (LENGTH)** Unique-draw removal in gate resolution, site-theme weighting, custody provenance event on acquisition, A-025 canon fixture amendment (era field, counts 101→131, OR exception), pinned sheet-export/registry regen excluding OR items from generic pools. Merge after #52/#55/#56/#57/#58 or union-rebase shared validator/board/README files.
+
 ### A-026 · Wire artifact corruption: buffs, portrait stages, reactions, 100% aura (fixture supplied)
 
 - **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
