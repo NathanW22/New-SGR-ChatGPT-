@@ -1,0 +1,19 @@
+{
+  "build": {
+    "actor": "pilot",
+    "role": "pc",
+    "background": null,
+    "chosen": [],
+    "mode": "free"
+  },
+  "events": [],
+  "measures": {
+    "engineering": 8,
+    "social": 3
+  },
+  "context": "deadline|fault",
+  "action": "repair",
+  "unit": "minutes",
+  "base": 20,
+  "floor": 5
+}

@@ -1,0 +1,2492 @@
+{
+ "schema": "careers.martial.v1",
+ "source": "Nathan directive 2026-12-30 career TLC Group B; audit of main 1.20 catalog/kits/loadouts",
+ "revision": "25b30e756b51e8113d37e0b088bbaa3474623c62",
+ "meta": {
+  "status": "provisional fixture; no engine reads this yet (WIDTH)",
+  "engine_rule": "engine calculates pay, heat, standing and rank gates; narrator receives results",
+  "heat_ref": "accord.heat.v1 (PR #60) bands clear/noted/inquiry/wanted/hunted/sealed_hunt/aurek_manhunt",
+  "standing_gates": "faction access thresholds 5/15/30/55/80 from docs/factions.md",
+  "absent_flagged": [
+   "Imperial operative-officer: no Imperial faction in 24-faction catalog; gear rows exist, faction does not",
+   "Rebel operative-officer: no Rebel faction in catalog",
+   "generic soldier/trooper class: implied by REPU/SEPA/REDR officer+vanguard classes, no literal catalog class"
+  ]
+ },
+ "rows": [
+  {
+   "id": "mandalorian_warrior",
+   "name": "Mandalorian Warrior",
+   "evidence": {
+    "factions": [
+     "MAND"
+    ],
+    "catalog_classes": [
+     "Warrior",
+     "Clan Warrior"
+    ],
+    "catalog_paths": [
+     "Clan",
+     "Honor",
+     "Foundling Duty"
+    ],
+    "starting_kits_pr56": [
+     "START-MAND-1",
+     "START-MAND-2"
+    ],
+    "role_loadouts_pr56": [
+     "LOAD-MAND-NOVICE",
+     "LOAD-MAND-MEMBER",
+     "LOAD-MAND-VETERAN",
+     "LOAD-MAND-LEADERSHIP"
+    ]
+   },
+   "fantasy": "Armor is identity: clan, creed and foundling duty made visible. You are judged by who you protect and whether your word holds under fire.",
+   "entry_requirements": [
+    "MAND standing >=5 (Initiate) or foundling/clan adoption recorded",
+    "complete a witnessed clan service",
+    "no unresolved clan dishonor flag"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Foundling",
+     "unlock": "clan escort contracts",
+     "standing_gate": 5
+    },
+    {
+     "rank": 2,
+     "title": "Clan Warrior",
+     "unlock": "wrist-tool requisition",
+     "standing_gate": 15
+    },
+    {
+     "rank": 3,
+     "title": "Veteran",
+     "unlock": "foundling mentoring",
+     "standing_gate": 30
+    },
+    {
+     "rank": 4,
+     "title": "Clan Champion",
+     "unlock": "clan challenge rights",
+     "standing_gate": 55
+    },
+    {
+     "rank": 5,
+     "title": "Armorer's Chosen",
+     "unlock": "beskar reforging audience",
+     "standing_gate": 80
+    }
+   ],
+   "core_loop_verbs": [
+    "guard",
+    "challenge",
+    "escort",
+    "breach",
+    "recover",
+    "swear",
+    "mentor",
+    "hold"
+   ],
+   "skill_synergies": [
+    "Brace for impact",
+    "Counterstep",
+    "Steady aim",
+    "Closing distance"
+   ],
+   "gear_progression": [
+    {
+     "rank": 1,
+     "item_id": "WPN-3115",
+     "name": "Mandalorian Combat Knife",
+     "tier": "E"
+    },
+    {
+     "rank": 1,
+     "item_id": "ARM-5075",
+     "name": "Mandalorian Field Plate",
+     "tier": "E"
+    },
+    {
+     "rank": 1,
+     "item_id": "CLO-6047",
+     "name": "Mandalorian Gun Belt",
+     "tier": "E"
+    },
+    {
+     "rank": 2,
+     "item_id": "WPN-2063",
+     "name": "Mandalorian Clan Knife",
+     "tier": "D"
+    },
+    {
+     "rank": 2,
+     "item_id": "ARM-5004",
+     "name": "Mandalorian Pauldrons",
+     "tier": "D"
+    },
+    {
+     "rank": 2,
+     "item_id": "CLO-6054",
+     "name": "Mandalorian Utility Sash",
+     "tier": "D"
+    },
+    {
+     "rank": 3,
+     "item_id": "WPN-3127",
+     "name": "Mandalorian Wrist Dart Launcher",
+     "tier": "D"
+    },
+    {
+     "rank": 3,
+     "item_id": "ARM-5015",
+     "name": "Mandalorian Helmet (Durasteel)",
+     "tier": "C"
+    },
+    {
+     "rank": 3,
+     "item_id": "ARM-5025",
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "tier": "C"
+    },
+    {
+     "rank": 4,
+     "item_id": "WPN-2018",
+     "name": "Mandalorian Beskad",
+     "tier": "B"
+    },
+    {
+     "rank": 4,
+     "item_id": "ARM-5044",
+     "name": "Mandalorian Neo-Crusader Helm",
+     "tier": "B"
+    },
+    {
+     "rank": 4,
+     "item_id": "ARM-5026",
+     "name": "Beskar Pauldrons",
+     "tier": "B"
+    },
+    {
+     "rank": 5,
+     "item_id": "WPN-3035",
+     "name": "Mandalorian Heavy Pistol",
+     "tier": "B"
+    },
+    {
+     "rank": 5,
+     "item_id": "ARM-5014",
+     "name": "Mandalorian Helmet (Beskar)",
+     "tier": "A"
+    },
+    {
+     "rank": 5,
+     "item_id": "ARM-5024",
+     "name": "Mandalorian Chest Plate (Beskar)",
+     "tier": "A"
+    }
+   ],
+   "economy": {
+    "income": "clan stipend + escort/challenge fees; routine 300-700, sensitive 700-1500, critical 1500-4000 credits (engine-priced)",
+    "costs": "armor upkeep, clan tithe 10% of contract fees, foundling support"
+   },
+   "danger": {
+    "failure": [
+     "dishonor flag",
+     "armor damage",
+     "clan censure",
+     "exile hearing"
+    ],
+    "heat": "lawful clan work adds 0 heat; unsanctioned violence uses accord.heat.v1 bands normally; beskar theft/black-market resale floor 40 (wanted)"
+   },
+   "reputation": [
+    "MAND standing gates ranks",
+    "HUTT/CRIM respect paid contracts, distrust oath-bound refusals",
+    "REPU/AEGI treat clan custody claims as jurisdiction disputes"
+   ],
+   "rival_hooks": [
+    "rival clan champion who contests your claim",
+    "foundling who mirrors your worst habit",
+    "armorer who withholds approval until a debt of honor is paid"
+   ],
+   "jobs": [
+    {
+     "id": "mandalorian_warrior-job-01",
+     "title": "Escort foundlings to the forge",
+     "location": "LOC006",
+     "sponsor_faction": "MAND",
+     "tier": "E",
+     "verb": "escort",
+     "twist": "a rival clan watches the route",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-02",
+     "title": "Guard a clan water claim",
+     "location": "LOC006",
+     "sponsor_faction": "MAND",
+     "tier": "E",
+     "verb": "guard",
+     "twist": "the claimants are kin to both sides",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-03",
+     "title": "Recover stolen clan plate",
+     "location": "LOC007",
+     "sponsor_faction": "MAND",
+     "tier": "D",
+     "verb": "recover",
+     "twist": "the fence offers a clean sale instead",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-04",
+     "title": "Hold a landing field for clan transports",
+     "location": "LOC025",
+     "sponsor_faction": "MAND",
+     "tier": "D",
+     "verb": "hold",
+     "twist": "orders conflict with a civilian evacuation",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-05",
+     "title": "Challenge a tribute collector",
+     "location": "LOC010",
+     "sponsor_faction": "SHCO",
+     "tier": "C",
+     "verb": "challenge",
+     "twist": "winning makes the clan liable for the debt",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-06",
+     "title": "Escort a smith through contested space",
+     "location": "LOC034",
+     "sponsor_faction": "MAND",
+     "tier": "C",
+     "verb": "escort",
+     "twist": "the smith carries an unregistered beskar ingot",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-07",
+     "title": "Defend a foundling shelter",
+     "location": "LOC002",
+     "sponsor_faction": "MAND",
+     "tier": "C",
+     "verb": "guard",
+     "twist": "attackers wear copied clan marks",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-08",
+     "title": "Breach a raider stronghold",
+     "location": "LOC022",
+     "sponsor_faction": "HUNT",
+     "tier": "B",
+     "verb": "breach",
+     "twist": "a captive knows your clan name",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-09",
+     "title": "Recover a fallen warrior's armor",
+     "location": "LOC018",
+     "sponsor_faction": "MAND",
+     "tier": "B",
+     "verb": "recover",
+     "twist": "the armor's owner may still live",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-10",
+     "title": "Judge a clan challenge",
+     "location": "LOC006",
+     "sponsor_faction": "MAND",
+     "tier": "B",
+     "verb": "challenge",
+     "twist": "both duelists are your kin",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-11",
+     "title": "Lead the clan gate defense",
+     "location": "LOC006",
+     "sponsor_faction": "MAND",
+     "tier": "A",
+     "verb": "hold",
+     "twist": "the gate law punishes retreat and advance alike",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "mandalorian_warrior-job-12",
+     "title": "Reclaim the clan banner from a vault",
+     "location": "LOC001",
+     "sponsor_faction": "MAND",
+     "tier": "A",
+     "verb": "recover",
+     "twist": "the vault is under Accord seal",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "mandalorian_warrior-card-identity",
+     "trigger": "path introduction",
+     "text": "Armor is identity: clan, creed and foundling duty made visible. You are judged by who you protect and whether your word holds under fire. Show the tools of the trade and who is watching; never narrate PC speech."
+    },
+    {
+     "id": "mandalorian_warrior-card-pressure",
+     "trigger": "failure or heat band rise",
+     "text": "Name the cost from the danger table and the heat band as engine results; offer surrender, payment, flight or negotiation where the band allows."
+    },
+    {
+     "id": "mandalorian_warrior-card-mastery",
+     "trigger": "rank 4-5 recognition",
+     "text": "Peers react to reputation before name; rivals test the legend, juniors ask for sponsorship. Clan Champion / Armorer's Chosen: lead clan defense, judge challenges, sponsor foundlings; mastery is legacy, not loot."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "text": "Earn a witnessed clan service"
+    },
+    {
+     "step": 2,
+     "text": "Recover a piece of clan armor"
+    },
+    {
+     "step": 3,
+     "text": "Protect a foundling through a gate run"
+    },
+    {
+     "step": 4,
+     "text": "Win or honorably lose a clan challenge"
+    },
+    {
+     "step": 5,
+     "text": "Reforge one armor piece with clan steel"
+    },
+    {
+     "step": 6,
+     "text": "Be named in the clan roll"
+    }
+   ],
+   "endgame": "Clan Champion / Armorer's Chosen: lead clan defense, judge challenges, sponsor foundlings; mastery is legacy, not loot."
+  },
+  {
+   "id": "soldier_trooper",
+   "name": "Soldier / Trooper",
+   "evidence": {
+    "factions": [
+     "REPU",
+     "SEPA",
+     "REDR"
+    ],
+    "catalog_classes": [
+     "Military Officer",
+     "Officer",
+     "Security Officer",
+     "Expedition Vanguard"
+    ],
+    "catalog_paths": [
+     "Duty",
+     "Independence",
+     "Security"
+    ],
+    "starting_kits_pr56": [
+     "START-REPU-1",
+     "START-SEPA-1",
+     "START-REDR-1"
+    ],
+    "role_loadouts_pr56": [
+     "LOAD-REPU-NOVICE",
+     "LOAD-SEPA-NOVICE",
+     "LOAD-REDR-NOVICE"
+    ]
+   },
+   "fantasy": "The line holds because you hold it. Squad, orders and ground truth over glory; competence under fire is the identity.",
+   "entry_requirements": [
+    "enlistment or security contract recorded",
+    "basic weapons/armor proficiency check",
+    "unit assignment with a named superior"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Trooper",
+     "unlock": "squad patrols",
+     "standing_gate": 5
+    },
+    {
+     "rank": 2,
+     "title": "Corporal",
+     "unlock": "heavy requisition",
+     "standing_gate": 15
+    },
+    {
+     "rank": 3,
+     "title": "Sergeant",
+     "unlock": "squad command (3)",
+     "standing_gate": 30
+    },
+    {
+     "rank": 4,
+     "title": "Lieutenant",
+     "unlock": "combined-arms requests",
+     "standing_gate": 55
+    },
+    {
+     "rank": 5,
+     "title": "Captain",
+     "unlock": "company command",
+     "standing_gate": 80
+    }
+   ],
+   "core_loop_verbs": [
+    "advance",
+    "suppress",
+    "hold",
+    "patrol",
+    "evacuate",
+    "report",
+    "dig in",
+    "relieve"
+   ],
+   "skill_synergies": [
+    "Steady aim",
+    "Brace for impact",
+    "Field calibration",
+    "Counterstep"
+   ],
+   "gear_progression": [
+    {
+     "rank": 1,
+     "item_id": "WPN-3103",
+     "name": "Scrap Blaster Rifle",
+     "tier": "E"
+    },
+    {
+     "rank": 1,
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E"
+    },
+    {
+     "rank": 2,
+     "item_id": "WPN-2012",
+     "name": "Electro-Prod",
+     "tier": "D"
+    },
+    {
+     "rank": 2,
+     "item_id": "ARM-5001",
+     "name": "Plastoid Chestplate",
+     "tier": "D"
+    },
+    {
+     "rank": 3,
+     "item_id": "WPN-2014",
+     "name": "Riot Baton",
+     "tier": "C"
+    },
+    {
+     "rank": 3,
+     "item_id": "ARM-5009",
+     "name": "Scout Trooper Helmet",
+     "tier": "C"
+    },
+    {
+     "rank": 4,
+     "item_id": "WPN-3090",
+     "name": "Republic Blaster Rifle",
+     "tier": "B"
+    },
+    {
+     "rank": 4,
+     "item_id": "ARM-5016",
+     "name": "Katarn-Class Commando Helmet",
+     "tier": "B"
+    },
+    {
+     "rank": 4,
+     "item_id": "ARM-5023",
+     "name": "Katarn-Class Commando Chest",
+     "tier": "B"
+    },
+    {
+     "rank": 5,
+     "item_id": "WPN-3099",
+     "name": "X-8 Night Sniper",
+     "tier": "A"
+    },
+    {
+     "rank": 5,
+     "item_id": "ARM-5065",
+     "name": "Droideka Shield Generator (Salvaged)",
+     "tier": "A"
+    }
+   ],
+   "economy": {
+    "income": "service pay by rank + hazard bonus; routine 250-600, sensitive 600-1400, critical 1400-3500",
+    "costs": "kit replacement for lost issue gear, unit fund, medical copay off-duty"
+   },
+   "danger": {
+    "failure": [
+     "wounds",
+     "unit casualties",
+     "court of inquiry",
+     "dishonorable discharge"
+    ],
+    "heat": "lawful orders add 0 heat; unlawful orders refused on record protect you, obeyed ones add heat by offense (accord.heat.v1)"
+   },
+   "reputation": [
+    "REPU/SEPA standing is service record",
+    "opposing state treats captured troopers as POWs, not criminals",
+    "civilians remember evacuations and requisitions"
+   ],
+   "rival_hooks": [
+    "squadmate competing for the same promotion",
+    "superior who spends lives cheaply",
+    "opposing sergeant who knows your tactics"
+   ],
+   "jobs": [
+    {
+     "id": "soldier_trooper-job-01",
+     "title": "Patrol a supply road",
+     "location": "LOC025",
+     "sponsor_faction": "REPU",
+     "tier": "E",
+     "verb": "patrol",
+     "twist": "locals hide deserters from both sides",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-02",
+     "title": "Guard a relief convoy",
+     "location": "LOC020",
+     "sponsor_faction": "REPU",
+     "tier": "E",
+     "verb": "escort",
+     "twist": "the cargo manifest is short",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-03",
+     "title": "Hold a checkpoint during unrest",
+     "location": "LOC001",
+     "sponsor_faction": "REDR",
+     "tier": "D",
+     "verb": "hold",
+     "twist": "a superior orders a search without cause",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-04",
+     "title": "Evacuate a flooded district",
+     "location": "LOC015",
+     "sponsor_faction": "REPU",
+     "tier": "D",
+     "verb": "evacuate",
+     "twist": "one family refuses to leave a shrine",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-05",
+     "title": "Relieve a besieged outpost",
+     "location": "LOC016",
+     "sponsor_faction": "SEPA",
+     "tier": "C",
+     "verb": "advance",
+     "twist": "the outpost fired on a flag of truce",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-06",
+     "title": "Suppress raider artillery",
+     "location": "LOC025",
+     "sponsor_faction": "REPU",
+     "tier": "C",
+     "verb": "suppress",
+     "twist": "the guns sit in a civilian village",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-07",
+     "title": "Escort engineers to a reactor",
+     "location": "LOC030",
+     "sponsor_faction": "SEPA",
+     "tier": "C",
+     "verb": "escort",
+     "twist": "the engineers are spies for the other side",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-08",
+     "title": "Defend a medical station",
+     "location": "LOC008",
+     "sponsor_faction": "REDR",
+     "tier": "B",
+     "verb": "hold",
+     "twist": "wounded enemies are inside",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-09",
+     "title": "Retake a captured landing pad",
+     "location": "LOC014",
+     "sponsor_faction": "REPU",
+     "tier": "B",
+     "verb": "advance",
+     "twist": "clone troopers hold it under old orders",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-10",
+     "title": "Lead a night patrol behind lines",
+     "location": "LOC025",
+     "sponsor_faction": "SEPA",
+     "tier": "B",
+     "verb": "patrol",
+     "twist": "your guide is a double agent",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-11",
+     "title": "Hold the pass until relief arrives",
+     "location": "LOC018",
+     "sponsor_faction": "REPU",
+     "tier": "A",
+     "verb": "hold",
+     "twist": "relief is delayed by a political order",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "soldier_trooper-job-12",
+     "title": "Command the gate-site cordon",
+     "location": "LOC009",
+     "sponsor_faction": "AEGI",
+     "tier": "A",
+     "verb": "hold",
+     "twist": "something inside wears a trooper's face",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "soldier_trooper-card-identity",
+     "trigger": "path introduction",
+     "text": "The line holds because you hold it. Squad, orders and ground truth over glory; competence under fire is the identity. Show the tools of the trade and who is watching; never narrate PC speech."
+    },
+    {
+     "id": "soldier_trooper-card-pressure",
+     "trigger": "failure or heat band rise",
+     "text": "Name the cost from the danger table and the heat band as engine results; offer surrender, payment, flight or negotiation where the band allows."
+    },
+    {
+     "id": "soldier_trooper-card-mastery",
+     "trigger": "rank 4-5 recognition",
+     "text": "Peers react to reputation before name; rivals test the legend, juniors ask for sponsorship. Captain: company command, doctrine voice, training cadre; mastery is bringing people home."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "text": "Complete a first patrol without loss"
+    },
+    {
+     "step": 2,
+     "text": "Earn a squad commendation"
+    },
+    {
+     "step": 3,
+     "text": "Hold a position against odds"
+    },
+    {
+     "step": 4,
+     "text": "Bring a wounded squadmate home"
+    },
+    {
+     "step": 5,
+     "text": "Refuse or document an unlawful order"
+    },
+    {
+     "step": 6,
+     "text": "Receive a command of your own"
+    }
+   ],
+   "endgame": "Captain: company command, doctrine voice, training cadre; mastery is bringing people home."
+  },
+  {
+   "id": "smuggler",
+   "name": "Smuggler",
+   "evidence": {
+    "factions": [
+     "CRIM",
+     "HUTT",
+     "VAGA"
+    ],
+    "catalog_classes": [
+     "Smuggler",
+     "Freighter Captain",
+     "Transporter"
+    ],
+    "catalog_paths": [
+     "Priced Cargo",
+     "Kajidic Tribute",
+     "Contract"
+    ],
+    "starting_kits_pr56": [
+     "START-CRIM-1",
+     "START-HUTT-1",
+     "START-VAGA-1"
+    ],
+    "role_loadouts_pr56": [
+     "LOAD-CRIM-NOVICE",
+     "LOAD-HUTT-NOVICE",
+     "LOAD-VAGA-NOVICE"
+    ]
+   },
+   "fantasy": "Every manifest lies a little; yours lies profitably. Speed, nerve and a hold full of deniability.",
+   "entry_requirements": [
+    "access to a ship or berth share",
+    "a fixer introduction or 10 influence with a syndicate desk",
+    "no active sealed_hunt band"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Runner",
+     "unlock": "fixer introductions",
+     "standing_gate": 5
+    },
+    {
+     "rank": 2,
+     "title": "Courier",
+     "unlock": "false-manifest contacts",
+     "standing_gate": 15
+    },
+    {
+     "rank": 3,
+     "title": "Free Trader",
+     "unlock": "hidden-compartment refits",
+     "standing_gate": 30
+    },
+    {
+     "rank": 4,
+     "title": "Route Master",
+     "unlock": "private route charts",
+     "standing_gate": 55
+    },
+    {
+     "rank": 5,
+     "title": "Shadow Captain",
+     "unlock": "syndicate route franchise",
+     "standing_gate": 80
+    }
+   ],
+   "core_loop_verbs": [
+    "run",
+    "hide",
+    "bribe",
+    "bluff",
+    "dump",
+    "rendezvous",
+    "forge",
+    "outrun"
+   ],
+   "skill_synergies": [
+    "Warm introduction",
+    "Quiet authority",
+    "Jury-rigged fix",
+    "Steady aim"
+   ],
+   "gear_progression": [
+    {
+     "rank": 1,
+     "item_id": "WPN-3052",
+     "name": "Training Blaster Pistol",
+     "tier": "E"
+    },
+    {
+     "rank": 1,
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E"
+    },
+    {
+     "rank": 2,
+     "item_id": "WPN-3017",
+     "name": "Q2 Holdout Blaster",
+     "tier": "D"
+    },
+    {
+     "rank": 2,
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D"
+    },
+    {
+     "rank": 3,
+     "item_id": "WPN-3004",
+     "name": "DL-18 Blaster Pistol",
+     "tier": "C"
+    },
+    {
+     "rank": 3,
+     "item_id": "ARM-5005",
+     "name": "Stealth Cloak",
+     "tier": "D"
+    },
+    {
+     "rank": 4,
+     "item_id": "WPN-3050",
+     "name": "Republic Prototype Pistol",
+     "tier": "B"
+    },
+    {
+     "rank": 4,
+     "item_id": "CLO-6062",
+     "name": "Mandalorian Clan Cloak",
+     "tier": "C"
+    },
+    {
+     "rank": 5,
+     "item_id": "WPN-3035",
+     "name": "Mandalorian Heavy Pistol",
+     "tier": "B"
+    },
+    {
+     "rank": 5,
+     "item_id": "ARM-5040",
+     "name": "Vibro-Shield",
+     "tier": "B"
+    }
+   ],
+   "economy": {
+    "income": "cargo margin + delivery fee; routine 400-900, sensitive 900-2500, critical 2500-8000; cargo value at risk",
+    "costs": "fuel, berth fees, bribes, ship debt, cargo insurance (or its absence)"
+   },
+   "danger": {
+    "failure": [
+     "cargo seizure",
+     "ship impound",
+     "syndicate debt",
+     "customs flag"
+    ],
+    "heat": "contraband witnessed: inquiry/wanted by cargo class; dumping cargo breaks line of sight and decays heat; notoriety persists after fines (accord.heat.v1)"
+   },
+   "reputation": [
+    "CRIM/HUTT standing prices cargo",
+    "REPU customs flag raises inspection odds",
+    "VAGA respects clean deliveries to stranded crews"
+   ],
+   "rival_hooks": [
+    "customs officer who knows your ship's silhouette",
+    "rival runner undercutting your route",
+    "fixer who sells the same cargo twice"
+   ],
+   "jobs": [
+    {
+     "id": "smuggler-job-01",
+     "title": "Move unregistered medicine",
+     "location": "LOC002",
+     "sponsor_faction": "VAGA",
+     "tier": "E",
+     "verb": "run",
+     "twist": "the medicine is real, the papers are not",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-02",
+     "title": "Carry a sealed strongbox",
+     "location": "LOC007",
+     "sponsor_faction": "CRIM",
+     "tier": "E",
+     "verb": "run",
+     "twist": "it ticks, then stops",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-03",
+     "title": "Slip past a customs cordon",
+     "location": "LOC034",
+     "sponsor_faction": "HUTT",
+     "tier": "D",
+     "verb": "bluff",
+     "twist": "the inspector is an old crewmate",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-04",
+     "title": "Rendezvous with a stranded crew",
+     "location": "LOC022",
+     "sponsor_faction": "VAGA",
+     "tier": "D",
+     "verb": "rendezvous",
+     "twist": "their cargo is people fleeing tribute",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-05",
+     "title": "Move artifact fragments off-world",
+     "location": "LOC007",
+     "sponsor_faction": "CRIM",
+     "tier": "C",
+     "verb": "hide",
+     "twist": "one fragment whispers coordinates",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-06",
+     "title": "Run relief supplies into a siege",
+     "location": "LOC025",
+     "sponsor_faction": "REPU",
+     "tier": "C",
+     "verb": "run",
+     "twist": "both sides offer to buy the route",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-07",
+     "title": "Forge a manifest for a clan shipment",
+     "location": "LOC006",
+     "sponsor_faction": "MAND",
+     "tier": "C",
+     "verb": "forge",
+     "twist": "the clan will kill over a false oath",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-08",
+     "title": "Outrun a syndicate collections crew",
+     "location": "LOC010",
+     "sponsor_faction": "HUTT",
+     "tier": "B",
+     "verb": "outrun",
+     "twist": "your passenger owes the debt, not you",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-09",
+     "title": "Smuggle a witness to Accord custody",
+     "location": "LOC001",
+     "sponsor_faction": "AEGI",
+     "tier": "B",
+     "verb": "hide",
+     "twist": "the witness wants to sell their story",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-10",
+     "title": "Move a vault core through a gate site",
+     "location": "LOC013",
+     "sponsor_faction": "CRIM",
+     "tier": "B",
+     "verb": "run",
+     "twist": "the core changes weight near gates",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-11",
+     "title": "Run the sealed route no one charts",
+     "location": "LOC024",
+     "sponsor_faction": "SHBR",
+     "tier": "A",
+     "verb": "run",
+     "twist": "the route exists only in a dead pilot's log",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "smuggler-job-12",
+     "title": "Carry the cargo every syndicate wants",
+     "location": "LOC007",
+     "sponsor_faction": "BLAC",
+     "tier": "A",
+     "verb": "hide",
+     "twist": "delivering it ends a war or starts one",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "smuggler-card-identity",
+     "trigger": "path introduction",
+     "text": "Every manifest lies a little; yours lies profitably. Speed, nerve and a hold full of deniability. Show the tools of the trade and who is watching; never narrate PC speech."
+    },
+    {
+     "id": "smuggler-card-pressure",
+     "trigger": "failure or heat band rise",
+     "text": "Name the cost from the danger table and the heat band as engine results; offer surrender, payment, flight or negotiation where the band allows."
+    },
+    {
+     "id": "smuggler-card-mastery",
+     "trigger": "rank 4-5 recognition",
+     "text": "Peers react to reputation before name; rivals test the legend, juniors ask for sponsorship. Shadow Captain: route franchise, fixer network, pick your cargo; mastery is choosing what not to carry."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "text": "Make a first clean delivery"
+    },
+    {
+     "step": 2,
+     "text": "Pay off a ship debt installment"
+    },
+    {
+     "step": 3,
+     "text": "Run a blockade without dumping cargo"
+    },
+    {
+     "step": 4,
+     "text": "Build a private route chart"
+    },
+    {
+     "step": 5,
+     "text": "Refuse a cargo that crosses your line"
+    },
+    {
+     "step": 6,
+     "text": "Own your ship outright"
+    }
+   ],
+   "endgame": "Shadow Captain: route franchise, fixer network, pick your cargo; mastery is choosing what not to carry."
+  },
+  {
+   "id": "covert_operative",
+   "name": "Spy / Infiltrator / Assassin",
+   "evidence": {
+    "factions": [
+     "SHBR",
+     "NOCT",
+     "BLAC",
+     "REPU"
+    ],
+    "catalog_classes": [
+     "Intelligence Broker",
+     "Operative",
+     "Covert Operative",
+     "Intelligence Agent"
+    ],
+    "catalog_paths": [
+     "Information Trade",
+     "Cell Duty",
+     "Influence"
+    ],
+    "starting_kits_pr56": [
+     "START-SHBR-1",
+     "START-NOCT-1",
+     "START-BLAC-1"
+    ],
+    "role_loadouts_pr56": [
+     "LOAD-SHBR-NOVICE",
+     "LOAD-NOCT-NOVICE",
+     "LOAD-BLAC-NOVICE"
+    ]
+   },
+   "fantasy": "You are the person who was never there. Covers, dead drops and one clean exit; the kill, when ordered, is the least interesting part.",
+   "entry_requirements": [
+    "handler or broker introduction",
+    "a cover identity with verifiable history",
+    "clean or deniable record (notoriety below wanted poster level)"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Asset",
+     "unlock": "dead-drop network",
+     "standing_gate": 5
+    },
+    {
+     "rank": 2,
+     "title": "Operative",
+     "unlock": "cover identities (2)",
+     "standing_gate": 15
+    },
+    {
+     "rank": 3,
+     "title": "Infiltrator",
+     "unlock": "extraction teams",
+     "standing_gate": 30
+    },
+    {
+     "rank": 4,
+     "title": "Handler",
+     "unlock": "asset recruitment",
+     "standing_gate": 55
+    },
+    {
+     "rank": 5,
+     "title": "Ghost",
+     "unlock": "deniable operations",
+     "standing_gate": 80
+    }
+   ],
+   "core_loop_verbs": [
+    "infiltrate",
+    "observe",
+    "plant",
+    "extract",
+    "forge",
+    "vanish",
+    "misdirect",
+    "strike"
+   ],
+   "skill_synergies": [
+    "Quiet authority",
+    "Warm introduction",
+    "Measured focus",
+    "Counterstep"
+   ],
+   "gear_progression": [
+    {
+     "rank": 1,
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E"
+    },
+    {
+     "rank": 1,
+     "item_id": "ARM-5003",
+     "name": "Scout Fatigues",
+     "tier": "D"
+    },
+    {
+     "rank": 2,
+     "item_id": "WPN-3017",
+     "name": "Q2 Holdout Blaster",
+     "tier": "D"
+    },
+    {
+     "rank": 2,
+     "item_id": "ARM-5005",
+     "name": "Stealth Cloak",
+     "tier": "D"
+    },
+    {
+     "rank": 3,
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E"
+    },
+    {
+     "rank": 3,
+     "item_id": "CLO-6035",
+     "name": "Alderaanian Diplomat Robe",
+     "tier": "C"
+    },
+    {
+     "rank": 4,
+     "item_id": "WPN-3099",
+     "name": "X-8 Night Sniper",
+     "tier": "A"
+    },
+    {
+     "rank": 4,
+     "item_id": "ARM-5017",
+     "name": "ARC Trooper Helmet",
+     "tier": "B"
+    },
+    {
+     "rank": 5,
+     "item_id": "WPN-3025",
+     "name": "Mandalorian Disruptor",
+     "tier": "A"
+    },
+    {
+     "rank": 5,
+     "item_id": "ARM-5065",
+     "name": "Droideka Shield Generator (Salvaged)",
+     "tier": "A"
+    }
+   ],
+   "economy": {
+    "income": "retainer + operation fee; routine 500-1200, sensitive 1200-3000, critical 3000-9000",
+    "costs": "cover upkeep, safehouses, bribes, burned-identity replacement"
+   },
+   "danger": {
+    "failure": [
+     "cover blown",
+     "asset turned",
+     "handler disavowal",
+     "capture and interrogation"
+    ],
+    "heat": "unwitnessed acts add 0 immediate heat, evidence surfaces as cold case at 50%; identified acts use full bands; assassination of officials floors at hunted (accord.heat.v1)"
+   },
+   "reputation": [
+    "SHBR trades in source protection",
+    "NOCT/BLAC standing is leverage, never public",
+    "REPU/AEGI hunt identified operatives as custody cases"
+   ],
+   "rival_hooks": [
+    "counterintelligence officer building your file",
+    "rival operative selling your cover",
+    "asset who wants out at any price"
+   ],
+   "jobs": [
+    {
+     "id": "covert_operative-job-01",
+     "title": "Observe a broker's meeting",
+     "location": "LOC007",
+     "sponsor_faction": "SHBR",
+     "tier": "E",
+     "verb": "observe",
+     "twist": "your cover is recognized by a waiter",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-02",
+     "title": "Plant a listening device",
+     "location": "LOC001",
+     "sponsor_faction": "REPU",
+     "tier": "E",
+     "verb": "plant",
+     "twist": "the office is swept nightly",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-03",
+     "title": "Forge travel papers for an asset",
+     "location": "LOC034",
+     "sponsor_faction": "BLAC",
+     "tier": "D",
+     "verb": "forge",
+     "twist": "the asset is fleeing your own handler",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-04",
+     "title": "Infiltrate a tribute office",
+     "location": "LOC010",
+     "sponsor_faction": "SHCO",
+     "tier": "D",
+     "verb": "infiltrate",
+     "twist": "the ledger is kept in a living memory",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-05",
+     "title": "Extract a defector",
+     "location": "LOC030",
+     "sponsor_faction": "SEPA",
+     "tier": "C",
+     "verb": "extract",
+     "twist": "the defector brings a second, hidden passenger",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-06",
+     "title": "Misdirect a customs investigation",
+     "location": "LOC013",
+     "sponsor_faction": "CRIM",
+     "tier": "C",
+     "verb": "misdirect",
+     "twist": "the trail leads to an innocent crew",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-07",
+     "title": "Steal a custody transfer schedule",
+     "location": "LOC009",
+     "sponsor_faction": "NOCT",
+     "tier": "C",
+     "verb": "infiltrate",
+     "twist": "the schedule lists your own cover name",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-08",
+     "title": "Strike a syndicate paymaster",
+     "location": "LOC007",
+     "sponsor_faction": "BLAC",
+     "tier": "B",
+     "verb": "strike",
+     "twist": "the paymaster is under Accord protection",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-09",
+     "title": "Turn a prison gang informant",
+     "location": "LOC026",
+     "sponsor_faction": "AEGI",
+     "tier": "B",
+     "verb": "observe",
+     "twist": "the informant is playing three sides",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-10",
+     "title": "Infiltrate a clan moot",
+     "location": "LOC006",
+     "sponsor_faction": "SHBR",
+     "tier": "B",
+     "verb": "infiltrate",
+     "twist": "honor oaths bind guests who lie",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-11",
+     "title": "Extract a sealed witness",
+     "location": "LOC001",
+     "sponsor_faction": "AEGI",
+     "tier": "A",
+     "verb": "extract",
+     "twist": "the witness is the case against your handler",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "covert_operative-job-12",
+     "title": "Vanish a whole operation's evidence",
+     "location": "LOC024",
+     "sponsor_faction": "NOCT",
+     "tier": "A",
+     "verb": "vanish",
+     "twist": "one piece of evidence is a person",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "covert_operative-card-identity",
+     "trigger": "path introduction",
+     "text": "You are the person who was never there. Covers, dead drops and one clean exit; the kill, when ordered, is the least interesting part. Show the tools of the trade and who is watching; never narrate PC speech."
+    },
+    {
+     "id": "covert_operative-card-pressure",
+     "trigger": "failure or heat band rise",
+     "text": "Name the cost from the danger table and the heat band as engine results; offer surrender, payment, flight or negotiation where the band allows."
+    },
+    {
+     "id": "covert_operative-card-mastery",
+     "trigger": "rank 4-5 recognition",
+     "text": "Peers react to reputation before name; rivals test the legend, juniors ask for sponsorship. Ghost/Handler: run networks, choose targets, retire covers; mastery is never being the story."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "text": "Run a first dead drop clean"
+    },
+    {
+     "step": 2,
+     "text": "Maintain a cover for a full season"
+    },
+    {
+     "step": 3,
+     "text": "Extract an asset under watch"
+    },
+    {
+     "step": 4,
+     "text": "Refuse an order that burns a source"
+    },
+    {
+     "step": 5,
+     "text": "Turn an enemy asset"
+    },
+    {
+     "step": 6,
+     "text": "Become the handler no one can name"
+    }
+   ],
+   "endgame": "Ghost/Handler: run networks, choose targets, retire covers; mastery is never being the story."
+  },
+  {
+   "id": "crime_enforcer",
+   "name": "Crime / Gang Enforcer",
+   "evidence": {
+    "factions": [
+     "CRIM",
+     "HUTT",
+     "BLAC",
+     "SHCO"
+    ],
+    "catalog_classes": [
+     "Enforcer",
+     "Tribute Enforcer",
+     "Underboss"
+    ],
+    "catalog_paths": [
+     "Underworld",
+     "Kajidic Tribute",
+     "Tribute Enforcement"
+    ],
+    "starting_kits_pr56": [
+     "START-CRIM-2",
+     "START-HUTT-2",
+     "START-SHCO-1"
+    ],
+    "role_loadouts_pr56": [
+     "LOAD-CRIM-MEMBER",
+     "LOAD-HUTT-MEMBER",
+     "LOAD-SHCO-NOVICE"
+    ]
+   },
+   "fantasy": "The syndicate's word, made physical. Fear is a currency; you decide how much of it to spend.",
+   "entry_requirements": [
+    "syndicate standing >=5 or a sponsor's vouch",
+    "a first collection completed",
+    "understood tribute/debt rules of the house"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Runner",
+     "unlock": "collection routes",
+     "standing_gate": 5
+    },
+    {
+     "rank": 2,
+     "title": "Collector",
+     "unlock": "house protection contracts",
+     "standing_gate": 15
+    },
+    {
+     "rank": 3,
+     "title": "Enforcer",
+     "unlock": "crew of 3",
+     "standing_gate": 30
+    },
+    {
+     "rank": 4,
+     "title": "Lieutenant",
+     "unlock": "territory stewardship",
+     "standing_gate": 55
+    },
+    {
+     "rank": 5,
+     "title": "Underboss",
+     "unlock": "succession claim",
+     "standing_gate": 80
+    }
+   ],
+   "core_loop_verbs": [
+    "collect",
+    "intimidate",
+    "guard",
+    "punish",
+    "negotiate",
+    "escort",
+    "seize",
+    "warn"
+   ],
+   "skill_synergies": [
+    "Quiet authority",
+    "Brace for impact",
+    "Closing distance",
+    "Counterstep"
+   ],
+   "gear_progression": [
+    {
+     "rank": 1,
+     "item_id": "WPN-3118",
+     "name": "Hutt Enforcer Pistol",
+     "tier": "E"
+    },
+    {
+     "rank": 1,
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E"
+    },
+    {
+     "rank": 2,
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E"
+    },
+    {
+     "rank": 2,
+     "item_id": "CLO-6053",
+     "name": "Hutt Cartel Coin Belt",
+     "tier": "D"
+    },
+    {
+     "rank": 3,
+     "item_id": "CSM-9109",
+     "name": "Cartel Enforcer Adrenal",
+     "tier": "C"
+    },
+    {
+     "rank": 3,
+     "item_id": "ARM-5025",
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "tier": "C"
+    },
+    {
+     "rank": 4,
+     "item_id": "WPN-2008",
+     "name": "Gamorrean Vibro-Ax",
+     "tier": "B"
+    },
+    {
+     "rank": 4,
+     "item_id": "ARM-5080",
+     "name": "Hutt Shell-Plate Pauldrons",
+     "tier": "A"
+    },
+    {
+     "rank": 5,
+     "item_id": "WPN-2072",
+     "name": "Hutt Cartel Executioner Vibro-Axe",
+     "tier": "A"
+    },
+    {
+     "rank": 5,
+     "item_id": "ARM-5079",
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "tier": "A"
+    }
+   ],
+   "economy": {
+    "income": "cut of collections + protection fees; routine 350-800, sensitive 800-2000, critical 2000-6000",
+    "costs": "crew pay, tribute upward, medical, bail and bounty payments"
+   },
+   "danger": {
+    "failure": [
+     "gang war",
+     "syndicate censure",
+     "arrest",
+     "rival ambush"
+    ],
+    "heat": "public violence raises heat by witness count; house territory suppresses reporting (jurisdiction multiplier); notoriety is an asset until it draws Accord hunters (accord.heat.v1)"
+   },
+   "reputation": [
+    "house standing gates territory",
+    "rival houses price your notoriety",
+    "AEGI evaluates enforcers as custody risks, REPU as arrests"
+   ],
+   "rival_hooks": [
+    "rival collector working your route",
+    "debtor who hires protection",
+    "lieutenant who wants your territory"
+   ],
+   "jobs": [
+    {
+     "id": "crime_enforcer-job-01",
+     "title": "Collect a dockside debt",
+     "location": "LOC007",
+     "sponsor_faction": "CRIM",
+     "tier": "E",
+     "verb": "collect",
+     "twist": "the debtor paid yesterday, to someone else",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-02",
+     "title": "Warn a shopkeeper off a rival's route",
+     "location": "LOC034",
+     "sponsor_faction": "BLAC",
+     "tier": "E",
+     "verb": "warn",
+     "twist": "the shopkeeper is under clan protection",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-03",
+     "title": "Guard a tribute shipment",
+     "location": "LOC010",
+     "sponsor_faction": "HUTT",
+     "tier": "D",
+     "verb": "guard",
+     "twist": "the tribute is short and the factor knows",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-04",
+     "title": "Intimidate a witness into silence",
+     "location": "LOC001",
+     "sponsor_faction": "BLAC",
+     "tier": "D",
+     "verb": "intimidate",
+     "twist": "the witness is a child of the house",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-05",
+     "title": "Seize a rival's warehouse",
+     "location": "LOC013",
+     "sponsor_faction": "CRIM",
+     "tier": "C",
+     "verb": "seize",
+     "twist": "the warehouse holds Accord-sealed evidence",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-06",
+     "title": "Negotiate a gang truce",
+     "location": "LOC007",
+     "sponsor_faction": "SHCO",
+     "tier": "C",
+     "verb": "negotiate",
+     "twist": "both sides brought hidden crews",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-07",
+     "title": "Punish a thief inside the house",
+     "location": "LOC010",
+     "sponsor_faction": "HUTT",
+     "tier": "C",
+     "verb": "punish",
+     "twist": "the thief stole to pay a medical debt",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-08",
+     "title": "Escort a broker through rival turf",
+     "location": "LOC002",
+     "sponsor_faction": "CRIM",
+     "tier": "B",
+     "verb": "escort",
+     "twist": "the broker is selling your route",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-09",
+     "title": "Hold territory during a crackdown",
+     "location": "LOC001",
+     "sponsor_faction": "BLAC",
+     "tier": "B",
+     "verb": "guard",
+     "twist": "Accord agents offer a deal",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-10",
+     "title": "Collect from a clan debtor",
+     "location": "LOC006",
+     "sponsor_faction": "SHCO",
+     "tier": "B",
+     "verb": "collect",
+     "twist": "clan law forbids the debt itself",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-11",
+     "title": "Face the rival underboss",
+     "location": "LOC007",
+     "sponsor_faction": "CRIM",
+     "tier": "A",
+     "verb": "negotiate",
+     "twist": "the meeting is a succession test",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "crime_enforcer-job-12",
+     "title": "Defend the house vault",
+     "location": "LOC010",
+     "sponsor_faction": "HUTT",
+     "tier": "A",
+     "verb": "guard",
+     "twist": "the thieves wear house colors",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "crime_enforcer-card-identity",
+     "trigger": "path introduction",
+     "text": "The syndicate's word, made physical. Fear is a currency; you decide how much of it to spend. Show the tools of the trade and who is watching; never narrate PC speech."
+    },
+    {
+     "id": "crime_enforcer-card-pressure",
+     "trigger": "failure or heat band rise",
+     "text": "Name the cost from the danger table and the heat band as engine results; offer surrender, payment, flight or negotiation where the band allows."
+    },
+    {
+     "id": "crime_enforcer-card-mastery",
+     "trigger": "rank 4-5 recognition",
+     "text": "Peers react to reputation before name; rivals test the legend, juniors ask for sponsorship. Underboss: territory, crew and house law; mastery is ruling without daily violence."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "text": "Complete a first collection without violence"
+    },
+    {
+     "step": 2,
+     "text": "Earn a house protection contract"
+    },
+    {
+     "step": 3,
+     "text": "Hold territory through a gang challenge"
+    },
+    {
+     "step": 4,
+     "text": "Spare a debtor and make it pay"
+    },
+    {
+     "step": 5,
+     "text": "Refuse an order that breaks house law"
+    },
+    {
+     "step": 6,
+     "text": "Claim a succession seat"
+    }
+   ],
+   "endgame": "Underboss: territory, crew and house law; mastery is ruling without daily violence."
+  },
+  {
+   "id": "aegis_agent",
+   "name": "Aegis Accord Agent",
+   "evidence": {
+    "factions": [
+     "AEGI"
+    ],
+    "catalog_classes": [
+     "Intelligence Agent",
+     "Containment Specialist",
+     "Warrant Hunter",
+     "Classification Officer",
+     "Corrections Officer"
+    ],
+    "catalog_paths": [
+     "Security",
+     "Intelligence",
+     "Custody"
+    ],
+    "starting_kits_pr56": [
+     "START-AEGI-1",
+     "START-AEGI-2"
+    ],
+    "role_loadouts_pr56": [
+     "LOAD-AEGI-NOVICE",
+     "LOAD-AEGI-MEMBER",
+     "LOAD-AEGI-VETERAN",
+     "LOAD-AEGI-LEADERSHIP"
+    ]
+   },
+   "fantasy": "Evaluate, hunt, hold \u2014 alive. You take the cases the Republic will not touch and bring them in breathing, on the record.",
+   "entry_requirements": [
+    "Accord referral or REPU liaison sponsorship",
+    "evaluation-score training (5 scores, 0-5)",
+    "alive-capture doctrine oath; no public credit"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Field Agent",
+     "unlock": "referral intake",
+     "standing_gate": 5
+    },
+    {
+     "rank": 2,
+     "title": "Warrant Hunter",
+     "unlock": "warrant issuance requests",
+     "standing_gate": 15
+    },
+    {
+     "rank": 3,
+     "title": "Containment Specialist",
+     "unlock": "custody-class recommendations",
+     "standing_gate": 30
+    },
+    {
+     "rank": 4,
+     "title": "Classification Officer",
+     "unlock": "Kaelor access",
+     "standing_gate": 55
+    },
+    {
+     "rank": 5,
+     "title": "Warrant Master",
+     "unlock": "sealed-hunt authority",
+     "standing_gate": 80
+    }
+   ],
+   "core_loop_verbs": [
+    "evaluate",
+    "refer",
+    "track",
+    "contain",
+    "remand",
+    "audit",
+    "classify",
+    "escort"
+   ],
+   "skill_synergies": [
+    "Measured focus",
+    "Quiet authority",
+    "Steady aim",
+    "Field calibration"
+   ],
+   "gear_progression": [
+    {
+     "rank": 1,
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E"
+    },
+    {
+     "rank": 1,
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E"
+    },
+    {
+     "rank": 2,
+     "item_id": "WPN-3017",
+     "name": "Q2 Holdout Blaster",
+     "tier": "D"
+    },
+    {
+     "rank": 2,
+     "item_id": "ARM-5001",
+     "name": "Plastoid Chestplate",
+     "tier": "D"
+    },
+    {
+     "rank": 3,
+     "item_id": "WPN-2014",
+     "name": "Riot Baton",
+     "tier": "C"
+    },
+    {
+     "rank": 3,
+     "item_id": "ARM-5048",
+     "name": "Republic Officer Armor",
+     "tier": "C"
+    },
+    {
+     "rank": 4,
+     "item_id": "WPN-3090",
+     "name": "Republic Blaster Rifle",
+     "tier": "B"
+    },
+    {
+     "rank": 4,
+     "item_id": "ARM-5016",
+     "name": "Katarn-Class Commando Helmet",
+     "tier": "B"
+    },
+    {
+     "rank": 5,
+     "item_id": "WPN-3099",
+     "name": "X-8 Night Sniper",
+     "tier": "A"
+    },
+    {
+     "rank": 5,
+     "item_id": "ARM-5065",
+     "name": "Droideka Shield Generator (Salvaged)",
+     "tier": "A"
+    }
+   ],
+   "economy": {
+    "income": "Accord salary + live-remand bounty share; routine 400-900, sensitive 900-2200, critical 2200-7000; corpse without lethal-threat finding voids bounty",
+    "costs": "containment gear upkeep, informant payments, audit compliance"
+   },
+   "danger": {
+    "failure": [
+     "subject death on your watch",
+     "corruption exposure",
+     "liaison audit",
+     "sealed-case leak"
+    ],
+    "heat": "agents operate inside the heat system: your warrants set bands for others; your own unlawful acts accrue heat normally and trigger internal inquiry at inquiry band (accord.heat.v1)"
+   },
+   "reputation": [
+    "REPU liaison audits every custody",
+    "syndicates price live-remand bounties",
+    "prison gangs test new officers through the six corruption hooks"
+   ],
+   "rival_hooks": [
+    "corrupt quartermaster skimming bounties",
+    "subject who studies your methods",
+    "liaison officer who wants a public win"
+   ],
+   "jobs": [
+    {
+     "id": "aegis_agent-job-01",
+     "title": "Evaluate a referred Force-user",
+     "location": "LOC001",
+     "sponsor_faction": "AEGI",
+     "tier": "E",
+     "verb": "evaluate",
+     "twist": "the referral is politically motivated",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-02",
+     "title": "Track a bail-jumping subject",
+     "location": "LOC034",
+     "sponsor_faction": "AEGI",
+     "tier": "E",
+     "verb": "track",
+     "twist": "the subject is protecting a witness",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-03",
+     "title": "Escort a custody transfer",
+     "location": "LOC009",
+     "sponsor_faction": "AEGI",
+     "tier": "D",
+     "verb": "escort",
+     "twist": "the route leaks to a gang",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-04",
+     "title": "Audit a bounty filing",
+     "location": "LOC001",
+     "sponsor_faction": "REPU",
+     "tier": "D",
+     "verb": "audit",
+     "twist": "the injury charts do not match",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-05",
+     "title": "Contain a gate-touched subject",
+     "location": "LOC025",
+     "sponsor_faction": "AEGI",
+     "tier": "C",
+     "verb": "contain",
+     "twist": "the subject begs not to be sealed",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-06",
+     "title": "Classify an artifact custody case",
+     "location": "LOC009",
+     "sponsor_faction": "AEGI",
+     "tier": "C",
+     "verb": "classify",
+     "twist": "the artifact's chain names a senator",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-07",
+     "title": "Hunt a warranted enforcer alive",
+     "location": "LOC007",
+     "sponsor_faction": "AEGI",
+     "tier": "C",
+     "verb": "track",
+     "twist": "his house offers to surrender him for a price",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-08",
+     "title": "Investigate a Kaelor corruption hook",
+     "location": "LOC026",
+     "sponsor_faction": "AEGI",
+     "tier": "B",
+     "verb": "audit",
+     "twist": "the hook implicates your mentor",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-09",
+     "title": "Remand a clan warrior under warrant",
+     "location": "LOC006",
+     "sponsor_faction": "AEGI",
+     "tier": "B",
+     "verb": "remand",
+     "twist": "the clan demands custody by honor law",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-10",
+     "title": "Protect a prison witness",
+     "location": "LOC026",
+     "sponsor_faction": "AEGI",
+     "tier": "B",
+     "verb": "escort",
+     "twist": "seven gangs bid for the witness",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-11",
+     "title": "Lead a sealed hunt",
+     "location": "LOC024",
+     "sponsor_faction": "AEGI",
+     "tier": "A",
+     "verb": "track",
+     "twist": "the subject is a former agent",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "aegis_agent-job-12",
+     "title": "Hold Kaelor during a gang uprising",
+     "location": "LOC026",
+     "sponsor_faction": "AEGI",
+     "tier": "A",
+     "verb": "contain",
+     "twist": "the Force suppression fails in one wing",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "aegis_agent-card-identity",
+     "trigger": "path introduction",
+     "text": "Evaluate, hunt, hold \u2014 alive. You take the cases the Republic will not touch and bring them in breathing, on the record. Show the tools of the trade and who is watching; never narrate PC speech."
+    },
+    {
+     "id": "aegis_agent-card-pressure",
+     "trigger": "failure or heat band rise",
+     "text": "Name the cost from the danger table and the heat band as engine results; offer surrender, payment, flight or negotiation where the band allows."
+    },
+    {
+     "id": "aegis_agent-card-mastery",
+     "trigger": "rank 4-5 recognition",
+     "text": "Peers react to reputation before name; rivals test the legend, juniors ask for sponsorship. Warrant Master: sealed hunts, custody policy, corruption audits; mastery is a prison that stays honest."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "text": "Complete a first evaluation on record"
+    },
+    {
+     "step": 2,
+     "text": "Bring a subject in alive against odds"
+    },
+    {
+     "step": 3,
+     "text": "Refuse a corruption hook and report it"
+    },
+    {
+     "step": 4,
+     "text": "Classify a custody case correctly under pressure"
+    },
+    {
+     "step": 5,
+     "text": "Protect a witness inside Kaelor"
+    },
+    {
+     "step": 6,
+     "text": "Issue a sealed warrant that holds"
+    }
+   ],
+   "endgame": "Warrant Master: sealed hunts, custody policy, corruption audits; mastery is a prison that stays honest."
+  },
+  {
+   "id": "state_officer",
+   "name": "Republic / Separatist Operative-Officer",
+   "evidence": {
+    "factions": [
+     "REPU",
+     "SEPA"
+    ],
+    "catalog_classes": [
+     "Officer",
+     "Military Officer",
+     "Intelligence Agent",
+     "Logistics Officer",
+     "Military Strategist"
+    ],
+    "catalog_paths": [
+     "Public Service",
+     "Duty",
+     "Independence"
+    ],
+    "starting_kits_pr56": [
+     "START-REPU-1",
+     "START-REPU-2",
+     "START-SEPA-1",
+     "START-SEPA-2"
+    ],
+    "role_loadouts_pr56": [
+     "LOAD-REPU-VETERAN",
+     "LOAD-SEPA-VETERAN"
+    ]
+   },
+   "fantasy": "Rank, clearance and consequences. You move fleets, budgets and secrets \u2014 and sign your name to the order.",
+   "entry_requirements": [
+    "commission or civil-service appointment recorded",
+    "security clearance by tier",
+    "a posting with a named superior and budget"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "title": "Ensign / Aide",
+     "unlock": "staff access",
+     "standing_gate": 5
+    },
+    {
+     "rank": 2,
+     "title": "Lieutenant",
+     "unlock": "budget requisition",
+     "standing_gate": 15
+    },
+    {
+     "rank": 3,
+     "title": "Commander",
+     "unlock": "operation authorization",
+     "standing_gate": 30
+    },
+    {
+     "rank": 4,
+     "title": "Colonel / Director",
+     "unlock": "interagency liaison",
+     "standing_gate": 55
+    },
+    {
+     "rank": 5,
+     "title": "General / Ministerial Envoy",
+     "unlock": "theater command",
+     "standing_gate": 80
+    }
+   ],
+   "core_loop_verbs": [
+    "command",
+    "authorize",
+    "audit",
+    "negotiate",
+    "deploy",
+    "classify",
+    "requisition",
+    "report"
+   ],
+   "skill_synergies": [
+    "Quiet authority",
+    "Warm introduction",
+    "Field calibration",
+    "Measured focus"
+   ],
+   "gear_progression": [
+    {
+     "rank": 1,
+     "item_id": "WPN-3052",
+     "name": "Training Blaster Pistol",
+     "tier": "E"
+    },
+    {
+     "rank": 1,
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E"
+    },
+    {
+     "rank": 2,
+     "item_id": "WPN-3017",
+     "name": "Q2 Holdout Blaster",
+     "tier": "D"
+    },
+    {
+     "rank": 2,
+     "item_id": "ARM-5003",
+     "name": "Scout Fatigues",
+     "tier": "D"
+    },
+    {
+     "rank": 3,
+     "item_id": "WPN-3004",
+     "name": "DL-18 Blaster Pistol",
+     "tier": "C"
+    },
+    {
+     "rank": 3,
+     "item_id": "ARM-5048",
+     "name": "Republic Officer Armor",
+     "tier": "C"
+    },
+    {
+     "rank": 4,
+     "item_id": "WPN-3050",
+     "name": "Republic Prototype Pistol",
+     "tier": "B"
+    },
+    {
+     "rank": 4,
+     "item_id": "ARM-5017",
+     "name": "ARC Trooper Helmet",
+     "tier": "B"
+    },
+    {
+     "rank": 5,
+     "item_id": "WPN-3090",
+     "name": "Republic Blaster Rifle",
+     "tier": "B"
+    },
+    {
+     "rank": 5,
+     "item_id": "ARM-5065",
+     "name": "Droideka Shield Generator (Salvaged)",
+     "tier": "A"
+    }
+   ],
+   "economy": {
+    "income": "officer salary + allowances; routine 500-1000, sensitive 1000-2500, critical 2500-6000 (mostly influence, not cash)",
+    "costs": "staff, hospitality, political capital; corruption is a career-ending cost"
+   },
+   "danger": {
+    "failure": [
+     "relief of command",
+     "tribunal",
+     "political ruin",
+     "assassination"
+    ],
+    "heat": "official acts carry state cover until disavowed; disavowal converts cover to full heat/notoriety exposure (accord.heat.v1)"
+   },
+   "reputation": [
+    "REPU/SEPA standing is clearance and trust",
+    "opposing state treats officers as high-value targets",
+    "AEGI liaison audits custody-adjacent orders"
+   ],
+   "rival_hooks": [
+    "rival officer competing for the posting",
+    "political patron with a price",
+    "opposing strategist who reads your reports"
+   ],
+   "jobs": [
+    {
+     "id": "state_officer-job-01",
+     "title": "Audit a supply requisition",
+     "location": "LOC001",
+     "sponsor_faction": "REPU",
+     "tier": "E",
+     "verb": "audit",
+     "twist": "the shortage is feeding refugees",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-02",
+     "title": "Staff a liaison meeting",
+     "location": "LOC021",
+     "sponsor_faction": "REPU",
+     "tier": "E",
+     "verb": "negotiate",
+     "twist": "both delegations brought spies",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-03",
+     "title": "Authorize a convoy escort",
+     "location": "LOC025",
+     "sponsor_faction": "SEPA",
+     "tier": "D",
+     "verb": "deploy",
+     "twist": "intelligence disagrees on the threat",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-04",
+     "title": "Classify a gate-site report",
+     "location": "LOC017",
+     "sponsor_faction": "REPU",
+     "tier": "D",
+     "verb": "classify",
+     "twist": "the report names a Jedi who was not there",
+     "pay_band": "routine",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-05",
+     "title": "Negotiate port access",
+     "location": "LOC034",
+     "sponsor_faction": "SEPA",
+     "tier": "C",
+     "verb": "negotiate",
+     "twist": "the port authority auctions access to both sides",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-06",
+     "title": "Requisition medical supplies under fire",
+     "location": "LOC008",
+     "sponsor_faction": "REPU",
+     "tier": "C",
+     "verb": "requisition",
+     "twist": "the depot commander hoards for his unit",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-07",
+     "title": "Deploy a cordon around a gate site",
+     "location": "LOC016",
+     "sponsor_faction": "SEPA",
+     "tier": "C",
+     "verb": "deploy",
+     "twist": "civilians live inside the cordon",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-08",
+     "title": "Audit an Accord custody budget",
+     "location": "LOC009",
+     "sponsor_faction": "REPU",
+     "tier": "B",
+     "verb": "audit",
+     "twist": "the corruption hook reaches your office",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-09",
+     "title": "Command a joint operation",
+     "location": "LOC025",
+     "sponsor_faction": "REPU",
+     "tier": "B",
+     "verb": "command",
+     "twist": "your counterpart is the rival strategist",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-10",
+     "title": "Negotiate a prisoner exchange",
+     "location": "LOC014",
+     "sponsor_faction": "SEPA",
+     "tier": "B",
+     "verb": "negotiate",
+     "twist": "one prisoner does not want to go home",
+     "pay_band": "sensitive",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-11",
+     "title": "Authorize a sealed operation",
+     "location": "LOC024",
+     "sponsor_faction": "REPU",
+     "tier": "A",
+     "verb": "authorize",
+     "twist": "success must never be acknowledged",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    },
+    {
+     "id": "state_officer-job-12",
+     "title": "Hold a theater together after a defeat",
+     "location": "LOC025",
+     "sponsor_faction": "SEPA",
+     "tier": "A",
+     "verb": "command",
+     "twist": "your patron orders a scapegoat",
+     "pay_band": "critical",
+     "failure": "engine resolves; failure states per path danger table, heat per accord.heat.v1 where witnessed"
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "state_officer-card-identity",
+     "trigger": "path introduction",
+     "text": "Rank, clearance and consequences. You move fleets, budgets and secrets \u2014 and sign your name to the order. Show the tools of the trade and who is watching; never narrate PC speech."
+    },
+    {
+     "id": "state_officer-card-pressure",
+     "trigger": "failure or heat band rise",
+     "text": "Name the cost from the danger table and the heat band as engine results; offer surrender, payment, flight or negotiation where the band allows."
+    },
+    {
+     "id": "state_officer-card-mastery",
+     "trigger": "rank 4-5 recognition",
+     "text": "Peers react to reputation before name; rivals test the legend, juniors ask for sponsorship. General/Envoy: theater command or ministerial authority; mastery is ending fights before they start."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "text": "Earn a first staff commendation"
+    },
+    {
+     "step": 2,
+     "text": "Authorize an operation that saves lives"
+    },
+    {
+     "step": 3,
+     "text": "Audit a corrupt requisition chain"
+    },
+    {
+     "step": 4,
+     "text": "Negotiate a local ceasefire"
+    },
+    {
+     "step": 5,
+     "text": "Refuse a patron's unlawful request"
+    },
+    {
+     "step": 6,
+     "text": "Receive a theater command"
+    }
+   ],
+   "endgame": "General/Envoy: theater command or ministerial authority; mastery is ending fights before they start."
+  }
+ ]
+}

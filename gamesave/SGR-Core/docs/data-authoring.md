@@ -1,6 +1,6 @@
 # Authoring SGR data
 
-> Stamp: last reviewed against main 1.20.1+39 (25b30e7), 2026-12-30.
+> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
 
 Skeleton for contributors adding rows to SGR's data tables. It records the
 tables Meta (Muse) added or filled, their shapes, and the rules that keep
@@ -328,3 +328,7 @@ the interface in the PR before authoring dependent data.
 
 ## Witness accounts
 [Account inputs](impressions.md) use a stable social ID per original witness and a shared case ID. Never assign a second witness ID to an echo. Derived reactions belong only to the engine.
+
+## Trait framework · 1.20.2
+
+[Trait bank v1](../skills/traits-121.md) · Edit the source cards and regenerate the provisional table with the pinned compiler.

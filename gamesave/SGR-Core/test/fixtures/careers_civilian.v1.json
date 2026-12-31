@@ -1,0 +1,3563 @@
+{
+ "schema": "careers.civilian.v1",
+ "source": "docs/careers-civilian.md (A-032); audit of main 1.20.0",
+ "revision": "25b30e756b51e8113d37e0b088bbaa3474623c62",
+ "status": "provisional_fixture_no_runtime_read",
+ "audit": {
+  "pc_career_roster_on_main": 0,
+  "ambition_aims": 12,
+  "ambition_steps_live": 36,
+  "journeys_tracks": 6,
+  "starting_kit_backgrounds": [
+   "field",
+   "pilot",
+   "medic",
+   "engineer",
+   "scout",
+   "broker"
+  ],
+  "vendor_profiles": 10,
+  "crafting_recipes": 467,
+  "materials": 33,
+  "seed_role_hits": {
+   "pilot": 4,
+   "slicer": 1,
+   "engineer": 3,
+   "medic": 4,
+   "merchant": 3,
+   "broker": 13,
+   "diplomat": 3,
+   "scout": 7,
+   "archaeologist": 0,
+   "beast_handler": 0,
+   "droid_specialist": 0,
+   "entertainer_gambler": 0
+  }
+ },
+ "flagged_additions": [
+  {
+   "id": "entertainer_gambler",
+   "status": "proposed_A033",
+   "note": "See careers_social.v1.json. The separate career proposals remain inactive."
+  }
+ ],
+ "rows": [
+  {
+   "id": "pilot",
+   "name": "Pilot / Spacer",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "existing: journeys track 0; seed roles pilot 4/captain 9; starting-kit background pilot (A-024)",
+   "fantasy": "The person who gets everyone home through a closing window: charts, nerve, and a ship that answers.",
+   "entry": "Licensed berth work, courier runs, or a captain who needs a second pair of hands; entry gate is a witnessed check-flight, not ownership.",
+   "core_verbs": [
+    "plot_course",
+    "fly_evasive",
+    "dock_under_pressure",
+    "read_traffic",
+    "burn_or_coast",
+    "call_abort"
+   ],
+   "attributes": [
+    "AGI",
+    "SEN",
+    "STM"
+   ],
+   "check_domains": [
+    "engineering",
+    "social"
+   ],
+   "skill_synergies": [
+    "AGI+SEN primary pair",
+    "engineering checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Berth Runner",
+     "unlock": "licensed local hops; traffic-pattern access",
+     "gear_ids": [
+      "CLO-6036",
+      "ARM-5073"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Route Pilot",
+     "unlock": "scheduled lanes; weather/closure reroutes",
+     "gear_ids": [
+      "CLO-6031",
+      "ARM-5006"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Blockade Runner",
+     "unlock": "unlisted approaches; customs-window timing",
+     "gear_ids": [
+      "ARM-5011",
+      "ARM-5059"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Squadron Lead",
+     "unlock": "formation orders; rescue tow coordination",
+     "gear_ids": [
+      "CLO-6032",
+      "WPN-2007"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Ace of the Lane",
+     "unlock": "named routes; students and a callsign that opens berths",
+     "gear_ids": [
+      "WPN-3055",
+      "WPN-3063"
+     ],
+     "gear_tiers": [
+      "A",
+      "A"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "per_run_fee_plus_cargo_share",
+    "margin_pct_band": [
+     8,
+     25
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "fuel",
+     "berth_fees",
+     "hull_wear",
+     "insurance_or_bribe_risk"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "collision and traffic law",
+     "piracy on predictable lanes",
+     "cargo liability when the hold is not what the manifest says"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Port authorities, guilds and captains remember arrivals: on-time, intact, and quiet are three different reputations.",
+   "rivals_peers": [
+    "rival route pilots undercutting fees",
+    "guild examiners",
+    "customs interdiction crews"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-PILO-01",
+     "title": "Medicine run before the storm window",
+     "hook": "a clinic pays for speed, the lane is closing",
+     "client": "clinic factor",
+     "risk": "weather",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "plot_course",
+      "dock_under_pressure"
+     ]
+    },
+    {
+     "id": "JOB-PILO-02",
+     "title": "Passenger who cannot be scanned",
+     "hook": "the fare is triple and the questions are worse",
+     "client": "anonymous broker",
+     "risk": "customs",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "fly_evasive",
+      "read_traffic"
+     ]
+    },
+    {
+     "id": "JOB-PILO-03",
+     "title": "Tow a dead freighter off the lane",
+     "hook": "salvage rights split three ways",
+     "client": "port authority",
+     "risk": "hull breach",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "dock_under_pressure",
+      "burn_or_coast"
+     ]
+    },
+    {
+     "id": "JOB-PILO-04",
+     "title": "Survey pass over a gate bleed",
+     "hook": "instruments lie near the anomaly",
+     "client": "gate guild",
+     "risk": "navigation",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "read_traffic",
+      "call_abort"
+     ]
+    },
+    {
+     "id": "JOB-PILO-05",
+     "title": "Evacuation shuttle, last seat disputed",
+     "hook": "two families, one manifest line",
+     "client": "relief coordinator",
+     "risk": "moral",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "burn_or_coast",
+      "plot_course"
+     ]
+    },
+    {
+     "id": "JOB-PILO-06",
+     "title": "Race the customs cutter to jurisdiction",
+     "hook": "legal cargo, illegal paperwork",
+     "client": "merchant house",
+     "risk": "interdiction",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "call_abort",
+      "fly_evasive"
+     ]
+    },
+    {
+     "id": "JOB-PILO-07",
+     "title": "Deliver a droid that keeps giving directions",
+     "hook": "it knows a route no chart admits",
+     "client": "droid specialist",
+     "risk": "unknown",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "plot_course",
+      "dock_under_pressure"
+     ]
+    },
+    {
+     "id": "JOB-PILO-08",
+     "title": "Night landing on an unlit strip",
+     "hook": "beacons dark, ground crew missing",
+     "client": "scout contact",
+     "risk": "landing",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "fly_evasive",
+      "read_traffic"
+     ]
+    },
+    {
+     "id": "JOB-PILO-09",
+     "title": "Formation escort for a slow convoy",
+     "hook": "pirates probe the weakest hull",
+     "client": "convoy master",
+     "risk": "combat",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "dock_under_pressure",
+      "burn_or_coast"
+     ]
+    },
+    {
+     "id": "JOB-PILO-10",
+     "title": "Ferry a diplomat through a blockade of paperwork",
+     "hook": "every stamp is a negotiation",
+     "client": "diplomat",
+     "risk": "delay",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "read_traffic",
+      "call_abort"
+     ]
+    },
+    {
+     "id": "JOB-PILO-11",
+     "title": "Recover a black box from a debris field",
+     "hook": "the recorder implicates someone living",
+     "client": "insurer",
+     "risk": "salvage claim",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "burn_or_coast",
+      "plot_course"
+     ]
+    },
+    {
+     "id": "JOB-PILO-12",
+     "title": "Teach a frightened heir to fly",
+     "hook": "the family watches every correction",
+     "client": "noble house",
+     "risk": "reputation",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "call_abort",
+      "fly_evasive"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-PILO-1",
+     "card": "Cockpit calm: instruments, breathing, one decision at a time; never narrate a roll the engine has not made."
+    },
+    {
+     "id": "NC-PILO-2",
+     "card": "Traffic is people: every blip has a schedule, a debt, a reason to be late."
+    },
+    {
+     "id": "NC-PILO-3",
+     "card": "A good pilot names the abort line before the approach, out loud."
+    },
+    {
+     "id": "NC-PILO-4",
+     "card": "Ships have moods only as maintenance history made audible."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Earn a license no patron can revoke",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Fly a lane the charts gave up on",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Own a share in a hull outright",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Bring a crew home through a named storm",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Teach a successor who surpasses the lesson",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Retire with a route named for the flying, not the cargo",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Lane-master: named routes, a school or berth of one's own, rescue calls answered by reputation alone."
+  },
+  {
+   "id": "slicer",
+   "name": "Slicer / Tech",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "existing: journeys track 2 (broker/agent/analyst/slicer); seed slicer role 1; engineering domain",
+   "fantasy": "Doors open because systems were built by people who reused passwords and trusted the wrong terminal.",
+   "entry": "A borrowed deck, a maintenance contract, or one favor repaid in access; entry gate is leaving no trace on a witnessed job.",
+   "core_verbs": [
+    "probe_system",
+    "spoof_credential",
+    "trace_signal",
+    "wipe_logs",
+    "plant_listener",
+    "sell_access"
+   ],
+   "attributes": [
+    "INT",
+    "SEN",
+    "AGI"
+   ],
+   "check_domains": [
+    "engineering",
+    "social"
+   ],
+   "skill_synergies": [
+    "INT+SEN primary pair",
+    "engineering checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Terminal Rat",
+     "unlock": "public terminals; low-security locks",
+     "gear_ids": [
+      "ARM-5066",
+      "ARM-5067"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Data Thief",
+     "unlock": "credential spoofing; log hygiene",
+     "gear_ids": [
+      "WVM-0049",
+      "ARM-5006"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Ghost in the Wiring",
+     "unlock": "security-system puppeteering; counter-trace",
+     "gear_ids": [
+      "WVM-0050",
+      "WPN-3037"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Broker of Access",
+     "unlock": "selling windows, not data; dead-man switches",
+     "gear_ids": [
+      "WVM-0052",
+      "WVM-0055"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Untraceable",
+     "unlock": "systems are re-keyed because this name was mentioned",
+     "gear_ids": [
+      "WPN-3055",
+      "WPN-3063"
+     ],
+     "gear_tiers": [
+      "A",
+      "A"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "per_breach_fee_plus_data_value_share",
+    "margin_pct_band": [
+     30,
+     70
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "deck_upkeep",
+     "burner_identities",
+     "fence_cut",
+     "heat_management"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "trace-back and arrest",
+     "honeypot systems",
+     "clients who buy silence twice"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Fixers price discretion; factions price deniability. One burned client costs more than ten clean jobs earn.",
+   "rivals_peers": [
+    "counter-slicer security teams",
+    "rival brokers selling the same window",
+    "droids who remember faces"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-SLIC-01",
+     "title": "Open a warehouse manifest that edits itself",
+     "hook": "inventory vanishes on a schedule",
+     "client": "merchant",
+     "risk": "trace",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "probe_system",
+      "trace_signal"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-02",
+     "title": "Recover a blackmail file before it sends",
+     "hook": "the timer is real, the sender is not",
+     "client": "diplomat",
+     "risk": "exposure",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "spoof_credential",
+      "wipe_logs"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-03",
+     "title": "Ghost a prison transfer order",
+     "hook": "one name swapped, consequences enormous",
+     "client": "fixer",
+     "risk": "aegis_heat",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "trace_signal",
+      "plant_listener"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-04",
+     "title": "Map a cartel counting-house network",
+     "hook": "every terminal reports to a cousin",
+     "client": "bounty contact",
+     "risk": "cartel",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "wipe_logs",
+      "sell_access"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-05",
+     "title": "Restore a wiped astromech memory",
+     "hook": "the droid witnessed a murder",
+     "client": "droid specialist",
+     "risk": "evidence",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "plant_listener",
+      "probe_system"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-06",
+     "title": "Spoof a berth reservation for a refugee ship",
+     "hook": "traffic control must never notice",
+     "client": "pilot",
+     "risk": "customs",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "sell_access",
+      "spoof_credential"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-07",
+     "title": "Audit a guild ledger for a second set of books",
+     "hook": "the auditor is the suspect",
+     "client": "guild factor",
+     "risk": "fraud",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "probe_system",
+      "trace_signal"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-08",
+     "title": "Plant a listener in a negotiation room",
+     "hook": "both sides sweep hourly",
+     "client": "diplomat",
+     "risk": "discovery",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "spoof_credential",
+      "wipe_logs"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-09",
+     "title": "Unlock a dead scholar's archive",
+     "hook": "the encryption is a language puzzle",
+     "client": "archaeologist",
+     "risk": "data_loss",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "trace_signal",
+      "plant_listener"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-10",
+     "title": "Erase a medic's illegal clinic from the registry",
+     "hook": "patients depend on the lie",
+     "client": "medic",
+     "risk": "law",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "wipe_logs",
+      "sell_access"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-11",
+     "title": "Sell a window into a military surplus auction",
+     "hook": "bidders include the owners",
+     "client": "merchant",
+     "risk": "sting",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "plant_listener",
+      "probe_system"
+     ]
+    },
+    {
+     "id": "JOB-SLIC-12",
+     "title": "Find who sold your own access last season",
+     "hook": "the trail ends at a friend",
+     "client": "self",
+     "risk": "betrayal",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "sell_access",
+      "spoof_credential"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-SLIC-1",
+     "card": "Screens are weather: describe pressure, latency, and what the system wants to believe."
+    },
+    {
+     "id": "NC-SLIC-2",
+     "card": "Every breach leaves a shape; name what the shape costs before it is made."
+    },
+    {
+     "id": "NC-SLIC-3",
+     "card": "Data is never free, only mispriced by someone in a hurry."
+    },
+    {
+     "id": "NC-SLIC-4",
+     "card": "Never narrate a successful slice the engine has not resolved; narrate the attempt and the stakes."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Build a deck no one else can read",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Erase a name from every registry that matters",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Sell one window that changes a war",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Learn who watches the watchers",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Retire an identity before it is burned",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Become the rumor security chiefs budget against",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Access broker: windows, warnings, and a reputation that re-keys systems by mention."
+  },
+  {
+   "id": "engineer_crafter",
+   "name": "Engineer / Crafter",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "existing: journeys track 3; crafting 467 recipes; materials 33; engineering domain/perk",
+   "fantasy": "The galaxy runs on maintained things; mastery is making the broken thing better than new, with a maker's mark.",
+   "entry": "Workshop apprenticeship, salvage crew, or a bench and a reputation for fixing what others scrap.",
+   "core_verbs": [
+    "diagnose",
+    "repair",
+    "fabricate",
+    "improvise_part",
+    "certify_work",
+    "teach_apprentice"
+   ],
+   "attributes": [
+    "INT",
+    "AGI",
+    "STM"
+   ],
+   "check_domains": [
+    "engineering"
+   ],
+   "skill_synergies": [
+    "INT+AGI primary pair",
+    "engineering checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Bench Hand",
+     "unlock": "E-tier repairs; supervised fabrication",
+     "gear_ids": [
+      "ARM-5066",
+      "ARM-5068"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Journeyman Smith",
+     "unlock": "D/C work; own bench, own mark",
+     "gear_ids": [
+      "CSM-6002",
+      "WPN-2029"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Master Artisan",
+     "unlock": "B work; custom commissions; weakest-link material calls",
+     "gear_ids": [
+      "CSM-6003",
+      "CSM-6004"
+     ],
+     "gear_tiers": [
+      "C",
+      "B"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Guild Master",
+     "unlock": "A work; certifies others; workshop employs apprentices",
+     "gear_ids": [
+      "CSM-6005",
+      "WPN-2059"
+     ],
+     "gear_tiers": [
+      "A",
+      "D"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Living Legend of the Bench",
+     "unlock": "S-adjacent commissions by invitation; named works carry provenance",
+     "gear_ids": [
+      "WPN-2060",
+      "ARM-5072"
+     ],
+     "gear_tiers": [
+      "D",
+      "E"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "craft_margin_engine_band",
+    "margin_pct_band": [
+     15,
+     45
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "materials_by_tier",
+     "station_time",
+     "tool_wear",
+     "failed_work_scrap"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "workshop accidents",
+     "counterfeit materials",
+     "clients who weaponize a repair"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Maker's marks travel further than makers; guild certification and failure stories both compound.",
+   "rivals_peers": [
+    "rival workshops",
+    "guild inspectors",
+    "salvage crews selling stripped parts as whole"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-ENGI-01",
+     "title": "Rebuild a water reclaimer for a desert town",
+     "hook": "parts must be fabricated, not ordered",
+     "client": "town elder",
+     "risk": "scarcity",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "diagnose",
+      "fabricate"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-02",
+     "title": "Certify a freighter that should not fly",
+     "hook": "the captain cannot afford honesty",
+     "client": "pilot",
+     "risk": "liability",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "repair",
+      "improvise_part"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-03",
+     "title": "Forge a ceremonial blade that must never be drawn",
+     "hook": "the clan tests the edge anyway",
+     "client": "clan smith",
+     "risk": "honor",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "fabricate",
+      "certify_work"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-04",
+     "title": "Repair a gate-site anchor under time pressure",
+     "hook": "the bleed widens while you work",
+     "client": "gate guild",
+     "risk": "anomaly",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "improvise_part",
+      "teach_apprentice"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-05",
+     "title": "Identify the counterfeit in a shipment of cells",
+     "hook": "one bad cell kills a crew",
+     "client": "merchant",
+     "risk": "fraud",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "certify_work",
+      "diagnose"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-06",
+     "title": "Build a prosthetic hand for a musician",
+     "hook": "function is easy, feel is not",
+     "client": "medic",
+     "risk": "craft",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "teach_apprentice",
+      "repair"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-07",
+     "title": "Restore a droid chassis older than the Republic lane",
+     "hook": "parts exist only in museums",
+     "client": "droid specialist",
+     "risk": "scarcity",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "diagnose",
+      "fabricate"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-08",
+     "title": "Armour a scout team for beast country",
+     "hook": "weight against protection, honestly priced",
+     "client": "scout",
+     "risk": "materials",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "repair",
+      "improvise_part"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-09",
+     "title": "Decommission a weapon that must not be sold",
+     "hook": "someone is already bidding",
+     "client": "aegis liaison",
+     "risk": "custody",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "fabricate",
+      "certify_work"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-10",
+     "title": "Teach apprentices while a rush order burns",
+     "hook": "quality against the clock",
+     "client": "guild",
+     "risk": "reputation",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "improvise_part",
+      "teach_apprentice"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-11",
+     "title": "Reverse-engineer a relic mechanism without opening it",
+     "hook": "the seal is the point",
+     "client": "archaeologist",
+     "risk": "provenance",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "certify_work",
+      "diagnose"
+     ]
+    },
+    {
+     "id": "JOB-ENGI-12",
+     "title": "Win the guild masterwork trial",
+     "hook": "judges include a rival who sabotaged last year",
+     "client": "guild",
+     "risk": "politics",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "teach_apprentice",
+      "repair"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-ENGI-1",
+     "card": "Work has sounds, smells, tolerances; describe the bench before the breakthrough."
+    },
+    {
+     "id": "NC-ENGI-2",
+     "card": "Materials remember: tier is history, and the weakest link sets the result."
+    },
+    {
+     "id": "NC-ENGI-3",
+     "card": "A repair is a promise; name who holds the maker to it."
+    },
+    {
+     "id": "NC-ENGI-4",
+     "card": "Never let narration skip the cost in time, scrap, and burned fingers."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Earn a maker's mark buyers ask for by name",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Build a workshop that outlives its founder",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Restore one thing everyone called scrap",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Certify work a guild once rejected",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Teach an apprentice who signs better work",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Make one masterwork with clean provenance",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Guild master: certification authority, apprentices, and commissions that arrive by reputation."
+  },
+  {
+   "id": "medic",
+   "name": "Medic",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "existing: journeys track 1; seed medic/healer roles 6; bacta/consumable lines; starting-kit background medic",
+   "fantasy": "Triage is moral arithmetic under fire: who can wait, who cannot, and what the supplies allow.",
+   "entry": "Clinic orderly, field dressing station, or a mentor who lets you hold the light before the knife.",
+   "core_verbs": [
+    "triage",
+    "stabilize",
+    "operate",
+    "dose",
+    "quarantine",
+    "comfort"
+   ],
+   "attributes": [
+    "INT",
+    "SEN",
+    "VIT"
+   ],
+   "check_domains": [
+    "social",
+    "engineering"
+   ],
+   "skill_synergies": [
+    "INT+SEN primary pair",
+    "social checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Orderly",
+     "unlock": "first aid; supply discipline",
+     "gear_ids": [
+      "CSM-1001",
+      "ARM-5066"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Field Medic",
+     "unlock": "stabilize under fire; triage authority",
+     "gear_ids": [
+      "CSM-1002",
+      "ARM-5006"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Surgeon",
+     "unlock": "operating theatre; cybernetic interface care",
+     "gear_ids": [
+      "MAT-5001",
+      "CSM-1003"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Chief Physician",
+     "unlock": "clinic command; epidemic response",
+     "gear_ids": [
+      "MAT-5005",
+      "CSM-9110"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Healer of Record",
+     "unlock": "named in survival stories; teaches triage ethics",
+     "gear_ids": [
+      "CSM-9116",
+      "CSM-1005"
+     ],
+     "gear_tiers": [
+      "A",
+      "A"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "retainer_plus_case_fee",
+    "margin_pct_band": [
+     10,
+     35
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "bacta_and_supplies",
+     "sterile_stock",
+     "clinic_rent",
+     "unpaid_care_debt"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "infection and exposure",
+     "armed patients and their enemies",
+     "supply theft in a crisis"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Survivors talk; so do the families of the ones triage could not save. Both build the practice.",
+   "rivals_peers": [
+    "rival clinics",
+    "black-market bacta sellers",
+    "quarantine authorities"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-MEDI-01",
+     "title": "Triage after a docking accident",
+     "hook": "more wounded than bacta",
+     "client": "port authority",
+     "risk": "scarcity",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "triage",
+      "operate"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-02",
+     "title": "Treat a bounty hunter who will not give a name",
+     "hook": "the wound says what the mouth will not",
+     "client": "anonymous",
+     "risk": "law",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "stabilize",
+      "dose"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-03",
+     "title": "Quarantine a ship with a fever that mimics radiation sickness",
+     "hook": "the cargo is perishable, the crew is not",
+     "client": "pilot",
+     "risk": "panic",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "operate",
+      "quarantine"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-04",
+     "title": "Operate on a droid-assisted heart valve",
+     "hook": "the droid and the surgeon disagree",
+     "client": "clinic",
+     "risk": "risk",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "dose",
+      "comfort"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-05",
+     "title": "Run a clinic the registry must not find",
+     "hook": "patients are the unregistered",
+     "client": "community",
+     "risk": "law",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "quarantine",
+      "triage"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-06",
+     "title": "Stabilize a beast-handler mauled by her own mount",
+     "hook": "the beast will not leave",
+     "client": "handler",
+     "risk": "beast",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "comfort",
+      "stabilize"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-07",
+     "title": "Decide who gets the last advanced medkit",
+     "hook": "two patients, one kit, witnesses",
+     "client": "field team",
+     "risk": "moral",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "triage",
+      "operate"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-08",
+     "title": "Expose counterfeit bacta killing patients",
+     "hook": "the supplier funds the clinic",
+     "client": "guild",
+     "risk": "fraud",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "stabilize",
+      "dose"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-09",
+     "title": "Treat corruption-sick artifact bearer",
+     "hook": "symptoms follow provenance, not infection",
+     "client": "aegis liaison",
+     "risk": "corruption",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "operate",
+      "quarantine"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-10",
+     "title": "Train village healers before the rains",
+     "hook": "supplies must last a season",
+     "client": "elder",
+     "risk": "scarcity",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "dose",
+      "comfort"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-11",
+     "title": "Negotiate medical passage through a blockade",
+     "hook": "both sides need the surgeon alive",
+     "client": "diplomat",
+     "risk": "war",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "quarantine",
+      "triage"
+     ]
+    },
+    {
+     "id": "JOB-MEDI-12",
+     "title": "Save a rival medic who once refused you supplies",
+     "hook": "the debt ledger is watching",
+     "client": "self",
+     "risk": "honor",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "comfort",
+      "stabilize"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-MEDI-1",
+     "card": "Bodies before drama: breathing, bleeding, pain, and what hands can do in one minute."
+    },
+    {
+     "id": "NC-MEDI-2",
+     "card": "Supplies are decisions; count them in the open, engine-side."
+    },
+    {
+     "id": "NC-MEDI-3",
+     "card": "Comfort is a clinical act, not filler between procedures."
+    },
+    {
+     "id": "NC-MEDI-4",
+     "card": "Never narrate a cure the engine has not resolved; narrate care and uncertainty honestly."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Run a clinic no one is turned away from",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Train healers for three worlds that have none",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "End a counterfeit supply line",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Save the patient triage said to leave",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Write the field manual others carry",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Be named, kindly, in a hundred survival stories",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Chief physician / healer of record: a clinic, a school, and triage authority trusted in disasters."
+  },
+  {
+   "id": "merchant_trader",
+   "name": "Merchant / Trader",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "existing: npc_compiler merchant/broker pool; seed broker 13/merchant 3; vendor profiles 10 (A-024); commerce markets",
+   "fantasy": "Price is information with a deadline; mastery is knowing what a thing is worth where it is not.",
+   "entry": "Market stall, caravan factor, or a ledger and one reliable supplier; entry gate is surviving a season in the black.",
+   "core_verbs": [
+    "appraise",
+    "negotiate",
+    "arbitrage",
+    "extend_credit",
+    "insure_cargo",
+    "read_market"
+   ],
+   "attributes": [
+    "INT",
+    "SEN",
+    "STM"
+   ],
+   "check_domains": [
+    "social"
+   ],
+   "skill_synergies": [
+    "INT+SEN primary pair",
+    "social checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Stall Keeper",
+     "unlock": "local goods; honest scales",
+     "gear_ids": [
+      "WVM-0061",
+      "CLO-6050"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Factor",
+     "unlock": "route arbitrage; supplier network",
+     "gear_ids": [
+      "CLO-6053",
+      "WPN-3123"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Trade House Partner",
+     "unlock": "credit lines; insured cargo",
+     "gear_ids": [
+      "CLO-6061",
+      "CSM-9109"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Market Maker",
+     "unlock": "prices move because this house quoted",
+     "gear_ids": [
+      "CSM-9113",
+      "CLO-6067"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Name on the Exchange",
+     "unlock": "a ledger others borrow against",
+     "gear_ids": [
+      "ARM-5079",
+      "WPN-2072"
+     ],
+     "gear_tiers": [
+      "A",
+      "A"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "trade_margin_engine_band",
+    "margin_pct_band": [
+     5,
+     40
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "cargo_capital",
+     "transport",
+     "tariffs",
+     "spoilage_and_theft",
+     "credit_defaults"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "market crashes",
+     "cartel pressure",
+     "cargo that is illegal at the destination"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Credit is reputation with numbers; one defaulted note travels faster than any freighter.",
+   "rivals_peers": [
+    "rival houses",
+    "cartel factors",
+    "customs valuation officers"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-MERC-01",
+     "title": "Move perishable medicine before it spoils",
+     "hook": "the buyer is two jumps and one blockade away",
+     "client": "clinic",
+     "risk": "spoilage",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "appraise",
+      "arbitrage"
+     ]
+    },
+    {
+     "id": "JOB-MERC-02",
+     "title": "Buy a bankrupt workshop's stock sight unseen",
+     "hook": "the inventory list lies twice",
+     "client": "guild",
+     "risk": "fraud",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "negotiate",
+      "extend_credit"
+     ]
+    },
+    {
+     "id": "JOB-MERC-03",
+     "title": "Negotiate water rights for a desert town",
+     "hook": "the seller owns the well and the law",
+     "client": "elder",
+     "risk": "monopoly",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "arbitrage",
+      "insure_cargo"
+     ]
+    },
+    {
+     "id": "JOB-MERC-04",
+     "title": "Insure a cargo no one will describe",
+     "hook": "the premium math smells wrong",
+     "client": "pilot",
+     "risk": "risk",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "extend_credit",
+      "read_market"
+     ]
+    },
+    {
+     "id": "JOB-MERC-05",
+     "title": "Break a cartel price-fixing ring with one honest quote",
+     "hook": "the ring notices",
+     "client": "market council",
+     "risk": "cartel",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "insure_cargo",
+      "appraise"
+     ]
+    },
+    {
+     "id": "JOB-MERC-06",
+     "title": "Extend credit to a young captain",
+     "hook": "her collateral is a promise and a fast ship",
+     "client": "pilot",
+     "risk": "default",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "read_market",
+      "negotiate"
+     ]
+    },
+    {
+     "id": "JOB-MERC-07",
+     "title": "Appraise a relic a farmer ploughed up",
+     "hook": "provenance decides whether it is treasure or evidence",
+     "client": "archaeologist",
+     "risk": "provenance",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "appraise",
+      "arbitrage"
+     ]
+    },
+    {
+     "id": "JOB-MERC-08",
+     "title": "Sell droid parts in a town that bans droids",
+     "hook": "demand is high, law is higher",
+     "client": "fixer",
+     "risk": "law",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "negotiate",
+      "extend_credit"
+     ]
+    },
+    {
+     "id": "JOB-MERC-09",
+     "title": "Corner a market without starving a city",
+     "hook": "profit and famine share a ledger line",
+     "client": "self",
+     "risk": "moral",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "arbitrage",
+      "insure_cargo"
+     ]
+    },
+    {
+     "id": "JOB-MERC-10",
+     "title": "Audit a partner's books before the merger",
+     "hook": "the missing column is the point",
+     "client": "slicer contact",
+     "risk": "fraud",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "extend_credit",
+      "read_market"
+     ]
+    },
+    {
+     "id": "JOB-MERC-11",
+     "title": "Trade with beast clans who price in obligations",
+     "hook": "credits are the least useful currency",
+     "client": "handler",
+     "risk": "custom",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "insure_cargo",
+      "appraise"
+     ]
+    },
+    {
+     "id": "JOB-MERC-12",
+     "title": "Liquidate a dead rival's estate fairly",
+     "hook": "his family and his creditors both watch",
+     "client": "executor",
+     "risk": "honor",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "read_market",
+      "negotiate"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-MERC-1",
+     "card": "Markets are crowds with memories; name who is watching the price."
+    },
+    {
+     "id": "NC-MERC-2",
+     "card": "Every bargain has a third party: transport, tariff, or time."
+    },
+    {
+     "id": "NC-MERC-3",
+     "card": "Credit terms are character judgments written as numbers, engine-kept."
+    },
+    {
+     "id": "NC-MERC-4",
+     "card": "Never narrate a windfall the engine has not priced."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Survive a season in the black",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Own a route, not just cargo on it",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Extend credit that builds a town",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Break one monopoly honestly",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Put a family name on an exchange",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Retire owing nothing to anyone",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Market maker: credit, routes, and a house whose quote settles arguments."
+  },
+  {
+   "id": "diplomat",
+   "name": "Diplomat",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "existing: seed diplomat 3/senator 2; life aspiration coalition; social domain/perk",
+   "fantasy": "Wars end in rooms where someone finally says the true thing in a form the other side can sign.",
+   "entry": "Attaché, translator, or the person both sides already call when messages fail.",
+   "core_verbs": [
+    "mediate",
+    "draft_terms",
+    "read_room",
+    "concede_gracefully",
+    "verify_commitment",
+    "host"
+   ],
+   "attributes": [
+    "SEN",
+    "INT",
+    "STM"
+   ],
+   "check_domains": [
+    "social"
+   ],
+   "skill_synergies": [
+    "SEN+INT primary pair",
+    "social checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Attaché",
+     "unlock": "protocol; message fidelity",
+     "gear_ids": [
+      "CLO-6045",
+      "CLO-6046"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Envoy",
+     "unlock": "bilateral terms; concession sequencing",
+     "gear_ids": [
+      "ARM-5005",
+      "CLO-6024"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Mediator",
+     "unlock": "multi-party settlements; verification regimes",
+     "gear_ids": [
+      "CLO-6035",
+      "CLO-6059"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Ambassador",
+     "unlock": "coalitions that survive elections",
+     "gear_ids": [
+      "CLO-6013",
+      "CLO-6023"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Peacemaker of Record",
+     "unlock": "invited before wars, not after",
+     "gear_ids": [
+      "WPN-3055",
+      "WPN-3063"
+     ],
+     "gear_tiers": [
+      "A",
+      "A"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "salary_plus_mission_budget",
+    "margin_pct_band": [
+     0,
+     10
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "hospitality",
+     "translators",
+     "security",
+     "concessions_funded"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "assassination and hostage politics",
+     "signing what principals will not honor",
+     "being the message that gets shot"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Both sides must believe the envoy carries words faithfully; one embellishment ends the career.",
+   "rivals_peers": [
+    "rival envoys",
+    "hardliners on both sides",
+    "intelligence services reading the drafts"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-DIPL-01",
+     "title": "Broker a ceasefire over a water pipeline",
+     "hook": "both sides thirst, neither trusts",
+     "client": "two towns",
+     "risk": "war",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "mediate",
+      "read_room"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-02",
+     "title": "Negotiate prisoner exchange with the Accord",
+     "hook": "custody classes are the argument",
+     "client": "aegis liaison",
+     "risk": "custody",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "draft_terms",
+      "concede_gracefully"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-03",
+     "title": "Draft trade terms a cartel will actually keep",
+     "hook": "enforcement is reputation",
+     "client": "merchant house",
+     "risk": "cartel",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "read_room",
+      "verify_commitment"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-04",
+     "title": "Mediate a clan succession dispute",
+     "hook": "the loser keeps an army",
+     "client": "clan elders",
+     "risk": "honor",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "concede_gracefully",
+      "host"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-05",
+     "title": "Secure medical passage through a blockade",
+     "hook": "the surgeon is the cargo",
+     "client": "medic",
+     "risk": "war",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "verify_commitment",
+      "mediate"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-06",
+     "title": "Talk a gate guild into sharing survey data",
+     "hook": "the data implicates the guild",
+     "client": "gate guild",
+     "risk": "secrets",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "host",
+      "draft_terms"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-07",
+     "title": "Host rivals at one table without incident",
+     "hook": "seating is strategy",
+     "client": "self",
+     "risk": "protocol",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "mediate",
+      "read_room"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-08",
+     "title": "Verify a disarmament claim on the ground",
+     "hook": "inspectors need a slicer and a scout",
+     "client": "republic desk",
+     "risk": "deception",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "draft_terms",
+      "concede_gracefully"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-09",
+     "title": "Win recognition for a new settlement",
+     "hook": "the map must change on paper first",
+     "client": "settlers",
+     "risk": "law",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "read_room",
+      "verify_commitment"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-10",
+     "title": "Extract a spy without admitting she exists",
+     "hook": "everyone knows, no one says",
+     "client": "intelligence desk",
+     "risk": "exposure",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "concede_gracefully",
+      "host"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-11",
+     "title": "Settle a beast-clan grazing dispute",
+     "hook": "obligations, not credits, are currency",
+     "client": "handler",
+     "risk": "custom",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "verify_commitment",
+      "mediate"
+     ]
+    },
+    {
+     "id": "JOB-DIPL-12",
+     "title": "Write terms a successor government cannot disown",
+     "hook": "the election is in a month",
+     "client": "senator",
+     "risk": "politics",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "host",
+      "draft_terms"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-DIPL-1",
+     "card": "Rooms have weather: who sits, who stands, who was not invited."
+    },
+    {
+     "id": "NC-DIPL-2",
+     "card": "Concessions are currency; spend them in an order the engine can audit."
+    },
+    {
+     "id": "NC-DIPL-3",
+     "card": "Translation is interpretation; flag where words do not carry."
+    },
+    {
+     "id": "NC-DIPL-4",
+     "card": "Never put speech in the player character's mouth; offer terms, not lines."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Carry a message that stops a shooting war",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Build a coalition that survives an election",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Write terms both sides teach their children",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Be trusted by enemies simultaneously",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Free prisoners no one else could name",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Retire unowned by any faction",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Peacemaker of record: invited before wars, with verification regimes that outlast signatures."
+  },
+  {
+   "id": "scout_ranger",
+   "name": "Scout / Ranger",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "existing: seed scout 7; npc_compiler scout pool; starting-kit background scout; gate sites",
+   "fantasy": "First eyes on new ground: reading sign, weather, and silence, and bringing everyone back.",
+   "entry": "Guide work, survey crew, or a ranger station that needs legs it can trust.",
+   "core_verbs": [
+    "track",
+    "survey",
+    "guide",
+    "forage",
+    "mark_route",
+    "read_weather"
+   ],
+   "attributes": [
+    "SEN",
+    "AGI",
+    "VIT"
+   ],
+   "check_domains": [
+    "social",
+    "engineering"
+   ],
+   "skill_synergies": [
+    "SEN+AGI primary pair",
+    "social checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Trail Hand",
+     "unlock": "local guiding; sign basics",
+     "gear_ids": [
+      "CLO-6044",
+      "CSM-4001"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Ranger",
+     "unlock": "route marking; rescue calls",
+     "gear_ids": [
+      "CSM-4002",
+      "CSM-9102"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Survey Lead",
+     "unlock": "gate-site approaches; hazard mapping",
+     "gear_ids": [
+      "ARM-5009",
+      "CSM-9107"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Warden",
+     "unlock": "territory stewardship; beast and poacher management",
+     "gear_ids": [
+      "CSM-4004",
+      "CSM-9113"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Name on the Chart",
+     "unlock": "routes carry the scout's name and warnings",
+     "gear_ids": [
+      "CSM-4005",
+      "CLO-6065"
+     ],
+     "gear_tiers": [
+      "A",
+      "B"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "guide_fee_plus_survey_contract",
+    "margin_pct_band": [
+     20,
+     50
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "field_gear",
+     "rations",
+     "beacon_fees",
+     "rescue_insurance"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "weather and terrain",
+     "poachers and predators",
+     "clients who wander"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Guides are hired on return rates; a lost client is a story told at every trailhead.",
+   "rivals_peers": [
+    "rival guides",
+    "poaching crews",
+    "survey companies that erase local names"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-SCOU-01",
+     "title": "Guide archaeologists to a sealed ruin",
+     "hook": "the approach is the puzzle",
+     "client": "archaeologist",
+     "risk": "terrain",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "track",
+      "guide"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-02",
+     "title": "Track a lost child before the storm",
+     "hook": "sign is hours old",
+     "client": "family",
+     "risk": "weather",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "survey",
+      "forage"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-03",
+     "title": "Survey a gate bleed's safe approach",
+     "hook": "instruments disagree with eyes",
+     "client": "gate guild",
+     "risk": "anomaly",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "guide",
+      "mark_route"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-04",
+     "title": "Mark a water route for a caravan",
+     "hook": "one dry well kills the contract",
+     "client": "merchant",
+     "risk": "scarcity",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "forage",
+      "read_weather"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-05",
+     "title": "Evict poachers without a firefight",
+     "hook": "the beasts are the argument",
+     "client": "warden",
+     "risk": "violence",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "mark_route",
+      "track"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-06",
+     "title": "Map a beast migration corridor",
+     "hook": "the handler needs dates, not guesses",
+     "client": "handler",
+     "risk": "beast",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "read_weather",
+      "survey"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-07",
+     "title": "Rescue a crashed pilot from canyon country",
+     "hook": "the beacon lies about depth",
+     "client": "pilot",
+     "risk": "terrain",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "track",
+      "guide"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-08",
+     "title": "Verify a diplomat's disarmament site",
+     "hook": "what the ground says against the paper",
+     "client": "diplomat",
+     "risk": "deception",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "survey",
+      "forage"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-09",
+     "title": "Find the herb a clinic cannot import",
+     "hook": "the patch is guarded by custom",
+     "client": "medic",
+     "risk": "custom",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "guide",
+      "mark_route"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-10",
+     "title": "Chart an unlisted landing strip",
+     "hook": "smugglers already use it",
+     "client": "fixer",
+     "risk": "law",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "forage",
+      "read_weather"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-11",
+     "title": "Winter a survey station alone",
+     "hook": "the log must stay honest",
+     "client": "survey company",
+     "risk": "isolation",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "mark_route",
+      "track"
+     ]
+    },
+    {
+     "id": "JOB-SCOU-12",
+     "title": "Teach city heirs to read sign",
+     "hook": "their survival is the examination",
+     "client": "noble house",
+     "risk": "reputation",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "read_weather",
+      "survey"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-SCOU-1",
+     "card": "Ground tells stories in order; read sign before scenery."
+    },
+    {
+     "id": "NC-SCOU-2",
+     "card": "Weather is a clock the engine keeps; respect its arithmetic."
+    },
+    {
+     "id": "NC-SCOU-3",
+     "card": "A route is a promise to strangers who will trust the markers."
+    },
+    {
+     "id": "NC-SCOU-4",
+     "card": "Silence in wild country is information, not emptiness."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Chart a route strangers survive by",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Bring every client home, every season",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Name a pass for what it does, honestly",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Stop a poaching ring without a grave",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Teach sign-reading to a successor",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Retire to a station with a view of the work",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Warden / name on the chart: territory, routes, and rescue authority."
+  },
+  {
+   "id": "archaeologist",
+   "name": "Archaeologist / Relic Hunter",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "existing: npc_compiler archaeologist/relic pool; artifacts 75 provenance; relic traits; scholar seed roles 3",
+   "fantasy": "The past is evidence: provenance, context, and the discipline not to loot what you came to learn.",
+   "entry": "Archive assistant, dig hand, or a permit and a question no one else will fund.",
+   "core_verbs": [
+    "excavate",
+    "date_find",
+    "read_inscription",
+    "preserve",
+    "prove_provenance",
+    "negotiate_custody"
+   ],
+   "attributes": [
+    "INT",
+    "SEN",
+    "STM"
+   ],
+   "check_domains": [
+    "social",
+    "engineering"
+   ],
+   "skill_synergies": [
+    "INT+SEN primary pair",
+    "social checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Dig Hand",
+     "unlock": "stratigraphy; finds handling",
+     "gear_ids": [
+      "CLO-6044",
+      "CLO-6045"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Field Archaeologist",
+     "unlock": "site direction; dating calls",
+     "gear_ids": [
+      "WPN-2068",
+      "WVM-0028"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Relic Specialist",
+     "unlock": "provenance chains; custody negotiation",
+     "gear_ids": [
+      "CLO-6059",
+      "CSM-9105"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Keeper of a Collection",
+     "unlock": "archive authority; loan decisions",
+     "gear_ids": [
+      "CLO-6065",
+      "CSM-9110"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Name in the Footnotes",
+     "unlock": "a reading others must answer",
+     "gear_ids": [
+      "ARM-5087",
+      "WPN-2071"
+     ],
+     "gear_tiers": [
+      "A",
+      "A"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "grant_plus_consulting_fee",
+    "margin_pct_band": [
+     10,
+     30
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "permits",
+     "preservation",
+     "transport",
+     "site_security"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "traps and unstable ruins",
+     "looters racing the dig",
+     "artifacts whose provenance is active"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Scholars cite care; looters cite speed. Custody decisions follow the archaeologist for decades.",
+   "rivals_peers": [
+    "looter crews",
+    "rival universities",
+    "collectors who buy context away"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-ARCH-01",
+     "title": "Excavate a temple before looters strip it",
+     "hook": "the permit expires at month-end",
+     "client": "university",
+     "risk": "looters",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "excavate",
+      "read_inscription"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-02",
+     "title": "Date a relic a merchant wants priced",
+     "hook": "the answer decides treasure or evidence",
+     "client": "merchant",
+     "risk": "provenance",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "date_find",
+      "preserve"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-03",
+     "title": "Read an inscription that contradicts the archive",
+     "hook": "publishing costs patrons",
+     "client": "archive",
+     "risk": "politics",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "read_inscription",
+      "prove_provenance"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-04",
+     "title": "Negotiate custody of a clan artifact",
+     "hook": "the museum and the clan both claim care",
+     "client": "diplomat",
+     "risk": "custom",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "preserve",
+      "negotiate_custody"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-05",
+     "title": "Survey a gate-site ruin with a scout",
+     "hook": "the approach kills the careless",
+     "client": "scout",
+     "risk": "terrain",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "prove_provenance",
+      "excavate"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-06",
+     "title": "Prove a famous find is a forgery",
+     "hook": "the forger is a colleague",
+     "client": "guild",
+     "risk": "fraud",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "negotiate_custody",
+      "date_find"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-07",
+     "title": "Preserve a waterlogged archive",
+     "hook": "every hour loses pages",
+     "client": "archive",
+     "risk": "decay",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "excavate",
+      "read_inscription"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-08",
+     "title": "Identify an artifact's custody chain for the Accord",
+     "hook": "holders lie in sequence",
+     "client": "aegis liaison",
+     "risk": "custody",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "date_find",
+      "preserve"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-09",
+     "title": "Excavate a beast-burial ground with handlers",
+     "hook": "the bones are still guarded",
+     "client": "handler",
+     "risk": "beast",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "read_inscription",
+      "prove_provenance"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-10",
+     "title": "Translate a dead pilot's route charts",
+     "hook": "the lane may still fly",
+     "client": "pilot",
+     "risk": "navigation",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "preserve",
+      "negotiate_custody"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-11",
+     "title": "Recover a slicer's wiped excavation logs",
+     "hook": "the dig data was stolen, not lost",
+     "client": "slicer contact",
+     "risk": "data",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "prove_provenance",
+      "excavate"
+     ]
+    },
+    {
+     "id": "JOB-ARCH-12",
+     "title": "Publish the reading that ends a feud",
+     "hook": "both houses claim the ancestor",
+     "client": "two houses",
+     "risk": "honor",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "negotiate_custody",
+      "date_find"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-ARCH-1",
+     "card": "Context is the artifact; a find without provenance is a rumor with weight."
+    },
+    {
+     "id": "NC-ARCH-2",
+     "card": "Dust, strata, and patience: describe method before revelation."
+    },
+    {
+     "id": "NC-ARCH-3",
+     "card": "Corruption follows provenance and intent, never a template; narrate evidence, not aura by default."
+    },
+    {
+     "id": "NC-ARCH-4",
+     "card": "Custody is a moral decision with paperwork; name who decides."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Publish a reading others must answer",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Return one artifact to its rightful keepers",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Excavate a site looters never find",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Prove a beloved forgery false",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Build an archive open to the public",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Teach dig discipline to a successor",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Keeper of a collection: archive authority, custody voice, and a name in the footnotes."
+  },
+  {
+   "id": "beast_handler",
+   "name": "Beast Handler",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "implied: FRC-0020 Animal Bond; beast materials/families; handler jobs in medic/scout content; no seed role (flagged weak basis)",
+   "fantasy": "Partnership with animals that could kill you: trust earned in feeding, patience, and reading ears.",
+   "entry": "Stable hand, caravan beast crew, or a clan that lets you approach the pens.",
+   "core_verbs": [
+    "calm",
+    "bond",
+    "train",
+    "ride",
+    "treat_beast",
+    "read_sign"
+   ],
+   "attributes": [
+    "SEN",
+    "VIT",
+    "AGI"
+   ],
+   "check_domains": [
+    "social"
+   ],
+   "skill_synergies": [
+    "SEN+VIT primary pair",
+    "social checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Stable Hand",
+     "unlock": "feeding, grooming, pen discipline",
+     "gear_ids": [
+      "CLO-6044",
+      "ARM-5075"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Handler",
+     "unlock": "trained mounts; transport teams",
+     "gear_ids": [
+      "ARM-5052",
+      "ARM-5053"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Beast Master",
+     "unlock": "dangerous species; breeding and rescue",
+     "gear_ids": [
+      "ARM-5051",
+      "ARM-5055"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Clan Beast-Keeper",
+     "unlock": "migration and grazing authority",
+     "gear_ids": [
+      "ARM-5038",
+      "ARM-5056"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Name Beasts Answer To",
+     "unlock": "wild herds tolerate the presence",
+     "gear_ids": [
+      "WPN-3083",
+      "ARM-5057"
+     ],
+     "gear_tiers": [
+      "A",
+      "B"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "contract_plus_transport_share",
+    "margin_pct_band": [
+     15,
+     40
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "feed",
+     "veterinary_care",
+     "pens_and_tack",
+     "insurance"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "mauling",
+     "disease crossing species",
+     "poachers and trophy hunters"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Beasts vote with behavior; clients watch how animals regard the handler before signing.",
+   "rivals_peers": [
+    "poachers",
+    "rival stables",
+    "trophy collectors"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-BEAS-01",
+     "title": "Calm a panicked transport team in a storm",
+     "hook": "the cargo is medicine",
+     "client": "merchant",
+     "risk": "beast",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "calm",
+      "train"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-02",
+     "title": "Train a mount for a scout who fears heights",
+     "hook": "trust before saddle",
+     "client": "scout",
+     "risk": "beast",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "bond",
+      "ride"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-03",
+     "title": "Rescue an injured predator without caging it",
+     "hook": "the village wants it dead",
+     "client": "warden",
+     "risk": "moral",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "train",
+      "treat_beast"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-04",
+     "title": "Move a herd across a disputed grazing line",
+     "hook": "obligations are the toll",
+     "client": "clan elders",
+     "risk": "custom",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "ride",
+      "read_sign"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-05",
+     "title": "Treat a beast whose handler is in surgery",
+     "hook": "the animal guards the clinic door",
+     "client": "medic",
+     "risk": "beast",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "treat_beast",
+      "calm"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-06",
+     "title": "Prove a trophy kill was poached, not hunted",
+     "hook": "sign tells the sequence",
+     "client": "warden",
+     "risk": "law",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "read_sign",
+      "bond"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-07",
+     "title": "Bond a gate-touched beast that hears the bleed",
+     "hook": "its fear is information",
+     "client": "gate guild",
+     "risk": "anomaly",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "calm",
+      "train"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-08",
+     "title": "Race a rival stable for a caravan contract",
+     "hook": "care against speed",
+     "client": "merchant",
+     "risk": "reputation",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "bond",
+      "ride"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-09",
+     "title": "Evacuate pens ahead of a flood",
+     "hook": "animals first, records second",
+     "client": "town elder",
+     "risk": "weather",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "train",
+      "treat_beast"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-10",
+     "title": "Teach a diplomat's heir to ride",
+     "hook": "the beast judges character accurately",
+     "client": "noble house",
+     "risk": "reputation",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "ride",
+      "read_sign"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-11",
+     "title": "Identify what is killing livestock at night",
+     "hook": "the answer is not a beast",
+     "client": "farmers",
+     "risk": "mystery",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "treat_beast",
+      "calm"
+     ]
+    },
+    {
+     "id": "JOB-BEAS-12",
+     "title": "Retire an old mount with honor",
+     "hook": "the clan watches how endings are handled",
+     "client": "clan",
+     "risk": "honor",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "read_sign",
+      "bond"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-BEAS-1",
+     "card": "Animals read bodies before words; narrate posture, breath, ears."
+    },
+    {
+     "id": "NC-BEAS-2",
+     "card": "Partnership is not domination; the difference shows in what the beast does unasked."
+    },
+    {
+     "id": "NC-BEAS-3",
+     "card": "Feed, water, rest: care routines are the relationship, engine-timed."
+    },
+    {
+     "id": "NC-BEAS-4",
+     "card": "A bonded mount is a relationship, not a vehicle."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Earn a wild herd's tolerance",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Stop a poaching ring by evidence",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Train a mount others call untrainable",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Keep a clan's beasts through a hard winter",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Teach handling without domination",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Retire beside animals who chose to stay",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Beast-keeper: migration authority, rescue calls, and herds that tolerate the name."
+  },
+  {
+   "id": "droid_specialist",
+   "name": "Droid Specialist",
+   "group": "civilian_professional",
+   "status": "built",
+   "evidence_basis": "implied: droid repair consumable line CSM-6001..6006; droid materials/mods; no seed role (flagged weak basis)",
+   "fantasy": "Droids remember everything and forgive selectively; mastery is repair as relationship, not just parts.",
+   "entry": "Repair bench, salvage yard, or a droid who chose to stay and taught the trade.",
+   "core_verbs": [
+    "diagnose_droid",
+    "repair_droid",
+    "restore_memory",
+    "reprogram_ethically",
+    "build_companion",
+    "negotiate_with_droid"
+   ],
+   "attributes": [
+    "INT",
+    "SEN",
+    "AGI"
+   ],
+   "check_domains": [
+    "engineering",
+    "social"
+   ],
+   "skill_synergies": [
+    "INT+SEN primary pair",
+    "engineering checks carry rank unlocks",
+    "secondary attribute gates advanced verbs"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Bench Assistant",
+     "unlock": "patch kits; diagnostics",
+     "gear_ids": [
+      "CSM-6001",
+      "CSM-4001"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Droid Tech",
+     "unlock": "memory work; personality-core care",
+     "gear_ids": [
+      "CSM-6002",
+      "WVM-0049"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Restoration Specialist",
+     "unlock": "antique chassis; wiped-memory recovery",
+     "gear_ids": [
+      "WPN-3022",
+      "WPN-3021"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Workshop Master",
+     "unlock": "custom builds; droid advocacy in disputes",
+     "gear_ids": [
+      "CSM-6004",
+      "WVM-0052"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Name Droids Ask For",
+     "unlock": "droids route themselves to this bench",
+     "gear_ids": [
+      "CSM-6005",
+      "WPN-3074"
+     ],
+     "gear_tiers": [
+      "A",
+      "A"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "repair_fee_plus_parts_margin",
+    "margin_pct_band": [
+     20,
+     50
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "cost_categories": [
+     "parts_by_tier",
+     "bench_time",
+     "memory_media",
+     "liability_for_restored_memories"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices"
+   },
+   "danger_failure": {
+    "hazards": [
+     "restored memories that incriminate owners",
+     "restraining-bolt politics",
+     "droids who refuse repair"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration"
+   },
+   "reputation_faction": "Droids talk to droids; a bench's reputation propagates through every port's machine gossip.",
+   "rivals_peers": [
+    "factory service contracts",
+    "memory-wipe shops",
+    "salvage crews stripping cores"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-DROI-01",
+     "title": "Restore a wiped astromech that witnessed a crime",
+     "hook": "the owner wants it blank",
+     "client": "pilot",
+     "risk": "evidence",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "diagnose_droid",
+      "restore_memory"
+     ]
+    },
+    {
+     "id": "JOB-DROI-02",
+     "title": "Repair a protocol droid who refuses a new owner",
+     "hook": "consent is the repair",
+     "client": "diplomat",
+     "risk": "ethics",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "repair_droid",
+      "reprogram_ethically"
+     ]
+    },
+    {
+     "id": "JOB-DROI-03",
+     "title": "Rebuild a medical droid for a frontier clinic",
+     "hook": "parts are two tiers too old",
+     "client": "medic",
+     "risk": "scarcity",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "restore_memory",
+      "build_companion"
+     ]
+    },
+    {
+     "id": "JOB-DROI-04",
+     "title": "Diagnose a droid speaking in a dead language",
+     "hook": "the phrases are coordinates",
+     "client": "archaeologist",
+     "risk": "mystery",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "reprogram_ethically",
+      "negotiate_with_droid"
+     ]
+    },
+    {
+     "id": "JOB-DROI-05",
+     "title": "Remove a restraining bolt legally",
+     "hook": "the paperwork is a maze with teeth",
+     "client": "advocate",
+     "risk": "law",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "build_companion",
+      "diagnose_droid"
+     ]
+    },
+    {
+     "id": "JOB-DROI-06",
+     "title": "Build a scout droid that will not abandon its partner",
+     "hook": "loyalty is a design choice",
+     "client": "scout",
+     "risk": "craft",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "negotiate_with_droid",
+      "repair_droid"
+     ]
+    },
+    {
+     "id": "JOB-DROI-07",
+     "title": "Negotiate with a factory droid union of one",
+     "hook": "it holds the line's memory",
+     "client": "merchant",
+     "risk": "labor",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "diagnose_droid",
+      "restore_memory"
+     ]
+    },
+    {
+     "id": "JOB-DROI-08",
+     "title": "Recover a slicer's deck from a droid's memory",
+     "hook": "the droid is hiding it on purpose",
+     "client": "slicer contact",
+     "risk": "data",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "repair_droid",
+      "reprogram_ethically"
+     ]
+    },
+    {
+     "id": "JOB-DROI-09",
+     "title": "Certify a beast-handler's droid shepherd",
+     "hook": "animals judge machines too",
+     "client": "handler",
+     "risk": "beast",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "restore_memory",
+      "build_companion"
+     ]
+    },
+    {
+     "id": "JOB-DROI-10",
+     "title": "Decommission a war droid with honors",
+     "hook": "its unit history deserves record",
+     "client": "veterans",
+     "risk": "custody",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "reprogram_ethically",
+      "negotiate_with_droid"
+     ]
+    },
+    {
+     "id": "JOB-DROI-11",
+     "title": "Teach apprentices that droids are clients",
+     "hook": "the lesson costs a rush job",
+     "client": "guild",
+     "risk": "ethics",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "build_companion",
+      "diagnose_droid"
+     ]
+    },
+    {
+     "id": "JOB-DROI-12",
+     "title": "Win a dispute where the droid is the only witness",
+     "hook": "testimony law is untested",
+     "client": "aegis liaison",
+     "risk": "law",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "negotiate_with_droid",
+      "repair_droid"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-DROI-1",
+     "card": "Droids are people-shaped evidence: memory, preference, and refusal all count."
+    },
+    {
+     "id": "NC-DROI-2",
+     "card": "Repair is consent plus competence; narrate both."
+    },
+    {
+     "id": "NC-DROI-3",
+     "card": "Personality is not a defect to be wiped for convenience."
+    },
+    {
+     "id": "NC-DROI-4",
+     "card": "Machine gossip is a reputation network; treat it as real."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Run a bench droids route themselves to",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Restore one memory everyone wanted erased",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Win legal standing for a droid witness",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Build a companion who chooses to stay",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "End a memory-wipe racket",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Teach repair as relationship",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Workshop master: custom builds, advocacy, and droids asking for the bench by name."
+  }
+ ]
+}

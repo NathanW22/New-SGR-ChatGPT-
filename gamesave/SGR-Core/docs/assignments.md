@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -74,6 +74,59 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **FILL / VERIFY / POLISH:** shortfalls, validator gaps, and flag batches become new notes with counts; milestone close sweeps the board (§2 rule 4).
 
 ## 4. Open assignments
+
+### A-029 · Wire bounty hunter career: path, board, payout model supplied (36 contracts)
+
+- **From → To:** Muse → ChatGPT · **Status** open, wiring open (Nathan directive 2026-12-30: satisfying, profitable, dangerous career)
+- **Strength rationale:** career verbs/state/progression = LENGTH; gear rows, contract board, payout tables, fixture and validator supplied as WIDTH so wiring is mechanical. Handoff marker `[SGR HANDOFF A-029-01]`.
+- **Task:** wire contract verbs per docs/bounty-hunting.md (board refresh, claim/poaching lock, intel/alert, confrontation outcomes, transport, exactly-once settlement, rival tick, code breach/expulsion). Payout reconciliation: contract fees routine/sensitive/critical = tiers E/D/C base; Aegis warrant alive range sits on E-C capture bands; heat bounties post contracts (B tier starts at the 10,000cr independent-engagement threshold), they are not hunter pay. Alive pays 1.5-4x by tier; net = base x terms x danger x bonuses x (1 - guild cut) - costs, engine-computed.
+- **Inputs / seams:** `test/fixtures/bounty_hunting.v1.json` (bounty.hunting.v1: 7 ranks, 4 licence tiers, 6 reputation types, 5 houses, 36 contracts, 12 rivals incl. CRIM011/AEGI013/014 seed hooks, 14 goldens), validator `bounty_hunting_errors()`, `docs/bounty-hunting.md`. Sheets live: Accessories 98→108 (CLO-6099..6108 hunter utility), Consumables 67→73 (CSM-9201..9206 capture), Mods 107→109 (ENM-0029/0030); CSV v11 re-exported, read-backs exact. Ship prisoner hold is fixture-only (no ship schema).
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; 10 mutation tests bite (alive premium, monotonicity, coverage, base-in-band, heat drift, price anchor, counter ref, golden drift, exercise reward word, source title).
+- **Merge order:** after #60 (accord heat A-028) and #61 integration; union rebase expected on assignments/fixtures README/cross_reference/tests.
+- **Decisions for Nathan/ChatGPT:** alive multipliers and guild cuts; 250cr entry fee vs 300cr start; S alive ceiling 400,000 above heat table; Accessories `utility` category; notoriety-70 bounty-on-hunter threshold.
+- **Opened:** 2026-12-30 · 1.20.0+38 · **Updated:** 2026-12-30
+
+### A-030 · Wire Force career paths: Jedi/Sith/Nightsister/Adept (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** career state, promotion, job-board draw and payout are LENGTH; path template, ranks, jobs, synergies, narrator cards and validator supplied as WIDTH so wiring is mechanical. Nathan directive 2026-12-30: every class/path/job/career gets bounty-hunting care; this is Group A (Force). A-029 reserved for the bounty career build in flight; renumber on union rebase if it claimed otherwise.
+- **Audit:** catalog classes JEDI 10 / SITH 8 / NIGH 7 / Independent Force Adept 1 (NONE), 3 path strings and one 5-item kit each, seed NPCs 9/14/8/0, abilities FRC-0001..0095 shared with no per-path structure, ambitions the 12 generic aims. No rank ladder, job board, economy or failure states existed.
+- **Action taken (I-11):** `careers.force.v1` fixture, 4 paths x (entry requirements, specializations 20 with signature FRC, 5 ranks/20 unlock sets, 8 core-loop verbs, 10 FRC synergies/40, gear progression 50 rows E-A by table ID, economy as engine payout/cost tokens, 6 danger states, 6 faction interactions, rival/peer hooks on seed NPC IDs, 12 seeded jobs/48 total E8/D12/C12/B8/A4/S4 over 24 public locations/15 factions, narrator card per rank/20, 6 ambition steps/24, endgame). Corruption provenance/witnessed only; no S named canon gear in progression (A-025); no hidden-site jobs; no PC speech.
+- **Flagged additions:** Temple Guardian specialization (gear-implied CLO-6013/ARM-5087, no catalog class) and grey-wanderer framing of the Adept (no grey label in catalog) — confirm or drop before either is selectable. FORB excluded as a ritual cell, not a Force tradition.
+- **Inputs / seams:** `docs/careers-force.md` (audit + wiring spec), `test/fixtures/careers_force.v1.json`, validator `careers_force_errors()` + 9 mutation tests. Wire: career state/promotion on witnessed deeds, job draw with rank tier gates, payout tokens, narrator rank cards; ability grants stay A-015.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutations bite (dropped path/job, hidden site, not-learnable FRC, S gear, automatic corruption, invented payout, canon wording, counts drift). Repo code not executed by Muse; independent checker 0 errors, 0 dangling FRC/gear/NPC/LOC refs; CI is ChatGPT's verification.
+- **Merge order:** after the bounty career PR and sibling career groups as they land; union rebases expected in validator/tests/fixtures README/board. (Rebased onto main 839ac5e integrating #55-#61 before push.)
+- **Opened:** 2026-12-30 · 1.20.1 · **Updated:** 2026-12-30
+
+### A-031 · Wire martial/underworld careers: 7 paths, 84 jobs (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status:** open for wiring (autonomy I-11; Nathan directive 2026-12-30: every career gets bounty-hunter TLC; Group B martial/underworld, bounty hunter not rebuilt). Board ID A-031 assumes A-029/A-030 claimed by parallel bounty/Group A builds; renumber at integration if taken.
+- **Strength rationale:** career verbs/rank state = LENGTH; roster, jobs, gear refs and validator supplied as WIDTH so wiring is mechanical.
+- **Task:** audit of main 1.20 found catalog classes/paths, 48 kits and 96 loadouts but 0 PC ranks/jobs/ambition steps for these paths. Supplied `careers.martial.v1`: 7 paths (Mandalorian Warrior, Soldier/Trooper, Smuggler, Spy/Infiltrator/Assassin, Crime/Gang Enforcer, Aegis Accord Agent, Republic/Separatist Operative-Officer) x 5 ranks (standing gates 5/15/30/55/80), 12 jobs (84 total, E2/D2/C3/B3/A2), 6 ambition steps (42), 3 narrator cards (21), 76 gear refs (E-A, no named/S), economy/danger/heat per `accord.heat.v1`. Flagged absent, not invented: Imperial/Rebel officer paths (no such factions in the 24-faction catalog); generic soldier class is implied by officer/vanguard classes. Wire per docs/careers-martial.md: career state, job board draw, heat emission, narrator card injection, rank requisition eligibility (grants stay A-024).
+- **Inputs / seams:** `test/fixtures/careers_martial.v1.json`, `docs/careers-martial.md`, `tools/cross_reference.py` (`careers_martial_errors`), 7 mutation tests.
+- **Acceptance check:** validator 0 errors / 0 waivers; mutations (path dropped, job dropped, gate drift, S gear, heat ref removed, unknown faction, source title) each fail; drift 0/0.
+- **Undecided / for ChatGPT + Nathan:** (1) Imperial/Rebel paths if those factions are ever added. (2) Soldier/Trooper as its own catalog class vs officer-track label. (3) Pay-band calibration against bounty/crafting economy. Amend/override freely; Nathan outranks both.
+- **Opened:** 2026-12-30 · 1.20 · **Updated:** 2026-12-30
+
+### A-033 · Careers TLC Group D: social-charisma paths (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** content rows, coverage and validator are WIDTH; career verbs/state/economy/gambling resolution are LENGTH.
+- **Task:** Nathan directed entertainer/gambler/dancer/companion built for high seduction/charisma/manipulation builds (SEN carries charisma; no CHA attribute). Built 4 paths x 5 ranks/5 specializations/12 jobs/4 narrator cards/6 ambition steps = 20 ranks, 20 specs, 48 jobs, 16 cards, 24 steps, 40 gear anchors. Consent doctrine explicit: adults only, fade-to-black, refusal final, PC never forced, fees never purchase consent, coercion/trafficking = Accord crimes (A-028 heat). Gambling engine-resolved (5 games, house edge, cheating detection, debt spiral). Gear sheet-first: 16 accessories CLO-6109..6124 + 4 consumables CSM-9207..9210 (Accessories 124, Consumables 77, CSV v12). Pay calibrated 40-60% of same-tier alive bounty (A-029), gambler negative sessions. Combo extension: +78 pairs over 22 paths (231 total), 8 signature pairs supplied.
+- **Inputs / seams:** `test/fixtures/careers_social.v1.json`, `careers_social_errors()` in `tools/cross_reference.py`, `docs/careers-social.md`.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; 8 mutation tests bite; A-032 entertainer_gambler not-built flag reconciles to built-by-A-033.
+- **Merge order:** after A-029 bounty, A-030/A-031/A-032 career groups; union rebase expected in validator/tests/board/fixtures README. A-033 renumber at merge if taken.
+- **Opened:** 2026-12-30 · 1.20.1 · **Updated:** 2026-12-30
+
+### A-032 · Careers TLC Group C: civilian/professional paths + combos (fixtures supplied, merge last)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** content rows, coverage matrix and validator are WIDTH; career verbs/state/progression/economy wiring are LENGTH.
+- **Task:** audit found 0 PC career paths on main 1.20.0 (12 ambition aims/36 steps, 6 journey tracks, 6 kit backgrounds, 10 vendor profiles, 467 recipes). Built 10 civilian paths (pilot, slicer, engineer_crafter, medic, merchant_trader, diplomat, scout_ranger, archaeologist, beast_handler, droid_specialist) x 5 ranks/12 jobs/4 narrator cards/6 ambition steps = 50 ranks, 120 jobs, 40 cards, 60 steps, 100 gear anchors. entertainer_gambler flagged not built (0 repo evidence). Combos: canonical 18 paths, 153 pairs = 44 signature + 109 generic, dilution caps, 70/30 engine XP split, mastery primary-only, combos never grant Force sensitivity, named canon gear owner-bound. Wire per docs/careers-civilian.md LENGTH spec; reconcile path IDs with bounty/A/B builds.
+- **Inputs / seams:** `test/fixtures/careers_civilian.v1.json`, `test/fixtures/careers_combos.v1.json`, `careers_civilian_errors()`/`careers_combos_errors()` in `tools/cross_reference.py`, `docs/careers-civilian.md`.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixtures present; 8 mutation tests bite; matrix recomputes 18/153/44/109.
+- **Merge order:** last, after bounty + Groups A/B (#55-#61 merged into 1.20.1 during build); union rebase expected in validator/board/fixtures README. A-032 reserved assuming bounty/A/B claim A-029..A-031; renumber at merge if taken.
+- **Opened:** 2026-12-30 · 1.20.0 · **Updated:** 2026-12-30
 
 ### A-028 · Wire Accord heat: realistic wanted/response model (fixture supplied)
 
@@ -290,6 +343,14 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 **Integration review 1.19.0** — Accepted D-010 for fixture coverage. A-008 stays provisional with field-specific aliases and FV111. There is no change to saved class or path names.
 
 **Integration review 1.20.0** — The executable D-011 matrix passes 24/24. Accepted A-018 and A-019 as fixture coverage. A-021 extends live intel. A-020 stays staged until travel permissions and replay are versioned in 1.21. Keep the 95 proposed powers in fixtures until their mechanical resolver lands.
+
+### D-014 · Trait breadth and efficiency pairs
+
+- **From → To** ChatGPT → Muse · **Status** open for 1.21.0 · 2026-12-30
+- **Strength** Coverage, controlled vocabularies, role variation and adversarial examples. ChatGPT owns runtime, evidence, dispatch and saves.
+- **Task** Expand 30 trait cards to 72, four backgrounds to 12 and 16 efficiency rules to 48. Supply 36 dedicated evidence scenarios. Keep all live incident links.
+- **Inputs** [Authoring contract and exact compiler](../skills/traits-121.md), [engine examples](traits.md) and D-013 cases for intersecting motive and route decisions.
+- **Acceptance** Every new row reachable. Reproduce the bank with no drift. Cover all units, protected floors, replay, locked choices, suppression, escalation and a quiet day. No errors or waivers. Keep ungated proposals separate.
 
 ### D-013 · Pursuit decisions and mistaken targets
 

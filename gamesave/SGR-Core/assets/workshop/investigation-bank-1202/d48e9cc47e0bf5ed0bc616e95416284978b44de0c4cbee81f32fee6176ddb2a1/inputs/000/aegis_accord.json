@@ -1,0 +1,597 @@
+{
+ "meta": {
+  "table": "aegis_accord",
+  "status": "fixture",
+  "owner": "AEGI",
+  "roadmap": [
+   "1.12 SOCIAL",
+   "1.13 INTEL"
+  ],
+  "note": "Provisional until a crime/warrant interface lands; shapes mirror seed IDs and faction codes so the receiving system joins without conversion. Corruption is institutional and provenance-based, never a faction label."
+ },
+ "mandate": {
+  "referral_sources": [
+   "Republic law enforcement (specialized cases: Force-user offenders, gate-adjacent crimes, politically radioactive suspects the Republic will not be seen holding)",
+   "Jedi Order (fallen or rogue Force users beyond Temple discipline)",
+   "Sector governments under Accord charter",
+   "Accord intelligence (self-generated cases, audited by the Republic liaison)"
+  ],
+  "evaluation_scores": {
+   "capability": "Force capability and training, 0-5",
+   "harm": "Harm done and credibly threatened, 0-5",
+   "provenance": "Corruption provenance: who taught, armed, paid or aimed the offender, 0-5",
+   "flight": "Flight risk and outside support, 0-5",
+   "influence": "Reach inside and outside custody: gang, cult, cartel or political protection, 0-5"
+  },
+  "dispositions": [
+   "monitor",
+   "refer_back",
+   "warrant",
+   "capture",
+   "remand_kaelor",
+   "sealed_remand"
+  ]
+ },
+ "classification": [
+  {
+   "class": "Cresh",
+   "label": "Monitored custody",
+   "score_band": "total <= 9, no score above 3",
+   "housing": "General pods, work detail eligible",
+   "restraints": "Standard cuffs off-pod",
+   "review_days": 90
+  },
+  {
+   "class": "Besh",
+   "label": "Supermax general population",
+   "score_band": "total 10-16, or capability 4",
+   "housing": "Locked pods, caged yard rotation, non-contact visitation",
+   "restraints": "Cuffs and escort off-pod; inhibitor collar for Force users",
+   "review_days": 60
+  },
+  {
+   "class": "Aurek",
+   "label": "High-control custody",
+   "score_band": "total 17-21, or capability 5 with harm 4+, or bleed-linked",
+   "housing": "Single cells, one hour caged yard, droid meal delivery, no work detail",
+   "restraints": "Full restraint harness off-cell; vault cell construction",
+   "review_days": 30
+  },
+  {
+   "class": "Aurek-Sealed",
+   "label": "Quiet Tier isolation",
+   "score_band": "total >= 22, or escape with outside help, or bleed-linked capability",
+   "housing": "Quiet Tier: sensory-deadened vault cells, no human contact, droid-only service",
+   "restraints": "Moved only under sedation protocol with High Judge seal",
+   "review_days": 14
+  }
+ ],
+ "warrant_lifecycle": [
+  {
+   "stage": "referred",
+   "owner": "AEGI019",
+   "exit": "evaluation opened or referral refused with reasons"
+  },
+  {
+   "stage": "evaluated",
+   "owner": "AEGI011",
+   "exit": "scores filed; disposition signed"
+  },
+  {
+   "stage": "warranted",
+   "owner": "AEGI012",
+   "exit": "hunter assigned; Republic notified under seal"
+  },
+  {
+   "stage": "tracked",
+   "owner": "assigned hunter",
+   "exit": "subject located; capture plan approved"
+  },
+  {
+   "stage": "cornered",
+   "owner": "assigned hunter",
+   "exit": "surrender offered on record; non-lethal capture attempted first, always"
+  },
+  {
+   "stage": "taken",
+   "owner": "assigned hunter",
+   "exit": "subject in restraints; injuries charted by medic"
+  },
+  {
+   "stage": "remanded",
+   "owner": "AEGI020",
+   "exit": "intake complete; classification scores confirmed or revised"
+  },
+  {
+   "stage": "closed",
+   "owner": "AEGI012",
+   "exit": "file sealed; Republic liaison countersigns"
+  }
+ ],
+ "capture_doctrine": {
+  "rule": "Alive is the contract. Lethal force only against imminent lethal threat, reviewed by the High Judge within one day.",
+  "pc_subjects": "A warrant on a player character runs the same stages as pressure, never as narration: the hunter offers surrender on record, and capture is a mechanical outcome, never written for the player.",
+  "bounty": "Paid on live remand, docked for injuries, voided for a corpse without a lethal-threat finding."
+ },
+ "prison": {
+  "loc_id": "LOC026",
+  "moon_loc_id": "LOC009",
+  "structure": [
+   {
+    "wing": "Transfer dock and intake gallery",
+    "function": "Shuttle clamps, manifest audit, search, medical screen, first classification",
+    "staff": [
+     "AEGI020",
+     "AEGI018"
+    ]
+   },
+   {
+    "wing": "Classification block",
+    "function": "Evaluation interviews, score reviews, gang-intel separation decisions",
+    "staff": [
+     "AEGI015",
+     "AEGI011"
+    ]
+   },
+   {
+    "wing": "General pods",
+    "function": "Cresh and Besh housing in locked pods around caged yards; gang territory lives here",
+    "staff": [
+     "AEGI009"
+    ]
+   },
+   {
+    "wing": "Medical wing",
+    "function": "Infirmary, inhibitor-collar fitting, injury charting",
+    "staff": [
+     "AEGI018"
+    ]
+   },
+   {
+    "wing": "Visitation block",
+    "function": "Non-contact booths; every visit logged, half of them sold",
+    "staff": [
+     "AEGI017"
+    ]
+   },
+   {
+    "wing": "Quiet Tier",
+    "function": "Aurek-Sealed isolation: vault cells, sensory deadening, droid-only service",
+    "staff": [
+     "AEGI016"
+    ]
+   },
+   {
+    "wing": "Sealed Row",
+    "function": "Sentences arrive pre-signed from the High Judge; the row waits without dates",
+    "staff": [
+     "AEGI006"
+    ]
+   }
+  ],
+  "force_suppression": [
+   "Mandalorian-pattern vault cells: no loose mass, no sight lines, doors that open on droid signal only",
+   "Inhibitor collars for Besh and above, fitted and charted by the prison medic",
+   "Sensory deadening on the Quiet Tier: light, sound and routine flattened until the Force has nothing to push against",
+   "Distance and paperwork: Kaelor is far, cold, and every transfer is sealed twice"
+  ],
+  "staff_hierarchy": [
+   "AEGI001 Director",
+   "AEGI006 High Judge",
+   "AEGI009 Warden",
+   "AEGI015 Classification Chief",
+   "AEGI016 Quiet Tier Captain",
+   "AEGI017 Quartermaster",
+   "AEGI020 Intake Sergeant",
+   "AEGI018 Prison Medic"
+  ]
+ },
+ "gangs": [
+  {
+   "id": "sun_remnant",
+   "name": "Sun Remnant",
+   "origin": "Black Sun chapter",
+   "territory": "General pods, dock-side tiers",
+   "racket": "Contraband import and the prison ledger: everything smuggled is taxed, everything owed is recorded",
+   "shot_caller": "BLAC006",
+   "members": [
+    "BLAC006",
+    "BLAC007"
+   ],
+   "rivals": [
+    "kajidic_table"
+   ],
+   "allies": [
+    "iron_vow"
+   ],
+   "staff_collusion": "AEGI017",
+   "outside_channel": "Transfer-dock crews and visitation booths; orders leave inside laundry manifests",
+   "strength": 4
+  },
+  {
+   "id": "kajidic_table",
+   "name": "Kajidic Table",
+   "origin": "Hutt Cartel remnant",
+   "territory": "General pods, commissary tier",
+   "racket": "Debt banking and protection: commissary credit at ruinous rates, safety for a cut",
+   "shot_caller": "HUTT006",
+   "members": [
+    "HUTT006",
+    "HUTT007"
+   ],
+   "rivals": [
+    "sun_remnant",
+    "penitents"
+   ],
+   "allies": [
+    "green_circle"
+   ],
+   "staff_collusion": "AEGI017",
+   "outside_channel": "Cartel factors posing as legal visitors; debts collected on home worlds",
+   "strength": 4
+  },
+  {
+   "id": "ashen_covenant",
+   "name": "Ashen Covenant",
+   "origin": "Sith-leaning cult",
+   "territory": "Aurek single cells, vent network",
+   "racket": "Doctrine and dread: recruits the desperate, sells protection from its own preaching",
+   "shot_caller": "SITH011",
+   "members": [
+    "SITH011",
+    "SITH012"
+   ],
+   "rivals": [
+    "penitents",
+    "green_circle"
+   ],
+   "allies": [],
+   "staff_collusion": null,
+   "outside_channel": "Coded sermons memorised by released Cresh inmates",
+   "strength": 3
+  },
+  {
+   "id": "green_circle",
+   "name": "Green Circle",
+   "origin": "Nightsister-descended circle",
+   "territory": "Medical wing orderlies, garden detail",
+   "racket": "Healing and herbs: real medicine, real poisons, priced in favours",
+   "shot_caller": "NIGH007",
+   "members": [
+    "NIGH007",
+    "NIGH008"
+   ],
+   "rivals": [
+    "ashen_covenant"
+   ],
+   "allies": [
+    "kajidic_table",
+    "penitents"
+   ],
+   "staff_collusion": "AEGI018",
+   "outside_channel": "Seed cuttings and herb packets in medical waste shipments",
+   "strength": 2
+  },
+  {
+   "id": "penitents",
+   "name": "Penitents",
+   "origin": "Jedi-adjacent fallen and self-surrendered",
+   "territory": "General pods, quiet tier of the yard",
+   "racket": "None taken. They police their pod, break up debt collections, and refuse contraband, which makes them a problem for everyone selling it",
+   "shot_caller": "JEDI007",
+   "members": [
+    "JEDI007",
+    "JEDI008"
+   ],
+   "rivals": [
+    "ashen_covenant",
+    "kajidic_table"
+   ],
+   "allies": [
+    "green_circle",
+    "iron_vow"
+   ],
+   "staff_collusion": null,
+   "outside_channel": "Temple correspondence, read by three censors and answered by none",
+   "strength": 2
+  },
+  {
+   "id": "iron_vow",
+   "name": "Iron Vow",
+   "origin": "Mandalorian honor bloc",
+   "territory": "Yard cages and the training circle",
+   "racket": "Protection by contract: escort, witness safety and dispute settlement, word kept once sold",
+   "shot_caller": "MAND008",
+   "members": [
+    "MAND008",
+    "MAND009"
+   ],
+   "rivals": [],
+   "allies": [
+    "sun_remnant",
+    "penitents"
+   ],
+   "staff_collusion": "AEGI016",
+   "outside_channel": "Clan visitors under flag of kinship; contracts witnessed and carried out",
+   "strength": 3
+  },
+  {
+   "id": "twice_counted",
+   "name": "Twice-Counted",
+   "origin": "Gate-touched inmates others avoid",
+   "territory": "None. Cells near theirs empty by request",
+   "racket": "None. Their value is information: what the bleed showed them, bought by every gang and by Accord intelligence",
+   "shot_caller": null,
+   "members": [
+    "CIV004",
+    "SITH013"
+   ],
+   "rivals": [],
+   "allies": [],
+   "staff_collusion": "AEGI011",
+   "outside_channel": "Accord evaluation interviews; what they say is sealed, what they know is not",
+   "strength": 1
+  }
+ ],
+ "gang_states": {
+  "states": [
+   "truce",
+   "cold",
+   "tax_war",
+   "open_war",
+   "lockdown"
+  ],
+  "classification_use": "Rival shot-callers never share a yard rotation; a tax war moves both leaders up one class until it cools; the Quiet Tier is used to break wars by removing the loudest voice.",
+  "initial": [
+   {
+    "pair": [
+     "sun_remnant",
+     "kajidic_table"
+    ],
+    "state": "tax_war"
+   },
+   {
+    "pair": [
+     "ashen_covenant",
+     "penitents"
+    ],
+    "state": "cold"
+   },
+   {
+    "pair": [
+     "iron_vow",
+     "sun_remnant"
+    ],
+    "state": "truce"
+   }
+  ]
+ },
+ "inmate_roster": [
+  {
+   "npc_id": "BLAC006",
+   "class": "Besh",
+   "gang": "sun_remnant",
+   "crime_of_record": "Trafficked Force-sensitive refugees to private buyers",
+   "scores": {
+    "capability": 1,
+    "harm": 4,
+    "provenance": 4,
+    "flight": 2,
+    "influence": 5
+   }
+  },
+  {
+   "npc_id": "BLAC007",
+   "class": "Besh",
+   "gang": "sun_remnant",
+   "crime_of_record": "Moved gate relics inside refugee convoys",
+   "scores": {
+    "capability": 1,
+    "harm": 3,
+    "provenance": 4,
+    "flight": 4,
+    "influence": 3
+   }
+  },
+  {
+   "npc_id": "HUTT006",
+   "class": "Besh",
+   "gang": "kajidic_table",
+   "crime_of_record": "Bought a colony garrison and sold its evacuation slots",
+   "scores": {
+    "capability": 0,
+    "harm": 5,
+    "provenance": 3,
+    "flight": 2,
+    "influence": 5
+   }
+  },
+  {
+   "npc_id": "HUTT007",
+   "class": "Cresh",
+   "gang": "kajidic_table",
+   "crime_of_record": "Kept the books for a dock protection racket",
+   "scores": {
+    "capability": 0,
+    "harm": 2,
+    "provenance": 3,
+    "flight": 2,
+    "influence": 2
+   }
+  },
+  {
+   "npc_id": "SITH011",
+   "class": "Aurek",
+   "gang": "ashen_covenant",
+   "crime_of_record": "Ritually killed a Jedi rescue team at a gate site",
+   "scores": {
+    "capability": 5,
+    "harm": 5,
+    "provenance": 5,
+    "flight": 2,
+    "influence": 4
+   }
+  },
+  {
+   "npc_id": "SITH012",
+   "class": "Aurek",
+   "gang": "ashen_covenant",
+   "crime_of_record": "Burned a refugee convoy to draw out its Jedi escort",
+   "scores": {
+    "capability": 4,
+    "harm": 5,
+    "provenance": 4,
+    "flight": 3,
+    "influence": 2
+   }
+  },
+  {
+   "npc_id": "NIGH007",
+   "class": "Aurek",
+   "gang": "green_circle",
+   "crime_of_record": "Raised a village dead against Republic medics",
+   "scores": {
+    "capability": 5,
+    "harm": 4,
+    "provenance": 4,
+    "flight": 1,
+    "influence": 3
+   }
+  },
+  {
+   "npc_id": "NIGH008",
+   "class": "Besh",
+   "gang": "green_circle",
+   "crime_of_record": "Poisoned a Separatist water cache and the village sharing it",
+   "scores": {
+    "capability": 3,
+    "harm": 4,
+    "provenance": 3,
+    "flight": 2,
+    "influence": 2
+   }
+  },
+  {
+   "npc_id": "JEDI007",
+   "class": "Besh",
+   "gang": "penitents",
+   "crime_of_record": "Executed surrendered prisoners under wartime orders; self-surrendered",
+   "scores": {
+    "capability": 4,
+    "harm": 4,
+    "provenance": 2,
+    "flight": 0,
+    "influence": 3
+   }
+  },
+  {
+   "npc_id": "JEDI008",
+   "class": "Cresh",
+   "gang": "penitents",
+   "crime_of_record": "Mercy-killed wounded clones during a retreat; self-reported",
+   "scores": {
+    "capability": 3,
+    "harm": 2,
+    "provenance": 1,
+    "flight": 0,
+    "influence": 1
+   }
+  },
+  {
+   "npc_id": "MAND008",
+   "class": "Aurek",
+   "gang": "iron_vow",
+   "crime_of_record": "Executed surrendered Republic officers over a clan claim",
+   "scores": {
+    "capability": 3,
+    "harm": 5,
+    "provenance": 2,
+    "flight": 2,
+    "influence": 5
+   }
+  },
+  {
+   "npc_id": "MAND009",
+   "class": "Besh",
+   "gang": "iron_vow",
+   "crime_of_record": "Held a landing field against evacuation ships for a day",
+   "scores": {
+    "capability": 2,
+    "harm": 3,
+    "provenance": 2,
+    "flight": 3,
+    "influence": 2
+   }
+  },
+  {
+   "npc_id": "CIV004",
+   "class": "Aurek",
+   "gang": "twice_counted",
+   "crime_of_record": "None proven. Preventive remand: walked out of a sealed bleed counted dead",
+   "scores": {
+    "capability": 4,
+    "harm": 1,
+    "provenance": 5,
+    "flight": 3,
+    "influence": 2
+   }
+  },
+  {
+   "npc_id": "SITH013",
+   "class": "Aurek-Sealed",
+   "gang": "twice_counted",
+   "crime_of_record": "Sold bleed coordinates that erased a colony convoy",
+   "scores": {
+    "capability": 4,
+    "harm": 5,
+    "provenance": 5,
+    "flight": 5,
+    "influence": 3
+   }
+  }
+ ],
+ "corruption_hooks": [
+  {
+   "id": "quartermaster_cut",
+   "who": "AEGI017",
+   "flow": "Commissary, laundry and work-detail assignments sold to gangs; contraband taxed at the dock",
+   "price_shape": "Credits outside, favours inside",
+   "audit_trigger": "Commissary ledger vs dock manifests"
+  },
+  {
+   "id": "classification_for_sale",
+   "who": "AEGI015",
+   "flow": "Score reviews nudged for shot-callers who pay; rivals nudged up a class before yard rotations",
+   "price_shape": "Outside accounts, family debts cleared",
+   "audit_trigger": "Review outcomes vs incident record"
+  },
+  {
+   "id": "visitation_market",
+   "who": "AEGI017",
+   "flow": "Booth time, unlogged visits and legal-visitor covers sold to cartel and syndicate channels",
+   "price_shape": "Per-visit tariff, wartime surge pricing",
+   "audit_trigger": "Booth logs vs shuttle passenger rolls"
+  },
+  {
+   "id": "bounty_skim",
+   "who": "AEGI012",
+   "flow": "Warrant bounties docked on invented injury findings; difference kept by the warrant office",
+   "price_shape": "Percentage of live-remand bounty",
+   "audit_trigger": "Medic injury charts vs bounty filings"
+  },
+  {
+   "id": "auditor_blindness",
+   "who": "REPU001",
+   "flow": "Republic audits scheduled, scoped and softened so referrals keep flowing and questions do not",
+   "price_shape": "Career safety, not credits",
+   "audit_trigger": "Audit findings vs medic second notes"
+  },
+  {
+   "id": "quiet_tier_leverage",
+   "who": "AEGI016",
+   "flow": "Isolation reviews traded for information; shot-callers buy rivals a quiet month",
+   "price_shape": "Information, never credits",
+   "audit_trigger": "Quiet Tier census vs classification scores"
+  }
+ ]
+}
