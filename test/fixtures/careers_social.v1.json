@@ -1,0 +1,1926 @@
+{
+ "schema": "careers.social.v1",
+ "source": "docs/careers-social.md (A-033); audit of main 1.20.1",
+ "revision": "839ac5e8e54c13d2bbf257be36e55f3f3872da1f",
+ "status": "provisional_fixture_no_runtime_read",
+ "audit": {
+  "pc_career_roster_on_main": 0,
+  "seed_role_hits_entertainer_gambler": 0,
+  "social_attributes": "SEN carries charisma/seduction/manipulation (no CHA attribute); check domain social",
+  "social_frc": [
+   "FRC-0011 Force Empathy",
+   "FRC-0002 Mind Trick"
+  ],
+  "venues": "cantinas, Hutt palaces, casinos, theatres, pleasure yachts (vendor profiles A-024, markets 27)",
+  "gear_gap_closed": "16 accessories CLO-6109..6124 + 4 consumables CSM-9207..9210 added sheet-first; Accessories 124, Consumables 77",
+  "pay_calibration": "social bands 40-60% of same-tier alive bounty (A-029), narrower variance, nightly repeatability; gambler negative sessions possible"
+ },
+ "consent_doctrine": {
+  "adults_only": true,
+  "fade_to_black": "always; private intimacy is never narrated in explicit detail",
+  "explicit_consent": "interest, seduction and manipulation checks influence attention and inclination only; they never compel intimacy, company or agreement",
+  "refusal": "any NPC may refuse any advance, booking or term, finally for that scene; the PC is never forced into any engagement or intimacy",
+  "coercion_is_crime": "coercion, debt-bondage, trafficking and Force-compelled intimacy are Aegis Accord crimes, prosecuted as such",
+  "fees": "fees buy agreed time, performance or company only, never consent; refusal settles at the engine partial fee"
+ },
+ "economy_calibration": {
+  "bounty_alive_reference_credits": {
+   "E": [
+    300,
+    750
+   ],
+   "C": [
+    2800,
+    9000
+   ],
+   "B": [
+    11250,
+    30000
+   ]
+  },
+  "rationale": "social income is steadier and lower-variance than bounty work: roughly 40-60% of the alive-bounty band at the same tier, narrower hi/lo ratio, but repeatable nightly or by retainer with far lower mortal risk; gambler is the exception, with session net that can go negative and upside approaching bounty bands",
+  "s_band_note": "S-rank jobs pay fee_band_s, above the A income band, by invitation only"
+ },
+ "gambling_system": {
+  "games": [
+   "sabacc",
+   "pazaak",
+   "chance_cubes",
+   "podrace_book",
+   "private_high_stakes"
+  ],
+  "engine_rule": "engine deals, computes odds, house edge, payouts, cheating detection and debt; narrator never deals, prices or resolves a hand",
+  "house_edge_pct": {
+   "sabacc": 4,
+   "pazaak": 3,
+   "chance_cubes": 8,
+   "podrace_book": 12,
+   "private_high_stakes": 0
+  },
+  "cheating": {
+   "tools": [
+    "CLO-6124"
+   ],
+   "detection": "engine check vs house security tier; CLO-6121 counters",
+   "caught": "ejection, winnings seized, venue ban, Accord fraud offense heat per accord.heat.v1 (A-028); repeat = licence loss"
+  },
+  "debt": {
+   "spiral": "engine tracks marker debt; loan-shark interest per week; collateral, indenture offers are trafficking hooks, never consent",
+   "collection": "threats, asset seizure, bounty posting via A-029 contracts; Accord protection if reported"
+  },
+  "bankroll_rule": "stakes capped by rank band and venue limit; engine refuses stakes above liquid credits plus declared marker limit"
+ },
+ "reputation_types": [
+  "beloved",
+  "professional",
+  "mysterious",
+  "scandalous",
+  "untouchable",
+  "house_favorite"
+ ],
+ "combo_extension": {
+  "note": "extends careers_combos.v1 (A-032, 18 paths/153 pairs) after merge; 4 social paths add 86 pairs (4x18 + 6 internal) = 239 total over 22 paths",
+  "signature_pairs": [
+   {
+    "pair": [
+     "entertainer",
+     "spy_infiltrator"
+    ],
+    "hybrid": "Cover Act",
+    "unlock": "touring cover identity; venues as dead drops",
+    "content_hook": "perform while the handler works the room"
+   },
+   {
+    "pair": [
+     "gambler",
+     "smuggler"
+    ],
+    "hybrid": "House Runner",
+    "unlock": "casino credit lines fund cargo; winnings launder manifests",
+    "content_hook": "win the berth fees before customs closes"
+   },
+   {
+    "pair": [
+     "companion",
+     "diplomat"
+    ],
+    "hybrid": "Salon Envoy",
+    "unlock": "patron salons as negotiation channels",
+    "content_hook": "a treaty drafted between dances"
+   },
+   {
+    "pair": [
+     "dancer",
+     "crime_enforcer"
+    ],
+    "hybrid": "Venue Sovereign",
+    "unlock": "house security and stage under one authority",
+    "content_hook": "collect protection without stopping the show"
+   },
+   {
+    "pair": [
+     "entertainer",
+     "gambler"
+    ],
+    "hybrid": "Headliner Banker",
+    "unlock": "bank the private game after the set",
+    "content_hook": "the house act is also the house"
+   },
+   {
+    "pair": [
+     "companion",
+     "spy_infiltrator"
+    ],
+    "hybrid": "Confidante",
+    "unlock": "patron confidences as intel, bounded by consent doctrine",
+    "content_hook": "secrets offered freely, never extracted by coercion"
+   },
+   {
+    "pair": [
+     "dancer",
+     "entertainer"
+    ],
+    "hybrid": "Full Revue",
+    "unlock": "own troupe, touring revue",
+    "content_hook": "book the palace for a season"
+   },
+   {
+    "pair": [
+     "gambler",
+     "bounty_hunter"
+    ],
+    "hybrid": "Puck Table",
+    "unlock": "targets located through their debts",
+    "content_hook": "the mark owes the house, and now you"
+   }
+  ],
+  "rules": "same dilution as A-032: primary-only rank 5, 70/30 XP, hybrid at primary 3 + secondary 2, heat/reputation never launder, combos never grant Force sensitivity, consent doctrine binds every combo"
+ },
+ "rows": [
+  {
+   "id": "entertainer",
+   "name": "Entertainer (Musician / Actor / Comedian)",
+   "group": "social_charisma",
+   "status": "provisional_fixture_no_runtime_read",
+   "evidence_basis": "new: Nathan direction 2026-12-30 (high seduction/charisma/manipulation builds); 0 seed roles / 0 gear rows on main (entertainer_gambler flagged not-built, A-032); venues and clients from existing cantina/Hutt-palace/casino fiction; provisional fixture, no runtime read",
+   "fantasy": "A room that was ignoring itself goes quiet, then laughs, then weeps, because one person on a stage decided where its heart goes tonight.",
+   "entry": "Open-mic cantina slot, troupe understudy bench, or a house band missing a player; entry gate is a witnessed set that holds a paying room, not a patron's favor.",
+   "core_verbs": [
+    "perform",
+    "charm_crowd",
+    "read_room",
+    "improvise",
+    "cultivate_patron",
+    "deflect_advance"
+   ],
+   "attributes": [
+    "SEN",
+    "AGI",
+    "STM"
+   ],
+   "check_domains": [
+    "social"
+   ],
+   "skill_synergies": [
+    "SEN+STM primary pair (SEN carries charisma, seduction and manipulation; no separate CHA attribute)",
+    "social checks carry rank unlocks; AGI gates instrumental and physical-comedy verbs",
+    "seduction and charm influence interest and attention, never override a refusal"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Cantina Opener",
+     "unlock": "licensed open slots; house-band auditions; right to refuse any private booking",
+     "gear_ids": [
+      "CLO-6109",
+      "CLO-6111"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Circuit Regular",
+     "unlock": "named billing on the cantina circuit; repeat patrons; agent representation",
+     "gear_ids": [
+      "CLO-6112",
+      "CLO-6115"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Headliner",
+     "unlock": "top billing; set-list control; house security answers to the act's boundary list",
+     "gear_ids": [
+      "CLO-6116",
+      "CLO-6118"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Holonet Name",
+     "unlock": "theatre and pleasure-yacht residencies; recording offers; blacklist power over abusive venues",
+     "gear_ids": [
+      "CLO-6067",
+      "CLO-6122"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Marquee Legend",
+     "unlock": "a name that sells out rooms unannounced; students, a troupe, and terms no patron rewrites",
+     "gear_ids": [
+      "CLO-6123",
+      "CLO-6120"
+     ],
+     "gear_tiers": [
+      "A",
+      "B"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "booking_fee_plus_tips_and_patronage",
+    "margin_pct_band": [
+     25,
+     60
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "income_credits_by_rank": [
+     [
+      150,
+      400
+     ],
+     [
+      400,
+      1000
+     ],
+     [
+      1200,
+      3000
+     ],
+     [
+      3500,
+      9000
+     ],
+     [
+      10000,
+      25000
+     ]
+    ],
+    "cost_categories": [
+     "instrument_and_costume_upkeep",
+     "agent_and_house_cut",
+     "travel_between_venues",
+     "voice_and_body_care"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices; fees buy agreed time, performance or company only and never purchase consent - a refusal ends the engagement at the engine-settled partial fee"
+   },
+   "danger_failure": {
+    "hazards": [
+     "obsessive patrons who mistake a stage persona for a promise",
+     "blackmail over recordings, old contracts or a satirist's targets",
+     "licensing raids and morality sweeps that close venues mid-set",
+     "debt to a house or agent who owns the bookings ledger"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration; failure never means forced intimacy, and a refused advance is a closed door, not a failed check to retry harder"
+   },
+   "reputation_faction": "Cantina owners, troupe masters and patrons remember three different things: whether the room stayed, whether the act was kind to staff, and whether the boundary list was honored without a scene.",
+   "rivals_peers": [
+    "rival headliners poaching the good slots",
+    "agents selling the same night twice",
+    "hecklers and critics with a column to fill"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-ENTE-01",
+     "title": "First set at a dockside cantina",
+     "hook": "the house band's singer vanished and the crowd is armed and thirsty",
+     "client": "cantina owner",
+     "risk": "hostile_room",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "perform",
+      "read_room"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-02",
+     "title": "Busk the festival steps",
+     "hook": "a licensing sweep is working the square and buskers are first",
+     "client": "festival crowd",
+     "risk": "licensing_raid",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "charm_crowd",
+      "improvise"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-03",
+     "title": "Understudy the holodrama lead",
+     "hook": "the star's obsessive patron has started attending every rehearsal",
+     "client": "troupe director",
+     "risk": "obsessive_patron",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "read_room",
+      "cultivate_patron"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-04",
+     "title": "Warm up a Hutt palace court",
+     "hook": "the court laughs only when the Hutt does, and the Hutt is testing you",
+     "client": "Hutt majordomo",
+     "risk": "court_politics",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "improvise",
+      "deflect_advance"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-05",
+     "title": "Satire night at a casino lounge",
+     "hook": "tonight's target owns the casino and is sitting in the front row",
+     "client": "casino entertainment director",
+     "risk": "blackmail",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "cultivate_patron",
+      "perform"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-06",
+     "title": "Tour the mining-town circuit",
+     "hook": "the agent's ledger says the troupe owes for transport it never took",
+     "client": "touring agent",
+     "risk": "debt",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "deflect_advance",
+      "charm_crowd"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-07",
+     "title": "Headline a pleasure-yacht crossing",
+     "hook": "a wealthy guest keeps bidding for a private set the contract excludes",
+     "client": "yacht charter host",
+     "risk": "boundary_pressure",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "perform",
+      "read_room"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-08",
+     "title": "Rescue a troupe held by contract debt",
+     "hook": "a rival house holds young performers' papers against invented debts; freeing them is the job, the set is cover",
+     "client": "performers' families",
+     "risk": "trafficking_rescue",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "charm_crowd",
+      "improvise"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-09",
+     "title": "Record a holonet session under a false name",
+     "hook": "an old blackmailer recognizes the voice and names a price for silence",
+     "client": "recording producer",
+     "risk": "blackmail",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "read_room",
+      "cultivate_patron"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-10",
+     "title": "Play a theatre benefit for war widows",
+     "hook": "a rival headliner has bribed the stage crew to sabotage the rig",
+     "client": "theatre patron board",
+     "risk": "rival_sabotage",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "improvise",
+      "deflect_advance"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-11",
+     "title": "Command performance for a sector governor",
+     "hook": "the governor's spouse is the obsessive patron and the governor knows",
+     "client": "governor's protocol office",
+     "risk": "obsessive_patron",
+     "rank_band": "A",
+     "pay_band": "fee_band_a",
+     "verbs": [
+      "cultivate_patron",
+      "perform"
+     ]
+    },
+    {
+     "id": "JOB-ENTE-12",
+     "title": "One unannounced set that becomes legend",
+     "hook": "no billing, no recording, a room of rivals and one song everyone will claim to have heard",
+     "client": "self",
+     "risk": "reputation",
+     "rank_band": "S",
+     "pay_band": "fee_band_s",
+     "verbs": [
+      "deflect_advance",
+      "charm_crowd"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-ENTE-1",
+     "card": "Fade to black: romance or private time after a set is narrated as a door closing on a mutual choice, then morning; never explicit detail."
+    },
+    {
+     "id": "NC-ENTE-2",
+     "card": "Consent is explicit and revocable: NPCs refuse advances, patrons and PC alike, and a refusal is final for that scene; the PC is never forced, and coercion of anyone is an Aegis Accord crime."
+    },
+    {
+     "id": "NC-ENTE-3",
+     "card": "The room is the instrument: glasses, hecklers, a table that stops talking; charm moves attention, it does not puppet people."
+    },
+    {
+     "id": "NC-ENTE-4",
+     "card": "Never narrate applause, tips or a patron's generosity the engine has not resolved; narrate the set and the stakes."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Hold a paying room that came to ignore you",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Earn billing no agent can lend or revoke",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Free another performer from a debt contract",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Play a room where your satire's target is seated, and land it",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Build a troupe that pays its people honestly",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Be the name a generation hums without knowing why",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Marquee legend: residencies on chosen terms, a troupe or school of one's own, and a boundary list every venue in the sector honors unasked.",
+   "specializations": [
+    {
+     "id": "ente_cantina_musician",
+     "name": "Cantina Musician",
+     "focus": "house bands, requests, and reading a room by its noise",
+     "primary_verbs": [
+      "perform",
+      "read_room"
+     ],
+     "attribute_focus": "AGI",
+     "unlock_rank": 1,
+     "signature_unlock": "request economy: tips scale with remembered regulars",
+     "boundary_rule": "private sets are booked, bounded and refusable like any booking"
+    },
+    {
+     "id": "ente_holodrama_actor",
+     "name": "Holodrama Actor",
+     "focus": "stage and holo roles, accents, and becoming someone else nightly",
+     "primary_verbs": [
+      "perform",
+      "improvise"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 2,
+     "signature_unlock": "role study: social checks to pass as a played character type",
+     "boundary_rule": "a role's romance is acting; off-stage consent is separate and explicit"
+    },
+    {
+     "id": "ente_satirist_comedian",
+     "name": "Satirist-Comedian",
+     "focus": "stand-up, impressions and jokes with targets who have lawyers",
+     "primary_verbs": [
+      "improvise",
+      "read_room"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 2,
+     "signature_unlock": "dangerous material: bigger rooms, bigger heat, engine-tracked",
+     "boundary_rule": "hecklers may be answered, never singled out for humiliation they did not volunteer for"
+    },
+    {
+     "id": "ente_lounge_vocalist",
+     "name": "Lounge Vocalist",
+     "focus": "torch songs, slow rooms and patrons who tip for eye contact",
+     "primary_verbs": [
+      "charm_crowd",
+      "cultivate_patron"
+     ],
+     "attribute_focus": "STM",
+     "unlock_rank": 3,
+     "signature_unlock": "patronage ladder: retained residencies over one-night fees",
+     "boundary_rule": "eye contact is performance, not invitation; advances are deflected without penalty"
+    },
+    {
+     "id": "ente_festival_bard",
+     "name": "Festival Bard",
+     "focus": "story-songs, street theatre and crowds that never bought a ticket",
+     "primary_verbs": [
+      "charm_crowd",
+      "improvise"
+     ],
+     "attribute_focus": "STM",
+     "unlock_rank": 1,
+     "signature_unlock": "crowdcraft: turn a square, a queue or a picket line into an audience",
+     "boundary_rule": "the hat is passed, never demanded; the crowd may always walk away"
+    }
+   ]
+  },
+  {
+   "id": "gambler",
+   "name": "Gambler (Sabacc / Pazaak Professional)",
+   "group": "social_charisma",
+   "status": "provisional_fixture_no_runtime_read",
+   "evidence_basis": "new: Nathan direction 2026-12-30 (high seduction/charisma/manipulation builds); 0 seed roles / 0 gear rows on main (entertainer_gambler flagged not-built, A-032); venues and clients from existing cantina/Hutt-palace/casino fiction; provisional fixture, no runtime read",
+   "fantasy": "Everyone at the table is lying about something; mastery is knowing what, pricing it, and still being solvent when the cards turn.",
+   "entry": "Cantina back-room stakes, a dealer's spare seat, or one witnessed night finished in the black; entry gate is bankroll discipline, not a lucky hand.",
+   "core_verbs": [
+    "read_tells",
+    "calculate_odds",
+    "bluff",
+    "charm_table",
+    "manage_bankroll",
+    "walk_away"
+   ],
+   "attributes": [
+    "SEN",
+    "INT",
+    "STM"
+   ],
+   "check_domains": [
+    "social",
+    "engineering"
+   ],
+   "skill_synergies": [
+    "SEN+INT primary pair (SEN carries charisma, seduction and manipulation at the table; no separate CHA attribute)",
+    "social checks carry rank unlocks; engineering checks expose rigged tables, marked decks and slicing devices",
+    "charm and seduction buy information and invitations, never another player's consent or chips"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Table Regular",
+     "unlock": "licensed low-stakes tables; house credit refused by default, by design",
+     "gear_ids": [
+      "CLO-6110",
+      "CLO-6111"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Circuit Shark",
+     "unlock": "invited mid-stakes games; a reputation dealers verify before seating",
+     "gear_ids": [
+      "CLO-6113",
+      "CLO-6115"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Casino Name",
+     "unlock": "high-limit rooms; tournament seeding; pit bosses watch the watchers",
+     "gear_ids": [
+      "CLO-6117",
+      "CLO-6119"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "High-Roller",
+     "unlock": "private games in Hutt palaces and pleasure yachts; hosts extend invitations, not credit traps",
+     "gear_ids": [
+      "CLO-6120",
+      "CLO-6121"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "The House's Nightmare",
+     "unlock": "casinos adjust limits when the name is mentioned; students and a bankroll no patron owns",
+     "gear_ids": [
+      "CLO-6124",
+      "CLO-6123"
+     ],
+     "gear_tiers": [
+      "A",
+      "A"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "session_net_winnings_high_variance",
+    "margin_pct_band": [
+     -80,
+     60
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "income_credits_by_rank": [
+     [
+      -200,
+      600
+     ],
+     [
+      -600,
+      1800
+     ],
+     [
+      -2000,
+      6500
+     ],
+     [
+      -7000,
+      22000
+     ],
+     [
+      -20000,
+      60000
+     ]
+    ],
+    "cost_categories": [
+     "bankroll_at_risk",
+     "house_rake_and_tournament_fees",
+     "travel_and_table_access",
+     "debt_service_if_credit_taken"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices; fees buy agreed time, performance or company only and never purchase consent - a refusal ends the engagement at the engine-settled partial fee; session net may be negative and the engine, never the narrator, deals, prices odds and settles the pot"
+   },
+   "danger_failure": {
+    "hazards": [
+     "debt to houses, loan sharks and patrons who collect in favors",
+     "cheating accusations, true or planted, and the violence that follows them",
+     "obsessive rivals and patrons who treat a lost pot as a personal theft",
+     "licensing raids on unlicensed rooms with the pot still on the table"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration; failure never means forced intimacy, and a refused advance is a closed door, not a failed check to retry harder"
+   },
+   "reputation_faction": "Dealers, pit bosses and hosts remember whether losses were paid smiling, whether wins were gracious, and whether the player ever reached for credit they could not cover.",
+   "rivals_peers": [
+    "rival sharks working the same circuit",
+    "casino security and cheat-spotters",
+    "bookmakers who price the player's own habits"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-GAMB-01",
+     "title": "Low-stakes sabacc at a dockside cantina",
+     "hook": "one regular is marking cards and everyone is pretending not to know",
+     "client": "cantina dealer",
+     "risk": "cheating",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "read_tells",
+      "bluff"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-02",
+     "title": "Pazaak for passage money",
+     "hook": "the fare is due at dawn and the only table is run by the crew",
+     "client": "freighter captain",
+     "risk": "debt",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "calculate_odds",
+      "charm_table"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-03",
+     "title": "Tournament qualifier at a casino",
+     "hook": "a rival has bought the seating chart and your table is stacked",
+     "client": "casino tournament director",
+     "risk": "rival",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "bluff",
+      "manage_bankroll"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-04",
+     "title": "Private game above a Hutt palace",
+     "hook": "the host collects debts in favors and is offering credit too warmly",
+     "client": "Hutt majordomo",
+     "risk": "debt_trap",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "charm_table",
+      "walk_away"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-05",
+     "title": "Spot the rig for a casino floor",
+     "hook": "the house hires you to find the cheat before the licensing raid does",
+     "client": "casino pit boss",
+     "risk": "licensing_raid",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "manage_bankroll",
+      "read_tells"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-06",
+     "title": "Play a blackmailer's marker away",
+     "hook": "a patron's gambling debt is being used to blackmail a theatre troupe; win the marker back clean",
+     "client": "theatre director",
+     "risk": "blackmail",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "walk_away",
+      "calculate_odds"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-07",
+     "title": "High-limit pazaak on a pleasure yacht",
+     "hook": "an obsessive patron keeps raising to keep you at the table past the agreed night",
+     "client": "yacht charter host",
+     "risk": "obsessive_patron",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "read_tells",
+      "bluff"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-08",
+     "title": "Free a dealer held by house debt",
+     "hook": "a young dealer is bonded to an unlicensed room against invented losses; the rescue is the job, the game is cover",
+     "client": "dealer's family",
+     "risk": "trafficking_rescue",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "calculate_odds",
+      "charm_table"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-09",
+     "title": "Sabacc against a syndicate banker",
+     "hook": "the banker cheats with a slicing rig and expects you to notice quietly",
+     "client": "anonymous backer",
+     "risk": "syndicate",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "bluff",
+      "manage_bankroll"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-10",
+     "title": "Bankroll a rival's comeback, or don't",
+     "hook": "the rival who once ruined you needs a stake and offers the truth as collateral",
+     "client": "rival gambler",
+     "risk": "honor",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "charm_table",
+      "walk_away"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-11",
+     "title": "The invitation-only game of the season",
+     "hook": "every seat is a legend, the host is collecting secrets instead of rake",
+     "client": "private host",
+     "risk": "secrets",
+     "rank_band": "A",
+     "pay_band": "fee_band_a",
+     "verbs": [
+      "manage_bankroll",
+      "read_tells"
+     ]
+    },
+    {
+     "id": "JOB-GAMB-12",
+     "title": "One hand against the house itself",
+     "hook": "the casino offers a single legendary hand, limits off, cameras on, and a debt ledger burning as the prize",
+     "client": "casino owner",
+     "risk": "legend",
+     "rank_band": "S",
+     "pay_band": "fee_band_s",
+     "verbs": [
+      "walk_away",
+      "calculate_odds"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-GAMB-1",
+     "card": "Fade to black: celebrations, private rooms and romance after a session close on a mutual choice and reopen at morning; never explicit detail."
+    },
+    {
+     "id": "NC-GAMB-2",
+     "card": "Consent is explicit and revocable: NPCs refuse games, credit, company and advances, and the PC is never forced to play, borrow or stay; coercion, debt-bondage and forced play are Aegis Accord crimes."
+    },
+    {
+     "id": "NC-GAMB-3",
+     "card": "The table is a room of tells: hands, chips, breathing, who orders drinks for whom; charm opens conversation, it does not move chips."
+    },
+    {
+     "id": "NC-GAMB-4",
+     "card": "Never narrate a hand, a pot or a tell the engine has not dealt; narrate nerve, stakes and the decision to walk away."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Finish a season in the black on discipline, not luck",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Be seated at a table that turns away richer players",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Win back a marker someone was blackmailed with",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Walk away from the biggest pot of your life, correctly",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Bankroll a successor without owning them",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Become the name casinos budget against",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Legend of the felt: invitations instead of applications, a bankroll no patron owns, and the freedom to walk away from any table in the sector.",
+   "specializations": [
+    {
+     "id": "gamb_sabacc_shark",
+     "name": "Sabacc Shark",
+     "focus": "shifting hands, pot discipline and reading a table that lies for sport",
+     "primary_verbs": [
+      "read_tells",
+      "bluff"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 1,
+     "signature_unlock": "pot control: engine widens favorable variance at sabacc tables",
+     "boundary_rule": "a beaten player's company or favors are never part of a pot"
+    },
+    {
+     "id": "gamb_pazaak_professional",
+     "name": "Pazaak Professional",
+     "focus": "side-deck construction, count discipline and calm under a standing total",
+     "primary_verbs": [
+      "calculate_odds",
+      "manage_bankroll"
+     ],
+     "attribute_focus": "INT",
+     "unlock_rank": 1,
+     "signature_unlock": "side-deck craft: build and tune a deck between sessions",
+     "boundary_rule": "side decks are declared; hidden cards are cheating, with engine heat"
+    },
+    {
+     "id": "gamb_tournament_pro",
+     "name": "Tournament Professional",
+     "focus": "seeded brackets, endurance fields and playing the payout ladder",
+     "primary_verbs": [
+      "manage_bankroll",
+      "walk_away"
+     ],
+     "attribute_focus": "STM",
+     "unlock_rank": 3,
+     "signature_unlock": "ladder play: survival and placement income over single pots",
+     "boundary_rule": "collusion and chip-dumping are licensing offenses, witnessed and priced"
+    },
+    {
+     "id": "gamb_private_host",
+     "name": "Private-Game Host / Banker",
+     "focus": "curating rooms, setting limits and being trusted with other people's money",
+     "primary_verbs": [
+      "charm_table",
+      "manage_bankroll"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 4,
+     "signature_unlock": "host's rake and a guest list that is itself an asset",
+     "boundary_rule": "the host never extends credit designed to trap; debts are capped and written"
+    },
+    {
+     "id": "gamb_oddsmaker",
+     "name": "Oddsmaker / Bookmaker",
+     "focus": "pricing races, duels and elections; laying off risk across the sector",
+     "primary_verbs": [
+      "calculate_odds",
+      "charm_table"
+     ],
+     "attribute_focus": "INT",
+     "unlock_rank": 3,
+     "signature_unlock": "the book: income from margin, ruin from one mispriced certainty",
+     "boundary_rule": "no book is taken on coerced contests or on people who cannot refuse"
+    }
+   ]
+  },
+  {
+   "id": "dancer",
+   "name": "Dancer (Stage / Exotic Dance Professional)",
+   "group": "social_charisma",
+   "status": "provisional_fixture_no_runtime_read",
+   "evidence_basis": "new: Nathan direction 2026-12-30 (high seduction/charisma/manipulation builds); 0 seed roles / 0 gear rows on main (entertainer_gambler flagged not-built, A-032); venues and clients from existing cantina/Hutt-palace/casino fiction; provisional fixture, no runtime read",
+   "fantasy": "Music, light and a body trained like an instrument: the room watches exactly where the dancer permits, for exactly as long as the dancer decides.",
+   "entry": "Troupe chorus line, cantina stage audition, or a salon apprenticeship; entry gate is a witnessed routine and a signed boundary list the house honors.",
+   "core_verbs": [
+    "dance",
+    "charm_crowd",
+    "read_room",
+    "improvise",
+    "work_tips",
+    "deflect_advance"
+   ],
+   "attributes": [
+    "AGI",
+    "STM",
+    "SEN"
+   ],
+   "check_domains": [
+    "social"
+   ],
+   "skill_synergies": [
+    "AGI+STM primary pair; SEN carries charisma, seduction and manipulation (no separate CHA attribute)",
+    "social checks carry rank unlocks; AGI gates acrobatic and partnered routines",
+    "seduction is stagecraft aimed at a room, never a promise to a person; a refusal ends any approach"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Chorus Dancer",
+     "unlock": "licensed stage work; costume and boundary list filed with the house; refusal without penalty",
+     "gear_ids": [
+      "CLO-6111",
+      "CLO-6109"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Featured Dancer",
+     "unlock": "named routines; tip economy; choice of shifts and venues",
+     "gear_ids": [
+      "CLO-6114",
+      "CLO-6115"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Headline Dancer",
+     "unlock": "top billing; choreography control; house security enforces the boundary list",
+     "gear_ids": [
+      "CLO-6118",
+      "CLO-6061"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Salon Star",
+     "unlock": "theatre, casino-showroom and pleasure-yacht residencies; private bookings on written terms only",
+     "gear_ids": [
+      "CLO-6033",
+      "CLO-6122"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Prima of the Circuit",
+     "unlock": "a name that fills showrooms; a troupe or school, and terms no patron or house rewrites",
+     "gear_ids": [
+      "CLO-6123",
+      "CLO-6067"
+     ],
+     "gear_tiers": [
+      "A",
+      "B"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "stage_fee_plus_tips",
+    "margin_pct_band": [
+     20,
+     55
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "income_credits_by_rank": [
+     [
+      120,
+      350
+     ],
+     [
+      350,
+      900
+     ],
+     [
+      1000,
+      2600
+     ],
+     [
+      3000,
+      8000
+     ],
+     [
+      9000,
+      22000
+     ]
+    ],
+    "cost_categories": [
+     "costume_and_stage_gear",
+     "house_cut_and_stage_fees",
+     "body_care_and_training",
+     "security_and_transport"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices; fees buy agreed time, performance or company only and never purchase consent - a refusal ends the engagement at the engine-settled partial fee"
+   },
+   "danger_failure": {
+    "hazards": [
+     "obsessive patrons who confuse a routine with an invitation",
+     "houses that skim tips, invent debts or hold papers against contracts",
+     "blackmail over recordings made against house rules",
+     "licensing raids that treat licensed dancers as the offense"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration; failure never means forced intimacy, and a refused advance is a closed door, not a failed check to retry harder"
+   },
+   "reputation_faction": "House managers, choreographers and fellow dancers remember reliability, generosity with the chorus line, and whether boundaries were held with grace that kept the room safe.",
+   "rivals_peers": [
+    "rival headliners competing for the showroom slot",
+    "house managers skimming the tip ledger",
+    "patrons who test every new dancer's boundary list"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-DANC-01",
+     "title": "Chorus line at a dockside cantina",
+     "hook": "the lead dancer is ill and the house expects the chorus to cover, unpaid",
+     "client": "cantina stage manager",
+     "risk": "exploitation",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "dance",
+      "read_room"
+     ]
+    },
+    {
+     "id": "JOB-DANC-02",
+     "title": "Audition under a licensing sweep",
+     "hook": "inspectors are raiding unlicensed stages on the same street tonight",
+     "client": "salon owner",
+     "risk": "licensing_raid",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "charm_crowd",
+      "improvise"
+     ]
+    },
+    {
+     "id": "JOB-DANC-03",
+     "title": "Featured routine at a casino showroom",
+     "hook": "a rival has bribed the lighting tech to kill your spotlight cue",
+     "client": "casino show director",
+     "risk": "rival_sabotage",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "read_room",
+      "work_tips"
+     ]
+    },
+    {
+     "id": "JOB-DANC-04",
+     "title": "Dance a Hutt palace celebration",
+     "hook": "the court's favorite patron keeps sending gifts with expectations attached",
+     "client": "Hutt majordomo",
+     "risk": "obsessive_patron",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "improvise",
+      "deflect_advance"
+     ]
+    },
+    {
+     "id": "JOB-DANC-05",
+     "title": "Teach a troupe the new finale",
+     "hook": "the choreographer's contract debt means the troupe cannot leave the venue",
+     "client": "troupe dancers",
+     "risk": "debt",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "work_tips",
+      "dance"
+     ]
+    },
+    {
+     "id": "JOB-DANC-06",
+     "title": "Private salon booking, written terms",
+     "hook": "the host's guest list includes a blackmailer with a recording from another house",
+     "client": "salon host",
+     "risk": "blackmail",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "deflect_advance",
+      "charm_crowd"
+     ]
+    },
+    {
+     "id": "JOB-DANC-07",
+     "title": "Headline a pleasure-yacht revue",
+     "hook": "a wealthy guest bids to buy out the contract and the dancer with it; the answer is the job",
+     "client": "yacht charter host",
+     "risk": "boundary_pressure",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "dance",
+      "read_room"
+     ]
+    },
+    {
+     "id": "JOB-DANC-08",
+     "title": "Get a dancer out of a bonded contract",
+     "hook": "a house holds a young dancer's papers against invented costume debts; the rescue is the job, the show is cover",
+     "client": "dancer's family",
+     "risk": "trafficking_rescue",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "charm_crowd",
+      "improvise"
+     ]
+    },
+    {
+     "id": "JOB-DANC-09",
+     "title": "Theatre season as guest prima",
+     "hook": "the theatre board wants the exotic billing without the exotic pay or protections",
+     "client": "theatre patron board",
+     "risk": "contract",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "read_room",
+      "work_tips"
+     ]
+    },
+    {
+     "id": "JOB-DANC-10",
+     "title": "Choreograph a rival's comeback",
+     "hook": "the rival who once stole your slot asks for the routine only you can build",
+     "client": "rival dancer",
+     "risk": "honor",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "improvise",
+      "deflect_advance"
+     ]
+    },
+    {
+     "id": "JOB-DANC-11",
+     "title": "Command performance for a sector governor",
+     "hook": "the governor's spouse attends every show and the gifts have become surveillance",
+     "client": "governor's protocol office",
+     "risk": "obsessive_patron",
+     "rank_band": "A",
+     "pay_band": "fee_band_a",
+     "verbs": [
+      "work_tips",
+      "dance"
+     ]
+    },
+    {
+     "id": "JOB-DANC-12",
+     "title": "The routine everyone will imitate",
+     "hook": "one unrecorded performance in a room of rivals, choreographers and a single held breath",
+     "client": "self",
+     "risk": "legend",
+     "rank_band": "S",
+     "pay_band": "fee_band_s",
+     "verbs": [
+      "deflect_advance",
+      "charm_crowd"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-DANC-1",
+     "card": "Fade to black: the dance is stagecraft described through music, light, costume and crowd; private time or romance closes on a mutual choice and reopens at morning, never explicit detail."
+    },
+    {
+     "id": "NC-DANC-2",
+     "card": "Consent is explicit and revocable: the boundary list is law in the room, NPCs and PC may refuse any approach or booking, the PC is never forced, and coercion or bonded contracts are Aegis Accord crimes."
+    },
+    {
+     "id": "NC-DANC-3",
+     "card": "Looking is the ticket, touching is not: narrate the distance the dancer sets and the house security that keeps it."
+    },
+    {
+     "id": "NC-DANC-4",
+     "card": "Never narrate tips, applause or a patron's restraint the engine has not resolved; narrate the routine and the stakes."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Hold a stage that expected to ignore the chorus",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Earn billing and a boundary list no house edits",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Free another dancer from a bonded contract",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Choreograph a finale other troupes beg to license",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Build a school that pays and protects its dancers",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Be the routine a generation imitates",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Prima of the circuit: residencies on chosen terms, a troupe or school of one's own, and a boundary list every house in the sector enforces unasked.",
+   "specializations": [
+    {
+     "id": "danc_cantina_stage",
+     "name": "Cantina Stage Dancer",
+     "focus": "house routines, request economy and working a room that drinks",
+     "primary_verbs": [
+      "dance",
+      "work_tips"
+     ],
+     "attribute_focus": "STM",
+     "unlock_rank": 1,
+     "signature_unlock": "tip craft: remembered regulars tip for recognition, within the boundary list",
+     "boundary_rule": "tips buy a song request, never access"
+    },
+    {
+     "id": "danc_exotic_headliner",
+     "name": "Exotic Dance Headliner",
+     "focus": "headline exotic routines as licensed stagecraft, costume and control",
+     "primary_verbs": [
+      "dance",
+      "charm_crowd"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 2,
+     "signature_unlock": "headline billing: the name, not the novelty, sells the showroom",
+     "boundary_rule": "the routine is the product; the dancer is never part of the sale"
+    },
+    {
+     "id": "danc_theatre_dancer",
+     "name": "Core-World Theatre Dancer",
+     "focus": "classical and contemporary stage dance for theatre seasons",
+     "primary_verbs": [
+      "dance",
+      "improvise"
+     ],
+     "attribute_focus": "AGI",
+     "unlock_rank": 2,
+     "signature_unlock": "theatre legitimacy: seasons, reviews and patron boards",
+     "boundary_rule": "partnered work is rehearsed, choreographed and consented to in advance"
+    },
+    {
+     "id": "danc_choreographer",
+     "name": "Troupe Choreographer",
+     "focus": "building routines, finales and other dancers' careers",
+     "primary_verbs": [
+      "improvise",
+      "read_room"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 3,
+     "signature_unlock": "licensed routines: income when other troupes perform the work",
+     "boundary_rule": "no dancer is choreographed into a routine they have refused"
+    },
+    {
+     "id": "danc_salon_dancer",
+     "name": "Private Salon Dancer",
+     "focus": "small rooms, written terms and patrons screened by the house",
+     "primary_verbs": [
+      "charm_crowd",
+      "deflect_advance"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 4,
+     "signature_unlock": "screened bookings: higher fees, stricter terms, house security present",
+     "boundary_rule": "private means a smaller audience, never fewer boundaries"
+    }
+   ]
+  },
+  {
+   "id": "companion",
+   "name": "Companion (Escort / Patron Companion)",
+   "group": "social_charisma",
+   "status": "provisional_fixture_no_runtime_read",
+   "evidence_basis": "new: Nathan direction 2026-12-30 (high seduction/charisma/manipulation builds); 0 seed roles / 0 gear rows on main (entertainer_gambler flagged not-built, A-032); venues and clients from existing cantina/Hutt-palace/casino fiction; provisional fixture, no runtime read",
+   "fantasy": "The most interesting person at the table, by profession: conversation, presence and allure, offered on written terms and withdrawn at will.",
+   "entry": "Licensed agency roster, salon introduction, or a patron's retained invitation; entry gate is a witnessed engagement, a filed boundary list, and the agency's duty to back every refusal.",
+   "core_verbs": [
+    "charm",
+    "read_room",
+    "converse",
+    "seduce",
+    "negotiate_terms",
+    "deflect_advance"
+   ],
+   "attributes": [
+    "SEN",
+    "INT",
+    "STM"
+   ],
+   "check_domains": [
+    "social"
+   ],
+   "skill_synergies": [
+    "SEN+INT primary pair (SEN carries charisma, seduction and manipulation; no separate CHA attribute)",
+    "social checks carry rank unlocks; INT gates languages, etiquette and salon conversation",
+    "seduction influences interest between consenting adults, never overrides refusal, commitments or orientation"
+   ],
+   "ranks": [
+    {
+     "rank": 1,
+     "tier_band": "E",
+     "title": "Agency Companion",
+     "unlock": "licensed roster; screened clients; boundary list filed; refusal backed by the agency without penalty",
+     "gear_ids": [
+      "CLO-6111",
+      "CLO-6045"
+     ],
+     "gear_tiers": [
+      "E",
+      "E"
+     ],
+     "gate": "0 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 2,
+     "tier_band": "D",
+     "title": "Sought-After Escort",
+     "unlock": "named requests; event and theatre circuit; choice of engagements",
+     "gear_ids": [
+      "CLO-6115",
+      "CLO-6114"
+     ],
+     "gear_tiers": [
+      "D",
+      "D"
+     ],
+     "gate": "3 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 3,
+     "tier_band": "C",
+     "title": "Retained Companion",
+     "unlock": "patron retainers on written terms; salon standing; blacklist power over abusive clients",
+     "gear_ids": [
+      "CLO-6035",
+      "CLO-6119"
+     ],
+     "gear_tiers": [
+      "C",
+      "C"
+     ],
+     "gate": "8 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 4,
+     "tier_band": "B",
+     "title": "Salon Luminary",
+     "unlock": "pleasure-yacht and palace invitations; introductions others pay for; terms set, not accepted",
+     "gear_ids": [
+      "CLO-6067",
+      "CLO-6122"
+     ],
+     "gear_tiers": [
+      "B",
+      "B"
+     ],
+     "gate": "16 verified jobs + witnessed rank trial (engine-counted)"
+    },
+    {
+     "rank": 5,
+     "tier_band": "A",
+     "title": "Companion of Record",
+     "unlock": "a name patrons compete to be seen with; a house or agency of one's own, run on consent-first rules",
+     "gear_ids": [
+      "CLO-6123",
+      "CLO-6118"
+     ],
+     "gear_tiers": [
+      "A",
+      "C"
+     ],
+     "gate": "28 verified jobs + witnessed rank trial (engine-counted)"
+    }
+   ],
+   "economy": {
+    "model": "engagement_fee_plus_retainer",
+    "margin_pct_band": [
+     30,
+     65
+    ],
+    "income_band_by_rank": [
+     "fee_band_e",
+     "fee_band_d",
+     "fee_band_c",
+     "fee_band_b",
+     "fee_band_a"
+    ],
+    "income_credits_by_rank": [
+     [
+      200,
+      500
+     ],
+     [
+      550,
+      1400
+     ],
+     [
+      1600,
+      4200
+     ],
+     [
+      5000,
+      13000
+     ],
+     [
+      14000,
+      35000
+     ]
+    ],
+    "cost_categories": [
+     "agency_cut_or_house_dues",
+     "wardrobe_and_presentation",
+     "security_and_screening",
+     "travel_and_salon_standing"
+    ],
+    "engine_rule": "engine computes fee, margin, costs and net from rank, tier band, client standing and witnessed outcome; narrator never prices; fees buy agreed time, performance or company only and never purchase consent - a refusal ends the engagement at the engine-settled partial fee"
+   },
+   "danger_failure": {
+    "hazards": [
+     "obsessive patrons who mistake retained company for ownership",
+     "blackmail over client lists, recordings or a patron's marriage",
+     "agencies that skim fees, invent debts or pressure boundaries",
+     "licensing raids and morality sweeps aimed at the roster, not the clients"
+    ],
+    "failure_rule": "failure costs time, standing, supplies or heat as engine bands declare; never retroactive narration; failure never means forced intimacy, and a refused advance is a closed door, not a failed check to retry harder"
+   },
+   "reputation_faction": "Agencies, salon hosts and patrons remember discretion above all: what was never repeated, who was never embarrassed, and boundaries held so gracefully the room never noticed.",
+   "rivals_peers": [
+    "rival companions competing for the same patron",
+    "agency managers pressuring the roster",
+    "gossip columnists and blackmailers trading in client lists"
+   ],
+   "jobs": [
+    {
+     "id": "JOB-COMP-01",
+     "title": "First agency engagement at a theatre gala",
+     "hook": "the client is kind, nervous, and being watched by a gossip columnist",
+     "client": "licensed agency",
+     "risk": "exposure",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "charm",
+      "converse"
+     ]
+    },
+    {
+     "id": "JOB-COMP-02",
+     "title": "Escort a merchant to a casino opening",
+     "hook": "the merchant's rival keeps buying drinks and asking questions",
+     "client": "merchant house factor",
+     "risk": "rival",
+     "rank_band": "E",
+     "pay_band": "fee_band_e",
+     "verbs": [
+      "read_room",
+      "seduce"
+     ]
+    },
+    {
+     "id": "JOB-COMP-03",
+     "title": "Salon evening at a Hutt palace",
+     "hook": "the court treats companions as furniture; the majordomo is testing whether you know it",
+     "client": "Hutt majordomo",
+     "risk": "court_politics",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "converse",
+      "negotiate_terms"
+     ]
+    },
+    {
+     "id": "JOB-COMP-04",
+     "title": "Retained weekends for a widowed patron",
+     "hook": "the patron's adult children suspect a fortune-hunter and hire an investigator",
+     "client": "retained patron",
+     "risk": "family_suspicion",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "seduce",
+      "deflect_advance"
+     ]
+    },
+    {
+     "id": "JOB-COMP-05",
+     "title": "Refuse the client the agency should have screened",
+     "hook": "a wealthy regular has started ignoring boundary lists across the roster",
+     "client": "licensed agency",
+     "risk": "boundary_pressure",
+     "rank_band": "D",
+     "pay_band": "fee_band_d",
+     "verbs": [
+      "negotiate_terms",
+      "charm"
+     ]
+    },
+    {
+     "id": "JOB-COMP-06",
+     "title": "Recover a stolen client list",
+     "hook": "a blackmailer is selling names from a rival agency's ledger, yours included",
+     "client": "agency house lead",
+     "risk": "blackmail",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "deflect_advance",
+      "read_room"
+     ]
+    },
+    {
+     "id": "JOB-COMP-07",
+     "title": "Pleasure-yacht crossing as host's companion",
+     "hook": "an obsessive guest has bribed crew to learn your cabin and schedule",
+     "client": "yacht charter host",
+     "risk": "obsessive_patron",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "charm",
+      "converse"
+     ]
+    },
+    {
+     "id": "JOB-COMP-08",
+     "title": "Get a companion out of a bonded agency",
+     "hook": "an unlicensed house holds young companions' papers against invented debts; the rescue is the job, the salon evening is cover",
+     "client": "companion's family",
+     "risk": "trafficking_rescue",
+     "rank_band": "C",
+     "pay_band": "fee_band_c",
+     "verbs": [
+      "read_room",
+      "seduce"
+     ]
+    },
+    {
+     "id": "JOB-COMP-09",
+     "title": "Escort a diplomat through a scandal",
+     "hook": "the diplomat needs a witness the cameras believe and a conversation no one can quote",
+     "client": "diplomat",
+     "risk": "scandal",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "converse",
+      "negotiate_terms"
+     ]
+    },
+    {
+     "id": "JOB-COMP-10",
+     "title": "Settle a rival's debt without owning her",
+     "hook": "the rival who once stole your patron owes an agency that collects in pressure",
+     "client": "rival companion",
+     "risk": "debt",
+     "rank_band": "B",
+     "pay_band": "fee_band_b",
+     "verbs": [
+      "seduce",
+      "deflect_advance"
+     ]
+    },
+    {
+     "id": "JOB-COMP-11",
+     "title": "Companion of record to a sector governor",
+     "hook": "the governor's spouse approves, the court does not, and a licensing raid is being arranged as a message",
+     "client": "governor's protocol office",
+     "risk": "licensing_raid",
+     "rank_band": "A",
+     "pay_band": "fee_band_a",
+     "verbs": [
+      "negotiate_terms",
+      "charm"
+     ]
+    },
+    {
+     "id": "JOB-COMP-12",
+     "title": "The salon evening that settles a succession",
+     "hook": "two heirs, one introduction only you can make, and a room that will repeat whatever you say",
+     "client": "salon host",
+     "risk": "legend",
+     "rank_band": "S",
+     "pay_band": "fee_band_s",
+     "verbs": [
+      "deflect_advance",
+      "read_room"
+     ]
+    }
+   ],
+   "narrator_cards": [
+    {
+     "id": "NC-COMP-1",
+     "card": "Fade to black: company, allure and any private time close on a mutual, explicit choice and reopen at morning or the next scene; never explicit detail."
+    },
+    {
+     "id": "NC-COMP-2",
+     "card": "Consent is explicit, adult and revocable: NPCs refuse clients, advances and terms, the PC is never forced into any engagement, and coercion, debt-bondage or trafficking are Aegis Accord crimes the Accord hunts."
+    },
+    {
+     "id": "NC-COMP-3",
+     "card": "Discretion is the craft: narrate conversation, presence and what the room believes, never what a client confessed in private."
+    },
+    {
+     "id": "NC-COMP-4",
+     "card": "Never narrate a patron's devotion, generosity or restraint the engine has not resolved; seduction influences interest, it never compels it."
+    }
+   ],
+   "ambition_steps": [
+    {
+     "step": 1,
+     "aim": "Earn a roster place no patron can revoke",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 2,
+     "aim": "Be requested by name, and free to decline",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 3,
+     "aim": "Free another companion from a bonded agency",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 4,
+     "aim": "Hold a salon where rivals behave because you host",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 5,
+     "aim": "Run a house whose first rule is backing every refusal",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    },
+    {
+     "step": 6,
+     "aim": "Be the name patrons compete to be seen with, on your terms",
+     "evidence": "witnessed outcome recorded by engine; practice alone never completes a step"
+    }
+   ],
+   "endgame_mastery": "Companion of record: retainers on chosen terms, a salon or agency run consent-first, and a reputation for discretion that opens palace doors.",
+   "specializations": [
+    {
+     "id": "comp_event_escort",
+     "name": "Event Escort",
+     "focus": "galas, theatre openings and being the best conversation at the table",
+     "primary_verbs": [
+      "charm",
+      "converse"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 1,
+     "signature_unlock": "event circuit: repeat invitations from hosts, not only clients",
+     "boundary_rule": "escort means company at the event; anything beyond is separately and explicitly agreed, or refused"
+    },
+    {
+     "id": "comp_retained_companion",
+     "name": "Retained Patron Companion",
+     "focus": "long-term patronage on written terms, presence and continuity",
+     "primary_verbs": [
+      "seduce",
+      "negotiate_terms"
+     ],
+     "attribute_focus": "STM",
+     "unlock_rank": 3,
+     "signature_unlock": "retainer ladder: steadier income, stricter written terms",
+     "boundary_rule": "a retainer buys agreed company, never ownership, exclusivity of the person, or obedience"
+    },
+    {
+     "id": "comp_salon_host",
+     "name": "Salon Host",
+     "focus": "hosting rooms where introductions, gossip and deals are currency",
+     "primary_verbs": [
+      "read_room",
+      "converse"
+     ],
+     "attribute_focus": "INT",
+     "unlock_rank": 3,
+     "signature_unlock": "the room itself: hosts are paid in standing and introductions",
+     "boundary_rule": "guests may be charmed, never maneuvered into company they refused"
+    },
+    {
+     "id": "comp_travelling_companion",
+     "name": "Travelling Companion",
+     "focus": "crossings, tours and being fluent in every port's etiquette",
+     "primary_verbs": [
+      "converse",
+      "read_room"
+     ],
+     "attribute_focus": "INT",
+     "unlock_rank": 2,
+     "signature_unlock": "port fluency: languages and customs checks across the circuit",
+     "boundary_rule": "travel terms, cabins and boundaries are written before departure"
+    },
+    {
+     "id": "comp_house_lead",
+     "name": "House Lead / Agency Proprietor",
+     "focus": "running a roster, screening clients and backing every refusal",
+     "primary_verbs": [
+      "negotiate_terms",
+      "read_room"
+     ],
+     "attribute_focus": "SEN",
+     "unlock_rank": 5,
+     "signature_unlock": "the house: income from a roster run consent-first, heat if it is not",
+     "boundary_rule": "the house exists to enforce boundaries; pressuring them is the crime the Accord prosecutes"
+    }
+   ]
+  }
+ ]
+}

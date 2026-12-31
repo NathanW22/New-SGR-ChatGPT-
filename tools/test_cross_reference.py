@@ -24,7 +24,8 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
                              public_event_errors,
-                             transfer_parity_errors)
+                             transfer_parity_errors,
+                             careers_social_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -1177,6 +1178,43 @@ class AccordHeatTests(unittest.TestCase):
         fixture = self._fixture()
         fixture['meta']['purpose'] += ' gta'
         self.assertTrue(accord_heat_errors(fixture))
+
+class CareersSocialTest(unittest.TestCase):
+    """A-033 social careers fixture + mutation tests."""
+
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/careers_social.v1.json')
+                          .read_bytes())
+
+    def test_fixture_clean_and_counts(self):
+        fixture = self._fixture()
+        self.assertEqual(careers_social_errors(fixture), [])
+        self.assertEqual([r['id'] for r in fixture['rows']],
+                         ['entertainer', 'gambler', 'dancer', 'companion'])
+        self.assertEqual(sum(len(r['jobs']) for r in fixture['rows']), 48)
+        self.assertEqual(sum(len(r['specializations'])
+                             for r in fixture['rows']), 20)
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m['rows'].pop(),
+            lambda m: m['rows'][0]['jobs'].pop(),
+            lambda m: m['rows'][1]['ranks'][0].update(
+                gear_ids=['ART-0001', 'CLO-6110']),
+            lambda m: m['rows'][2].update(attributes=['AGI']),
+            lambda m: m.update(consent_doctrine={}),
+            lambda m: m['gambling_system'].update(games=['sabacc']),
+            lambda m: m['rows'][3]['economy'].update(
+                income_credits_by_rank=[[5, 1]] * 5),
+            lambda m: m['rows'][0].update(
+                fantasy='magic ' + m['rows'][0]['fantasy']),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._fixture())
+            mutate(fixture)
+            self.assertTrue(careers_social_errors(fixture))
+
 
 if __name__ == '__main__':
     unittest.main()
