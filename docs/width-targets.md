@@ -1,5 +1,7 @@
 # Content contracts through 2.0.0
 
+> Stamp: last reviewed against main 1.19.0+37 (3614f47), 2026-12-30.
+
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
 These are proposed coverage targets for Muse. Counts refer to the named fixture or pool. Count distinct validated keys only. An empty future fixture says nothing about existing unit tests. No change here authorizes a campaign event, tuning, new canon or a runtime read of a test file.
@@ -76,4 +78,4 @@ D-008 · `transfer_parity.json`. The owners are `tools/campaign_handoff.py` and 
 
 ## Closeout
 
-Muse reports valid rows over target, missing keys, mutation names and token impact. ChatGPT records live versus provisional counts separately, tests migrations, verifies Dispatch and checks the flags inbox. A confirmed flag needs a regression fixture with its ID. A repeated ID reopens the issue. Review all open notes at 1.17 close, including any that missed their target. Nathan decides scope, tuning and canon.
+Muse reports valid rows over target, missing keys, mutation names and token impact. ChatGPT records live versus provisional counts separately, tests migrations, verifies Dispatch and checks the flags inbox. A confirmed flag needs a regression fixture with its ID. A repeated ID reopens the issue. Review all open notes at 1.19 close (next milestone close after this stamp), including any that missed their target. Nathan decides scope, tuning and canon.

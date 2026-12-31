@@ -1,6 +1,6 @@
 # Sheet conversion fixtures
 
-> Stamp: last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30.
+> Stamp: last reviewed against main 1.19.0+37 (3614f47), 2026-12-30.
 
 Provisional data in test fixtures until the receiving code exists
 (`docs/parallel-development.md`). Nothing in the engine reads these
@@ -13,7 +13,7 @@ shape, references and provenance.
 | File | Rows | What |
 |---|---|---|
 | `sheet_export.json` | 9 sheets | Verbatim pinned export of the canonical sheets (clean8 v7, 2026-09-30) |
-| `sheet_export.stamp.json` | — | Input revision, sha256 and per-sheet counts |
+| `sheet_export.stamp.json` | — | Input revision, sha256 and per-sheet counts of the pinned clean8 export (SGR_Abilities 5 there is the pinned input, not the canonical sheet: the approved roster is 95, see `force_abilities.v1.json` below; the pin moves only with a new input revision) |
 | `consumables.json` | 51 | Consumables with effect tokens and durations normalized; sheet strings preserved verbatim. No use/consume op exists yet, and none is implied by the tokens |
 | `crafting.json` | 399 | Recipes with `MAT-id:qty` materials parsed; 288 gear-subset recipes flagged `gear_subset` (the rest are 51 consumable and 60 mod recipes carried for completeness). Every recipe starts at BaseTier E; result tier is the lowest material tier consumed |
 | `materials_loc_join.json` | 21 + 27 | Materials joined to LOC IDs only where `FoundAt` names that place; generic source kinds (trade, salvage, …) and places with no LOC ID (jedha, thyferra, verpine) are listed explicitly, never invented. Site materials are the 27 gate-site strings, with lexical candidate sheet IDs where one matches |
@@ -26,8 +26,8 @@ shape, references and provenance.
 | `pressure_cases.json` | 8 | Pressure/director cases for 1.11: masked-contact, shared-site, expired-offer, unavailable-actor, tie and no-verified-berth snapshots with include/exclude expectations. Validator-checked; see `docs/data-authoring.md` |
 | `narrator_contract.json` | 20 salvage cases, 8 seams | Single narrator contract (docs/narrator-contract.md): response keys, flags[] accepted (max 2/turn, malformed drops individually), echoes dropped, salvage parse, policy composition, forbidden computed-value asks, exact ChatGPT wiring seams. Wiring staged for 1.17 PARITY |
 | `parity_matrix.json` | 4 surfaces, 14 features | 1.17 PARITY host matrix (docs/parity-matrix.md): folder host / Flutter Play folder / sandbox / Dispatch, incl. intel_cases.json pubspec gap and Dispatch closure gaps, measured from pubspec + fingerprint |
-| `error_catalogue.json` | 608 messages | Error-message catalogue (docs/error-messages.md): every require/throw literal with sites, category and actionable rewrite; validator fails on an uncatalogued message |
-| `shipped_tables.json` | 21 intel, 6 lanes, 6 projects | Golden snapshot of the shipped 1.13/1.14 tables (intel cases/officers, region lanes/stages/methods, journey projects). Owning tables stay canonical; the validator recomputes this shape from them, so a content fill updates table and fixture together |
+| `error_catalogue.json` | 652 messages | Error-message catalogue (docs/error-messages.md): every require/throw literal with sites, category and actionable rewrite; validator fails on an uncatalogued message |
+| `shipped_tables.json` | 33 intel, 6 lanes, 6 projects | Golden snapshot of the shipped 1.13/1.14 tables (intel cases/officers, region lanes/stages/methods, journey projects). Owning tables stay canonical; the validator recomputes this shape from them, so a content fill updates table and fixture together |
 | `career_exercises.json` | 12 | D-006 career.exercises.v1 pre-fill: one alternate practice exercise (preparation, constrained rehearsal, verification) per named aim in `tools/ambitions.py` PATHS, 36 proposed steps beside the 36 live steps; GENERAL/INCOME untouched, no XP/rank/money or goal completion. Selection wiring and the legacy default are ChatGPT's (docs/width-targets.md) |
 | `transfer_parity.json` | 10 | D-008 transfer.parity.v1 pre-fill: synthetic round trips crossing Intel/Galaxy/Missions/Ship/History with portable-to-linked and linked-to-portable, resume/interrupted/retry covered per direction, exact preserve tags and denied private markers. Transfer adapters are ChatGPT's; no new runtime verbs |
 | `relic_traits.json` | 27 | Trait/protection flavour per gate site. Alignment label and corruption fields are excluded pending Nathan's provenance call — corruption is assigned by provenance, never as a template stat. The 5 sheet artifact samples are traceability only, not merged into site rows |

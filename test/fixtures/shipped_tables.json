@@ -1,9 +1,9 @@
 {
   "meta": {
     "purpose": "Golden snapshot of shipped 1.13/1.14 tables (intel cases, region lanes, journey projects). Owning tables stay canonical; tools/cross_reference.py recomputes this shape from them and fails on drift, so a content fill updates fixture and table together.",
-    "stamp": "last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30",
+    "stamp": "last reviewed against main 1.19.0+37 (3614f47), 2026-12-30",
     "counts": {
-      "intel_cases": 21,
+      "intel_cases": 33,
       "intel_officers": 8,
       "region_lanes": 6,
       "region_stages": 4,
@@ -16,6 +16,14 @@
       "batch": {
         "zone": "Kamino",
         "title": "A batch with two numbers"
+      },
+      "beacon_log": {
+        "zone": "Hoth",
+        "title": "Answered before calling"
+      },
+      "bridge_toll": {
+        "zone": "Endor",
+        "title": "A toll at both ends"
       },
       "canopy": {
         "zone": "Kashyyyk",
@@ -33,6 +41,10 @@
         "zone": "any",
         "title": "A price on the wrong door"
       },
+      "docking_manifest": {
+        "zone": "Mos Eisley",
+        "title": "The ship that left twice"
+      },
       "foundry_count": {
         "zone": "Geonosis",
         "title": "Droids counted before waking"
@@ -45,9 +57,21 @@
         "zone": "Alderaan",
         "title": "The lease below the hall"
       },
+      "gravity_manifest": {
+        "zone": "Centerpoint Station",
+        "title": "Cargo that weighs twice"
+      },
+      "ichor_ledger": {
+        "zone": "Dathomir",
+        "title": "A tithe before the hunt"
+      },
       "intake": {
         "zone": "Kaelor",
         "title": "A cell with two shadows"
+      },
+      "kyber_tally": {
+        "zone": "Ilum",
+        "title": "One crystal too many"
       },
       "lease": {
         "zone": "Corellia",
@@ -85,13 +109,37 @@
         "zone": "Coruscant",
         "title": "The aide who signed twice"
       },
+      "slag_tithe": {
+        "zone": "Mustafar",
+        "title": "Ore weighed while burning"
+      },
       "spire": {
         "zone": "Nar Shaddaa",
         "title": "A lift that stops nowhere"
       },
+      "spore_survey": {
+        "zone": "Felucia",
+        "title": "The boundary that walked"
+      },
+      "stretcher_roll": {
+        "zone": "Outer Rim Fronts",
+        "title": "A stretcher with no patient"
+      },
+      "temple_rubbing": {
+        "zone": "Yavin 4",
+        "title": "Copied before it was found"
+      },
+      "tide_chart": {
+        "zone": "Ahch-To",
+        "title": "Landed under the tide"
+      },
       "tribute": {
         "zone": "Nal Hutta",
         "title": "Tribute counted by candlelight"
+      },
+      "vaporator_lien": {
+        "zone": "Tatooine",
+        "title": "Water sold to two farms"
       },
       "warrant": {
         "zone": "any",

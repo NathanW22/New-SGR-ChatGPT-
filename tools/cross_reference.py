@@ -219,6 +219,40 @@ CRATE_THEME_KNOWN_UNRESOLVED = set()
 INTEL_OFFICER_PLACEHOLDER = 'assigned hunter'
 INTEL_PLACEHOLDER_STAGES = {'cornered', 'taken', 'tracked'}
 
+# Intel zone coverage (A-021): 21 cases over 14 PLACES zones left
+# 20 of 34 seed locations drawing only the 6 'any' cases. The bank
+# now carries 33 cases over 26 zones; every PLACES zone must hold
+# at least one zoned case, and hidden/member-only sites never
+# become intel zones (a case there would route players to them).
+INTEL_ZONE_FLOOR = 26
+INTEL_HIDDEN_ZONES = {'Precursor Vault (Unknown)',
+                      'Bleeding Cathedral Site (Ilum or hidden '
+                      'Sith world)', 'The Low Choir',
+                      'The Ear’s Temple'}
+
+
+def intel_coverage_errors(cases_map, places):
+    """A-021 checks; returns [(check, key, message)]. Pure: no I/O."""
+    errors = []
+    zoned = {}
+    for theme, row in sorted(cases_map.items()):
+        zone = row.get('zone') if isinstance(row, dict) else None
+        if zone != 'any':
+            zoned.setdefault(zone, []).append(theme)
+    if len(places) < INTEL_ZONE_FLOOR:
+        errors.append(('intel.coverage', 'PLACES',
+                       f'intel PLACES has {len(places)} zones, '
+                       f'below the {INTEL_ZONE_FLOOR}-zone floor'))
+    for zone in sorted(set(places) - set(zoned)):
+        errors.append(('intel.coverage', zone,
+                       f'PLACES zone {zone!r} holds no zoned intel '
+                       f'case; its locations draw only any cases'))
+    for zone in sorted(set(zoned) & INTEL_HIDDEN_ZONES):
+        errors.append(('intel.coverage', zone,
+                       f'hidden site {zone!r} must not be an intel '
+                       f'zone'))
+    return errors
+
 # Vocabulary agreement (docs/vocabulary.md is the single source).
 # Two tier ladders coexist by design: Gate generation and gear cap
 # at S; inhabitants, loot pools, GATE_XP and world-sim gate threads
@@ -265,8 +299,9 @@ DOC_STAMP_RE = (r'Stamp: last reviewed against main '
                 r'(\d+\.\d+\.\d+\+\d+) \([0-9a-f]{7,40}\), '
                 r'\d{4}-\d{2}-\d{2}')
 STAMPED_DOCS = ['docs/data-authoring.md', 'docs/error-messages.md',
-                'docs/narrator-contract.md', 'docs/parity-matrix.md',
-                'docs/vocabulary.md', 'test/fixtures/README.md']
+                'docs/investigations.md', 'docs/narrator-contract.md',
+                'docs/parity-matrix.md', 'docs/vocabulary.md',
+                'docs/width-targets.md', 'test/fixtures/README.md']
 
 
 class Report:
@@ -3492,6 +3527,9 @@ def check(root):
                 rep.error('intel.title', theme,
                           f"intel title {row.get('title')!r} repeats")
             titles.add(row.get('title'))
+        for check_name, key, message in intel_coverage_errors(
+                cases_map, places):
+            rep.error(check_name, key, message)
         for zone, aliases in sorted(places.items()):
             for alias in aliases:
                 if re.fullmatch(r'LOC\d{3}', alias) and \

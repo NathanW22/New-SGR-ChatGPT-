@@ -9,6 +9,7 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              FORCE_VOCAB_SHIPPED,
                              force_abilities_errors,
                              force_vocabulary_errors,
+                             intel_coverage_errors,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
                              transfer_parity_errors)
@@ -288,6 +289,44 @@ class PrefillFixtureTests(unittest.TestCase):
         shrunk['lib/core/npc_catalog.dart']['sorcerer'] -= 1
         self.assertIn('force.vocabulary', self._checks(
             force_vocabulary_errors(fixture, shrunk)))
+
+
+class IntelCoverageTests(unittest.TestCase):
+    """A-021: 33 cases / 26 zones pass; each mutation must bite."""
+
+    def _bank_and_places(self):
+        import ast
+        bank = json.loads(
+            (ROOT / 'assets/intel_cases.json').read_text(
+                encoding='utf-8'))
+        tree = ast.parse((ROOT / 'tools/intel.py').read_text(
+            encoding='utf-8'))
+        places = next(ast.literal_eval(node.value)
+                      for node in tree.body
+                      if isinstance(node, ast.Assign)
+                      and getattr(node.targets[0], 'id', '') == 'PLACES')
+        return bank['cases'], places
+
+    def test_intel_coverage_addition_and_mutations(self):
+        import copy
+        cases, places = self._bank_and_places()
+        self.assertEqual(len(cases), 33)
+        self.assertEqual(len(places), 26)
+        self.assertEqual(intel_coverage_errors(cases, places), [])
+        # Dropping the only Hoth case leaves the zone empty.
+        mutated = {k: v for k, v in cases.items()
+                   if v['zone'] != 'Hoth'}
+        self.assertTrue(any(key == 'Hoth' for _, key, _ in
+                            intel_coverage_errors(mutated, places)))
+        # Shrinking PLACES below the floor fails.
+        shrunk = dict(list(places.items())[:-1])
+        self.assertTrue(any('floor' in msg for _, _, msg in
+                            intel_coverage_errors(cases, shrunk)))
+        # A hidden site as a zone fails.
+        mutated = copy.deepcopy(cases)
+        mutated['beacon_log']['zone'] = 'The Low Choir'
+        self.assertTrue(any('hidden' in msg for _, _, msg in
+                            intel_coverage_errors(mutated, places)))
 
 
 if __name__ == '__main__':

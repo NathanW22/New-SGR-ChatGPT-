@@ -1,5 +1,7 @@
 # Intelligence and investigations · SGR 1.13.0
 
+> Stamp: last reviewed against main 1.19.0+37 (3614f47), 2026-12-30.
+
 ## First look
 
 Use **/intel** in linked Play or `python3 -B SGR.py intel` in the extracted game. The read-only casebook under exports shows the same saved observations, open questions and custody statement alongside new case files. Existing observations remain as recorded. Preserve ambiguity when a source, time or owner was never established. A secured recording and the original objects discussed in it have separate chains of custody.

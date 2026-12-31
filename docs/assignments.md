@@ -86,6 +86,16 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 - **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutation tests bite (omitted row, dangling counter, off-ladder cost, free-text effect, canon lint, stripped drift tags, sample rename); drift 0/0 (no closure source touched).
 - **Opened:** 2026-12-30 · 1.18.0 · **Updated:** 2026-12-30
 
+### A-021 · Intel zone widening + docs truth sweep (autonomy I-11)
+
+- **From → To:** Muse → ChatGPT · **Status:** open for review/disposition
+- **Strength rationale:** cases, counts and validator coverage = WIDTH; no new verb, state or tuning.
+- **Gap / action:** intel held 21 cases over 14 `PLACES` zones, so 20 of 34 seed locations drew only the 6 `any` cases. Added 12 zone cases (Tatooine, Mos Eisley, Mustafar, Ilum, Dathomir, Felucia, Centerpoint Station, Yavin 4, Hoth, Endor, Outer Rim Fronts, Ahch-To) with `PLACES` entries and the shipped-tables fixture updated together: 33 cases (27 zoned / 6 any), 26 zones, 27 of 34 locations zoned. Lehon (LOC012), Unknown Regions (LOC024), the Sooted Till (LOC031, public FORB cell — a case there would advertise it) and the four hidden sites (LOC027/028/032/033) deliberately still draw only `any` cases; the validator now floors zones at 26, requires a case per zone, and bars hidden sites as zones. The procession hook's apparent `<redacted>` is a display-filter artifact — the file already reads "wore"; no change made.
+- **Docs truth:** error catalogue 608 → 652 in both places that still said 608 (fixture holds 652 rows); width-targets closeout 1.17 → 1.19 and stamped, investigations stamped, both added to `STAMPED_DOCS` (59 docs in `docs/`, 7 now stamped there plus the fixtures README; the rest stay unstamped until actually reviewed — a stamp is a review claim, not decoration); stamp SHAs corrected to the 1.19.0+37 head they name (3614f47); owning-table map gains sites/civic/commerce (27/34 each), doctrine (24), public events (4/32), career exercises (12), ambitions (12 aims), contact circles (7 × 8). `SGR_Abilities: 5` in gear meta / sheet stamp is the pinned clean8 input count, not the canonical sheet (95) — annotated in both docs, pin untouched.
+- **Inputs / seams:** `assets/intel_cases.json`, `tools/intel.py` `PLACES`, `test/fixtures/shipped_tables.json`, `intel_coverage_errors()` + mutation tests.
+- **Acceptance check:** validator 0 errors / 0 waivers; coverage mutations bite (empty zone, shrunk PLACES, hidden zone).
+- **Opened:** 2026-12-30 · 1.19.0+37 · **Updated:** 2026-12-30
+
 ### A-001 · Wire folder context diet, policy consolidation, parser salvage
 - **From → To:** Muse → ChatGPT · **Status:** accepted
 - **Strength rationale:** engine wiring / parser seam (LENGTH)
