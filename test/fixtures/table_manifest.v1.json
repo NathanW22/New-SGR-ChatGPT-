@@ -1,0 +1,709 @@
+{
+ "schema": "table.manifest.v1",
+ "stamp": "2026-12-30",
+ "board": "A-038",
+ "domains": [
+  {
+   "id": "weapons",
+   "kind": "sheet",
+   "canonical": "SGR_Weapons",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "1VZ7BGIpr3oL_sSd25ymzuzbvfde5rA6HxECtVf0fHkA",
+   "tab": "Weapons",
+   "rows_floor": 261,
+   "csv_id": "1yWTXpVLmp-U3YxxHeavJpJQnsZ82n-8U"
+  },
+  {
+   "id": "armor",
+   "kind": "sheet",
+   "canonical": "SGR_Armor",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "1qW3zhvpCbyw7sikwdFj3B-IeD7fpwQjWoZHHI44jenI",
+   "tab": "Armor",
+   "rows_floor": 110,
+   "csv_id": "1ipo1czwc9fQPLmcyrlQlbSaqazfa7D0Z"
+  },
+  {
+   "id": "accessories",
+   "kind": "sheet",
+   "canonical": "SGR_Accessories",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "1-wd-CsCMy-iuvPMjaTKFlP23jZranJ8EIll1MHpCpB4",
+   "tab": "Accessories",
+   "rows_floor": 124,
+   "csv_id": "15MY0HxCbrwl9yr6zthrDiMbry3zmpyyx"
+  },
+  {
+   "id": "consumables",
+   "kind": "sheet",
+   "canonical": "SGR_Consumables",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "1jqJOEYbih6BOSepBpDBcSt4bHUtHDs0tTfUfDPGSK2M",
+   "tab": "Consumables",
+   "rows_floor": 77,
+   "csv_id": "14aMgzIZXzU3iXJEGqJzUXkRQa3t2ZGBr"
+  },
+  {
+   "id": "materials",
+   "kind": "sheet",
+   "canonical": "SGR_Materials",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "1k-YJUqAYibuXeQexWfLwnx_pOcaCUzs3y50Sa8HbIV0",
+   "tab": "Materials",
+   "rows_floor": 33,
+   "csv_id": "1CNi85dH5x0mwmO7soFDO1W1fExeOzlaQ"
+  },
+  {
+   "id": "abilities",
+   "kind": "sheet",
+   "canonical": "SGR_Abilities",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "1f57djzgZuruMr1NfZtnGlfbwWjBQj4VXppMpV24EawI",
+   "tab": "Abilities",
+   "rows_floor": 95,
+   "csv_id": "1w_C7Bz7W8Wa3r7ap4czuQALUbGkvQXPX"
+  },
+  {
+   "id": "sith_artifacts",
+   "kind": "sheet",
+   "canonical": "SGR_Sith_Artifacts",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "1Uv3MVJyokAEjY3BeRulDLMLydqvFQy8Dn_kn5_EF_8w",
+   "tab": "Sith Artifacts",
+   "rows_floor": 79,
+   "csv_id": "1ByUzYyQp4TGtkeyTY1eevZTDRG15mN2h"
+  },
+  {
+   "id": "mods",
+   "kind": "sheet",
+   "canonical": "SGR_Mods",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "12B8_6WeFZiGIeZnOmBTm-thHA7vZhzVdIMOGMnKSw5g",
+   "tab": "Mods",
+   "rows_floor": 109,
+   "csv_id": "1RtYoIwyo6KrJvvIxwj0QNDflZpZACgV-"
+  },
+  {
+   "id": "crafting",
+   "kind": "sheet",
+   "canonical": "SGR_Crafting",
+   "sync": "sheet -> CSV -> pinned sheet_export -> registry/pools/browser",
+   "sheet_id": "19cfbom3wNQ-XmMXkjSRmfWthmbSkcrnA04kEq2OIZzg",
+   "tab": "SGR_Crafting",
+   "rows_floor": 467,
+   "csv_id": "1XKeBlnwo8GygzX4YD-oDTkRaqvjzyb5n"
+  },
+  {
+   "id": "traits",
+   "kind": "sheet",
+   "canonical": "SGR_Traits",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "1mUne2Zef2o7Ar35mXY7OZUFQAUVphtdlhk1jldZw_2U",
+   "tab": "Traits",
+   "rows_floor": 80,
+   "csv_id": "1Fs6ka3hFrzIxE8KQwy1HnI7otSiqhHsT"
+  },
+  {
+   "id": "backgrounds",
+   "kind": "sheet",
+   "canonical": "SGR_Backgrounds",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "1ijdFu71nn4RjCcpCqTfLcT-r5qG8lpWuQIyNTlk6J-Q",
+   "tab": "Backgrounds",
+   "rows_floor": 12,
+   "csv_id": "1b6CCNA73jiNDXW7kattvjvPmoKcYikLH"
+  },
+  {
+   "id": "efficiency_rules",
+   "kind": "sheet",
+   "canonical": "SGR_Efficiency_Rules",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "1Yig4emwNds9YtFDy6oYBOq2nlQ7bjLx4TyAtg9NHqaA",
+   "tab": "Efficiency Rules",
+   "rows_floor": 48,
+   "csv_id": "1IWw1xDP3C7SW7sSnh2JbTWk-Jl9GmkP3"
+  },
+  {
+   "id": "attunements",
+   "kind": "sheet",
+   "canonical": "SGR_Attunements",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "18xcFoSy0cocNWAiO1PWwty6eVi82nZIBh0ol0qojH6c",
+   "tab": "Attunements",
+   "rows_floor": 12,
+   "csv_id": "1QmnpLmHXAQWlEtT-en95mdN3v6LGGI_o"
+  },
+  {
+   "id": "careers",
+   "kind": "sheet",
+   "canonical": "SGR_Careers",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "1UJsduGJ5JjimwXJzHoTJvabSKuk0Fv8Axfmt85sozTw",
+   "tab": "Careers",
+   "rows_floor": 26,
+   "csv_id": "19q4aeom0xQQPBQMAkrUINRIyzMQMyUWQ"
+  },
+  {
+   "id": "career_jobs",
+   "kind": "sheet",
+   "canonical": "SGR_Career_Jobs",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "1n8AQ6WgRQCCOKw0m6owtKT3yC7YshkfVMRL_gN-f31E",
+   "tab": "Career Jobs",
+   "rows_floor": 300,
+   "csv_id": "1TrtiaDO0lbMbJT068sRDb8PSpBuMl46H"
+  },
+  {
+   "id": "ambition_steps",
+   "kind": "sheet",
+   "canonical": "SGR_Ambition_Steps",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "1gmrdyH5Khtj3m0X1pxlwlq-KtdQJ19fJfUbpsT66e6M",
+   "tab": "Ambition Steps",
+   "rows_floor": 156,
+   "csv_id": "1s40PYkL2Lxn6FMwB5UI8xkJp0oXTMDHn"
+  },
+  {
+   "id": "bounty_contracts",
+   "kind": "sheet",
+   "canonical": "SGR_Bounty_Contracts",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "1RIFS6KwSdUeUl6cUZCJyE7yR_JTq1InJt9CaFudbfKw",
+   "tab": "Bounty Contracts",
+   "rows_floor": 36,
+   "csv_id": "1_xDpjCcsZ1uXQTulaC8mkxmkvbJeHRaG"
+  },
+  {
+   "id": "career_combos",
+   "kind": "sheet",
+   "canonical": "SGR_Career_Combos",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "1pXk6sTFf_BoO2RI6_wHNRZp3zToj8gmmX9S8RGAXSVI",
+   "tab": "Career Combos",
+   "rows_floor": 233,
+   "csv_id": "1TOQseUDMhzf_z3Sbjx-qZqtK76Zu7vKG"
+  },
+  {
+   "id": "career_exercises",
+   "kind": "sheet",
+   "canonical": "SGR_Career_Exercises",
+   "sync": "sheet canonical for content rows; CSV -> pinned fixture regeneration requested from ChatGPT",
+   "sheet_id": "14iloYcWRpqkFZqQ-NaJb1bTmYZCNbYGI0LSOFhDaQ6Y",
+   "tab": "Career Exercises",
+   "rows_floor": 12,
+   "csv_id": "1HRzAuFwzSvKzNjOrwUrm9PXmYpzSC7FQ"
+  },
+  {
+   "id": "npcs",
+   "kind": "sheet",
+   "canonical": "SGR_NPCs",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1BOO39H7ViqiCJjU-yXNhq84pKublT5I2KSlI7jQNMXs",
+   "tab": "NPCs",
+   "rows_floor": 211,
+   "csv_id": "1XsycNA4Lty_dxQIPoyV4fHPLL3kapVMR"
+  },
+  {
+   "id": "locations",
+   "kind": "sheet",
+   "canonical": "SGR_Locations",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1vmPMf5JhY6QWGfVXBK9roOUDb4o7i0QGl3YL05h1osg",
+   "tab": "Locations",
+   "rows_floor": 34,
+   "csv_id": "156OLZHMz-JJRU7u5Cl9QVtsXYcI2TtTT"
+  },
+  {
+   "id": "factions",
+   "kind": "sheet",
+   "canonical": "SGR_Factions",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1NTIFCLQVgB4V5RkoAUY3K7Zxael72q3sA-btYOPFc0Q",
+   "tab": "Factions",
+   "rows_floor": 24,
+   "csv_id": "1VOgj-HiGMBmQgMljdKey3Lo5qutws9QC"
+  },
+  {
+   "id": "story_cases",
+   "kind": "sheet",
+   "canonical": "SGR_Story_Cases",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1Ua1T34VgPuQeNmH9Iu9x2M5tQqgcOoR4fa1XX7fV8Fc",
+   "tab": "Story Cases",
+   "rows_floor": 36,
+   "csv_id": "1YRsksklphsKGAWZ6pk9XIH2WdY_E_rf0"
+  },
+  {
+   "id": "intel_cases",
+   "kind": "sheet",
+   "canonical": "SGR_Intel_Cases",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1U3WtUzY4yw_eIanj-Mi-6AXDtpm6dmdfXsNqhJnHwds",
+   "tab": "Intel Cases",
+   "rows_floor": 33,
+   "csv_id": "1spY9CpkDwvy4FCTlC4mqJFZCNdkzB5xU"
+  },
+  {
+   "id": "gate_sites",
+   "kind": "sheet",
+   "canonical": "SGR_Gate_Sites",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "126QaP3mBh-kUq_DmtdD1fhXVRvVlZA0b4ouQZxR0Cig",
+   "tab": "Gate Sites",
+   "rows_floor": 27,
+   "csv_id": "1UIZWLrWw_bdt0Xjv8t5vRFewkBeFDHQ1"
+  },
+  {
+   "id": "enemy_families",
+   "kind": "sheet",
+   "canonical": "SGR_Enemy_Families",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1R_MupUPdyBxoBmRchZpqFixA9v15HcLnpduyT-wn7zc",
+   "tab": "Enemy Families",
+   "rows_floor": 59,
+   "csv_id": "1lCNicluUfUyCPYta3_qCt-ZgR03qQOb_"
+  },
+  {
+   "id": "starting_kits",
+   "kind": "sheet",
+   "canonical": "SGR_Starting_Kits",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1J3YrvY1K7vyztfdJ4ZIiIuchoZDnuT3jU7oEGTU2uuI",
+   "tab": "Starting Kits",
+   "rows_floor": 48,
+   "csv_id": "1i7JcwM_n50-nb3CdlXuUtsrsDjc6Nr2x"
+  },
+  {
+   "id": "vendor_stock",
+   "kind": "sheet",
+   "canonical": "SGR_Vendor_Stock",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1KqsHndmGglP1gwoPtVBjLYKsKqxoMqxMOnOijVGZ-6k",
+   "tab": "Vendor Stock",
+   "rows_floor": 34,
+   "csv_id": "1ZwPmZVUsUaMklTxzBVKN3YH7iGjhHsJ4"
+  },
+  {
+   "id": "vendor_profiles",
+   "kind": "sheet",
+   "canonical": "SGR_Vendor_Profiles",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1XRn6WKrx_91T4BAUz0CCimXzCXk5cDsrhbn3NAUUjLg",
+   "tab": "Vendor Profiles",
+   "rows_floor": 10,
+   "csv_id": "1cRhioGLj_yl-Z9isYFBlaoo9DrKHF2nb"
+  },
+  {
+   "id": "heat_offenses",
+   "kind": "sheet",
+   "canonical": "SGR_Heat_Offenses",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1uuPfm0jg3KhcUcxbJbIx1I6lVDK3CFbyLOSJp0bYXaQ",
+   "tab": "Heat Offenses",
+   "rows_floor": 24,
+   "csv_id": "1u1rQFmh0xTX45QjvgPDpvA492qctOy_9"
+  },
+  {
+   "id": "canon_items",
+   "kind": "sheet",
+   "canonical": "SGR_Canon_Items",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1DIt5FDc2DBbDySpfnh2W2K0Q0se-B9VXJB5gW6wkjuM",
+   "tab": "Canon Items",
+   "rows_floor": 131,
+   "csv_id": "1SIKZqiy8iF-QLD8ztNcSfD2QPdztcNm3"
+  },
+  {
+   "id": "owner_sets",
+   "kind": "sheet",
+   "canonical": "SGR_Owner_Sets",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1vD_j2ESenCS-I1WaZa7oLYwehlNZTET2VP5q97GD2Mw",
+   "tab": "Owner Sets",
+   "rows_floor": 52,
+   "csv_id": "19WYh9mwIVruryrEeXOpXp9IY8zboLXVz"
+  },
+  {
+   "id": "faction_role_loadouts",
+   "kind": "sheet",
+   "canonical": "SGR_Faction_Role_Loadouts",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1XZDimhggy0Sb8ubBzDtXq9f6xXfnkLOgUY2AgkDs4Qs",
+   "tab": "Faction Role Loadouts",
+   "rows_floor": 96,
+   "csv_id": "12edCzW-Z0SPBz0KoXqbL1m93PxCl7s7Y"
+  },
+  {
+   "id": "aegis_issue_kits",
+   "kind": "sheet",
+   "canonical": "SGR_Aegis_Issue_Kits",
+   "sync": "sheet authoring canonical; CSV -> pinned fixture/asset/code generator flip requested from ChatGPT (runtime source remains canonical until flip)",
+   "sheet_id": "1szyouUmpZqzWAGY8qEZxZf-F9UTfPWlnY5Uac0oLMGI",
+   "tab": "Aegis Issue Kits",
+   "rows_floor": 8,
+   "csv_id": "173jsAyk5ABsZ-IeJkT-a_tT0vGPlnnF_"
+  },
+  {
+   "id": "gear_registry",
+   "kind": "derived",
+   "canonical": "assets/gear_registry.json",
+   "sync": "generated; never hand-edit",
+   "generator": "tools/gear_import.py",
+   "input": "test/fixtures/sheet_export.json"
+  },
+  {
+   "id": "gate_loot_pools_live",
+   "kind": "derived",
+   "canonical": "assets/gate_loot_pools.json",
+   "sync": "generated; never hand-edit",
+   "generator": "tools/gear_import.py",
+   "input": "test/fixtures/sheet_export.json"
+  },
+  {
+   "id": "gear_browser_dataset",
+   "kind": "derived",
+   "canonical": "test/fixtures/gear_browser.v1.json",
+   "sync": "generated; never hand-edit",
+   "generator": "tools/gear_browser_export.py",
+   "input": "test/fixtures/sheet_export.stamp.json"
+  },
+  {
+   "id": "sheet_export_pin",
+   "kind": "derived",
+   "canonical": "test/fixtures/sheet_export.json",
+   "sync": "generated; never hand-edit",
+   "generator": "tools/gear_import.py",
+   "input": "canonical Google Sheets (reviewed export)"
+  },
+  {
+   "id": "consumables_conversion",
+   "kind": "derived",
+   "canonical": "test/fixtures/consumables.json",
+   "sync": "generated; never hand-edit",
+   "generator": "tools/gear_import.py",
+   "input": "test/fixtures/sheet_export.json"
+  },
+  {
+   "id": "crafting_conversion",
+   "kind": "derived",
+   "canonical": "test/fixtures/crafting.json",
+   "sync": "generated; never hand-edit",
+   "generator": "tools/gear_import.py",
+   "input": "test/fixtures/sheet_export.json"
+  },
+  {
+   "id": "force_abilities_fixture",
+   "kind": "derived",
+   "canonical": "test/fixtures/force_abilities.v1.json",
+   "sync": "generated; never hand-edit",
+   "generator": "sheet export",
+   "input": "SGR_Abilities"
+  },
+  {
+   "id": "artifact_provenance_fixture",
+   "kind": "derived",
+   "canonical": "test/fixtures/artifact_provenance.v2.json",
+   "sync": "generated; never hand-edit",
+   "generator": "sheet export",
+   "input": "SGR_Sith_Artifacts"
+  },
+  {
+   "id": "materials_loc_join",
+   "kind": "derived",
+   "canonical": "test/fixtures/materials_loc_join.json",
+   "sync": "generated; never hand-edit",
+   "generator": "validator join",
+   "input": "SGR_Materials + lib/core/sites.dart"
+  },
+  {
+   "id": "sourcing_eligibility",
+   "kind": "derived",
+   "canonical": "test/fixtures/sourcing.v1.json",
+   "sync": "generated; never hand-edit",
+   "generator": "validator join",
+   "input": "canonical sheets + SGR_Crafting"
+  },
+  {
+   "id": "mod_acquisition",
+   "kind": "derived",
+   "canonical": "test/fixtures/mod_acquisition.v1.json",
+   "sync": "generated; never hand-edit",
+   "generator": "validator join",
+   "input": "SGR_Mods + SGR_Crafting"
+  },
+  {
+   "id": "error_catalogue",
+   "kind": "derived",
+   "canonical": "test/fixtures/error_catalogue.json",
+   "sync": "generated; never hand-edit",
+   "generator": "catalogue regeneration",
+   "input": "code message literals"
+  },
+  {
+   "id": "shipped_tables_snapshot",
+   "kind": "derived",
+   "canonical": "test/fixtures/shipped_tables.json",
+   "sync": "generated; never hand-edit",
+   "generator": "tools/cross_reference.py recomputation",
+   "input": "assets/intel_cases.json + tools/regions.py + tools/journeys.py"
+  },
+  {
+   "id": "trait_depth",
+   "kind": "fixture",
+   "canonical": "test/fixtures/trait_depth.v1.json",
+   "sync": "fixture; promote families only after schema settles"
+  },
+  {
+   "id": "artifact_corruption",
+   "kind": "fixture",
+   "canonical": "test/fixtures/artifact_corruption.v1.json",
+   "sync": "fixture model; profiles derive from artifact provenance"
+  },
+  {
+   "id": "accord_heat_model",
+   "kind": "fixture",
+   "canonical": "test/fixtures/accord_heat.v1.json",
+   "sync": "fixture model; offenses sheeted in SGR_Heat_Offenses"
+  },
+  {
+   "id": "bounty_career_model",
+   "kind": "fixture",
+   "canonical": "test/fixtures/bounty_hunting.v1.json",
+   "sync": "fixture model; contracts sheeted in SGR_Bounty_Contracts"
+  },
+  {
+   "id": "careers_force_fixture",
+   "kind": "fixture",
+   "canonical": "test/fixtures/careers_force.v1.json",
+   "sync": "sheet -> CSV -> regenerated fixture requested"
+  },
+  {
+   "id": "careers_martial_fixture",
+   "kind": "fixture",
+   "canonical": "test/fixtures/careers_martial.v1.json",
+   "sync": "sheet -> CSV -> regenerated fixture requested"
+  },
+  {
+   "id": "careers_civilian_fixture",
+   "kind": "fixture",
+   "canonical": "test/fixtures/careers_civilian.v1.json",
+   "sync": "sheet -> CSV -> regenerated fixture requested"
+  },
+  {
+   "id": "careers_social_fixture",
+   "kind": "fixture",
+   "canonical": "test/fixtures/careers_social.v1.json",
+   "sync": "sheet -> CSV -> regenerated fixture requested"
+  },
+  {
+   "id": "careers_combos_fixture",
+   "kind": "fixture",
+   "canonical": "test/fixtures/careers_combos.v1.json",
+   "sync": "sheet -> CSV -> regenerated fixture requested"
+  },
+  {
+   "id": "gate_loot_pools_idkeyed",
+   "kind": "fixture",
+   "canonical": "test/fixtures/gate_loot_pools.idkeyed.v1.json",
+   "sync": "fixture proposal; eligibility computed, never sheet entries"
+  },
+  {
+   "id": "public_event_templates",
+   "kind": "fixture",
+   "canonical": "test/fixtures/public_event.templates.v1.json",
+   "sync": "fixture until promotion"
+  },
+  {
+   "id": "quest_reward_bands",
+   "kind": "fixture",
+   "canonical": "test/fixtures/quest_reward_bands.v1.json",
+   "sync": "fixture rules over tiers"
+  },
+  {
+   "id": "relic_traits",
+   "kind": "fixture",
+   "canonical": "test/fixtures/relic_traits.json",
+   "sync": "fixture pending relic naming/provenance call"
+  },
+  {
+   "id": "force_vocabulary",
+   "kind": "fixture",
+   "canonical": "test/fixtures/force_vocabulary.json",
+   "sync": "fixture rename guard"
+  },
+  {
+   "id": "artifact_placement",
+   "kind": "fixture",
+   "canonical": "test/fixtures/artifact_placement.v1.json",
+   "sync": "fixture join to artifact sheet IDs"
+  },
+  {
+   "id": "aegis_doctrine",
+   "kind": "fixture",
+   "canonical": "test/fixtures/aegis_accord.json",
+   "sync": "fixture design record; issue kits sheeted"
+  },
+  {
+   "id": "aegis_contraband",
+   "kind": "fixture",
+   "canonical": "test/fixtures/aegis_issue_contraband.v1.json",
+   "sync": "fixture; issue kits sheeted, custody/gang matrices remain fixture"
+  },
+  {
+   "id": "context_diet",
+   "kind": "fixture_contract",
+   "canonical": "test/fixtures/context_diet.json",
+   "sync": "engine contract; never sheet"
+  },
+  {
+   "id": "engine_inputs",
+   "kind": "fixture_contract",
+   "canonical": "test/fixtures/engine_inputs.json",
+   "sync": "engine contract; never sheet"
+  },
+  {
+   "id": "narrator_contract",
+   "kind": "fixture_contract",
+   "canonical": "test/fixtures/narrator_contract.json",
+   "sync": "engine contract; never sheet"
+  },
+  {
+   "id": "narrator_flags",
+   "kind": "fixture_contract",
+   "canonical": "test/fixtures/narrator_flags.json",
+   "sync": "engine contract; never sheet"
+  },
+  {
+   "id": "state_engine",
+   "kind": "fixture_contract",
+   "canonical": "test/fixtures/state_engine.json",
+   "sync": "engine contract; never sheet"
+  },
+  {
+   "id": "polish_pack",
+   "kind": "fixture_contract",
+   "canonical": "test/fixtures/polish_pack.json",
+   "sync": "engine contract; never sheet"
+  },
+  {
+   "id": "parity_matrix",
+   "kind": "fixture_contract",
+   "canonical": "test/fixtures/parity_matrix.json",
+   "sync": "engine contract; never sheet"
+  },
+  {
+   "id": "trait_evidence",
+   "kind": "golden",
+   "canonical": "test/fixtures/trait_evidence.v1.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "pursuit_decisions",
+   "kind": "golden",
+   "canonical": "test/fixtures/pursuit_decisions.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "pressure_cases",
+   "kind": "golden",
+   "canonical": "test/fixtures/pressure_cases.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "portrait_observations",
+   "kind": "golden",
+   "canonical": "test/fixtures/portrait_observations.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "reunion_knowledge",
+   "kind": "golden",
+   "canonical": "test/fixtures/reunion_knowledge.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "impression_sources",
+   "kind": "golden",
+   "canonical": "test/fixtures/impression_sources.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "transfer_parity",
+   "kind": "golden",
+   "canonical": "test/fixtures/transfer_parity.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "public_event_entry",
+   "kind": "golden",
+   "canonical": "test/fixtures/public_event.entry.v1.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "public_event_ambush",
+   "kind": "golden",
+   "canonical": "test/fixtures/public_event.ambush.v1.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "public_event_settlement",
+   "kind": "golden",
+   "canonical": "test/fixtures/public_event.settlement.v1.json",
+   "sync": "golden/matrix cases; never sheet"
+  },
+  {
+   "id": "npc_catalog",
+   "kind": "code",
+   "canonical": "lib/core/npc_catalog.dart",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  },
+  {
+   "id": "story_forge",
+   "kind": "code",
+   "canonical": "lib/core/story_forge.dart",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  },
+  {
+   "id": "gate_variety",
+   "kind": "code",
+   "canonical": "lib/core/gate.dart",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  },
+  {
+   "id": "faction_signature_catalog",
+   "kind": "code",
+   "canonical": "tools/faction_gear.py",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  },
+  {
+   "id": "ambitions",
+   "kind": "code",
+   "canonical": "tools/ambitions.py",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  },
+  {
+   "id": "regions",
+   "kind": "code",
+   "canonical": "tools/regions.py",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  },
+  {
+   "id": "journeys",
+   "kind": "code",
+   "canonical": "tools/journeys.py",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  },
+  {
+   "id": "vocabulary",
+   "kind": "code",
+   "canonical": "docs/vocabulary.md",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  },
+  {
+   "id": "narrator_cards",
+   "kind": "code",
+   "canonical": "lib/core/narrative_context.dart",
+   "sync": "code/doc canonical; sheet only after generator flip"
+  }
+ ]
+}

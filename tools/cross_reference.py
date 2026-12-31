@@ -7695,6 +7695,25 @@ def check(root):
         except (ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
             rep.error('career.fixture', stem, f'Invalid structure {exc}')
 
+
+    # --- table manifest (A-038) --------------------------------------
+    manifest_src = _read(root, 'test/fixtures/table_manifest.v1.json')
+    if manifest_src:
+        try:
+            manifest_fixture, manifest_dupes = _json_no_dupes(manifest_src)
+            if manifest_dupes:
+                rep.error('table.manifest', 'table_manifest',
+                          f'fixture has duplicate keys {manifest_dupes}')
+            existing = {
+                row.get('canonical') for row in manifest_fixture.get('domains', [])
+                if isinstance(row, dict) and isinstance(row.get('canonical'), str)
+                and _read(root, row['canonical'])}
+            for check_name, key, message in table_manifest_errors(
+                    manifest_fixture, existing_paths=existing):
+                rep.error(check_name, key, message)
+        except (ValueError, TypeError, AttributeError, KeyError) as exc:
+            rep.error('table.manifest', 'shape', str(exc))
+
     return rep
 
 
@@ -10099,6 +10118,82 @@ def trait_depth_errors(fixture):
                                'engine did not supply'))
     return errors
 
+
+
+# --- table manifest (A-038) -------------------------------------------
+# test/fixtures/table_manifest.v1.json indexes every data domain's
+# canonical home: Google Sheet, fixture contract, code table, or derived
+# artifact. It records sheet IDs/tabs/row floors and sync direction so a
+# second truth cannot appear silently. Presence-aware in check(): absent
+# skips, present must validate. Pure: no I/O; repo-path existence is
+# checked by the caller through existing_paths.
+TABLE_MANIFEST_KINDS = {
+    'sheet', 'fixture', 'fixture_contract', 'golden', 'code', 'derived',
+}
+
+def table_manifest_errors(fixture, existing_paths=None):
+    """A-038 checks; returns [(check, key, message)]. Pure: no I/O."""
+    errors = []
+    if fixture.get('schema') != 'table.manifest.v1':
+        errors.append(('table.manifest', 'schema',
+                       'schema must be table.manifest.v1'))
+    domains = fixture.get('domains')
+    if not isinstance(domains, list) or not domains:
+        return errors + [('table.manifest', 'domains',
+                          'domains must be a nonempty list')]
+    seen_ids, seen_homes, seen_sheets = set(), {}, set()
+    for row in domains:
+        if not isinstance(row, dict):
+            errors.append(('table.manifest', 'domain',
+                           'domain rows must be objects'))
+            continue
+        did = row.get('id')
+        if not did or did in seen_ids:
+            errors.append(('table.manifest', did,
+                           'domain id missing or duplicated'))
+        seen_ids.add(did)
+        kind = row.get('kind')
+        if kind not in TABLE_MANIFEST_KINDS:
+            errors.append(('table.manifest', did,
+                           f'unknown kind {kind!r}'))
+        home = row.get('canonical')
+        if not home:
+            errors.append(('table.manifest', did,
+                           'canonical home is required'))
+        elif home in seen_homes:
+            errors.append(('table.manifest', did,
+                           f'canonical home {home!r} already claimed '
+                           f'by {seen_homes[home]!r}'))
+        else:
+            seen_homes[home] = did
+        if existing_paths is not None and isinstance(home, str) \
+                and ('/' in home or home.endswith(('.json', '.md', '.dart', '.py'))) \
+                and home not in existing_paths:
+            errors.append(('table.manifest', did,
+                           f'canonical repo path {home!r} does not exist'))
+        if not row.get('sync'):
+            errors.append(('table.manifest', did,
+                           'sync direction is required'))
+        if kind == 'sheet':
+            sid = row.get('sheet_id')
+            if not sid or sid in seen_sheets:
+                errors.append(('table.manifest', did,
+                               'sheet_id missing or duplicated'))
+            seen_sheets.add(sid)
+            if not row.get('tab'):
+                errors.append(('table.manifest', did, 'tab is required'))
+            floor = row.get('rows_floor')
+            if not isinstance(floor, int) or floor < 1:
+                errors.append(('table.manifest', did,
+                               'rows_floor must be a positive integer'))
+            if not row.get('csv_id'):
+                errors.append(('table.manifest', did,
+                               'csv_id is required for sheet domains'))
+        if kind == 'derived':
+            if not row.get('generator') or not row.get('input'):
+                errors.append(('table.manifest', did,
+                               'derived domains name generator and input'))
+    return errors
 
 
 def main(argv=None):

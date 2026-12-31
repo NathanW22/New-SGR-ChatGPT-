@@ -75,6 +75,17 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-038 · Canonical tables for traits, careers, world and sourcing (supplied)
+
+- **From → To:** Muse → ChatGPT · **Status:** open
+- **Strength rationale:** table inventory, sheet fills, CSV exports and validator are WIDTH; generator flips, re-pin and runtime wiring are LENGTH. Handoff marker `[SGR HANDOFF A-038-01]`.
+- **Task:** Nathan directive 2026-12-30 ("Make sure tables exist for traits, abilities. Etc. Fully enhance"). Audited 9 existing sheets (live counts Weapons 261, Armor 110, Accessories 124, Consumables 77, Materials 33, Abilities 95, Artifacts 79, Mods 109, Crafting 467; abilities already sheet-canonical), 55 fixtures, 6 assets and code tables. Created 25 new one-tab spreadsheets / 1,742 rows sheet-first with CSV exports and exact read-backs: Traits 80, Backgrounds 12, Efficiency Rules 48, Attunements 12, Careers 26, Career Jobs 300, Ambition Steps 156, Bounty Contracts 36, Career Combos 233, Career Exercises 12, NPCs 211, Locations 34, Factions 24, Story Cases 36, Intel Cases 33, Gate Sites 27, Enemy Families 59, Starting Kits 48, Vendor Stock 34, Vendor Profiles 10, Heat Offenses 24, Canon Items 131, Owner Sets 52, Faction Role Loadouts 96, Aegis Issue Kits 8. Total 34 sheets.
+- **Inputs / seams:** `docs/table-inventory.md`; `test/fixtures/table_manifest.v1.json` (90 domains with sheet IDs/tabs/row floors/CSV IDs/sync direction); validator `table_manifest_errors()` + mutation tests. Sync: sheet authoring-canonical -> CSV -> pinned fixture/asset/code regeneration; world/code runtime sources stay canonical until your generator flip. Non-gear tables never enter Gear Browser loot pools.
+- **Acceptance check:** manifest validator 0 errors with fixture present; mutations bite (duplicate domain/home/sheet ID, missing sheet fields, derived without generator/input, dangling canonical path); sheet read-backs exact at publish. Repo code not executed by Muse; CI/integration is ChatGPT verification.
+- **Judgment calls:** combos 233 not 239 (231 in-universe + 2 authored outside; 239 double-counts signature pairs); gate sites 27 from main `sites.dart`, not 30 (A-020 held); canon items 131 union with both path sets preserved; Old Republic owner-set bonus/track blank in source; artifact fixtures cover 75 of 79 sheet rows; deterministic IDs minted only where source had none (ENF/AEGIS-ISSUE/SET-OR/COMBO/AMB).
+- **Merge order:** after #71 (A-036) and #72 (A-037); union rebase expected on assignments, fixtures README, data-authoring, cross_reference and tests.
+- **Opened:** 2026-12-30 · 1.20.3 · **Updated:** 2026-12-30
+
 ### A-029 · Wire bounty hunter career: path, board, payout model supplied (36 contracts)
 
 - **From → To:** Muse → ChatGPT · **Status** open, wiring open (Nathan directive 2026-12-30: satisfying, profitable, dangerous career)

@@ -22,6 +22,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              careers_social_errors,
                              trait_evidence_errors, pursuit_decisions_errors,
                              trait_depth_errors,
+                             table_manifest_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -1512,6 +1513,48 @@ class TraitDepthTests(unittest.TestCase):
             fixture = copy.deepcopy(self._load())
             mutate(fixture)
             self.assertTrue(trait_depth_errors(fixture))
+
+
+
+class TableManifestTests(unittest.TestCase):
+    """A-038 table manifest (table.manifest.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'table_manifest.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        fixture = self._load()
+        existing = {row['canonical'] for row in fixture['domains']
+                    if '/' in row['canonical']}
+        self.assertEqual(table_manifest_errors(fixture, existing), [])
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m.update(schema='table.manifest.v0'),
+            lambda m: m['domains'].append(dict(m['domains'][0])),
+            lambda m: m['domains'][1].update(
+                canonical=m['domains'][0]['canonical']),
+            lambda m: m['domains'][0].update(kind='spreadsheet'),
+            lambda m: m['domains'][0].update(sheet_id=''),
+            lambda m: m['domains'][0].update(rows_floor=0),
+            lambda m: m['domains'][0].update(csv_id=''),
+            lambda m: m['domains'][0].update(sync=''),
+            lambda m: [r.update(generator='')
+                       for r in m['domains'] if r['kind'] == 'derived'],
+            lambda m: [r.update(input='')
+                       for r in m['domains'] if r['kind'] == 'derived'],
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            existing = {row['canonical'] for row in fixture['domains']
+                        if '/' in row['canonical']}
+            self.assertTrue(table_manifest_errors(fixture, existing))
+        fixture = self._load()
+        self.assertTrue(table_manifest_errors(fixture, set()))
 
 
 if __name__ == '__main__':
