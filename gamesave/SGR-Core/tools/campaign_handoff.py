@@ -4,7 +4,7 @@ import os
 import tempfile
 import zipfile
 from pathlib import Path
-from campaign_save import load, locked, encode, read, require, RECORDS, SNAPSHOT
+from campaign_save import load, locked, encode, read, require, PROJECTIONS, SNAPSHOT
 from world_sim import public_reports
 from progression import summary
 from flight import ship_view
@@ -55,7 +55,7 @@ def export(root, target):
         require(not (root/'ui').is_symlink() and not (root/'appearance').is_symlink(),'Linked save directory')
         keep={SNAPSHOT:encode(snap),'pending_save_flush.json':encode([])}
         records=snap['records']
-        for key in (*RECORDS,'appearance','world_sim','social','progression','factions','flight'):
+        for key in PROJECTIONS:
             if key in records:
                 keep[key+'.json']=encode(records[key])
         for name in ('campaign_previous.json','ui/ui_state.json'):

@@ -14,7 +14,7 @@ from seamless_contacts import export as contacts
 from loadout import export as loadout
 
 
-def package(save, target):
+def package(save, target, *, expected_checkpoint=None):
     save, target = Path(save).resolve(),Path(target).resolve()
     core = save/'SGR-Core'
     require(target.suffix=='.zip' and not target.exists() and save not in target.parents,
@@ -23,6 +23,8 @@ def package(save, target):
     require(meta['version']==VERSION and (core/'tools/portable.py').read_bytes()==Path(__file__).read_bytes(),
             'Use the matching installed exporter')
     before=load(save)
+    if expected_checkpoint is not None and before['sha256']!=expected_checkpoint:
+        raise ValueError('Campaign changed during diagnosis')
     card=resume(save)
     layout=ui_state(save/'ui')
     require(not layout.get('pending'),'Finish or cancel pending UI edits first')
@@ -34,6 +36,10 @@ def package(save, target):
             z.extractall(work)
         isolated=work/'gamesave'
         require(load(isolated)==before and resume(isolated)==card,'Snapshot changed while packing')
+        if expected_checkpoint is not None:
+            from recovery import inspect
+            if inspect(isolated)['status']!='healthy':
+                raise ValueError('Recovered copy failed inspection')
         export_dir=work/'exports'
         export_dir.mkdir()
         contacts(isolated,export_dir/f'SGR-Contacts-{VERSION}.html')
@@ -74,6 +80,8 @@ def package(save, target):
             require(check.testzip() is None and all(hashlib.sha256(check.read(n)).hexdigest()==h
                     for n,h in files.items()),'Package verification failed')
         require(load(save)==before and ui_state(save/'ui')==layout,'Campaign changed during export')
+        from recovery import idle
+        idle(save)
         os.link(archive,target)
     return dict(export=str(target),version=VERSION,revision=before['revision'],sha256=before['sha256'],
                 files=len(files)+1)

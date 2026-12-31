@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 RECORDS = ('character','inventory','npcs','missions','intelligence','history','clock_state','context_pack','gate_run','save_metadata')
+PROJECTIONS=(*RECORDS,'appearance','world_sim','social','progression','factions','flight')
 SNAPSHOT = 'campaign_state.json'
 
 def encode(value):
@@ -93,7 +94,7 @@ def load(root):
 def project(root,obj):
     require(not (root/'pending_save_flush.json').exists() or read(root/'pending_save_flush.json')==[],'Pending campaign writes')
     for k,v in obj['records'].items():
-        if k in RECORDS or k in ('appearance','world_sim','social','progression','factions','flight'): atomic(root/(k+'.json'),v)
+        if k in PROJECTIONS: atomic(root/(k+'.json'),v)
     atomic(root/'pending_save_flush.json',[])
 
 def locked(root, fn):

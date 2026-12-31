@@ -1,6 +1,6 @@
 # Parity host matrix — 1.17 fixture (Batch 3)
 
-> Stamp: last reviewed against main 1.17.0+35 (ea0225e), 2026-12-30.
+> Stamp: last reviewed against main 1.18.0+36 (3dcb2b1), 2026-12-30.
 
 ROADMAP 1.17 PARITY: same decisions and mechanical outcomes on both
 hosts. Machine-readable matrix: `test/fixtures/parity_matrix.json`
@@ -10,7 +10,7 @@ checked). This doc is the readable summary; the fixture is canonical.
 Surfaces: folder host (`SGR.py` in the portable ZIP), Flutter Play on the
 shared folder, Flutter sandbox/SQLite, Gate Dispatch HTML.
 
-## Verified folder exchange in 1.17.0
+## Verified folder exchange in 1.18.0
 
 From the extracted root, request one panel or omit its name to inspect all five.
 

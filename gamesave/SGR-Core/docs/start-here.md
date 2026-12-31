@@ -1,8 +1,12 @@
-# Star Gate Runner 1.17.0
+# Star Gate Runner 1.18.0
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
 
 Before development read `gamesave/SGR-Core/docs/length-width-protocol.md`, `gamesave/SGR-Core/skills/README.md` and `gamesave/SGR-Core/docs/assignments.md`. During play use only engine results. Omit absent numbers or request resolution. Never supply the player's speech. If a result seems wrong, honor it and use optional top-level `flags` on the confirmed scene proposal. Keep the local review log out of story and exports. See `gamesave/SGR-Core/docs/narrator-flags.md`.
+
+## Save health and recovery
+
+For a health check run `python3 -B SGR.py doctor`. If the report identifies damaged projections, use `python3 -B SGR.py recover ../SGR-recovered.zip`. Extract separately and verify before resuming. A failed snapshot or pending writer stops recovery. Never commit inferred turns. See `gamesave/SGR-Core/docs/recovery.md`.
 
 ## Menus and campaign copies
 
@@ -92,7 +96,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.17.0-turn-006.zip
+python3 -B SGR.py pack SGR-1.18.0-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.
