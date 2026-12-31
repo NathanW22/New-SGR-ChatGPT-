@@ -1,0 +1,24 @@
+name: star_gate_runner
+description: Persistent text RPG foundation.
+publish_to: none
+version: 1.16.1+34
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  sqflite_common_ffi: ^2.3.4
+  sqflite: ^2.4.1
+  path: ^1.9.0
+  crypto: ^3.0.3
+  path_provider: ^2.1.5
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/seed.json
+    - assets/gear_registry.json
+    - assets/gate_loot_pools.json
+    - assets/contacts/

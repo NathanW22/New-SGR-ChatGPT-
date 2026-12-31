@@ -10,6 +10,22 @@ import 'package:star_gate_runner/core/npc_compiler.dart';
 import 'package:star_gate_runner/core/relay.dart';
 
 void main() {
+  test(
+      'Every automatic circle occupation resolves through its eligible faction',
+      () {
+    for (final pool in ContactWeb.pools.values) {
+      expect(pool.toSet(), hasLength(8));
+      for (final role in pool) {
+        final locks = ContactWeb.occupationLocks(role);
+        final person = NpcCompiler.generate('circle:$role',
+            locks: locks, location: 'Port', reason: 'Workshop');
+        expect(person['dossier']['Progression']['class'], role);
+        if ((catalog['NONE']!['classes'] as List).contains(role))
+          expect(locks['faction'], 'NONE');
+      }
+    }
+  });
+
   RecordMap roll(int age, {int? count, String? story}) =>
       NpcCompiler.generate('sample',
           locks: {

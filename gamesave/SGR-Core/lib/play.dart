@@ -7,6 +7,7 @@ import 'core/campaign_play.dart';
 import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'dart:convert';
+import 'core/narrator_flags.dart' show recordFlags;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'narrator.dart';
@@ -214,6 +215,13 @@ class _PlayState extends State<Play> {
           scene: next.toJson(),
           action: action,
           batch: batch);
+      recordFlags(
+          File(path.join(
+              path.dirname(widget.store.db.path), 'narrator_flags.jsonl')),
+          next.flags,
+          turn: u.turn + 1,
+          day: u.day,
+          revision: u.turn + 1);
       input.clear();
       await load();
     } catch (e) {

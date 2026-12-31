@@ -3,6 +3,13 @@ part of 'npc_compiler.dart';
 /// Private host data only. Edges are undirected ID pairs. Only the focal
 /// person's frontier is expanded. Never serialize these sheets into player UI.
 class ContactWeb {
+  // Only independent occupations can carry the automatic NONE lock.
+  // A specialist goes through the compiler's existing faction eligibility.
+  static RecordMap occupationLocks(String role) => {
+    'class': role,
+    if ((catalog['NONE']!['classes'] as List).contains(role)) 'faction': 'NONE',
+  };
+
   static const key = 'Known contacts';
   static RecordMap plan(int? age, String seed, [int? count]) {
     if (count != null && (count < 0 || count > 80 || age == null && count != 0))
@@ -22,20 +29,79 @@ class ContactWeb {
     };
   }
 
+  // Batch 3 pool lift: circles 4-5 -> 8 classes (fixture rows;
+  // origins stay single-string until the game side widens the type).
   static const pools = <String, List<String>>{
     'Freight': [
       'Pilot',
       'Freighter Captain',
       'Dockworker',
       'Courier',
-      'Mechanic'
+      'Mechanic',
+      'Convoy Captain',
+      'Transport Specialist',
+      'Shipyard Mechanic',
     ],
-    'Workshop': ['Engineer', 'Technician', 'Merchant', 'Mechanic'],
-    'Intelligence': ['Investigator', 'Translator', 'Courier', 'Journalist'],
-    'Archives': ['Researcher', 'Teacher', 'Translator', 'Journalist'],
-    'Clinic': ['Physician', 'Researcher', 'Technician', 'Courier'],
-    'Trade': ['Merchant', 'Shopkeeper', 'Freighter Captain', 'Investigator'],
-    'Home': ['Teacher', 'Chef', 'Artist', 'Musician', 'Shopkeeper'],
+    'Workshop': [
+      'Engineer',
+      'Technician',
+      'Merchant',
+      'Mechanic',
+      'Droid Engineer',
+      'Smith',
+      'Containment Engineer',
+      'Architect',
+    ],
+    'Intelligence': [
+      'Investigator',
+      'Translator',
+      'Courier',
+      'Journalist',
+      'Intelligence Agent',
+      'Broker',
+      'Cipher Technician',
+      'Security Analyst',
+    ],
+    'Archives': [
+      'Researcher',
+      'Teacher',
+      'Translator',
+      'Journalist',
+      'Archivist',
+      'Librarian',
+      'Archaeologist',
+      'Linguist',
+    ],
+    'Clinic': [
+      'Physician',
+      'Researcher',
+      'Technician',
+      'Courier',
+      'Medic',
+      'Healer',
+      'Herbalist',
+      'Combat Medic',
+    ],
+    'Trade': [
+      'Merchant',
+      'Shopkeeper',
+      'Freighter Captain',
+      'Investigator',
+      'Bonded Merchant',
+      'Factor',
+      'Accountant',
+      'Escrow Broker',
+    ],
+    'Home': [
+      'Teacher',
+      'Chef',
+      'Artist',
+      'Musician',
+      'Shopkeeper',
+      'Farmer',
+      'Accountant',
+      'Surveyor',
+    ],
   };
   static const motifs = {
     'Freight': 'freight|port|dock|ship|pilot|cargo|courier|transport',
@@ -169,8 +235,7 @@ class ContactWeb {
       if (people.containsKey(uid))
         throw const FormatException('Existing contact slot. Reuse its ID.');
       if (!supplied) {
-        locks['faction'] = 'NONE';
-        locks['class'] = rng.pick('job:$i', pools[group]!);
+        locks.addAll(occupationLocks(rng.pick('job:$i', pools[group]!)));
         if (group == 'Home') locks['homeland'] = d['Identity']['homeland'];
       }
       final place = t['location'] ??

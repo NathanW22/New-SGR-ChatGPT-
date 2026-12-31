@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'social.dart';
+import 'narrator_flags.dart' show recordFlags;
 import 'progression.dart';
 import 'faction_ledger.dart';
 import 'flight.dart';
@@ -185,6 +186,7 @@ class FolderCampaign {
       required String objective,
       required List<String> choices,
       String? contactId,
+      Object? flags,
       RelayOutcome? relay}) {
     _check(
         action.trim().isNotEmpty &&
@@ -286,6 +288,10 @@ class FolderCampaign {
       _check(
           verified['sha256'] == next['sha256'], 'Commit verification failed');
       _project(verified);
+      recordFlags(file('narrator_flags.jsonl'), flags,
+          turn: clock['turn'],
+          day: clock['day'],
+          revision: verified['revision']);
       return verified;
     } finally {
       lock.deleteSync();

@@ -74,8 +74,11 @@ class Narrator {
 class Opening {
   final String prose, locationId, objective;
   final List<String> choices;
-  Opening(this.prose, this.locationId, this.objective, this.choices);
-  factory Opening.parse(String raw, Set<String> locations) {
+  // Transport only. toJson intentionally omits private review notes.
+  final Object? flags;
+  Opening(this.prose, this.locationId, this.objective, this.choices,
+      {this.flags});
+  factory Opening.parse(String raw, Set<String> locations, {Object? flags}) {
     final j = jsonDecode(raw) as Map<String, dynamic>;
     final p = j['prose'], l = j['locationId'], o = j['objective'];
     final c = (j['choices'] as List).cast<String>();
@@ -87,8 +90,9 @@ class Opening {
         o.trim().isEmpty ||
         c.length != 6 ||
         c.any((x) => x.trim().isEmpty) ||
-        c.map((x) => x.trim().toLowerCase()).toSet().length != 6) throw FormatException('Invalid opening');
-    return Opening(p, l, o, c);
+        c.map((x) => x.trim().toLowerCase()).toSet().length != 6)
+      throw FormatException('Invalid opening');
+    return Opening(p, l, o, c, flags: flags);
   }
   Map<String, dynamic> toJson() => {
         'prose': prose,

@@ -1,4 +1,9 @@
-# Narrator flags · spec + fixture + validator (no engine wiring yet)
+# Narrator flags · private review log · 1.16.1
+
+> Batch 3: the emission contract now lives in the single
+> [narrator contract](narrator-contract.md) (`flags[]` accepted on every
+> surface, max 2/turn, malformed drops individually). This doc remains
+> the storage/export/triage record.
 
 Nathan, 2026-12-30: "If the ai doesn't agree with something it can make a
 flag, which would be stored somewhere that would eventually make it to
@@ -9,10 +14,9 @@ engine-handled; the AI uses the results.** When the narrator disagrees, it
 complies in prose and files a flag for later review. It never argues with
 the engine in prose and never silently overrides a result.
 
-This PR ships the contract, not the wiring (division of labor: ChatGPT
-creates the game; Muse adds specs/fixtures/tooling):
+The portable host, linked game and SQLite sandbox accept flags on a final scene. Only a verified save can append a local review. The log stays outside snapshots and ZIPs. Disagreements cannot change outcomes. Diagnostics are best effort. If the log is unwritable, the committed scene stands. Nothing is sent automatically.
 
-- `test/fixtures/narrator_flags.json` — provisional contract: emission
+- `test/fixtures/narrator_flags.json` — regression contract: emission
   schema, exact policy text, one example per category, malformed-input
   cases, dedupe/cap/export cases including a privacy-strip test.
 - `tools/narrator_flags.py` — validator plus local-first reference tooling
@@ -95,7 +99,7 @@ gamesave/narrator_flags.jsonl     # append-only, one occurrence per line
   if included). No save bloat, no context bloat.
 - Sandbox/SQLite mode: same JSONL beside `universe.sqlite` (or in the
   adjacent `gamesave/` folder `play.dart` already resolves). Dispatch/
-  browser: same records under a `localStorage` key with the same caps,
+  browser proposal only: same records under a `localStorage` key with the same caps,
   exported as a download. Chat host: append via
   `tools/narrator_flags.py append --save gamesave --json ...` — shipped
   in this PR, usable before any Dart wiring.
@@ -165,7 +169,7 @@ becoming an argument, a silent override, or lost signal.
 
 ## 6. Wiring seams for ChatGPT (exact)
 
-No game code changes in this PR. When wiring:
+The original implementation plan follows. Items 1–4 shipped in 1.16.1. In the sandbox the committed turn is the revision. Items 5–6 remain proposals.
 
 1. `lib/core/campaign_play.dart` — `folderPolicy` gains the fixture policy
    text; `continueCampaign`'s strict key set

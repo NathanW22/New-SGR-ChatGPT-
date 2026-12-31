@@ -1,0 +1,1085 @@
+{
+ "meta": {
+  "table": "SGR Consumables conversion fixture",
+  "status": "fixture",
+  "game": "Star Gate Runner 1.16.1",
+  "generator": "tools/gear_import.py",
+  "generator_version": 1,
+  "input": {
+   "path": "test/fixtures/sheet_export.json",
+   "revision": "clean8-v7-2026-09-30",
+   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "sheets": {
+    "SGR_Weapons": 215,
+    "SGR_Armor": 78,
+    "SGR_Accessories": 52,
+    "SGR_Consumables": 51,
+    "SGR_Materials": 21,
+    "SGR_Abilities": 5,
+    "SGR_Sith_Artifacts": 5,
+    "SGR_Mods": 95,
+    "SGR_Crafting": 399
+   }
+  },
+  "note": "Provisional: no use/consume op exists in the engine. Effect tokens name the sheet effect only; sheet strings preserved verbatim for traceability."
+ },
+ "consumables": [
+  {
+   "id": "CSM-1001",
+   "name": "Bacta Patch",
+   "subtype": "Medical",
+   "tier": "E",
+   "effect_tokens": [
+    "heal:2d6"
+   ],
+   "sheet_effect": "heal 2d6",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 1,
+   "weight": "Light",
+   "tags": [
+    "healing",
+    "consumable"
+   ],
+   "description": "A basic bacta patch."
+  },
+  {
+   "id": "CSM-2001",
+   "name": "Weak Stim",
+   "subtype": "Stimulant",
+   "tier": "E",
+   "effect_tokens": [
+    "stamina+1"
+   ],
+   "sheet_effect": "stamina+1",
+   "duration": "5m",
+   "duration_minutes": 5,
+   "sheet_duration": "5 min",
+   "potency": 1,
+   "weight": "Light",
+   "tags": [
+    "stimulant",
+    "consumable"
+   ],
+   "description": "A mild stimulant."
+  },
+  {
+   "id": "CSM-3001",
+   "name": "Basic Antitoxin",
+   "subtype": "Curative",
+   "tier": "E",
+   "effect_tokens": [
+    "cure:poison_minor"
+   ],
+   "sheet_effect": "cure minor poison",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 1,
+   "weight": "Light",
+   "tags": [
+    "curative",
+    "consumable"
+   ],
+   "description": "Handles common toxins."
+  },
+  {
+   "id": "CSM-4001",
+   "name": "Ration Bar",
+   "subtype": "Food",
+   "tier": "E",
+   "effect_tokens": [
+    "satiety:4h"
+   ],
+   "sheet_effect": "sateity 4 hrs",
+   "duration": "4h",
+   "duration_minutes": 240,
+   "sheet_duration": "4 hrs",
+   "potency": 1,
+   "weight": "Light",
+   "tags": [
+    "survival",
+    "consumable"
+   ],
+   "description": "Dense, tasteless, effective."
+  },
+  {
+   "id": "CSM-5001",
+   "name": "Targeting Drop",
+   "subtype": "Combat_Drug",
+   "tier": "E",
+   "effect_tokens": [
+    "accuracy+1"
+   ],
+   "sheet_effect": "accuracy+1",
+   "duration": "1m",
+   "duration_minutes": 1,
+   "sheet_duration": "1 min",
+   "potency": 1,
+   "weight": "Light",
+   "tags": [
+    "combat_drug",
+    "consumable"
+   ],
+   "description": "Steadies the hands."
+  },
+  {
+   "id": "CSM-6001",
+   "name": "Droid Patch Kit",
+   "subtype": "Repair",
+   "tier": "E",
+   "effect_tokens": [
+    "repair:2d6:droids"
+   ],
+   "sheet_effect": "repair 2d6 (droids)",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 1,
+   "weight": "Light",
+   "tags": [
+    "repair",
+    "consumable"
+   ],
+   "description": "Patches droid plating."
+  },
+  {
+   "id": "CSM-7001",
+   "name": "Frag Grenade",
+   "subtype": "Explosive",
+   "tier": "E",
+   "effect_tokens": [
+    "damage:3d6:explosive"
+   ],
+   "sheet_effect": "3d6 explosive",
+   "duration": "thrown",
+   "duration_minutes": null,
+   "sheet_duration": "thrown",
+   "potency": 1,
+   "weight": "Light",
+   "tags": [
+    "explosive",
+    "consumable",
+    "thrown"
+   ],
+   "description": "Standard fragmentation grenade."
+  },
+  {
+   "id": "CSM-8001",
+   "name": "Standard Power Cell",
+   "subtype": "Energy",
+   "tier": "E",
+   "effect_tokens": [
+    "restore_shields:1d6"
+   ],
+   "sheet_effect": "restore 1d6 shields",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 1,
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "consumable"
+   ],
+   "description": "A standard power cell."
+  },
+  {
+   "id": "CSM-1002",
+   "name": "Field Dressing",
+   "subtype": "Medical",
+   "tier": "D",
+   "effect_tokens": [
+    "heal:3d6"
+   ],
+   "sheet_effect": "heal 3d6",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "healing",
+    "consumable"
+   ],
+   "description": "Military field dressing."
+  },
+  {
+   "id": "CSM-2002",
+   "name": "Stim Shot",
+   "subtype": "Stimulant",
+   "tier": "D",
+   "effect_tokens": [
+    "stamina+2"
+   ],
+   "sheet_effect": "stamina+2",
+   "duration": "10m",
+   "duration_minutes": 10,
+   "sheet_duration": "10 min",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "stimulant",
+    "consumable"
+   ],
+   "description": "Standard adrenal stim."
+  },
+  {
+   "id": "CSM-3002",
+   "name": "Antitoxin",
+   "subtype": "Curative",
+   "tier": "D",
+   "effect_tokens": [
+    "cure:poison"
+   ],
+   "sheet_effect": "cure poison",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "curative",
+    "consumable"
+   ],
+   "description": "Broad antitoxin."
+  },
+  {
+   "id": "CSM-4002",
+   "name": "Field Meal",
+   "subtype": "Food",
+   "tier": "D",
+   "effect_tokens": [
+    "satiety:8h"
+   ],
+   "sheet_effect": "sateity 8 hrs",
+   "duration": "8h",
+   "duration_minutes": 480,
+   "sheet_duration": "8 hrs",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "survival",
+    "consumable"
+   ],
+   "description": "A proper field meal."
+  },
+  {
+   "id": "CSM-5002",
+   "name": "Combat Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "D",
+   "effect_tokens": [
+    "accuracy+1",
+    "damage+1"
+   ],
+   "sheet_effect": "accuracy+1|damage+1",
+   "duration": "2m",
+   "duration_minutes": 2,
+   "sheet_duration": "2 min",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "combat_drug",
+    "consumable"
+   ],
+   "description": "Standard combat drug."
+  },
+  {
+   "id": "CSM-6002",
+   "name": "Droid Repair Kit",
+   "subtype": "Repair",
+   "tier": "D",
+   "effect_tokens": [
+    "repair:3d6:droids"
+   ],
+   "sheet_effect": "repair 3d6 (droids)",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "repair",
+    "consumable"
+   ],
+   "description": "Standard droid repair kit."
+  },
+  {
+   "id": "CSM-7002",
+   "name": "Concussion Grenade",
+   "subtype": "Explosive",
+   "tier": "D",
+   "effect_tokens": [
+    "damage:4d6:stun"
+   ],
+   "sheet_effect": "4d6 stun",
+   "duration": "thrown",
+   "duration_minutes": null,
+   "sheet_duration": "thrown",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "explosive",
+    "consumable",
+    "thrown"
+   ],
+   "description": "Non-lethal crowd control."
+  },
+  {
+   "id": "CSM-8002",
+   "name": "Charged Power Cell",
+   "subtype": "Energy",
+   "tier": "D",
+   "effect_tokens": [
+    "restore_shields:2d6"
+   ],
+   "sheet_effect": "restore 2d6 shields",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 2,
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "consumable"
+   ],
+   "description": "Overcharged cell."
+  },
+  {
+   "id": "CSM-1003",
+   "name": "Medkit",
+   "subtype": "Medical",
+   "tier": "C",
+   "effect_tokens": [
+    "heal:4d6"
+   ],
+   "sheet_effect": "heal 4d6",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "healing",
+    "consumable"
+   ],
+   "description": "Standard medkit; seals wounds fast."
+  },
+  {
+   "id": "CSM-2003",
+   "name": "Combat Stim",
+   "subtype": "Stimulant",
+   "tier": "C",
+   "effect_tokens": [
+    "stamina+3"
+   ],
+   "sheet_effect": "stamina+3",
+   "duration": "15m",
+   "duration_minutes": 15,
+   "sheet_duration": "15 min",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "stimulant",
+    "consumable"
+   ],
+   "description": "Combat-grade stimulant."
+  },
+  {
+   "id": "CSM-3003",
+   "name": "Broad Antitoxin",
+   "subtype": "Curative",
+   "tier": "C",
+   "effect_tokens": [
+    "cure:poison",
+    "cure:disease"
+   ],
+   "sheet_effect": "cure poison|disease",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "curative",
+    "consumable"
+   ],
+   "description": "Cures poisons and infections."
+  },
+  {
+   "id": "CSM-4003",
+   "name": "Nutrient Pack",
+   "subtype": "Food",
+   "tier": "C",
+   "effect_tokens": [
+    "satiety:12h",
+    "stamina+1"
+   ],
+   "sheet_effect": "sateity 12 hrs|stamina+1",
+   "duration": "12h",
+   "duration_minutes": 720,
+   "sheet_duration": "12 hrs",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "survival",
+    "consumable"
+   ],
+   "description": "Nutrient-dense survival pack."
+  },
+  {
+   "id": "CSM-5003",
+   "name": "Battle Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "C",
+   "effect_tokens": [
+    "accuracy+2",
+    "damage+2"
+   ],
+   "sheet_effect": "accuracy+2|damage+2",
+   "duration": "3m",
+   "duration_minutes": 3,
+   "sheet_duration": "3 min",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "combat_drug",
+    "consumable"
+   ],
+   "description": "For the thick of it."
+  },
+  {
+   "id": "CSM-6003",
+   "name": "Advanced Repair Kit",
+   "subtype": "Repair",
+   "tier": "C",
+   "effect_tokens": [
+    "repair:4d6:droids"
+   ],
+   "sheet_effect": "repair 4d6 (droids)",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "repair",
+    "consumable"
+   ],
+   "description": "For serious droid damage."
+  },
+  {
+   "id": "CSM-7003",
+   "name": "Thermal Grenade",
+   "subtype": "Explosive",
+   "tier": "C",
+   "effect_tokens": [
+    "damage:6d6:explosive"
+   ],
+   "sheet_effect": "6d6 explosive",
+   "duration": "thrown",
+   "duration_minutes": null,
+   "sheet_duration": "thrown",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "explosive",
+    "consumable",
+    "thrown"
+   ],
+   "description": "Military thermal grenade."
+  },
+  {
+   "id": "CSM-8003",
+   "name": "High-Capacity Cell",
+   "subtype": "Energy",
+   "tier": "C",
+   "effect_tokens": [
+    "restore_shields:3d6"
+   ],
+   "sheet_effect": "restore 3d6 shields",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "consumable"
+   ],
+   "description": "High-density power cell."
+  },
+  {
+   "id": "CSM-9002",
+   "name": "Death Stick",
+   "subtype": "Illicit",
+   "tier": "C",
+   "effect_tokens": [
+    "stamina+2",
+    "addiction_risk",
+    "health-1d6"
+   ],
+   "sheet_effect": "stamina+2|addiction risk|health-1d6",
+   "duration": "30m",
+   "duration_minutes": 30,
+   "sheet_duration": "30 min",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "illicit",
+    "spice",
+    "risky"
+   ],
+   "description": "You don't want to sell death sticks."
+  },
+  {
+   "id": "CSM-9003",
+   "name": "Focusing Incense",
+   "subtype": "Focus",
+   "tier": "C",
+   "effect_tokens": [
+    "focus+2"
+   ],
+   "sheet_effect": "focus+2",
+   "duration": "1h",
+   "duration_minutes": 60,
+   "sheet_duration": "1 hr",
+   "potency": 3,
+   "weight": "Light",
+   "tags": [
+    "focus",
+    "consumable"
+   ],
+   "description": "Meditation incense; steadies the mind."
+  },
+  {
+   "id": "CSM-1004",
+   "name": "Advanced Medkit",
+   "subtype": "Medical",
+   "tier": "B",
+   "effect_tokens": [
+    "heal:6d6"
+   ],
+   "sheet_effect": "heal 6d6",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "healing",
+    "consumable"
+   ],
+   "description": "Advanced trauma medkit."
+  },
+  {
+   "id": "CSM-2004",
+   "name": "Battle Stim",
+   "subtype": "Stimulant",
+   "tier": "B",
+   "effect_tokens": [
+    "stamina+4",
+    "focus+1"
+   ],
+   "sheet_effect": "stamina+4|focus+1",
+   "duration": "20m",
+   "duration_minutes": 20,
+   "sheet_duration": "20 min",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "stimulant",
+    "consumable"
+   ],
+   "description": "Keeps soldiers fighting past exhaustion."
+  },
+  {
+   "id": "CSM-3004",
+   "name": "Detox Purge",
+   "subtype": "Curative",
+   "tier": "B",
+   "effect_tokens": [
+    "cure:poison",
+    "cure:disease",
+    "cure:venom"
+   ],
+   "sheet_effect": "cure poison|disease|venom",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "curative",
+    "consumable"
+   ],
+   "description": "Purges venoms from the blood."
+  },
+  {
+   "id": "CSM-4004",
+   "name": "Hearty Field Meal",
+   "subtype": "Food",
+   "tier": "B",
+   "effect_tokens": [
+    "satiety:24h",
+    "stamina+1"
+   ],
+   "sheet_effect": "sateity 24 hrs|stamina+1",
+   "duration": "24h",
+   "duration_minutes": 1440,
+   "sheet_duration": "24 hrs",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "survival",
+    "consumable"
+   ],
+   "description": "A real meal, vacuum-sealed."
+  },
+  {
+   "id": "CSM-5004",
+   "name": "Assault Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "B",
+   "effect_tokens": [
+    "accuracy+2",
+    "damage+3",
+    "speed+1"
+   ],
+   "sheet_effect": "accuracy+2|damage+3|speed+1",
+   "duration": "5m",
+   "duration_minutes": 5,
+   "sheet_duration": "5 min",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "combat_drug",
+    "consumable"
+   ],
+   "description": "Turns soldiers into shock troops."
+  },
+  {
+   "id": "CSM-6004",
+   "name": "Workshop Repair Kit",
+   "subtype": "Repair",
+   "tier": "B",
+   "effect_tokens": [
+    "repair:6d6:droids"
+   ],
+   "sheet_effect": "repair 6d6 (droids)",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 4,
+   "weight": "Standard",
+   "tags": [
+    "repair",
+    "consumable"
+   ],
+   "description": "A portable workshop."
+  },
+  {
+   "id": "CSM-7004",
+   "name": "Ion Grenade",
+   "subtype": "Explosive",
+   "tier": "B",
+   "effect_tokens": [
+    "damage:6d6:ion",
+    "target:droids",
+    "target:shields"
+   ],
+   "sheet_effect": "6d6 ion (droids|shields)",
+   "duration": "thrown",
+   "duration_minutes": null,
+   "sheet_duration": "thrown",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "explosive",
+    "consumable",
+    "thrown"
+   ],
+   "description": "Fries droids and shields."
+  },
+  {
+   "id": "CSM-8004",
+   "name": "Military Power Cell",
+   "subtype": "Energy",
+   "tier": "B",
+   "effect_tokens": [
+    "restore_shields:4d6"
+   ],
+   "sheet_effect": "restore 4d6 shields",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "consumable"
+   ],
+   "description": "Military-issue power cell."
+  },
+  {
+   "id": "CSM-9001",
+   "name": "Glitterstim",
+   "subtype": "Illicit",
+   "tier": "B",
+   "effect_tokens": [
+    "perception+3",
+    "addiction_risk"
+   ],
+   "sheet_effect": "perception+3|addiction risk",
+   "duration": "1h",
+   "duration_minutes": 60,
+   "sheet_duration": "1 hr",
+   "potency": 4,
+   "weight": "Light",
+   "tags": [
+    "illicit",
+    "spice",
+    "risky"
+   ],
+   "description": "Illegal glitterstim spice. Highly addictive."
+  },
+  {
+   "id": "CSM-1005",
+   "name": "Trauma Kit",
+   "subtype": "Medical",
+   "tier": "A",
+   "effect_tokens": [
+    "heal:8d6"
+   ],
+   "sheet_effect": "heal 8d6",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "healing",
+    "consumable"
+   ],
+   "description": "Full trauma surgery in a case."
+  },
+  {
+   "id": "CSM-2005",
+   "name": "Adrenal Surge",
+   "subtype": "Stimulant",
+   "tier": "A",
+   "effect_tokens": [
+    "stamina+5",
+    "focus+2"
+   ],
+   "sheet_effect": "stamina+5|focus+2",
+   "duration": "30m",
+   "duration_minutes": 30,
+   "sheet_duration": "30 min",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "stimulant",
+    "consumable"
+   ],
+   "description": "A surge of pure adrenaline."
+  },
+  {
+   "id": "CSM-3005",
+   "name": "Purifier",
+   "subtype": "Curative",
+   "tier": "A",
+   "effect_tokens": [
+    "cure:all_toxins"
+   ],
+   "sheet_effect": "cure all toxins",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "curative",
+    "consumable"
+   ],
+   "description": "Military-grade toxin purifier."
+  },
+  {
+   "id": "CSM-4005",
+   "name": "Feast Pack",
+   "subtype": "Food",
+   "tier": "A",
+   "effect_tokens": [
+    "satiety:36h",
+    "stamina+2"
+   ],
+   "sheet_effect": "sateity 36 hrs|stamina+2",
+   "duration": "36h",
+   "duration_minutes": 2160,
+   "sheet_duration": "36 hrs",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "survival",
+    "consumable"
+   ],
+   "description": "A feast in a pouch."
+  },
+  {
+   "id": "CSM-5005",
+   "name": "War Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "A",
+   "effect_tokens": [
+    "accuracy+3",
+    "damage+4",
+    "speed+1"
+   ],
+   "sheet_effect": "accuracy+3|damage+4|speed+1",
+   "duration": "5m",
+   "duration_minutes": 5,
+   "sheet_duration": "5 min",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "combat_drug",
+    "consumable",
+    "crash_risk"
+   ],
+   "description": "Elite special-forces cocktail."
+  },
+  {
+   "id": "CSM-6005",
+   "name": "Master Repair Kit",
+   "subtype": "Repair",
+   "tier": "A",
+   "effect_tokens": [
+    "repair:8d6:droids"
+   ],
+   "sheet_effect": "repair 8d6 (droids)",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 5,
+   "weight": "Standard",
+   "tags": [
+    "repair",
+    "consumable"
+   ],
+   "description": "Rebuilds droids from scrap."
+  },
+  {
+   "id": "CSM-7005",
+   "name": "Plasma Grenade",
+   "subtype": "Explosive",
+   "tier": "A",
+   "effect_tokens": [
+    "damage:8d6:plasma"
+   ],
+   "sheet_effect": "8d6 plasma",
+   "duration": "thrown",
+   "duration_minutes": null,
+   "sheet_duration": "thrown",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "explosive",
+    "consumable",
+    "thrown"
+   ],
+   "description": "Superheated plasma burst."
+  },
+  {
+   "id": "CSM-8005",
+   "name": "Heavy Power Cell",
+   "subtype": "Energy",
+   "tier": "A",
+   "effect_tokens": [
+    "restore_shields:5d6"
+   ],
+   "sheet_effect": "restore 5d6 shields",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 5,
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "consumable"
+   ],
+   "description": "Heavy weapons power cell."
+  },
+  {
+   "id": "CSM-1006",
+   "name": "Kolto Injector",
+   "subtype": "Medical",
+   "tier": "S",
+   "effect_tokens": [
+    "heal:10d6"
+   ],
+   "sheet_effect": "heal 10d6",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 6,
+   "weight": "Standard",
+   "tags": [
+    "healing",
+    "consumable"
+   ],
+   "description": "Military-grade kolto injector; knits flesh in seconds."
+  },
+  {
+   "id": "CSM-2006",
+   "name": "Hyper-Adrenal",
+   "subtype": "Stimulant",
+   "tier": "S",
+   "effect_tokens": [
+    "stamina+6",
+    "focus+3"
+   ],
+   "sheet_effect": "stamina+6|focus+3",
+   "duration": "1h",
+   "duration_minutes": 60,
+   "sheet_duration": "1 hr",
+   "potency": 6,
+   "weight": "Light",
+   "tags": [
+    "stimulant",
+    "consumable",
+    "crash_risk"
+   ],
+   "description": "Experimental hyper-adrenal; brutal crash after."
+  },
+  {
+   "id": "CSM-3006",
+   "name": "Universal Antidote",
+   "subtype": "Curative",
+   "tier": "S",
+   "effect_tokens": [
+    "cure:all_toxins",
+    "cure:venoms",
+    "cure:overdose"
+   ],
+   "sheet_effect": "cure all toxins|venoms|overdose",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 6,
+   "weight": "Light",
+   "tags": [
+    "curative",
+    "consumable"
+   ],
+   "description": "One dose beats anything. Almost."
+  },
+  {
+   "id": "CSM-4006",
+   "name": "Victory Banquet Capsule",
+   "subtype": "Food",
+   "tier": "S",
+   "effect_tokens": [
+    "satiety:48h",
+    "stamina+3",
+    "morale+1"
+   ],
+   "sheet_effect": "sateity 48 hrs|stamina+3|morale+1",
+   "duration": "48h",
+   "duration_minutes": 2880,
+   "sheet_duration": "48 hrs",
+   "potency": 6,
+   "weight": "Light",
+   "tags": [
+    "survival",
+    "consumable"
+   ],
+   "description": "A banquet's worth; troops march happier."
+  },
+  {
+   "id": "CSM-5006",
+   "name": "Berserker Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "S",
+   "effect_tokens": [
+    "accuracy+3",
+    "damage+6",
+    "speed+2"
+   ],
+   "sheet_effect": "accuracy+3|damage+6|speed+2",
+   "duration": "5m",
+   "duration_minutes": 5,
+   "sheet_duration": "5 min",
+   "potency": 6,
+   "weight": "Light",
+   "tags": [
+    "combat_drug",
+    "consumable",
+    "crash_risk"
+   ],
+   "description": "Banned in twelve systems."
+  },
+  {
+   "id": "CSM-6006",
+   "name": "Foundry Repair Kit",
+   "subtype": "Repair",
+   "tier": "S",
+   "effect_tokens": [
+    "repair:10d6:droids"
+   ],
+   "sheet_effect": "repair 10d6 (droids)",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 6,
+   "weight": "Standard",
+   "tags": [
+    "repair",
+    "consumable"
+   ],
+   "description": "A foundry in a case."
+  },
+  {
+   "id": "CSM-7006",
+   "name": "Thermal Detonator",
+   "subtype": "Explosive",
+   "tier": "S",
+   "effect_tokens": [
+    "damage:10d6:explosive"
+   ],
+   "sheet_effect": "10d6 explosive",
+   "duration": "thrown",
+   "duration_minutes": null,
+   "sheet_duration": "thrown",
+   "potency": 6,
+   "weight": "Light",
+   "tags": [
+    "explosive",
+    "consumable",
+    "thrown"
+   ],
+   "description": "The infamous thermal detonator."
+  },
+  {
+   "id": "CSM-8006",
+   "name": "Reactor Power Core",
+   "subtype": "Energy",
+   "tier": "S",
+   "effect_tokens": [
+    "restore_shields:8d6"
+   ],
+   "sheet_effect": "restore 8d6 shields",
+   "duration": "instant",
+   "duration_minutes": null,
+   "sheet_duration": "instant",
+   "potency": 6,
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "consumable"
+   ],
+   "description": "A miniature reactor core."
+  }
+ ]
+}

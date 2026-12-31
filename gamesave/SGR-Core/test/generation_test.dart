@@ -90,6 +90,23 @@ Future<(Opening, GenerationBatch)> play(Scripted n,
         {List<RecordMap> locals = const []}) =>
     generateScene(n, input(), {'LOC005': 'Dathomir'}, [], residents: locals);
 void main() {
+  test('review notes only travel with the final sandbox reply', () async {
+    final flags = [
+      {'cat': 'tone', 'sev': 'med', 'engine': 'a', 'expect': 'b', 'why': 'c'}
+    ];
+    final result = await play(Scripted([
+      {...scene, 'flags': flags}
+    ]));
+    expect(result.$1.flags, flags);
+    expect(result.$1.toJson(), scene);
+    await expectLater(
+        play(Scripted([
+          {...request, 'flags': flags},
+          scene
+        ])),
+        throwsFormatException);
+  });
+
   test(
       'An unplaced actor never selects opening cards. The confirmed site selects the final guidance.',
       () async {

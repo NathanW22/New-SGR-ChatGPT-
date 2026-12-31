@@ -1,5 +1,7 @@
 # Authoring SGR data
 
+> Stamp: last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30.
+
 Skeleton for contributors adding rows to SGR's data tables. It records the
 tables Meta (Muse) added or filled, their shapes, and the rules that keep
 them loadable. Systems owned by the game side are stubbed at the end:
@@ -48,19 +50,25 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 | --- | --- | --- | --- |
 | Gear registry | `assets/gear_registry.json` | name → row (below) | 342 |
 | Gate loot pools | `assets/gate_loot_pools.json` | rank → role → weighted names | 35 pools |
-| Seed roster + locations | `assets/seed.json` | `npcs[]`, `locations[]` | 165 / 33 |
+| Seed roster + locations | `assets/seed.json` | `npcs[]`, `locations[]` | 211 / 34 |
 | Faction signature catalog | `tools/faction_gear.py` | faction → 5 desk items | 24 × 5 |
-| Story bank | `lib/core/story_bank.dart` | case key → case row | 24 |
+| Story bank | `lib/core/story_bank.dart` | case key → case row | 36 |
 | Story forge pools | `lib/core/story_forge.dart` | `storyLocks` + text maps | see below |
-| Narrator cards | `lib/core/narrative_context.dart` | faction/location → card | 24 + 33 |
+| Narrator cards | `lib/core/narrative_context.dart` | faction/location → card | 24 + 34 |
 | Gate variety pools | `lib/core/gate.dart`, `lib/core/inhabitants.dart` | laws / traits / forms | 18 / 12 / 10 |
 | Faction kits | `lib/core/npc_catalog.dart` | faction → 5 item names | 24 × 5 |
 | Progression beats | `tools/progression.py` `BEATS` | stat → beat text | 12 |
 | Flight incidents | `tools/flight.py` `INCIDENTS` | name → prose, draw edges | 12 |
 | Pressure fixtures | `test/fixtures/pressure_cases.json` | case → snapshot + expect | 8 |
+| Intel cases | `assets/intel_cases.json` | theme → case row, stage → officer | 21 cases / 8 officers |
+| Region lanes | `tools/regions.py` | lane → tool, goods, warning, resolution | 6 lanes × 3 goods |
+| Journey projects | `tools/journeys.py` | role keywords → project, title | 6 tracks |
+| Vocabulary + secrecy | `docs/vocabulary.md` | tier ladders, prefixes, location types, secrecy surfaces | 28 prefixes, 10 types |
 
-Counts are a snapshot for orientation; the validator enforces floors
-and joins, not these exact numbers.
+Counts are a snapshot at the stamp above, for orientation; the
+validator enforces floors and joins, not these exact numbers.
+Vocabulary (tier ladders, ID prefixes, location types, secrecy
+surfaces) lives in [vocabulary.md](vocabulary.md).
 
 ## Schemas
 
@@ -132,9 +140,12 @@ case, valued by `npc_id`.
 only) and must stay in lockstep with their text maps: `motives`,
 `voices`, `costs`, and the pace stage-clock minutes in `forge()`. A
 lock value without its map row ships a null or crashes the forge; the
-validator checks the join. `approach` stays exactly six — it indexes
-each case's six actions and the six resolution checks, so widening it
-is a schema change owned by the game side. `case` values equal the
+validator checks the join. `approach` stays exactly six today — it
+indexes each case's six actions and the six resolution checks, so
+widening it is a schema change owned by the game side. The polish
+fixture stages four additions (6→10) as the alternative; the choice is
+an open Nathan/ChatGPT call recorded in `polish_pack.json`
+(`forge_approach_decision`), and the validator accepts either state. `case` values equal the
 story bank keys, and `environment()` must infer every case from its
 authored places (a place authored by two cases may infer either).
 
@@ -181,6 +192,22 @@ must not appear in the public plan). Required kinds: masked-contact,
 shared-site, expired-offer, unavailable-actor, tie,
 no-verified-berth. Fixtures pin behaviour; they are not campaign
 records and grant nothing.
+
+### Intel cases, region lanes, journey projects (1.13/1.14)
+
+Shipped tables, checked by the validator and pinned by
+`test/fixtures/shipped_tables.json` (update table and fixture
+together). Intel case rows carry `entry`, `hook`, `record`,
+`subject`, `title`, `trace`, `witness`, `zone`; `zone` is `any` or
+a `PLACES` key in `tools/intel.py` (14 zones: Corellia and Kaelor
+plus the Batch 2 location cases), and officers
+are Aegis Accord seed IDs except the three recorded
+`assigned hunter` stages (the hunter is assigned per case).
+Region lane goods must resolve in a gear table; stages run
+warning → shortage → critical → restored. Journey keyword tracks
+match role text by lowercase substring, keywords are unique across
+tracks, and the empty-keyword fallback stays last. Batch 1 guards
+the joins; Batch 2 filled the tables (intel 21, lanes 6).
 
 ## ID rules
 

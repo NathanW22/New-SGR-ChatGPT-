@@ -1,0 +1,31 @@
+{
+  "inputs": [],
+  "output": {
+    "path": "output/corellia.dart",
+    "sha256": "21af2edc1135f5a2e0452274c3397d6a63824957d95a9c7bb2506ee65f7ea12f",
+    "size": 2874
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/corellia.py",
+    "sha256": "e4b5ec861397cee9acfb2dac731cb86979abb32495ba34deb49355c4c60f7235",
+    "size": 5172
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B tools/corellia.py to emit the Dispatch jobs. Use --verify to compare.",
+    "name": "corellia-board-1161",
+    "provenance": "source",
+    "roles": {
+      "data": "Six linked Coronet leads and their competing outcomes."
+    },
+    "settings": {
+      "paths": [],
+      "release": "1.16.1",
+      "source": "tools/corellia.py",
+      "target": "lib/core/corellia.dart"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

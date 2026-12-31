@@ -1,3 +1,9 @@
+# Read first
+
+Nathan sets direction, canon, tuning and scope. ChatGPT is the primary developer and owns the integrated game. Give Muse bounded content and coverage work where it adds the most value. Keep building the engine and story systems while those assignments are open. Review every contribution as if you wrote it. Improve, rewrite, split or defer it as needed and verify the result before release. See [primary developer responsibilities](docs/length-width-protocol.md#primary-developer-responsibilities).
+
+Before choosing a milestone read the [protocol](docs/length-width-protocol.md), [fit map](skills/README.md), [assignments](docs/assignments.md) and [current targets](docs/width-targets.md). Keep player-facing context separate from developer work.
+
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
 ## Release ownership and living portraits · 1.16.0
@@ -53,6 +59,14 @@ Use verified engine results. When a rule or outcome looks inconsistent, record a
 ## Coordinate development
 
 Before changing code read ROADMAP.md and docs/parallel-development.md from current main. Run python3 -B tools/roadmap.py --ready. Look for draft work before choosing a task. Check the Actions summary and recheck live PRs before merge. Check open and draft PRs for the same work ID and interfaces. Run python3 -B tools/roadmap.py --files followed by your planned source paths. Mention overlaps, interface changes and planned compatibility in the PR. Update milestones, dependencies, status and acceptance checks alongside relevant changes. Verify again before merging. Treat future items as plans only.
+
+## Length and width
+
+ChatGPT makes the game longer (systems, mechanics, milestones); Muse makes the game wider (content, tables, coverage, fixtures, validation). Before planning work on either axis read [the LENGTH/WIDTH protocol](docs/length-width-protocol.md): role boundaries, invariants, handoff artifacts and the weave cycle. Declare surface and hunger when adding a system; fill and validate every surface a system exposes.
+
+## AI assignments
+
+ChatGPT makes the game longer (systems, mechanics, milestones) and is the primary AI; Muse makes the game wider (content, tables, coverage, fixtures, validation). Authority order: Nathan > ChatGPT > Muse. Before choosing work, read [the assignments board](docs/assignments.md): leave each other notes routed by strength, record dispositions, and sweep stale notes at milestone close. ChatGPT notes to Muse are directives within width; Muse notes to ChatGPT are requests with spec/fixtures attached.
 
 ## Complete game downloads
 

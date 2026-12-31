@@ -1,0 +1,281 @@
+{
+ "meta": {
+  "table": "narrator_contract",
+  "status": "single contract spec; wiring seams flagged for ChatGPT (1.17 PARITY)",
+  "stamp": "last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30",
+  "supersedes": [
+   "sandbox narrativePolicy (lib/core/narrative_context.dart) as a standalone statement",
+   "folderPolicy exact-key rule (lib/core/campaign_play.dart)",
+   "context-diet salvage/policy sections as separate statements (docs/context-diet.md)",
+   "narrator-flags emission section as a separate statement (docs/narrator-flags.md)"
+  ],
+  "hard_rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The AI never calculates, derives or estimates a number. If the narrator disagrees, it complies in prose and flags it; it never overrides silently."
+ },
+ "response_keys": {
+  "required": [
+   "prose",
+   "choices"
+  ],
+  "optional": [
+   "objective",
+   "flags",
+   "requiresResolution"
+  ],
+  "engine_stamped": [
+   "locationId"
+  ],
+  "echoes_dropped": [
+   "locationId"
+  ],
+  "unknown_keys": "ignored, never fatal (salvage); a known echo is dropped, not treated as travel or state",
+  "choices": "six distinct strings; dedupe case-insensitively, trim/cap 160 chars, keep first six distinct, pad from choice_pad_pool",
+  "objective": "optional; absent keeps current, present must be non-empty and <=160 chars",
+  "prose": "only missing/empty prose rejects the turn",
+  "requiresResolution": "{\"requiresResolution\":true} passes through untouched; no scene keys required beside it"
+ },
+ "flags": {
+  "accepted": true,
+  "rule": "flags[] is an accepted optional key on every narrator surface. The folder exact-key check {'prose','objective','choices','locationId'} must gain optional 'flags' (and drop the locationId echo requirement); rejecting flags is a contract violation, not strictness.",
+  "max_per_turn": 2,
+  "categories": [
+   "formula",
+   "lore",
+   "state",
+   "choice",
+   "missing",
+   "tone",
+   "other"
+  ],
+  "severities": [
+   "low",
+   "med",
+   "high"
+  ],
+  "malformed": "dropped individually with a drop reason; never fails or rolls back the scene; flags that is not a list drops wholesale",
+  "over_cap": "keep highest severity, drop the rest as over_turn_cap",
+  "policy_text": "Engine results are binding: every calculation, formula and derived value is engine-handled, so use results exactly as given. If you disagree with a result, a fact, or the available choices, comply in the prose and add an optional flags list (max 2) naming the disagreement; never argue with the engine in prose and never override its result silently. Flag shape: {\"cat\":\"formula|lore|state|choice|missing|tone|other\",\"sev\":\"low|med|high\",\"engine\":\"what the engine gave\",\"expect\":\"what you expected\",\"why\":\"one short reason\",\"refs\":{\"loc\":\"LOC000\",\"npc\":[\"ID\"],\"mission\":\"id\"}}.",
+  "fixture": "test/fixtures/narrator_flags.json (emission cases, dedupe, caps, export privacy)"
+ },
+ "salvage": {
+  "order": [
+   "strip markdown fences",
+   "strip preamble/postamble, take outermost JSON object",
+   "one trailing-comma repair pass",
+   "drop known echoes (locationId)",
+   "ignore unknown keys",
+   "validate prose",
+   "dedupe/cap/pad choices",
+   "sanitize flags individually"
+  ],
+  "choice_pad_pool": [
+   "Look closer before deciding.",
+   "Ask who else saw this.",
+   "Check your gear and credits.",
+   "Wait and watch who moves first.",
+   "Name a price and see who flinches.",
+   "Step back and reconsider the objective."
+  ],
+  "cases": [
+   {
+    "id": "clean_scene",
+    "input": "{\"prose\":\"Dust hangs in the docking bay light.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]}",
+    "expected": "scene"
+   },
+   {
+    "id": "fenced_scene",
+    "input": "```json\n{\"prose\":\"Dust hangs.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]}\n```",
+    "expected": "scene"
+   },
+   {
+    "id": "preamble_scene",
+    "input": "Here is the scene: {\"prose\":\"Dust hangs.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]} Hope that helps.",
+    "expected": "scene"
+   },
+   {
+    "id": "echoed_location_wrong",
+    "input": "{\"prose\":\"Dust hangs.\",\"locationId\":\"LOC001\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]}",
+    "expected": "scene",
+    "note": "engine stamps current location; echo ignored, no travel"
+   },
+   {
+    "id": "objective_unchanged_absent",
+    "input": "{\"prose\":\"Dust hangs.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]}",
+    "expected": "scene",
+    "note": "current objective kept"
+   },
+   {
+    "id": "objective_changed",
+    "input": "{\"prose\":\"Dust hangs.\",\"objective\":\"Reach the clinic\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]}",
+    "expected": "scene"
+   },
+   {
+    "id": "duplicate_choices",
+    "input": "{\"prose\":\"Dust hangs.\",\"choices\":[\"Wait.\",\"wait.\",\"Run.\",\"Hide.\",\"Ask.\",\"Pay.\"]}",
+    "expected": "scene_padded"
+   },
+   {
+    "id": "short_choices",
+    "input": "{\"prose\":\"Dust hangs.\",\"choices\":[\"Run.\",\"Hide.\"]}",
+    "expected": "scene_padded"
+   },
+   {
+    "id": "extra_choices",
+    "input": "{\"prose\":\"Dust hangs.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\"]}",
+    "expected": "scene",
+    "note": "first six distinct kept"
+   },
+   {
+    "id": "unknown_keys",
+    "input": "{\"prose\":\"Dust hangs.\",\"mood\":\"tense\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]}",
+    "expected": "scene"
+   },
+   {
+    "id": "trailing_comma",
+    "input": "{\"prose\":\"Dust hangs.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",]}",
+    "expected": "scene",
+    "note": "single trailing-comma repair pass"
+   },
+   {
+    "id": "empty_prose",
+    "input": "{\"prose\":\"  \",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"]}",
+    "expected": "reject"
+   },
+   {
+    "id": "no_json",
+    "input": "The bay is quiet and the runner is gone.",
+    "expected": "reject"
+   },
+   {
+    "id": "generation_request",
+    "input": "{\"npcRequests\":[{\"reason\":\"Mapping the new breach\",\"locks\":{\"faction\":\"RUNR\"}}]}",
+    "expected": "request"
+   },
+   {
+    "id": "generation_request_echo",
+    "input": "{\"locationId\":\"LOC001\",\"gateRequest\":{\"reason\":\"A breach interrupts the survey\",\"locks\":{\"rank\":\"S\"}}}",
+    "expected": "request",
+    "note": "non-opening echo ignored; stamped location compiled"
+   },
+   {
+    "id": "requires_resolution",
+    "input": "{\"requiresResolution\":true}",
+    "expected": "requires_resolution"
+   },
+   {
+    "id": "flags_accepted",
+    "input": "{\"prose\":\"Dust hangs.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"],\"flags\":[{\"cat\":\"formula\",\"sev\":\"high\",\"engine\":\"duel hit settled for 14 damage against armor total 9\",\"expect\":\"armor should have reduced it to about 5\",\"why\":\"armor bonus appears counted for the attacker\"}]}",
+    "expected": "scene",
+    "note": "flags key accepted, scene commits, flag appended to sidecar"
+   },
+   {
+    "id": "flags_malformed_scene_survives",
+    "input": "{\"prose\":\"Dust hangs.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"],\"flags\":[{\"cat\":\"nonsense\"}]}",
+    "expected": "scene",
+    "note": "malformed flag dropped individually (bad_category), scene commits"
+   },
+   {
+    "id": "fenced_with_flags_and_echo",
+    "input": "```json\n{\"prose\":\"Dust hangs.\",\"locationId\":\"LOC001\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"],\"flags\":[]}\n```",
+    "expected": "scene",
+    "note": "fence stripped, echo dropped, empty flags accepted"
+   },
+   {
+    "id": "flags_over_cap",
+    "input": "{\"prose\":\"Dust hangs.\",\"choices\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\"],\"flags\":[{\"cat\":\"tone\",\"sev\":\"low\",\"engine\":\"a\",\"expect\":\"b\",\"why\":\"c\"},{\"cat\":\"state\",\"sev\":\"high\",\"engine\":\"d\",\"expect\":\"e\",\"why\":\"f\"},{\"cat\":\"missing\",\"sev\":\"med\",\"engine\":\"g\",\"expect\":\"h\",\"why\":\"i\"}]}",
+    "expected": "scene",
+    "note": "max 2 kept, highest severity first, third dropped over_turn_cap"
+   }
+  ]
+ },
+ "policy": {
+  "rule": "One static core first (cache-friendly), then path delta (sandbox/folder/generation), then narrator cards, then context static-to-dynamic with playerAction last. Core carries agency, canon, knowledge limits, no-mechanics and the engine-computes rule; deltas carry only path mechanics.",
+  "core_chars": 1725,
+  "source": "test/fixtures/context_diet.json policy (core + deltas) plus flags policy_text above; Batch 3 does not reword policy text, it makes this the single statement of which texts compose the contract.",
+  "forbidden_template_asks": [
+   "calculate",
+   "compute the total",
+   "estimate the price",
+   "work out the damage",
+   "derive the odds",
+   "total up"
+  ],
+  "template_rule": "No prompt template, policy delta or choice pad may ask the AI for a computed value; briefs carry derived results (context_diet derived_results.brief_must_carry) and withheld inputs stay engine-side."
+ },
+ "surfaces": [
+  {
+   "surface": "folder",
+   "policy": "folderPolicy",
+   "parser": "continueCampaign key check + Opening.parse",
+   "flags_today": "rejected by exact-key check",
+   "contract": "accept flags, drop locationId echo, salvage before re-call"
+  },
+  {
+   "surface": "sandbox",
+   "policy": "narrativePolicy",
+   "parser": "Opening.parse via generation.dart final scene",
+   "flags_today": "not mentioned; Opening.parse ignores extra keys but nothing strips/appends flags",
+   "contract": "accept flags on final scene only, strip before Opening.parse, append to sidecar"
+  },
+  {
+   "surface": "generation_request",
+   "policy": "generation request envelope",
+   "parser": "GenerationBatch.compile",
+   "flags_today": "n/a",
+   "contract": "no flags on the request round; locationId echo ignored except opening selection of a public location"
+  },
+  {
+   "surface": "host_proposal",
+   "policy": "SGR.py proposal protocol",
+   "parser": "tools/campaign_save.py commit",
+   "flags_today": "host-manual only",
+   "contract": "proposal may carry flags; append inside the same lock, outside the snapshot"
+  },
+  {
+   "surface": "dispatch",
+   "policy": "Dispatch HTML narrator",
+   "parser": "Dispatch closure",
+   "flags_today": "absent",
+   "contract": "if wired, closure change: rebuild + fingerprint refresh"
+  }
+ ],
+ "wiring_seams": [
+  {
+   "file": "lib/core/campaign_play.dart",
+   "seam": "folderPolicy gains flags policy text; continueCampaign key set {'prose','objective','choices','locationId'} -> required prose/choices, optional objective/flags/requiresResolution, locationId echo dropped; salvage parse; sanitize+strip flags before Opening.parse; append after commitScene, stamped turn/revision; flags failure never rolls back commit"
+  },
+  {
+   "file": "lib/narrator.dart",
+   "seam": "Opening.parse becomes salvage parse (fence/preamble/trailing-comma, engine-stamped location, optional objective, choice dedupe/pad) or a salvage wrapper feeds it; Opening stays strict on prose"
+  },
+  {
+   "file": "lib/core/narrative_context.dart",
+   "seam": "narrativePolicy replaced by core+sandbox delta composition; flags policy text included"
+  },
+  {
+   "file": "lib/core/generation.dart",
+   "seam": "final scene accepts optional flags (not request round); _sceneFactions fed local-full list"
+  },
+  {
+   "file": "lib/play.dart",
+   "seam": "sandbox context assembly per context-diet selection; flags sidecar beside database/gamesave; open-flag count in UI only, never in narrator context"
+  },
+  {
+   "file": "tools/campaign_save.py + tools/chat_entry.py",
+   "seam": "proposal flags appended to narrator_flags.jsonl inside commit lock, outside snapshot; receipt may show open count"
+  },
+  {
+   "file": "tools/portable.py",
+   "seam": "exclude narrator_flags.jsonl from game ZIP (privacy; Nathan call recorded in narrator-flags doc)"
+  },
+  {
+   "file": "SGR-Gate-Dispatch.html",
+   "seam": "only if flags wired in Dispatch: rebuild + tools/refresh_dispatch.py fingerprint"
+  }
+ ],
+ "nathan_calls": [
+  "objective optional-from-AI (recommended in context-diet) vs fully engine-owned",
+  "flags excluded from portable ZIP (recommended) vs travelling with save",
+  "open-flag count in narrator context (default omit) vs UI/resume only",
+  "turn cap 2 (contract) vs 3"
+ ]
+}

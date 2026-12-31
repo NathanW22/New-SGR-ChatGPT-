@@ -1,0 +1,171 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/progression.py",
+      "sha256": "44d22b0f66bed954140fd46644eb70b46e75643fe87945fe89d59d9ee6efe99f",
+      "size": 26248
+    },
+    {
+      "path": "inputs/001/campaign_save.py",
+      "sha256": "9483a68d0f71bea610c0a7566d10f8650ba1fb25136046908d481c37b57a6fae",
+      "size": 13015
+    },
+    {
+      "path": "inputs/002/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/003/appearance.py",
+      "sha256": "310e1f43327ec4a2c0d44c1b33dc836f213d4427bc613ee0a51249407b4774b4",
+      "size": 11490
+    },
+    {
+      "path": "inputs/004/flight.py",
+      "sha256": "78ac52f9cfe516d82439a70f1a1f567c6d7b4f8a5def9ddb1437ae2789d53f32",
+      "size": 16669
+    },
+    {
+      "path": "inputs/005/gear_registry.json",
+      "sha256": "3b24edc951eb491e199d80fbdde1a19a31c259dd9c7ae85c92ccd30b2d9ad865",
+      "size": 176317
+    },
+    {
+      "path": "inputs/006/faction_gear.py",
+      "sha256": "c2f0587e998fb6b0c322e37037fd0dbc4b75830faf9d73dc595e31077c5ec1aa",
+      "size": 8558
+    },
+    {
+      "path": "inputs/007/factions.py",
+      "sha256": "2c6477ed63e3069f1534d387efa949e8a50a22cd35396592f692eb9072c39420",
+      "size": 14860
+    },
+    {
+      "path": "inputs/008/faction_names.json",
+      "sha256": "b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214",
+      "size": 709
+    },
+    {
+      "path": "inputs/009/portrait_brief.py",
+      "sha256": "c98c72d85ef79ef0522797409ebe7fa750291f471618cc1960e24c9080bb7f12",
+      "size": 4490
+    },
+    {
+      "path": "inputs/010/asset_bridge.py",
+      "sha256": "b3235f4adeecf52df5dfa9e080266afa4dc57a46c0948aad94491291a0ae17b2",
+      "size": 4362
+    },
+    {
+      "path": "inputs/011/asset_skills.py",
+      "sha256": "9dbacf7d5f99c70d79ef4acd9a5f1107ce15d67c0c6dafcf12191f122502ac86",
+      "size": 12091
+    },
+    {
+      "path": "inputs/012/world_sim.py",
+      "sha256": "83d56a35978aba966bc3ec96337815a7feca9a0555e5511f3d597ee16f0a0cda",
+      "size": 9788
+    },
+    {
+      "path": "inputs/013/social.py",
+      "sha256": "46d82ac1e188317f728204865cf5efecce74aa9269fb9e5c385fc92c4e5443c1",
+      "size": 20533
+    },
+    {
+      "path": "inputs/014/social_life.py",
+      "sha256": "78abf16dbaeb277779c30b53fe47e56ccdf42fcc0f407119e6610eba9763ad31",
+      "size": 10485
+    },
+    {
+      "path": "inputs/015/consequences.py",
+      "sha256": "c85d2eeeaac625cecad7425a7c77cbfdf70bc73632193f19e436abd6181a8554",
+      "size": 11733
+    },
+    {
+      "path": "inputs/016/regions.py",
+      "sha256": "7a497c4b9062da50f55cbbc8f032cfe5e3c98b60186d287076c4b7c19e167e5a",
+      "size": 14032
+    },
+    {
+      "path": "inputs/017/journeys.py",
+      "sha256": "b36e173416ee9811978e95381ed8b8c97534b84c7851241f5790af98111edd06",
+      "size": 8454
+    },
+    {
+      "path": "inputs/018/spotlight.py",
+      "sha256": "cb28b58063ba190abbe053b41210aab226f66fb52c194be21646b50f03401e3b",
+      "size": 4497
+    },
+    {
+      "path": "inputs/019/corellia.py",
+      "sha256": "e4b5ec861397cee9acfb2dac731cb86979abb32495ba34deb49355c4c60f7235",
+      "size": 5172
+    },
+    {
+      "path": "inputs/020/intel.py",
+      "sha256": "adeb41858ef0c6879bb6bebcca0a32396b15b221156eb595b3a3eb60277bba26",
+      "size": 16777
+    },
+    {
+      "path": "inputs/021/intel_cases.json",
+      "sha256": "1756e086c73b9a450977c3413ff9e23c1731f991420ccc7e56f0dc4d50a1ea0a",
+      "size": 9325
+    }
+  ],
+  "output": {
+    "path": "output/loadout.html",
+    "sha256": "20732d67ddf8515e5ac981896c52ae464141f45a8a65f2f6ad15cfae0cf80229",
+    "size": 8780
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/loadout.py",
+    "sha256": "89934dadaa300c8522efa3ed6b9ebfaf5a226097efe3a2b9a030ea770bb2a516",
+    "size": 2285
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Export with python3 tools/loadout.py using a verified save. Equipment changes are checkpoint-bound proposals.",
+    "name": "loadout-1161",
+    "provenance": "source",
+    "roles": {
+      "layout": "Compact player loadout, milestone decisions and attribute planner."
+    },
+    "settings": {
+      "paths": [
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/ui_edit.py",
+        "tools/appearance.py",
+        "tools/flight.py",
+        "assets/gear_registry.json",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json",
+        "tools/portrait_brief.py",
+        "tools/asset_bridge.py",
+        "tools/asset_skills.py",
+        "tools/world_sim.py",
+        "tools/social.py",
+        "tools/social_life.py",
+        "tools/consequences.py",
+        "tools/regions.py",
+        "tools/journeys.py",
+        "tools/spotlight.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json"
+      ],
+      "release": "1.16.1",
+      "source": "tools/loadout.py",
+      "target": "tools/preview/loadout.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Apply the same slots, earned equipment and point rules.",
+        "role": "mechanics",
+        "skill": "field-trial-1161@974ebbc1fdce0ac097b171124c189e48cebe9d5187532d232a6a27cce24a7774"
+      }
+    ]
+  }
+}

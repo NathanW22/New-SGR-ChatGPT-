@@ -14,7 +14,7 @@ Every second day a remote crew can act at another site. Standing aside at a gate
 
 Reports carry immutable source, origin, day, path and credibility. A freight report cannot reach a second world until another day passes. Dispatch, broker, smuggler and archive routes have different delays and losses. High corruption can suppress official audit dispatches. A signed copy can restore credibility. A faction reacts once per verified account after it reaches a listener. Reports age off the board while the source remains in the history. Low-confidence copies are marked unconfirmed. There is no generated false testimony yet.
 
-The 196 roster entries have a daily activity function. Generic outpost contacts acquire eight visible stats, hidden attributes, derived pools, gear, bonds, history, a personal objective and a schedule on promotion. A recruited worker can travel with you. An inquiry witness can stay home. The integrated narrator nomination is optional and validates the existing contact ID. Persistent commands are replayed on load. This is version 1 of the demo save. Future rules changes require a migration or frozen replay semantics.
+The 211 roster entries have a daily activity function. Generic outpost contacts acquire eight visible stats, hidden attributes, derived pools, gear, bonds, history, a personal objective and a schedule on promotion. A recruited worker can travel with you. An inquiry witness can stay home. The integrated narrator nomination is optional and validates the existing contact ID. Persistent commands are replayed on load. This is version 1 of the demo save. Future rules changes require a migration or frozen replay semantics.
 
 ## Timeline and verification
 

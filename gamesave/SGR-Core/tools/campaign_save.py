@@ -125,7 +125,8 @@ def initialize(root,world_seed=None):
     return locked(root,work)
 
 def commit(root, proposal, *, preview=False):
-    original = proposal
+    original = dict(proposal)
+    flags = original.pop('flags', None)  # Private diagnostics never enter the gameplay digest.
     def work():
         proposal = original
         old=load(root); action=proposal['action_id']; require(isinstance(action,str) and bool(action.strip()),'Missing action ID')
@@ -201,7 +202,20 @@ def commit(root, proposal, *, preview=False):
                                       *((source.get('flight',{}).get('ship') or {}).get('crew',{})).values()]})
         from social import advance as social_step
         records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]),before=before)
-        return finalize(root,old,records,action,fingerprint,preview)
+        saved=finalize(root,old,records,action,fingerprint,preview)
+        if flags and not preview:
+            try:
+                from narrator_flags import sanitize_emission,append_flags,STORE_NAME
+                from update_game import VERSION
+                kept,_=sanitize_emission(flags)
+                if kept and not (root/STORE_NAME).is_symlink():
+                    clock=saved['records']['clock_state']
+                    append_flags(root,kept,day=clock['day'],turn=clock['turn'],
+                                 revision=saved['revision'],version=VERSION)
+            except Exception:
+                # This optional sidecar has no authority to undo a verified save.
+                pass
+        return saved
     return locked(root,work)
 
 

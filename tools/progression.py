@@ -55,13 +55,13 @@ def _load_registry():
 
 
 REGISTRY=_load_registry()
+# Batch 3: every theme item name resolves in a gear table (registry,
+# GEAR, SIGNATURES or faction CATALOG); the granted variant still
+# carries its own slot/effect/bonus. Slot/effect match the resolved row.
 THEMES = {
-    'sentinel':[('Resonance crystal','neck','force'),('Deflection bracer','off','duel'),
-                ('Temple weave','chest','armor'),('Watcher visor','head','aim'),('Focus band','ring','force')],
-    'pilot':[('Flight computer','utility','engineering'),('Pressure vest','chest','armor'),
-             ('Vector visor','head','aim'),('Signal ring','ring','social'),('Thruster boots','feet','duel')],
-    'field':[('Field scanner','utility','engineering'),('Padded greaves','legs','armor'),
-             ('Rangefinder','head','aim'),('Courier cloak','back','social'),('Grip ring','ring','duel')]
+    'sentinel':[('Mist pendant','neck','force'),('Clan vambrace','off','armor'),('Temple field wrap','chest','armor'),('Sunspot monocular','head','aim'),('Meditation band','ring','force')],
+    'pilot':[('Spacer tool roll','utility','engineering'),('Flight jacket','chest','armor'),('Routefinder survey scope','head','aim'),('Guild factor ledger','utility','social'),('Ashwalker boots','feet','duel')],
+    'field':[('Ashwalker survival kit','utility','engineering'),('Redrock tactical greaves','legs','armor'),('Vault stalker visor','head','aim'),('Exile travel cloak','back','armor'),('Clan field knife','off','duel')],
 }
 TIER = {'routine':(40,250),'challenging':(75,750),'extreme':(110,2000)}
 BEATS = {

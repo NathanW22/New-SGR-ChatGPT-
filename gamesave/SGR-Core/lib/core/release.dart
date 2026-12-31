@@ -1,4 +1,4 @@
-const sgrVersion = '1.16.0';
+const sgrVersion = '1.16.1';
 bool isGameUpdate(String? input) =>
     RegExp(r'^update\s+game[.!]?$', caseSensitive: false)
         .hasMatch(input?.trim() ?? '');

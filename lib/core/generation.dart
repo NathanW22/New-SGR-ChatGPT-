@@ -441,6 +441,8 @@ Future<(Opening, GenerationBatch)> generateScene(
         gate: batch.gate,
         repairs: batch.repairs.where((r) => approved.contains(r.id)).toList());
   }
-  final scene = Opening.parse(result, {location});
+  final response = jsonDecode(result) as RecordMap;
+  final flags = response.remove('flags');
+  final scene = Opening.parse(jsonEncode(response), {location}, flags: flags);
   return (scene, batch);
 }

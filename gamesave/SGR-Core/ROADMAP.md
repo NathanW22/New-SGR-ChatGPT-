@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.16.0** · **Next milestone 1.17.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.16.1** · **Next milestone 1.17.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -30,6 +30,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | **1.14.0** | [Living factions](docs/regions.md), local supply, [NPC journeys and focused scenes](docs/simulation.md), and engine review |
 | **1.15.0** | [NPC ambitions](docs/ambitions.md), contested jobs, personal advancement and career ties |
 | **1.16.0** | [Living portraits](docs/portrait-continuity.md), observed equipment, recovery and [release verification](docs/merge-policy.md) |
+| **1.16.1** | [Contributor assignments](docs/assignments.md), [1.17 pre-fill](docs/width-targets.md), expanded pools and private narrator flags |
 | 1.17.0 | Native gameplay parity and campaign transfers · same decisions and mechanical outcomes on both hosts |
 | 1.18.0 | Integrated simulation tests and campaign rebuilding · long campaigns, interrupts and migration |
 | **2.0.0** | **The Living Galaxy** · release the integrated director after end-to-end compatibility checks |

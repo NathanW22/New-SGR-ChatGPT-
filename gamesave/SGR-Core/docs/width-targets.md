@@ -1,0 +1,39 @@
+# Pre-fill contracts for 1.17.0
+
+[Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
+
+These are proposed coverage targets for Muse. Counts refer to the named fixture or pool. Count distinct validated keys only. An empty future fixture says nothing about existing unit tests. No change here authorizes a campaign event, tuning, new canon or a runtime read of a test file.
+
+Submit each JSON file under `test/fixtures/` with `schema` equal to the exact contract name below, `source` set to the reviewed source path, `revision` the source commit, and `rows` a list. IDs are permanent, unique within the file and never recycled. Use UTF-8, pipe-separated tags where specified and exact case. Include an addition and a failing mutation for each validator in the same PR. Regenerate twice and compare bytes. Never send these tables to a narrator.
+
+## career.exercises.v1
+
+D-006 · `career_exercises.json`. The live owner is PATHS in `tools/ambitions.py`. Keep exact aim strings. Each row has `id` (EX plus three digits), `aim`, `steps` (three distinct ordered strings) and `tags` (the literal `practice|alternate`). Use preparation, constrained rehearsal and verification in that order. Keep steps independent of species, employer and location. Exclude XP, ranks, money awards and actual plot resolution. GENERAL and INCOME stay intact. Example of the row shape using the existing sequence, excluded from the new count:
+
+```json
+{"id":"EX000","aim":"Protect family","steps":["Map evacuation routes","Run a blackout drill","Rehearse a failed rendezvous"],"tags":"practice|alternate"}
+```
+
+Baseline 12 × 3 = 36 live steps. Add 12 rows for 36 proposed steps. In review verify the phase semantics and pin order against approved IDs. ChatGPT will keep in-progress plans on the original sequence and provide a legacy default before selection can consume alternates. A private agenda projection can contain `{"next":"Run a blackout drill","status":"in practice"}`. It grants no success and supplies no formula inputs.
+
+## portrait.observation.v1
+
+D-007 · `portrait_observations.json`. The live owners are appearance observation history and `tools/portrait_view.py` details. Cross Equipped, Injury, Cybernetic, Condition and Disguise with observed, unseen, unchanged and cleared. Each row has `id` (PV plus three digits), `category`, `event`, `before` and `after` (synthetic visual objects), `expected` (ordered display pairs), `revision` (keep or replace) and `forbidden` (nonempty list of private test markers). Place each marker in the concealed input. For an observed change include a hidden secondary item. Clear by healing, removal, unequipping or ending a condition or disguise as applicable. Preserve prior identity. Example:
+
+```json
+{"id":"PV001","category":"Equipped","event":"unseen","before":{"equipment":["Field coat"]},"after":{"equipment":["HIDDEN_KIT"]},"expected":[["Equipped","Field coat"]],"revision":"keep","forbidden":["HIDDEN_KIT"]}
+```
+
+Test the last observed state, never project the latest hidden state directly. A mask suppresses the kit. Check all 20 combinations in Python, Dart and offline projections once wired. The narrator may receive the visible coat only. No local paths, revisions or fingerprints in prose.
+
+## transfer.parity.v1
+
+D-008 · `transfer_parity.json`. The owners are `tools/campaign_handoff.py` and `lib/core/campaign_folder.dart`. Cross Intel, Galaxy, Missions, Ship and History with portable-to-linked and linked-to-portable. Fields are `id` (TP plus three digits), `view`, `direction`, `scenario` (resume, interrupted or retry), `preserve` (exact ordered tags below) and `forbidden` (private marker list). Cover every scenario at least once in each direction. Compare the synthetic starting checkpoint to the restored checkpoint after two imports. Include clock, resources, actors, known facts, six choices plus write-in and UI. An unsupported path stays open.
+
+```json
+{"id":"TP001","view":"Intel","direction":"portable-to-linked","scenario":"retry","preserve":"clock|resources|actors|knowledge|choices|ui","forbidden":["PRIVATE_SOURCE"]}
+```
+
+## Closeout
+
+Muse reports valid rows over target, missing keys, mutation names and token impact. ChatGPT records live versus provisional counts separately, tests migrations, verifies Dispatch and checks the flags inbox. A confirmed flag needs a regression fixture with its ID. A repeated ID reopens the issue. Review all open notes at 1.17 close, including any that missed their target. Nathan decides scope, tuning and canon.

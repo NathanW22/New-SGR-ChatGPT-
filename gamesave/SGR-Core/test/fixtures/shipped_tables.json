@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "purpose": "Golden snapshot of shipped 1.13/1.14 tables (intel cases, region lanes, journey projects). Owning tables stay canonical; tools/cross_reference.py recomputes this shape from them and fails on drift, so a content fill updates fixture and table together.",
+    "stamp": "last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30",
+    "counts": {
+      "intel_cases": 21,
+      "intel_officers": 8,
+      "region_lanes": 6,
+      "region_stages": 4,
+      "journey_projects": 6
+    }
+  },
+  "intel": {
+    "recipe": "investigation-bank-1161",
+    "cases": {
+      "batch": {
+        "zone": "Kamino",
+        "title": "A batch with two numbers"
+      },
+      "canopy": {
+        "zone": "Kashyyyk",
+        "title": "A debt paid in sap"
+      },
+      "charter": {
+        "zone": "Etti IV",
+        "title": "The charter with no charter"
+      },
+      "clan_tally": {
+        "zone": "Mandalore",
+        "title": "Beskar by the wrong weight"
+      },
+      "debt": {
+        "zone": "any",
+        "title": "A price on the wrong door"
+      },
+      "foundry_count": {
+        "zone": "Geonosis",
+        "title": "Droids counted before waking"
+      },
+      "freight": {
+        "zone": "any",
+        "title": "The second seal"
+      },
+      "gallery": {
+        "zone": "Alderaan",
+        "title": "The lease below the hall"
+      },
+      "intake": {
+        "zone": "Kaelor",
+        "title": "A cell with two shadows"
+      },
+      "lease": {
+        "zone": "Corellia",
+        "title": "The hour before bidding"
+      },
+      "payroll": {
+        "zone": "any",
+        "title": "A dead shift draws pay"
+      },
+      "procession": {
+        "zone": "Naboo",
+        "title": "The banner carried twice"
+      },
+      "pylon": {
+        "zone": "Corellia",
+        "title": "A lap before dawn"
+      },
+      "relay": {
+        "zone": "any",
+        "title": "Seven seconds of silence"
+      },
+      "relief": {
+        "zone": "any",
+        "title": "The empty ward"
+      },
+      "roll_call": {
+        "zone": "Raxus Prime",
+        "title": "The roll call answers itself"
+      },
+      "salvage_claim": {
+        "zone": "Jakku",
+        "title": "A wreck claimed by its crew"
+      },
+      "senate": {
+        "zone": "Coruscant",
+        "title": "The aide who signed twice"
+      },
+      "spire": {
+        "zone": "Nar Shaddaa",
+        "title": "A lift that stops nowhere"
+      },
+      "tribute": {
+        "zone": "Nal Hutta",
+        "title": "Tribute counted by candlelight"
+      },
+      "warrant": {
+        "zone": "any",
+        "title": "The borrowed badge"
+      }
+    },
+    "officers": {
+      "closed": "AEGI012",
+      "cornered": "assigned hunter",
+      "evaluated": "AEGI011",
+      "referred": "AEGI019",
+      "remanded": "AEGI020",
+      "taken": "assigned hunter",
+      "tracked": "assigned hunter",
+      "warranted": "AEGI012"
+    }
+  },
+  "regions": {
+    "lanes": {
+      "field": {
+        "tool": "Ashwalker survival kit",
+        "goods": [
+          "Ashwalker survival kit",
+          "Dust Goggles",
+          "Armored Dust Boots"
+        ]
+      },
+      "freight": {
+        "tool": "Repair kit",
+        "goods": [
+          "Repair kit",
+          "Engineering toolkit",
+          "Utility Belt"
+        ]
+      },
+      "safety": {
+        "tool": "Reinforced Work Gloves",
+        "goods": [
+          "Padded Work Vest",
+          "Reinforced Work Gloves",
+          "Armored civilian clothing"
+        ]
+      },
+      "shelter": {
+        "tool": "Hooded Poncho",
+        "goods": [
+          "Hooded Poncho",
+          "Insulated Coveralls",
+          "Thermal Scarf"
+        ]
+      },
+      "signal": {
+        "tool": "Comlink",
+        "goods": [
+          "Comlink",
+          "Secure communicator",
+          "Encrypted datapad"
+        ]
+      },
+      "transit": {
+        "tool": "Flight jacket",
+        "goods": [
+          "Flight jacket",
+          "Spacer Jacket",
+          "Cargo Pants"
+        ]
+      }
+    },
+    "stages": [
+      {
+        "elapsed": 0,
+        "stage": "warning",
+        "markup": 0,
+        "fee": 120
+      },
+      {
+        "elapsed": 10,
+        "stage": "shortage",
+        "markup": 25,
+        "fee": 200
+      },
+      {
+        "elapsed": 40,
+        "stage": "critical",
+        "markup": 50,
+        "fee": 320
+      },
+      {
+        "elapsed": 70,
+        "stage": "restored",
+        "markup": 0,
+        "fee": 0
+      }
+    ],
+    "methods": {
+      "crew": {
+        "minutes": 12,
+        "percent": 100
+      },
+      "express": {
+        "minutes": 5,
+        "percent": 75
+      }
+    }
+  },
+  "journeys": {
+    "projects": [
+      {
+        "keywords": [
+          "pilot",
+          "courier",
+          "transport",
+          "captain"
+        ],
+        "project": "Rehearse a diversion on a simulator",
+        "title": "Route specialist"
+      },
+      {
+        "keywords": [
+          "medic",
+          "healer",
+          "physician"
+        ],
+        "project": "Practice emergency triage",
+        "title": "Triage specialist"
+      },
+      {
+        "keywords": [
+          "broker",
+          "agent",
+          "analyst",
+          "slicer"
+        ],
+        "project": "Reconcile a practice dossier",
+        "title": "Source analyst"
+      },
+      {
+        "keywords": [
+          "engineer",
+          "mechanic",
+          "technician"
+        ],
+        "project": "Rebuild a training assembly",
+        "title": "Workshop specialist"
+      },
+      {
+        "keywords": [
+          "soldier",
+          "guard",
+          "security",
+          "hunter"
+        ],
+        "project": "Run a protection drill",
+        "title": "Watch leader"
+      },
+      {
+        "keywords": [],
+        "project": "Complete a vocational exercise",
+        "title": "Skilled practitioner"
+      }
+    ]
+  }
+}

@@ -298,7 +298,7 @@ def main(argv=None):
         print(f'SKIPPED {family}')
     print(f'{len(rep.errors)} error(s), {len(rep.waived)} waived, '
           f'{len(rep.warnings)} unreleased-drift warning(s)')
-    return 1 if rep.errors or (strict and rep.warnings) else 0
+    return 1 if rep.errors or rep.waived or (strict and rep.warnings) else 0
 
 
 if __name__ == '__main__':

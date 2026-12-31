@@ -48,7 +48,7 @@ INPUT = ROOT / 'test/fixtures/sheet_export.json'
 STAMP = ROOT / 'test/fixtures/sheet_export.stamp.json'
 GENERATOR = 'tools/gear_import.py'
 GENERATOR_VERSION = 1
-GAME = 'Star Gate Runner 1.16.0'
+GAME = 'Star Gate Runner 1.16.1'
 
 TIERS = ['E', 'D', 'C', 'B', 'A', 'S']
 # Tier -> flat bonus, calibrated to in-game anchors: generic Lightsaber
@@ -671,6 +671,19 @@ def build_relic_traits(sheets):
 
 def outputs(sheets):
     registry = build_registry(sheets)
+    # PR 31 additions remain pinned until the upstream sheets absorb them.
+    # Reject conflicts so a new export cannot silently replace reviewed content.
+    fills = json.loads((ROOT/'test/fixtures/polish_pack.json').read_bytes())['registry_fills']
+    used = set()
+    for fill in fills:
+        name, field, value = (fill[k] for k in ('name','field','value'))
+        row = registry['gear'][name]
+        if ((name,field) in used or field not in ('description','buff') or not value.strip()
+                or row['tier'] != fill['tier'] or row[field] not in ('', value)):
+            raise ValueError(f'Review registry amendment {name} / {field}')
+        used.add((name,field))
+        row[field] = value
+    registry['meta']['batch3_fills'] = 'Reviewed PR 31 registry_fills in test/fixtures/polish_pack.json. Apply only to blank or identical cells. Awaiting upstream source sync.'
     return {
         'assets/gear_registry.json': registry,
         'assets/gate_loot_pools.json': build_pools(sheets,

@@ -13,6 +13,9 @@ A supply operation starts only when an established local office has a credible p
 | freight | Repair kit, Engineering toolkit, Utility Belt | Repair kit |
 | signal | Comlink, Secure communicator, Encrypted datapad | Comlink |
 | safety | Padded Work Vest, Reinforced Work Gloves, Armored civilian clothing | Reinforced Work Gloves |
+| shelter | Hooded Poncho, Insulated Coveralls, Thermal Scarf | Hooded Poncho |
+| field | Ashwalker survival kit, Dust Goggles, Armored Dust Boots | Ashwalker survival kit |
+| transit | Flight jacket, Spacer Jacket, Cargo Pants | Flight jacket |
 
 The player can use the numbered options, a write-in, or request a later intervention at the same office. Commands such as `SGR.py region crew freight`, `SGR.py region express freight` or `SGR.py region wait freight` draft the operation. Respect the player's exact choice. Only a reviewed commit advances the clock.
 
