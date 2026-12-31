@@ -73,6 +73,9 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **WIRE:** ChatGPT accepts/reassigns `A-` requests it will consume this milestone; the rest stay open with a target milestone.
 - **FILL / VERIFY / POLISH:** shortfalls, validator gaps, and flag batches become new notes with counts; milestone close sweeps the board (§2 rule 4).
 
+## 4. Open assignments
+
+D-001 through D-008 have been reviewed. Closed records below retain their original evidence. Open implementation requests remain assigned to ChatGPT.
 
 ### A-015 · Wire Force abilities: verb, cost scale, drift, kits (roster supplied)
 
@@ -82,10 +85,6 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **Inputs / seams:** `test/fixtures/force_abilities.v1.json` (force.abilities.v1, full fields incl. prerequisite/learn_source/cooldown/scaling), validator `force_abilities_errors()` in `tools/cross_reference.py`, import-ready schema v2 roster CSV + design report with the PR. **Sheet blocked:** Abilities/Weapons live IDs 404 in the connected account; no duplicate sheet created — Nathan to re-share/relink, then schema v2 decision (15 cols, Weight dropped) + new pinned `sheet_export.json` revision at sync.
 - **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutation tests bite (omitted row, dangling counter, off-ladder cost, free-text effect, canon lint, stripped drift tags, sample rename); drift 0/0 (no closure source touched).
 - **Opened:** 2026-12-30 · 1.18.0 · **Updated:** 2026-12-30
-
-## 4. Open assignments
-
-D-001 through D-008 have been reviewed. Closed records below retain their original evidence. Open implementation requests remain assigned to ChatGPT.
 
 ### A-001 · Wire folder context diet, policy consolidation, parser salvage
 - **From → To:** Muse → ChatGPT · **Status:** accepted
