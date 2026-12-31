@@ -1,0 +1,117 @@
+{
+  "schema": "transfer.parity.v1",
+  "source": "tools/campaign_handoff.py",
+  "revision": "ea0225e33958cd4c5c8a49ff9fecd5ac21694e70",
+  "rows": [
+    {
+      "id": "TP001",
+      "view": "Intel",
+      "direction": "portable-to-linked",
+      "scenario": "resume",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_CASE_DEFINITION",
+        "PRIVATE_FUTURE_LEAD"
+      ]
+    },
+    {
+      "id": "TP002",
+      "view": "Galaxy",
+      "direction": "portable-to-linked",
+      "scenario": "interrupted",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_SOURCE_PATH",
+        "HIDDEN_ROUTE_MARKER"
+      ]
+    },
+    {
+      "id": "TP003",
+      "view": "Missions",
+      "direction": "portable-to-linked",
+      "scenario": "retry",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_JOB_DEFINITION",
+        "UNSEEN_STAGE_MARKER"
+      ]
+    },
+    {
+      "id": "TP004",
+      "view": "Ship",
+      "direction": "portable-to-linked",
+      "scenario": "resume",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_CARGO_DETAIL",
+        "PRIVATE_FLIGHT_PLAN"
+      ]
+    },
+    {
+      "id": "TP005",
+      "view": "History",
+      "direction": "portable-to-linked",
+      "scenario": "interrupted",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_HISTORY_EVENT",
+        "NARRATOR_FLAG_SIDECAR"
+      ]
+    },
+    {
+      "id": "TP006",
+      "view": "Intel",
+      "direction": "linked-to-portable",
+      "scenario": "retry",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_INFORMANT_IDENTITY",
+        "PRIVATE_CASE_NOTE"
+      ]
+    },
+    {
+      "id": "TP007",
+      "view": "Galaxy",
+      "direction": "linked-to-portable",
+      "scenario": "resume",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_LINKED_PATH",
+        "HIDDEN_SITE_MARKER"
+      ]
+    },
+    {
+      "id": "TP008",
+      "view": "Missions",
+      "direction": "linked-to-portable",
+      "scenario": "interrupted",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_WARRANT_NOTE",
+        "PRIVATE_EMPLOYER_BRIEF"
+      ]
+    },
+    {
+      "id": "TP009",
+      "view": "Ship",
+      "direction": "linked-to-portable",
+      "scenario": "retry",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "PRIVATE_BERTH_RECORD",
+        "PRIVATE_CREW_NOTE"
+      ]
+    },
+    {
+      "id": "TP010",
+      "view": "History",
+      "direction": "linked-to-portable",
+      "scenario": "resume",
+      "preserve": "clock|resources|actors|knowledge|choices|ui",
+      "forbidden": [
+        "HIDDEN_HISTORY_EVENT",
+        "PRIVATE_FLAG_LOG"
+      ]
+    }
+  ]
+}

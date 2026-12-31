@@ -2,7 +2,11 @@ import json
 import unittest
 from pathlib import Path
 
-from cross_reference import PLACE_KINDS, PLACE_LABELS, SPECIES_REVIEW, WAIVERS, check
+from cross_reference import (CAREER_EXISTING_PATHS, CAREER_GENERAL,
+                             CAREER_INCOME, PLACE_KINDS, PLACE_LABELS,
+                             SPECIES_REVIEW, WAIVERS, check,
+                             career_exercise_errors,
+                             transfer_parity_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -40,6 +44,75 @@ class CrossReferenceTests(unittest.TestCase):
         for classification, reason in SPECIES_REVIEW.values():
             self.assertTrue(classification.strip())
             self.assertTrue(reason.strip())
+
+
+class PrefillFixtureTests(unittest.TestCase):
+    """D-006/D-008 additions pass; each named mutation must bite."""
+
+    def _load(self, name):
+        return json.loads(
+            (ROOT / 'test/fixtures' / name).read_text(encoding='utf-8'))
+
+    def _checks(self, errors):
+        return {check for check, _, _ in errors}
+
+    def test_career_exercises_addition_and_mutations(self):
+        import copy
+        fixture = self._load('career_exercises.json')
+        args = (CAREER_EXISTING_PATHS, CAREER_GENERAL, CAREER_INCOME)
+        self.assertEqual(career_exercise_errors(fixture, *args), [])
+        self.assertEqual(len(fixture['rows']), 12)
+        self.assertEqual(
+            sum(len(r['steps']) for r in fixture['rows']), 36)
+        # Omitted aim fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('career.exercises',
+                      self._checks(career_exercise_errors(mutated, *args)))
+        # Reordered stage (verification before rehearsal) fails.
+        mutated = copy.deepcopy(fixture)
+        steps = mutated['rows'][0]['steps']
+        steps[1], steps[2] = steps[2], steps[1]
+        self.assertIn('career.exercises',
+                      self._checks(career_exercise_errors(mutated, *args)))
+        # Repeated existing step text fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['steps'][0] = 'Cost a pilot order'
+        self.assertIn('career.exercises',
+                      self._checks(career_exercise_errors(mutated, *args)))
+        # Unknown aim and wrong tags fail.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['aim'] = 'Get rich quick'
+        mutated['rows'][1]['tags'] = 'practice'
+        self.assertIn('career.exercises',
+                      self._checks(career_exercise_errors(mutated, *args)))
+
+    def test_transfer_parity_addition_and_mutations(self):
+        import copy
+        fixture = self._load('transfer_parity.json')
+        self.assertEqual(transfer_parity_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 10)
+        # Duplicate combination fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][1]['view'] = mutated['rows'][0]['view']
+        self.assertIn('transfer.parity',
+                      self._checks(transfer_parity_errors(mutated)))
+        # Unknown view fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['view'] = 'Comms'
+        self.assertIn('transfer.parity',
+                      self._checks(transfer_parity_errors(mutated)))
+        # Reordered preserve tags fail.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['preserve'] = (
+            'resources|clock|actors|knowledge|choices|ui')
+        self.assertIn('transfer.parity',
+                      self._checks(transfer_parity_errors(mutated)))
+        # Empty forbidden list fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['forbidden'] = []
+        self.assertIn('transfer.parity',
+                      self._checks(transfer_parity_errors(mutated)))
 
 
 if __name__ == '__main__':

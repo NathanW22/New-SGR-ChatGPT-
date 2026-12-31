@@ -258,6 +258,278 @@ def _catalog_classes(catalog_src):
     return classes
 
 
+# --- D-006 / D-008 pre-fill fixtures (docs/width-targets.md) -------------
+# career.exercises.v1 pins the alternate exercise per aim by approved ID:
+# preparation, constrained rehearsal, verification, in that order. The
+# live PATHS/GENERAL sequences in tools/ambitions.py stay the default
+# until ChatGPT wires versioned selection with a legacy default.
+CAREER_EXISTING_PATHS = {
+    'Build a business': ('Cost a pilot order', 'Estimate break-even volume',
+                         'Draft a supplier fallback'),
+    'Master a discipline': ('Isolate a weak technique',
+                            'Repeat it under time pressure',
+                            'Run a blind proficiency test'),
+    'Protect family': ('Map evacuation routes', 'Run a blackout drill',
+                       'Rehearse a failed rendezvous'),
+    'Discover lost knowledge': ('Index practice fragments',
+                                'Compare contradictory copies',
+                                'Build a translation key'),
+    'Earn recognition': ('Rehearse a demonstration', 'Prepare a portfolio',
+                         'Practice answering objections'),
+    'Pay off a debt': ('Review expenses', 'Draft an installment budget',
+                       'Test a reduced-income plan'),
+    'Find a missing friend': ('Rehearse a trace on invented records',
+                              'Test a false lead',
+                              'Practice a discreet inquiry'),
+    'Secure a home': ('Compare sample leases', 'Model a deposit plan',
+                      'Check a mock housing contract'),
+    'Explore distant worlds': ('Chart a simulated jump',
+                               'Model a fuel shortage',
+                               'Plot an emergency return'),
+    'Mentor a successor': ('Draft an introductory lesson',
+                           'Design a supervised drill',
+                           'Prepare a final assessment'),
+    'Expose corruption': ('Audit a practice ledger',
+                          'Test a false allegation',
+                          'Rehearse witness protection'),
+    'Retire peacefully': ('Review recurring costs',
+                          'Price a reduced workload',
+                          'Design a handover checklist'),
+}
+CAREER_GENERAL = ('Practice a core technique', 'Identify a recurring error',
+                  'Retest under pressure')
+CAREER_INCOME = {'Build a business', 'Pay off a debt', 'Secure a home',
+                 'Retire peacefully'}
+CAREER_APPROVED = {
+    'EX001': ('Build a business', ('Sketch a sample offer', 'Rehearse a supply delay', 'Audit a mock invoice')),
+    'EX002': ('Master a discipline', ('Record a baseline attempt', 'Practice with a handicap', 'Compare a timed retest')),
+    'EX003': ('Protect family', ('List essential contacts', 'Drill a silent departure', 'Verify contact check-ins')),
+    'EX004': ('Discover lost knowledge', ('Sort sample excerpts', 'Reconcile variant spellings', 'Test the key on a passage')),
+    'EX005': ('Earn recognition', ('Outline a sample talk', 'Present to a mock panel', 'Review recorded feedback')),
+    'EX006': ('Pay off a debt', ('Catalogue sample obligations', 'Simulate a missed payment', 'Verify a revised schedule')),
+    'EX007': ('Find a missing friend', ('Build a mock timeline', 'Follow a decoy trail', 'Check an inquiry script')),
+    'EX008': ('Secure a home', ('List housing requirements', 'Inspect a sample dwelling', 'Verify sample occupancy terms')),
+    'EX009': ('Explore distant worlds', ('Prepare a sample manifest', 'Navigate a simulated detour', 'Verify return contingencies')),
+    'EX010': ('Mentor a successor', ('Assess sample starting skills', 'Coach a timed exercise', 'Review a learner self-assessment')),
+    'EX011': ('Expose corruption', ('Map sample approval chains', 'Trace a planted discrepancy', 'Verify a redacted summary')),
+    'EX012': ('Retire peacefully', ('Inventory sample commitments', 'Trial a lighter schedule', 'Verify a succession note')),
+}
+# transfer.parity.v1 pins one synthetic round trip per view x direction.
+# Owners: tools/campaign_handoff.py + lib/core/campaign_folder.dart;
+# ChatGPT owns the transfer adapters. No new runtime verbs.
+TRANSFER_PRESERVE = 'clock|resources|actors|knowledge|choices|ui'
+TRANSFER_VIEWS = ('Intel', 'Galaxy', 'Missions', 'Ship', 'History')
+TRANSFER_DIRECTIONS = ('portable-to-linked', 'linked-to-portable')
+TRANSFER_SCENARIOS = ('resume', 'interrupted', 'retry')
+TRANSFER_APPROVED = {
+    'TP001': ('Intel', 'portable-to-linked', 'resume'),
+    'TP002': ('Galaxy', 'portable-to-linked', 'interrupted'),
+    'TP003': ('Missions', 'portable-to-linked', 'retry'),
+    'TP004': ('Ship', 'portable-to-linked', 'resume'),
+    'TP005': ('History', 'portable-to-linked', 'interrupted'),
+    'TP006': ('Intel', 'linked-to-portable', 'retry'),
+    'TP007': ('Galaxy', 'linked-to-portable', 'resume'),
+    'TP008': ('Missions', 'linked-to-portable', 'interrupted'),
+    'TP009': ('Ship', 'linked-to-portable', 'retry'),
+    'TP010': ('History', 'linked-to-portable', 'resume'),
+}
+
+
+def _fixture_envelope_errors(fixture, schema, source, check_name):
+    errors = []
+    if not isinstance(fixture, dict):
+        return [(check_name, 'fixture', 'fixture must be a JSON object')]
+    if fixture.get('schema') != schema:
+        errors.append((check_name, 'schema',
+                       f"schema must be {schema!r}, got "
+                       f"{fixture.get('schema')!r}"))
+    if fixture.get('source') != source:
+        errors.append((check_name, 'source',
+                       f"source must be {source!r}, got "
+                       f"{fixture.get('source')!r}"))
+    revision = fixture.get('revision')
+    if not (isinstance(revision, str)
+            and re.fullmatch(r'[0-9a-f]{40}', revision)):
+        errors.append((check_name, 'revision',
+                       'revision must be the 40-hex source commit'))
+    if not isinstance(fixture.get('rows'), list):
+        errors.append((check_name, 'rows', 'rows must be a list'))
+    return errors
+
+
+def career_exercise_errors(fixture, paths, general, income):
+    """D-006 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'career.exercises'
+    errors = _fixture_envelope_errors(
+        fixture, 'career.exercises.v1', 'tools/ambitions.py', name)
+    # Existing sequences are preserved verbatim until selection is wired.
+    if paths != CAREER_EXISTING_PATHS:
+        errors.append((name, 'PATHS',
+                       'live PATHS drifted from the preserved 12x3 '
+                       'sequences; alternates never rewrite the default'))
+    if tuple(general or ()) != CAREER_GENERAL:
+        errors.append((name, 'GENERAL',
+                       'GENERAL fallback drifted from its preserved steps'))
+    if set(income or ()) != CAREER_INCOME:
+        errors.append((name, 'INCOME', 'INCOME aim set drifted'))
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 12:
+        errors.append((name, 'rows',
+                       f'career exercises must hold 12 rows, got {len(rows)}'))
+    existing = {step.strip().lower()
+                for seq in CAREER_EXISTING_PATHS.values() for step in seq}
+    existing |= {step.strip().lower() for step in CAREER_GENERAL}
+    seen_ids, seen_aims, seen_steps = set(), set(), set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'career row must be an object'))
+            continue
+        row_id, aim = row.get('id'), row.get('aim')
+        steps, tags = row.get('steps'), row.get('tags')
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'EX\d{3}', row_id)) or row_id == 'EX000':
+            errors.append((name, str(row_id),
+                           'id must be EX plus three digits, never the '
+                           'EX000 example'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id), 'duplicate exercise id'))
+        seen_ids.add(row_id)
+        if aim not in CAREER_EXISTING_PATHS:
+            errors.append((name, str(row_id),
+                           f'unknown aim {aim!r}; aims are the exact '
+                           f'PATHS strings'))
+        if aim in seen_aims:
+            errors.append((name, str(row_id), f'duplicate aim {aim!r}'))
+        seen_aims.add(aim)
+        if tags != 'practice|alternate':
+            errors.append((name, str(row_id),
+                           "tags must be the literal 'practice|alternate'"))
+        if not (isinstance(steps, list) and len(steps) == 3
+                and all(isinstance(s, str) and s.strip() for s in steps)):
+            errors.append((name, str(row_id),
+                           'steps must be three distinct ordered strings'))
+            continue
+        if len({s.strip().lower() for s in steps}) != 3:
+            errors.append((name, str(row_id), 'steps must be distinct'))
+        # Phase order is pinned by approved ID: preparation, constrained
+        # rehearsal, verification. A reordered stage fails here.
+        if CAREER_APPROVED.get(row_id) != (aim, tuple(steps)):
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(aim or preparation/rehearsal/verification '
+                           'order)'))
+        for step in steps:
+            key = step.strip().lower()
+            if key in existing:
+                errors.append((name, str(row_id),
+                               f'step {step!r} repeats an existing or '
+                               f'fallback step'))
+            if key in seen_steps:
+                errors.append((name, str(row_id),
+                               f'step {step!r} repeats within the '
+                               f'alternate set'))
+            seen_steps.add(key)
+            if re.search(r'\b(xp|rank|credits?)\b', key):
+                errors.append((name, str(row_id),
+                               f'step {step!r} grants XP, rank or money; '
+                               f'exercises are practice only'))
+    for aim in sorted(set(CAREER_EXISTING_PATHS) - seen_aims):
+        errors.append((name, aim, f'omitted aim {aim!r}: 12 aims x 3 '
+                                  f'alternate steps required'))
+    for row_id in sorted(set(CAREER_APPROVED) - seen_ids):
+        errors.append((name, row_id, f'omitted approved exercise {row_id}'))
+    return errors
+
+
+def transfer_parity_errors(fixture):
+    """D-008 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'transfer.parity'
+    errors = _fixture_envelope_errors(
+        fixture, 'transfer.parity.v1', 'tools/campaign_handoff.py', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 10:
+        errors.append((name, 'rows',
+                       f'transfer parity must hold 10 rows, got {len(rows)}'))
+    seen_ids, seen_combos, seen_markers = set(), set(), set()
+    scenarios = {direction: set() for direction in TRANSFER_DIRECTIONS}
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'transfer row must be an object'))
+            continue
+        row_id = row.get('id')
+        view, direction = row.get('view'), row.get('direction')
+        scenario = row.get('scenario')
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'TP\d{3}', row_id)):
+            errors.append((name, str(row_id),
+                           'id must be TP plus three digits'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id), 'duplicate transfer id'))
+        seen_ids.add(row_id)
+        if view not in TRANSFER_VIEWS:
+            errors.append((name, str(row_id),
+                           f'unknown view {view!r}; views are '
+                           f'{list(TRANSFER_VIEWS)}'))
+        if direction not in TRANSFER_DIRECTIONS:
+            errors.append((name, str(row_id),
+                           f'unknown direction {direction!r}'))
+        if scenario not in TRANSFER_SCENARIOS:
+            errors.append((name, str(row_id),
+                           f'unknown scenario {scenario!r}'))
+        combo = (view, direction)
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate combination {view} x {direction}'))
+        seen_combos.add(combo)
+        if direction in scenarios and scenario in TRANSFER_SCENARIOS:
+            scenarios[direction].add(scenario)
+        if TRANSFER_APPROVED.get(row_id) != (view, direction, scenario):
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(view/direction/scenario)'))
+        if row.get('preserve') != TRANSFER_PRESERVE:
+            errors.append((name, str(row_id),
+                           f'preserve must be exactly '
+                           f'{TRANSFER_PRESERVE!r} in that order'))
+        forbidden = row.get('forbidden')
+        if not (isinstance(forbidden, list) and forbidden
+                and all(isinstance(m, str)
+                        and re.fullmatch(r'[A-Z][A-Z0-9_]+', m)
+                        for m in forbidden)):
+            errors.append((name, str(row_id),
+                           'forbidden must be a nonempty list of private '
+                           'marker strings'))
+        else:
+            if len(set(forbidden)) != len(forbidden):
+                errors.append((name, str(row_id),
+                               'forbidden markers must be distinct'))
+            for marker in forbidden:
+                if marker in seen_markers:
+                    errors.append((name, str(row_id),
+                                   f'forbidden marker {marker} repeats '
+                                   f'across rows'))
+                seen_markers.add(marker)
+    expected = {(v, d) for v in TRANSFER_VIEWS
+                for d in TRANSFER_DIRECTIONS}
+    for view, direction in sorted(expected - seen_combos):
+        errors.append((name, f'{view}|{direction}',
+                       f'missing combination {view} x {direction}'))
+    for direction in TRANSFER_DIRECTIONS:
+        missing = set(TRANSFER_SCENARIOS) - scenarios[direction]
+        if missing:
+            errors.append((name, direction,
+                           f'scenario coverage for {direction} misses '
+                           f'{sorted(missing)}; resume, interrupted and '
+                           f'retry each appear at least once per direction'))
+    for row_id in sorted(set(TRANSFER_APPROVED) - seen_ids):
+        errors.append((name, row_id, f'omitted approved transfer {row_id}'))
+    return errors
+
+
 def check(root):
     root = Path(root)
     rep = Report()
@@ -3535,6 +3807,35 @@ def check(root):
             rep.error('qol.menu', 'menu_complete',
                       'QoL /menu example disagrees with live '
                       'readCommands')
+
+
+    # D-006 career exercises + D-008 transfer parity pre-fills
+    # (docs/width-targets.md). Provisional fixtures: nothing reads them
+    # at runtime and they are never narrator-bound.
+    career_src = _read(root, 'test/fixtures/career_exercises.json')
+    if not career_src:
+        rep.skipped.append('career exercises fixture (absent)')
+    else:
+        ambitions_src = _read(root, 'tools/ambitions.py')
+        for check_name, key, message in career_exercise_errors(
+                json.loads(career_src),
+                _py_literal(ambitions_src, 'PATHS'),
+                _py_literal(ambitions_src, 'GENERAL'),
+                _py_literal(ambitions_src, 'INCOME')):
+            rep.error(check_name, key, message)
+
+    transfer_src = _read(root, 'test/fixtures/transfer_parity.json')
+    if not transfer_src:
+        rep.skipped.append('transfer parity fixture (absent)')
+    else:
+        for check_name, key, message in transfer_parity_errors(
+                json.loads(transfer_src)):
+            rep.error(check_name, key, message)
+        folder_src = _read(root, 'lib/core/campaign_folder.dart')
+        if 'campaignRecords' not in folder_src:
+            rep.error('transfer.parity', 'campaign_folder.dart',
+                      'co-owner lib/core/campaign_folder.dart no longer '
+                      'declares campaignRecords; re-review D-008 owners')
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
