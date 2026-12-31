@@ -1,3 +1,5 @@
+import 'generator_contract.dart';
+import 'gear_tables.dart';
 import 'story_focus.dart';
 import 'class_options.dart';
 import 'dart:convert';
@@ -201,9 +203,12 @@ class GenerationBatch {
       required bool hasGate,
       List<RecordMap> residents = const [],
       List<String> history = const []}) {
+    checkGeneratorVersion(request);
+    final versioned = request.containsKey('generatorVersion');
     if (request['locationId'] != location ||
         request.keys.any((k) => !{
               'locationId',
+              'generatorVersion',
               'npcRequests',
               'gateRequest',
               'npcRepairs'
@@ -276,7 +281,8 @@ class GenerationBatch {
 
     final npcs = <RecordMap>[];
     for (var i = 0; i < list.length; i++) {
-      final (reason, locks) = unpack(list[i]);
+      final (reason, supplied) = unpack(list[i]);
+      final locks = versioned ? resolveLabels(supplied) : supplied;
       if (locks.containsKey('primary') ||
           locks.containsKey('exclusive') ||
           portraitKeys.any(locks.containsKey) && !allowPortraitLocks)
@@ -297,6 +303,9 @@ class GenerationBatch {
     if (request['gateRequest'] != null) {
       if (hasGate || !sites.containsKey(location))
         throw const FormatException('Use an existing Gate or valid Gate site');
+      if (versioned && !GearTables.loaded)
+        throw const FormatException(
+            'Verified Gate equipment tables required for versioned generation.');
       final (reason, l) = unpack(request['gateRequest']);
       if (l.keys.any((k) =>
           !['rank', 'size', 'classification', 'entityType', 'bleeding']

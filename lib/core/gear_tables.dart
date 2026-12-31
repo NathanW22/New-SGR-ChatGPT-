@@ -1,23 +1,29 @@
 import 'dart:convert';
 
-/// Generated gear tables: the 342-item gear registry and the rank x role
-/// gate loot pools, built from the canonical SGR sheets (Weapons, Armor,
-/// Accessories). Sheets stay canonical; regenerate the JSON assets after
-/// any sheet publish. Both tables are optional at runtime: when they fail
-/// to load, spawns keep their signature weapons and equipment resolution
-/// falls back to the hardcoded gear.
+import 'package:crypto/crypto.dart';
+import 'gear_contract.dart';
+
+/// Only publish a coherent, reproducible pair. Unversioned callers retain
+/// signature equipment fallback. Explicit replay requires a verified pair.
 class GearTables {
   static Map<String, dynamic> registry = const {};
   static Map<String, dynamic> pools = const {};
+
+  static String? get revision => loaded ? gearRevision : null;
 
   static bool get loaded => registry.isNotEmpty;
 
   static Future<void> load(Future<String> Function(String) readAsset) async {
     try {
-      final reg = jsonDecode(await readAsset('assets/gear_registry.json'))
-          as Map<String, dynamic>;
-      final loot = jsonDecode(await readAsset('assets/gate_loot_pools.json'))
-          as Map<String, dynamic>;
+      final source = await readAsset('assets/gear_registry.json');
+      final table = await readAsset('assets/gate_loot_pools.json');
+      if (sha256.convert(utf8.encode(source)).toString() != registryPin ||
+          sha256.convert(utf8.encode(table)).toString() != lootPin) {
+        throw const FormatException(
+            'Gear and loot assets differ from their reviewed revisions.');
+      }
+      final reg = jsonDecode(source) as Map<String, dynamic>;
+      final loot = jsonDecode(table) as Map<String, dynamic>;
       final items = reg['gear'] as Map<String, dynamic>;
       final ranks = loot['pools'] as Map<String, dynamic>;
       for (final roles in ranks.values) {

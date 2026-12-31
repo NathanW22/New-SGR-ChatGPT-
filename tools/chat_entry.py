@@ -199,6 +199,9 @@ def main():
     elif cmd=='views' and len(args)<=1:
         from campaign_handoff import views
         data=views(SAVE,*args)
+    elif cmd=='device' and len(args)==1:
+        from campaign_handoff import stage_device
+        data=stage_device(SAVE,Path(args[0]))
     elif cmd=='transfer' and len(args) in (1,2):
         from campaign_handoff import export,views
         source=Path(args[1]).resolve() if len(args)==2 else SAVE
@@ -245,7 +248,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, pursuits, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], device NEW_FOLDER, transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, pursuits, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

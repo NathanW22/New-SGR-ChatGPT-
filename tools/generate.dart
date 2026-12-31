@@ -1,4 +1,5 @@
 import '../lib/core/creation_preview.dart';
+import '../lib/core/generator_contract.dart';
 import '../lib/core/gate_dossier.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -18,7 +19,11 @@ Future<void> main(List<String> args) async {
       return;
     }
     if (args.contains('--options')) {
-      stdout.writeln(jsonEncode(options(null)));
+      stdout.writeln(jsonEncode({
+        ...options(null),
+        'generatorVersion': generatorVersion,
+        'labelLocks': labelLocks
+      }));
       return;
     }
     final input =
@@ -27,6 +32,8 @@ Future<void> main(List<String> args) async {
       stdout.writeln(jsonEncode(creationPreview(input)));
       return;
     }
+    if (input.containsKey('generatorVersion'))
+      throw const FormatException('Put generatorVersion inside request.');
     final request = input['request'] as RecordMap;
     final location = request['locationId'] as String;
     final residents = List<RecordMap>.from(input['residents'] ?? []);
@@ -59,6 +66,12 @@ Future<void> main(List<String> args) async {
         : args.contains('--engine')
             ? {
                 'private': true,
+                if (request.containsKey('generatorVersion'))
+                  'generation': {
+                    'version': generatorVersion,
+                    'drawPolicy': 'legacy-keyed-v1',
+                    if (batch.gate != null) 'gearSource': GearTables.revision,
+                  },
                 'npcs': batch.npcs,
                 'gate': batch.gate,
                 'proposals': [

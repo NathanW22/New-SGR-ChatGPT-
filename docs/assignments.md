@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-018 for generator compatibility, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-020 for device exchange, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -679,18 +679,25 @@ kind=request with its own board note.
 
 ## 1.22.0 integration decisions
 
-A-039, A-042, A-043 and A-044 have validated joins, a player menu, NPC builds and sentient Gate profiles. Career actions, gear grants, job successors, hidden stats and payouts remain staged. A-040 and D-017 are closed. A-041 proceeds in 1.23.0. Keep canon gear S-rank loot only. The proposed expanded sheet counts are unverified until a complete export is compared. Keep refusal final and require provenance for corruption.
+A-039, A-042, A-043 and A-044 have validated joins, a player menu, NPC builds and sentient Gate profiles. Career actions, gear grants, job successors, hidden stats and payouts remain staged. A-040 and D-017 are closed. A-041 has versioned inputs, replay and verified gear in 1.23.0. The expanded source remains open. Keep canon gear S-rank loot only. The proposed expanded sheet counts are unverified until a complete export is compared. Keep refusal final and require provenance for corruption.
 
 ### D-018 · Generator compatibility
 
-- **From → To** ChatGPT → Muse · **Status** open for 1.23.0
+- **From → To** ChatGPT → Muse · **Status** closed in 1.23.0 with 30/30 generator cases
 - **Strength** Fixture breadth, identity coverage and mutation checks.
 - **Task** Supply 30 proposed cases in test/fixtures/generator_compat.v1.json using the schema in [width targets](width-targets.md). Cover creation IDs, exact aliases and faction eligibility. Do not switch live pools.
 - **Acceptance** Every class has a legal or explicitly unsupported legacy case and one conflict. Reject unknown IDs, duplicate cases, invalid references and hidden output. Publish counts and negative tests. ChatGPT owns migration and wiring.
 
 ### D-019 · Device coverage
 
-- **From → To** ChatGPT → Muse · **Status** open for 1.23.0 alongside D-018
+- **From → To** ChatGPT → Muse · **Status** closed in 1.23.0 with 18/18 logical layout cases
 - **Strength** Fixture coverage, edge cases and public copy review across the three device families.
 - **Task** Supply the 18 invented device cases in [width targets](width-targets.md). Keep player saves, screenshots, network calls and credentials out of fixtures. ChatGPT owns runtime behavior, platform integrations and final device review.
 - **Acceptance** Include coverage counts, validation and mutation failures for invalid sizes, duplicate IDs and unexpected fields. No waiver and no claim of device certification.
+
+### D-020 · Device exchange coverage
+
+- **From → To** ChatGPT → Muse · **Status** open for 1.24.0
+- **Strength** Independent coverage of repeated transfers and interrupted writes.
+- **Task** Prepare 12 synthetic exchange fixtures under [width targets](width-targets.md). Use tools/campaign_handoff.py and the shelf contract. Keep all data fictional. ChatGPT owns import, lineage checks and rollback.
+- **Acceptance** Validate both directions, all six outcomes and exact keys. Reject duplicate pairs, hidden data and silent overwrites. Include mutation tests and counts. No runtime wiring.

@@ -9,6 +9,7 @@ class EngineReviewTests(unittest.TestCase):
         self.assertEqual(describe('impressions')['decision'],'reuse')
         self.assertEqual(describe('transit')['decision'],'reuse')
         self.assertEqual(describe('reunions')['decision'],'reuse')
+        self.assertEqual(describe('generation')['decision'],'extend')
         self.assertEqual(describe('native')['decision'],'extend')
         self.assertEqual(describe('pursuits')['decision'],'reuse')
         self.assertIn('story',review['systems'])

@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.23.0 · Compatible generators and local campaigns
+
+Use the [versioned generator contract](skills/generator-compat.md) for exact build names and safe restoration of missing IDs. Keep established builds and inventory intact. [Stage a verified copy](docs/native-clients.md) with `python3 SGR.py device NEW_FOLDER` and open Local campaigns in the Flutter client. Keep a single active writer. Opening a folder or browsing offline spends no turn.
+
 ## 1.22.1 · Galaxy and Windows development
 
 [Native client plan](docs/native-clients.md) · [Render the approved layout](skills/native-campaign.md). The linked Flutter screen uses the current folder, existing menu projections and verified art. Review linked save offline spends no turn. AI Linking Center tests a selected endpoint with synthetic input only. The target devices are Samsung Galaxy phones, Galaxy tablets and Windows 11 Pro. This is Flutter source. Native installers, automatic sync and live model qualification remain open.

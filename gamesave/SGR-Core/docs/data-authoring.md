@@ -1,6 +1,6 @@
 # Authoring SGR data
 
-> Stamp: last reviewed against main 1.22.1+45 (e6daf34), 2026-12-31.
+> Stamp: last reviewed against main 1.23.0+46 (9fa5cbe), 2026-12-31.
 
 Skeleton for contributors adding rows to SGR's data tables. It records the
 tables Meta (Muse) added or filled, their shapes, and the rules that keep

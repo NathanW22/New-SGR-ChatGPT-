@@ -5,6 +5,7 @@ import 'core/relay.dart';
 import 'contacts.dart';
 import 'core/campaign_folder.dart';
 import 'core/campaign_play.dart';
+import 'core/campaign_shelf.dart';
 import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'dart:convert';
@@ -22,10 +23,12 @@ class Play extends StatefulWidget {
   final Store store;
   final Narrator? narrator;
   final Directory? campaignDirectory;
+  final CampaignCard? selection;
   const Play(
       {super.key,
       required this.store,
       required this.narrator,
+      this.selection,
       this.campaignDirectory});
   @override
   State<Play> createState() => _PlayState();
@@ -39,6 +42,8 @@ class _PlayState extends State<Play> {
   Uint8List? portrait;
   static const requestedDirectory = String.fromEnvironment('SGR_CAMPAIGN_DIR');
   FolderCampaign? resolveFolder() {
+    if (widget.selection != null)
+      return FolderCampaign(widget.selection!.folder);
     if (widget.campaignDirectory != null)
       return FolderCampaign(widget.campaignDirectory!);
     final dir = Directory(requestedDirectory.isNotEmpty
@@ -73,7 +78,9 @@ class _PlayState extends State<Play> {
     try {
       if (loading) folder = resolveFolder();
       if (folder != null) {
-        final data = folder!.load(), ui = folder!.ui();
+        final (data, ui) = loading && widget.selection != null
+            ? widget.selection!.open()
+            : (folder!.load(), folder!.ui());
         if (mounted)
           setState(() {
             snapshot = data;

@@ -1,8 +1,22 @@
 import 'class_options.dart';
+import 'generator_contract.dart';
 
 /// Read-only menu. The second path is identity only. Existing custom entries
 /// remain in the creator and never implicitly acquire a mechanical perk.
 Map<String, dynamic> creationPreview(Map input) {
+  checkGeneratorVersion(input);
+  if (input.containsKey('generatorVersion')) {
+    input = resolveLabels(input)..remove('generatorVersion');
+    if (input.containsKey('pickNames')) {
+      final names = input.remove('pickNames');
+      if (names is! List || input.containsKey('picks'))
+        throw const FormatException(
+            'Supply one pair of specialty names or IDs.');
+      input['picks'] = [for (final name in names) exactId(perkNames, name)];
+    }
+    if (input['pathId'] != null && input['pathId'] == input['secondaryPathId'])
+      throw const FormatException('Select two distinct paths.');
+  }
   if (input.isEmpty) {
     return {'classes': classNames, 'paths': pathNames, 'custom': true};
   }
