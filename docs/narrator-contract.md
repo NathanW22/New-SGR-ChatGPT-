@@ -1,6 +1,6 @@
 # Narrator contract — one statement (Batch 3)
 
-> Stamp: last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30.
+> Stamp: last reviewed against main 1.17.0+35 (ea0225e), 2026-12-30.
 
 This is the single narrator contract. It supersedes the three divergent
 statements that grew up separately: the sandbox `narrativePolicy`
@@ -18,7 +18,7 @@ with a result, a fact, or the available choices, it complies in the prose
 and flags the disagreement — it never argues in prose and never overrides
 silently.
 
-## Implementation status · 1.16.1
+## Implementation status · 1.17.0
 
 All three scene hosts accept optional flags. Private diagnostics never enter a future prompt or gameplay digest. The offline board has no narrator endpoint. The remaining response shape below is the 1.17 target. Current linked scenes still require a matching location, objective and six distinct choices. Keep strict rejection of state changes until salvage has parity tests.
 

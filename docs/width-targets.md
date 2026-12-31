@@ -1,10 +1,22 @@
-# Pre-fill contracts for 1.17.0
+# Content contracts through 1.18.0
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
 These are proposed coverage targets for Muse. Counts refer to the named fixture or pool. Count distinct validated keys only. An empty future fixture says nothing about existing unit tests. No change here authorizes a campaign event, tuning, new canon or a runtime read of a test file.
 
 Submit each JSON file under `test/fixtures/` with `schema` equal to the exact contract name below, `source` set to the reviewed source path, `revision` the source commit, and `rows` a list. IDs are permanent, unique within the file and never recycled. Use UTF-8, pipe-separated tags where specified and exact case. Include an addition and a failing mutation for each validator in the same PR. Regenerate twice and compare bytes. Never send these tables to a narrator.
+
+## rebuild.faults.v1
+
+D-009 · 1.18.0 · 0/12 · `test/fixtures/rebuild_faults.json` · source `tools/update_game.py`. Cross `missing_projection|stale_projection|writer_busy|corrupt_snapshot` with `preflight|staging|before_publish`. Use one enum value per column. In that order assign RF001 through RF012, boundary varying fastest. Required row keys are id, fault, boundary, outcome, turn_delta and preserve. Outcomes are `repair_copy` for a recoverable projection before final validation, otherwise `abort`. Never publish after a last-moment fault. Preserve the original throughout. Use integer zero and literal `ledger|actors|knowledge|ui`. No game files, real secrets or fault execution. Submit validation and mutation evidence alongside rows.
+
+```json
+{"id":"RF001","fault":"missing_projection","boundary":"preflight","outcome":"repair_copy","turn_delta":0,"preserve":"ledger|actors|knowledge|ui"}
+```
+
+## 1.17 accepted coverage
+
+All 12 career rows, 20 portrait cases and 10 transfer cases are covered. The versioned runtime copy at `assets/career_exercises.json` matches its approved fixture. Refresh both together. Existing careers without exercise IDs retain the original plan. Historical intake specifications follow.
 
 ## career.exercises.v1
 

@@ -1,0 +1,712 @@
+{
+ "schema": "portrait.observation.v1",
+ "source": "tools/portrait_view.py",
+ "revision": "ea0225e33958cd4c5c8a49ff9fecd5ac21694e70",
+ "rows": [
+  {
+   "id": "PV001",
+   "category": "Equipped",
+   "event": "observed",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     "Survey scanner",
+     {
+      "name": "HIDDEN_EQUIPPED_OBSERVED",
+      "private": true
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ],
+    [
+     "Equipped",
+     "Survey scanner"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_EQUIPPED_OBSERVED"
+   ]
+  },
+  {
+   "id": "PV002",
+   "category": "Equipped",
+   "event": "unseen",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     "HIDDEN_EQUIPPED_UNSEEN"
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_EQUIPPED_UNSEEN"
+   ]
+  },
+  {
+   "id": "PV003",
+   "category": "Equipped",
+   "event": "unchanged",
+   "before": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_EQUIPPED_UNCHANGED",
+      "private": true
+     }
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_EQUIPPED_UNCHANGED",
+      "private": true
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_EQUIPPED_UNCHANGED"
+   ]
+  },
+  {
+   "id": "PV004",
+   "category": "Equipped",
+   "event": "cleared",
+   "before": {
+    "equipment": [
+     "Field coat",
+     "Utility belt"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_EQUIPPED_CLEARED",
+      "private": true
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_EQUIPPED_CLEARED"
+   ]
+  },
+  {
+   "id": "PV005",
+   "category": "Injury",
+   "event": "observed",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_INJURY_OBSERVED",
+      "private": true
+     }
+    ],
+    "injuries": [
+     {
+      "location": "left hand",
+      "visible_description": "bandaged"
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ],
+    [
+     "Injury",
+     "left hand · bandaged"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_INJURY_OBSERVED"
+   ]
+  },
+  {
+   "id": "PV006",
+   "category": "Injury",
+   "event": "unseen",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat"
+    ],
+    "injuries": [
+     {
+      "location": "right shoulder",
+      "visible_description": "HIDDEN_INJURY_UNSEEN"
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_INJURY_UNSEEN"
+   ]
+  },
+  {
+   "id": "PV007",
+   "category": "Injury",
+   "event": "unchanged",
+   "before": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_INJURY_UNCHANGED",
+      "private": true
+     }
+    ],
+    "injuries": [
+     {
+      "location": "left hand",
+      "visible_description": "bandaged"
+     }
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_INJURY_UNCHANGED",
+      "private": true
+     }
+    ],
+    "injuries": [
+     {
+      "location": "left hand",
+      "visible_description": "bandaged"
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ],
+    [
+     "Injury",
+     "left hand · bandaged"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_INJURY_UNCHANGED"
+   ]
+  },
+  {
+   "id": "PV008",
+   "category": "Injury",
+   "event": "cleared",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ],
+    "injuries": [
+     {
+      "location": "left hand",
+      "visible_description": "bandaged"
+     }
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_INJURY_CLEARED",
+      "private": true
+     }
+    ],
+    "injuries": [
+     {
+      "location": "left hand",
+      "visible_description": "bandaged",
+      "status": "healed"
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_INJURY_CLEARED"
+   ]
+  },
+  {
+   "id": "PV009",
+   "category": "Cybernetic",
+   "event": "observed",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_CYBERNETIC_OBSERVED",
+      "private": true
+     }
+    ],
+    "cybernetics": [
+     {
+      "location": "left forearm",
+      "visible_description": "brushed durasteel plating"
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ],
+    [
+     "Cybernetic",
+     "left forearm · brushed durasteel plating"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_CYBERNETIC_OBSERVED"
+   ]
+  },
+  {
+   "id": "PV010",
+   "category": "Cybernetic",
+   "event": "unseen",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat"
+    ],
+    "cybernetics": [
+     {
+      "location": "right eye",
+      "visible_description": "HIDDEN_CYBERNETIC_UNSEEN"
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_CYBERNETIC_UNSEEN"
+   ]
+  },
+  {
+   "id": "PV011",
+   "category": "Cybernetic",
+   "event": "unchanged",
+   "before": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_CYBERNETIC_UNCHANGED",
+      "private": true
+     }
+    ],
+    "cybernetics": [
+     {
+      "location": "left forearm",
+      "visible_description": "brushed durasteel plating"
+     }
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_CYBERNETIC_UNCHANGED",
+      "private": true
+     }
+    ],
+    "cybernetics": [
+     {
+      "location": "left forearm",
+      "visible_description": "brushed durasteel plating"
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ],
+    [
+     "Cybernetic",
+     "left forearm · brushed durasteel plating"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_CYBERNETIC_UNCHANGED"
+   ]
+  },
+  {
+   "id": "PV012",
+   "category": "Cybernetic",
+   "event": "cleared",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ],
+    "cybernetics": [
+     {
+      "location": "left forearm",
+      "visible_description": "brushed durasteel plating"
+     }
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_CYBERNETIC_CLEARED",
+      "private": true
+     }
+    ],
+    "cybernetics": [
+     {
+      "location": "left forearm",
+      "visible_description": "brushed durasteel plating",
+      "status": "removed"
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_CYBERNETIC_CLEARED"
+   ]
+  },
+  {
+   "id": "PV013",
+   "category": "Condition",
+   "event": "observed",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_CONDITION_OBSERVED",
+      "private": true
+     }
+    ],
+    "condition": "Rain-soaked"
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ],
+    [
+     "Condition",
+     "Rain-soaked"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_CONDITION_OBSERVED"
+   ]
+  },
+  {
+   "id": "PV014",
+   "category": "Condition",
+   "event": "unseen",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat"
+    ],
+    "condition": "HIDDEN_CONDITION_UNSEEN"
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_CONDITION_UNSEEN"
+   ]
+  },
+  {
+   "id": "PV015",
+   "category": "Condition",
+   "event": "unchanged",
+   "before": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_CONDITION_UNCHANGED",
+      "private": true
+     }
+    ],
+    "condition": "Rain-soaked"
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_CONDITION_UNCHANGED",
+      "private": true
+     }
+    ],
+    "condition": "Rain-soaked"
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ],
+    [
+     "Condition",
+     "Rain-soaked"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_CONDITION_UNCHANGED"
+   ]
+  },
+  {
+   "id": "PV016",
+   "category": "Condition",
+   "event": "cleared",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ],
+    "condition": "Rain-soaked"
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_CONDITION_CLEARED",
+      "private": true
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_CONDITION_CLEARED"
+   ]
+  },
+  {
+   "id": "PV017",
+   "category": "Disguise",
+   "event": "observed",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_DISGUISE_OBSERVED",
+      "private": true
+     }
+    ],
+    "disguise": {
+     "visible_description": "sealed helmet"
+    }
+   },
+   "expected": [
+    [
+     "Disguise",
+     "sealed helmet"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_DISGUISE_OBSERVED"
+   ]
+  },
+  {
+   "id": "PV018",
+   "category": "Disguise",
+   "event": "unseen",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ]
+   },
+   "after": {
+    "equipment": [
+     "Field coat"
+    ],
+    "disguise": {
+     "visible_description": "HIDDEN_DISGUISE_UNSEEN"
+    }
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_DISGUISE_UNSEEN"
+   ]
+  },
+  {
+   "id": "PV019",
+   "category": "Disguise",
+   "event": "unchanged",
+   "before": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_DISGUISE_UNCHANGED",
+      "private": true
+     }
+    ],
+    "disguise": {
+     "visible_description": "sealed helmet"
+    }
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_DISGUISE_UNCHANGED",
+      "private": true
+     }
+    ],
+    "disguise": {
+     "visible_description": "sealed helmet"
+    }
+   },
+   "expected": [
+    [
+     "Disguise",
+     "sealed helmet"
+    ]
+   ],
+   "revision": "keep",
+   "forbidden": [
+    "HIDDEN_DISGUISE_UNCHANGED"
+   ]
+  },
+  {
+   "id": "PV020",
+   "category": "Disguise",
+   "event": "cleared",
+   "before": {
+    "equipment": [
+     "Field coat"
+    ],
+    "disguise": {
+     "visible_description": "sealed helmet"
+    }
+   },
+   "after": {
+    "equipment": [
+     "Field coat",
+     {
+      "name": "HIDDEN_DISGUISE_CLEARED",
+      "private": true
+     }
+    ]
+   },
+   "expected": [
+    [
+     "Equipped",
+     "Field coat"
+    ]
+   ],
+   "revision": "replace",
+   "forbidden": [
+    "HIDDEN_DISGUISE_CLEARED"
+   ]
+  }
+ ]
+}

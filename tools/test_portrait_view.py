@@ -90,3 +90,34 @@ class Continuity(unittest.TestCase):
         self.assertEqual(list(details(dict(equipment={'hand':{'name':'Lamp'},'back':{'name':'Secret','visible':False}},
                                            injuries=[dict(location='ear',visible=False)]))),[('Equipped','Lamp')])
         self.assertEqual(list(details(dict(disguise=True,condition='Unknown'))),[('Disguise','Concealing attire')])
+
+class ObservationMatrix(unittest.TestCase):
+    def test_observation_contract(self):
+        from local_host import command
+        for row in json.loads((ROOT/'test/fixtures/portrait_observations.json').read_bytes())['rows']:
+            with self.subTest(row=row['id']),tempfile.TemporaryDirectory() as tmp:
+                self.save=Path(tmp)/'sample'
+                create(self.save)
+                origins={}
+                for i,patch in enumerate((row['before'],row['after'])):
+                    for kind in ('injuries','cybernetics'):
+                        for item in patch.get(kind,[]):
+                            item.update(id=kind,origin_action=origins.setdefault(kind,'visit-'+str(i)))
+                    if i:
+                        for k in ('disguise','condition'):
+                            if k in row['before']:
+                                patch.setdefault(k,None)
+                    snap=Continuity.observe(self,patch,i==0 or row['event']!='unseen')
+                    fp=snap['records']['appearance']['characters']['dispatcher']['known']
+                    if not i:
+                        initial=fp
+                self.assertEqual(fp==initial,row['revision']=='keep')
+                book=project(self.save,False)
+                native=json.loads(subprocess.check_output(command('contacts')+['--save',str(self.save)]))
+                self.assertEqual(book,native)
+                shown=book['contacts'][0]['appearance']
+                labels={'Equipped','Injury','Cybernetic','Condition','Disguise'}
+                self.assertEqual([[x['label'],x['value']] for x in shown if x['label'] in labels],row['expected'])
+                briefing=request(self.save,'dispatcher')['brief']
+                for marker in row['forbidden']:
+                    self.assertNotIn(marker,json.dumps([shown,briefing]))

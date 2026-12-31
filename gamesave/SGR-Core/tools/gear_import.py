@@ -48,7 +48,7 @@ INPUT = ROOT / 'test/fixtures/sheet_export.json'
 STAMP = ROOT / 'test/fixtures/sheet_export.stamp.json'
 GENERATOR = 'tools/gear_import.py'
 GENERATOR_VERSION = 1
-GAME = 'Star Gate Runner 1.16.1'
+GAME = 'Star Gate Runner 1.17.0'
 
 TIERS = ['E', 'D', 'C', 'B', 'A', 'S']
 # Tier -> flat bonus, calibrated to in-game anchors: generic Lightsaber
@@ -245,9 +245,15 @@ def role_match(role, e):
                 or (e['sheet'] == 'SGR_Accessories'
                     and e['effect'] in ('force', 'social', 'engineering')))
     if role == 'Elite':
+        # Duel-effect accessories (duelist attire, e.g. CLO-6033 Echani
+        # Duelist Silks) are martial-specialist gear like Blade/Vibro
+        # weapons; without this clause they matched no role at all and
+        # were unreachable in every pool. Guardian stays Force/blade.
         return (wc in ('Polearm', 'Heavy Melee', 'Vibro Weapon', 'Blade',
                        'Unarmed', 'Heavy Weapon')
                 or e['category'] == 'shield'
+                or (e['sheet'] == 'SGR_Accessories'
+                    and e['effect'] == 'duel')
                 or (e['sheet'] == 'SGR_Armor' and e['slot'] == 'chest'
                     and e['armor_value'] >= 4))
     if role == 'Guardian':

@@ -139,6 +139,22 @@ def main():
         data=choose(snap,int(args[0]),args[1] if len(args)==2 else None)
     elif cmd=='ship':
         data=inspect(snap['records'])
+    elif cmd=='views' and len(args)<=1:
+        from campaign_handoff import views
+        data=views(SAVE,*args)
+    elif cmd=='transfer' and len(args) in (1,2):
+        from campaign_handoff import export,views
+        source=Path(args[1]).resolve() if len(args)==2 else SAVE
+        if resume(source)['edit_pending']:
+            raise ValueError('Finish the UI edit first')
+        views(source)
+        data=export(source,Path(args[0]))
+    elif cmd=='restore' and len(args)==2:
+        from campaign_handoff import restore
+        destination=Path(args[1]).resolve()
+        if SAVE.resolve() in destination.parents or Path(args[1]).is_symlink():
+            raise ValueError('Choose a fresh directory outside the save')
+        data=restore(Path(args[0]),destination)
     elif cmd=='pack':
         require(len(args)==1,'Use pack NEW_FILE.zip')
         data=package(SAVE,Path(args[0]))
@@ -172,7 +188,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

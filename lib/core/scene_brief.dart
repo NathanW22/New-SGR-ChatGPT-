@@ -92,6 +92,7 @@ List<String> caseLines(Map intelligence) {
   if (books is! Map) return [];
   final lines = <String>[];
   for (final book in books.values.whereType<Map>()) {
+    if (!sceneVisible(book)) continue;
     final v = book['public'];
     if (v is! Map || !sceneVisible(v)) continue;
     lines.add("${v['title']} · ${v['location']} · ${v['stage']}");
@@ -105,7 +106,7 @@ List<String> caseLines(Map intelligence) {
       }
     }
     for (final item in v['disputes'] ?? []) {
-      if (item is Map && item['resolved_by'] == null) {
+      if (item is Map && sceneVisible(item) && item['resolved_by'] == null) {
         lines.add(
             "Disputed · ${item['issue']} · ${item['sources'].join(' / ')}");
       }

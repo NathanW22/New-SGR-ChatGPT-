@@ -129,18 +129,22 @@ def advance(r,state,old,start,now,action,excluded):
         same=period and period==work_period(prior)
         if not row and not same and who not in done:
             continue
+        new_track=not row
         if not row:
             row=dict(origin=origin,practice=0,jobs=[],**derive(origin,0,[]))
             verify_sheet(n,row)
             careers[who]=row
         if 'foundation' not in row:
             row['foundation']=ambitions.foundation(prior,row)
+            if new_track:
+                ambitions.pin_exercise(who,row['foundation'])
             ambitions.apply(n,row)
         elif ambitions.motive(n)!=row['foundation']['aim']:
             # A confirmed objective change supersedes the prior track without resetting earned levels.
             base=row['foundation']
             base.update(previous=base['aim'],aim=ambitions.motive(n),
                         projects=row['completed_projects'],contracts=len(row['jobs']))
+            ambitions.pin_exercise(who,base)
             row.pop('since',None)
             same=False
         before=row['practice'],len(row['jobs'])

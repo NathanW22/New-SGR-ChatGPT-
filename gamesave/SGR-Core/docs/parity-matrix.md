@@ -1,6 +1,6 @@
 # Parity host matrix — 1.17 fixture (Batch 3)
 
-> Stamp: last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30.
+> Stamp: last reviewed against main 1.17.0+35 (ea0225e), 2026-12-30.
 
 ROADMAP 1.17 PARITY: same decisions and mechanical outcomes on both
 hosts. Machine-readable matrix: `test/fixtures/parity_matrix.json`
@@ -10,7 +10,23 @@ checked). This doc is the readable summary; the fixture is canonical.
 Surfaces: folder host (`SGR.py` in the portable ZIP), Flutter Play on the
 shared folder, Flutter sandbox/SQLite, Gate Dispatch HTML.
 
-## Gaps flagged (recorded, not fixed here)
+## Verified folder exchange in 1.17.0
+
+From the extracted root, request one panel or omit its name to inspect all five.
+
+```sh
+python3 -B SGR.py views history
+python3 -B SGR.py transfer ../campaign-copy.zip
+python3 -B SGR.py restore ../campaign-copy.zip ../fresh-campaign
+```
+
+Close the writer and finish UI edits first. Keep the exchange private. It contains full campaign facts including secrets, the ledger, interface and artwork. The receiving release verifies a canonical re-export and compares the scene, six choices, layout revision and checkpoint with linked Play before publishing the new folder. Point linked Play at that folder. To export changes back from linked Play, use `python3 -B SGR.py transfer ../from-linked.zip ../fresh-campaign` and restore to another unused folder. If interrupted, leave the source intact and retry into an unused destination. A repeated import to an existing path is refused. The launcher continues to use its original campaign.
+
+For a new chat always use `python3 -B SGR.py pack ../complete-game.zip`. A snapshot exchange omits engine installation and cannot launch on its own. Use trusted saves from the matching release. Integrity checks detect corruption, they do not authenticate authors.
+
+`tools/test_parity.py` exercises 10 cases in both directions, with two export/import cycles per case, a real linked scene commit, repeated decisions and torn archives. It compares the entire committed ledger, UI bytes, resume and five views. The folder hosts share read projections. Linked Play still delegates mechanical decisions to the campaign host. SQLite and standalone browser sessions are outside this transfer contract.
+
+## Other host differences
 
 - **`assets/intel_cases.json` is not in `pubspec.yaml` assets.** Only
   `tools/intel.py` consumes it, so native Play cannot load intel cases.
@@ -22,8 +38,7 @@ shared folder, Flutter sandbox/SQLite, Gate Dispatch HTML.
 - Final scenes support private flags on the portable, linked and sandbox paths. Dispatch has no narrator endpoint.
 - **Narrator cards** reach the sandbox generation path and host context,
   but not the folder path or Dispatch.
-- **Menu surface**: 13 `readCommands` exist in folder Play; `/menu`
-  lists 8. QoL spec rows in `test/fixtures/polish_pack.json`.
+- **Menu surface**. Folder Play lists every other read command after the saved layout order. Portable views cover five panels.
 - **Save projection**: unknown records are dropped from projections and
   `schema != 1` is hard-rejected on both folder hosts; the
   accept-and-preserve fixture is a 1.17/1.18 item. Record/ledger list:

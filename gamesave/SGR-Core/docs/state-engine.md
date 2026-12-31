@@ -2,17 +2,17 @@
 
 Nathan's goal: take work off the narrator/host AI's plate, make it engine
 dependent, save tokens, give the AI headroom for immersive stories. Third
-batch, first half (state). **Spec + fixture + validator + one standalone
-tool; no engine wiring in this PR** (division of labor: ChatGPT creates the
-game; Muse adds data/fixtures/specs/tooling). Contract:
-`test/fixtures/state_engine.json`, checked by the presence-aware `state.*`
-section of `tools/cross_reference.py`. Roadmap: feeds 1.12 SOCIAL / 1.13
-INTEL; provisional until the receiving interfaces land
-(`docs/parallel-development.md`). Independent of PR #17 (Batch A) and
-PR #18 (Batch B); all three touch `tools/cross_reference.py` (appended
-presence-aware section before the placeholder sweep) and
-`test/fixtures/README.md` (one added row), so whichever merges later needs
-a trivial rebase of those two files.
+batch, first half (state). **Status (1.16.1): spec + fixture +
+validator + one standalone tool; consequences shipped in 1.13
+(`tools/consequences.py`), the remaining tables are unwired**
+(division of labor: ChatGPT creates the game; Muse adds
+data/fixtures/specs/tooling). Contract:
+`test/fixtures/state_engine.json`, checked by the presence-aware
+`state.*` section of `tools/cross_reference.py`. Roadmap: 1.12
+SOCIAL and 1.13 INTEL have shipped; the unwired remainder stays
+provisional until the receiving interfaces land in 1.17 PARITY
+(`docs/parallel-development.md`). Framing re-reviewed against main
+1.16.1+34 (`ea0225e`), 2026-12-30.
 
 ## Hard rule (Nathan, 2026-12-30)
 

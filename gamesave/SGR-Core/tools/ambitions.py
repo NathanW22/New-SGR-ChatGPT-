@@ -1,4 +1,7 @@
 """Private career plans and simultaneous hiring. Never narrate unobserved outcomes."""
+import hashlib
+import json
+from pathlib import Path
 from collections import Counter, defaultdict
 from campaign_save import require
 
@@ -22,6 +25,21 @@ GENERAL = ('Practice a core technique', 'Identify a recurring error', 'Retest un
 INCOME = {'Build a business','Pay off a debt','Secure a home','Retire peacefully'}
 PRIORITIES = ('AGI SEN STM','INT SEN STM','SEN INT AGI','INT AGI STM','STM STR VIT','INT STM SEN')
 LONG = {'AGI':'agility','SEN':'perception','STM':'endurance','INT':'intelligence','STR':'strength','VIT':'vitality'}
+
+
+EXERCISES={r['id']:r for r in json.loads(
+    (Path(__file__).resolve().parents[1]/'assets/career_exercises.json').read_bytes())['rows']}
+
+
+def pin_exercise(who,base):
+    # Only a new project track can draw a variant. Old saves retain their sequence.
+    base.pop('exercise',None)
+    aim=base['aim']
+    candidates=[None]+sorted(k for k,v in EXERCISES.items() if v['aim']==aim)
+    seed=hashlib.sha256(json.dumps([who,aim]).encode()).digest()
+    pick=candidates[int.from_bytes(seed[:8],'big')%len(candidates)]
+    if pick:
+        base['exercise']=pick
 
 
 def motive(n):
@@ -76,6 +94,8 @@ def check(n,row):
         require('allocation' not in row,'Missing NPC baseline')
         return  # Untouched pre-1.15 careers can be loaded without migration writes.
     base=row['foundation']
+    if 'exercise' in base and EXERCISES.get(base['exercise'],{}).get('aim')!=base['aim']:
+        raise ValueError('Exercise must match the saved objective')
     require(0<=base['projects']<=row['completed_projects'] and 0<=base['contracts']<=len(row['jobs'])
             and 0<=base['bank']<=row['earned_ap'] and len(base['order'])==len(set(base['order']))
             and set(base['order'])==set(base['stats']),'Invalid career baseline')
@@ -96,7 +116,7 @@ def agenda(row,losses=0):
     aim=base['aim']
     completed=row['completed_projects']-base['projects']
     paid=len(row['jobs'])-base['contracts']
-    sequence=PATHS.get(aim,GENERAL)
+    sequence=EXERCISES[base['exercise']]['steps'] if 'exercise' in base else PATHS.get(aim,GENERAL)
     step=completed%len(sequence)
     # Never treat a budget projection or practice scenario as a real-world success.
     next_task=sequence[step]

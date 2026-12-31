@@ -76,6 +76,17 @@ def resolve(records, previous=None, action=None, updates=None):
             entry['history'].append(rev); entry['current']=rev
         if cid==pc['id'] or change.get('observed') is True or (old is None and change.get('observed',True) and p.get('known',True) and not p.get('hidden') and not p.get('private')):
             previous_fp=entry.get('known')
+            if previous_fp and previous_fp!=fingerprint and cid!=pc['id']:
+                # Do not retire known artwork for changes concealed from the observer.
+                from portrait_view import details
+                def observed(v):
+                    extra={} if v.get('disguise') else {k:x for k,x in v.items()
+                           if k not in ('equipment','injuries','cybernetics','disguise','condition')}
+                    return list(details(v)),extra
+                last=public(state,cid)['appearance']
+                if last and observed(last['visual'])==observed(visual):
+                    entry['observed_turn']=records['clock_state']['turn']
+                    continue
             if previous_fp!=fingerprint:
                 entry['observed_count']=entry.get('observed_count',int(bool(previous_fp)))+1
                 entry['observed_turn']=records['clock_state']['turn']

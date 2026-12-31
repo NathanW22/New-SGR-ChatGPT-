@@ -58,7 +58,10 @@ class RegistryTests(unittest.TestCase):
                     item = REGISTRY[option['name']]
                     self.assertFalse(item['named'])
                     self.assertIn(item['tier'],meta['tier_bands'][rank])
-        self.assertEqual(total,1226)
+        self.assertEqual(total,1230)
+        placements={(rank,role):opt['weight'] for rank,roles in pools.items()
+                    for role,items in roles.items() for opt in items if opt['name']=='Echani Duelist Silks'}
+        self.assertEqual(placements,{('B','Elite'):30,('A','Elite'):15,('S','Elite'):6,('EX','Elite'):6})
 
     def test_both_hands(self):
         self.wear('off','Grapple Launcher')

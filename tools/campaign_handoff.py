@@ -93,6 +93,73 @@ def export(root, target):
     return locked(root,work)
 
 
+def views(root, name=None):
+    """Compare the linked engine's read with the portable resume before showing a view."""
+    import json
+    import subprocess
+    from local_host import command
+    card=resume(root)
+    native=json.loads(subprocess.check_output(command('campaign_check')+[str(root),'--views']))
+    expected=dict(revision=card['revision'],sha256=card['checkpoint'],layoutRevision=card['ui_revision'],
+                  scene=dict(prose=card['prose'],objective=card['objective'],
+                             locationId=card['location'],choices=card['choices']))
+    panels=native.pop('views')
+    if native!=expected:
+        raise ValueError('Host reads differ. Reopen the current checkpoint before continuing.')
+    if name is not None:
+        name=name.lower().lstrip('/')
+        if name not in panels:
+            raise ValueError('Choose intel, galaxy, missions, ship or history')
+        panels={name:panels[name]}
+    return dict(revision=card['revision'],checkpoint=card['checkpoint'],views=panels)
+
+
+def restore(source,target):
+    """Validate an exact snapshot exchange in isolation. Never import an installed engine."""
+    import stat
+    from hashlib import sha256
+    target=target.absolute()
+    if target.is_symlink() or target.exists():
+        raise FileExistsError(target)
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        base=Path(tmp)
+        folder=base/'gamesave'
+        hashes={}
+        with zipfile.ZipFile(source) as archive:
+            infos=archive.infolist()
+            if len(infos)>10000 or sum(i.file_size for i in infos)>512*1024*1024:
+                raise ValueError('Snapshot exceeds exchange limits')
+            for info in infos:
+                name=info.filename
+                parts=name.split('/')
+                if (len(parts)<2 or parts[0]!='gamesave' or name in hashes or
+                    any(p in ('','.','..') or ':' in p or chr(92) in p for p in parts) or
+                    name!=info.orig_filename or stat.S_IFMT(info.external_attr>>16) not in (0,stat.S_IFREG)):
+                    raise ValueError('Invalid exchange member')
+                path=base.joinpath(*parts)
+                path.parent.mkdir(parents=True,exist_ok=True)
+                data=archive.read(info)
+                with path.open('xb') as output:
+                    output.write(data)
+                hashes[name]=sha256(data).digest()
+        if not (folder/SNAPSHOT).is_file() or resume(folder)['edit_pending']:
+            raise ValueError('Use a completed snapshot exchange')
+        # Canonical re-export checks projections, observed artwork and generation provenance.
+        rebuilt=base/'repacked.zip'
+        receipt=export(folder,rebuilt)
+        with zipfile.ZipFile(rebuilt) as archive:
+            if hashes!={n:sha256(archive.read(n)).digest() for n in archive.namelist()}:
+                raise ValueError('Unexpected file or incompatible campaign projection')
+        result=views(folder)
+        if result['checkpoint']!=receipt['sha256']:
+            raise ValueError('Checkpoint changed during transfer')
+        if target.exists() or target.is_symlink():
+            raise FileExistsError(target)
+        folder.rename(target)
+    return dict(restored=str(target),revision=result['revision'],checkpoint=result['checkpoint'],
+                views=list(result['views']))
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--save',type=Path,required=True)

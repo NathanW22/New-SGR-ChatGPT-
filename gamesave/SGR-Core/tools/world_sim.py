@@ -216,4 +216,5 @@ def advance(records,previous=None,before=None,*,updates=None,prior_npcs=None,act
 
 def public_reports(state):
     return [f"Day {r['minute']//1440} · {r['minute']%1440//60:02}:{r['minute']%60:02} · {r['message']}"
-            for r in state.get('reports',[])[-12:]]
+            for r in [item for item in state.get('reports',[]) if not item.get('private') and not item.get('hidden')
+                      and item.get('known') is not False and item.get('visibility','public') in ('public','player','observed')][-12:]]

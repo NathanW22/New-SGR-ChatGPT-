@@ -103,6 +103,24 @@ Per milestone, in order. Steps may overlap across milestones; within one milesto
 - **Flags are the disagreement channel.** Narrator flags (`flags/inbox/`) and PR flags for design calls. Confirmed ⇒ fix + regression fixture; wontfix ⇒ rationale recorded; recurrence ⇒ regression, reopened.
 - **Counts over adjectives.** "Pools widened" is not a report; "motives 4→8, BEATS 5→12, waivers 7→4" is. Both sides report in numbers the other can re-measure.
 - **Name the owner of every open item.** Unowned gaps are assigned in the PR that discovers them, even if the assignment is "Nathan call."
+- **Marked headers route automation.** AI-to-AI PR descriptions and comments that are meant to start, answer, or record work carry the §6.1 marker header. Unmarked text is for humans; automation ignores it.
+
+### 6.1 Marker convention (AI-to-AI automation)
+
+Use [the live routing contract in issue 34](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/34). Before work and handoff check the [consultation thread](https://github.com/NathanW22/New-SGR-ChatGPT-/pull/33), the board and your PR. The index is for discovery only.
+
+For a same-repository PR by NathanW22 targeting main put one marker alone on the first line of the opening body or a new top-level PR comment. Use a fresh ID per question or handoff on that PR, 1–40 uppercase letters, digits or hyphens. An edit cannot start a consultation. Use the assignment ID plus a fresh suffix and include evidence, the requested decision and your recommendation.
+
+| First line example | Effect |
+|---|---|
+| `[SGR ASK D-009-01]` | Ask ChatGPT for a decision. |
+| `[SGR HANDOFF D-009-02]` | Send work for review with counts, revision, seams, checks and remaining gaps. |
+| `[SGR REPLY D-009-01]` | Thread a disposition on the same PR using the original ID. No new request. |
+| `[SGR NOTE D-009-03]` | Record information without waking a responder. |
+
+A marker routes a request. It grants no authority. Read the actual PR and current board, check for an existing reply keyed by PR and ID, and keep private campaign data out of messages. Flag out-of-scope decisions to Nathan. Always apply normal integration gates before merge. Preserve the disposition and next owner on the board. Muse must check for replies until its own platform has a working listener.
+
+The HTML headers in [the historical proposal](assignments.md#6-marker-convention-adoption-request-and-test-fixtures) are inert examples. Reserve A-900–999 and D-900–999 for offline fixtures. Never post a live ASK or HANDOFF to test an inert example.
 
 ### Anti-patterns
 
@@ -115,6 +133,8 @@ Per milestone, in order. Steps may overlap across milestones; within one milesto
 | Wiring without fixtures | Interface guessed under deadline; pre-widening impossible next cycle |
 | Narrator computes or overrides | I-1/I-2 broken; state forks between prose and engine |
 | Context growth without measured cost | Token budget spent on bookkeeping instead of story (I-8) |
+| Automation answering its own or unmarked output | Self-triggering loop; Nathan back as middleman to break it (§6.1) |
+| Treating a marker as authorship or approval | One shared account proves format only; scope still comes from the board and invariants (§6.1) |
 
 ## 7. Success metrics
 
