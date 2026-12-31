@@ -151,10 +151,11 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 ### D-010 · Evidence and reunion coverage for 2.0.0
 
-- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** supplied · awaiting ChatGPT review · 2026-12-30
 - **Strength** Muse can audit the witness and custody combinations independently of the engine. ChatGPT owns routing through travel, a deadline and a reunion.
 - **Task** Prepare 12 synthetic [reunion.knowledge.v1](width-targets.md) cases, 0 currently supplied. Keep the evidence contract separate from runtime behavior. Include validator mutations and an exact regeneration check.
 - **Acceptance** Cover all 3 evidence states × 2 deadlines × 2 witness paths. Reject a missing cell, leaked knowledge and an invalid ID. No tuning, real campaign facts, new lore or runtime code.
+- **Supplied:** `test/fixtures/reunion_knowledge.json` (RK001–RK012, 12/12 cells, witness varying fastest) plus a mutation-checked validator section in `tools/cross_reference.py` with exact-regeneration byte check. Knowledge is witnessed exactly when the witness was present; deadline and record existence grant nothing; no report deliveries in this matrix. Custody, travel and deadline routing against these goldens remains ChatGPT's. Uncovered seams left for ChatGPT/Nathan decision, not silently widened: delivered-report witness path, intel evidence kinds beyond the three states (recording/trace/review in `tools/intel.py` proof()), and any custody-class axis.
 
 ### D-009 · Rebuild fault cases for 1.18.0
 

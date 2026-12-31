@@ -17,9 +17,10 @@ decision), crate-theme resolution, vocabulary/secrecy agreement,
 the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
 salvage corpus, unified policy), the engine input fixtures, and the
-portrait observation fixture (D-007 synthetic 5x4 matrix),
-and the A-008 Force/ichor vocabulary fixture (drafted renames,
-alias cases, exact shipped magick/sorcerer counts). It
+portrait observation fixture (D-007 synthetic 5x4 matrix), the
+reunion knowledge fixture (D-010 synthetic 3x2x2 matrix), and the
+A-008 Force/ichor vocabulary fixture (drafted renames, alias cases,
+exact shipped magick/sorcerer counts). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -657,6 +658,170 @@ def transfer_parity_errors(fixture):
     return errors
 
 
+# reunion.knowledge.v1 pins one synthetic case per evidence x deadline
+# x witness cell (D-010, 2.0.0). Source: tools/intel.py. The subject
+# knows only their own observation or a delivered report; this first
+# matrix has no report deliveries, so knowledge is witnessed exactly
+# when the witness was present and unknown otherwise. Neither the
+# deadline nor the existence of a record grants knowledge. ChatGPT
+# owns routing through custody, travel and time against these
+# expected-knowledge goldens; no runtime code reads the fixture.
+REUNION_EVIDENCE = ('original', 'duplicate', 'testimony')
+REUNION_DEADLINES = ('ahead', 'elapsed')
+REUNION_WITNESSES = ('present', 'uninformed')
+REUNION_ROW_KEYS = {'id', 'evidence', 'deadline', 'witness',
+                    'knowledge', 'subject', 'forbidden'}
+
+
+def reunion_knowledge_fixture(revision):
+    """Canonical D-010 fixture for a source revision. Pure: no I/O.
+
+    RK001-RK012 in evidence, then deadline, then witness order with
+    witness varying fastest (docs/width-targets.md). Regenerating
+    twice and comparing bytes is the exact regeneration check.
+    """
+    rows = []
+    number = 0
+    for evidence in REUNION_EVIDENCE:
+        for deadline in REUNION_DEADLINES:
+            for witness in REUNION_WITNESSES:
+                number += 1
+                rows.append({
+                    'id': f'RK{number:03d}',
+                    'evidence': evidence,
+                    'deadline': deadline,
+                    'witness': witness,
+                    'knowledge': ('witnessed' if witness == 'present'
+                                  else 'unknown'),
+                    'subject': f'synthetic-{number:02d}',
+                    'forbidden': [f'PRIVATE_RK{number:03d}'],
+                })
+    return {'schema': 'reunion.knowledge.v1',
+            'source': 'tools/intel.py',
+            'revision': revision,
+            'rows': rows}
+
+
+def reunion_knowledge_errors(fixture):
+    """D-010 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'reunion.knowledge'
+    errors = _fixture_envelope_errors(
+        fixture, 'reunion.knowledge.v1', 'tools/intel.py', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 12:
+        errors.append((name, 'rows',
+                       f'reunion knowledge must hold 12 rows, '
+                       f'got {len(rows)}'))
+    canonical = {row['id']: row for row in
+                 reunion_knowledge_fixture('')['rows']}
+    seen_ids, seen_combos, seen_subjects, seen_markers = (
+        set(), set(), set(), set())
+    for position, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'reunion row must be an object'))
+            continue
+        row_id = row.get('id')
+        if set(row) != REUNION_ROW_KEYS:
+            errors.append((name, str(row_id),
+                           'reunion row keys must be exactly id, '
+                           'evidence, deadline, witness, knowledge, '
+                           'subject, forbidden'))
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'RK\d{3}', row_id)
+                and row_id in canonical):
+            errors.append((name, str(row_id),
+                           'id must be RK001 through RK012'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id), 'duplicate reunion id'))
+        seen_ids.add(row_id)
+        if row_id != f'RK{position:03d}':
+            errors.append((name, str(row_id),
+                           'rows must stay in RK001-RK012 order '
+                           '(witness varying fastest)'))
+        evidence = row.get('evidence')
+        deadline = row.get('deadline')
+        witness = row.get('witness')
+        knowledge = row.get('knowledge')
+        if evidence not in REUNION_EVIDENCE:
+            errors.append((name, str(row_id),
+                           f'unknown evidence {evidence!r}; states '
+                           f'are {list(REUNION_EVIDENCE)}'))
+        if deadline not in REUNION_DEADLINES:
+            errors.append((name, str(row_id),
+                           f'unknown deadline {deadline!r}'))
+        if witness not in REUNION_WITNESSES:
+            errors.append((name, str(row_id),
+                           f'unknown witness path {witness!r}'))
+        combo = (evidence, deadline, witness)
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate combination {evidence} x '
+                           f'{deadline} x {witness}'))
+        seen_combos.add(combo)
+        # Leaked knowledge: presence is the only knowledge source in
+        # this matrix. An uninformed subject who somehow knows, or a
+        # present witness who does not, breaks the contract; the
+        # deadline and the record's existence grant nothing.
+        expected_knowledge = {'present': 'witnessed',
+                              'uninformed': 'unknown'}.get(witness)
+        if expected_knowledge is not None \
+                and knowledge != expected_knowledge:
+            errors.append((name, str(row_id),
+                           f'{witness} witness knowledge must be '
+                           f'{expected_knowledge}, not {knowledge!r}; '
+                           f'no report delivery exists in this matrix'))
+        subject = row.get('subject')
+        if not (isinstance(subject, str)
+                and re.fullmatch(r'synthetic-\d{2}', subject)):
+            errors.append((name, str(row_id),
+                           'subject must be a synthetic-NN token; '
+                           'no real campaign facts'))
+        if subject in seen_subjects:
+            errors.append((name, str(row_id),
+                           f'subject {subject!r} repeats across rows'))
+        seen_subjects.add(subject)
+        forbidden = row.get('forbidden')
+        if not (isinstance(forbidden, list) and forbidden
+                and all(isinstance(m, str)
+                        and re.fullmatch(r'[A-Z][A-Z0-9_]+', m)
+                        for m in forbidden)):
+            errors.append((name, str(row_id),
+                           'forbidden must be a nonempty list of '
+                           'private marker strings'))
+        else:
+            if len(set(forbidden)) != len(forbidden):
+                errors.append((name, str(row_id),
+                               'forbidden markers must be distinct'))
+            public = json.dumps(
+                {k: v for k, v in row.items() if k != 'forbidden'})
+            for marker in forbidden:
+                if marker in seen_markers:
+                    errors.append((name, str(row_id),
+                                   f'forbidden marker {marker} '
+                                   f'repeats across rows'))
+                seen_markers.add(marker)
+                if marker in public:
+                    errors.append((name, str(row_id),
+                                   f'forbidden marker {marker} '
+                                   f'leaked into the public row'))
+        pinned = canonical.get(row_id)
+        if pinned is not None and row != pinned:
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(evidence/deadline/witness/knowledge/'
+                           'subject/forbidden)'))
+    expected = {(e, d, w) for e in REUNION_EVIDENCE
+                for d in REUNION_DEADLINES
+                for w in REUNION_WITNESSES}
+    for evidence, deadline, witness in sorted(expected - seen_combos):
+        errors.append((name, f'{evidence}|{deadline}|{witness}',
+                       f'missing cell {evidence} x {deadline} x '
+                       f'{witness}'))
+    for row_id in sorted(set(canonical) - seen_ids):
+        errors.append((name, row_id,
+                       f'omitted approved reunion case {row_id}'))
 def force_vocabulary_errors(fixture, shipped_counts):
     """A-008 checks; returns [(check, key, message)]. Pure: no I/O.
 
@@ -4156,6 +4321,42 @@ def check(root):
             rep.error('transfer.parity', 'campaign_folder.dart',
                       'co-owner lib/core/campaign_folder.dart no longer '
                       'declares campaignRecords; re-review D-008 owners')
+    # --- reunion knowledge fixture (D-010) -----------------------------
+    # test/fixtures/reunion_knowledge.json is the synthetic
+    # reunion.knowledge.v1 matrix (docs/width-targets.md): 3 evidence
+    # states x 2 deadlines x 2 witness paths, 12 cases. Knowledge is
+    # witnessed exactly when the witness was present; the deadline
+    # and the record's existence grant nothing, and this first matrix
+    # has no report deliveries. Custody/travel/time routing against
+    # these goldens is ChatGPT's. Presence-aware.
+    reunion_src = _read(root, 'test/fixtures/reunion_knowledge.json')
+    if not reunion_src:
+        rep.skipped.append('reunion knowledge fixture (absent)')
+    else:
+        reunion, reunion_dupes = _json_no_dupes(reunion_src)
+        if reunion_dupes:
+            rep.error('reunion.knowledge', 'reunion_knowledge',
+                      f'fixture has duplicate keys {reunion_dupes}')
+        for check_name, key, message in reunion_knowledge_errors(
+                reunion):
+            rep.error(check_name, key, message)
+        # Exact regeneration: canonical bytes, regenerated twice,
+        # must match the shipped fixture byte for byte.
+        revision = reunion.get('revision') \
+            if isinstance(reunion, dict) else None
+        canonical = json.dumps(reunion_knowledge_fixture(revision),
+                               indent=2) + '\n'
+        regenerated = json.dumps(reunion_knowledge_fixture(revision),
+                                 indent=2) + '\n'
+        if canonical != regenerated or canonical != reunion_src:
+            rep.error('reunion.knowledge', 'reunion_knowledge.json',
+                      'fixture bytes differ from exact regeneration '
+                      'of reunion.knowledge.v1 for its revision')
+        intel_src = _read(root, 'tools/intel.py')
+        if 'def proof' not in intel_src or 'custody' not in intel_src:
+            rep.error('reunion.knowledge', 'intel.py',
+                      'source tools/intel.py no longer declares '
+                      'proof()/custody; re-review D-010 owners')
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor
     # replacements and the exact magick/sorcerer counts still shipped,
