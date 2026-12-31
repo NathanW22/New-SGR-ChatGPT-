@@ -1,0 +1,1388 @@
+{
+ "schema": "sourcing.v1",
+ "source": "SGR_Consumables (67) + SGR_Materials (33) + SGR_Crafting (467)",
+ "revision": "3614f47da0ba1c964b9bbfc288eac46e37c0fe31",
+ "status": "provisional_fixture_no_runtime_read",
+ "rules": [
+  "every consumable is craftable; vendor tier follows the same caps as vendor.stock.v1; illicit rows black-market only",
+  "materials FoundAt maps to a LOC only where the sheet names that place; jedha/thyferra/verpine have no LOC and stay unmapped, never invented",
+  "A/S materials (kyber, cortosis, phrik, neuranium, beskar) never open-vendor; gather, loot, or desk exchange"
+ ],
+ "consumables": [
+  {
+   "id": "CSM-1001",
+   "name": "Bacta Patch",
+   "subtype": "Medical",
+   "tier": "E",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0017",
+   "vendor": "vendor_open",
+   "tags": "healing|consumable"
+  },
+  {
+   "id": "CSM-2001",
+   "name": "Weak Stim",
+   "subtype": "Stimulant",
+   "tier": "E",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0018",
+   "vendor": "vendor_open",
+   "tags": "stimulant|consumable"
+  },
+  {
+   "id": "CSM-3001",
+   "name": "Basic Antitoxin",
+   "subtype": "Curative",
+   "tier": "E",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0019",
+   "vendor": "vendor_open",
+   "tags": "curative|consumable"
+  },
+  {
+   "id": "CSM-4001",
+   "name": "Ration Bar",
+   "subtype": "Food",
+   "tier": "E",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0020",
+   "vendor": "vendor_open",
+   "tags": "survival|consumable"
+  },
+  {
+   "id": "CSM-5001",
+   "name": "Targeting Drop",
+   "subtype": "Combat_Drug",
+   "tier": "E",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0021",
+   "vendor": "vendor_open",
+   "tags": "combat_drug|consumable"
+  },
+  {
+   "id": "CSM-6001",
+   "name": "Droid Patch Kit",
+   "subtype": "Repair",
+   "tier": "E",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0022",
+   "vendor": "vendor_open",
+   "tags": "repair|consumable"
+  },
+  {
+   "id": "CSM-7001",
+   "name": "Frag Grenade",
+   "subtype": "Explosive",
+   "tier": "E",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0023",
+   "vendor": "vendor_open",
+   "tags": "explosive|consumable|thrown"
+  },
+  {
+   "id": "CSM-8001",
+   "name": "Standard Power Cell",
+   "subtype": "Energy",
+   "tier": "E",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0024",
+   "vendor": "vendor_open",
+   "tags": "energy|consumable"
+  },
+  {
+   "id": "CSM-1002",
+   "name": "Field Dressing",
+   "subtype": "Medical",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0070",
+   "vendor": "vendor_open",
+   "tags": "healing|consumable"
+  },
+  {
+   "id": "CSM-2002",
+   "name": "Stim Shot",
+   "subtype": "Stimulant",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0071",
+   "vendor": "vendor_open",
+   "tags": "stimulant|consumable"
+  },
+  {
+   "id": "CSM-3002",
+   "name": "Antitoxin",
+   "subtype": "Curative",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0072",
+   "vendor": "vendor_open",
+   "tags": "curative|consumable"
+  },
+  {
+   "id": "CSM-4002",
+   "name": "Field Meal",
+   "subtype": "Food",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0073",
+   "vendor": "vendor_open",
+   "tags": "survival|consumable"
+  },
+  {
+   "id": "CSM-5002",
+   "name": "Combat Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0074",
+   "vendor": "vendor_open",
+   "tags": "combat_drug|consumable"
+  },
+  {
+   "id": "CSM-6002",
+   "name": "Droid Repair Kit",
+   "subtype": "Repair",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0075",
+   "vendor": "vendor_open",
+   "tags": "repair|consumable"
+  },
+  {
+   "id": "CSM-7002",
+   "name": "Concussion Grenade",
+   "subtype": "Explosive",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0076",
+   "vendor": "vendor_open",
+   "tags": "explosive|consumable|thrown"
+  },
+  {
+   "id": "CSM-8002",
+   "name": "Charged Power Cell",
+   "subtype": "Energy",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0077",
+   "vendor": "vendor_open",
+   "tags": "energy|consumable"
+  },
+  {
+   "id": "CSM-9101",
+   "name": "Imperial Issue Stim",
+   "subtype": "Stimulant",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0446",
+   "vendor": "vendor_open",
+   "tags": "imperial|stimulant|consumable"
+  },
+  {
+   "id": "CSM-9102",
+   "name": "Imperial Officer Caf",
+   "subtype": "Food",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0447",
+   "vendor": "vendor_open",
+   "tags": "imperial|survival|consumable"
+  },
+  {
+   "id": "CSM-9103",
+   "name": "Tusken Water Skin",
+   "subtype": "Food",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0448",
+   "vendor": "vendor_open",
+   "tags": "tusken|survival|consumable"
+  },
+  {
+   "id": "CSM-9104",
+   "name": "Tusken Black Melon Draught",
+   "subtype": "Curative",
+   "tier": "D",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0449",
+   "vendor": "vendor_open",
+   "tags": "tusken|curative|consumable"
+  },
+  {
+   "id": "CSM-1003",
+   "name": "Medkit",
+   "subtype": "Medical",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0128",
+   "vendor": "vendor_core_or_hub",
+   "tags": "healing|consumable"
+  },
+  {
+   "id": "CSM-2003",
+   "name": "Combat Stim",
+   "subtype": "Stimulant",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0129",
+   "vendor": "vendor_core_or_hub",
+   "tags": "stimulant|consumable"
+  },
+  {
+   "id": "CSM-3003",
+   "name": "Broad Antitoxin",
+   "subtype": "Curative",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0130",
+   "vendor": "vendor_core_or_hub",
+   "tags": "curative|consumable"
+  },
+  {
+   "id": "CSM-4003",
+   "name": "Nutrient Pack",
+   "subtype": "Food",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0131",
+   "vendor": "vendor_core_or_hub",
+   "tags": "survival|consumable"
+  },
+  {
+   "id": "CSM-5003",
+   "name": "Battle Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0132",
+   "vendor": "vendor_core_or_hub",
+   "tags": "combat_drug|consumable"
+  },
+  {
+   "id": "CSM-6003",
+   "name": "Advanced Repair Kit",
+   "subtype": "Repair",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0133",
+   "vendor": "vendor_core_or_hub",
+   "tags": "repair|consumable"
+  },
+  {
+   "id": "CSM-7003",
+   "name": "Thermal Grenade",
+   "subtype": "Explosive",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0134",
+   "vendor": "vendor_core_or_hub",
+   "tags": "explosive|consumable|thrown"
+  },
+  {
+   "id": "CSM-8003",
+   "name": "High-Capacity Cell",
+   "subtype": "Energy",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0135",
+   "vendor": "vendor_core_or_hub",
+   "tags": "energy|consumable"
+  },
+  {
+   "id": "CSM-9002",
+   "name": "Death Stick",
+   "subtype": "Illicit",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0136",
+   "vendor": "black_market_only",
+   "tags": "illicit|spice|risky"
+  },
+  {
+   "id": "CSM-9003",
+   "name": "Focusing Incense",
+   "subtype": "Focus",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0137",
+   "vendor": "vendor_core_or_hub",
+   "tags": "focus|consumable"
+  },
+  {
+   "id": "CSM-9105",
+   "name": "Jedi Temple Meditation Tea",
+   "subtype": "Focus",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0450",
+   "vendor": "vendor_core_or_hub",
+   "tags": "jedi|focus|consumable"
+  },
+  {
+   "id": "CSM-9106",
+   "name": "Sith Alchemy Draught",
+   "subtype": "Curative",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0451",
+   "vendor": "vendor_core_or_hub",
+   "tags": "sith|curative|consumable"
+  },
+  {
+   "id": "CSM-9107",
+   "name": "Mandalorian Field Ration",
+   "subtype": "Food",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0452",
+   "vendor": "vendor_core_or_hub",
+   "tags": "mandalorian|survival|consumable"
+  },
+  {
+   "id": "CSM-9108",
+   "name": "Rebel Field Medpac",
+   "subtype": "Medical",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0453",
+   "vendor": "vendor_core_or_hub",
+   "tags": "rebel|healing|consumable"
+  },
+  {
+   "id": "CSM-9109",
+   "name": "Cartel Enforcer Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "C",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0454",
+   "vendor": "vendor_core_or_hub",
+   "tags": "hutt|cartel|combat_drug|consumable"
+  },
+  {
+   "id": "CSM-1004",
+   "name": "Advanced Medkit",
+   "subtype": "Medical",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0227",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "healing|consumable"
+  },
+  {
+   "id": "CSM-2004",
+   "name": "Battle Stim",
+   "subtype": "Stimulant",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0228",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "stimulant|consumable"
+  },
+  {
+   "id": "CSM-3004",
+   "name": "Detox Purge",
+   "subtype": "Curative",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0229",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "curative|consumable"
+  },
+  {
+   "id": "CSM-4004",
+   "name": "Hearty Field Meal",
+   "subtype": "Food",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0230",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "survival|consumable"
+  },
+  {
+   "id": "CSM-5004",
+   "name": "Assault Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0231",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "combat_drug|consumable"
+  },
+  {
+   "id": "CSM-6004",
+   "name": "Workshop Repair Kit",
+   "subtype": "Repair",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0232",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "repair|consumable"
+  },
+  {
+   "id": "CSM-7004",
+   "name": "Ion Grenade",
+   "subtype": "Explosive",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0233",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "explosive|consumable|thrown"
+  },
+  {
+   "id": "CSM-8004",
+   "name": "Military Power Cell",
+   "subtype": "Energy",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0234",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "energy|consumable"
+  },
+  {
+   "id": "CSM-9001",
+   "name": "Glitterstim",
+   "subtype": "Illicit",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0235",
+   "vendor": "black_market_only",
+   "tags": "illicit|spice|risky"
+  },
+  {
+   "id": "CSM-9110",
+   "name": "Jedi Field Bacta Wrap",
+   "subtype": "Medical",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0455",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "jedi|healing|consumable"
+  },
+  {
+   "id": "CSM-9111",
+   "name": "Sith War Stim",
+   "subtype": "Combat_Drug",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0456",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "sith|combat_drug|consumable"
+  },
+  {
+   "id": "CSM-9112",
+   "name": "Mandalorian Combat Stim",
+   "subtype": "Stimulant",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0457",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "mandalorian|stimulant|consumable"
+  },
+  {
+   "id": "CSM-9113",
+   "name": "Hutt Cartel Spice Cake",
+   "subtype": "Food",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0458",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "hutt|cartel|survival|consumable"
+  },
+  {
+   "id": "CSM-9114",
+   "name": "Nightsister Ichor Draught",
+   "subtype": "Focus",
+   "tier": "B",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0459",
+   "vendor": "vendor_hub_or_clan",
+   "tags": "nightsister|focus|consumable"
+  },
+  {
+   "id": "CSM-1005",
+   "name": "Trauma Kit",
+   "subtype": "Medical",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0330",
+   "vendor": "no_open_vendor",
+   "tags": "healing|consumable"
+  },
+  {
+   "id": "CSM-2005",
+   "name": "Adrenal Surge",
+   "subtype": "Stimulant",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0331",
+   "vendor": "no_open_vendor",
+   "tags": "stimulant|consumable"
+  },
+  {
+   "id": "CSM-3005",
+   "name": "Purifier",
+   "subtype": "Curative",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0332",
+   "vendor": "no_open_vendor",
+   "tags": "curative|consumable"
+  },
+  {
+   "id": "CSM-4005",
+   "name": "Feast Pack",
+   "subtype": "Food",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0333",
+   "vendor": "no_open_vendor",
+   "tags": "survival|consumable"
+  },
+  {
+   "id": "CSM-5005",
+   "name": "War Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0334",
+   "vendor": "no_open_vendor",
+   "tags": "combat_drug|consumable|crash_risk"
+  },
+  {
+   "id": "CSM-6005",
+   "name": "Master Repair Kit",
+   "subtype": "Repair",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0335",
+   "vendor": "no_open_vendor",
+   "tags": "repair|consumable"
+  },
+  {
+   "id": "CSM-7005",
+   "name": "Plasma Grenade",
+   "subtype": "Explosive",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0336",
+   "vendor": "no_open_vendor",
+   "tags": "explosive|consumable|thrown"
+  },
+  {
+   "id": "CSM-8005",
+   "name": "Heavy Power Cell",
+   "subtype": "Energy",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0337",
+   "vendor": "no_open_vendor",
+   "tags": "energy|consumable"
+  },
+  {
+   "id": "CSM-9115",
+   "name": "Rebel Guerrilla Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0460",
+   "vendor": "no_open_vendor",
+   "tags": "rebel|combat_drug|consumable"
+  },
+  {
+   "id": "CSM-9116",
+   "name": "Nightsister Healing Poultice",
+   "subtype": "Medical",
+   "tier": "A",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0461",
+   "vendor": "no_open_vendor",
+   "tags": "nightsister|healing|consumable"
+  },
+  {
+   "id": "CSM-1006",
+   "name": "Kolto Injector",
+   "subtype": "Medical",
+   "tier": "S",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0356",
+   "vendor": "no_open_vendor",
+   "tags": "healing|consumable"
+  },
+  {
+   "id": "CSM-2006",
+   "name": "Hyper-Adrenal",
+   "subtype": "Stimulant",
+   "tier": "S",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0357",
+   "vendor": "no_open_vendor",
+   "tags": "stimulant|consumable|crash_risk"
+  },
+  {
+   "id": "CSM-3006",
+   "name": "Universal Antidote",
+   "subtype": "Curative",
+   "tier": "S",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0358",
+   "vendor": "no_open_vendor",
+   "tags": "curative|consumable"
+  },
+  {
+   "id": "CSM-4006",
+   "name": "Victory Banquet Capsule",
+   "subtype": "Food",
+   "tier": "S",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0359",
+   "vendor": "no_open_vendor",
+   "tags": "survival|consumable"
+  },
+  {
+   "id": "CSM-5006",
+   "name": "Berserker Adrenal",
+   "subtype": "Combat_Drug",
+   "tier": "S",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0360",
+   "vendor": "no_open_vendor",
+   "tags": "combat_drug|consumable|crash_risk"
+  },
+  {
+   "id": "CSM-6006",
+   "name": "Foundry Repair Kit",
+   "subtype": "Repair",
+   "tier": "S",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0361",
+   "vendor": "no_open_vendor",
+   "tags": "repair|consumable"
+  },
+  {
+   "id": "CSM-7006",
+   "name": "Thermal Detonator",
+   "subtype": "Explosive",
+   "tier": "S",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0362",
+   "vendor": "no_open_vendor",
+   "tags": "explosive|consumable|thrown"
+  },
+  {
+   "id": "CSM-8006",
+   "name": "Reactor Power Core",
+   "subtype": "Energy",
+   "tier": "S",
+   "sources": [
+    "craft",
+    "loot"
+   ],
+   "recipe_id": "RCP-0363",
+   "vendor": "no_open_vendor",
+   "tags": "energy|consumable"
+  }
+ ],
+ "materials": [
+  {
+   "id": "MAT-1002",
+   "name": "Titanium Ore",
+   "tier": "E",
+   "found_at": "mines|asteroids",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "asteroids",
+    "mines"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 66,
+   "tags": "metal|ore|crafting"
+  },
+  {
+   "id": "MAT-1003",
+   "name": "Plastoid Scrap",
+   "tier": "E",
+   "found_at": "urban|salvage",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "salvage",
+    "urban"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 131,
+   "tags": "polymer|crafting"
+  },
+  {
+   "id": "MAT-3002",
+   "name": "Energy Cell",
+   "tier": "E",
+   "found_at": "trade|urban",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade",
+    "urban"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 114,
+   "tags": "energy|crafting"
+  },
+  {
+   "id": "MAT-4001",
+   "name": "Scrap Metal",
+   "tier": "E",
+   "found_at": "salvage|urban",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "salvage",
+    "urban"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 219,
+   "tags": "metal|crafting"
+  },
+  {
+   "id": "MAT-5003",
+   "name": "Nutrient Paste",
+   "tier": "E",
+   "found_at": "farms|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "farms",
+    "trade"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 64,
+   "tags": "food|crafting"
+  },
+  {
+   "id": "MAT-1001",
+   "name": "Precision Components",
+   "tier": "D",
+   "found_at": "workshops|salvage",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "salvage",
+    "workshops"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 22,
+   "tags": "mechanical|crafting"
+  },
+  {
+   "id": "MAT-1005",
+   "name": "Dense Alloy",
+   "tier": "D",
+   "found_at": "mines|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "mines",
+    "trade"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 1,
+   "tags": "metal|crafting"
+  },
+  {
+   "id": "MAT-2001",
+   "name": "Wroshyr Wood",
+   "tier": "D",
+   "found_at": "kashyyyk",
+   "loc_ids": [
+    "LOC020"
+   ],
+   "unmapped_places": [],
+   "generic_source_kinds": [],
+   "vendor": "vendor_open",
+   "used_in_recipes": 78,
+   "tags": "wood|crafting"
+  },
+  {
+   "id": "MAT-4002",
+   "name": "Power Cell",
+   "tier": "D",
+   "found_at": "trade|workshops",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade",
+    "workshops"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 138,
+   "tags": "energy|crafting"
+  },
+  {
+   "id": "MAT-5002",
+   "name": "Chemical Reagents",
+   "tier": "D",
+   "found_at": "labs|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "labs",
+    "trade"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 33,
+   "tags": "chemical|crafting"
+  },
+  {
+   "id": "MAT-3004",
+   "name": "Blaster Gas Canister",
+   "tier": "D",
+   "found_at": "trade|urban",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade",
+    "urban"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 0,
+   "tags": "energy|crafting"
+  },
+  {
+   "id": "MAT-5006",
+   "name": "Desert Glass",
+   "tier": "D",
+   "found_at": "salvage|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "salvage",
+    "trade"
+   ],
+   "vendor": "vendor_open",
+   "used_in_recipes": 9,
+   "tags": "glass|crafting"
+  },
+  {
+   "id": "MAT-2002",
+   "name": "Shadow Cloth",
+   "tier": "C",
+   "found_at": "trade|labs",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "labs",
+    "trade"
+   ],
+   "vendor": "vendor_core_or_hub",
+   "used_in_recipes": 3,
+   "tags": "fiber|stealth|crafting"
+  },
+  {
+   "id": "MAT-4004",
+   "name": "Ion Coil",
+   "tier": "C",
+   "found_at": "workshops|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade",
+    "workshops"
+   ],
+   "vendor": "vendor_core_or_hub",
+   "used_in_recipes": 1,
+   "tags": "energy|crafting"
+  },
+  {
+   "id": "MAT-5001",
+   "name": "Bacta Culture",
+   "tier": "C",
+   "found_at": "thyferra|trade",
+   "loc_ids": [],
+   "unmapped_places": [
+    "thyferra"
+   ],
+   "generic_source_kinds": [
+    "trade"
+   ],
+   "vendor": "vendor_core_or_hub",
+   "used_in_recipes": 23,
+   "tags": "medical|organic|crafting"
+  },
+  {
+   "id": "MAT-5004",
+   "name": "Durasteel Plate",
+   "tier": "C",
+   "found_at": "salvage|shipyards",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "salvage",
+    "shipyards"
+   ],
+   "vendor": "vendor_core_or_hub",
+   "used_in_recipes": 33,
+   "tags": "metal|crafting"
+  },
+  {
+   "id": "MAT-6001",
+   "name": "Tension Cord",
+   "tier": "C",
+   "found_at": "kashyyyk|trade",
+   "loc_ids": [
+    "LOC020"
+   ],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade"
+   ],
+   "vendor": "vendor_core_or_hub",
+   "used_in_recipes": 4,
+   "tags": "fiber|crafting"
+  },
+  {
+   "id": "MAT-1009",
+   "name": "Bronzium Ore",
+   "tier": "C",
+   "found_at": "mines|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "mines",
+    "trade"
+   ],
+   "vendor": "vendor_core_or_hub",
+   "used_in_recipes": 0,
+   "tags": "metal|crafting"
+  },
+  {
+   "id": "MAT-2007",
+   "name": "Ichor Resin",
+   "tier": "C",
+   "found_at": "labs|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "labs",
+    "trade"
+   ],
+   "vendor": "vendor_core_or_hub",
+   "used_in_recipes": 3,
+   "tags": "organic|crafting"
+  },
+  {
+   "id": "MAT-4006",
+   "name": "Droid Servo Assembly",
+   "tier": "C",
+   "found_at": "workshops|salvage",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "salvage",
+    "workshops"
+   ],
+   "vendor": "vendor_core_or_hub",
+   "used_in_recipes": 1,
+   "tags": "mechanical|crafting"
+  },
+  {
+   "id": "MAT-1007",
+   "name": "Mandalorian Steel",
+   "tier": "B",
+   "found_at": "mandalore|trade",
+   "loc_ids": [
+    "LOC006"
+   ],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade"
+   ],
+   "vendor": "vendor_hub_or_clan",
+   "used_in_recipes": 1,
+   "tags": "metal|crafting"
+  },
+  {
+   "id": "MAT-4003",
+   "name": "Verpine Alloy",
+   "tier": "B",
+   "found_at": "verpine|trade",
+   "loc_ids": [],
+   "unmapped_places": [
+    "verpine"
+   ],
+   "generic_source_kinds": [
+    "trade"
+   ],
+   "vendor": "vendor_hub_or_clan",
+   "used_in_recipes": 3,
+   "tags": "metal|crafting"
+  },
+  {
+   "id": "MAT-1008",
+   "name": "Duraplast Plate",
+   "tier": "B",
+   "found_at": "shipyards|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "shipyards",
+    "trade"
+   ],
+   "vendor": "vendor_hub_or_clan",
+   "used_in_recipes": 4,
+   "tags": "polymer|crafting"
+  },
+  {
+   "id": "MAT-2006",
+   "name": "Songsteel Ore",
+   "tier": "B",
+   "found_at": "mines|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "mines",
+    "trade"
+   ],
+   "vendor": "vendor_hub_or_clan",
+   "used_in_recipes": 9,
+   "tags": "metal|crafting"
+  },
+  {
+   "id": "MAT-3003",
+   "name": "Tibanna Gas",
+   "tier": "B",
+   "found_at": "trade|shipyards",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "shipyards",
+    "trade"
+   ],
+   "vendor": "vendor_hub_or_clan",
+   "used_in_recipes": 1,
+   "tags": "energy|crafting"
+  },
+  {
+   "id": "MAT-4005",
+   "name": "Kajidic Spice Resin",
+   "tier": "B",
+   "found_at": "trade|urban",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade",
+    "urban"
+   ],
+   "vendor": "vendor_hub_or_clan",
+   "used_in_recipes": 5,
+   "tags": "spice|crafting"
+  },
+  {
+   "id": "MAT-5005",
+   "name": "Kolto Culture",
+   "tier": "B",
+   "found_at": "labs|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "labs",
+    "trade"
+   ],
+   "vendor": "vendor_hub_or_clan",
+   "used_in_recipes": 5,
+   "tags": "medical|organic|crafting"
+  },
+  {
+   "id": "MAT-6002",
+   "name": "Armorweave Fiber",
+   "tier": "B",
+   "found_at": "trade|workshops",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade",
+    "workshops"
+   ],
+   "vendor": "vendor_hub_or_clan",
+   "used_in_recipes": 6,
+   "tags": "fiber|crafting"
+  },
+  {
+   "id": "MAT-2004",
+   "name": "Cortosis Ore",
+   "tier": "A",
+   "found_at": "mines|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "mines",
+    "trade"
+   ],
+   "vendor": "no_open_vendor",
+   "used_in_recipes": 3,
+   "tags": "metal|rare|crafting"
+  },
+  {
+   "id": "MAT-2005",
+   "name": "Phrik Ore",
+   "tier": "A",
+   "found_at": "mines|trade",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "mines",
+    "trade"
+   ],
+   "vendor": "no_open_vendor",
+   "used_in_recipes": 1,
+   "tags": "metal|rare|crafting"
+  },
+  {
+   "id": "MAT-3001",
+   "name": "Kyber Crystal",
+   "tier": "A",
+   "found_at": "ilum|jedha|trade",
+   "loc_ids": [
+    "LOC004"
+   ],
+   "unmapped_places": [
+    "jedha"
+   ],
+   "generic_source_kinds": [
+    "trade"
+   ],
+   "vendor": "no_open_vendor",
+   "used_in_recipes": 1,
+   "tags": "crystal|force|rare|crafting"
+  },
+  {
+   "id": "MAT-2008",
+   "name": "Neuranium Ore",
+   "tier": "A",
+   "found_at": "mines|asteroids",
+   "loc_ids": [],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "asteroids",
+    "mines"
+   ],
+   "vendor": "no_open_vendor",
+   "used_in_recipes": 0,
+   "tags": "metal|rare|crafting"
+  },
+  {
+   "id": "MAT-2003",
+   "name": "Beskar Ore",
+   "tier": "S",
+   "found_at": "mandalore|trade",
+   "loc_ids": [
+    "LOC006"
+   ],
+   "unmapped_places": [],
+   "generic_source_kinds": [
+    "trade"
+   ],
+   "vendor": "no_open_vendor",
+   "used_in_recipes": 6,
+   "tags": "metal|rare|legendary|crafting"
+  }
+ ]
+}

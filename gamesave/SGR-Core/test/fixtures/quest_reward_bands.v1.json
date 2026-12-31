@@ -1,0 +1,811 @@
+{
+ "meta": {
+  "status": "fixture",
+  "schema": "kits.v1",
+  "canonical_source": "csv_export_v8 (Weapons 233/Armor 98/Accessories 68/Consumables 67/Materials 33/Abilities 95/Artifacts 75/Mods 107/Crafting 469)",
+  "note": "Provisional width fixture: no engine reads this yet. IDs are canonical sheet IDs; names copied verbatim. Corruption is provenance-assigned at grant time, never a kit stat.",
+  "table": "quest_reward_bands.v1.json",
+  "integrator_note": "A-024: A/S bands originally carried legendary rows (CLO-6034, named S hilts/armor/wraps); replaced with unnamed canonical rows / explicit gap notes. E bands no longer use Beskar Dagger/Phrik Knife (pending Nathan re-tier call); D sentinel no longer uses dropped duplicate WPN-2001."
+ },
+ "bands": [
+  {
+   "tier": "E",
+   "theme": "sentinel",
+   "items": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "E",
+   "theme": "pilot",
+   "items": [
+    {
+     "item_id": "WPN-3023",
+     "name": "Stun Pistol",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "E",
+   "theme": "field",
+   "items": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "D",
+   "theme": "sentinel",
+   "items": [
+    {
+     "item_id": "WPN-2034",
+     "name": "Short Vibro-Spear",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5002",
+     "name": "Energy Shield Generator",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6025",
+     "name": "Jawa Robe",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "D",
+   "theme": "pilot",
+   "items": [
+    {
+     "item_id": "WPN-2012",
+     "name": "Electro-Prod",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5003",
+     "name": "Scout Fatigues",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6026",
+     "name": "Moisture Farmer Poncho",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "D",
+   "theme": "field",
+   "items": [
+    {
+     "item_id": "WPN-2029",
+     "name": "Vibro-Machete",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5004",
+     "name": "Mandalorian Pauldrons",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "C",
+   "theme": "sentinel",
+   "items": [
+    {
+     "item_id": "WPN-2006",
+     "name": "Echani Vibroblade",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5011",
+     "name": "TIE Pilot Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6035",
+     "name": "Alderaanian Diplomat Robe",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "C",
+   "theme": "pilot",
+   "items": [
+    {
+     "item_id": "WPN-2014",
+     "name": "Riot Baton",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5013",
+     "name": "Rebel Hoth Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6059",
+     "name": "Jedi Archivist Robe",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "C",
+   "theme": "field",
+   "items": [
+    {
+     "item_id": "WPN-2015",
+     "name": "Gaffi Stick",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5015",
+     "name": "Mandalorian Helmet (Durasteel)",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6060",
+     "name": "Sith Acolyte Mantle",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "B",
+   "theme": "sentinel",
+   "items": [
+    {
+     "item_id": "WPN-2007",
+     "name": "Vibro-Ax",
+     "tier": "B",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2
+    },
+    {
+     "item_id": "ARM-5020",
+     "name": "Royal Guard Helmet",
+     "tier": "B",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6033",
+     "name": "Echani Duelist Silks",
+     "tier": "B",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "B",
+   "theme": "pilot",
+   "items": [
+    {
+     "item_id": "WPN-2008",
+     "name": "Gamorrean Vibro-Ax",
+     "tier": "B",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2
+    },
+    {
+     "item_id": "ARM-5023",
+     "name": "Katarn-Class Commando Chest",
+     "tier": "B",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6065",
+     "name": "Jedi Knight Field Cloak",
+     "tier": "B",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "B",
+   "theme": "field",
+   "items": [
+    {
+     "item_id": "WPN-2009",
+     "name": "Vibro Pike",
+     "tier": "B",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2
+    },
+    {
+     "item_id": "ARM-5026",
+     "name": "Beskar Pauldrons",
+     "tier": "B",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6066",
+     "name": "Sith Lord Ceremonial Robe",
+     "tier": "B",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "note": "named-canon S excluded; story access rewards stay primary"
+  },
+  {
+   "tier": "A",
+   "theme": "sentinel",
+   "items": [
+    {
+     "item_id": "WPN-2072",
+     "name": "Hutt Cartel Executioner Vibro-Axe",
+     "tier": "A",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2
+    },
+    {
+     "item_id": "ARM-5080",
+     "name": "Hutt Shell-Plate Pauldrons",
+     "tier": "A",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    }
+   ],
+   "note": "named/legendary excluded; unnamed A accessories are 0 in canonical tables, so no accessory slot until sheet fill (A-024 gap)"
+  },
+  {
+   "tier": "A",
+   "theme": "pilot",
+   "items": [
+    {
+     "item_id": "WPN-2073",
+     "name": "Nightsister Ichor War Spear",
+     "tier": "A",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2
+    },
+    {
+     "item_id": "ARM-5081",
+     "name": "Mandalorian Clan Greaves",
+     "tier": "A",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    }
+   ],
+   "note": "named/legendary excluded; unnamed A accessories are 0 in canonical tables, so no accessory slot until sheet fill (A-024 gap)"
+  },
+  {
+   "tier": "A",
+   "theme": "field",
+   "items": [
+    {
+     "item_id": "WPN-2074",
+     "name": "Tusken Warlord Gaderffii",
+     "tier": "A",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5082",
+     "name": "Mandalorian Jetpack Harness",
+     "tier": "A",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    }
+   ],
+   "note": "named/legendary excluded; unnamed A accessories are 0 in canonical tables, so no accessory slot until sheet fill (A-024 gap)"
+  },
+  {
+   "tier": "S",
+   "theme": "sentinel",
+   "items": [
+    {
+     "item_id": "WPN-3088",
+     "name": "Heavy Repeating Blaster",
+     "tier": "S",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2
+    }
+   ],
+   "note": "named/legendary excluded (canon gear is NPC-owned, hand-placed loot only); unnamed S armor/accessories are 0, so weapon-only until sheet fill (A-024 gap)"
+  },
+  {
+   "tier": "S",
+   "theme": "pilot",
+   "items": [
+    {
+     "item_id": "WPN-3060",
+     "name": "DC-15x Sniper Rifle",
+     "tier": "S",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2
+    }
+   ],
+   "note": "named/legendary excluded (canon gear is NPC-owned, hand-placed loot only); unnamed S armor/accessories are 0, so weapon-only until sheet fill (A-024 gap)"
+  },
+  {
+   "tier": "S",
+   "theme": "field",
+   "items": [
+    {
+     "item_id": "WPN-3089",
+     "name": "Mandalorian Heavy Repeater",
+     "tier": "S",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2
+    }
+   ],
+   "note": "named/legendary excluded (canon gear is NPC-owned, hand-placed loot only); unnamed S armor/accessories are 0, so weapon-only until sheet fill (A-024 gap)"
+  }
+ ],
+ "desk_signature_canonical_suggestions": [
+  {
+   "faction": "JEDI",
+   "desk_name": "Meditation band",
+   "slot": "ring",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6044",
+    "name": "Jedi Field Tunic",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "SITH",
+   "desk_name": "Obsidian focus",
+   "slot": "neck",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6046",
+    "name": "Sith Cultist Robe",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "RUNR",
+   "desk_name": "Breach compass",
+   "slot": "utility",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6040",
+    "name": "Utility Belt",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "HUNT",
+   "desk_name": "Vault stalker visor",
+   "slot": "head",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6036",
+    "name": "Spacer Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "AEGI",
+   "desk_name": "Accord riot vest",
+   "slot": "chest",
+   "bonus": 6,
+   "canonical_suggestion": {
+    "item_id": "CLO-6036",
+    "name": "Spacer Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "ARCA",
+   "desk_name": "Resonance lens",
+   "slot": "head",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6025",
+    "name": "Jawa Robe",
+    "tier": "D",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "CRIM",
+   "desk_name": "Syndicate holdout",
+   "slot": "off",
+   "bonus": 6,
+   "canonical_suggestion": {
+    "item_id": "WPN-3017",
+    "name": "Q2 Holdout Blaster",
+    "tier": "D",
+    "sheet": "SGR_Weapons",
+    "qty": 1,
+    "equip_slot": "either_hand",
+    "hands_required": 1
+   }
+  },
+  {
+   "faction": "PREC",
+   "desk_name": "Garden tuning fork",
+   "slot": "utility",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6025",
+    "name": "Jawa Robe",
+    "tier": "D",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "REPU",
+   "desk_name": "Diplomatic cylinder",
+   "slot": "utility",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6036",
+    "name": "Spacer Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "SEPA",
+   "desk_name": "Droid link gauntlet",
+   "slot": "off",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "WPN-3022",
+    "name": "Ion Pistol (Droid Popper)",
+    "tier": "C",
+    "sheet": "SGR_Weapons",
+    "qty": 1,
+    "equip_slot": "either_hand",
+    "hands_required": 1
+   }
+  },
+  {
+   "faction": "MAND",
+   "desk_name": "Clan vambrace",
+   "slot": "off",
+   "bonus": 5,
+   "canonical_suggestion": {
+    "item_id": "WPN-3044",
+    "name": "Grapple Launcher",
+    "tier": "E",
+    "sheet": "SGR_Weapons",
+    "qty": 1,
+    "equip_slot": "either_hand",
+    "hands_required": 1
+   }
+  },
+  {
+   "faction": "HUTT",
+   "desk_name": "Cartel seal",
+   "slot": "ring",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6050",
+    "name": "Cartel Leather Duster",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "BLAC",
+   "desk_name": "Sunspot monocular",
+   "slot": "head",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6036",
+    "name": "Spacer Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "CORP",
+   "desk_name": "Executive cipher key",
+   "slot": "utility",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6036",
+    "name": "Spacer Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "NIGH",
+   "desk_name": "Mist pendant",
+   "slot": "neck",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6052",
+    "name": "Nightsister Shroud",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "VAGA",
+   "desk_name": "Salvager harness",
+   "slot": "back",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6036",
+    "name": "Spacer Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "REDR",
+   "desk_name": "Redrock tactical greaves",
+   "slot": "legs",
+   "bonus": 5,
+   "canonical_suggestion": {
+    "item_id": "CLO-6048",
+    "name": "Imperial Crew Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "NOCT",
+   "desk_name": "Veil mask",
+   "slot": "head",
+   "bonus": 6,
+   "canonical_suggestion": {
+    "item_id": "CLO-6057",
+    "name": "Tusken Sand Veil",
+    "tier": "D",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "FORB",
+   "desk_name": "Warden chain",
+   "slot": "neck",
+   "bonus": 6,
+   "canonical_suggestion": {
+    "item_id": "CLO-6051",
+    "name": "Tusken Raider Wraps",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "MERG",
+   "desk_name": "Charter signet",
+   "slot": "ring",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6037",
+    "name": "Work Tunic",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "EXIL",
+   "desk_name": "Ashwalker boots",
+   "slot": "feet",
+   "bonus": 6,
+   "canonical_suggestion": {
+    "item_id": "CLO-6049",
+    "name": "Rebel Field Poncho",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "SHBR",
+   "desk_name": "Voice modulator",
+   "slot": "utility",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6036",
+    "name": "Spacer Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "WAYF",
+   "desk_name": "Routefinder mantle",
+   "slot": "back",
+   "bonus": 7,
+   "canonical_suggestion": {
+    "item_id": "CLO-6036",
+    "name": "Spacer Jacket",
+    "tier": "E",
+    "sheet": "SGR_Accessories",
+    "qty": 1
+   }
+  },
+  {
+   "faction": "SHCO",
+   "desk_name": "Shadow dueling glove",
+   "slot": "off",
+   "bonus": 6,
+   "canonical_suggestion": {
+    "item_id": "WPN-2001",
+    "name": "Vibroblade",
+    "tier": "D",
+    "sheet": "SGR_Weapons",
+    "qty": 1,
+    "equip_slot": "either_hand",
+    "hands_required": 1
+   }
+  }
+ ]
+}

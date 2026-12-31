@@ -1,0 +1,2475 @@
+{
+ "schema": "mod.acquisition.v1",
+ "source": "SGR_Mods (107) + SGR_Crafting (467) + weapon AllowedAffixes/LinkedModIDs",
+ "revision": "3614f47da0ba1c964b9bbfc288eac46e37c0fe31",
+ "status": "provisional_fixture_no_runtime_read",
+ "rules": [
+  "WVM weapon mods: craft + loot; vendor by tier (E-C open, B hub/military/clan only, A/S never)",
+  "ENM enhancements: loot + desk exchange; E faction marks may sit in clan/trade stock; never craftable, never open vendor",
+  "ENC enhancement currency: desk exchange / quest only; never vendor, never craftable",
+  "legendary mods are loot-only hand-placed; a recipe_id on a legendary row is a flagged canonical conflict, not permission",
+  "socketing needs per-instance item identity (LENGTH); this table only records acquisition + socket vocabulary"
+ ],
+ "rows": [
+  {
+   "id": "ENC-0001",
+   "name": "Ilum Crystal Shard",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "kyber|jedi"
+  },
+  {
+   "id": "ENC-0002",
+   "name": "Verpine Calibrator",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "tech|reroll"
+  },
+  {
+   "id": "ENC-0003",
+   "name": "Beskar Solvent",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "beskar|solvent"
+  },
+  {
+   "id": "ENC-0004",
+   "name": "Master's Lock Seal",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "jedi|lock"
+  },
+  {
+   "id": "ENC-0005",
+   "name": "Kyber Tier-Up Prism",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "kyber|tier"
+  },
+  {
+   "id": "ENC-0006",
+   "name": "Sith Alchemy Crucible",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "sith|dark"
+  },
+  {
+   "id": "ENC-0007",
+   "name": "Rakata Reconstructor",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "precursor|tech"
+  },
+  {
+   "id": "ENC-0008",
+   "name": "Ichor Vial",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "ichor|tribal"
+  },
+  {
+   "id": "ENC-0009",
+   "name": "Rift Nullifier",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "rift|purge"
+  },
+  {
+   "id": "ENC-0010",
+   "name": "Forge-Master's Hammer",
+   "type": "currency",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "beskar|master"
+  },
+  {
+   "id": "ENC-0011",
+   "name": "Kajidic Tribute Token",
+   "type": "currency",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "desk_exchange",
+    "quest_reward"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "enhancement_system"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "hutt|cartel|tribute"
+  },
+  {
+   "id": "ENM-0001",
+   "name": "Ilum Attunement I",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal",
+    "emitter"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "jedi|attunement"
+  },
+  {
+   "id": "ENM-0002",
+   "name": "Ilum Attunement II",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal",
+    "emitter"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "jedi|attunement"
+  },
+  {
+   "id": "ENM-0003",
+   "name": "Ilum Attunement III",
+   "type": "enhancement",
+   "tier": "A",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal",
+    "emitter"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "jedi|attunement|master"
+  },
+  {
+   "id": "ENM-0004",
+   "name": "Cortosis Weave I",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "plating",
+    "weave",
+    "edge"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "cortosis|defense"
+  },
+  {
+   "id": "ENM-0005",
+   "name": "Cortosis Weave II",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "plating",
+    "weave",
+    "edge"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "cortosis|defense"
+  },
+  {
+   "id": "ENM-0006",
+   "name": "Beskar Reinforcement I",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "plating"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "beskar|defense"
+  },
+  {
+   "id": "ENM-0007",
+   "name": "Beskar Reinforcement II",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "plating"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "beskar|defense|master"
+  },
+  {
+   "id": "ENM-0008",
+   "name": "Force Conduit",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal",
+    "emitter",
+    "grip"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "force|conduit"
+  },
+  {
+   "id": "ENM-0009",
+   "name": "Sith Bleed",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal",
+    "edge"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "sith|dark"
+  },
+  {
+   "id": "ENM-0010",
+   "name": "Jedi Focus",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "lens",
+    "emitter",
+    "sight"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "jedi|focus"
+  },
+  {
+   "id": "ENM-0011",
+   "name": "Overcharged Cell",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "cell",
+    "power_cell"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "power|risk"
+  },
+  {
+   "id": "ENM-0012",
+   "name": "Silent Weave",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "weave",
+    "lining",
+    "barrel"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "stealth|silent"
+  },
+  {
+   "id": "ENM-0013",
+   "name": "Wroshyr Grip",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "grip",
+    "stock"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "tribal|grip"
+  },
+  {
+   "id": "ENM-0014",
+   "name": "Ichor Infusion",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "bow",
+    "edge",
+    "weave"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "ichor|dark"
+  },
+  {
+   "id": "ENM-0015",
+   "name": "Stagger Weight",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "pommel",
+    "stock",
+    "edge"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "impact|control"
+  },
+  {
+   "id": "ENM-0016",
+   "name": "Kyber Resonance",
+   "type": "enhancement",
+   "tier": "A",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "kyber|master"
+  },
+  {
+   "id": "ENM-0017",
+   "name": "Rift Taint",
+   "type": "enhancement",
+   "tier": "A",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal",
+    "edge",
+    "cell"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "rift|dark"
+  },
+  {
+   "id": "ENM-0018",
+   "name": "Precursor Lattice",
+   "type": "enhancement",
+   "tier": "A",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal",
+    "plating",
+    "lens"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "precursor|tech"
+  },
+  {
+   "id": "ENM-0019",
+   "name": "Hunter's Mark",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "sight",
+    "lens",
+    "edge"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "bounty|hunt"
+  },
+  {
+   "id": "ENM-0020",
+   "name": "Duelist's Edge",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "edge",
+    "emitter"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "dueling|precision"
+  },
+  {
+   "id": "ENM-0021",
+   "name": "Scavenger's Luck",
+   "type": "enhancement",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "grip",
+    "lining",
+    "cell"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "scavenger|luck"
+  },
+  {
+   "id": "ENM-0022",
+   "name": "Commando Mesh",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "plating",
+    "lining",
+    "backpack"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "military|tough"
+  },
+  {
+   "id": "ENM-0023",
+   "name": "Shadow Weave",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "weave",
+    "cloak",
+    "lining"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "stealth|dark"
+  },
+  {
+   "id": "ENM-0024",
+   "name": "Guardian Phalanx",
+   "type": "enhancement",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "plating",
+    "shield",
+    "emitter"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "guard|defense"
+  },
+  {
+   "id": "ENM-0025",
+   "name": "Starforge Echo",
+   "type": "enhancement",
+   "tier": "A",
+   "legendary": true,
+   "sources": [
+    "loot_only_hand_placed"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "crystal",
+    "cell",
+    "edge"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "sith|legendary"
+  },
+  {
+   "id": "ENM-0026",
+   "name": "Kajidic Ledger Mark",
+   "type": "enhancement",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange",
+    "vendor_clan_or_trade"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "weave",
+    "lining"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": false,
+   "tags": "hutt|cartel|common"
+  },
+  {
+   "id": "ENM-0027",
+   "name": "Mandalorian Clan Mark",
+   "type": "enhancement",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange",
+    "vendor_clan_or_trade"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "plating",
+    "weave"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": false,
+   "tags": "mandalorian|common"
+  },
+  {
+   "id": "ENM-0028",
+   "name": "Nightsister Ichor Thread",
+   "type": "enhancement",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "loot",
+    "desk_exchange",
+    "vendor_clan_or_trade"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": null,
+   "sockets": [
+    "weave",
+    "lining"
+   ],
+   "socket_in_host_affixes": null,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": false,
+   "tags": "nightsister|common"
+  },
+  {
+   "id": "WVM-0001",
+   "name": "Crimson Kyber Emitter",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0087",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "emitter"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "force_conduit|illicit"
+  },
+  {
+   "id": "WVM-0002",
+   "name": "Long Barrel",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0088",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3001",
+   "sockets": [
+    "barrel"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "ranged|noisy"
+  },
+  {
+   "id": "WVM-0003",
+   "name": "Weighted Pommel",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0089",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2501",
+   "sockets": [
+    "pommel"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "heavy|stagger"
+  },
+  {
+   "id": "WVM-0004",
+   "name": "Mono Edge",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0090",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2001",
+   "sockets": [
+    "blade"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": "edge",
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "vibro|sharp"
+  },
+  {
+   "id": "WVM-0005",
+   "name": "Stun Setting",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0091",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3002",
+   "sockets": [
+    "power_cell"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": "cell",
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "ranged|stun|concealable"
+  },
+  {
+   "id": "WVM-0006",
+   "name": "Ilum Blue Kyber Crystal",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0300",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|jedi|rare"
+  },
+  {
+   "id": "WVM-0007",
+   "name": "Ilum Green Kyber Crystal",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0301",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|jedi|rare"
+  },
+  {
+   "id": "WVM-0008",
+   "name": "Synthetic Red Crystal",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0302",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|sith|rare"
+  },
+  {
+   "id": "WVM-0009",
+   "name": "Bled Red Crystal",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0303",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|sith|bled|rare"
+  },
+  {
+   "id": "WVM-0010",
+   "name": "Purified White Crystal",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0304",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|purified|rare"
+  },
+  {
+   "id": "WVM-0011",
+   "name": "Mace Windu Purple Crystal",
+   "type": "mod",
+   "tier": "S",
+   "legendary": true,
+   "sources": [
+    "loot_only_hand_placed"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "kyber|jedi|legendary"
+  },
+  {
+   "id": "WVM-0012",
+   "name": "Temple Guard Yellow Crystal",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0305",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|jedi|rare"
+  },
+  {
+   "id": "WVM-0013",
+   "name": "Adegan Crystal",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0306",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|jedi|rare"
+  },
+  {
+   "id": "WVM-0014",
+   "name": "Krayt Dragon Pearl",
+   "type": "mod",
+   "tier": "A",
+   "legendary": true,
+   "sources": [
+    "loot_only_hand_placed"
+   ],
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": false,
+   "craftable": false,
+   "tags": "kyber|legendary|krayt"
+  },
+  {
+   "id": "WVM-0015",
+   "name": "Dantari Crystal",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0186",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|jedi|uncommon"
+  },
+  {
+   "id": "WVM-0016",
+   "name": "Opila Crystal",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0187",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|sith|uncommon"
+  },
+  {
+   "id": "WVM-0017",
+   "name": "Bondar Crystal",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0188",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|jedi|uncommon"
+  },
+  {
+   "id": "WVM-0018",
+   "name": "Sigil Crystal",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0307",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|jedi|rare"
+  },
+  {
+   "id": "WVM-0019",
+   "name": "Lorrdian Gemstone",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0308",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "crystal"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "kyber|jedi|rare"
+  },
+  {
+   "id": "WVM-0020",
+   "name": "Diatium Power Cell",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0189",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "power_cell"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": "cell",
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "cell|jedi|uncommon"
+  },
+  {
+   "id": "WVM-0021",
+   "name": "Overcharged Power Cell",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0309",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "power_cell"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": "cell",
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "cell|sith|rare"
+  },
+  {
+   "id": "WVM-0022",
+   "name": "Focusing Lens",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0190",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "lens"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "lens|jedi|uncommon"
+  },
+  {
+   "id": "WVM-0023",
+   "name": "Beam Splitter",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0310",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "emitter"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "emitter|sith|rare"
+  },
+  {
+   "id": "WVM-0024",
+   "name": "Curved Emitter Shroud",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0191",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "emitter"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "emitter|sith|uncommon"
+  },
+  {
+   "id": "WVM-0025",
+   "name": "Crossguard Vents",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0311",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "emitter"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "emitter|sith|rare"
+  },
+  {
+   "id": "WVM-0026",
+   "name": "Waterproof Casing",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0312",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "casing"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "casing|jedi|rare"
+  },
+  {
+   "id": "WVM-0027",
+   "name": "Dual-Phase Emitter",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0313",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "emitter"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "emitter|jedi|rare"
+  },
+  {
+   "id": "WVM-0028",
+   "name": "Training Emitter",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0092",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "emitter"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "emitter|jedi|common"
+  },
+  {
+   "id": "WVM-0029",
+   "name": "Krayt Grip",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0192",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-1001",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "grip|tribal|uncommon"
+  },
+  {
+   "id": "WVM-0030",
+   "name": "DL-44 Custom Barrel",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0314",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3003",
+   "sockets": [
+    "barrel"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "barrel|smuggler|rare"
+  },
+  {
+   "id": "WVM-0031",
+   "name": "DL-44 Hair Trigger",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0193",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3003",
+   "sockets": [
+    "trigger"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "trigger|smuggler|uncommon"
+  },
+  {
+   "id": "WVM-0032",
+   "name": "E-11 Folding Stock",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0093",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3053",
+   "sockets": [
+    "stock"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "stock|imperial|common"
+  },
+  {
+   "id": "WVM-0033",
+   "name": "E-11 Scope",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0094",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3053",
+   "sockets": [
+    "sight"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "sight|imperial|common"
+  },
+  {
+   "id": "WVM-0034",
+   "name": "DLT-19x Marksman Scope",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0315",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3056",
+   "sockets": [
+    "sight"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "sight|imperial|rare"
+  },
+  {
+   "id": "WVM-0035",
+   "name": "DC-15A Power Setting",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0194",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3058",
+   "sockets": [
+    "cell"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "cell|clone|uncommon"
+  },
+  {
+   "id": "WVM-0036",
+   "name": "DC-17m Sniper Attachment",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0316",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3061",
+   "sockets": [
+    "config"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "config|clone|rare"
+  },
+  {
+   "id": "WVM-0037",
+   "name": "DC-17m Grenade Attachment",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0317",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3061",
+   "sockets": [
+    "config"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "config|clone|rare"
+  },
+  {
+   "id": "WVM-0038",
+   "name": "Bowcaster Upgrade String",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0195",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3083",
+   "sockets": [
+    "bow"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "bow|tribal|uncommon"
+  },
+  {
+   "id": "WVM-0039",
+   "name": "Ion Coil Booster",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0196",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3021",
+   "sockets": [
+    "cell"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "cell|jawa|uncommon"
+  },
+  {
+   "id": "WVM-0040",
+   "name": "Disruptor Stabilizer",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0318",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3073",
+   "sockets": [
+    "barrel"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "barrel|sith|rare"
+  },
+  {
+   "id": "WVM-0041",
+   "name": "T-7 Ion Capacitor",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0319",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3074",
+   "sockets": [
+    "cell"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "cell|imperial|rare"
+  },
+  {
+   "id": "WVM-0042",
+   "name": "DLT-19 Bipod",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0095",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3055",
+   "sockets": [
+    "bipod"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "bipod|imperial|common"
+  },
+  {
+   "id": "WVM-0043",
+   "name": "Z-6 Cooling Unit",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0320",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3085",
+   "sockets": [
+    "motor"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "motor|clone|rare"
+  },
+  {
+   "id": "WVM-0044",
+   "name": "Geonosian Sonic Resonator",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0321",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3079",
+   "sockets": [
+    "barrel"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "barrel|geonosian|rare"
+  },
+  {
+   "id": "WVM-0045",
+   "name": "Verpine Magnet Array",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0322",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3081",
+   "sockets": [
+    "magnet"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "magnet|verpine|rare"
+  },
+  {
+   "id": "WVM-0046",
+   "name": "Blaster Suppressor",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0323",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3003",
+   "sockets": [
+    "barrel"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "barrel|spy|rare"
+  },
+  {
+   "id": "WVM-0047",
+   "name": "Vibro-Bayonet",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0197",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3053",
+   "sockets": [
+    "underbarrel"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "underbarrel|military|uncommon"
+  },
+  {
+   "id": "WVM-0048",
+   "name": "A280 Extended Mag",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0096",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3065",
+   "sockets": [
+    "magazine"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "magazine|rebel|common"
+  },
+  {
+   "id": "WVM-0049",
+   "name": "Vibro Edge Filament",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0097",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2002",
+   "sockets": [
+    "edge"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "edge|tech|common"
+  },
+  {
+   "id": "WVM-0050",
+   "name": "Vibro Cell Mk II",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0198",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2002",
+   "sockets": [
+    "cell"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "cell|tech|uncommon"
+  },
+  {
+   "id": "WVM-0051",
+   "name": "Pike Counterweight",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0098",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2009",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "grip|military|common"
+  },
+  {
+   "id": "WVM-0052",
+   "name": "Electrostaff Insulation",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0324",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2011",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "grip|tech|rare"
+  },
+  {
+   "id": "WVM-0053",
+   "name": "Beskad Honing",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0325",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2018",
+   "sockets": [
+    "edge"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "edge|mandalorian|rare"
+  },
+  {
+   "id": "WVM-0054",
+   "name": "Gaffi Binding",
+   "type": "mod",
+   "tier": "D",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0099",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2015",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "grip|tribal|common"
+  },
+  {
+   "id": "WVM-0055",
+   "name": "Cortosis Re-weave",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0326",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2024",
+   "sockets": [
+    "edge"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "edge|tech|rare"
+  },
+  {
+   "id": "WVM-0056",
+   "name": "Quarrel Magazine",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0199",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3083",
+   "sockets": [
+    "magazine"
+   ],
+   "socket_in_host_affixes": false,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "magazine|tribal|uncommon"
+  },
+  {
+   "id": "WVM-0057",
+   "name": "EE-3 Custom Grip",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0327",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3069",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "grip|bounty|rare"
+  },
+  {
+   "id": "WVM-0058",
+   "name": "A180 Ion Config",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0328",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3020",
+   "sockets": [
+    "config"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "config|rebel|rare"
+  },
+  {
+   "id": "WVM-0059",
+   "name": "A180 Rifle Config",
+   "type": "mod",
+   "tier": "B",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_hub_or_military"
+   ],
+   "recipe_id": "RCP-0329",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3020",
+   "sockets": [
+    "config"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "config|rebel|rare"
+  },
+  {
+   "id": "WVM-0060",
+   "name": "Cycler Long Barrel",
+   "type": "mod",
+   "tier": "C",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0200",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3077",
+   "sockets": [
+    "barrel"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "barrel|tribal|uncommon"
+  },
+  {
+   "id": "WVM-0061",
+   "name": "Cartel Grip Tape",
+   "type": "mod",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0462",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3123",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "hutt|cartel|common"
+  },
+  {
+   "id": "WVM-0062",
+   "name": "Clan Knife Wrap",
+   "type": "mod",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0463",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2063",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "mandalorian|common"
+  },
+  {
+   "id": "WVM-0063",
+   "name": "Riot Truncheon Cell",
+   "type": "mod",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0464",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2064",
+   "sockets": [
+    "cell"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "imperial|common"
+  },
+  {
+   "id": "WVM-0064",
+   "name": "Guerrilla Machete Wrap",
+   "type": "mod",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0465",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2065",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "rebel|common"
+  },
+  {
+   "id": "WVM-0065",
+   "name": "Tusken Spear Binding",
+   "type": "mod",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0466",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2066",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "tusken|common"
+  },
+  {
+   "id": "WVM-0066",
+   "name": "Ichor Dagger Wrap",
+   "type": "mod",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0467",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2067",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "nightsister|common"
+  },
+  {
+   "id": "WVM-0067",
+   "name": "Padawan Staff Grip",
+   "type": "mod",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0468",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-2068",
+   "sockets": [
+    "grip"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "jedi|common"
+  },
+  {
+   "id": "WVM-0068",
+   "name": "Dart Launcher Charge Cell",
+   "type": "mod",
+   "tier": "E",
+   "legendary": false,
+   "sources": [
+    "craft",
+    "loot",
+    "vendor_open"
+   ],
+   "recipe_id": "RCP-0469",
+   "recipe_conflict_named_loot_only": false,
+   "host_id": "WPN-3127",
+   "sockets": [
+    "cell"
+   ],
+   "socket_in_host_affixes": true,
+   "socket_alias_proposal": null,
+   "vendor_allowed": true,
+   "craftable": true,
+   "tags": "mandalorian|common"
+  }
+ ]
+}

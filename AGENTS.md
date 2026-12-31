@@ -6,6 +6,12 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.20.1 handoff
+
+The Gear Browser indexes 1,173 rows in nine sheets and hides locked future identities from search. Try `python3 -B SGR.py gear --search dagger --count 3` or `python3 -B SGR.py gear --roll cargo --pool weapons --tier C --count 3`. Run `python3 -B SGR.py gear` for filters. Each preview returns at most 50 rows and grants nothing. Only 537 items qualify. Named items stay hand-placed. Abilities, recipes and five historical artifact samples remain searchable for reference.
+
+Use the current registry and transaction results for actual ownership. Ignore proposed sourcing fixtures in gameplay. Consult the full A-026 roster when validating artifact placement, never the historical five-row sample.
+
 ## 1.20.0 handoff
 
 Read [Who believes what](docs/impressions.md) before recording eyewitness identification or playing a return. Check the private spotlight for each relevant listener. Reuse the same case across real witnesses. Forwarded accounts keep their origin. Respect masked identities, failed delivery and corrections. A reaction does not grant knowledge, combat or pursuit. Use the save and six suggestions plus the write-in as before.

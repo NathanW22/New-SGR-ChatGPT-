@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.20.0** · **Next milestone 1.21.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.20.1** · **Next milestone 1.21.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -34,6 +34,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | **1.17.0** | [Shared campaign views and verified transfers](docs/parity-matrix.md) · linked Play and portable folders |
 | **1.18.0** | [Campaign diagnostics, recovery and long simulations](docs/recovery.md) |
 | **1.19.0** | [Encounter history, elapsed time, local incident pilot and compact distribution](docs/encounters.md) |
+| **1.20.1** | [Gear Browser and sourcing validation](docs/gear-import.md) |
 | **1.20.0** | [Reputation, mistaken identities, delivered reports and corrections](docs/impressions.md) |
 | **1.21.0** | Independent pursuits, opportunities and public events with route exposure |
 | **1.22.0** | Reunions, bounded narrator context and shared mechanical resolution |
@@ -71,6 +72,7 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-REBUILD | 1.18.0 | shipped | SGR-PARITY | Simulation, migration and compatibility trials | tools/soak.dart, tools/recovery.py, tools/continuity_trial.py, tools/test_recovery.py, test/rebuild_test.dart, docs/recovery.md, tools/update_game.py, tools/backfill.py, tools/test_update.py, tools/check_integration.py |
 | SGR-ENCOUNTERS | 1.19.0 | shipped | SGR-REBUILD | Record confirmed encounters and local incidents | tools/encounters.py, tools/public_events.py, tools/world_sim.py, tools/campaign_save.py, tools/workshop_archive.py, assets/public_events.json, tools/update_game.py |
 | SGR-IMPRESSIONS | 1.20.0 | shipped | SGR-ENCOUNTERS | Track how each person learned a claim | tools/impressions.py, docs/impressions.md, tools/test_impressions.py, tools/social.py, tools/intel.py, tools/consequences.py, tools/encounters.py |
+| SGR-GEAR-PREVIEW | 1.20.1 | shipped | SGR-IMPRESSIONS | Reproduce gear previews without issuing loot | tools/gear_browser_export.py, tools/test_gear_browser_export.py, tools/cross_reference.py, docs/gear-import.md |
 | SGR-PURSUITS | 1.21.0 | planned | SGR-IMPRESSIONS | Independent journeys and public encounters | tools/flight.py, tools/world_sim.py, tools/ambitions.py, tools/public_events.py, tools/journeys.py, tools/regions.py |
 | SGR-REUNIONS | 1.22.0 | planned | SGR-PURSUITS | Reunions and shared resolution | tools/spotlight.py, lib/core/spotlight.dart, lib/core/action_director.dart, lib/core/campaign_play.dart, tools/decision.py |
 | SGR-GALAXY | 2.0.0 | planned | SGR-REUNIONS | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |
@@ -94,6 +96,7 @@ The IDs below are stable across versions. This table drives the read-only planni
 - **SGR-REBUILD** — Extend cross-generator tests to locations, missions, intelligence, organizations, merchants, relationships, events, companions, ships, investigations, dialogue and consequences. Test formal promotion decisions separately from eligibility. Preserve seed replay, context locks and archived provenance. Run long, seeded campaigns across host changes and interruptions. Test restoration, repeated updates and rollback. Report any drift in relationships, equipment, appearance, decisions or time.
 - **SGR-ENCOUNTERS** — Compare Day 9 arrivals, elapsed meetings, early intervention and walk-away outcomes. Verify all archive paths after extraction.
 - **SGR-IMPRESSIONS** — Distinguish witnessed, alleged, failed, repeated and corrected accounts. Exercise mistaken identity and conflicting reports.
+- **SGR-GEAR-PREVIEW** — Regeneration matches the pinned sheets. Repeated draws replay exactly and no preview edits a save. All ten sourcing fixtures pass reference checks.
 - **SGR-PURSUITS** — Find, miss or abandon a lead without privileged knowledge. Test routes, surprise, public responses, participant availability and a quiet day.
 - **SGR-REUNIONS** — Revisit an old contact without repeating a disclosure. Compare authorized actions, outcomes and privacy across hosts.
 - **SGR-GALAXY** — Follow one investigation across a journey, a faction deadline and a later reunion. Verify independent world changes, witnesses, costs and six contextual choices plus a write-in. Repeat in a fresh chat and the native client from the same complete game archive.

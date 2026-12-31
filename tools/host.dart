@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'decision.dart' as decision;
 
 /// Portable command dispatcher. Uses the same entry points as the engine.
@@ -18,6 +20,15 @@ Future<void> main(List<String> args) async {
       await decision.main(rest);
     case 'brief':
       brief.main(rest);
+    case 'gear':
+      final tool =
+          File.fromUri(Platform.script.resolve('gear_browser_export.py'));
+      final child = await Process.start(
+        'python3',
+        ['-B', tool.path, '--preview', ...rest],
+        mode: ProcessStartMode.inheritStdio,
+      );
+      exitCode = await child.exitCode;
     case 'generate':
       await generate.main(rest);
     case 'story_forge':

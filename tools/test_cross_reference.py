@@ -8,7 +8,13 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
                              FORCE_VOCAB_SHIPPED,
+                             artifact_corruption_errors,
                              artifact_provenance_errors,
+                             gear_browser_errors,
+                             gear_browser_expected,
+                             SOURCING_CANON_COUNTS, SOURCING_FIXTURES,
+                             sourcing_errors,
+                             canon_ownership_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -57,13 +63,13 @@ class CrossReferenceTests(unittest.TestCase):
             self.assertTrue(reason.strip())
 
     def test_named_tier_review_records(self):
-        # 5 legendary-generic A rows + 11 unnamed S rare rows, each
+        # 4 legendary-generic A rows + 11 unnamed S rare rows, each
         # classified with a reason; no reviewed pool exclusions (the
         # Echani fix pooled the last unreachable generic). The
         # validator itself fails on stale/unrecorded rows.
         classes = [cls for _name, cls, _reason
                    in NAMED_TIER_REVIEW.values()]
-        self.assertEqual(classes.count('legendary-generic'), 5)
+        self.assertEqual(classes.count('legendary-generic'), 4)
         self.assertEqual(classes.count('unnamed-s-rare'), 11)
         for name, cls, reason in NAMED_TIER_REVIEW.values():
             self.assertTrue(name.strip())
@@ -557,7 +563,7 @@ class PrefillFixtureTests(unittest.TestCase):
 
     def test_artifact_provenance_addition_and_mutations(self):
         import copy
-        fixture = self._load('artifact_provenance.v1.json')
+        fixture = self._load('artifact_provenance.v2.json')
         self.assertEqual(artifact_provenance_errors(fixture), [])
         self.assertEqual(len(fixture['rows']), 75)
         for field in fixture['rows'][0]:
@@ -623,6 +629,18 @@ class PrefillFixtureTests(unittest.TestCase):
         sample['name'] = 'Mask of the Overseer'
         self.assertIn('artifact.provenance',
                       self._checks(artifact_provenance_errors(mutated)))
+        # A third buff fails Nathan's 1-2 buff cap.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['buffs'] += '|resist:fear:3'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # A benign row carrying a corruption rate fails.
+        mutated = copy.deepcopy(fixture)
+        benign = next(r for r in mutated['rows']
+                      if r['corruption_rule'] == 'none')
+        benign['corruption_rate'] = 'steady'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
         # Making every sith row conditional fails the provenance proof.
         mutated = copy.deepcopy(fixture)
         for row in mutated['rows']:
@@ -632,6 +650,208 @@ class PrefillFixtureTests(unittest.TestCase):
                 row['tags'] += '|drift_dark|witnessed'
         self.assertIn('artifact.provenance',
                       self._checks(artifact_provenance_errors(mutated)))
+
+
+
+    def test_artifact_corruption_addition_and_mutations(self):
+        import copy
+        artifacts = self._load('artifact_provenance.v2.json')
+        fixture = self._load('artifact_corruption.v1.json')
+        self.assertEqual(
+            artifact_corruption_errors(fixture, artifacts), [])
+        self.assertEqual(len(fixture['artifact_profiles']), 75)
+        self.assertEqual(
+            len(fixture['reaction_matrix']['cells']), 120)
+        self.assertEqual(
+            fixture['reaction_matrix']
+            ['resolved_combination_count'], 1440)
+        # Benign artifact given gain fails.
+        mutated = copy.deepcopy(fixture)
+        benign = next(r for r in mutated['artifact_profiles']
+                      if r['corruption_rule'] == 'none')
+        benign['trigger_gain'] = 1
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Conditional artifact stripped of witnessed requirement fails.
+        mutated = copy.deepcopy(fixture)
+        cond = next(r for r in mutated['artifact_profiles']
+                    if r['corruption_rule'] != 'none')
+        cond['requires_witnessed_condition'] = False
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Sealed proximity gain fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['artifact_profiles'][0][
+            'sealed_proximity_gain_per_week'] = 1
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Buff count drift fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['artifact_profiles'][0]['buff_count'] = 3
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Threshold gap fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['thresholds'][2]['min'] = 26
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Missing portrait channel fails.
+        mutated = copy.deepcopy(fixture)
+        del mutated['thresholds'][5]['portrait']['shadow']
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Removing the 100% whisper token fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['thresholds'][5]['engine_tokens'].remove(
+            'aura:sith_whispers')
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Reaction cell omission fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['reaction_matrix']['cells'] = (
+            mutated['reaction_matrix']['cells'][:-1])
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Stage 5 reaction not reporting to the Accord fails.
+        mutated = copy.deepcopy(fixture)
+        cell = next(c for c in mutated['reaction_matrix']['cells']
+                    if c['stage'] == 5)
+        cell['report'] = 'none'
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Aura radius drift fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['aura_100']['radius_bands'][1]['max_m'] = 10
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Accord custody floor drift fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['aura_100']['aegis_accord']['custody_floor'] = 'Besh'
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Golden-case stage drift fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['golden_cases'][8]['expected_stage'] = 4
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Source-title lint fails anywhere in the fixture.
+        mutated = copy.deepcopy(fixture)
+        mutated['narrator_cards'][0]['voice'] += ' one ring'
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+
+
+    def test_canon_ownership_addition_and_mutations(self):
+        import copy
+        fixture = self._load('canon_ownership.v1.json')
+        seed = json.loads((ROOT / 'assets/seed.json').read_text(
+            encoding='utf-8'))
+        seed_ids = {n['npc_id'] for n in seed['npcs']}
+        self.assertEqual(
+            canon_ownership_errors(fixture, seed_ids, {}), [])
+        self.assertEqual(fixture['counts']['canon_npcs'], 29)
+        self.assertEqual(fixture['counts']['items'], 101)
+        self.assertTrue(all(len(x['enhancements']) == 3
+                            for x in fixture['items']))
+        # Prequel iconic re-tier below S fails (Naboo gown rule).
+        mutated = copy.deepcopy(fixture)
+        gown = next(x for x in mutated['items']
+                    if x['item_id'] == 'CLO-6034')
+        gown['tier'] = 'A'
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+        # Dropping an owner enhancement fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['items'][0]['enhancements'] = \
+            mutated['items'][0]['enhancements'][:2]
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+        # Owner set missing an item / attunement fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['owner_sets'][0]['item_ids'] = \
+            mutated['owner_sets'][0]['item_ids'][:1]
+        mutated['owner_sets'][0]['set_bonus']['attunement_token'] = ''
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+        # Canon item in a banned surface fails.
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(
+                fixture, seed_ids,
+                {'vendor_stock.v1.json': 'CLO-6034'})))
+        # Black-market listing without provenance cannot be valid.
+        mutated = copy.deepcopy(fixture)
+        mutated['black_market_cases'][1]['valid'] = True
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+        # Future item unlocked fails.
+        mutated = copy.deepcopy(fixture)
+        future = next(x for x in mutated['items']
+                      if x['existence_status'] == 'not_yet_created')
+        future['acquisition'] = 'owner_bound'
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+
+
+    def test_gear_browser_addition_and_mutations(self):
+        # A-024: gear dataset + loot pools baked in beside the
+        # NPC/Gate generator. Pin-agnostic: stamp counts/revision/sha
+        # drive every expectation, so a re-pin stays green.
+        import copy
+        fixture = self._load('gear_browser.v1.json')
+        stamp = self._load('sheet_export.stamp.json')
+        export = self._load('sheet_export.json')
+        sheet_rows = {name: [dict(zip(hdr, row)) for row in rows]
+                      for name, _tab, hdr, rows in export['sheets']}
+        self.assertEqual(
+            gear_browser_errors(fixture, stamp, sheet_rows), [])
+        self.assertEqual(fixture['counts']['sheets'],
+                         stamp['sheets'])
+        canonical = json.dumps(
+            gear_browser_expected(stamp, sheet_rows),
+            indent=1, ensure_ascii=False) + '\n'
+        self.assertEqual(
+            canonical,
+            (ROOT / 'test/fixtures/gear_browser.v1.json').read_text(
+                encoding='utf-8'))
+        # A stale pin reference fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['meta']['input']['sha256'] = '0' * 64
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A dropped dataset row fails the stamp count.
+        mutated = copy.deepcopy(fixture)
+        mutated['sheets']['SGR_Weapons'].pop()
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A named/legendary row in the default pool fails: unique
+        # loot stays hand-placed, as in the gate loot pools.
+        named = next(
+            {'sheet': sheet, 'id': row['ID']}
+            for sheet, rows in sheet_rows.items()
+            for row in rows
+            if 'legendary' in (row.get('Tags') or '').split('|'))
+        mutated = copy.deepcopy(fixture)
+        mutated['loot_roll']['pools']['default'].append(named)
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A wrong-tier pool entry fails: tier pools are exact.
+        mutated = copy.deepcopy(fixture)
+        mutated['loot_roll']['pools']['by_tier']['E'].append(
+            mutated['loot_roll']['pools']['by_tier']['S'][0])
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A dangling pool entry fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['loot_roll']['pools']['default'].append(
+            {'sheet': 'SGR_Weapons', 'id': 'WPN-9999'})
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A tampered dataset cell fails verbatim regeneration.
+        mutated = copy.deepcopy(fixture)
+        mutated['sheets']['SGR_Armor'][0]['Name'] = 'Tampered'
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+
 
     def test_gate_sites_addition_and_mutations(self):
         # A-020: LOC023/026/031 sibling rows; every public location
@@ -727,6 +947,143 @@ class IntelCoverageTests(unittest.TestCase):
         mutated['beacon_log']['zone'] = 'The Low Choir'
         self.assertTrue(any('hidden' in msg for _, _, msg in
                             intel_coverage_errors(mutated, places)))
+
+
+class SourcingFixtureTests(unittest.TestCase):
+    """A-024 additions pass; each mutation must bite.
+
+    Canonical resolution runs when the pinned sheet export carries
+    the post-#54 counts (merge order: after #54); before that the
+    internal checks run and the mutations below still bite on
+    counts, floors, legality and coverage.
+    """
+
+    def _fixtures(self):
+        return {name: json.loads(
+            (ROOT / 'test/fixtures' / (name + '.json'))
+            .read_text(encoding='utf-8'))
+            for name in SOURCING_FIXTURES}
+
+    def _canon(self):
+        export = json.loads(
+            (ROOT / 'test/fixtures/sheet_export.json')
+            .read_text(encoding='utf-8'))
+        sheet_rows = {n: [dict(zip(hdr, row)) for row in rows]
+                      for n, _tab, hdr, rows in export['sheets']}
+        if not all(len(sheet_rows.get(n, [])) >= count
+                   for n, count in SOURCING_CANON_COUNTS.items()):
+            return None, None
+        canon, recipes = {}, {}
+        for sheet, rows in sheet_rows.items():
+            if sheet == 'SGR_Crafting':
+                recipes = {r['RecipeID']: r['ItemID'] for r in rows}
+                continue
+            for r in rows:
+                if 'ID' in r and 'Name' in r:
+                    canon[r['ID']] = {
+                        'name': r['Name'], 'tier': r.get('Tier'),
+                        'sheet': sheet,
+                        'tags': [t for t in r.get('Tags', '').split('|')
+                                 if t]}
+        registry = json.loads(
+            (ROOT / 'assets/gear_registry.json')
+            .read_text(encoding='utf-8'))
+        for entry in registry.get('gear', {}).values():
+            if entry.get('id') in canon:
+                canon[entry['id']]['rarity'] = entry.get('rarity')
+        if canon is not None:
+            # Resolve the proposed placements against the full A-023 roster.
+            # The older five sample rows are archival browser input only.
+            for key in list(canon):
+                if canon[key]['sheet'] == 'SGR_Sith_Artifacts':
+                    del canon[key]
+            roster = json.loads((ROOT / 'test/fixtures/artifact_provenance.v2.json').read_text(encoding='utf-8'))
+            for artifact in roster['rows']:
+                canon[artifact['id']] = dict(name=artifact['name'], tier=artifact['tier'],
+                                              sheet='SGR_Sith_Artifacts', tags=[])
+        return canon, recipes
+
+    def test_sourcing_addition_and_mutations(self):
+        import copy
+        fx = self._fixtures()
+        canon, recipes = self._canon()
+        seed = json.loads((ROOT / 'assets/seed.json')
+                          .read_text(encoding='utf-8'))
+        loc_ids = {row['location_id'] for row in seed['locations']}
+        self.assertEqual(
+            sourcing_errors(fx, canon, recipes, loc_ids), [])
+        pools = fx['gate_loot_pools.idkeyed.v1']['pools']
+        self.assertEqual(sum(len(e) for roles in pools.values()
+                             for e in roles.values()), 1515)
+        self.assertEqual(len(fx['starting_kits.v1']['kits']), 48)
+        self.assertEqual(
+            len(fx['faction_role_loadouts.v1']['loadouts']), 96)
+        self.assertEqual(
+            len(fx['enemy_family_drops.v1']['families']), 59)
+        self.assertEqual(
+            len(fx['artifact_placement.v1']['rows']), 75)
+        self.assertEqual(len(fx['mod_acquisition.v1']['rows']), 107)
+
+        def mutated(fn):
+            bad = copy.deepcopy(fx)
+            fn(bad)
+            return sourcing_errors(bad, canon, recipes, loc_ids)
+
+        self.assertIsNotNone(canon)
+        def check_issue(change, text):
+            failures = mutated(change)
+            self.assertTrue(any(text in message for _, _, message in failures), failures[:3])
+        for iid, reason in [('WPN-9999', 'orphan ID'), ('WPN-1019', 'named/S-tier')]:
+            check_issue(lambda f: f['vendor_stock.v1']['profiles'][0]['pool']['weapons']
+                        .__setitem__(0, iid), reason)
+        check_issue(lambda f: f['gate_loot_pools.idkeyed.v1']['pools']['A']['Elite']
+                    .__setitem__(0, dict(name='Amphistaff', id='WPN-2041', weight=10)),
+                    'named/legendary')
+        def counterfeit(f):
+            row = next(r for r in f['mod_acquisition.v1']['rows'] if r['id']=='WVM-0014')
+            row.update(legendary=False, vendor_allowed=True, sources=['vendor_open'])
+        check_issue(counterfeit, 'disagrees with canonical tags')
+        check_issue(counterfeit, 'is not loot-only')
+        def swapped(f):
+            a,b = [r for r in f['mod_acquisition.v1']['rows'] if r['recipe_id']][:2]
+            a['recipe_id'], b['recipe_id'] = b['recipe_id'], a['recipe_id']
+        check_issue(swapped, 'wrong output')
+        self.assertTrue(mutated(lambda f: f['gate_loot_pools.idkeyed.v1']
+                        ['pools']['E'].__setitem__(
+                            'Hunter',
+                            f['gate_loot_pools.idkeyed.v1']
+                            ['pools']['E']['Hunter'][:19])))
+        # Kit legality: orphan hand item, two-handed pair, and a
+        # starting kit stripped of consumables fail.
+        self.assertTrue(mutated(lambda f: f['starting_kits.v1']
+                        ['kits'][0]['hands'][0]
+                        .update(item_id='WPN-9999')))
+        def two_handed_pair(f):
+            kit = f['starting_kits.v1']['kits'][0]
+            kit['hands'].append(dict(kit['hands'][0],
+                                     item_id='WPN-2014',
+                                     equip_slot='two_handed'))
+        self.assertTrue(mutated(two_handed_pair))
+        self.assertTrue(mutated(lambda f: f['starting_kits.v1']
+                        ['kits'][0].update(consumables=[])))
+        # Coverage: dropped artifact row and bad placement LOC fail.
+        self.assertTrue(mutated(lambda f: f['artifact_placement.v1']
+                        ['rows'].pop()))
+        self.assertTrue(mutated(lambda f: f['artifact_placement.v1']
+                        ['rows'][0].update(loc_id='LOC999')))
+        # Legendary mod made vendor stock fails.
+        def legendary_mod_vendor(f):
+            for row in f['mod_acquisition.v1']['rows']:
+                if row['legendary']:
+                    row.update(sources=['vendor_open'],
+                               vendor_allowed=True)
+        self.assertTrue(mutated(legendary_mod_vendor))
+        # Family drop weights and quest band tier drift fail.
+        self.assertTrue(mutated(lambda f: f['enemy_family_drops.v1']
+                        ['families'][0]['drops'][0].update(weight=39)))
+        self.assertTrue(mutated(lambda f: f['quest_reward_bands.v1']
+                        ['bands'][0]['items'][0].update(tier='S')))
+
 
 
 if __name__ == '__main__':

@@ -2,16 +2,25 @@
  "meta": {
   "table": "error_catalogue",
   "status": "catalogue + rewrites spec; Muse-owned messages rewritten in place, game-code strings mapped here for ChatGPT to apply",
-  "stamp": "last reviewed against main 1.20.0+38 (3614f47), 2026-12-30",
+  "stamp": "last reviewed against main 1.20.1+39 (25b30e7), 2026-12-30",
   "measured": {
-   "sites": 706,
-   "unique_messages": 665,
+   "sites": 708,
+   "unique_messages": 666,
    "under_25_chars": 293,
    "scan_1_14": "449 strings, 241 under 25 chars, 36 actionable (scan method); growth since is 1.15/1.16 host code"
   },
   "rule": "Every host-facing error names what failed and the next action a host AI or player can take. A bare 'Invalid X' is a recovery dead end. New require/throw literals must add a catalogue row (validator-enforced)."
  },
  "rows": [
+  {
+   "error": "--count must be between 1 and 50",
+   "sites": [
+    "tools/gear_browser_export.py:252",
+    "tools/gear_browser_export.py:286"
+   ],
+   "category": "input",
+   "actionable": "--count must be between 1 and 50. Request one to fifty results per gear search or roll."
+  },
   {
    "error": "A failed check cannot also claim completion",
    "sites": [
@@ -331,7 +340,7 @@
   {
    "error": "Campaign changed during resume",
    "sites": [
-    "tools/chat_entry.py:73"
+    "tools/chat_entry.py:76"
    ],
    "category": "concurrency",
    "actionable": "Campaign changed during resume. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -491,8 +500,8 @@
   {
    "error": "Checkpoint changed during inspection",
    "sites": [
-    "tools/chat_entry.py:134",
-    "tools/chat_entry.py:65"
+    "tools/chat_entry.py:137",
+    "tools/chat_entry.py:68"
    ],
    "category": "concurrency",
    "actionable": "Checkpoint changed during inspection. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -516,7 +525,7 @@
   {
    "error": "Choose a fresh directory outside the save",
    "sites": [
-    "tools/chat_entry.py:184"
+    "tools/chat_entry.py:187"
    ],
    "category": "input",
    "actionable": "Choose a fresh directory outside the save. Select an unused sibling folder outside the active gamesave directory."
@@ -1249,7 +1258,7 @@
   {
    "error": "Finish the UI edit first",
    "sites": [
-    "tools/chat_entry.py:177"
+    "tools/chat_entry.py:180"
    ],
    "category": "save_integrity",
    "actionable": "Finish the UI edit first. Apply or cancel the layout change before starting a transfer."
@@ -3404,7 +3413,7 @@
   {
    "error": "Pending save writes",
    "sites": [
-    "tools/chat_entry.py:54",
+    "tools/chat_entry.py:57",
     "tools/check_integration.py:50"
    ],
    "category": "concurrency",
@@ -3429,7 +3438,7 @@
   {
    "error": "Preview this exact decision before commit",
    "sites": [
-    "tools/chat_entry.py:195"
+    "tools/chat_entry.py:198"
    ],
    "category": "state",
    "actionable": "Preview this exact decision before commit. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3453,7 +3462,7 @@
   {
    "error": "Private review only. Use actors --host [NPC_ID]",
    "sites": [
-    "tools/chat_entry.py:158"
+    "tools/chat_entry.py:161"
    ],
    "category": "state",
    "actionable": "Private review only. Use actors --host [NPC_ID]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4185,7 +4194,7 @@
   {
    "error": "Supply a proposal file",
    "sites": [
-    "tools/chat_entry.py:191"
+    "tools/chat_entry.py:194"
    ],
    "category": "state",
    "actionable": "Supply a proposal file. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4209,7 +4218,7 @@
   {
    "error": "Supply one proposal file",
    "sites": [
-    "tools/chat_entry.py:197"
+    "tools/chat_entry.py:200"
    ],
    "category": "state",
    "actionable": "Supply one proposal file. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4313,7 +4322,7 @@
   {
    "error": "The original package and this checkpoint differ",
    "sites": [
-    "tools/chat_entry.py:57"
+    "tools/chat_entry.py:60"
    ],
    "category": "state",
    "actionable": "The original package and this checkpoint differ. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4855,7 +4864,7 @@
   {
    "error": "Use a Linux x64 file host or install Dart with package dependencies",
    "sites": [
-    "tools/chat_entry.py:215"
+    "tools/chat_entry.py:218"
    ],
    "category": "state",
    "actionable": "Use a Linux x64 file host or install Dart with package dependencies. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4911,7 +4920,7 @@
   {
    "error": "Use ambitions demo, --offer or --host ID",
    "sites": [
-    "tools/chat_entry.py:102"
+    "tools/chat_entry.py:105"
    ],
    "category": "state",
    "actionable": "Use ambitions demo, --offer or --host ID. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4959,7 +4968,7 @@
   {
    "error": "Use betrayal INTENT.json TARGET \"established act\" [ACTUAL_WITNESSES...]",
    "sites": [
-    "tools/chat_entry.py:117"
+    "tools/chat_entry.py:120"
    ],
    "category": "state",
    "actionable": "Use betrayal INTENT.json TARGET \"established act\" [ACTUAL_WITNESSES...]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4967,7 +4976,7 @@
   {
    "error": "Use brief [--host or --text]",
    "sites": [
-    "tools/chat_entry.py:61"
+    "tools/chat_entry.py:64"
    ],
    "category": "state",
    "actionable": "Use brief [--host or --text]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4975,7 +4984,7 @@
   {
    "error": "Use capabilities [system]",
    "sites": [
-    "tools/chat_entry.py:106"
+    "tools/chat_entry.py:109"
    ],
    "category": "state",
    "actionable": "Use capabilities [system]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4983,7 +4992,7 @@
   {
    "error": "Use choices [--host]",
    "sites": [
-    "tools/chat_entry.py:162"
+    "tools/chat_entry.py:165"
    ],
    "category": "state",
    "actionable": "Use choices [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4991,7 +5000,7 @@
   {
    "error": "Use choose NUMBER or choose 7 \"your action\"",
    "sites": [
-    "tools/chat_entry.py:166"
+    "tools/chat_entry.py:169"
    ],
    "category": "state",
    "actionable": "Use choose NUMBER or choose 7 \"your action\". Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4999,7 +5008,7 @@
   {
    "error": "Use corellia [--host]",
    "sites": [
-    "tools/chat_entry.py:154"
+    "tools/chat_entry.py:157"
    ],
    "category": "state",
    "actionable": "Use corellia [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5015,7 +5024,7 @@
   {
    "error": "Use doctor or recover NEW.zip",
    "sites": [
-    "tools/chat_entry.py:49"
+    "tools/chat_entry.py:52"
    ],
    "category": "input",
    "actionable": "Use doctor or recover NEW.zip. Run python3 -B SGR.py doctor to inspect your current checkpoint."
@@ -5023,7 +5032,7 @@
   {
    "error": "Use effects INTENT.json [ACTOR]",
    "sites": [
-    "tools/chat_entry.py:121"
+    "tools/chat_entry.py:124"
    ],
    "category": "state",
    "actionable": "Use effects INTENT.json [ACTOR]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5031,7 +5040,7 @@
   {
    "error": "Use events or events HANDLE",
    "sites": [
-    "tools/chat_entry.py:84"
+    "tools/chat_entry.py:87"
    ],
    "category": "input",
    "actionable": "Use events or events HANDLE. Refresh the current scene, check attendance and timing, then preview again."
@@ -5063,7 +5072,7 @@
   {
    "error": "Use impressions demo or impressions --host ID",
    "sites": [
-    "tools/chat_entry.py:113"
+    "tools/chat_entry.py:116"
    ],
    "category": "input",
    "actionable": "Use impressions demo or impressions --host ID. Refresh the current scene, check attendance and timing, then preview again."
@@ -5071,7 +5080,7 @@
   {
    "error": "Use intel [--host]",
    "sites": [
-    "tools/chat_entry.py:144"
+    "tools/chat_entry.py:147"
    ],
    "category": "state",
    "actionable": "Use intel [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5079,7 +5088,7 @@
   {
    "error": "Use investigate SEED [THEME] or investigate CASE_ID",
    "sites": [
-    "tools/chat_entry.py:150"
+    "tools/chat_entry.py:153"
    ],
    "category": "state",
    "actionable": "Use investigate SEED [THEME] or investigate CASE_ID. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5127,7 +5136,7 @@
   {
    "error": "Use pack NEW_FILE.zip",
    "sites": [
-    "tools/chat_entry.py:187"
+    "tools/chat_entry.py:190"
    ],
    "category": "state",
    "actionable": "Use pack NEW_FILE.zip. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5135,7 +5144,7 @@
   {
    "error": "Use region [demo | post LANE DESK | crew/express/wait LANE]",
    "sites": [
-    "tools/chat_entry.py:93"
+    "tools/chat_entry.py:96"
    ],
    "category": "state",
    "actionable": "Use region [demo | post LANE DESK | crew/express/wait LANE]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5167,7 +5176,7 @@
   {
    "error": "Use story \"player action\" [ACTOR]",
    "sites": [
-    "tools/chat_entry.py:132"
+    "tools/chat_entry.py:135"
    ],
    "category": "state",
    "actionable": "Use story \"player action\" [ACTOR]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -5245,12 +5254,12 @@
    "actionable": "Use up to 64 social updates per turn. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
-   "error": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check",
+   "error": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, story_forge, contacts, contact_web, contact_network, relay or campaign_check",
    "sites": [
-    "tools/chat_entry.py:219"
+    "tools/chat_entry.py:222"
    ],
    "category": "input",
-   "actionable": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check. Run python3 -B SGR.py resume for the current saved decision."
+   "actionable": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, story_forge, contacts, contact_web, contact_network, relay or campaign_check. Run python3 -B SGR.py resume for the current saved decision."
   },
   {
    "error": "Use whole faction balances",

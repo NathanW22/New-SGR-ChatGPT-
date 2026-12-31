@@ -1,0 +1,10 @@
+{
+  "generator": "tools/gear_browser_export.py",
+  "request": "roll",
+  "seed": "gear-browser-example",
+  "pool": "all",
+  "tier": null,
+  "count": 3,
+  "command": "python3 -B tools/gear_browser_export.py --roll gear-browser-example --count 3",
+  "note": "Seeded preview draw from the gear.browser.v1 loot pools beside the NPC/Gate generator (tools/generate.dart). Named/legendary items are excluded (hand-placed), crafting recipes are browsable and never loot, and the same seed, pool, tier and pinned export reproduce the same draws. A roll grants nothing; only the engine's validated scene transaction awards loot."
+}

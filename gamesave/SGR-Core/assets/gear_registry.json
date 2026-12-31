@@ -2,13 +2,13 @@
  "meta": {
   "table": "SGR Gear Registry",
   "generated_from": "sheet_export.json (SGR_Weapons/SGR_Armor/SGR_Accessories)",
-  "game": "Star Gate Runner 1.20.0",
+  "game": "Star Gate Runner 1.20.1",
   "generator": "tools/gear_import.py",
   "generator_version": 1,
   "input": {
    "path": "test/fixtures/sheet_export.json",
-   "revision": "clean10-gearfill-2026-12-30",
-   "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
+   "revision": "clean10-a025-2026-12-30",
+   "sha256": "44bea9892b0e7a3dac8e135407771250b6c408d4cad316ab911b1e92785a9bd2",
    "sheets": {
     "SGR_Weapons": 233,
     "SGR_Armor": 98,
@@ -18,7 +18,7 @@
     "SGR_Abilities": 95,
     "SGR_Sith_Artifacts": 5,
     "SGR_Mods": 107,
-    "SGR_Crafting": 469
+    "SGR_Crafting": 467
    }
   },
   "shape": "name -> {slot, effect, bonus, ...}; slot/effect/bonus are the engine fields (tools/progression.py GEAR), the rest is traceability + narrator context",
@@ -7195,27 +7195,6 @@
    "description": "Reinforced jetpack harness frame",
    "armor_value": 3
   },
-  "Naboo Royal Gown": {
-   "slot": "chest",
-   "effect": "social",
-   "bonus": 12,
-   "id": "CLO-6034",
-   "sheet": "SGR_Accessories",
-   "tier": "A",
-   "rarity": "legendary",
-   "grade": "Singular",
-   "named": true,
-   "category": "clothing",
-   "tags": [
-    "royal",
-    "elegant",
-    "legendary"
-   ],
-   "buff": "diplomacy+3|authority_aura",
-   "lore": "Theed royal regalia",
-   "description": "Ornate Naboo gown, embroidered hem",
-   "armor_value": 1
-  },
   "Nightsister Ichor War Spear": {
    "slot": "main",
    "effect": "duel",
@@ -8716,6 +8695,27 @@
    "damage": "4d8",
    "off_eligible": false,
    "two_handed": true
+  },
+  "Naboo Royal Gown": {
+   "slot": "chest",
+   "effect": "social",
+   "bonus": 15,
+   "id": "CLO-6034",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "clothing",
+   "tags": [
+    "royal",
+    "elegant",
+    "legendary"
+   ],
+   "buff": "diplomacy+3|authority_aura",
+   "lore": "Theed royal regalia",
+   "description": "Ornate Naboo gown, embroidered hem",
+   "armor_value": 1
   },
   "Nightsister Elder War Mantle": {
    "slot": "back",

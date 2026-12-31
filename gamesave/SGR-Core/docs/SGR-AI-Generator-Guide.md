@@ -82,3 +82,26 @@ dart tools/generate.dart --engine < examples/repair.json
 
 Use default output for the narrator. Keep `--engine` and `--dossier` local to a trusted host. They include private sheets or future discoveries. The 35-section dossier accepts an optional top-level `subject` containing an inhabitant ID. A preview needs the host's actual day, hour, turn, current residents, known names, committed prose and active Gate status to mirror a live scene. A chat without the runtime can follow these editorial rules but cannot change the save.
 
+## Gear Browser generator
+
+The third shared generator sits beside the NPC/Gate generator above: `tools/gear_browser_export.py` bakes the Gear Browser dataset (every sheet row in the pinned export, crafting included, for search and tier/sheet browsing) and its Roll loot pools into `test/fixtures/gear_browser.v1.json` (gear.browser.v1), regenerated from the same pin as the gear registry and gate loot pools. The sheets stay canonical and the dataset is a derivative of the pinned export; counts, revision and sha256 come from the stamp, never from constants in the tool.
+
+```sh
+python3 -B tools/gear_browser_export.py --options
+python3 -B tools/gear_browser_export.py --roll gear-browser-example --count 3
+python3 -B tools/gear_browser_export.py --roll SEED --tier C --pool SGR_Weapons
+python3 -B tools/gear_browser_export.py           # regenerate the fixture
+python3 -B tools/gear_browser_export.py --check   # fail if it drifts
+```
+
+See `examples/gear_browser.json` for the example roll request. A roll is a read-only preview: seed in, result out, reproduced exactly from the same seed, pool, tier and pin, and it never touches a save or grants loot. Named/legendary items are excluded from every roll pool (unique loot, hand-placed, as in the gate loot pools); crafting recipes are browsable and never loot. Only the engine's validated scene transaction awards an item.
+
+## Portable lookup and preview
+
+The Gear Browser indexes 1,173 rows in nine sheets and hides locked future identities from search. Try `python3 -B SGR.py gear --search dagger --count 3` or `python3 -B SGR.py gear --roll cargo --pool weapons --tier C --count 3`. Run `python3 -B SGR.py gear` for filters. Each preview returns at most 50 rows and grants nothing. Only 537 items qualify. Named items stay hand-placed. Abilities, recipes and five historical artifact samples remain searchable for reference.
+
+The native Linux command `tools/sgr-host-linux-x64 gear` accepts the same arguments with Python 3 installed. Searches include names, descriptions, IDs and tags. Use the same case-sensitive seed and pinned revision to replay a draw. Draws are independent and may repeat. The authoring command without arguments rebuilds the fixture. Both game entry points are read-only.
+
+### Sourcing review
+
+The ten A-024-S proposals stay in test fixtures. Current Gate draws still use 1,429 entries. The 1,515-entry proposal needs its own migration and replay tests. The validator checks all 75 placements against artifact_provenance.v1.json. Named mod recipes RCP-0355 and RCP-0375 are absent from the current recipe pin. Do not craft them. Duplicate target IDs, socket mismatches and missing high-tier options remain recorded for content review.

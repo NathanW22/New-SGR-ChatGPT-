@@ -1,0 +1,17 @@
+import 'dart:convert';
+import '../../lib/core/npc_compiler.dart';
+
+void main() => print(const JsonEncoder.withIndent('  ').convert({
+      for (final id in catalog.keys)
+        if (id != 'NONE') id: catalog[id]!['name']
+    }));
+
+// SGR ASSET SKILL 1
+// faction-list-1201@5bc78f9d561073add29e58b6875f641b02399e9dff3f7c0752ad407aadfcf47b
+// Output SHA-256 b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214
+// Tool Dart 3.14.4 and Python 3
+// Source status source
+// How Run dart tools/preview/political_index.dart > tools/faction_names.json to extract named NPC factions.
+// Original source. No parent asset skills.
+// Provides [data] Stable compiler IDs and public names.
+// See stamp.json for settings, input order and exact source hashes.
