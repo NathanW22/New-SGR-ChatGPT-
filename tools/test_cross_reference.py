@@ -10,6 +10,7 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              reunion_knowledge_fixture,
                              FORCE_VOCAB_SHIPPED,
                              force_vocabulary_errors,
+                             force_abilities_errors,
                              transfer_parity_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -221,6 +222,54 @@ class PrefillFixtureTests(unittest.TestCase):
         shrunk['lib/core/npc_catalog.dart']['sorcerer'] -= 1
         self.assertIn('force.vocabulary', self._checks(
             force_vocabulary_errors(fixture, shrunk)))
+    def test_force_abilities_addition_and_mutations(self):
+        import copy
+        fixture = self._load('force_abilities.v1.json')
+        self.assertEqual(force_abilities_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 95)
+        # Omitted row fails (count + order pins).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Dangling counter fails (the old FRC-0006 defect class).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['counters'] = 'FRC-9999'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Off-ladder cost fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['cost'] = 99
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Free-text effect fails the token grammar.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['effect'] = 'knockback 2d6'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Canon lint: magic wording fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['description'] = (
+            'A magic shove that hurls foes aside with great force '
+            'and leaves the user standing calm in the aftermath.')
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Dark row stripped of drift/witness tokens fails.
+        mutated = copy.deepcopy(fixture)
+        dark = next(r for r in mutated['rows']
+                    if r['alignment'] == 'Dark')
+        dark['tags'] = '|'.join(
+            t for t in dark['tags'].split('|')
+            if t not in ('drift_dark', 'witnessed'))
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Sample pin drift fails (renaming FRC-0001).
+        mutated = copy.deepcopy(fixture)
+        sample = next(r for r in mutated['rows']
+                      if r['id'] == 'FRC-0001')
+        sample['name'] = 'Force Shove'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
 
 
 if __name__ == '__main__':

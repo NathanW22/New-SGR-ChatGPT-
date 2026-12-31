@@ -35,6 +35,8 @@ shape, references and provenance.
 | `reunion_knowledge.json` | 12 | D-010 reunion.knowledge.v1 matrix (docs/width-targets.md): original/duplicate/testimony × ahead/elapsed × present/uninformed, RK001–RK012 witness varying fastest, synthetic subjects only. Knowledge is witnessed exactly when the witness was present; the deadline and the record's existence grant nothing, and this first matrix has no report deliveries. Custody/travel/time routing against these goldens is ChatGPT's; no runtime code reads it |
 | `force_vocabulary.json` | 4 renames, 10 alias cases | A-008 force.vocabulary.v1: drafted Force/ichor replacements (Sorcerer/Sith Sorcerer/Dathomiri Magick/magick-twisted sentries) with preserved IDs, exact alias-resolution cases and pinned shipped magick/sorcerer counts (10 + 12). Live rename + Dispatch rebuild + saved-string alias wiring are ChatGPT's (LENGTH); validator fails on a new occurrence or a stale record |
 
+| `force_abilities.v1.json` | 95 | A-015 force.abilities.v1 roster pre-fill: E8/D17/C29/B24/A10/S7, Universal 55 / Dark 19 / Light 21, 5 ichor/Nightsister variants, 92 learnable + 3 not-learnable plot devices; engine-token effects, cost ladder E2/D4/C6/B8/A12/S16, drift/witness tags instead of template corruption. No ability verb reads it yet; the Abilities sheet is unreachable (IDs 404), so the schema v2 roster CSV in A-015 is the import record |
+
 Mods, enhancements and enhancement currency are explicitly excluded
 from conversion: they need per-instance socket identity, which
 name-keyed PC items do not have yet. Mod recipes appear in
