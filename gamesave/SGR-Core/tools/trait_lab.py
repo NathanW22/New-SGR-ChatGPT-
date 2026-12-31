@@ -11,7 +11,7 @@ UNITS = ('minutes','effort','materials')
 CONTEXT = {'danger', 'uncertain', 'crowd', 'confined', 'wounded', 'fault', 'deadline',
            'partner', 'isolated', 'afraid', 'night', 'retreat', 'familiar', 'watched'}
 EVENTS = {'protected', 'abandoned', 'corrected', 'misidentified', 'escaped',
-          'repaired', 'debriefed', 'trained', 'betrayed', 'recovered'}
+          'repaired', 'debriefed', 'trained', 'betrayed', 'recovered', 'composure_drill', 'field_treatment'}
 TRACKS = ('flight', 'triage', 'intel', 'engineering', 'protection', 'practice')
 MEASURES = {'pc': {'engineering', 'social', 'duel', 'force', 'interventions'},
             'npc': set(TRACKS) | {'contracts'}}
@@ -380,6 +380,16 @@ class Bank:
                and number(floor,1,base), 'Invalid original quote or protected floor')
         eligible = self.preview(build,events,context,[action],measures=measures)
         active = set(eligible['audit']['active'])
+        current = active.copy()
+        # A promotion retains prior methods without stacking multiple stages.
+        # Keep the lower cards out of the actor's active list and prose.
+        for k in tuple(active):
+            m = self.traits[k]['milestone']
+            if m:
+                active.update(c['id'] for c in self.traits.values()
+                              if c['milestone'] and c['milestone']['role']==m['role']
+                              and c['milestone']['path']==m['path']
+                              and c['milestone']['stage']<m['stage'])
         tags = terms(context, CONTEXT)
         winners = {}
         for key,rule in sorted(self.efficiencies.items()):
@@ -388,7 +398,10 @@ class Bank:
                     or not set(rule['requires']) <= active):
                 continue
             lane = 'pair' if len(rule['requires'])==2 else 'single'
-            if lane not in winners or winners[lane]['percent'] < rule['percent']:
+            if (lane not in winners or rule['percent'] > winners[lane]['percent']
+                    or (rule['percent'] == winners[lane]['percent']
+                        and set(rule['requires']) <= current
+                        and not set(winners[lane]['requires']) <= current)):
                 winners[lane] = rule
         # One best method and one explicitly authored synergy. No chaining quotes.
         rate = min(25,sum(r['percent'] for r in winners.values()))
@@ -411,7 +424,7 @@ class Bank:
             link = self.incidents.get(template)
             if link:
                 quote = self.quote(self.build('pilot','pc'), [], link['context'], link['action'],
-                                   'minutes', offer['minutes'], measures=measures)
+                                   'minutes', offer.get('baseMinutes',offer['minutes']), measures=measures)
                 results.append(dict(option=offer['response'], **quote))
         return results
 

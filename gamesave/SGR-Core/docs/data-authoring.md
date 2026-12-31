@@ -1,6 +1,6 @@
 # Authoring SGR data
 
-> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
+> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
 
 Skeleton for contributors adding rows to SGR's data tables. It records the
 tables Meta (Muse) added or filled, their shapes, and the rules that keep
@@ -332,3 +332,5 @@ the interface in the PR before authoring dependent data.
 ## Trait framework · 1.20.2
 
 [Trait bank v1](../skills/traits-121.md) · Edit the source cards and regenerate the provisional table with the pinned compiler.
+
+Public response minutes are original costs. Match incident IDs to the trait bank and check [D-015](pursuits.md) before adding a new row.

@@ -1,11 +1,11 @@
 # Error-message catalogue (Batch 3)
 
-> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
+> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
 
 Host-AI workflow treats error strings as recovery instructions, so a bare
 `Invalid X` is a dead end: it names neither the fix nor whether a turn was
-spent. Measured on current main: **709 require/throw sites, 667 unique
-messages, 293 under 25 characters** (the 1.14 scan counted 449 / 241 / 36
+spent. Measured on current main: **714 require/throw sites, 672 unique
+messages, 294 under 25 characters** (the 1.14 scan counted 449 / 241 / 36
 actionable by its method; growth is 1.15/1.16 host code).
 
 Machine-readable catalogue: `test/fixtures/error_catalogue.json` — every

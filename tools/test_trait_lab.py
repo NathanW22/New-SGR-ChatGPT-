@@ -97,7 +97,8 @@ class TraitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.bank.suggest('pilot','seed',locked=['TR0010','TR0005'])
         with self.assertRaises(ValueError):
-            self.bank.suggest('pilot','seed',count=8)
+            self.bank.suggest('pilot','seed',count=9)
+        self.assertEqual(len(self.bank.suggest('pilot','seed',count=8)['chosen']),8)
 
     def test_replay_is_idempotent_and_blocks_farming(self):
         stream = [ev(i,'protected',1) for i in range(1,6)]
@@ -148,6 +149,9 @@ class TraitTests(unittest.TestCase):
         self.assertEqual(paid({})['proposed'],20)
         self.assertEqual(paid(dict(engineering=8))['proposed'],16)
         self.assertEqual(paid(counts)['proposed'],15)
+        for engineer in (8,15):
+            for social in (3,6,8):
+                self.assertEqual(paid(dict(engineering=engineer,social=social))['proposed'],15)
         self.assertEqual(paid(counts,tags='fault')['proposed'],16)
         self.assertEqual(paid(counts,20,19)['proposed'],19)
         self.assertEqual(paid(counts,1)['proposed'],1)
@@ -156,6 +160,37 @@ class TraitTests(unittest.TestCase):
             paid(counts,1,2)
         for base in range(1,200):
             self.assertLessEqual(paid(counts,base)['saved']*4,base)
+
+    def test_all_methods_reachable_and_bounded(self):
+        for key,rule in self.bank.efficiencies.items():
+            role,background,events,measures='pc',None,[],{}
+            grants, selected=set(),[]
+            for trait in rule['requires']:
+                row=self.bank.traits[trait]
+                if row['milestone']:
+                    role=row['milestone']['role']
+                    for k,v in row['milestone']['needs'].items():
+                        measures[k]=max(measures.get(k,0),v)
+                if row['learn']:
+                    events.extend(ev(i,row['learn']['event']) for i in range(1,row['learn']['days']+1))
+                if row['source']=='background':
+                    grants.add(trait)
+                if row['source'] in ('aptitude','burden'):
+                    selected.append(trait)
+            if grants:
+                background=next(k for k,j in self.bank.jobs.items() if grants<=set(j['grants']))
+            b=self.bank.build('pilot',role,background,selected)
+            def quote(context,base=100,floor=1):
+                return self.bank.quote(b,events,context,rule['action'],rule['unit'],base,floor,measures=measures)
+            self.assertIn(key,{x['id'] for x in quote(rule['when'])['sources']})
+            for token in rule['when'].split('|'):
+                context='|'.join(v for v in rule['when'].split('|') if v!=token)
+                self.assertNotIn(key,{x['id'] for x in quote(context)['sources']})
+            for base in range(1,101):
+                for floor in {1,base,max(1,base-1)}:
+                    q=quote(rule['when'],base,floor)
+                    self.assertTrue(floor<=q['proposed']<=base and q['saved']*4<=base)
+                    self.assertEqual(q['proposed']+q['saved'],base)
 
     def test_materials_and_effort(self):
         for key,kind,tags,action,unit in [('BG0004','repaired','isolated|fault','repair','materials'),

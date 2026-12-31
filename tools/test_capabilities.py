@@ -7,7 +7,8 @@ class EngineReviewTests(unittest.TestCase):
     def test_current_review(self):
         review=verify()
         self.assertEqual(describe('impressions')['decision'],'reuse')
-        self.assertEqual(describe('traits')['decision'],'add')
+        self.assertEqual(describe('traits')['decision'],'extend')
+        self.assertEqual(describe('pursuits')['decision'],'add')
         self.assertIn('story',review['systems'])
         self.assertNotIn('sources',describe())
         with self.assertRaises(ValueError):

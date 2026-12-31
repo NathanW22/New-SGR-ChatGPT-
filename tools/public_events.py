@@ -70,6 +70,20 @@ def phase(e, now):
     return next((k for k,at in reversed(boundaries(e)) if at<=now),'pending')
 
 
+def response_time(r, t):
+    from trait_lab import read
+    bank=read()
+    link=bank.incidents.get(t['id'])
+    if not link:
+        return t['minutes'], None
+    q=bank.quote(bank.build('pilot','pc'), [], link['context'], link['action'],
+                 'minutes',t['minutes'],measures=bank.evidence(r))
+    if not q['saved']:
+        return t['minutes'], None
+    return q['proposed'], dict(original=q['original'],saved=q['saved'],revision=q['pin'],
+                               rules=[v['id'] for v in q['sources']])
+
+
 def view(r):
     from progression import owned
     if blocked(r):
@@ -81,9 +95,12 @@ def view(r):
             continue
         t = e['template']
         public = dict(cue=t[e['phase']])
-        if e['phase']=='active' and w['cursor']+t['minutes']<=boundaries(e)[2][1]:
-            if t['item'] is None or t['item'] in owned(r['inventory']):
-                public.update(response=t['option'], minutes=t['minutes'], handle=key)
+        if e['phase']=='active' and (t['item'] is None or t['item'] in owned(r['inventory'])):
+            cost, discount=response_time(r,t)
+            if w['cursor']+cost<=boundaries(e)[2][1]:
+                public.update(response=t['option'], minutes=cost, handle=key)
+                if discount:
+                    public.update(baseMinutes=t['minutes'],savedMinutes=discount['saved'])
         items.append(public)
     return items
 
@@ -106,7 +123,11 @@ def advance(r, old, action, seeds, response):
         if e['phase']=='closed':
             continue
         if k==response:
+            cost, discount=response_time(old,e['template'])
+            require(now-start==cost,'Elapsed response time differs from the offer')
             e.update(helped=action,finish=now,paused_at_finish=e.get('pause',0))
+            if discount:
+                e['efficiency']=dict(**discount,start=start,minutes=cost,action=action)
         order = ['pending','sign','active','aftermath','result','closed']
         for step,at in boundaries(e):
             if at<=now and order.index(step)>order.index(e['phase']):
@@ -123,8 +144,12 @@ def advance(r, old, action, seeds, response):
 def draft(snapshot, key):
     offer = next((q for q in view(snapshot['records']) if q.get('handle')==key and key),None)
     require(offer is not None,'No available public response')
-    return dict(intervene=key,expected_revision=snapshot['revision'],checkpoint=snapshot['sha256'],
-                action_id='incident-'+digest([snapshot['sha256'],key]),quote=offer)
+    request=dict(intervene=key,expected_revision=snapshot['revision'],checkpoint=snapshot['sha256'],
+                 action_id='incident-'+digest([snapshot['sha256'],key]),quote=offer)
+    if 'savedMinutes' in offer:
+        t=snapshot['records']['world_sim']['incidents'][key]['template']
+        request['pricing']=digest(response_time(snapshot['records'],t)[1])
+    return request
 
 
 def prepare(snapshot, p):
@@ -155,9 +180,23 @@ def validate(r):
                 and e['created']<=e['start']<e['created']+t['warning']
                 and e['phase']==phase(e,w['cursor'])
                 and ('finish' in e)==('helped' in e), 'Invalid public event history')
+        require('efficiency' not in e or 'finish' in e, 'Uncommitted efficiency receipt')
         if 'finish' in e:
             opening = e['start']+e['paused_at_finish']+t['warning']
-            require(opening+t['minutes']<=e['finish']<=opening+t['duration']
+            paid=t['minutes']
+            if 'efficiency' in e:
+                d=e['efficiency']
+                paid=d['minutes']
+                require(type(paid) is int and type(d['start']) is int and type(d['saved']) is int
+                        and d['original']==t['minutes']==paid+d['saved']
+                        and 0<d['saved']<=t['minutes']//4
+                        and d['action']==e['helped'] and d['start']+paid==e['finish']
+                        and re.fullmatch('[0-9a-f]{64}',d['revision'])
+                        and 1<=len(d['rules'])<=2 and len(set(d['rules']))==len(d['rules'])
+                        and all(re.fullmatch('EF[0-9]{4}',k) for k in d['rules'])
+                        and any(x.get('action_id')==e['helped'] and x.get('minutes')==paid
+                                for x in r['history']['events']), 'Invalid public efficiency receipt')
+            require(opening+paid<=e['finish']<=opening+t['duration']
                     and e['finish']<=w['cursor'], 'Invalid public response time')
     if 'localEvents' in w:
         require(w['localEvents']==dict(minute=w['cursor'],site=r['context_pack']['loc'],

@@ -43,6 +43,10 @@ def main():
     from ui_edit import load as layout
     from flight import inspect
     from portable import package
+    if cmd=='pursuits' and args==['demo']:
+        from pursuits import demo
+        print(json.dumps(demo(),indent=2))
+        return
     if cmd=='traits' and args[:1] not in (['progress'],['efficiencies']):
         from trait_lab import main as trait_preview
         raise SystemExit(trait_preview(args))
@@ -58,7 +62,11 @@ def main():
         return
     snap=load(SAVE)
     require(read(SAVE/'pending_save_flush.json')==[], 'Pending save writes')
-    if cmd=='traits':
+    if cmd=='pursuits':
+        from pursuits import opportunities
+        require(args==['--host'], 'Use pursuits demo or pursuits --host')
+        data=dict(checkpoint=snap['sha256'],hostOnly=dict(openings=opportunities(snap['records'])))
+    elif cmd=='traits':
         from trait_lab import read as bank
         if args==['efficiencies']:
             print(json.dumps(dict(checkpoint=snap['sha256'],previewOnly=True,
@@ -233,7 +241,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, gear, traits, pursuits, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

@@ -1,6 +1,6 @@
 # Content contracts through 2.0.0
 
-> Stamp: last reviewed against main 1.20.2+40 (839ac5e), 2026-12-30.
+> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
@@ -10,7 +10,7 @@ Submit each JSON file under `test/fixtures/` with `schema` equal to the exact co
 
 ## pursuit.decisions.v1
 
-D-013 · 1.21.0 · 0/18 · `test/fixtures/pursuit_decisions.json` · source `tools/impressions.py`. PD001–PD018. Full product of motive (verify, protect, oppose), evidence (suspected, corroborated, withdrawn) and route (open, blocked). Fields id, motive, evidence, route, allowed, forbidden. Synthetic tokens only. Never assume a successful attack, traversal without travel or a target's true identity. Fixture only until the pursuit resolver ships.
+D-013 · 1.21.0 · 18/18 engine combinations · 18/18 independent fixtures · `test/fixtures/pursuit_decisions.json` · source `tools/pursuits.py`. PD001–PD018. Full product of motive (verify, protect, oppose), evidence (suspected, corroborated, withdrawn) and route (open, blocked). Fields id, motive, evidence, route, allowed, forbidden. Synthetic tokens only. Never assume a successful attack, traversal without travel or a target's true identity. See the local resolver in 1.20.3 and the [D-015 duty tests](pursuits.md).
 
 ## impression.sources.v1
 
@@ -86,4 +86,4 @@ Muse reports valid rows over target, missing keys, mutation names and token impa
 
 ## Trait framework · 1.20.2
 
-[D-014 trait coverage](../skills/traits-121.md) · 30 → 72 cards, 4 → 12 backgrounds, 16 → 48 efficiencies and 36 evidence scenarios.
+[D-014 trait coverage](../skills/traits-121.md) · 72/72 cards, 12/12 backgrounds, 48/48 efficiencies and 36/36 evidence scenarios.

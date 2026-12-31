@@ -76,6 +76,8 @@ def validate(records):
         from public_events import validate as validate_events
         validate_encounters(records)
         validate_events(records)
+        from pursuits import validate as validate_leads
+        validate_leads(records)
         w=records['world_sim']
         require(w['schema']==1 and w['cursor']<=minute(clock),'Invalid world cursor')
         require(isinstance(w['events'],list) and isinstance(w['activities'],dict),'Invalid world ledger')
@@ -223,6 +225,9 @@ def commit(root, proposal, *, preview=False):
             public_step(records, old['records'], action, seeds, proposal.get('incident_response'))
         from social import advance as social_step
         records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]),before=before)
+        if 'world_sim' in records:
+            from pursuits import advance as resolve_leads
+            resolve_leads(records, old['records'], action, occupied)
         saved=finalize(root,old,records,action,fingerprint,preview)
         if flags and not preview:
             try:

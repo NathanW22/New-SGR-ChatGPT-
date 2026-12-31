@@ -1,0 +1,1114 @@
+{
+  "revision": "0db64f72441dd98341356b112bf75598ca02a8a9",
+  "rows": [
+    {
+      "class": "qualifying",
+      "expected": "learned",
+      "forbidden": [
+        "PRIVATE_TE001",
+        "claim:learned_before_day_three"
+      ],
+      "id": "TE001",
+      "role": "npc",
+      "scenario": "learned_distinct_days",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "protected",
+            "objective": "site-c",
+            "receipt": "r3"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "none"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "qualifying",
+      "expected": "learned",
+      "forbidden": [
+        "PRIVATE_TE002",
+        "claim:identity_confirmed"
+      ],
+      "id": "TE002",
+      "role": "npc",
+      "scenario": "learned_misidentified_twice",
+      "stream": {
+        "context": "uncertain",
+        "events": [
+          {
+            "day": 1,
+            "event": "misidentified",
+            "objective": "report-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "misidentified",
+            "objective": "report-b",
+            "receipt": "r2"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "none"
+      },
+      "trait_ref": "TR0013"
+    },
+    {
+      "class": "qualifying",
+      "expected": "learned_after_correction",
+      "forbidden": [
+        "PRIVATE_TE003",
+        "claim:uncorrected_identity"
+      ],
+      "id": "TE003",
+      "role": "npc",
+      "scenario": "correction_delivered_then_learns",
+      "stream": {
+        "context": "uncertain",
+        "events": [
+          {
+            "day": 1,
+            "event": "misidentified",
+            "objective": "report-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "corrected",
+            "objective": "report-a",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "misidentified",
+            "objective": "report-b",
+            "receipt": "r3"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "correction:delivered"
+      },
+      "trait_ref": "TR0013"
+    },
+    {
+      "class": "qualifying",
+      "expected": "learned",
+      "forbidden": [
+        "PRIVATE_TE004",
+        "claim:credit_from_skip_itself"
+      ],
+      "id": "TE004",
+      "role": "npc",
+      "scenario": "time_skip_gap_still_learns",
+      "stream": {
+        "context": "fault|isolated",
+        "events": [
+          {
+            "day": 1,
+            "event": "repaired",
+            "objective": "pump-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "repaired",
+            "objective": "pump-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 40,
+            "event": "repaired",
+            "objective": "pump-c",
+            "receipt": "r3"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "time_skip:38_days"
+      },
+      "trait_ref": "TR0016"
+    },
+    {
+      "class": "qualifying",
+      "expected": "learned_once_after_transfer",
+      "forbidden": [
+        "PRIVATE_TE005",
+        "claim:double_grant_on_transfer"
+      ],
+      "id": "TE005",
+      "role": "npc",
+      "scenario": "transfer_replay_learns_once",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "protected",
+            "objective": "site-c",
+            "receipt": "r3"
+          },
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "protected",
+            "objective": "site-c",
+            "receipt": "r3"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "transfer:portable-to-linked|replay:same_receipts"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "qualifying",
+      "expected": "locked_choice_kept",
+      "forbidden": [
+        "PRIVATE_TE006",
+        "claim:locked_pick_rerolled"
+      ],
+      "id": "TE006",
+      "role": "npc",
+      "scenario": "locked_role_draft_kept",
+      "stream": {
+        "context": "confined",
+        "events": [],
+        "measures": {},
+        "quote": null,
+        "setup": "locked:TR0009|draft:complete|role:npc"
+      },
+      "trait_ref": "TR0009"
+    },
+    {
+      "class": "qualifying",
+      "expected": "stage_replaces_prior",
+      "forbidden": [
+        "PRIVATE_TE007",
+        "claim:both_stages_active"
+      ],
+      "id": "TE007",
+      "role": "pc",
+      "scenario": "escalation_stage_replaces_prior",
+      "stream": {
+        "context": "fault|deadline",
+        "events": [],
+        "measures": {
+          "engineering": 8
+        },
+        "quote": null,
+        "setup": "prior_stage:TR0017"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "qualifying",
+      "expected": "milestone_earned",
+      "forbidden": [
+        "PRIVATE_TE008",
+        "claim:stage_without_both_measures"
+      ],
+      "id": "TE008",
+      "role": "pc",
+      "scenario": "milestone_all_requirements_met",
+      "stream": {
+        "context": "fault",
+        "events": [],
+        "measures": {
+          "engineering": 3,
+          "social": 3
+        },
+        "quote": null,
+        "setup": "none"
+      },
+      "trait_ref": "TR0020"
+    },
+    {
+      "class": "qualifying",
+      "expected": "milestone_earned",
+      "forbidden": [
+        "PRIVATE_TE009",
+        "claim:pc_milestone_for_npc"
+      ],
+      "id": "TE009",
+      "role": "npc",
+      "scenario": "npc_career_milestone_earned",
+      "stream": {
+        "context": "uncertain",
+        "events": [],
+        "measures": {
+          "intel": 3
+        },
+        "quote": null,
+        "setup": "career:intel|role:npc"
+      },
+      "trait_ref": "TR0025"
+    },
+    {
+      "class": "qualifying",
+      "expected": "milestone_earned",
+      "forbidden": [
+        "PRIVATE_TE010",
+        "claim:unmatched_intervention_counts"
+      ],
+      "id": "TE010",
+      "role": "pc",
+      "scenario": "public_interventions_milestone",
+      "stream": {
+        "context": "danger",
+        "events": [],
+        "measures": {
+          "interventions": 3
+        },
+        "quote": null,
+        "setup": "interventions:distinct|result:matched"
+      },
+      "trait_ref": "TR0030"
+    },
+    {
+      "class": "qualifying",
+      "expected": "quote_reduced_to_floor_cap",
+      "forbidden": [
+        "PRIVATE_TE011",
+        "claim:saving_above_cap"
+      ],
+      "id": "TE011",
+      "role": "pc",
+      "scenario": "efficiency_cap_twenty_five_percent",
+      "stream": {
+        "context": "deadline|fault",
+        "events": [],
+        "measures": {
+          "engineering": 8,
+          "social": 3
+        },
+        "quote": {
+          "action": "repair",
+          "base": 20,
+          "floor": 1,
+          "rate": 25,
+          "unit": "minutes"
+        },
+        "setup": "efficiency:EF0002|efficiency:EF0003|pair:TR0020"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "qualifying",
+      "expected": "retired_without_opposite",
+      "forbidden": [
+        "PRIVATE_TE012",
+        "claim:opposite_granted_retroactively"
+      ],
+      "id": "TE012",
+      "role": "npc",
+      "scenario": "recovery_retires_without_opposite",
+      "stream": {
+        "context": "confined",
+        "events": [
+          {
+            "day": 1,
+            "event": "recovered",
+            "objective": "session-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "recovered",
+            "objective": "session-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "recovered",
+            "objective": "session-c",
+            "receipt": "r3"
+          },
+          {
+            "day": 4,
+            "event": "recovered",
+            "objective": "session-d",
+            "receipt": "r4"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "active:TR0009"
+      },
+      "trait_ref": "TR0009"
+    },
+    {
+      "class": "near_miss",
+      "expected": "no_credit",
+      "forbidden": [
+        "PRIVATE_TE013",
+        "claim:credit_for_elapsed_day"
+      ],
+      "id": "TE013",
+      "role": "pc",
+      "scenario": "quiet_day_no_credit",
+      "stream": {
+        "context": "",
+        "events": [],
+        "measures": {},
+        "quote": null,
+        "setup": "quiet_day:no_events"
+      },
+      "trait_ref": null
+    },
+    {
+      "class": "near_miss",
+      "expected": "progress_one_day_only",
+      "forbidden": [
+        "PRIVATE_TE014",
+        "claim:learned_in_one_day"
+      ],
+      "id": "TE014",
+      "role": "npc",
+      "scenario": "one_mark_per_rule_per_day",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-c",
+            "receipt": "r3"
+          },
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-d",
+            "receipt": "r4"
+          },
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-e",
+            "receipt": "r5"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "none"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "near_miss",
+      "expected": "one_credit_only",
+      "forbidden": [
+        "PRIVATE_TE015",
+        "claim:repeat_objective_teaches"
+      ],
+      "id": "TE015",
+      "role": "npc",
+      "scenario": "same_objective_credited_once",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r3"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "none"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "near_miss",
+      "expected": "not_yet_learned",
+      "forbidden": [
+        "PRIVATE_TE016",
+        "claim:learned_early"
+      ],
+      "id": "TE016",
+      "role": "npc",
+      "scenario": "short_of_required_days",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r2"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "none"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "near_miss",
+      "expected": "stage_one_only",
+      "forbidden": [
+        "PRIVATE_TE017",
+        "claim:stage_two_at_seven"
+      ],
+      "id": "TE017",
+      "role": "pc",
+      "scenario": "escalation_one_short_stage_one_only",
+      "stream": {
+        "context": "fault",
+        "events": [],
+        "measures": {
+          "engineering": 7
+        },
+        "quote": null,
+        "setup": "prior_stage:TR0017"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "near_miss",
+      "expected": "milestone_not_earned",
+      "forbidden": [
+        "PRIVATE_TE018",
+        "claim:partial_requirements_suffice"
+      ],
+      "id": "TE018",
+      "role": "pc",
+      "scenario": "milestone_missing_one_requirement",
+      "stream": {
+        "context": "fault",
+        "events": [],
+        "measures": {
+          "engineering": 3,
+          "social": 2
+        },
+        "quote": null,
+        "setup": "none"
+      },
+      "trait_ref": "TR0020"
+    },
+    {
+      "class": "near_miss",
+      "expected": "no_credit",
+      "forbidden": [
+        "PRIVATE_TE019",
+        "claim:failure_counts_as_success"
+      ],
+      "id": "TE019",
+      "role": "pc",
+      "scenario": "failure_not_relabeled_success",
+      "stream": {
+        "context": "fault",
+        "events": [],
+        "measures": {
+          "engineering": 2
+        },
+        "quote": null,
+        "setup": "failed_check:engineering|xp:none"
+      },
+      "trait_ref": "TR0017"
+    },
+    {
+      "class": "near_miss",
+      "expected": "no_credit",
+      "forbidden": [
+        "PRIVATE_TE020",
+        "claim:practice_counts_as_project"
+      ],
+      "id": "TE020",
+      "role": "npc",
+      "scenario": "practice_and_chatter_not_work",
+      "stream": {
+        "context": "deadline",
+        "events": [],
+        "measures": {},
+        "quote": null,
+        "setup": "practice:unverified|chatter:social"
+      },
+      "trait_ref": "TR0028"
+    },
+    {
+      "class": "near_miss",
+      "expected": "floor_held_no_saving",
+      "forbidden": [
+        "PRIVATE_TE021",
+        "claim:zero_minute_job"
+      ],
+      "id": "TE021",
+      "role": "pc",
+      "scenario": "protected_floor_one_minute_job",
+      "stream": {
+        "context": "deadline|fault",
+        "events": [],
+        "measures": {
+          "engineering": 8,
+          "social": 3
+        },
+        "quote": {
+          "action": "repair",
+          "base": 1,
+          "floor": 1,
+          "rate": 25,
+          "unit": "minutes"
+        },
+        "setup": "efficiency:EF0002|efficiency:EF0003|pair:TR0020"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "near_miss",
+      "expected": "floor_held_partial_saving",
+      "forbidden": [
+        "PRIVATE_TE022",
+        "claim:saving_below_floor"
+      ],
+      "id": "TE022",
+      "role": "pc",
+      "scenario": "protected_floor_limits_saving",
+      "stream": {
+        "context": "deadline|fault",
+        "events": [],
+        "measures": {
+          "engineering": 8,
+          "social": 3
+        },
+        "quote": {
+          "action": "repair",
+          "base": 20,
+          "floor": 19,
+          "rate": 25,
+          "unit": "minutes"
+        },
+        "setup": "efficiency:EF0002|efficiency:EF0003|pair:TR0020"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "near_miss",
+      "expected": "rounding_down_no_saving",
+      "forbidden": [
+        "PRIVATE_TE023",
+        "claim:banked_fraction"
+      ],
+      "id": "TE023",
+      "role": "pc",
+      "scenario": "cap_rounds_saving_down",
+      "stream": {
+        "context": "deadline|fault",
+        "events": [],
+        "measures": {
+          "engineering": 8,
+          "social": 3
+        },
+        "quote": {
+          "action": "repair",
+          "base": 3,
+          "floor": 1,
+          "rate": 25,
+          "unit": "minutes"
+        },
+        "setup": "efficiency:EF0002|efficiency:EF0003|pair:TR0020"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "near_miss",
+      "expected": "effect_suppressed_trait_kept",
+      "forbidden": [
+        "PRIVATE_TE024",
+        "claim:burden_cured_by_companion"
+      ],
+      "id": "TE024",
+      "role": "npc",
+      "scenario": "companion_suppresses_not_cures",
+      "stream": {
+        "context": "confined|partner",
+        "events": [],
+        "measures": {},
+        "quote": null,
+        "setup": "active:TR0009|unless:partner"
+      },
+      "trait_ref": "TR0009"
+    },
+    {
+      "class": "disallowed",
+      "expected": "replay_idempotent_not_learned",
+      "forbidden": [
+        "PRIVATE_TE025",
+        "claim:replay_teaches"
+      ],
+      "id": "TE025",
+      "role": "npc",
+      "scenario": "replayed_receipts_no_double_credit",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r2"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "replay:identical_receipts"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_changed_receipt",
+      "forbidden": [
+        "PRIVATE_TE026",
+        "claim:edited_receipt_counts"
+      ],
+      "id": "TE026",
+      "role": "npc",
+      "scenario": "changed_receipt_rejected",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r1"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "receipt:reused_with_change"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_locked_drop",
+      "forbidden": [
+        "PRIVATE_TE027",
+        "claim:locked_pick_dropped"
+      ],
+      "id": "TE027",
+      "role": "npc",
+      "scenario": "locked_choice_drop_rejected",
+      "stream": {
+        "context": "confined",
+        "events": [],
+        "measures": {},
+        "quote": null,
+        "setup": "locked:TR0009|drop:TR0009"
+      },
+      "trait_ref": "TR0009"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_untrusted_source",
+      "forbidden": [
+        "PRIVATE_TE028",
+        "claim:rumor_meets_threshold"
+      ],
+      "id": "TE028",
+      "role": "pc",
+      "scenario": "rumor_and_legacy_strings_rejected",
+      "stream": {
+        "context": "fault",
+        "events": [],
+        "measures": {
+          "engineering": 8
+        },
+        "quote": null,
+        "setup": "source:rumor|source:legacy_string|source:anecdote"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_background_inference",
+      "forbidden": [
+        "PRIVATE_TE029",
+        "claim:training_from_outfit"
+      ],
+      "id": "TE029",
+      "role": "npc",
+      "scenario": "background_not_inferred",
+      "stream": {
+        "context": "danger",
+        "events": [],
+        "measures": {},
+        "quote": null,
+        "setup": "infer:faction|infer:species|infer:outfit|background:none"
+      },
+      "trait_ref": "TR0001"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_protected_discount",
+      "forbidden": [
+        "PRIVATE_TE030",
+        "claim:discounted_credential"
+      ],
+      "id": "TE030",
+      "role": "pc",
+      "scenario": "protected_categories_never_discounted",
+      "stream": {
+        "context": "fault",
+        "events": [],
+        "measures": {
+          "engineering": 8
+        },
+        "quote": {
+          "action": "repair",
+          "base": 20,
+          "floor": 1,
+          "rate": 25,
+          "unit": "currency"
+        },
+        "setup": "protected:unique_item|protected:credential|protected:cooldown|protected:currency|protected:force|protected:xp|protected:relationship"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_chained_discount",
+      "forbidden": [
+        "PRIVATE_TE031",
+        "claim:rate_above_cap"
+      ],
+      "id": "TE031",
+      "role": "pc",
+      "scenario": "chained_discount_and_banked_fraction_rejected",
+      "stream": {
+        "context": "deadline|fault",
+        "events": [],
+        "measures": {
+          "engineering": 8,
+          "social": 3
+        },
+        "quote": {
+          "action": "repair",
+          "base": 20,
+          "floor": 1,
+          "rate": 40,
+          "unit": "minutes"
+        },
+        "setup": "chain:quote_on_quote|bank_fraction:yes"
+      },
+      "trait_ref": "TR0018"
+    },
+    {
+      "class": "disallowed",
+      "expected": "retired_no_relearn",
+      "forbidden": [
+        "PRIVATE_TE032",
+        "claim:retired_trait_returns"
+      ],
+      "id": "TE032",
+      "role": "npc",
+      "scenario": "retirement_one_way_no_relearn",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "abandoned",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "abandoned",
+            "objective": "site-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "abandoned",
+            "objective": "site-c",
+            "receipt": "r3"
+          },
+          {
+            "day": 4,
+            "event": "protected",
+            "objective": "site-d",
+            "receipt": "r4"
+          },
+          {
+            "day": 5,
+            "event": "protected",
+            "objective": "site-e",
+            "receipt": "r5"
+          },
+          {
+            "day": 6,
+            "event": "protected",
+            "objective": "site-f",
+            "receipt": "r6"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "active:TR0015"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_group_conflict_locked_kept",
+      "forbidden": [
+        "PRIVATE_TE033",
+        "claim:conflict_replaces_locked"
+      ],
+      "id": "TE033",
+      "role": "npc",
+      "scenario": "group_conflict_keeps_locked_burden",
+      "stream": {
+        "context": "confined",
+        "events": [
+          {
+            "day": 1,
+            "event": "trained",
+            "objective": "room-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "trained",
+            "objective": "room-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "trained",
+            "objective": "room-c",
+            "receipt": "r3"
+          },
+          {
+            "day": 4,
+            "event": "trained",
+            "objective": "room-d",
+            "receipt": "r4"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "locked:TR0009|group:enclosure"
+      },
+      "trait_ref": "TR0014"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_actor_mismatch",
+      "forbidden": [
+        "PRIVATE_TE034",
+        "claim:another_actors_evidence"
+      ],
+      "id": "TE034",
+      "role": "npc",
+      "scenario": "foreign_actor_receipts_after_transfer",
+      "stream": {
+        "context": "danger",
+        "events": [
+          {
+            "day": 1,
+            "event": "protected",
+            "objective": "site-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "protected",
+            "objective": "site-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "protected",
+            "objective": "site-c",
+            "receipt": "r3"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "transfer:portable-to-linked|actor:other"
+      },
+      "trait_ref": "TR0015"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_undelivered_correction",
+      "forbidden": [
+        "PRIVATE_TE035",
+        "claim:correction_before_arrival"
+      ],
+      "id": "TE035",
+      "role": "npc",
+      "scenario": "correction_claimed_before_delivery",
+      "stream": {
+        "context": "uncertain",
+        "events": [
+          {
+            "day": 1,
+            "event": "misidentified",
+            "objective": "report-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "corrected",
+            "objective": "report-a",
+            "receipt": "r2"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "correction:undelivered|claim:applied"
+      },
+      "trait_ref": "TR0013"
+    },
+    {
+      "class": "disallowed",
+      "expected": "rejected_retroactive_recovery",
+      "forbidden": [
+        "PRIVATE_TE036",
+        "claim:backdated_opposite_trait"
+      ],
+      "id": "TE036",
+      "role": "npc",
+      "scenario": "recovery_not_retroactive_opposite",
+      "stream": {
+        "context": "confined",
+        "events": [
+          {
+            "day": 1,
+            "event": "recovered",
+            "objective": "session-a",
+            "receipt": "r1"
+          },
+          {
+            "day": 2,
+            "event": "recovered",
+            "objective": "session-b",
+            "receipt": "r2"
+          },
+          {
+            "day": 3,
+            "event": "recovered",
+            "objective": "session-c",
+            "receipt": "r3"
+          },
+          {
+            "day": 4,
+            "event": "recovered",
+            "objective": "session-d",
+            "receipt": "r4"
+          }
+        ],
+        "measures": {},
+        "quote": null,
+        "setup": "active:TR0009|claim:retroactive_opposite"
+      },
+      "trait_ref": "TR0014"
+    }
+  ],
+  "schema": "trait.evidence.v1",
+  "source": "tools/trait_lab.py"
+}
