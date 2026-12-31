@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## Contributor responsibilities, private flags and wider networks · 1.16.1
+
+Read the [protocol](docs/length-width-protocol.md), [fit map](skills/README.md), [assignment board](docs/assignments.md) and [pre-fill contracts](docs/width-targets.md) before choosing work. The engine resolves outcomes; narrators can record [private disagreements](docs/narrator-flags.md) after a successful scene instead of overriding a result. The seed holds 211 distinct voices across 34 locations, with 36 story cases and 24 factions; preserve established sheets and receipts and do not reroll a saved identity.
+
 ## Release ownership and living portraits · 1.16.0
 
 On every update review every open PR against main, integrate pending work, resolve conflicts, validate the combined save and run all required suites. Merge reviewed updates into main. Repeat the queue scan after every merge. Confirm the exact published files, successful main checks and an empty queue before reporting a clean release. Follow [the closeout procedure](docs/merge-policy.md). Report any remaining blocker explicitly.

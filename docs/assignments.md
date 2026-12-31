@@ -45,7 +45,7 @@ One note per assignment. IDs are stable and never reused: `A-NNN` for Muse→Cha
 
 ```markdown
 ### A-NNN · <title>
-- **From → To:** Muse → ChatGPT · **Status:** accepted | accepted | done | declined | reassigned
+- **From → To:** Muse → ChatGPT · **Status:** open | accepted | done | declined | reassigned
 - **Strength rationale:** why this AI (one line, from §1)
 - **Task:** what done looks like, in counts where possible
 - **Inputs / seams:** schema, fixture, table, doc paths the assignee consumes

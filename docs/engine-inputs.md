@@ -6,16 +6,17 @@ immersive stories. Batch B covers engine-dependence items #6 (anchoring
 tables), #5 (structured choice metadata), #7 (reason-coded ops), #9
 (brief v2 facts pack) and #2 (delta proposals + compact receipt).
 
-**Status: spec + fixture + validator only.** Nothing in the engine reads
-`test/fixtures/engine_inputs.json` yet. Per the division of labor, Muse
-ships tables/fixtures/specs; ChatGPT wires the interfaces named in each
-section. Roadmap fit: 1.11 RESOLVE/CHOICES already shipped the director
-and check/combat resolvers these tables feed; 1.13 INTEL is next, and
-the intel choice pool + brief facts are shaped for it. No commerce
-schema is pre-empted (1.14 owns it): price bands here are guard bands
-for host proposals, not a shop system. Mods/sockets stay excluded.
+**Status (1.16.1): spec + fixture + validator only.** Nothing in the
+engine reads `test/fixtures/engine_inputs.json` yet. Per the division
+of labor, Muse ships tables/fixtures/specs; ChatGPT wires the
+interfaces named in each section. Roadmap fit: 1.11 RESOLVE/CHOICES,
+1.13 INTEL and 1.14 commerce have since shipped; the intel choice
+pool + brief facts here are shaped for the 1.17 PARITY wiring, and
+price bands remain guard bands for host proposals, not a shop
+system. Mods/sockets stay excluded.
 
-Verified against main `99a83ada` (1.12.1+29). Anchors used below are
+Originally verified against main `99a83ada` (1.12.1+29); framing
+re-reviewed against main 1.16.1+34 (`ea0225e`), 2026-12-30. Anchors used below are
 existing engine constants, not new inventions: check targets
 routine 40 / challenging 75 / extreme 110 and XP 250/750/2000
 (`tools/progression.py` TIER, `lib/core/action_resolution.dart`);

@@ -62,7 +62,7 @@ The [scene brief](docs/scene-brief.md) connects the saved decision to timed miss
 
 ## New in 1.9.0
 
-[Start with the complete game](docs/start-here.md). Each player ZIP includes the updated game, current campaign, saved UI, offline tools, art, source, generation recipes and refreshed exports. From a project checkout run `python3 -B tools/portable.py --save gamesave --output SGR-1.13.0.zip` after updating the matching core.
+[Start with the complete game](docs/start-here.md). Each player ZIP includes the updated game, current campaign, saved UI, offline tools, art, source, generation recipes and refreshed exports. From a project checkout run `python3 -B tools/portable.py --save gamesave --output SGR-1.16.1.zip` after updating the matching core.
 
 [Ship and crew](docs/flight.md) adds paid crew, voyage planning, upgrades and mid-flight decisions to linked campaigns. Try [Last Light](docs/SGR-Flight-Deck.html) without changing your save. [Roster, faction equipment and Story Forge](docs/integration-190.md) expand together.
 
@@ -105,7 +105,7 @@ The root holds the game source. In the full project checkout, `gamesave/` holds 
 
 ## Next milestone (historical, superseded)
 
-At 1.5.4 the integrated story director was planned for 2.0.0. That is no longer the next milestone: see [ROADMAP.md](ROADMAP.md) for the current path (1.17.0 native gameplay parity next at the 1.16.0 stamp).
+At 1.5.4 the integrated story director was planned for 2.0.0. That is no longer the next milestone: see [ROADMAP.md](ROADMAP.md) for the current path (1.17.0 native gameplay parity next at the 1.16.1 stamp).
 
 ## New in 1.5.2
 

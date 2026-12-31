@@ -186,10 +186,11 @@ SECRECY_SURFACES = [
 # main version they were last reviewed against. A count without a
 # stamp is a fossil waiting to happen (see docs/vocabulary.md).
 DOC_STAMP_RE = (r'Stamp: last reviewed against main '
-                r'\d+\.\d+\.\d+\+\d+ \([0-9a-f]{7,40}\), '
+                r'(\d+\.\d+\.\d+\+\d+) \([0-9a-f]{7,40}\), '
                 r'\d{4}-\d{2}-\d{2}')
-STAMPED_DOCS = ['docs/data-authoring.md', 'docs/vocabulary.md',
-                'test/fixtures/README.md']
+STAMPED_DOCS = ['docs/data-authoring.md', 'docs/error-messages.md',
+                'docs/narrator-contract.md', 'docs/parity-matrix.md',
+                'docs/vocabulary.md', 'test/fixtures/README.md']
 
 
 class Report:
@@ -3322,14 +3323,28 @@ def check(root):
                       'shipped fixture journeys snapshot drifted '
                       'from tools/journeys.py')
 
-    # Doc stamps on contributor docs.
+    # Doc stamps on contributor docs: present, and the stamped
+    # version+build must match pubspec.yaml, so a release bump
+    # forces a re-review/re-stamp instead of leaving a fossil.
+    pubspec_match = re.search(r'^version:\s*(\d+\.\d+\.\d+\+\d+)',
+                              _read(root, 'pubspec.yaml'), re.M)
+    current_version = pubspec_match.group(1) if pubspec_match else None
     for rel in STAMPED_DOCS:
         doc_src = _read(root, rel)
-        if doc_src and not re.search(DOC_STAMP_RE, doc_src):
+        if not doc_src:
+            continue
+        stamp_match = re.search(DOC_STAMP_RE, doc_src)
+        if not stamp_match:
             rep.error('doc.stamp', rel,
                       f'{rel} carries no doc stamp (Stamp: last '
                       f'reviewed against main <version> (<sha>), '
                       f'<date>)')
+        elif current_version and \
+                stamp_match.group(1) != current_version:
+            rep.error('doc.stamp', rel,
+                      f'{rel} stamp {stamp_match.group(1)} is stale; '
+                      f're-review against main {current_version} '
+                      f'and re-stamp')
 
     # --- Batch 3 contract convergence -----------------------------------
     # One narrator contract, parity matrix, error catalogue, live pool

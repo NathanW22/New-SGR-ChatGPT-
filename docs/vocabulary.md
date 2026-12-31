@@ -1,6 +1,6 @@
 # SGR vocabulary and secrecy surfaces
 
-> Stamp: last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30.
+> Stamp: last reviewed against main 1.16.1+34 (ea0225e), 2026-12-30.
 
 Single source for the vocabularies that used to be documented in
 three places or none. `tools/cross_reference.py` checks the shipped
@@ -25,8 +25,12 @@ that version; historical sections keep their own version headings
 and are labelled historical where they no longer describe current
 state. A count without a stamp is treated as a fossil: verify it
 against current main before trusting or quoting it. The validator
-requires the stamp on `docs/data-authoring.md`, this page, and
-`test/fixtures/README.md`.
+requires the stamp on `docs/data-authoring.md`,
+`docs/error-messages.md`, `docs/narrator-contract.md`,
+`docs/parity-matrix.md`, this page, and `test/fixtures/README.md`,
+and the stamped version+build must match `pubspec.yaml`: a release
+bump re-stamps these pages in the same PR after re-review, so a
+stale stamp fails validation instead of fossilising.
 
 ## Tier ladders: E–S and E–EX
 

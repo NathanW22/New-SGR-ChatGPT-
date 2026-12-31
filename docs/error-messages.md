@@ -1,6 +1,6 @@
 # Error-message catalogue (Batch 3)
 
-> Stamp: last reviewed against main 1.16.0+33 (17b72f8), 2026-12-30.
+> Stamp: last reviewed against main 1.16.1+34 (ea0225e), 2026-12-30.
 
 Host-AI workflow treats error strings as recovery instructions, so a bare
 `Invalid X` is a dead end: it names neither the fix nor whether a turn was
