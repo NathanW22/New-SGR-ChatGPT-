@@ -1,0 +1,105 @@
+{
+  "alias_cases": [
+    {
+      "field": "class",
+      "id": "FV101",
+      "input": "Sorcerer",
+      "resolved": "Dark Ritualist"
+    },
+    {
+      "field": "class",
+      "id": "FV102",
+      "input": "Sith Sorcerer",
+      "resolved": "Sith Ritualist"
+    },
+    {
+      "field": "class",
+      "id": "FV103",
+      "input": "Dark Ritualist",
+      "resolved": "Dark Ritualist"
+    },
+    {
+      "field": "class",
+      "id": "FV104",
+      "input": "Sith Ritualist",
+      "resolved": "Sith Ritualist"
+    },
+    {
+      "field": "path",
+      "id": "FV105",
+      "input": "Dathomiri Magick",
+      "resolved": "Dathomiri Ichor"
+    },
+    {
+      "field": "path",
+      "id": "FV106",
+      "input": "Dathomiri Ichor",
+      "resolved": "Dathomiri Ichor"
+    },
+    {
+      "field": "foe-family",
+      "id": "FV107",
+      "input": "magick-twisted sentries",
+      "resolved": "ichor-twisted sentries"
+    },
+    {
+      "field": "foe-family",
+      "id": "FV108",
+      "input": "ichor-twisted sentries",
+      "resolved": "ichor-twisted sentries"
+    },
+    {
+      "field": "class",
+      "id": "FV109",
+      "input": "Warrior",
+      "resolved": "Warrior"
+    },
+    {
+      "field": "class",
+      "id": "FV110",
+      "input": "sorcerer",
+      "resolved": "sorcerer"
+    }
+  ],
+  "revision": "e3fa50af4116e396b521cece27e1996370d7e3a9",
+  "rows": [
+    {
+      "id": "FV001",
+      "kind": "class",
+      "new": "Dark Ritualist",
+      "old": "Sorcerer",
+      "owner": "SITH",
+      "preserved": "SITH faction code and class-list position 3 of 8; no ID changes",
+      "surfaces": "lib/core/npc_catalog.dart|SGR-Gate-Dispatch.html|docs/SGR-NPC-Compiler.html|docs/SGR-Portrait-Studio.html|tools/preview/npc-original.html"
+    },
+    {
+      "id": "FV002",
+      "kind": "class",
+      "new": "Sith Ritualist",
+      "old": "Sith Sorcerer",
+      "owner": "SITH",
+      "preserved": "SITH faction code and class-list position 5 of 8; no ID changes",
+      "surfaces": "lib/core/npc_catalog.dart|SGR-Gate-Dispatch.html|docs/SGR-NPC-Compiler.html|docs/SGR-Portrait-Studio.html|tools/preview/npc-original.html"
+    },
+    {
+      "id": "FV003",
+      "kind": "path",
+      "new": "Dathomiri Ichor",
+      "old": "Dathomiri Magick",
+      "owner": "NIGH",
+      "preserved": "NIGH faction code and path-list position 1 of 3; no ID changes",
+      "surfaces": "lib/core/npc_catalog.dart|SGR-Gate-Dispatch.html|docs/SGR-NPC-Compiler.html|docs/SGR-Portrait-Studio.html|tools/preview/npc-original.html"
+    },
+    {
+      "id": "FV004",
+      "kind": "foe-family",
+      "new": "ichor-twisted sentries",
+      "old": "magick-twisted sentries",
+      "owner": "LOC005",
+      "preserved": "LOC005 Dathomir site ID and Body.altered binding; no ID changes",
+      "surfaces": "lib/core/sites.dart|lib/core/inhabitants.dart|SGR-Gate-Dispatch.html"
+    }
+  ],
+  "schema": "force.vocabulary.v1",
+  "source": "docs/vocabulary.md"
+}
