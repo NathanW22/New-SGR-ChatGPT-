@@ -9,6 +9,8 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              FORCE_VOCAB_SHIPPED,
                              force_abilities_errors,
                              force_vocabulary_errors,
+                             gear_browser_errors,
+                             gear_browser_expected,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
                              transfer_parity_errors)
@@ -288,6 +290,66 @@ class PrefillFixtureTests(unittest.TestCase):
         shrunk['lib/core/npc_catalog.dart']['sorcerer'] -= 1
         self.assertIn('force.vocabulary', self._checks(
             force_vocabulary_errors(fixture, shrunk)))
+
+    def test_gear_browser_addition_and_mutations(self):
+        # A-024: gear dataset + loot pools baked in beside the
+        # NPC/Gate generator. Pin-agnostic: stamp counts/revision/sha
+        # drive every expectation, so a re-pin stays green.
+        import copy
+        fixture = self._load('gear_browser.v1.json')
+        stamp = self._load('sheet_export.stamp.json')
+        export = self._load('sheet_export.json')
+        sheet_rows = {name: [dict(zip(hdr, row)) for row in rows]
+                      for name, _tab, hdr, rows in export['sheets']}
+        self.assertEqual(
+            gear_browser_errors(fixture, stamp, sheet_rows), [])
+        self.assertEqual(fixture['counts']['sheets'],
+                         stamp['sheets'])
+        canonical = json.dumps(
+            gear_browser_expected(stamp, sheet_rows),
+            indent=1, ensure_ascii=False) + '\n'
+        self.assertEqual(
+            canonical,
+            (ROOT / 'test/fixtures/gear_browser.v1.json').read_text(
+                encoding='utf-8'))
+        # A stale pin reference fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['meta']['input']['sha256'] = '0' * 64
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A dropped dataset row fails the stamp count.
+        mutated = copy.deepcopy(fixture)
+        mutated['sheets']['SGR_Weapons'].pop()
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A named/legendary row in the default pool fails: unique
+        # loot stays hand-placed, as in the gate loot pools.
+        named = next(
+            {'sheet': sheet, 'id': row['ID']}
+            for sheet, rows in sheet_rows.items()
+            for row in rows
+            if 'legendary' in (row.get('Tags') or '').split('|'))
+        mutated = copy.deepcopy(fixture)
+        mutated['loot_roll']['pools']['default'].append(named)
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A wrong-tier pool entry fails: tier pools are exact.
+        mutated = copy.deepcopy(fixture)
+        mutated['loot_roll']['pools']['by_tier']['E'].append(
+            mutated['loot_roll']['pools']['by_tier']['S'][0])
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A dangling pool entry fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['loot_roll']['pools']['default'].append(
+            {'sheet': 'SGR_Weapons', 'id': 'WPN-9999'})
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
+        # A tampered dataset cell fails verbatim regeneration.
+        mutated = copy.deepcopy(fixture)
+        mutated['sheets']['SGR_Armor'][0]['Name'] = 'Tampered'
+        self.assertIn('gear.browser', self._checks(
+            gear_browser_errors(mutated, stamp, sheet_rows)))
 
 
 if __name__ == '__main__':

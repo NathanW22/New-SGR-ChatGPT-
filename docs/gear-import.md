@@ -19,7 +19,13 @@ Registry `named` means the sheet row carries the `legendary` tag; Nathan's S-ran
 ```sh
 python3 -B tools/gear_import.py           # registry, pools, fixtures
 python3 -B tools/gear_import.py --check   # fail if outputs drift
+python3 -B tools/gear_browser_export.py           # gear browser dataset + loot pools
+python3 -B tools/gear_browser_export.py --check   # fail if it drifts
+python3 -B tools/gear_browser_export.py --options # sheets, tiers, pools
+python3 -B tools/gear_browser_export.py --roll SEED [--tier T] [--pool all|SHEET]
 ```
+
+The Gear Browser generator (`tools/gear_browser_export.py`, A-024) sits beside the NPC/Gate generator (`tools/generate.dart`) and this compiler: from the same pinned export it regenerates `test/fixtures/gear_browser.v1.json` (gear.browser.v1), the verbatim row dataset for every sheet in the pin (crafting included) plus deterministic loot-roll pools. Its loot policy matches the gate loot pools — named/legendary items excluded from every pool (hand-placed), crafting browsable and never loot — and its roll is seeded (seed in, result out), read-only against any save, and grants nothing. Counts, revision and sha256 are read from the stamp, so a re-pin plus regeneration needs no tool edit. See the [AI generator guide](SGR-AI-Generator-Guide.md) and `examples/gear_browser.json`.
 
 The sheets stay canonical. For a new table version, create a new input
 revision, update the stamp deliberately, regenerate, and land the

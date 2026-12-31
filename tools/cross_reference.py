@@ -18,7 +18,9 @@ the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
 salvage corpus, unified policy), the engine input fixtures, and the
 portrait observation fixture (D-007 synthetic 5x4 matrix), and the
-reunion knowledge fixture (D-010 synthetic 3x2x2 matrix). It
+reunion knowledge fixture (D-010 synthetic 3x2x2 matrix), and the
+gear browser dataset/loot pools (A-024, beside the NPC/Gate
+generator). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -4897,7 +4899,347 @@ def check(root):
                 seen.add(key)
         except (ValueError, AttributeError, TypeError, KeyError, OSError) as error:
             rep.error('event_catalogue', 'public_events', str(error))
+    # --- gear browser fixture (A-024, presence-aware) -------------------
+    # Baked in beside the NPC/Gate generator: dataset + loot pools
+    # regenerated from the pinned export by
+    # tools/gear_browser_export.py. Absent skips; present without its
+    # pin, or drifting from canonical regeneration bytes, fails.
+    gear_browser_src = _read(root, 'test/fixtures/gear_browser.v1.json')
+    if not gear_browser_src:
+        rep.skipped.append('gear browser fixture (absent)')
+    else:
+        gear_browser, gear_browser_dupes = _json_no_dupes(
+            gear_browser_src)
+        for key in gear_browser_dupes:
+            rep.error('gear.browser', key,
+                      f'fixture has duplicate JSON key {key!r} in '
+                      'gear_browser.v1.json')
+        gb_stamp_text = _read(
+            root, 'test/fixtures/sheet_export.stamp.json')
+        gb_export_path = root / 'test/fixtures/sheet_export.json'
+        if not gb_stamp_text or not gb_export_path.exists():
+            rep.error('gear.browser', 'pin',
+                      'gear_browser.v1.json must ship with its '
+                      'pinned sheet export and stamp')
+        else:
+            gb_stamp = json.loads(gb_stamp_text)
+            gb_digest = hashlib.sha256(
+                gb_export_path.read_bytes()).hexdigest()
+            if gb_digest != gb_stamp.get('sha256'):
+                rep.error('gear.browser', 'sheet_export.json',
+                          'sheet export does not hash to its stamp; '
+                          'create a new input revision and update '
+                          'the pin')
+            gb_export = json.loads(
+                gb_export_path.read_text(encoding='utf-8'))
+            gb_sheet_rows = {
+                name: [dict(zip(hdr, row)) for row in rows]
+                for name, _tab, hdr, rows in gb_export['sheets']}
+            for check_name, key, message in gear_browser_errors(
+                    gear_browser, gb_stamp, gb_sheet_rows):
+                rep.error(check_name, key, message)
+            gb_canonical = json.dumps(
+                gear_browser_expected(gb_stamp, gb_sheet_rows),
+                indent=1, ensure_ascii=False) + '\n'
+            if gb_canonical != gear_browser_src:
+                rep.error('gear.browser', 'gear_browser.v1.json',
+                          'fixture bytes differ from canonical '
+                          'regeneration of gear.browser.v1 for its '
+                          'pin; run tools/gear_browser_export.py')
+            gb_tool_src = _read(root, 'tools/gear_browser_export.py')
+            if 'def roll' not in gb_tool_src \
+                    or 'def build_pools' not in gb_tool_src:
+                rep.error('gear.browser', 'gear_browser_export.py',
+                          'source tools/gear_browser_export.py no '
+                          'longer declares roll()/build_pools(); '
+                          're-review the A-024 generator')
+
     return rep
+
+
+# --- gear browser fixture (A-024) -------------------------------------
+# test/fixtures/gear_browser.v1.json is the gear.browser.v1 dataset
+# baked in beside the NPC/Gate generator (tools/generate.dart) and the
+# sheet compiler (tools/gear_import.py): verbatim rows for every sheet
+# in the pinned export plus deterministic loot_roll pools for the
+# seeded roll in tools/gear_browser_export.py. The checks below
+# replicate that generator from reading (no imports of game code, as
+# elsewhere in this validator) and are pin-agnostic: counts, revision
+# and sha256 come from the stamp, never from constants here, so a
+# re-pin plus regeneration stays valid. Loot policy matches the gate
+# loot pools: named/legendary rows (the legendary tag, the registry
+# convention) are excluded from every pool, crafting recipes are
+# browsable dataset rows and never loot, and every other sheet in the
+# pin is loot-eligible. Presence-aware: absent skips, present must
+# validate clean, and a fixture without its pin is an error.
+GEAR_BROWSER_TIERS = ['E', 'D', 'C', 'B', 'A', 'S']
+GEAR_BROWSER_POLICY = (
+    'Named/legendary items excluded from every roll pool '
+    '(unique loot, hand-placed), as in the gate loot pools; '
+    'named means the sheet row carries the legendary tag. '
+    'Crafting recipes are browsable, never loot. Every other '
+    'sheet in the pinned export is loot-eligible.')
+
+
+def _gear_browser_row_id(sheet, row):
+    for key in ('ID', 'RecipeID'):
+        if isinstance(row, dict) and row.get(key):
+            return row[key]
+    if isinstance(row, dict):
+        for key, value in row.items():
+            if key.endswith('ID') and value:
+                return value
+    return None
+
+
+def _gear_browser_named(row):
+    tags = [t.strip() for t in (row.get('Tags') or '').split('|')]
+    if 'legendary' in tags:
+        return True
+    if str(row.get('Named') or '').strip().lower() in ('true', 'yes'):
+        return True
+    return str(row.get('Rarity') or '').strip().lower() == 'legendary'
+
+
+def gear_browser_expected(stamp, sheet_rows):
+    """Canonical gear.browser.v1 document for a pin. Pure: no I/O."""
+    counts = {name: len(rows) for name, rows in sheet_rows.items()}
+    default, by_tier, by_sheet = [], {t: [] for t in
+                                      GEAR_BROWSER_TIERS}, {}
+    named_excluded = 0
+    for sheet, rows in sheet_rows.items():
+        if 'crafting' in sheet.lower():
+            continue
+        by_sheet[sheet] = []
+        for row in rows:
+            if _gear_browser_named(row):
+                named_excluded += 1
+                continue
+            entry = {'sheet': sheet,
+                     'id': _gear_browser_row_id(sheet, row)}
+            default.append(entry)
+            by_sheet[sheet].append(entry)
+            tier = row.get('Tier') or row.get('BaseTier') or ''
+            if tier in by_tier:
+                by_tier[tier].append(entry)
+    pools = {'default': default, 'by_tier': by_tier,
+             'by_sheet': by_sheet}
+    return {
+        'schema': 'gear.browser.v1',
+        'meta': {
+            'table': 'SGR Gear Browser',
+            'game': 'Star Gate Runner',
+            'generator': 'tools/gear_browser_export.py',
+            'generator_version': 1,
+            'status': 'fixture',
+            'input': {
+                'path': 'test/fixtures/sheet_export.json',
+                'revision': stamp.get('revision'),
+                'sha256': stamp.get('sha256'),
+                'sheets': counts,
+            },
+            'shape': 'sheets -> verbatim row dicts in export order '
+                     '(crafting included); loot_roll.pools -> '
+                     'default/by_tier/by_sheet [{sheet, id}] entries '
+                     'resolving into sheets',
+            'policy': GEAR_BROWSER_POLICY,
+        },
+        'counts': {
+            'sheets': counts,
+            'total_rows': sum(counts.values()),
+            'loot_eligible': len(default),
+            'named_excluded': named_excluded,
+            'pools': {
+                'default': len(default),
+                'by_tier': {t: len(by_tier[t])
+                            for t in GEAR_BROWSER_TIERS},
+                'by_sheet': {s: len(entries) for s, entries
+                             in by_sheet.items()},
+            },
+        },
+        'sheets': sheet_rows,
+        'loot_roll': {
+            'policy': GEAR_BROWSER_POLICY,
+            'tiers': GEAR_BROWSER_TIERS,
+            'pools': pools,
+        },
+    }
+
+
+def gear_browser_errors(fixture, stamp, sheet_rows):
+    """A-024 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    fixture is the parsed gear_browser.v1.json, stamp the parsed
+    sheet_export.stamp.json and sheet_rows the pinned export as
+    {sheet: [row dicts]}. Byte identity with canonical regeneration
+    is checked by the caller against gear_browser_expected().
+    """
+    name = 'gear.browser'
+    errors = []
+    if not isinstance(fixture, dict):
+        return [(name, 'fixture', 'fixture must be a JSON object')]
+    if not isinstance(stamp, dict) or not isinstance(sheet_rows, dict):
+        return [(name, 'pin',
+                 'gear browser fixture needs its pinned export and '
+                 'stamp to validate against')]
+    if fixture.get('schema') != 'gear.browser.v1':
+        errors.append((name, 'schema',
+                       f"schema must be 'gear.browser.v1', got "
+                       f"{fixture.get('schema')!r}"))
+    meta = fixture.get('meta') if isinstance(
+        fixture.get('meta'), dict) else {}
+    if meta.get('generator') != 'tools/gear_browser_export.py' \
+            or meta.get('generator_version') != 1 \
+            or meta.get('status') != 'fixture':
+        errors.append((name, 'meta',
+                       'meta must record generator '
+                       'tools/gear_browser_export.py version 1 and '
+                       'status fixture'))
+    meta_input = meta.get('input') if isinstance(
+        meta.get('input'), dict) else {}
+    if meta_input.get('path') != 'test/fixtures/sheet_export.json' \
+            or meta_input.get('revision') != stamp.get('revision') \
+            or meta_input.get('sha256') != stamp.get('sha256'):
+        errors.append((name, 'meta.input',
+                       'meta.input path/revision/sha256 must match '
+                       'the pinned sheet export stamp'))
+    if meta.get('policy') != GEAR_BROWSER_POLICY:
+        errors.append((name, 'meta.policy',
+                       'meta.policy must state the named-excluded '
+                       'loot policy verbatim'))
+    sheets = fixture.get('sheets') if isinstance(
+        fixture.get('sheets'), dict) else {}
+    if set(sheets) != set(stamp.get('sheets') or {}):
+        errors.append((name, 'sheets',
+                       'dataset sheets must be exactly the sheets '
+                       'in the stamp'))
+    for sheet, rows in sheets.items():
+        if not isinstance(rows, list):
+            errors.append((name, sheet, 'sheet rows must be a list'))
+            continue
+        if len(rows) != (stamp.get('sheets') or {}).get(sheet):
+            errors.append((name, sheet,
+                           f'{sheet} holds {len(rows)} rows, stamp '
+                           f"counts {(stamp.get('sheets') or {}).get(sheet)}"))
+        ids = [_gear_browser_row_id(sheet, row) for row in rows
+               if isinstance(row, dict)]
+        if len(ids) != len(rows) or None in ids:
+            errors.append((name, sheet,
+                           f'{sheet} rows must all carry an ID'))
+        if len(set(ids)) != len(ids):
+            errors.append((name, sheet,
+                           f'{sheet} IDs must be unique per sheet'))
+    if sheets != sheet_rows:
+        errors.append((name, 'sheets.verbatim',
+                       'dataset rows must be verbatim from the '
+                       'pinned export, in export order'))
+    expected = gear_browser_expected(stamp, sheet_rows)
+    if fixture.get('counts') != expected['counts']:
+        errors.append((name, 'counts',
+                       'counts manifest must match the stamp counts '
+                       'and the pool sizes'))
+    loot = fixture.get('loot_roll') if isinstance(
+        fixture.get('loot_roll'), dict) else {}
+    if loot.get('policy') != GEAR_BROWSER_POLICY \
+            or loot.get('tiers') != GEAR_BROWSER_TIERS:
+        errors.append((name, 'loot_roll',
+                       'loot_roll must state the policy and the '
+                       'E-S tiers'))
+    pools = loot.get('pools') if isinstance(
+        loot.get('pools'), dict) else {}
+    dataset = {(sheet, _gear_browser_row_id(sheet, row)): row
+               for sheet, rows in sheets.items()
+               if isinstance(rows, list)
+               for row in rows if isinstance(row, dict)}
+    named = {key for key, row in dataset.items()
+             if _gear_browser_named(row)}
+
+    def pool_keys(entries):
+        if not isinstance(entries, list):
+            return None
+        keys = []
+        for entry in entries:
+            if not isinstance(entry, dict) \
+                    or set(entry) != {'sheet', 'id'}:
+                return None
+            keys.append((entry['sheet'], entry['id']))
+        return keys
+
+    default_keys = pool_keys(pools.get('default'))
+    if default_keys is None:
+        errors.append((name, 'pools.default',
+                       'default pool must be [{sheet, id}] entries'))
+    else:
+        for key in default_keys:
+            if key not in dataset:
+                errors.append((name, str(key),
+                               'default pool entry does not resolve '
+                               'to a dataset row'))
+            elif key in named:
+                errors.append((name, str(key),
+                               'named/legendary row must stay out '
+                               'of the default pool (hand-placed)'))
+            elif 'crafting' in key[0].lower():
+                errors.append((name, str(key),
+                               'crafting recipes are browsable, '
+                               'never loot'))
+        if len(set(default_keys)) != len(default_keys):
+            errors.append((name, 'pools.default',
+                           'default pool entries must be unique'))
+    by_tier = pools.get('by_tier') if isinstance(
+        pools.get('by_tier'), dict) else {}
+    if set(by_tier) != set(GEAR_BROWSER_TIERS):
+        errors.append((name, 'pools.by_tier',
+                       'tier pools must be exactly E, D, C, B, A, S'))
+    for tier in GEAR_BROWSER_TIERS:
+        keys = pool_keys(by_tier.get(tier))
+        if keys is None:
+            errors.append((name, f'pools.by_tier.{tier}',
+                           'tier pool must be [{sheet, id}] entries'))
+            continue
+        for key in keys:
+            row = dataset.get(key)
+            if row is None:
+                errors.append((name, str(key),
+                               f'tier {tier} pool entry does not '
+                               'resolve to a dataset row'))
+            elif (row.get('Tier') or row.get('BaseTier')) != tier:
+                errors.append((name, str(key),
+                               f'tier {tier} pool holds a '
+                               f"{row.get('Tier') or row.get('BaseTier')} "
+                               'row; tier pools are exact'))
+            elif key in named:
+                errors.append((name, str(key),
+                               'named/legendary row must stay out '
+                               'of every tier pool'))
+    by_sheet = pools.get('by_sheet') if isinstance(
+        pools.get('by_sheet'), dict) else {}
+    for sheet, entries in by_sheet.items():
+        keys = pool_keys(entries)
+        if keys is None or any(key[0] != sheet for key in keys):
+            errors.append((name, f'pools.by_sheet.{sheet}',
+                           'sheet pool entries must all belong to '
+                           'that sheet'))
+            continue
+        for key in keys:
+            if key not in dataset:
+                errors.append((name, str(key),
+                               'sheet pool entry does not resolve '
+                               'to a dataset row'))
+            elif key in named:
+                errors.append((name, str(key),
+                               'named/legendary row must stay out '
+                               'of every sheet pool'))
+    if pools != expected['loot_roll']['pools']:
+        errors.append((name, 'pools.canonical',
+                       'pools must equal canonical regeneration '
+                       'from the pinned export (export order, '
+                       'named excluded, crafting never loot)'))
+    if fixture != expected:
+        errors.append((name, 'canonical',
+                       'fixture must equal canonical regeneration '
+                       'from the pinned export and stamp'))
+    return errors
 
 
 def main(argv=None):

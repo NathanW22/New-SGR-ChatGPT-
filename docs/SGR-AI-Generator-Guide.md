@@ -82,3 +82,17 @@ dart tools/generate.dart --engine < examples/repair.json
 
 Use default output for the narrator. Keep `--engine` and `--dossier` local to a trusted host. They include private sheets or future discoveries. The 35-section dossier accepts an optional top-level `subject` containing an inhabitant ID. A preview needs the host's actual day, hour, turn, current residents, known names, committed prose and active Gate status to mirror a live scene. A chat without the runtime can follow these editorial rules but cannot change the save.
 
+## Gear Browser generator
+
+The third shared generator sits beside the NPC/Gate generator above: `tools/gear_browser_export.py` bakes the Gear Browser dataset (every sheet row in the pinned export, crafting included, for search and tier/sheet browsing) and its Roll loot pools into `test/fixtures/gear_browser.v1.json` (gear.browser.v1), regenerated from the same pin as the gear registry and gate loot pools. The sheets stay canonical and the dataset is a derivative of the pinned export; counts, revision and sha256 come from the stamp, never from constants in the tool.
+
+```sh
+python3 -B tools/gear_browser_export.py --options
+python3 -B tools/gear_browser_export.py --roll gear-browser-example --count 3
+python3 -B tools/gear_browser_export.py --roll SEED --tier C --pool SGR_Weapons
+python3 -B tools/gear_browser_export.py           # regenerate the fixture
+python3 -B tools/gear_browser_export.py --check   # fail if it drifts
+```
+
+See `examples/gear_browser.json` for the example roll request. A roll is a read-only preview: seed in, result out, reproduced exactly from the same seed, pool, tier and pin, and it never touches a save or grants loot. Named/legendary items are excluded from every roll pool (unique loot, hand-placed, as in the gate loot pools); crafting recipes are browsable and never loot. Only the engine's validated scene transaction awards an item.
+
