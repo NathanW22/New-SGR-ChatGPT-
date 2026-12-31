@@ -1,0 +1,4619 @@
+{
+ "meta": {
+  "status": "fixture",
+  "schema": "kits.v1",
+  "canonical_source": "csv_export_v8 (Weapons 233/Armor 98/Accessories 68/Consumables 67/Materials 33/Abilities 95/Artifacts 75/Mods 107/Crafting 469)",
+  "note": "Provisional width fixture: no engine reads this yet. IDs are canonical sheet IDs; names copied verbatim. Corruption is provenance-assigned at grant time, never a kit stat.",
+  "table": "faction_role_loadouts.v1.json"
+ },
+ "loadouts": [
+  {
+   "loadout_id": "LOAD-JEDI-NOVICE",
+   "faction": "JEDI",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6044",
+     "name": "Jedi Field Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-JEDI-MEMBER",
+   "faction": "JEDI",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6045",
+     "name": "Jedi Pathfinder Cloak",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-JEDI-VETERAN",
+   "faction": "JEDI",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6059",
+     "name": "Jedi Archivist Robe",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-JEDI-LEADERSHIP",
+   "faction": "JEDI",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5069",
+     "name": "Insulated Coveralls",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6059",
+     "name": "Jedi Archivist Robe",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SITH-NOVICE",
+   "faction": "SITH",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3114",
+     "name": "Sith Acolyte Shank",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5074",
+     "name": "Sith War Mask",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6046",
+     "name": "Sith Cultist Robe",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SITH-MEMBER",
+   "faction": "SITH",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-3124",
+     "name": "Sith Trooper Sidearm",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SITH-VETERAN",
+   "faction": "SITH",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2023",
+     "name": "Massassi War Sword",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SITH-LEADERSHIP",
+   "faction": "SITH",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-3031",
+     "name": "Sith Blaster Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5062",
+     "name": "Sith Trooper (Final Order) Armor",
+     "tier": "B",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-RUNR-NOVICE",
+   "faction": "RUNR",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6040",
+     "name": "Utility Belt",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-RUNR-MEMBER",
+   "faction": "RUNR",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5053",
+     "name": "Jawa Bandolier",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6047",
+     "name": "Mandalorian Gun Belt",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-RUNR-VETERAN",
+   "faction": "RUNR",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2052",
+     "name": "Vibro-Tonfa",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5053",
+     "name": "Jawa Bandolier",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6054",
+     "name": "Mandalorian Utility Sash",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-RUNR-LEADERSHIP",
+   "faction": "RUNR",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2053",
+     "name": "Vibro-Sai",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5009",
+     "name": "Scout Trooper Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-HUNT-NOVICE",
+   "faction": "HUNT",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-HUNT-MEMBER",
+   "faction": "HUNT",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-HUNT-VETERAN",
+   "faction": "HUNT",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2052",
+     "name": "Vibro-Tonfa",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-HUNT-LEADERSHIP",
+   "faction": "HUNT",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2053",
+     "name": "Vibro-Sai",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-AEGI-NOVICE",
+   "faction": "AEGI",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5071",
+     "name": "Riot Buckler",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-AEGI-MEMBER",
+   "faction": "AEGI",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-AEGI-VETERAN",
+   "faction": "AEGI",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5031",
+     "name": "Durasteel Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-AEGI-LEADERSHIP",
+   "faction": "AEGI",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-3023",
+     "name": "Stun Pistol",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5032",
+     "name": "Durasteel Gauntlets",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-ARCA-NOVICE",
+   "faction": "ARCA",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-ARCA-MEMBER",
+   "faction": "ARCA",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-ARCA-VETERAN",
+   "faction": "ARCA",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3036",
+     "name": "Echani Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-ARCA-LEADERSHIP",
+   "faction": "ARCA",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2005",
+     "name": "Echani Vibrosword",
+     "tier": "B",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-CRIM-NOVICE",
+   "faction": "CRIM",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6050",
+     "name": "Cartel Leather Duster",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-CRIM-MEMBER",
+   "faction": "CRIM",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-3046",
+     "name": "Holdout (Sleeve)",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6053",
+     "name": "Hutt Cartel Coin Belt",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-CRIM-VETERAN",
+   "faction": "CRIM",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-3123",
+     "name": "Hutt Cartel Scatter Pistol",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6061",
+     "name": "Hutt Cartel Silk Robe",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-CRIM-LEADERSHIP",
+   "faction": "CRIM",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6067",
+     "name": "Kajidic Factor Regalia",
+     "tier": "B",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-PREC-NOVICE",
+   "faction": "PREC",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3103",
+     "name": "Scrap Blaster Rifle",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-PREC-MEMBER",
+   "faction": "PREC",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-3106",
+     "name": "Salvage Machete",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5070",
+     "name": "Scrap Pauldrons",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-PREC-VETERAN",
+   "faction": "PREC",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3021",
+     "name": "Jawa Ion Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5053",
+     "name": "Jawa Bandolier",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-PREC-LEADERSHIP",
+   "faction": "PREC",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5078",
+     "name": "Tusken Scrap Mask",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-REPU-NOVICE",
+   "faction": "REPU",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-REPU-MEMBER",
+   "faction": "REPU",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5007",
+     "name": "Clone Trooper Helmet Phase II",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-REPU-VETERAN",
+   "faction": "REPU",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5021",
+     "name": "Clone Chest Plate Phase II",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-REPU-LEADERSHIP",
+   "faction": "REPU",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5048",
+     "name": "Republic Officer Armor",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SEPA-NOVICE",
+   "faction": "SEPA",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-6001",
+     "name": "Droid Patch Kit",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SEPA-MEMBER",
+   "faction": "SEPA",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-6002",
+     "name": "Droid Repair Kit",
+     "tier": "D",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SEPA-VETERAN",
+   "faction": "SEPA",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SEPA-LEADERSHIP",
+   "faction": "SEPA",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-MAND-NOVICE",
+   "faction": "MAND",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3044",
+     "name": "Grapple Launcher",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5075",
+     "name": "Mandalorian Field Plate",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6047",
+     "name": "Mandalorian Gun Belt",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-MAND-MEMBER",
+   "faction": "MAND",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-3115",
+     "name": "Mandalorian Combat Knife",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5075",
+     "name": "Mandalorian Field Plate",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6054",
+     "name": "Mandalorian Utility Sash",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-MAND-VETERAN",
+   "faction": "MAND",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2063",
+     "name": "Mandalorian Clan Knife",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5015",
+     "name": "Mandalorian Helmet (Durasteel)",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6062",
+     "name": "Mandalorian Clan Cloak",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-MAND-LEADERSHIP",
+   "faction": "MAND",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2063",
+     "name": "Mandalorian Clan Knife",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-3035",
+     "name": "Mandalorian Heavy Pistol",
+     "tier": "B",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5028",
+     "name": "Beskar Greaves",
+     "tier": "B",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6032",
+     "name": "Mandalorian Flight Suit",
+     "tier": "B",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-HUTT-NOVICE",
+   "faction": "HUTT",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3119",
+     "name": "Cartel Knuckle Dusters",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6050",
+     "name": "Cartel Leather Duster",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-HUTT-MEMBER",
+   "faction": "HUTT",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2062",
+     "name": "Cartel Vibro-Hatchet",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6053",
+     "name": "Hutt Cartel Coin Belt",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-HUTT-VETERAN",
+   "faction": "HUTT",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3123",
+     "name": "Hutt Cartel Scatter Pistol",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6061",
+     "name": "Hutt Cartel Silk Robe",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-HUTT-LEADERSHIP",
+   "faction": "HUTT",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-3118",
+     "name": "Hutt Enforcer Pistol",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6067",
+     "name": "Kajidic Factor Regalia",
+     "tier": "B",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-BLAC-NOVICE",
+   "faction": "BLAC",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-BLAC-MEMBER",
+   "faction": "BLAC",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-BLAC-VETERAN",
+   "faction": "BLAC",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2001",
+     "name": "Vibroblade",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-BLAC-LEADERSHIP",
+   "faction": "BLAC",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-3017",
+     "name": "Q2 Holdout Blaster",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-CORP-NOVICE",
+   "faction": "CORP",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-CORP-MEMBER",
+   "faction": "CORP",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-CORP-VETERAN",
+   "faction": "CORP",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3049",
+     "name": "Czerka Adventurer Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-CORP-LEADERSHIP",
+   "faction": "CORP",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-3038",
+     "name": "Merr-Sonn Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-NIGH-NOVICE",
+   "faction": "NIGH",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3121",
+     "name": "Nightsister Ritual Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6052",
+     "name": "Nightsister Shroud",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-NIGH-MEMBER",
+   "faction": "NIGH",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2067",
+     "name": "Nightsister Ichor Dagger",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6058",
+     "name": "Nightsister Bone Charm Belt",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-NIGH-VETERAN",
+   "faction": "NIGH",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-NIGH-LEADERSHIP",
+   "faction": "NIGH",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6068",
+     "name": "Nightsister War-Sister Vestments",
+     "tier": "B",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-VAGA-NOVICE",
+   "faction": "VAGA",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3103",
+     "name": "Scrap Blaster Rifle",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-VAGA-MEMBER",
+   "faction": "VAGA",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-3106",
+     "name": "Salvage Machete",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5070",
+     "name": "Scrap Pauldrons",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-VAGA-VETERAN",
+   "faction": "VAGA",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5078",
+     "name": "Tusken Scrap Mask",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-VAGA-LEADERSHIP",
+   "faction": "VAGA",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5011",
+     "name": "TIE Pilot Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-REDR-NOVICE",
+   "faction": "REDR",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5076",
+     "name": "Imperial Army Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6048",
+     "name": "Imperial Crew Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-REDR-MEMBER",
+   "faction": "REDR",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5008",
+     "name": "Stormtrooper Helmet",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6055",
+     "name": "Imperial Cadet Cap",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-9102",
+     "name": "Imperial Officer Caf",
+     "tier": "D",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-REDR-VETERAN",
+   "faction": "REDR",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3012",
+     "name": "SE-14C Blaster Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5022",
+     "name": "Stormtrooper Chest Plate",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6030",
+     "name": "Imperial Officer Uniform",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-REDR-LEADERSHIP",
+   "faction": "REDR",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-3010",
+     "name": "DT-29 Heavy Blaster Pistol",
+     "tier": "B",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5058",
+     "name": "Imperial Officer Cap",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6063",
+     "name": "Imperial Intelligence Coat",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-NOCT-NOVICE",
+   "faction": "NOCT",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-NOCT-MEMBER",
+   "faction": "NOCT",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-NOCT-VETERAN",
+   "faction": "NOCT",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3036",
+     "name": "Echani Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-NOCT-LEADERSHIP",
+   "faction": "NOCT",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2005",
+     "name": "Echani Vibrosword",
+     "tier": "B",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-FORB-NOVICE",
+   "faction": "FORB",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3120",
+     "name": "Tusken War Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5078",
+     "name": "Tusken Scrap Mask",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6051",
+     "name": "Tusken Raider Wraps",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-FORB-MEMBER",
+   "faction": "FORB",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2001",
+     "name": "Vibroblade",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5052",
+     "name": "Tusken Chest Wraps",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6024",
+     "name": "Tusken Robe",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-9104",
+     "name": "Tusken Black Melon Draught",
+     "tier": "D",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-FORB-VETERAN",
+   "faction": "FORB",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2066",
+     "name": "Tusken Gaffi War Spear",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6057",
+     "name": "Tusken Sand Veil",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-FORB-LEADERSHIP",
+   "faction": "FORB",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-3048",
+     "name": "Tusken Slugthrower Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-MERG-NOVICE",
+   "faction": "MERG",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-MERG-MEMBER",
+   "faction": "MERG",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-MERG-VETERAN",
+   "faction": "MERG",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5069",
+     "name": "Insulated Coveralls",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6041",
+     "name": "Fingerless Gloves",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-MERG-LEADERSHIP",
+   "faction": "MERG",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5072",
+     "name": "Reinforced Work Gloves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-EXIL-NOVICE",
+   "faction": "EXIL",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3103",
+     "name": "Scrap Blaster Rifle",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6049",
+     "name": "Rebel Field Poncho",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-EXIL-MEMBER",
+   "faction": "EXIL",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-3106",
+     "name": "Salvage Machete",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5070",
+     "name": "Scrap Pauldrons",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6056",
+     "name": "Rebel Courier Satchel",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-EXIL-VETERAN",
+   "faction": "EXIL",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3117",
+     "name": "Rebel Scavenged Blaster",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5077",
+     "name": "Rebel Trooper Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6029",
+     "name": "Rebel Fatigues (Endor)",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-EXIL-LEADERSHIP",
+   "faction": "EXIL",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2065",
+     "name": "Rebel Guerrilla Machete",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5012",
+     "name": "Rebel Trooper Helmet",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6064",
+     "name": "Rebel Cell Leader Jacket",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SHBR-NOVICE",
+   "faction": "SHBR",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SHBR-MEMBER",
+   "faction": "SHBR",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-3046",
+     "name": "Holdout (Sleeve)",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SHBR-VETERAN",
+   "faction": "SHBR",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SHBR-LEADERSHIP",
+   "faction": "SHBR",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-WAYF-NOVICE",
+   "faction": "WAYF",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-3117",
+     "name": "Rebel Scavenged Blaster",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5077",
+     "name": "Rebel Trooper Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-WAYF-MEMBER",
+   "faction": "WAYF",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2065",
+     "name": "Rebel Guerrilla Machete",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5012",
+     "name": "Rebel Trooper Helmet",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6043",
+     "name": "Thermal Scarf",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-WAYF-VETERAN",
+   "faction": "WAYF",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5077",
+     "name": "Rebel Trooper Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6049",
+     "name": "Rebel Field Poncho",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-WAYF-LEADERSHIP",
+   "faction": "WAYF",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5012",
+     "name": "Rebel Trooper Helmet",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SHCO-NOVICE",
+   "faction": "SHCO",
+   "stage": "novice",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SHCO-MEMBER",
+   "faction": "SHCO",
+   "stage": "member",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SHCO-VETERAN",
+   "faction": "SHCO",
+   "stage": "veteran",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3033",
+     "name": "Zabrak Blaster Pistol",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2035",
+     "name": "Vibro-Javelin",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "loadout_id": "LOAD-SHCO-LEADERSHIP",
+   "faction": "SHCO",
+   "stage": "leadership",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "WPN-2036",
+     "name": "Vibro-Knucklers",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  }
+ ]
+}

@@ -11,6 +11,8 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              force_vocabulary_errors,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
+                             SOURCING_CANON_COUNTS, SOURCING_FIXTURES,
+                             sourcing_errors,
                              transfer_parity_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -288,6 +290,125 @@ class PrefillFixtureTests(unittest.TestCase):
         shrunk['lib/core/npc_catalog.dart']['sorcerer'] -= 1
         self.assertIn('force.vocabulary', self._checks(
             force_vocabulary_errors(fixture, shrunk)))
+
+
+class SourcingFixtureTests(unittest.TestCase):
+    """A-024 additions pass; each mutation must bite.
+
+    Canonical resolution runs when the pinned sheet export carries
+    the post-#54 counts (merge order: after #54); before that the
+    internal checks run and the mutations below still bite on
+    counts, floors, legality and coverage.
+    """
+
+    def _fixtures(self):
+        return {name: json.loads(
+            (ROOT / 'test/fixtures' / (name + '.json'))
+            .read_text(encoding='utf-8'))
+            for name in SOURCING_FIXTURES}
+
+    def _canon(self):
+        export = json.loads(
+            (ROOT / 'test/fixtures/sheet_export.json')
+            .read_text(encoding='utf-8'))
+        sheet_rows = {n: [dict(zip(hdr, row)) for row in rows]
+                      for n, _tab, hdr, rows in export['sheets']}
+        if not all(len(sheet_rows.get(n, [])) >= count
+                   for n, count in SOURCING_CANON_COUNTS.items()):
+            return None, None
+        canon, recipes = {}, {}
+        for sheet, rows in sheet_rows.items():
+            if sheet == 'SGR_Crafting':
+                recipes = {r['RecipeID']: r['ItemID'] for r in rows}
+                continue
+            for r in rows:
+                if 'ID' in r and 'Name' in r:
+                    canon[r['ID']] = {
+                        'name': r['Name'], 'tier': r.get('Tier'),
+                        'sheet': sheet,
+                        'tags': [t for t in r.get('Tags', '').split('|')
+                                 if t]}
+        registry = json.loads(
+            (ROOT / 'assets/gear_registry.json')
+            .read_text(encoding='utf-8'))
+        for entry in registry.get('gear', {}).values():
+            if entry.get('id') in canon:
+                canon[entry['id']]['rarity'] = entry.get('rarity')
+        return canon, recipes
+
+    def test_sourcing_addition_and_mutations(self):
+        import copy
+        fx = self._fixtures()
+        canon, recipes = self._canon()
+        seed = json.loads((ROOT / 'assets/seed.json')
+                          .read_text(encoding='utf-8'))
+        loc_ids = {row['location_id'] for row in seed['locations']}
+        self.assertEqual(
+            sourcing_errors(fx, canon, recipes, loc_ids), [])
+        pools = fx['gate_loot_pools.idkeyed.v1']['pools']
+        self.assertEqual(sum(len(e) for roles in pools.values()
+                             for e in roles.values()), 1515)
+        self.assertEqual(len(fx['starting_kits.v1']['kits']), 48)
+        self.assertEqual(
+            len(fx['faction_role_loadouts.v1']['loadouts']), 96)
+        self.assertEqual(
+            len(fx['enemy_family_drops.v1']['families']), 59)
+        self.assertEqual(
+            len(fx['artifact_placement.v1']['rows']), 75)
+        self.assertEqual(len(fx['mod_acquisition.v1']['rows']), 107)
+
+        def mutated(fn):
+            bad = copy.deepcopy(fx)
+            fn(bad)
+            return sourcing_errors(bad, canon, recipes, loc_ids)
+
+        # Orphan / legendary vendor pool entries fail.
+        self.assertTrue(mutated(lambda f: f['vendor_stock.v1']
+                        ['profiles'][0]['pool']['weapons']
+                        .append('WPN-9999')))
+        self.assertTrue(mutated(lambda f: f['vendor_stock.v1']
+                        ['profiles'][0]['pool']['weapons']
+                        .append('WPN-1019')))
+        # Named item pooled and a cell under the 20 floor fail.
+        self.assertTrue(mutated(lambda f: f['gate_loot_pools.idkeyed.v1']
+                        ['pools']['A']['Elite'].append(
+                            {'name': 'Amphistaff', 'id': 'WPN-2041',
+                             'weight': 10})))
+        self.assertTrue(mutated(lambda f: f['gate_loot_pools.idkeyed.v1']
+                        ['pools']['E'].__setitem__(
+                            'Hunter',
+                            f['gate_loot_pools.idkeyed.v1']
+                            ['pools']['E']['Hunter'][:19])))
+        # Kit legality: orphan hand item, two-handed pair, and a
+        # starting kit stripped of consumables fail.
+        self.assertTrue(mutated(lambda f: f['starting_kits.v1']
+                        ['kits'][0]['hands'][0]
+                        .update(item_id='WPN-9999')))
+        def two_handed_pair(f):
+            kit = f['starting_kits.v1']['kits'][0]
+            kit['hands'].append(dict(kit['hands'][0],
+                                     item_id='WPN-2014',
+                                     equip_slot='two_handed'))
+        self.assertTrue(mutated(two_handed_pair))
+        self.assertTrue(mutated(lambda f: f['starting_kits.v1']
+                        ['kits'][0].update(consumables=[])))
+        # Coverage: dropped artifact row and bad placement LOC fail.
+        self.assertTrue(mutated(lambda f: f['artifact_placement.v1']
+                        ['rows'].pop()))
+        self.assertTrue(mutated(lambda f: f['artifact_placement.v1']
+                        ['rows'][0].update(loc_id='LOC999')))
+        # Legendary mod made vendor stock fails.
+        def legendary_mod_vendor(f):
+            for row in f['mod_acquisition.v1']['rows']:
+                if row['legendary']:
+                    row.update(sources=['vendor_open'],
+                               vendor_allowed=True)
+        self.assertTrue(mutated(legendary_mod_vendor))
+        # Family drop weights and quest band tier drift fail.
+        self.assertTrue(mutated(lambda f: f['enemy_family_drops.v1']
+                        ['families'][0]['drops'][0].update(weight=39)))
+        self.assertTrue(mutated(lambda f: f['quest_reward_bands.v1']
+                        ['bands'][0]['items'][0].update(tier='S')))
 
 
 if __name__ == '__main__':

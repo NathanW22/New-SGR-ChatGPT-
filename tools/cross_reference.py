@@ -1165,6 +1165,521 @@ def force_vocabulary_errors(fixture, shipped_counts):
     return errors
 
 
+# --- A-024 item-sourcing fixtures -------------------------------------
+# Nathan directive 2026-12-30: loot pools, starting kits and every other
+# item source pulled from the canonical tables, fully enhanced. Ten
+# provisional fixtures in test/fixtures/ (no engine read; wiring is
+# LENGTH, board A-024): ID-keyed enhanced gate loot pools (1,515 =
+# PR #53's 1,429 + 86, every rank x role cell >= 20), starting kits
+# (48), faction role loadouts (96), enemy family drops (59 x 4), Aegis
+# issue/contraband, quest reward bands (18), vendor stock (10 profiles,
+# 34 locations, 1,459 pool refs), artifact placement (75/75), mod
+# acquisition (107/107) and consumable/material sourcing (67 + 33).
+# Internal checks (counts, coverage floors, duplicates, kit legality,
+# tier caps from embedded rows) always run. Canonical resolution,
+# named/legendary exclusion, tier bands and weight recomputation run
+# when the pinned sheet export carries the post-#54 canonical counts
+# (SOURCING_CANON_COUNTS); on an older pin check() reports the
+# resolution half as skipped, per the presence-aware convention above,
+# rather than failing CI for an unmerged PR. Merge order: after #54.
+SOURCING_FIXTURES = (
+    'gate_loot_pools.idkeyed.v1', 'starting_kits.v1',
+    'faction_role_loadouts.v1', 'enemy_family_drops.v1',
+    'aegis_issue_contraband.v1', 'quest_reward_bands.v1',
+    'vendor_stock.v1', 'artifact_placement.v1',
+    'mod_acquisition.v1', 'sourcing.v1')
+SOURCING_CANON_COUNTS = {
+    'SGR_Weapons': 233, 'SGR_Armor': 98, 'SGR_Accessories': 68,
+    'SGR_Consumables': 67, 'SGR_Materials': 33, 'SGR_Mods': 107,
+    'SGR_Crafting': 469}
+# Canonical anomalies that pre-date these fixtures, recorded as checked
+# findings, never waived: when canonical data is present the validator
+# fails if a finding stops being accurate, so the record cannot
+# fossilize. Nathan/ChatGPT own each disposition (board A-024).
+SOURCING_FINDINGS = {
+    # Named/legendary mods with recipes: conflict with named loot-only.
+    # Fixture treats both as loot-only; sheet untouched.
+    'legendary_mod_recipes': ('RCP-0355', 'RCP-0375'),
+    # Recipes whose result is a dropped duplicate generic (Nathan's
+    # open duplicate call; registry is name-keyed without them).
+    'dropped_duplicate_recipes': ('RCP-0079', 'RCP-0158', 'RCP-0259'),
+    'dropped_duplicates': ('WPN-2001', 'WPN-3001', 'WPN-3002'),
+    # Pinned mod sockets absent from host AllowedAffixes (15).
+    'socket_mismatches': 15,
+    # Materials no recipe consumes: MAT-3004, MAT-1009, MAT-2008.
+    'unused_materials': ('MAT-1009', 'MAT-2008', 'MAT-3004'),
+    # Desk STOCK: 131 of 138 engine names have no canonical ID, by
+    # design (desk-exclusive, name-keyed); 7 resolve by name.
+    'desk_stock_idless': 131,
+    # Canonical gap, no pool clause can fix: unnamed S armor and
+    # accessories are 0 and the 11 unnamed S weapons are heavy/sniper
+    # only, so S/EX Anchor and Guardian pools hold 0 S-tier entries.
+    's_ex_anchor_guardian_s_tier': 0,
+}
+_SOURCING_TIER = {t: i for i, t in enumerate('EDCBAS')}
+
+
+def _sourcing_refs(fx):
+    """Yield (where, item dict) for every embedded kit-style reference."""
+    for kit in fx['starting_kits.v1'].get('kits', []):
+        for part in ('hands', 'worn', 'consumables'):
+            for item in kit.get(part, []):
+                yield kit.get('kit_id', 'starting_kit'), item
+    for row in fx['faction_role_loadouts.v1'].get('loadouts', []):
+        for part in ('hands', 'worn', 'consumables'):
+            for item in row.get(part, []):
+                yield row.get('loadout_id', 'loadout'), item
+    for fam in fx['enemy_family_drops.v1'].get('families', []):
+        for item in fam.get('drops', []):
+            yield 'family:' + str(fam.get('family')), item
+    aegis = fx['aegis_issue_contraband.v1']
+    for row in aegis.get('issue_kits', []):
+        for part in ('hands', 'worn', 'consumables'):
+            for item in row.get(part, []):
+                yield 'aegis:' + str(row.get('role')), item
+    for row in aegis.get('contraband_by_custody', []):
+        for item in row.get('items', []):
+            yield 'contraband:' + str(row.get('custody_class')), item
+    for row in aegis.get('gang_specialties', []):
+        for item in row.get('specialty_items', []):
+            yield 'gang:' + str(row.get('gang')), item
+    quest = fx['quest_reward_bands.v1']
+    for band in quest.get('bands', []):
+        for item in band.get('items', []):
+            yield 'reward:%s/%s' % (band.get('tier'),
+                                    band.get('theme')), item
+    for row in quest.get('desk_signature_canonical_suggestions', []):
+        yield 'desk:' + str(row.get('faction')), \
+            row.get('canonical_suggestion', {})
+
+
+def sourcing_errors(fx, canon=None, recipes=None, loc_ids=None):
+    """A-024 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    fx maps SOURCING_FIXTURES names to parsed fixture documents.
+    canon, when given, maps canonical ID -> {name, tier, sheet, tags}
+    (tags a list) from the pinned sheet export; recipes maps
+    RecipeID -> result ItemID. Without canon only the internal
+    checks run (see the A-024 header comment).
+    """
+    name = 'item.sourcing'
+    errors = []
+
+    def err(key, message):
+        errors.append((name, str(key), message))
+
+    def resolve(where, item_id, item_name=None, item_tier=None):
+        if canon is None:
+            return None
+        row = canon.get(item_id)
+        if row is None:
+            err(item_id, '%s: orphan ID %s resolves in no canonical '
+                'table' % (where, item_id))
+            return None
+        if item_name is not None and row['name'] != item_name:
+            err(item_id, '%s: %s name %r != canonical %r'
+                % (where, item_id, item_name, row['name']))
+        if item_tier is not None and row['tier'] != item_tier:
+            err(item_id, '%s: %s tier %s != canonical %s'
+                % (where, item_id, item_tier, row['tier']))
+        return row
+
+    for fixture_name in SOURCING_FIXTURES:
+        if not isinstance(fx.get(fixture_name), dict):
+            err(fixture_name, 'fixture %s.json missing or not an object'
+                % fixture_name)
+    if errors:
+        return errors
+
+    # --- gate loot pools, ID-keyed and enhanced -----------------------
+    loot = fx['gate_loot_pools.idkeyed.v1']
+    pools = loot.get('pools', {})
+    bands = loot.get('meta', {}).get('tier_bands', {})
+    ranks = ['E', 'D', 'C', 'B', 'A', 'S', 'EX']
+    roles = ['Anchor', 'Hunter', 'Control', 'Elite', 'Guardian']
+    if sorted(pools) != sorted(ranks) or any(
+            sorted(pools.get(r, {})) != sorted(roles) for r in ranks):
+        err('loot.cells', 'loot pools must be the 7 ranks x 5 roles')
+    total, pooled = 0, set()
+    for rank in ranks:
+        for role in roles:
+            entries = pools.get(rank, {}).get(role, [])
+            total += len(entries)
+            if len(entries) < 20:
+                err('loot.floor', 'pool %s/%s has %d entries (< 20 floor)'
+                    % (rank, role, len(entries)))
+            ids = [e.get('id') for e in entries]
+            if len(set(ids)) != len(ids) or None in ids:
+                err('loot.dup', 'pool %s/%s has duplicate or ID-less '
+                    'entries' % (rank, role))
+            for entry in entries:
+                pooled.add(entry.get('id'))
+                if not entry.get('name') or not isinstance(
+                        entry.get('weight'), int) \
+                        or entry['weight'] <= 0:
+                    err(entry.get('id'), 'pool %s/%s entry %r lacks '
+                        'name/positive weight' % (rank, role, entry))
+                    continue
+                row = resolve('pool %s/%s' % (rank, role),
+                              entry['id'], entry['name'])
+                if row is None:
+                    continue
+                if 'legendary' in row['tags']:
+                    err(entry['id'], 'named/legendary %s pooled in %s/%s'
+                        % (entry['id'], rank, role))
+                if row['tier'] not in bands.get(rank, []):
+                    err(entry['id'], '%s tier %s outside %s band %s'
+                        % (entry['id'], row['tier'], rank,
+                           bands.get(rank)))
+                rarity = row.get('rarity') or next(
+                    (t for t in row['tags'] if t in
+                     ('common', 'uncommon', 'rare')), None)
+                if rank == 'EX' and rarity != 'rare':
+                    err(entry['id'], 'EX pool %s entry %s rarity %r '
+                        '!= rare' % (role, entry['id'], rarity))
+                if rarity in ('common', 'uncommon', 'rare'):
+                    dist = _SOURCING_TIER['S' if rank == 'EX' else rank] \
+                        - _SOURCING_TIER[row['tier']]
+                    rarity_w = ({'common': 3, 'uncommon': 2, 'rare': 1}
+                                if rank in ('E', 'D', 'C') else
+                                {'common': 1, 'uncommon': 2,
+                                 'rare': 3})[rarity]
+                    want = {0: 10, 1: 5, 2: 2}.get(dist, 0) * rarity_w
+                    if entry['weight'] != want:
+                        err(entry['id'], 'pool %s/%s %s weight %d != '
+                            'recomputed %d' % (rank, role, entry['id'],
+                                               entry['weight'], want))
+    if total != 1515:
+        err('loot.total', 'enhanced pools hold %d entries != 1515 '
+            '(1429 + 86)' % total)
+    if canon is not None:
+        dropped = set(SOURCING_FINDINGS['dropped_duplicates'])
+        for item_id, row in canon.items():
+            if row['sheet'] in ('SGR_Weapons', 'SGR_Armor',
+                                'SGR_Accessories') \
+                    and 'legendary' not in row['tags'] \
+                    and item_id not in dropped \
+                    and item_id not in pooled:
+                err(item_id, 'unnamed %s pooled nowhere (unreachable)'
+                    % item_id)
+        for rank in ('S', 'EX'):
+            for role in ('Anchor', 'Guardian'):
+                s_tier = sum(
+                    1 for e in pools[rank][role]
+                    if canon.get(e['id'], {}).get('tier') == 'S')
+                if s_tier != SOURCING_FINDINGS[
+                        's_ex_anchor_guardian_s_tier']:
+                    err('loot.s_gap', '%s/%s now holds %d S-tier '
+                        'entries; SOURCING_FINDINGS canonical-gap '
+                        'record is stale, re-review A-024'
+                        % (rank, role, s_tier))
+
+    # --- kits, loadouts, drops, Aegis, quest bands --------------------
+    def check_hands(hands, where, cap):
+        if len(hands) > 2:
+            err(where, '%s holds %d hand items (> 2)' % (where,
+                                                         len(hands)))
+        ids = [h.get('item_id') for h in hands]
+        if len(set(ids)) != len(ids):
+            err(where, '%s repeats a hand item; dual wield needs two '
+                'distinct either-hand weapons' % where)
+        for hand in hands:
+            if hand.get('sheet') != 'SGR_Weapons':
+                err(hand.get('item_id'), '%s hand item %s is not a '
+                    'weapon' % (where, hand.get('item_id')))
+            if hand.get('equip_slot') == 'two_handed' \
+                    and len(hands) != 1:
+                err(hand.get('item_id'), 'two-handed %s in %s must '
+                    'occupy both hands alone'
+                    % (hand.get('item_id'), where))
+            if hand.get('equip_slot') == 'either_hand' \
+                    and hand.get('hand') != 'either':
+                err(hand.get('item_id'), 'either-hand %s in %s lacks '
+                    'hand=either' % (hand.get('item_id'), where))
+            if _SOURCING_TIER.get(hand.get('tier'), 9) \
+                    > _SOURCING_TIER[cap]:
+                err(hand.get('item_id'), '%s tier %s over cap %s in %s'
+                    % (hand.get('item_id'), hand.get('tier'), cap,
+                       where))
+
+    kits = fx['starting_kits.v1'].get('kits', [])
+    if len(kits) != 48 or len({(k.get('faction'), k.get('variant'))
+                               for k in kits}) != 48 \
+            or len({k.get('faction') for k in kits}) != 24:
+        err('starting_kits', 'starting kits must cover 24 factions x '
+            '2 variants (48)')
+    for kit in kits:
+        check_hands(kit.get('hands', []), kit.get('kit_id'), 'D')
+        if not kit.get('consumables'):
+            err(kit.get('kit_id'), 'starting kit %s grants no '
+                'consumables' % kit.get('kit_id'))
+        for item in kit.get('worn', []) + kit.get('consumables', []):
+            if _SOURCING_TIER.get(item.get('tier'), 9) \
+                    > _SOURCING_TIER['D']:
+                err(item.get('item_id'), 'starting kit %s item %s '
+                    'tier %s over D cap' % (kit.get('kit_id'),
+                                            item.get('item_id'),
+                                            item.get('tier')))
+        for item in kit.get('consumables', []):
+            if item.get('sheet') != 'SGR_Consumables':
+                err(item.get('item_id'), 'starting kit %s consumable '
+                    '%s is not from SGR_Consumables'
+                    % (kit.get('kit_id'), item.get('item_id')))
+    loadouts = fx['faction_role_loadouts.v1'].get('loadouts', [])
+    if len(loadouts) != 96 or len({(r.get('faction'), r.get('stage'))
+                                   for r in loadouts}) != 96:
+        err('loadouts', 'faction role loadouts must cover 24 factions '
+            'x 4 stages (96)')
+    for row in loadouts:
+        check_hands(row.get('hands', []), row.get('loadout_id'),
+                    row.get('max_tier', 'E'))
+        if row.get('stage') in ('veteran', 'leadership') \
+                and len(row.get('hands', [])) != 2:
+            err(row.get('loadout_id'), '%s %s loadout must carry a '
+                'dual-wield pair' % (row.get('loadout_id'),
+                                     row.get('stage')))
+    families = fx['enemy_family_drops.v1'].get('families', [])
+    if len(families) != 59 or len({f.get('family')
+                                   for f in families}) != 59:
+        err('family_drops', 'enemy family drops must cover 59 families')
+    for fam in families:
+        drops = fam.get('drops', [])
+        if len(drops) != 4 or sum(d.get('weight', 0)
+                                  for d in drops) != 100:
+            err(fam.get('family'), 'family %s must hold 4 drops with '
+                'weights summing to 100' % fam.get('family'))
+        for item in drops:
+            if _SOURCING_TIER.get(item.get('tier'), 9) \
+                    > _SOURCING_TIER['C']:
+                err(item.get('item_id'), 'family drop %s tier %s over '
+                    'C flavour cap' % (item.get('item_id'),
+                                       item.get('tier')))
+    aegis = fx['aegis_issue_contraband.v1']
+    if len(aegis.get('issue_kits', [])) != 8 \
+            or [c.get('custody_class') for c in
+                aegis.get('contraband_by_custody', [])] != \
+            ['Cresh', 'Besh', 'Aurek', 'Aurek-Sealed'] \
+            or len(aegis.get('gang_specialties', [])) != 7:
+        err('aegis', 'Aegis fixture must hold 8 issue roles, 4 custody '
+            'classes in order and 7 gang specialties')
+    for row in aegis.get('issue_kits', []):
+        check_hands(row.get('hands', []), 'aegis:' + str(row.get('role')),
+                    row.get('max_tier', 'E'))
+    quest = fx['quest_reward_bands.v1']
+    bands_q = quest.get('bands', [])
+    if len(bands_q) != 18 or len({(b.get('tier'), b.get('theme'))
+                                  for b in bands_q}) != 18:
+        err('quest_bands', 'quest reward bands must cover 6 tiers x 3 '
+            'themes (18)')
+    for band in bands_q:
+        for item in band.get('items', []):
+            if item.get('tier') != band.get('tier'):
+                err(item.get('item_id'), 'reward band %s/%s item %s '
+                    'tier %s != band tier' % (band.get('tier'),
+                                              band.get('theme'),
+                                              item.get('item_id'),
+                                              item.get('tier')))
+            row = resolve('reward band', item.get('item_id'),
+                          item.get('name'), item.get('tier'))
+            if row is not None and ('legendary' in row['tags']
+                                    or 'loot_only' in row['tags']):
+                err(item.get('item_id'), 'named/loot-only %s in quest '
+                    'reward band' % item.get('item_id'))
+    if len(quest.get('desk_signature_canonical_suggestions', [])) != 24:
+        err('desk_suggestions', 'desk signature suggestions must cover '
+            '24 factions')
+    for where, item in _sourcing_refs(fx):
+        resolve(where, item.get('item_id'), item.get('name'),
+                item.get('tier'))
+
+    # --- vendor stock ---------------------------------------------------
+    vendor = fx['vendor_stock.v1']
+    profiles = vendor.get('profiles', [])
+    profile_ids = {p.get('id') for p in profiles}
+    if len(profiles) != 10:
+        err('vendor.profiles', 'vendor stock must hold 10 profiles')
+    pool_refs = 0
+    for profile in profiles:
+        cap = profile.get('tier_cap', 'E')
+        for kind, ids in profile.get('pool', {}).items():
+            pool_refs += len(ids)
+            if len(set(ids)) != len(ids):
+                err(profile.get('id'), 'vendor profile %s/%s repeats '
+                    'pool IDs' % (profile.get('id'), kind))
+            for item_id in ids:
+                row = resolve('vendor %s/%s' % (profile.get('id'), kind),
+                              item_id)
+                if row is None:
+                    continue
+                if 'legendary' in row['tags'] or row['tier'] == 'S':
+                    err(item_id, 'named/S-tier %s in vendor pool %s'
+                        % (item_id, profile.get('id')))
+                if _SOURCING_TIER[row['tier']] > _SOURCING_TIER[cap]:
+                    err(item_id, '%s tier %s over %s cap %s'
+                        % (item_id, row['tier'], profile.get('id'), cap))
+                if profile.get('id') != 'black_market' and (
+                        'illicit' in row['tags']
+                        or 'illegal' in row['tags']):
+                    err(item_id, 'illicit/illegal %s in open vendor '
+                        'pool %s' % (item_id, profile.get('id')))
+                if kind == 'mods' and not item_id.startswith('WVM-'):
+                    err(item_id, 'non-WVM mod %s in vendor pool %s'
+                        % (item_id, profile.get('id')))
+    if pool_refs != 1459:
+        err('vendor.refs', 'vendor pools hold %d refs != 1459'
+            % pool_refs)
+    rows = vendor.get('rows', [])
+    if len(rows) != 34 or len({r.get('loc_id') for r in rows}) != 34:
+        err('vendor.rows', 'vendor stock must bind all 34 locations '
+            'exactly once')
+    for row in rows:
+        if loc_ids is not None and row.get('loc_id') not in loc_ids:
+            err(row.get('loc_id'), 'vendor row LOC %s is not a seed '
+                'location' % row.get('loc_id'))
+        if row.get('profile') not in profile_ids or any(
+                extra not in profile_ids
+                for extra in row.get('extra_profiles', [])):
+            err(row.get('loc_id'), 'vendor row %s names an unknown '
+                'profile' % row.get('loc_id'))
+        if str(row.get('vendor_class', '')).startswith('no_vendor') \
+                and row.get('profile') != 'no_vendor':
+            err(row.get('loc_id'), 'no_vendor location %s carries a '
+                'stock profile' % row.get('loc_id'))
+
+    # --- artifact placement ---------------------------------------------
+    artifacts = fx['artifact_placement.v1'].get('rows', [])
+    if len(artifacts) != 75 or len({r.get('id')
+                                    for r in artifacts}) != 75:
+        err('artifacts', 'artifact placement must cover 75 artifacts '
+            'exactly once')
+    for row in artifacts:
+        if row.get('vendor_allowed') is not False \
+                or row.get('craftable') is not False:
+            err(row.get('id'), 'artifact %s must be neither vendor '
+                'stock nor craftable' % row.get('id'))
+        rule = row.get('corruption_rule', '')
+        if rule != 'none' and not str(rule).startswith('drift_if_'):
+            err(row.get('id'), 'artifact %s corruption rule %r is not '
+                'provenance-based (none / drift_if_*)'
+                % (row.get('id'), rule))
+        if 'aff_CRP' in str(row.get('tags', '')):
+            err(row.get('id'), 'artifact %s carries aff_CRP template '
+                'tag' % row.get('id'))
+        if not row.get('placement_class') \
+                or not row.get('custody_class'):
+            err(row.get('id'), 'artifact %s lacks placement/custody '
+                'class' % row.get('id'))
+        if loc_ids is not None and row.get('loc_id') not in loc_ids:
+            err(row.get('id'), 'artifact %s placement LOC %s is not a '
+                'seed location' % (row.get('id'), row.get('loc_id')))
+        resolve('artifact placement', row.get('id'), row.get('name'),
+                row.get('tier')) if canon is not None and any(
+                    r['sheet'] == 'SGR_Sith_Artifacts'
+                    for r in canon.values()) else None
+
+    # --- mod acquisition --------------------------------------------------
+    mods = fx['mod_acquisition.v1'].get('rows', [])
+    if len(mods) != 107 or len({r.get('id') for r in mods}) != 107:
+        err('mods', 'mod acquisition must cover 107 mods exactly once')
+    mismatches = 0
+    for row in mods:
+        if not row.get('sources'):
+            err(row.get('id'), 'mod %s has no acquisition source'
+                % row.get('id'))
+        if row.get('legendary') and (
+                row.get('sources') != ['loot_only_hand_placed']
+                or row.get('vendor_allowed') or row.get('craftable')):
+            err(row.get('id'), 'legendary mod %s is not loot-only in '
+                'the fixture' % row.get('id'))
+        if str(row.get('id', '')).startswith('ENC-') and (
+                row.get('vendor_allowed') or row.get('craftable')):
+            err(row.get('id'), 'enhancement currency %s must be '
+                'neither vendor stock nor craftable' % row.get('id'))
+        if row.get('socket_in_host_affixes') is False:
+            mismatches += 1
+        resolve('mod acquisition', row.get('id'), row.get('name'),
+                row.get('tier'))
+        if row.get('host_id'):
+            resolve('mod host', row['host_id'])
+        if recipes is not None and row.get('recipe_id') \
+                and row['recipe_id'] not in recipes:
+            err(row.get('id'), 'mod %s recipe %s is not canonical'
+                % (row.get('id'), row['recipe_id']))
+    if mismatches != SOURCING_FINDINGS['socket_mismatches']:
+        err('mods.sockets', '%d pinned mod sockets miss host affixes '
+            '!= recorded finding %d; re-review A-024'
+            % (mismatches, SOURCING_FINDINGS['socket_mismatches']))
+
+    # --- consumable / material sourcing -----------------------------------
+    sourcing = fx['sourcing.v1']
+    consumables = sourcing.get('consumables', [])
+    materials = sourcing.get('materials', [])
+    if len(consumables) != 67 or len(materials) != 33:
+        err('sourcing.counts', 'sourcing must cover 67 consumables '
+            'and 33 materials')
+    for row in consumables + materials:
+        resolve('sourcing', row.get('id'), row.get('name'),
+                row.get('tier'))
+        if recipes is not None and row.get('recipe_id') \
+                and row['recipe_id'] not in recipes:
+            err(row.get('id'), 'sourcing row %s recipe %s is not '
+                'canonical' % (row.get('id'), row['recipe_id']))
+        if loc_ids is not None:
+            for loc in row.get('loc_ids', []):
+                if loc not in loc_ids:
+                    err(row.get('id'), 'sourcing row %s LOC %s is not '
+                        'a seed location' % (row.get('id'), loc))
+    unused = tuple(sorted(r.get('id') for r in materials
+                          if r.get('used_in_recipes') == 0))
+    if unused != SOURCING_FINDINGS['unused_materials']:
+        err('sourcing.unused', 'materials unused by any recipe %s != '
+            'recorded finding %s; re-review A-024'
+            % (unused, SOURCING_FINDINGS['unused_materials']))
+
+    # --- completeness + findings against canonical data -------------------
+    if canon is not None:
+        by_sheet = {}
+        for item_id, row in canon.items():
+            by_sheet.setdefault(row['sheet'], set()).add(item_id)
+        for sheet, fixture_ids in (
+                ('SGR_Mods', {r.get('id') for r in mods}),
+                ('SGR_Consumables', {r.get('id') for r in consumables}),
+                ('SGR_Materials', {r.get('id') for r in materials})):
+            if fixture_ids != by_sheet.get(sheet, set()):
+                err(sheet, 'fixture IDs do not match canonical %s '
+                    'exactly (missing %s, extra %s)'
+                    % (sheet,
+                       sorted(by_sheet.get(sheet, set()) - fixture_ids),
+                       sorted(fixture_ids - by_sheet.get(sheet, set()))))
+        if by_sheet.get('SGR_Sith_Artifacts') and {
+                r.get('id') for r in artifacts} \
+                != by_sheet['SGR_Sith_Artifacts']:
+            err('SGR_Sith_Artifacts', 'artifact placement IDs do not '
+                'match the canonical artifact sheet exactly')
+    if canon is not None and recipes is not None:
+        legendary_recipes = tuple(sorted(
+            rid for rid, item_id in recipes.items()
+            if 'legendary' in canon.get(item_id, {}).get('tags', [])))
+        if legendary_recipes != SOURCING_FINDINGS[
+                'legendary_mod_recipes']:
+            err('crafting.legendary', 'legendary-result recipes %s != '
+                'recorded finding %s; named loot-only re-review (A-024)'
+                % (legendary_recipes,
+                   SOURCING_FINDINGS['legendary_mod_recipes']))
+        dropped_recipes = tuple(sorted(
+            rid for rid, item_id in recipes.items()
+            if item_id in SOURCING_FINDINGS['dropped_duplicates']))
+        if dropped_recipes != SOURCING_FINDINGS[
+                'dropped_duplicate_recipes']:
+            err('crafting.dropped', 'recipes pointing at dropped '
+                'duplicate IDs %s != recorded finding %s; re-review '
+                'A-024' % (dropped_recipes,
+                           SOURCING_FINDINGS[
+                               'dropped_duplicate_recipes']))
+    return errors
+
+
+
 def check(root):
     root = Path(root)
     rep = Report()
@@ -4855,6 +5370,73 @@ def check(root):
             rep.error('portrait.canon', 'portrait_observations',
                       'fixture breaks canon locks (the Force, never '
                       'magic; no local paths in prose)')
+
+    # --- item-sourcing fixtures (A-024) -------------------------------
+    # Ten provisional fixtures (loot pools ID-keyed/enhanced, kits,
+    # loadouts, family drops, Aegis issue/contraband, quest bands,
+    # vendor stock, artifact placement, mod acquisition, sourcing).
+    # Presence-aware: none present skips, a partial set is an error.
+    # Canonical resolution activates when the pinned sheet export
+    # carries the post-#54 counts; until then internal checks run and
+    # the resolution half is reported skipped (merge after #54).
+    sourcing_texts = {n: _read(root, 'test/fixtures/%s.json' % n)
+                      for n in SOURCING_FIXTURES}
+    if not any(sourcing_texts.values()):
+        rep.skipped.append('item-sourcing fixtures (absent)')
+    elif not all(sourcing_texts.values()):
+        rep.error('item.sourcing', 'test/fixtures',
+                  'A-024 sourcing fixtures must ship together; missing '
+                  + ', '.join(n for n, t in sourcing_texts.items()
+                              if not t))
+    else:
+        sourcing_fx = {}
+        for fixture_name, text in sourcing_texts.items():
+            doc, dupes = _json_no_dupes(text)
+            sourcing_fx[fixture_name] = doc
+            if dupes:
+                rep.error('item.sourcing', fixture_name,
+                          'fixture has duplicate keys %s' % dupes)
+            if re.search(r'(?i)\bmagic\b', text):
+                rep.error('item.sourcing', fixture_name,
+                          'fixture breaks canon locks (the Force, '
+                          'never magic)')
+        canon = recipes = None
+        export_path = root / 'test/fixtures/sheet_export.json'
+        if export_path.exists():
+            export = json.loads(export_path.read_text(encoding='utf-8'))
+            sheet_rows = {n: [dict(zip(hdr, row)) for row in rows]
+                          for n, _tab, hdr, rows in export['sheets']}
+            if all(len(sheet_rows.get(n, [])) >= count
+                   for n, count in SOURCING_CANON_COUNTS.items()):
+                canon = {}
+                for sheet, rows in sheet_rows.items():
+                    if sheet == 'SGR_Crafting':
+                        recipes = {r['RecipeID']: r['ItemID']
+                                   for r in rows}
+                        continue
+                    for r in rows:
+                        if 'ID' in r and 'Name' in r:
+                            canon[r['ID']] = {
+                                'name': r['Name'],
+                                'tier': r.get('Tier'),
+                                'sheet': sheet,
+                                'tags': [t for t in
+                                         r.get('Tags', '').split('|')
+                                         if t]}
+                registry_text = _read(root, 'assets/gear_registry.json')
+                if registry_text:
+                    for entry in json.loads(registry_text).get(
+                            'gear', {}).values():
+                        if entry.get('id') in canon:
+                            canon[entry['id']]['rarity'] = \
+                                entry.get('rarity')
+        if canon is None:
+            rep.skipped.append(
+                'item-sourcing canonical resolution (sheet pin '
+                'pre-dates #54 counts; internal checks ran)')
+        for check_name, key, message in sourcing_errors(
+                sourcing_fx, canon, recipes, set(loc_ids)):
+            rep.error(check_name, key, message)
 
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),

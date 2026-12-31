@@ -1,0 +1,7752 @@
+{
+ "meta": {
+  "table": "SGR Gate Loot Pools",
+  "game": "Star Gate Runner 1.19.0",
+  "generator": "tools/gear_import.py",
+  "generator_version": 1,
+  "input": {
+   "path": "test/fixtures/sheet_export.json",
+   "revision": "clean10-gearfill-2026-12-30",
+   "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
+   "sheets": {
+    "SGR_Weapons": 233,
+    "SGR_Armor": 98,
+    "SGR_Accessories": 68,
+    "SGR_Consumables": 67,
+    "SGR_Materials": 33,
+    "SGR_Abilities": 95,
+    "SGR_Sith_Artifacts": 5,
+    "SGR_Mods": 107,
+    "SGR_Crafting": 469
+   }
+  },
+  "policy": "E-C gates/enemies: many generic items, broad pools. B-S: progressively fewer generics, more specialized. Named/legendary items excluded from all pools (unique loot, hand-placed).",
+  "ranks": [
+   "E",
+   "D",
+   "C",
+   "B",
+   "A",
+   "S",
+   "EX"
+  ],
+  "roles": [
+   "Anchor",
+   "Hunter",
+   "Control",
+   "Elite",
+   "Guardian"
+  ],
+  "tier_bands": {
+   "E": [
+    "E"
+   ],
+   "D": [
+    "E",
+    "D"
+   ],
+   "C": [
+    "E",
+    "D",
+    "C"
+   ],
+   "B": [
+    "C",
+    "B"
+   ],
+   "A": [
+    "B",
+    "A"
+   ],
+   "S": [
+    "B",
+    "A",
+    "S"
+   ],
+   "EX": [
+    "B",
+    "A",
+    "S"
+   ]
+  },
+  "weight_rule": "tier distance (same 10, -1 tier 5, -2 tiers 2) x rarity (E-C: common3/uncommon2/rare1; B-EX: common1/uncommon2/rare3)",
+  "draw": "weighted random by 'weight' within pools[rank][role]; every name resolves in gear_registry.json",
+  "entries": 1515,
+  "enhancement": {
+   "basis": "PR #53 head 30f08b57e51b46e8be716a3db8a8d645855e599b, pools 1429",
+   "clauses": [
+    "Control: sniper_overwatch",
+    "Control: accessory_armor_duel",
+    "Guardian: accessory_armor",
+    "Hunter: light_legs_feet"
+   ],
+   "added_entries": 86,
+   "note": "Canonical rows only; tier bands, EX rare-only and named exclusion unchanged. Coordinator/ChatGPT to fold clauses into tools/gear_import.py role_match if accepted."
+  },
+  "shape": "entries carry {name, id, weight}; id is the stable canonical ID",
+  "schema": "gate.loot_pools.idkeyed.v1",
+  "status": "provisional_fixture_no_runtime_read",
+  "note": "Enhanced pools (+86 over PR #53 1429, every cell >=20) with stable IDs. Live assets/gate_loot_pools.json unchanged: adopting ID-keyed entries and the four role_match clause widenings is LENGTH (loader + gear_import.py), A-024."
+ },
+ "pools": {
+  "E": {
+   "Anchor": [
+    {
+     "name": "Armored Dust Boots",
+     "weight": 30,
+     "id": "ARM-5073"
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 30,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 30,
+     "id": "ARM-5076"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 30,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 30,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 30,
+     "id": "WPN-3113"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 30,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 30,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 30,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Reinforced Work Gloves",
+     "weight": 30,
+     "id": "ARM-5072"
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 30,
+     "id": "ARM-5071"
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 30,
+     "id": "ARM-5067"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 30,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 30,
+     "id": "WPN-3108"
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 30,
+     "id": "ARM-5074"
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 30,
+     "id": "WPN-2013"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 30,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 30,
+     "id": "ARM-5078"
+    },
+    {
+     "name": "Tusken War Club",
+     "weight": 30,
+     "id": "WPN-3120"
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 30,
+     "id": "WPN-2035"
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 30,
+     "id": "ARM-5068"
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "Armored Dust Boots",
+     "weight": 30,
+     "id": "ARM-5073"
+    },
+    {
+     "name": "Hutt Enforcer Pistol",
+     "weight": 30,
+     "id": "WPN-3118"
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 30,
+     "id": "ARM-5076"
+    },
+    {
+     "name": "Imperial Surplus Rifle",
+     "weight": 30,
+     "id": "WPN-3116"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 30,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 30,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 30,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Scavenged Blaster",
+     "weight": 30,
+     "id": "WPN-3117"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 30,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Rusty Slug Pistol",
+     "weight": 30,
+     "id": "WPN-3111"
+    },
+    {
+     "name": "Scrap Blaster Rifle",
+     "weight": 30,
+     "id": "WPN-3103"
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 30,
+     "id": "ARM-5067"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 30,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 30,
+     "id": "ARM-5074"
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 30,
+     "id": "WPN-3023"
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 30,
+     "id": "WPN-3104"
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3052"
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 30,
+     "id": "WPN-3100"
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 30,
+     "id": "ARM-5078"
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 30,
+     "id": "ARM-5068"
+    }
+   ],
+   "Control": [
+    {
+     "name": "Braided Shockwhip",
+     "weight": 30,
+     "id": "WPN-3110"
+    },
+    {
+     "name": "Cargo Pants",
+     "weight": 30,
+     "id": "CLO-6038"
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 30,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Dust Goggles",
+     "weight": 30,
+     "id": "CLO-6039"
+    },
+    {
+     "name": "Fingerless Gloves",
+     "weight": 30,
+     "id": "CLO-6041"
+    },
+    {
+     "name": "Hooded Poncho",
+     "weight": 30,
+     "id": "CLO-6042"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 30,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 30,
+     "id": "CLO-6044"
+    },
+    {
+     "name": "Jedi Pathfinder Cloak",
+     "weight": 30,
+     "id": "CLO-6045"
+    },
+    {
+     "name": "Mandalorian Gun Belt",
+     "weight": 30,
+     "id": "CLO-6047"
+    },
+    {
+     "name": "Nightsister Hunting Bow",
+     "weight": 30,
+     "id": "WPN-3122"
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 30,
+     "id": "CLO-6052"
+    },
+    {
+     "name": "Rebel Field Poncho",
+     "weight": 30,
+     "id": "CLO-6049"
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 30,
+     "id": "CLO-6046"
+    },
+    {
+     "name": "Spacer Jacket",
+     "weight": 30,
+     "id": "CLO-6036"
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 30,
+     "id": "WPN-2013"
+    },
+    {
+     "name": "Stun Club",
+     "weight": 30,
+     "id": "WPN-2047"
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 30,
+     "id": "WPN-3023"
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 30,
+     "id": "WPN-3104"
+    },
+    {
+     "name": "Thermal Scarf",
+     "weight": 30,
+     "id": "CLO-6043"
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3052"
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 30,
+     "id": "WPN-3100"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 30,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 30,
+     "id": "WPN-2061"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 30,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Utility Belt",
+     "weight": 30,
+     "id": "CLO-6040"
+    },
+    {
+     "name": "Work Tunic",
+     "weight": 30,
+     "id": "CLO-6037"
+    },
+    {
+     "name": "Grapple Launcher",
+     "weight": 20,
+     "id": "WPN-3044"
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Cartel Knuckle Dusters",
+     "weight": 30,
+     "id": "WPN-3119"
+    },
+    {
+     "name": "Fire Axe",
+     "weight": 30,
+     "id": "WPN-3107"
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 30,
+     "id": "WPN-3113"
+    },
+    {
+     "name": "Jury-Rigged Launcher",
+     "weight": 30,
+     "id": "WPN-3105"
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 30,
+     "id": "WPN-3115"
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 30,
+     "id": "WPN-3121"
+    },
+    {
+     "name": "Pipe Club",
+     "weight": 30,
+     "id": "WPN-3109"
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 30,
+     "id": "ARM-5071"
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 30,
+     "id": "WPN-3106"
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 30,
+     "id": "WPN-3108"
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 30,
+     "id": "WPN-3114"
+    },
+    {
+     "name": "Stun Club",
+     "weight": 30,
+     "id": "WPN-2047"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 30,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 30,
+     "id": "WPN-2061"
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 30,
+     "id": "WPN-2026"
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 30,
+     "id": "WPN-2035"
+    },
+    {
+     "name": "Vibro-Knucklers",
+     "weight": 30,
+     "id": "WPN-2036"
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 30,
+     "id": "WPN-2027"
+    },
+    {
+     "name": "Vibro-Kama",
+     "weight": 20,
+     "id": "WPN-2054"
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 20,
+     "id": "WPN-2053"
+    },
+    {
+     "name": "Vibro-Tonfa",
+     "weight": 20,
+     "id": "WPN-2052"
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 10,
+     "id": "WPN-2019"
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 10,
+     "id": "WPN-2025"
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 30,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 30,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 30,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 30,
+     "id": "CLO-6044"
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 30,
+     "id": "WPN-3115"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 30,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 30,
+     "id": "WPN-3121"
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 30,
+     "id": "CLO-6052"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 30,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 30,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 30,
+     "id": "WPN-3106"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 30,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 30,
+     "id": "WPN-3114"
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 30,
+     "id": "CLO-6046"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 30,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 30,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 30,
+     "id": "WPN-2026"
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 30,
+     "id": "WPN-2027"
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 20,
+     "id": "WPN-2053"
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 10,
+     "id": "WPN-2019"
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 10,
+     "id": "WPN-2025"
+    }
+   ]
+  },
+  "D": {
+   "Anchor": [
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 30,
+     "id": "ARM-5021"
+    },
+    {
+     "name": "Clone Trooper Helmet Phase I",
+     "weight": 30,
+     "id": "ARM-5006"
+    },
+    {
+     "name": "Clone Trooper Helmet Phase II",
+     "weight": 30,
+     "id": "ARM-5007"
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 30,
+     "id": "ARM-5064"
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 30,
+     "id": "WPN-2012"
+    },
+    {
+     "name": "Energy Shield Generator",
+     "weight": 30,
+     "id": "ARM-5002"
+    },
+    {
+     "name": "Imperial Officer Cap",
+     "weight": 30,
+     "id": "ARM-5058"
+    },
+    {
+     "name": "Imperial Riot Truncheon",
+     "weight": 30,
+     "id": "WPN-2064"
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 30,
+     "id": "ARM-5053"
+    },
+    {
+     "name": "Jedi Padawan Training Staff",
+     "weight": 30,
+     "id": "WPN-2068"
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 30,
+     "id": "ARM-5004"
+    },
+    {
+     "name": "Mandalorian Utility Sash",
+     "weight": 30,
+     "id": "CLO-6054"
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 30,
+     "id": "ARM-5001"
+    },
+    {
+     "name": "Rebel Trooper Helmet",
+     "weight": 30,
+     "id": "ARM-5012"
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 30,
+     "id": "ARM-5003"
+    },
+    {
+     "name": "Short Vibro-Spear",
+     "weight": 30,
+     "id": "WPN-2034"
+    },
+    {
+     "name": "Stealth Cloak",
+     "weight": 30,
+     "id": "ARM-5005"
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 30,
+     "id": "ARM-5022"
+    },
+    {
+     "name": "Stormtrooper Helmet",
+     "weight": 30,
+     "id": "ARM-5008"
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 30,
+     "id": "ARM-5052"
+    },
+    {
+     "name": "Tusken Gaffi War Spear",
+     "weight": 30,
+     "id": "WPN-2066"
+    },
+    {
+     "name": "Tusken Robe",
+     "weight": 30,
+     "id": "CLO-6024"
+    },
+    {
+     "name": "Tusken Sand Veil",
+     "weight": 30,
+     "id": "CLO-6057"
+    },
+    {
+     "name": "Armored Dust Boots",
+     "weight": 15,
+     "id": "ARM-5073"
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 15,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 15,
+     "id": "ARM-5076"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 15,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 15,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 15,
+     "id": "WPN-3113"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 15,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 15,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 15,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Reinforced Work Gloves",
+     "weight": 15,
+     "id": "ARM-5072"
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 15,
+     "id": "ARM-5071"
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 15,
+     "id": "ARM-5067"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 15,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 15,
+     "id": "WPN-3108"
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 15,
+     "id": "ARM-5074"
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 15,
+     "id": "WPN-2013"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 15,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 15,
+     "id": "ARM-5078"
+    },
+    {
+     "name": "Tusken War Club",
+     "weight": 15,
+     "id": "WPN-3120"
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 15,
+     "id": "WPN-2035"
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 15,
+     "id": "ARM-5068"
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "Clone Trooper Helmet Phase I",
+     "weight": 30,
+     "id": "ARM-5006"
+    },
+    {
+     "name": "Clone Trooper Helmet Phase II",
+     "weight": 30,
+     "id": "ARM-5007"
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 30,
+     "id": "ARM-5064"
+    },
+    {
+     "name": "Holdout (Sleeve)",
+     "weight": 30,
+     "id": "WPN-3046"
+    },
+    {
+     "name": "Hutt Cartel Scatter Pistol",
+     "weight": 30,
+     "id": "WPN-3123"
+    },
+    {
+     "name": "Imperial Army Carbine",
+     "weight": 30,
+     "id": "WPN-3125"
+    },
+    {
+     "name": "Imperial Officer Cap",
+     "weight": 30,
+     "id": "ARM-5058"
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 30,
+     "id": "ARM-5053"
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 30,
+     "id": "ARM-5004"
+    },
+    {
+     "name": "Q2 Holdout Blaster",
+     "weight": 30,
+     "id": "WPN-3017"
+    },
+    {
+     "name": "Rebel Militia Rifle",
+     "weight": 30,
+     "id": "WPN-3126"
+    },
+    {
+     "name": "Rebel Trooper Helmet",
+     "weight": 30,
+     "id": "ARM-5012"
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 30,
+     "id": "ARM-5003"
+    },
+    {
+     "name": "Sith Trooper Sidearm",
+     "weight": 30,
+     "id": "WPN-3124"
+    },
+    {
+     "name": "Stormtrooper Helmet",
+     "weight": 30,
+     "id": "ARM-5008"
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 30,
+     "id": "ARM-5052"
+    },
+    {
+     "name": "Armored Dust Boots",
+     "weight": 15,
+     "id": "ARM-5073"
+    },
+    {
+     "name": "Hutt Enforcer Pistol",
+     "weight": 15,
+     "id": "WPN-3118"
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 15,
+     "id": "ARM-5076"
+    },
+    {
+     "name": "Imperial Surplus Rifle",
+     "weight": 15,
+     "id": "WPN-3116"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 15,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 15,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 15,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Scavenged Blaster",
+     "weight": 15,
+     "id": "WPN-3117"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 15,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Rusty Slug Pistol",
+     "weight": 15,
+     "id": "WPN-3111"
+    },
+    {
+     "name": "Scrap Blaster Rifle",
+     "weight": 15,
+     "id": "WPN-3103"
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 15,
+     "id": "ARM-5067"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 15,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 15,
+     "id": "ARM-5074"
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 15,
+     "id": "WPN-3023"
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 15,
+     "id": "WPN-3104"
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 15,
+     "id": "WPN-3052"
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 15,
+     "id": "WPN-3100"
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 15,
+     "id": "ARM-5078"
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 15,
+     "id": "ARM-5068"
+    }
+   ],
+   "Control": [
+    {
+     "name": "Electro-Prod",
+     "weight": 30,
+     "id": "WPN-2012"
+    },
+    {
+     "name": "Hutt Cartel Coin Belt",
+     "weight": 30,
+     "id": "CLO-6053"
+    },
+    {
+     "name": "Imperial Cadet Cap",
+     "weight": 30,
+     "id": "CLO-6055"
+    },
+    {
+     "name": "Imperial Riot Truncheon",
+     "weight": 30,
+     "id": "WPN-2064"
+    },
+    {
+     "name": "Jawa Robe",
+     "weight": 30,
+     "id": "CLO-6025"
+    },
+    {
+     "name": "Mandalorian Utility Sash",
+     "weight": 30,
+     "id": "CLO-6054"
+    },
+    {
+     "name": "Mandalorian Wrist Dart Launcher",
+     "weight": 30,
+     "id": "WPN-3127"
+    },
+    {
+     "name": "Moisture Farmer Poncho",
+     "weight": 30,
+     "id": "CLO-6026"
+    },
+    {
+     "name": "Nightsister Bone Charm Belt",
+     "weight": 30,
+     "id": "CLO-6058"
+    },
+    {
+     "name": "Pilot Jumpsuit",
+     "weight": 30,
+     "id": "CLO-6031"
+    },
+    {
+     "name": "Rebel Courier Satchel",
+     "weight": 30,
+     "id": "CLO-6056"
+    },
+    {
+     "name": "Tusken Robe",
+     "weight": 30,
+     "id": "CLO-6024"
+    },
+    {
+     "name": "Tusken Sand Veil",
+     "weight": 30,
+     "id": "CLO-6057"
+    },
+    {
+     "name": "Braided Shockwhip",
+     "weight": 15,
+     "id": "WPN-3110"
+    },
+    {
+     "name": "Cargo Pants",
+     "weight": 15,
+     "id": "CLO-6038"
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 15,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Dust Goggles",
+     "weight": 15,
+     "id": "CLO-6039"
+    },
+    {
+     "name": "Fingerless Gloves",
+     "weight": 15,
+     "id": "CLO-6041"
+    },
+    {
+     "name": "Hooded Poncho",
+     "weight": 15,
+     "id": "CLO-6042"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 15,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 15,
+     "id": "CLO-6044"
+    },
+    {
+     "name": "Jedi Pathfinder Cloak",
+     "weight": 15,
+     "id": "CLO-6045"
+    },
+    {
+     "name": "Mandalorian Gun Belt",
+     "weight": 15,
+     "id": "CLO-6047"
+    },
+    {
+     "name": "Nightsister Hunting Bow",
+     "weight": 15,
+     "id": "WPN-3122"
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 15,
+     "id": "CLO-6052"
+    },
+    {
+     "name": "Rebel Field Poncho",
+     "weight": 15,
+     "id": "CLO-6049"
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 15,
+     "id": "CLO-6046"
+    },
+    {
+     "name": "Spacer Jacket",
+     "weight": 15,
+     "id": "CLO-6036"
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 15,
+     "id": "WPN-2013"
+    },
+    {
+     "name": "Stun Club",
+     "weight": 15,
+     "id": "WPN-2047"
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 15,
+     "id": "WPN-3023"
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 15,
+     "id": "WPN-3104"
+    },
+    {
+     "name": "Thermal Scarf",
+     "weight": 15,
+     "id": "CLO-6043"
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 15,
+     "id": "WPN-3052"
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 15,
+     "id": "WPN-3100"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 15,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 15,
+     "id": "WPN-2061"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 15,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Utility Belt",
+     "weight": 15,
+     "id": "CLO-6040"
+    },
+    {
+     "name": "Work Tunic",
+     "weight": 15,
+     "id": "CLO-6037"
+    },
+    {
+     "name": "Grapple Launcher",
+     "weight": 10,
+     "id": "WPN-3044"
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Cartel Vibro-Hatchet",
+     "weight": 30,
+     "id": "WPN-2062"
+    },
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 30,
+     "id": "ARM-5021"
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 30,
+     "id": "WPN-2012"
+    },
+    {
+     "name": "Energy Shield Generator",
+     "weight": 30,
+     "id": "ARM-5002"
+    },
+    {
+     "name": "Jedi Padawan Training Staff",
+     "weight": 30,
+     "id": "WPN-2068"
+    },
+    {
+     "name": "Mandalorian Clan Knife",
+     "weight": 30,
+     "id": "WPN-2063"
+    },
+    {
+     "name": "Nightsister Ichor Dagger",
+     "weight": 30,
+     "id": "WPN-2067"
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 30,
+     "id": "ARM-5001"
+    },
+    {
+     "name": "Rebel Guerrilla Machete",
+     "weight": 30,
+     "id": "WPN-2065"
+    },
+    {
+     "name": "Short Vibro-Spear",
+     "weight": 30,
+     "id": "WPN-2034"
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 30,
+     "id": "ARM-5022"
+    },
+    {
+     "name": "Tusken Gaffi War Spear",
+     "weight": 30,
+     "id": "WPN-2066"
+    },
+    {
+     "name": "Vibro-Cleaver",
+     "weight": 30,
+     "id": "WPN-2059"
+    },
+    {
+     "name": "Vibro-Machete",
+     "weight": 30,
+     "id": "WPN-2029"
+    },
+    {
+     "name": "Vibro-Pick",
+     "weight": 30,
+     "id": "WPN-2060"
+    },
+    {
+     "name": "Cartel Knuckle Dusters",
+     "weight": 15,
+     "id": "WPN-3119"
+    },
+    {
+     "name": "Fire Axe",
+     "weight": 15,
+     "id": "WPN-3107"
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 15,
+     "id": "WPN-3113"
+    },
+    {
+     "name": "Jury-Rigged Launcher",
+     "weight": 15,
+     "id": "WPN-3105"
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 15,
+     "id": "WPN-3115"
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 15,
+     "id": "WPN-3121"
+    },
+    {
+     "name": "Pipe Club",
+     "weight": 15,
+     "id": "WPN-3109"
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 15,
+     "id": "ARM-5071"
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 15,
+     "id": "WPN-3106"
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 15,
+     "id": "WPN-3108"
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 15,
+     "id": "WPN-3114"
+    },
+    {
+     "name": "Stun Club",
+     "weight": 15,
+     "id": "WPN-2047"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 15,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 15,
+     "id": "WPN-2061"
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 15,
+     "id": "WPN-2026"
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 15,
+     "id": "WPN-2035"
+    },
+    {
+     "name": "Vibro-Knucklers",
+     "weight": 15,
+     "id": "WPN-2036"
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 15,
+     "id": "WPN-2027"
+    },
+    {
+     "name": "Vibro-Kama",
+     "weight": 10,
+     "id": "WPN-2054"
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 10,
+     "id": "WPN-2053"
+    },
+    {
+     "name": "Vibro-Tonfa",
+     "weight": 10,
+     "id": "WPN-2052"
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 5,
+     "id": "WPN-2019"
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 5,
+     "id": "WPN-2025"
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 30,
+     "id": "ARM-5021"
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 30,
+     "id": "ARM-5064"
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 30,
+     "id": "ARM-5053"
+    },
+    {
+     "name": "Mandalorian Clan Knife",
+     "weight": 30,
+     "id": "WPN-2063"
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 30,
+     "id": "ARM-5004"
+    },
+    {
+     "name": "Mandalorian Utility Sash",
+     "weight": 30,
+     "id": "CLO-6054"
+    },
+    {
+     "name": "Nightsister Bone Charm Belt",
+     "weight": 30,
+     "id": "CLO-6058"
+    },
+    {
+     "name": "Nightsister Ichor Dagger",
+     "weight": 30,
+     "id": "WPN-2067"
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 30,
+     "id": "ARM-5001"
+    },
+    {
+     "name": "Rebel Guerrilla Machete",
+     "weight": 30,
+     "id": "WPN-2065"
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 30,
+     "id": "ARM-5003"
+    },
+    {
+     "name": "Stealth Cloak",
+     "weight": 30,
+     "id": "ARM-5005"
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 30,
+     "id": "ARM-5022"
+    },
+    {
+     "name": "Training Lightsaber Hilt",
+     "weight": 30,
+     "id": "WPN-1002"
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 30,
+     "id": "ARM-5052"
+    },
+    {
+     "name": "Tusken Robe",
+     "weight": 30,
+     "id": "CLO-6024"
+    },
+    {
+     "name": "Tusken Sand Veil",
+     "weight": 30,
+     "id": "CLO-6057"
+    },
+    {
+     "name": "Vibro-Machete",
+     "weight": 30,
+     "id": "WPN-2029"
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 15,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 15,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 15,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 15,
+     "id": "CLO-6044"
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 15,
+     "id": "WPN-3115"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 15,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 15,
+     "id": "WPN-3121"
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 15,
+     "id": "CLO-6052"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 15,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 15,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 15,
+     "id": "WPN-3106"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 15,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 15,
+     "id": "WPN-3114"
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 15,
+     "id": "CLO-6046"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 15,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 15,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 15,
+     "id": "WPN-2026"
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 15,
+     "id": "WPN-2027"
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 10,
+     "id": "WPN-2053"
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 5,
+     "id": "WPN-2019"
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 5,
+     "id": "WPN-2025"
+    }
+   ]
+  },
+  "C": {
+   "Anchor": [
+    {
+     "name": "Vibro-Spear",
+     "weight": 30,
+     "id": "WPN-2033"
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 20,
+     "id": "ARM-5037"
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 20,
+     "id": "ARM-5036"
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 20,
+     "id": "ARM-5049"
+    },
+    {
+     "name": "Bounty Hunter Helmet",
+     "weight": 20,
+     "id": "ARM-5050"
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 20,
+     "id": "ARM-5030"
+    },
+    {
+     "name": "Durasteel Gauntlets",
+     "weight": 20,
+     "id": "ARM-5032"
+    },
+    {
+     "name": "Durasteel Helmet",
+     "weight": 20,
+     "id": "ARM-5031"
+    },
+    {
+     "name": "Durasteel Leg Plates",
+     "weight": 20,
+     "id": "ARM-5033"
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 20,
+     "id": "ARM-5043"
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 20,
+     "id": "ARM-5061"
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 20,
+     "id": "ARM-5054"
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 20,
+     "id": "ARM-5025"
+    },
+    {
+     "name": "Mandalorian Helmet (Durasteel)",
+     "weight": 20,
+     "id": "ARM-5015"
+    },
+    {
+     "name": "Rebel Fatigues (Endor)",
+     "weight": 20,
+     "id": "CLO-6029"
+    },
+    {
+     "name": "Rebel Flight Helmet",
+     "weight": 20,
+     "id": "ARM-5059"
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 20,
+     "id": "ARM-5060"
+    },
+    {
+     "name": "Rebel Hoth Helmet",
+     "weight": 20,
+     "id": "ARM-5013"
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 20,
+     "id": "ARM-5048"
+    },
+    {
+     "name": "Riot Baton",
+     "weight": 20,
+     "id": "WPN-2014"
+    },
+    {
+     "name": "Riot Shield",
+     "weight": 20,
+     "id": "ARM-5039"
+    },
+    {
+     "name": "Scout Trooper Helmet",
+     "weight": 20,
+     "id": "ARM-5009"
+    },
+    {
+     "name": "Shoretrooper Helmet",
+     "weight": 20,
+     "id": "ARM-5019"
+    },
+    {
+     "name": "Snowtrooper Helmet",
+     "weight": 20,
+     "id": "ARM-5010"
+    },
+    {
+     "name": "TIE Pilot Helmet",
+     "weight": 20,
+     "id": "ARM-5011"
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 20,
+     "id": "ARM-5055"
+    },
+    {
+     "name": "Vibro-Bo Staff",
+     "weight": 20,
+     "id": "WPN-2056"
+    },
+    {
+     "name": "Vibro-Glaive",
+     "weight": 20,
+     "id": "WPN-2031"
+    },
+    {
+     "name": "Vibro-Naginata",
+     "weight": 20,
+     "id": "WPN-2046"
+    },
+    {
+     "name": "Vibro-Nunchaku",
+     "weight": 20,
+     "id": "WPN-2055"
+    },
+    {
+     "name": "Vibro-Trident",
+     "weight": 20,
+     "id": "WPN-2045"
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 20,
+     "id": "ARM-5051"
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 20,
+     "id": "ARM-5063"
+    },
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 15,
+     "id": "ARM-5021"
+    },
+    {
+     "name": "Clone Trooper Helmet Phase I",
+     "weight": 15,
+     "id": "ARM-5006"
+    },
+    {
+     "name": "Clone Trooper Helmet Phase II",
+     "weight": 15,
+     "id": "ARM-5007"
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 15,
+     "id": "ARM-5064"
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 15,
+     "id": "WPN-2012"
+    },
+    {
+     "name": "Energy Shield Generator",
+     "weight": 15,
+     "id": "ARM-5002"
+    },
+    {
+     "name": "Imperial Officer Cap",
+     "weight": 15,
+     "id": "ARM-5058"
+    },
+    {
+     "name": "Imperial Riot Truncheon",
+     "weight": 15,
+     "id": "WPN-2064"
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 15,
+     "id": "ARM-5053"
+    },
+    {
+     "name": "Jedi Padawan Training Staff",
+     "weight": 15,
+     "id": "WPN-2068"
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 15,
+     "id": "ARM-5004"
+    },
+    {
+     "name": "Mandalorian Utility Sash",
+     "weight": 15,
+     "id": "CLO-6054"
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 15,
+     "id": "ARM-5001"
+    },
+    {
+     "name": "Rebel Trooper Helmet",
+     "weight": 15,
+     "id": "ARM-5012"
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 15,
+     "id": "ARM-5003"
+    },
+    {
+     "name": "Short Vibro-Spear",
+     "weight": 15,
+     "id": "WPN-2034"
+    },
+    {
+     "name": "Stealth Cloak",
+     "weight": 15,
+     "id": "ARM-5005"
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5022"
+    },
+    {
+     "name": "Stormtrooper Helmet",
+     "weight": 15,
+     "id": "ARM-5008"
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 15,
+     "id": "ARM-5052"
+    },
+    {
+     "name": "Tusken Gaffi War Spear",
+     "weight": 15,
+     "id": "WPN-2066"
+    },
+    {
+     "name": "Tusken Robe",
+     "weight": 15,
+     "id": "CLO-6024"
+    },
+    {
+     "name": "Tusken Sand Veil",
+     "weight": 15,
+     "id": "CLO-6057"
+    },
+    {
+     "name": "Armored Dust Boots",
+     "weight": 6,
+     "id": "ARM-5073"
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 6,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 6,
+     "id": "ARM-5076"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 6,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 6,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 6,
+     "id": "WPN-3113"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 6,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 6,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 6,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Reinforced Work Gloves",
+     "weight": 6,
+     "id": "ARM-5072"
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 6,
+     "id": "ARM-5071"
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 6,
+     "id": "ARM-5067"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 6,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 6,
+     "id": "WPN-3108"
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 6,
+     "id": "ARM-5074"
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 6,
+     "id": "WPN-2013"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 6,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 6,
+     "id": "ARM-5078"
+    },
+    {
+     "name": "Tusken War Club",
+     "weight": 6,
+     "id": "WPN-3120"
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 6,
+     "id": "WPN-2035"
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 6,
+     "id": "ARM-5068"
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "Aratech Pistol",
+     "weight": 30,
+     "id": "WPN-3037"
+    },
+    {
+     "name": "BlasTech Pistol",
+     "weight": 30,
+     "id": "WPN-3039"
+    },
+    {
+     "name": "Czerka 320 Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3032"
+    },
+    {
+     "name": "DC-15S Blaster Carbine",
+     "weight": 30,
+     "id": "WPN-3059"
+    },
+    {
+     "name": "DH-17 Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3005"
+    },
+    {
+     "name": "DL-18 Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3004"
+    },
+    {
+     "name": "ELG-3A Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3018"
+    },
+    {
+     "name": "Light Blaster Pistol (Generic)",
+     "weight": 30,
+     "id": "WPN-3029"
+    },
+    {
+     "name": "Merr-Sonn Pistol",
+     "weight": 30,
+     "id": "WPN-3038"
+    },
+    {
+     "name": "Military Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3030"
+    },
+    {
+     "name": "SE-14C Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3012"
+    },
+    {
+     "name": "SoroSuub Pistol",
+     "weight": 30,
+     "id": "WPN-3040"
+    },
+    {
+     "name": "Sporting Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3027"
+    },
+    {
+     "name": "Tusken Slugthrower Pistol",
+     "weight": 30,
+     "id": "WPN-3048"
+    },
+    {
+     "name": "Tusken Slugthrower Rifle",
+     "weight": 30,
+     "id": "WPN-3078"
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 20,
+     "id": "ARM-5037"
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 20,
+     "id": "ARM-5036"
+    },
+    {
+     "name": "Bothan Blaster Pistol",
+     "weight": 20,
+     "id": "WPN-3034"
+    },
+    {
+     "name": "Bounty Hunter Helmet",
+     "weight": 20,
+     "id": "ARM-5050"
+    },
+    {
+     "name": "Czerka Adventurer Pistol",
+     "weight": 20,
+     "id": "WPN-3049"
+    },
+    {
+     "name": "DC-17 Hand Blaster",
+     "weight": 20,
+     "id": "WPN-3008"
+    },
+    {
+     "name": "Durasteel Helmet",
+     "weight": 20,
+     "id": "ARM-5031"
+    },
+    {
+     "name": "Durasteel Leg Plates",
+     "weight": 20,
+     "id": "ARM-5033"
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 20,
+     "id": "ARM-5043"
+    },
+    {
+     "name": "Echani Pistol",
+     "weight": 20,
+     "id": "WPN-3036"
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 20,
+     "id": "ARM-5054"
+    },
+    {
+     "name": "Ion Pistol (Droid Popper)",
+     "weight": 20,
+     "id": "WPN-3022"
+    },
+    {
+     "name": "Jawa Ion Blaster",
+     "weight": 20,
+     "id": "WPN-3079"
+    },
+    {
+     "name": "Jawa Ion Pistol",
+     "weight": 20,
+     "id": "WPN-3021"
+    },
+    {
+     "name": "Mandalorian Helmet (Durasteel)",
+     "weight": 20,
+     "id": "ARM-5015"
+    },
+    {
+     "name": "Rebel Flight Helmet",
+     "weight": 20,
+     "id": "ARM-5059"
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 20,
+     "id": "ARM-5060"
+    },
+    {
+     "name": "Rebel Hoth Helmet",
+     "weight": 20,
+     "id": "ARM-5013"
+    },
+    {
+     "name": "Relby-K23 Blaster Pistol",
+     "weight": 20,
+     "id": "WPN-3016"
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 20,
+     "id": "ARM-5048"
+    },
+    {
+     "name": "SE-14r Light Repeating Blaster",
+     "weight": 20,
+     "id": "WPN-3011"
+    },
+    {
+     "name": "Scout Trooper Helmet",
+     "weight": 20,
+     "id": "ARM-5009"
+    },
+    {
+     "name": "Shoretrooper Helmet",
+     "weight": 20,
+     "id": "ARM-5019"
+    },
+    {
+     "name": "Sith Blaster Pistol",
+     "weight": 20,
+     "id": "WPN-3031"
+    },
+    {
+     "name": "Snowtrooper Helmet",
+     "weight": 20,
+     "id": "ARM-5010"
+    },
+    {
+     "name": "TIE Pilot Helmet",
+     "weight": 20,
+     "id": "ARM-5011"
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 20,
+     "id": "ARM-5055"
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 20,
+     "id": "ARM-5051"
+    },
+    {
+     "name": "Wrist Blaster",
+     "weight": 20,
+     "id": "WPN-3045"
+    },
+    {
+     "name": "Zabrak Blaster Pistol",
+     "weight": 20,
+     "id": "WPN-3033"
+    },
+    {
+     "name": "Clone Trooper Helmet Phase I",
+     "weight": 15,
+     "id": "ARM-5006"
+    },
+    {
+     "name": "Clone Trooper Helmet Phase II",
+     "weight": 15,
+     "id": "ARM-5007"
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 15,
+     "id": "ARM-5064"
+    },
+    {
+     "name": "Holdout (Sleeve)",
+     "weight": 15,
+     "id": "WPN-3046"
+    },
+    {
+     "name": "Hutt Cartel Scatter Pistol",
+     "weight": 15,
+     "id": "WPN-3123"
+    },
+    {
+     "name": "Imperial Army Carbine",
+     "weight": 15,
+     "id": "WPN-3125"
+    },
+    {
+     "name": "Imperial Officer Cap",
+     "weight": 15,
+     "id": "ARM-5058"
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 15,
+     "id": "ARM-5053"
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 15,
+     "id": "ARM-5004"
+    },
+    {
+     "name": "Q2 Holdout Blaster",
+     "weight": 15,
+     "id": "WPN-3017"
+    },
+    {
+     "name": "Rebel Militia Rifle",
+     "weight": 15,
+     "id": "WPN-3126"
+    },
+    {
+     "name": "Rebel Trooper Helmet",
+     "weight": 15,
+     "id": "ARM-5012"
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 15,
+     "id": "ARM-5003"
+    },
+    {
+     "name": "Sith Trooper Sidearm",
+     "weight": 15,
+     "id": "WPN-3124"
+    },
+    {
+     "name": "Stormtrooper Helmet",
+     "weight": 15,
+     "id": "ARM-5008"
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 15,
+     "id": "ARM-5052"
+    },
+    {
+     "name": "Armored Dust Boots",
+     "weight": 6,
+     "id": "ARM-5073"
+    },
+    {
+     "name": "Hutt Enforcer Pistol",
+     "weight": 6,
+     "id": "WPN-3118"
+    },
+    {
+     "name": "Imperial Army Helmet",
+     "weight": 6,
+     "id": "ARM-5076"
+    },
+    {
+     "name": "Imperial Surplus Rifle",
+     "weight": 6,
+     "id": "WPN-3116"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 6,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 6,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 6,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Scavenged Blaster",
+     "weight": 6,
+     "id": "WPN-3117"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 6,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Rusty Slug Pistol",
+     "weight": 6,
+     "id": "WPN-3111"
+    },
+    {
+     "name": "Scrap Blaster Rifle",
+     "weight": 6,
+     "id": "WPN-3103"
+    },
+    {
+     "name": "Scrap Helmet",
+     "weight": 6,
+     "id": "ARM-5067"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 6,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Sith War Mask",
+     "weight": 6,
+     "id": "ARM-5074"
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 6,
+     "id": "WPN-3023"
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 6,
+     "id": "WPN-3104"
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3052"
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 6,
+     "id": "WPN-3100"
+    },
+    {
+     "name": "Tusken Scrap Mask",
+     "weight": 6,
+     "id": "ARM-5078"
+    },
+    {
+     "name": "Work Greaves",
+     "weight": 6,
+     "id": "ARM-5068"
+    }
+   ],
+   "Control": [
+    {
+     "name": "Alderaanian Diplomat Robe",
+     "weight": 20,
+     "id": "CLO-6035"
+    },
+    {
+     "name": "Hutt Cartel Silk Robe",
+     "weight": 20,
+     "id": "CLO-6061"
+    },
+    {
+     "name": "Imperial Intelligence Coat",
+     "weight": 20,
+     "id": "CLO-6063"
+    },
+    {
+     "name": "Imperial Officer Uniform",
+     "weight": 20,
+     "id": "CLO-6030"
+    },
+    {
+     "name": "Ion Pistol (Droid Popper)",
+     "weight": 20,
+     "id": "WPN-3022"
+    },
+    {
+     "name": "Jawa Ion Blaster",
+     "weight": 20,
+     "id": "WPN-3079"
+    },
+    {
+     "name": "Jawa Ion Pistol",
+     "weight": 20,
+     "id": "WPN-3021"
+    },
+    {
+     "name": "Jedi Archivist Robe",
+     "weight": 20,
+     "id": "CLO-6059"
+    },
+    {
+     "name": "Mandalorian Clan Cloak",
+     "weight": 20,
+     "id": "CLO-6062"
+    },
+    {
+     "name": "Rebel Cell Leader Jacket",
+     "weight": 20,
+     "id": "CLO-6064"
+    },
+    {
+     "name": "Rebel Fatigues (Endor)",
+     "weight": 20,
+     "id": "CLO-6029"
+    },
+    {
+     "name": "Riot Baton",
+     "weight": 20,
+     "id": "WPN-2014"
+    },
+    {
+     "name": "SE-14r Light Repeating Blaster",
+     "weight": 20,
+     "id": "WPN-3011"
+    },
+    {
+     "name": "Shock Whip",
+     "weight": 20,
+     "id": "WPN-2039"
+    },
+    {
+     "name": "Sith Acolyte Mantle",
+     "weight": 20,
+     "id": "CLO-6060"
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 15,
+     "id": "WPN-2012"
+    },
+    {
+     "name": "Hutt Cartel Coin Belt",
+     "weight": 15,
+     "id": "CLO-6053"
+    },
+    {
+     "name": "Imperial Cadet Cap",
+     "weight": 15,
+     "id": "CLO-6055"
+    },
+    {
+     "name": "Imperial Riot Truncheon",
+     "weight": 15,
+     "id": "WPN-2064"
+    },
+    {
+     "name": "Jawa Robe",
+     "weight": 15,
+     "id": "CLO-6025"
+    },
+    {
+     "name": "Mandalorian Utility Sash",
+     "weight": 15,
+     "id": "CLO-6054"
+    },
+    {
+     "name": "Mandalorian Wrist Dart Launcher",
+     "weight": 15,
+     "id": "WPN-3127"
+    },
+    {
+     "name": "Moisture Farmer Poncho",
+     "weight": 15,
+     "id": "CLO-6026"
+    },
+    {
+     "name": "Nightsister Bone Charm Belt",
+     "weight": 15,
+     "id": "CLO-6058"
+    },
+    {
+     "name": "Pilot Jumpsuit",
+     "weight": 15,
+     "id": "CLO-6031"
+    },
+    {
+     "name": "Rebel Courier Satchel",
+     "weight": 15,
+     "id": "CLO-6056"
+    },
+    {
+     "name": "Tusken Robe",
+     "weight": 15,
+     "id": "CLO-6024"
+    },
+    {
+     "name": "Tusken Sand Veil",
+     "weight": 15,
+     "id": "CLO-6057"
+    },
+    {
+     "name": "Braided Shockwhip",
+     "weight": 6,
+     "id": "WPN-3110"
+    },
+    {
+     "name": "Cargo Pants",
+     "weight": 6,
+     "id": "CLO-6038"
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 6,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Dust Goggles",
+     "weight": 6,
+     "id": "CLO-6039"
+    },
+    {
+     "name": "Fingerless Gloves",
+     "weight": 6,
+     "id": "CLO-6041"
+    },
+    {
+     "name": "Hooded Poncho",
+     "weight": 6,
+     "id": "CLO-6042"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 6,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 6,
+     "id": "CLO-6044"
+    },
+    {
+     "name": "Jedi Pathfinder Cloak",
+     "weight": 6,
+     "id": "CLO-6045"
+    },
+    {
+     "name": "Mandalorian Gun Belt",
+     "weight": 6,
+     "id": "CLO-6047"
+    },
+    {
+     "name": "Nightsister Hunting Bow",
+     "weight": 6,
+     "id": "WPN-3122"
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 6,
+     "id": "CLO-6052"
+    },
+    {
+     "name": "Rebel Field Poncho",
+     "weight": 6,
+     "id": "CLO-6049"
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 6,
+     "id": "CLO-6046"
+    },
+    {
+     "name": "Spacer Jacket",
+     "weight": 6,
+     "id": "CLO-6036"
+    },
+    {
+     "name": "Stun Baton",
+     "weight": 6,
+     "id": "WPN-2013"
+    },
+    {
+     "name": "Stun Club",
+     "weight": 6,
+     "id": "WPN-2047"
+    },
+    {
+     "name": "Stun Pistol",
+     "weight": 6,
+     "id": "WPN-3023"
+    },
+    {
+     "name": "Surplus Scout Rifle",
+     "weight": 6,
+     "id": "WPN-3104"
+    },
+    {
+     "name": "Thermal Scarf",
+     "weight": 6,
+     "id": "CLO-6043"
+    },
+    {
+     "name": "Training Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3052"
+    },
+    {
+     "name": "Training Blaster Rifle",
+     "weight": 6,
+     "id": "WPN-3100"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 6,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 6,
+     "id": "WPN-2061"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 6,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Utility Belt",
+     "weight": 6,
+     "id": "CLO-6040"
+    },
+    {
+     "name": "Work Tunic",
+     "weight": 6,
+     "id": "CLO-6037"
+    },
+    {
+     "name": "Grapple Launcher",
+     "weight": 4,
+     "id": "WPN-3044"
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Vibro-Spear",
+     "weight": 30,
+     "id": "WPN-2033"
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 20,
+     "id": "ARM-5049"
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 20,
+     "id": "ARM-5030"
+    },
+    {
+     "name": "Echani Vibroblade",
+     "weight": 20,
+     "id": "WPN-2006"
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 20,
+     "id": "ARM-5061"
+    },
+    {
+     "name": "Gaffi Stick",
+     "weight": 20,
+     "id": "WPN-2015"
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 20,
+     "id": "ARM-5025"
+    },
+    {
+     "name": "Massassi War Sword",
+     "weight": 20,
+     "id": "WPN-2023"
+    },
+    {
+     "name": "Riot Shield",
+     "weight": 20,
+     "id": "ARM-5039"
+    },
+    {
+     "name": "Vibro-Bo Staff",
+     "weight": 20,
+     "id": "WPN-2056"
+    },
+    {
+     "name": "Vibro-Cutlass",
+     "weight": 20,
+     "id": "WPN-2030"
+    },
+    {
+     "name": "Vibro-Falchion",
+     "weight": 20,
+     "id": "WPN-2043"
+    },
+    {
+     "name": "Vibro-Glaive",
+     "weight": 20,
+     "id": "WPN-2031"
+    },
+    {
+     "name": "Vibro-Katar",
+     "weight": 20,
+     "id": "WPN-2051"
+    },
+    {
+     "name": "Vibro-Naginata",
+     "weight": 20,
+     "id": "WPN-2046"
+    },
+    {
+     "name": "Vibro-Rapier",
+     "weight": 20,
+     "id": "WPN-2028"
+    },
+    {
+     "name": "Vibro-Sabre",
+     "weight": 20,
+     "id": "WPN-2050"
+    },
+    {
+     "name": "Vibro-Scythe",
+     "weight": 20,
+     "id": "WPN-2042"
+    },
+    {
+     "name": "Vibro-Trident",
+     "weight": 20,
+     "id": "WPN-2045"
+    },
+    {
+     "name": "Vibroblade",
+     "weight": 20,
+     "id": "WPN-2002"
+    },
+    {
+     "name": "Vibrosword",
+     "weight": 20,
+     "id": "WPN-2003"
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 20,
+     "id": "ARM-5063"
+    },
+    {
+     "name": "Zabrak Vibroblade",
+     "weight": 20,
+     "id": "WPN-2057"
+    },
+    {
+     "name": "Cartel Vibro-Hatchet",
+     "weight": 15,
+     "id": "WPN-2062"
+    },
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 15,
+     "id": "ARM-5021"
+    },
+    {
+     "name": "Electro-Prod",
+     "weight": 15,
+     "id": "WPN-2012"
+    },
+    {
+     "name": "Energy Shield Generator",
+     "weight": 15,
+     "id": "ARM-5002"
+    },
+    {
+     "name": "Jedi Padawan Training Staff",
+     "weight": 15,
+     "id": "WPN-2068"
+    },
+    {
+     "name": "Mandalorian Clan Knife",
+     "weight": 15,
+     "id": "WPN-2063"
+    },
+    {
+     "name": "Nightsister Ichor Dagger",
+     "weight": 15,
+     "id": "WPN-2067"
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 15,
+     "id": "ARM-5001"
+    },
+    {
+     "name": "Rebel Guerrilla Machete",
+     "weight": 15,
+     "id": "WPN-2065"
+    },
+    {
+     "name": "Short Vibro-Spear",
+     "weight": 15,
+     "id": "WPN-2034"
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5022"
+    },
+    {
+     "name": "Tusken Gaffi War Spear",
+     "weight": 15,
+     "id": "WPN-2066"
+    },
+    {
+     "name": "Vibro-Cleaver",
+     "weight": 15,
+     "id": "WPN-2059"
+    },
+    {
+     "name": "Vibro-Machete",
+     "weight": 15,
+     "id": "WPN-2029"
+    },
+    {
+     "name": "Vibro-Pick",
+     "weight": 15,
+     "id": "WPN-2060"
+    },
+    {
+     "name": "Cartel Knuckle Dusters",
+     "weight": 6,
+     "id": "WPN-3119"
+    },
+    {
+     "name": "Fire Axe",
+     "weight": 6,
+     "id": "WPN-3107"
+    },
+    {
+     "name": "Jedi Traveler Staff",
+     "weight": 6,
+     "id": "WPN-3113"
+    },
+    {
+     "name": "Jury-Rigged Launcher",
+     "weight": 6,
+     "id": "WPN-3105"
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 6,
+     "id": "WPN-3115"
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 6,
+     "id": "WPN-3121"
+    },
+    {
+     "name": "Pipe Club",
+     "weight": 6,
+     "id": "WPN-3109"
+    },
+    {
+     "name": "Riot Buckler",
+     "weight": 6,
+     "id": "ARM-5071"
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 6,
+     "id": "WPN-3106"
+    },
+    {
+     "name": "Scrap Pike",
+     "weight": 6,
+     "id": "WPN-3108"
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 6,
+     "id": "WPN-3114"
+    },
+    {
+     "name": "Stun Club",
+     "weight": 6,
+     "id": "WPN-2047"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 6,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Training Vibroblade",
+     "weight": 6,
+     "id": "WPN-2061"
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 6,
+     "id": "WPN-2026"
+    },
+    {
+     "name": "Vibro-Javelin",
+     "weight": 6,
+     "id": "WPN-2035"
+    },
+    {
+     "name": "Vibro-Knucklers",
+     "weight": 6,
+     "id": "WPN-2036"
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 6,
+     "id": "WPN-2027"
+    },
+    {
+     "name": "Vibro-Kama",
+     "weight": 4,
+     "id": "WPN-2054"
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 4,
+     "id": "WPN-2053"
+    },
+    {
+     "name": "Vibro-Tonfa",
+     "weight": 4,
+     "id": "WPN-2052"
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 2,
+     "id": "WPN-2019"
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 2,
+     "id": "WPN-2025"
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Armorweave Jacket",
+     "weight": 20,
+     "id": "ARM-5037"
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 20,
+     "id": "ARM-5036"
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 20,
+     "id": "ARM-5049"
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 20,
+     "id": "ARM-5030"
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 20,
+     "id": "ARM-5043"
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 20,
+     "id": "ARM-5061"
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 20,
+     "id": "ARM-5054"
+    },
+    {
+     "name": "Jedi Archivist Robe",
+     "weight": 20,
+     "id": "CLO-6059"
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 20,
+     "id": "ARM-5025"
+    },
+    {
+     "name": "Massassi War Sword",
+     "weight": 20,
+     "id": "WPN-2023"
+    },
+    {
+     "name": "Rebel Fatigues (Endor)",
+     "weight": 20,
+     "id": "CLO-6029"
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 20,
+     "id": "ARM-5060"
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 20,
+     "id": "ARM-5048"
+    },
+    {
+     "name": "Sith Acolyte Mantle",
+     "weight": 20,
+     "id": "CLO-6060"
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 20,
+     "id": "ARM-5055"
+    },
+    {
+     "name": "Vibro-Cutlass",
+     "weight": 20,
+     "id": "WPN-2030"
+    },
+    {
+     "name": "Vibro-Falchion",
+     "weight": 20,
+     "id": "WPN-2043"
+    },
+    {
+     "name": "Vibro-Rapier",
+     "weight": 20,
+     "id": "WPN-2028"
+    },
+    {
+     "name": "Vibro-Sabre",
+     "weight": 20,
+     "id": "WPN-2050"
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 20,
+     "id": "ARM-5051"
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 20,
+     "id": "ARM-5063"
+    },
+    {
+     "name": "Clone Chest Plate Phase II",
+     "weight": 15,
+     "id": "ARM-5021"
+    },
+    {
+     "name": "Czerka Security Armor",
+     "weight": 15,
+     "id": "ARM-5064"
+    },
+    {
+     "name": "Jawa Bandolier",
+     "weight": 15,
+     "id": "ARM-5053"
+    },
+    {
+     "name": "Mandalorian Clan Knife",
+     "weight": 15,
+     "id": "WPN-2063"
+    },
+    {
+     "name": "Mandalorian Pauldrons",
+     "weight": 15,
+     "id": "ARM-5004"
+    },
+    {
+     "name": "Mandalorian Utility Sash",
+     "weight": 15,
+     "id": "CLO-6054"
+    },
+    {
+     "name": "Nightsister Bone Charm Belt",
+     "weight": 15,
+     "id": "CLO-6058"
+    },
+    {
+     "name": "Nightsister Ichor Dagger",
+     "weight": 15,
+     "id": "WPN-2067"
+    },
+    {
+     "name": "Plastoid Chestplate",
+     "weight": 15,
+     "id": "ARM-5001"
+    },
+    {
+     "name": "Rebel Guerrilla Machete",
+     "weight": 15,
+     "id": "WPN-2065"
+    },
+    {
+     "name": "Scout Fatigues",
+     "weight": 15,
+     "id": "ARM-5003"
+    },
+    {
+     "name": "Stealth Cloak",
+     "weight": 15,
+     "id": "ARM-5005"
+    },
+    {
+     "name": "Stormtrooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5022"
+    },
+    {
+     "name": "Training Lightsaber Hilt",
+     "weight": 15,
+     "id": "WPN-1002"
+    },
+    {
+     "name": "Tusken Chest Wraps",
+     "weight": 15,
+     "id": "ARM-5052"
+    },
+    {
+     "name": "Tusken Robe",
+     "weight": 15,
+     "id": "CLO-6024"
+    },
+    {
+     "name": "Tusken Sand Veil",
+     "weight": 15,
+     "id": "CLO-6057"
+    },
+    {
+     "name": "Vibro-Machete",
+     "weight": 15,
+     "id": "WPN-2029"
+    },
+    {
+     "name": "Cartel Leather Duster",
+     "weight": 6,
+     "id": "CLO-6050"
+    },
+    {
+     "name": "Imperial Crew Jacket",
+     "weight": 6,
+     "id": "CLO-6048"
+    },
+    {
+     "name": "Insulated Coveralls",
+     "weight": 6,
+     "id": "ARM-5069"
+    },
+    {
+     "name": "Jedi Field Tunic",
+     "weight": 6,
+     "id": "CLO-6044"
+    },
+    {
+     "name": "Mandalorian Combat Knife",
+     "weight": 6,
+     "id": "WPN-3115"
+    },
+    {
+     "name": "Mandalorian Field Plate",
+     "weight": 6,
+     "id": "ARM-5075"
+    },
+    {
+     "name": "Nightsister Ritual Dagger",
+     "weight": 6,
+     "id": "WPN-3121"
+    },
+    {
+     "name": "Nightsister Shroud",
+     "weight": 6,
+     "id": "CLO-6052"
+    },
+    {
+     "name": "Padded Work Vest",
+     "weight": 6,
+     "id": "ARM-5066"
+    },
+    {
+     "name": "Rebel Trooper Vest",
+     "weight": 6,
+     "id": "ARM-5077"
+    },
+    {
+     "name": "Salvage Machete",
+     "weight": 6,
+     "id": "WPN-3106"
+    },
+    {
+     "name": "Scrap Pauldrons",
+     "weight": 6,
+     "id": "ARM-5070"
+    },
+    {
+     "name": "Sith Acolyte Shank",
+     "weight": 6,
+     "id": "WPN-3114"
+    },
+    {
+     "name": "Sith Cultist Robe",
+     "weight": 6,
+     "id": "CLO-6046"
+    },
+    {
+     "name": "Training Knife",
+     "weight": 6,
+     "id": "WPN-3112"
+    },
+    {
+     "name": "Tusken Raider Wraps",
+     "weight": 6,
+     "id": "CLO-6051"
+    },
+    {
+     "name": "Vibro-Dagger",
+     "weight": 6,
+     "id": "WPN-2026"
+    },
+    {
+     "name": "Vibro-Shiv",
+     "weight": 6,
+     "id": "WPN-2027"
+    },
+    {
+     "name": "Vibro-Sai",
+     "weight": 4,
+     "id": "WPN-2053"
+    },
+    {
+     "name": "Beskar Dagger",
+     "weight": 2,
+     "id": "WPN-2019"
+    },
+    {
+     "name": "Phrik Knife",
+     "weight": 2,
+     "id": "WPN-2025"
+    }
+   ]
+  },
+  "B": {
+   "Anchor": [
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 30,
+     "id": "ARM-5017"
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 30,
+     "id": "ARM-5029"
+    },
+    {
+     "name": "Beskar Greaves",
+     "weight": 30,
+     "id": "ARM-5028"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 30,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Beskar Vambraces",
+     "weight": 30,
+     "id": "ARM-5027"
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 30,
+     "id": "ARM-5035"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 30,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "Death Trooper Helmet",
+     "weight": 30,
+     "id": "ARM-5018"
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 30,
+     "id": "ARM-5041"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 30,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 30,
+     "id": "ARM-5038"
+    },
+    {
+     "name": "Force Pike",
+     "weight": 30,
+     "id": "WPN-2010"
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 30,
+     "id": "WPN-2049"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 30,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Katarn-Class Commando Helmet",
+     "weight": 30,
+     "id": "ARM-5016"
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 30,
+     "id": "WPN-2011"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 30,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 30,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Helm",
+     "weight": 30,
+     "id": "ARM-5044"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 30,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 30,
+     "id": "ARM-5056"
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 30,
+     "id": "ARM-5020"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 30,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 30,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 30,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 30,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 30,
+     "id": "ARM-5040"
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 20,
+     "id": "WPN-2009"
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 20,
+     "id": "WPN-2032"
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 20,
+     "id": "WPN-2038"
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 10,
+     "id": "ARM-5037"
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 10,
+     "id": "ARM-5036"
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 10,
+     "id": "ARM-5049"
+    },
+    {
+     "name": "Bounty Hunter Helmet",
+     "weight": 10,
+     "id": "ARM-5050"
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 10,
+     "id": "ARM-5030"
+    },
+    {
+     "name": "Durasteel Gauntlets",
+     "weight": 10,
+     "id": "ARM-5032"
+    },
+    {
+     "name": "Durasteel Helmet",
+     "weight": 10,
+     "id": "ARM-5031"
+    },
+    {
+     "name": "Durasteel Leg Plates",
+     "weight": 10,
+     "id": "ARM-5033"
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 10,
+     "id": "ARM-5043"
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 10,
+     "id": "ARM-5061"
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 10,
+     "id": "ARM-5054"
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 10,
+     "id": "ARM-5025"
+    },
+    {
+     "name": "Mandalorian Helmet (Durasteel)",
+     "weight": 10,
+     "id": "ARM-5015"
+    },
+    {
+     "name": "Rebel Fatigues (Endor)",
+     "weight": 10,
+     "id": "CLO-6029"
+    },
+    {
+     "name": "Rebel Flight Helmet",
+     "weight": 10,
+     "id": "ARM-5059"
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 10,
+     "id": "ARM-5060"
+    },
+    {
+     "name": "Rebel Hoth Helmet",
+     "weight": 10,
+     "id": "ARM-5013"
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 10,
+     "id": "ARM-5048"
+    },
+    {
+     "name": "Riot Baton",
+     "weight": 10,
+     "id": "WPN-2014"
+    },
+    {
+     "name": "Riot Shield",
+     "weight": 10,
+     "id": "ARM-5039"
+    },
+    {
+     "name": "Scout Trooper Helmet",
+     "weight": 10,
+     "id": "ARM-5009"
+    },
+    {
+     "name": "Shoretrooper Helmet",
+     "weight": 10,
+     "id": "ARM-5019"
+    },
+    {
+     "name": "Snowtrooper Helmet",
+     "weight": 10,
+     "id": "ARM-5010"
+    },
+    {
+     "name": "TIE Pilot Helmet",
+     "weight": 10,
+     "id": "ARM-5011"
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 10,
+     "id": "ARM-5055"
+    },
+    {
+     "name": "Vibro-Bo Staff",
+     "weight": 10,
+     "id": "WPN-2056"
+    },
+    {
+     "name": "Vibro-Glaive",
+     "weight": 10,
+     "id": "WPN-2031"
+    },
+    {
+     "name": "Vibro-Naginata",
+     "weight": 10,
+     "id": "WPN-2046"
+    },
+    {
+     "name": "Vibro-Nunchaku",
+     "weight": 10,
+     "id": "WPN-2055"
+    },
+    {
+     "name": "Vibro-Trident",
+     "weight": 10,
+     "id": "WPN-2045"
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 10,
+     "id": "ARM-5051"
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 10,
+     "id": "ARM-5063"
+    },
+    {
+     "name": "Vibro-Spear",
+     "weight": 5,
+     "id": "WPN-2033"
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "A180 Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3020"
+    },
+    {
+     "name": "A280-CFE Pistol/Rifle",
+     "weight": 30,
+     "id": "WPN-3066"
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 30,
+     "id": "ARM-5017"
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 30,
+     "id": "ARM-5029"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 30,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Bryar Pistol",
+     "weight": 30,
+     "id": "WPN-3013"
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 30,
+     "id": "ARM-5035"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 30,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "DC-17m ICWS",
+     "weight": 30,
+     "id": "WPN-3061"
+    },
+    {
+     "name": "DL-44 Heavy Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3003"
+    },
+    {
+     "name": "EE-3 Carbine Rifle",
+     "weight": 30,
+     "id": "WPN-3069"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 30,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "K-16 Bryar Pistol",
+     "weight": 30,
+     "id": "WPN-3014"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 30,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 30,
+     "id": "ARM-5056"
+    },
+    {
+     "name": "Relby-v10 Mortar Gun",
+     "weight": 30,
+     "id": "WPN-3015"
+    },
+    {
+     "name": "Republic Prototype Pistol",
+     "weight": 30,
+     "id": "WPN-3050"
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 30,
+     "id": "ARM-5020"
+    },
+    {
+     "name": "Scatter Gun",
+     "weight": 30,
+     "id": "WPN-3041"
+    },
+    {
+     "name": "Sith Prototype Pistol",
+     "weight": 30,
+     "id": "WPN-3051"
+    },
+    {
+     "name": "Verpine Shatter Pistol",
+     "weight": 30,
+     "id": "WPN-3047"
+    },
+    {
+     "name": "WESTAR-34 Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3006"
+    },
+    {
+     "name": "WESTAR-35 Blaster Pistol",
+     "weight": 30,
+     "id": "WPN-3007"
+    },
+    {
+     "name": "WESTAR-M5 Blaster Rifle",
+     "weight": 30,
+     "id": "WPN-3062"
+    },
+    {
+     "name": "A280 Blaster Rifle",
+     "weight": 20,
+     "id": "WPN-3065"
+    },
+    {
+     "name": "A300 Blaster Rifle",
+     "weight": 20,
+     "id": "WPN-3067"
+    },
+    {
+     "name": "Cycler Rifle",
+     "weight": 20,
+     "id": "WPN-3077"
+    },
+    {
+     "name": "DT-12 Heavy Blaster Pistol",
+     "weight": 20,
+     "id": "WPN-3009"
+    },
+    {
+     "name": "DT-29 Heavy Blaster Pistol",
+     "weight": 20,
+     "id": "WPN-3010"
+    },
+    {
+     "name": "E-11D Blaster Rifle",
+     "weight": 20,
+     "id": "WPN-3054"
+    },
+    {
+     "name": "EE-4 Carbine Rifle",
+     "weight": 20,
+     "id": "WPN-3070"
+    },
+    {
+     "name": "Echani Rifle",
+     "weight": 20,
+     "id": "WPN-3094"
+    },
+    {
+     "name": "Mandalorian Heavy Pistol",
+     "weight": 20,
+     "id": "WPN-3035"
+    },
+    {
+     "name": "S-5 Heavy Blaster Pistol",
+     "weight": 20,
+     "id": "WPN-3019"
+    },
+    {
+     "name": "Sith Blaster Rifle",
+     "weight": 20,
+     "id": "WPN-3091"
+    },
+    {
+     "name": "Zabrak Blaster Rifle",
+     "weight": 20,
+     "id": "WPN-3093"
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 10,
+     "id": "ARM-5037"
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 10,
+     "id": "ARM-5036"
+    },
+    {
+     "name": "Bothan Blaster Pistol",
+     "weight": 10,
+     "id": "WPN-3034"
+    },
+    {
+     "name": "Bounty Hunter Helmet",
+     "weight": 10,
+     "id": "ARM-5050"
+    },
+    {
+     "name": "Czerka Adventurer Pistol",
+     "weight": 10,
+     "id": "WPN-3049"
+    },
+    {
+     "name": "Czerka Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3092"
+    },
+    {
+     "name": "DC-15A Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3058"
+    },
+    {
+     "name": "DC-17 Hand Blaster",
+     "weight": 10,
+     "id": "WPN-3008"
+    },
+    {
+     "name": "DLT-20A Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3057"
+    },
+    {
+     "name": "Durasteel Helmet",
+     "weight": 10,
+     "id": "ARM-5031"
+    },
+    {
+     "name": "Durasteel Leg Plates",
+     "weight": 10,
+     "id": "ARM-5033"
+    },
+    {
+     "name": "E-1 Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3095"
+    },
+    {
+     "name": "E-11 Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3053"
+    },
+    {
+     "name": "E-5 Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3068"
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 10,
+     "id": "ARM-5043"
+    },
+    {
+     "name": "Echani Pistol",
+     "weight": 10,
+     "id": "WPN-3036"
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 10,
+     "id": "ARM-5054"
+    },
+    {
+     "name": "Heavy Blaster Pistol (Generic)",
+     "weight": 10,
+     "id": "WPN-3028"
+    },
+    {
+     "name": "Ion Pistol (Droid Popper)",
+     "weight": 10,
+     "id": "WPN-3022"
+    },
+    {
+     "name": "Jawa Ion Blaster",
+     "weight": 10,
+     "id": "WPN-3079"
+    },
+    {
+     "name": "Jawa Ion Pistol",
+     "weight": 10,
+     "id": "WPN-3021"
+    },
+    {
+     "name": "Mandalorian Helmet (Durasteel)",
+     "weight": 10,
+     "id": "ARM-5015"
+    },
+    {
+     "name": "Rebel Flight Helmet",
+     "weight": 10,
+     "id": "ARM-5059"
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 10,
+     "id": "ARM-5060"
+    },
+    {
+     "name": "Rebel Hoth Helmet",
+     "weight": 10,
+     "id": "ARM-5013"
+    },
+    {
+     "name": "Relby-K23 Blaster Pistol",
+     "weight": 10,
+     "id": "WPN-3016"
+    },
+    {
+     "name": "Republic Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3090"
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 10,
+     "id": "ARM-5048"
+    },
+    {
+     "name": "SE-14r Light Repeating Blaster",
+     "weight": 10,
+     "id": "WPN-3011"
+    },
+    {
+     "name": "Scout Trooper Helmet",
+     "weight": 10,
+     "id": "ARM-5009"
+    },
+    {
+     "name": "Shoretrooper Helmet",
+     "weight": 10,
+     "id": "ARM-5019"
+    },
+    {
+     "name": "Sith Blaster Pistol",
+     "weight": 10,
+     "id": "WPN-3031"
+    },
+    {
+     "name": "Snowtrooper Helmet",
+     "weight": 10,
+     "id": "ARM-5010"
+    },
+    {
+     "name": "TIE Pilot Helmet",
+     "weight": 10,
+     "id": "ARM-5011"
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 10,
+     "id": "ARM-5055"
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 10,
+     "id": "ARM-5051"
+    },
+    {
+     "name": "Wrist Blaster",
+     "weight": 10,
+     "id": "WPN-3045"
+    },
+    {
+     "name": "Zabrak Blaster Pistol",
+     "weight": 10,
+     "id": "WPN-3033"
+    },
+    {
+     "name": "Aratech Pistol",
+     "weight": 5,
+     "id": "WPN-3037"
+    },
+    {
+     "name": "BlasTech Pistol",
+     "weight": 5,
+     "id": "WPN-3039"
+    },
+    {
+     "name": "Czerka 320 Blaster Pistol",
+     "weight": 5,
+     "id": "WPN-3032"
+    },
+    {
+     "name": "DC-15S Blaster Carbine",
+     "weight": 5,
+     "id": "WPN-3059"
+    },
+    {
+     "name": "DH-17 Blaster Pistol",
+     "weight": 5,
+     "id": "WPN-3005"
+    },
+    {
+     "name": "DL-18 Blaster Pistol",
+     "weight": 5,
+     "id": "WPN-3004"
+    },
+    {
+     "name": "ELG-3A Blaster Pistol",
+     "weight": 5,
+     "id": "WPN-3018"
+    },
+    {
+     "name": "Light Blaster Pistol (Generic)",
+     "weight": 5,
+     "id": "WPN-3029"
+    },
+    {
+     "name": "Merr-Sonn Pistol",
+     "weight": 5,
+     "id": "WPN-3038"
+    },
+    {
+     "name": "Military Blaster Pistol",
+     "weight": 5,
+     "id": "WPN-3030"
+    },
+    {
+     "name": "SE-14C Blaster Pistol",
+     "weight": 5,
+     "id": "WPN-3012"
+    },
+    {
+     "name": "SoroSuub Pistol",
+     "weight": 5,
+     "id": "WPN-3040"
+    },
+    {
+     "name": "Sporting Blaster Pistol",
+     "weight": 5,
+     "id": "WPN-3027"
+    },
+    {
+     "name": "Tusken Slugthrower Pistol",
+     "weight": 5,
+     "id": "WPN-3048"
+    },
+    {
+     "name": "Tusken Slugthrower Rifle",
+     "weight": 5,
+     "id": "WPN-3078"
+    }
+   ],
+   "Control": [
+    {
+     "name": "Crushgaunt",
+     "weight": 30,
+     "id": "WPN-2020"
+    },
+    {
+     "name": "Echani Duelist Silks",
+     "weight": 30,
+     "id": "CLO-6033"
+    },
+    {
+     "name": "Flamethrower Gauntlet",
+     "weight": 30,
+     "id": "WPN-3043"
+    },
+    {
+     "name": "Geonosian Sonic Blaster",
+     "weight": 30,
+     "id": "WPN-3080"
+    },
+    {
+     "name": "Jedi Knight Field Cloak",
+     "weight": 30,
+     "id": "CLO-6065"
+    },
+    {
+     "name": "Kajidic Factor Regalia",
+     "weight": 30,
+     "id": "CLO-6067"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 30,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Neuronic Whip",
+     "weight": 30,
+     "id": "WPN-2040"
+    },
+    {
+     "name": "Nightsister Energy Bow",
+     "weight": 30,
+     "id": "WPN-3084"
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 30,
+     "id": "CLO-6023"
+    },
+    {
+     "name": "Nightsister War-Sister Vestments",
+     "weight": 30,
+     "id": "CLO-6068"
+    },
+    {
+     "name": "Sith Lord Ceremonial Robe",
+     "weight": 30,
+     "id": "CLO-6066"
+    },
+    {
+     "name": "Sonic Pistol",
+     "weight": 30,
+     "id": "WPN-3026"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 30,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 20,
+     "id": "WPN-2048"
+    },
+    {
+     "name": "Alderaanian Diplomat Robe",
+     "weight": 10,
+     "id": "CLO-6035"
+    },
+    {
+     "name": "Hutt Cartel Silk Robe",
+     "weight": 10,
+     "id": "CLO-6061"
+    },
+    {
+     "name": "Imperial Intelligence Coat",
+     "weight": 10,
+     "id": "CLO-6063"
+    },
+    {
+     "name": "Imperial Officer Uniform",
+     "weight": 10,
+     "id": "CLO-6030"
+    },
+    {
+     "name": "Ion Pistol (Droid Popper)",
+     "weight": 10,
+     "id": "WPN-3022"
+    },
+    {
+     "name": "Jawa Ion Blaster",
+     "weight": 10,
+     "id": "WPN-3079"
+    },
+    {
+     "name": "Jawa Ion Pistol",
+     "weight": 10,
+     "id": "WPN-3021"
+    },
+    {
+     "name": "Jedi Archivist Robe",
+     "weight": 10,
+     "id": "CLO-6059"
+    },
+    {
+     "name": "Mandalorian Clan Cloak",
+     "weight": 10,
+     "id": "CLO-6062"
+    },
+    {
+     "name": "Rebel Cell Leader Jacket",
+     "weight": 10,
+     "id": "CLO-6064"
+    },
+    {
+     "name": "Rebel Fatigues (Endor)",
+     "weight": 10,
+     "id": "CLO-6029"
+    },
+    {
+     "name": "Riot Baton",
+     "weight": 10,
+     "id": "WPN-2014"
+    },
+    {
+     "name": "SE-14r Light Repeating Blaster",
+     "weight": 10,
+     "id": "WPN-3011"
+    },
+    {
+     "name": "Shock Whip",
+     "weight": 10,
+     "id": "WPN-2039"
+    },
+    {
+     "name": "Sith Acolyte Mantle",
+     "weight": 10,
+     "id": "CLO-6060"
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Cortosis Weave Vibroblade",
+     "weight": 30,
+     "id": "WPN-2024"
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 30,
+     "id": "WPN-2020"
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 30,
+     "id": "ARM-5041"
+    },
+    {
+     "name": "Double-Bladed Vibrosword",
+     "weight": 30,
+     "id": "WPN-2004"
+    },
+    {
+     "name": "Echani Duelist Silks",
+     "weight": 30,
+     "id": "CLO-6033"
+    },
+    {
+     "name": "Echani Vibrosword",
+     "weight": 30,
+     "id": "WPN-2005"
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 30,
+     "id": "ARM-5038"
+    },
+    {
+     "name": "Force Pike",
+     "weight": 30,
+     "id": "WPN-2010"
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 30,
+     "id": "WPN-2049"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 30,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 30,
+     "id": "WPN-2011"
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 30,
+     "id": "WPN-2018"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 30,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Mandalorian Ripper Blade",
+     "weight": 30,
+     "id": "WPN-2058"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 30,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 30,
+     "id": "WPN-2021"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 30,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 30,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 30,
+     "id": "WPN-2022"
+    },
+    {
+     "name": "Trandoshan Double Vibroblade",
+     "weight": 30,
+     "id": "WPN-2017"
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 30,
+     "id": "ARM-5040"
+    },
+    {
+     "name": "Whistling Bird Launcher",
+     "weight": 30,
+     "id": "WPN-3042"
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 30,
+     "id": "WPN-2016"
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 20,
+     "id": "WPN-2048"
+    },
+    {
+     "name": "Gamorrean Vibro-Ax",
+     "weight": 20,
+     "id": "WPN-2008"
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 20,
+     "id": "WPN-2009"
+    },
+    {
+     "name": "Vibro-Ax",
+     "weight": 20,
+     "id": "WPN-2007"
+    },
+    {
+     "name": "Vibro-Bardiche",
+     "weight": 20,
+     "id": "WPN-2044"
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 20,
+     "id": "WPN-2032"
+    },
+    {
+     "name": "Vibro-Hammer",
+     "weight": 20,
+     "id": "WPN-2037"
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 20,
+     "id": "WPN-2038"
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 10,
+     "id": "ARM-5049"
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 10,
+     "id": "ARM-5030"
+    },
+    {
+     "name": "Echani Vibroblade",
+     "weight": 10,
+     "id": "WPN-2006"
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 10,
+     "id": "ARM-5061"
+    },
+    {
+     "name": "Gaffi Stick",
+     "weight": 10,
+     "id": "WPN-2015"
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 10,
+     "id": "ARM-5025"
+    },
+    {
+     "name": "Massassi War Sword",
+     "weight": 10,
+     "id": "WPN-2023"
+    },
+    {
+     "name": "Riot Shield",
+     "weight": 10,
+     "id": "ARM-5039"
+    },
+    {
+     "name": "Vibro-Bo Staff",
+     "weight": 10,
+     "id": "WPN-2056"
+    },
+    {
+     "name": "Vibro-Cutlass",
+     "weight": 10,
+     "id": "WPN-2030"
+    },
+    {
+     "name": "Vibro-Falchion",
+     "weight": 10,
+     "id": "WPN-2043"
+    },
+    {
+     "name": "Vibro-Glaive",
+     "weight": 10,
+     "id": "WPN-2031"
+    },
+    {
+     "name": "Vibro-Katar",
+     "weight": 10,
+     "id": "WPN-2051"
+    },
+    {
+     "name": "Vibro-Naginata",
+     "weight": 10,
+     "id": "WPN-2046"
+    },
+    {
+     "name": "Vibro-Rapier",
+     "weight": 10,
+     "id": "WPN-2028"
+    },
+    {
+     "name": "Vibro-Sabre",
+     "weight": 10,
+     "id": "WPN-2050"
+    },
+    {
+     "name": "Vibro-Scythe",
+     "weight": 10,
+     "id": "WPN-2042"
+    },
+    {
+     "name": "Vibro-Trident",
+     "weight": 10,
+     "id": "WPN-2045"
+    },
+    {
+     "name": "Vibroblade",
+     "weight": 10,
+     "id": "WPN-2002"
+    },
+    {
+     "name": "Vibrosword",
+     "weight": 10,
+     "id": "WPN-2003"
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 10,
+     "id": "ARM-5063"
+    },
+    {
+     "name": "Zabrak Vibroblade",
+     "weight": 10,
+     "id": "WPN-2057"
+    },
+    {
+     "name": "Vibro-Spear",
+     "weight": 5,
+     "id": "WPN-2033"
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 30,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 30,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 30,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "Jedi Knight Field Cloak",
+     "weight": 30,
+     "id": "CLO-6065"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 30,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 30,
+     "id": "WPN-2018"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 30,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 30,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 30,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 30,
+     "id": "CLO-6023"
+    },
+    {
+     "name": "Nightsister War-Sister Vestments",
+     "weight": 30,
+     "id": "CLO-6068"
+    },
+    {
+     "name": "Sith Lord Ceremonial Robe",
+     "weight": 30,
+     "id": "CLO-6066"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 30,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 30,
+     "id": "WPN-2021"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 30,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 30,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 30,
+     "id": "WPN-2022"
+    },
+    {
+     "name": "Standard Lightsaber Hilt",
+     "weight": 30,
+     "id": "WPN-1001"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 30,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 30,
+     "id": "WPN-2016"
+    },
+    {
+     "name": "Armorweave Jacket",
+     "weight": 10,
+     "id": "ARM-5037"
+    },
+    {
+     "name": "Armorweave Vest",
+     "weight": 10,
+     "id": "ARM-5036"
+    },
+    {
+     "name": "Bounty Hunter Chest Rig",
+     "weight": 10,
+     "id": "ARM-5049"
+    },
+    {
+     "name": "Durasteel Chest Plate",
+     "weight": 10,
+     "id": "ARM-5030"
+    },
+    {
+     "name": "Echani Fiber Armor",
+     "weight": 10,
+     "id": "ARM-5043"
+    },
+    {
+     "name": "First Order Stormtrooper Armor",
+     "weight": 10,
+     "id": "ARM-5061"
+    },
+    {
+     "name": "Gamorrean Guard Armor",
+     "weight": 10,
+     "id": "ARM-5054"
+    },
+    {
+     "name": "Jedi Archivist Robe",
+     "weight": 10,
+     "id": "CLO-6059"
+    },
+    {
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "weight": 10,
+     "id": "ARM-5025"
+    },
+    {
+     "name": "Massassi War Sword",
+     "weight": 10,
+     "id": "WPN-2023"
+    },
+    {
+     "name": "Rebel Fatigues (Endor)",
+     "weight": 10,
+     "id": "CLO-6029"
+    },
+    {
+     "name": "Rebel Flight Suit (Armored)",
+     "weight": 10,
+     "id": "ARM-5060"
+    },
+    {
+     "name": "Republic Officer Armor",
+     "weight": 10,
+     "id": "ARM-5048"
+    },
+    {
+     "name": "Sith Acolyte Mantle",
+     "weight": 10,
+     "id": "CLO-6060"
+    },
+    {
+     "name": "Trandoshan Scale Vest",
+     "weight": 10,
+     "id": "ARM-5055"
+    },
+    {
+     "name": "Vibro-Cutlass",
+     "weight": 10,
+     "id": "WPN-2030"
+    },
+    {
+     "name": "Vibro-Falchion",
+     "weight": 10,
+     "id": "WPN-2043"
+    },
+    {
+     "name": "Vibro-Rapier",
+     "weight": 10,
+     "id": "WPN-2028"
+    },
+    {
+     "name": "Vibro-Sabre",
+     "weight": 10,
+     "id": "WPN-2050"
+    },
+    {
+     "name": "Wookiee Bandolier",
+     "weight": 10,
+     "id": "ARM-5051"
+    },
+    {
+     "name": "Zabrak Battle Armor",
+     "weight": 10,
+     "id": "ARM-5063"
+    }
+   ]
+  },
+  "A": {
+   "Anchor": [
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 30,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 30,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 30,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Imperial Purge Trooper Gauntlets",
+     "weight": 30,
+     "id": "ARM-5084"
+    },
+    {
+     "name": "Jedi Battlemaster Staff",
+     "weight": 30,
+     "id": "WPN-2071"
+    },
+    {
+     "name": "Jedi Temple Guard Vambraces",
+     "weight": 30,
+     "id": "ARM-5087"
+    },
+    {
+     "name": "Mandalorian Clan Greaves",
+     "weight": 30,
+     "id": "ARM-5081"
+    },
+    {
+     "name": "Mandalorian Jetpack Harness",
+     "weight": 30,
+     "id": "ARM-5082"
+    },
+    {
+     "name": "Nightsister Ichor War Spear",
+     "weight": 30,
+     "id": "WPN-2073"
+    },
+    {
+     "name": "Nightsister War-Sister Greaves",
+     "weight": 30,
+     "id": "ARM-5090"
+    },
+    {
+     "name": "Rebel Pathfinder Boots",
+     "weight": 30,
+     "id": "ARM-5085"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 30,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 30,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 30,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Tusken Warlord Gaderffii",
+     "weight": 30,
+     "id": "WPN-2074"
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 15,
+     "id": "ARM-5017"
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 15,
+     "id": "ARM-5029"
+    },
+    {
+     "name": "Beskar Greaves",
+     "weight": 15,
+     "id": "ARM-5028"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 15,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Beskar Vambraces",
+     "weight": 15,
+     "id": "ARM-5027"
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 15,
+     "id": "ARM-5035"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 15,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "Death Trooper Helmet",
+     "weight": 15,
+     "id": "ARM-5018"
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 15,
+     "id": "ARM-5041"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 15,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 15,
+     "id": "ARM-5038"
+    },
+    {
+     "name": "Force Pike",
+     "weight": 15,
+     "id": "WPN-2010"
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 15,
+     "id": "WPN-2049"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 15,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Katarn-Class Commando Helmet",
+     "weight": 15,
+     "id": "ARM-5016"
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 15,
+     "id": "WPN-2011"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 15,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 15,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Helm",
+     "weight": 15,
+     "id": "ARM-5044"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 15,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 15,
+     "id": "ARM-5056"
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 15,
+     "id": "ARM-5020"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 15,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 15,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 15,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 15,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 15,
+     "id": "ARM-5040"
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 10,
+     "id": "WPN-2009"
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 10,
+     "id": "WPN-2032"
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 10,
+     "id": "WPN-2038"
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 30,
+     "id": "WPN-3056"
+    },
+    {
+     "name": "DXR-6 Disruptor Rifle",
+     "weight": 30,
+     "id": "WPN-3073"
+    },
+    {
+     "name": "Disruptor Pistol",
+     "weight": 30,
+     "id": "WPN-3024"
+    },
+    {
+     "name": "Mandalorian Disruptor",
+     "weight": 30,
+     "id": "WPN-3025"
+    },
+    {
+     "name": "Rebel Pathfinder Boots",
+     "weight": 30,
+     "id": "ARM-5085"
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 30,
+     "id": "WPN-3074"
+    },
+    {
+     "name": "Verpine Shatter Gun",
+     "weight": 30,
+     "id": "WPN-3081"
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 30,
+     "id": "WPN-3099"
+    },
+    {
+     "name": "A180 Blaster Pistol",
+     "weight": 15,
+     "id": "WPN-3020"
+    },
+    {
+     "name": "A280-CFE Pistol/Rifle",
+     "weight": 15,
+     "id": "WPN-3066"
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 15,
+     "id": "ARM-5017"
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 15,
+     "id": "ARM-5029"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 15,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Bryar Pistol",
+     "weight": 15,
+     "id": "WPN-3013"
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 15,
+     "id": "ARM-5035"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 15,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "DC-17m ICWS",
+     "weight": 15,
+     "id": "WPN-3061"
+    },
+    {
+     "name": "DL-44 Heavy Blaster Pistol",
+     "weight": 15,
+     "id": "WPN-3003"
+    },
+    {
+     "name": "EE-3 Carbine Rifle",
+     "weight": 15,
+     "id": "WPN-3069"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 15,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "K-16 Bryar Pistol",
+     "weight": 15,
+     "id": "WPN-3014"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 15,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 15,
+     "id": "ARM-5056"
+    },
+    {
+     "name": "Relby-v10 Mortar Gun",
+     "weight": 15,
+     "id": "WPN-3015"
+    },
+    {
+     "name": "Republic Prototype Pistol",
+     "weight": 15,
+     "id": "WPN-3050"
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 15,
+     "id": "ARM-5020"
+    },
+    {
+     "name": "Scatter Gun",
+     "weight": 15,
+     "id": "WPN-3041"
+    },
+    {
+     "name": "Sith Prototype Pistol",
+     "weight": 15,
+     "id": "WPN-3051"
+    },
+    {
+     "name": "Verpine Shatter Pistol",
+     "weight": 15,
+     "id": "WPN-3047"
+    },
+    {
+     "name": "WESTAR-34 Blaster Pistol",
+     "weight": 15,
+     "id": "WPN-3006"
+    },
+    {
+     "name": "WESTAR-35 Blaster Pistol",
+     "weight": 15,
+     "id": "WPN-3007"
+    },
+    {
+     "name": "WESTAR-M5 Blaster Rifle",
+     "weight": 15,
+     "id": "WPN-3062"
+    },
+    {
+     "name": "A280 Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3065"
+    },
+    {
+     "name": "A300 Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3067"
+    },
+    {
+     "name": "Cycler Rifle",
+     "weight": 10,
+     "id": "WPN-3077"
+    },
+    {
+     "name": "DT-12 Heavy Blaster Pistol",
+     "weight": 10,
+     "id": "WPN-3009"
+    },
+    {
+     "name": "DT-29 Heavy Blaster Pistol",
+     "weight": 10,
+     "id": "WPN-3010"
+    },
+    {
+     "name": "E-11D Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3054"
+    },
+    {
+     "name": "EE-4 Carbine Rifle",
+     "weight": 10,
+     "id": "WPN-3070"
+    },
+    {
+     "name": "Echani Rifle",
+     "weight": 10,
+     "id": "WPN-3094"
+    },
+    {
+     "name": "Mandalorian Heavy Pistol",
+     "weight": 10,
+     "id": "WPN-3035"
+    },
+    {
+     "name": "S-5 Heavy Blaster Pistol",
+     "weight": 10,
+     "id": "WPN-3019"
+    },
+    {
+     "name": "Sith Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3091"
+    },
+    {
+     "name": "Zabrak Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3093"
+    },
+    {
+     "name": "Czerka Blaster Rifle",
+     "weight": 5,
+     "id": "WPN-3092"
+    },
+    {
+     "name": "DC-15A Blaster Rifle",
+     "weight": 5,
+     "id": "WPN-3058"
+    },
+    {
+     "name": "DLT-20A Blaster Rifle",
+     "weight": 5,
+     "id": "WPN-3057"
+    },
+    {
+     "name": "E-1 Blaster Rifle",
+     "weight": 5,
+     "id": "WPN-3095"
+    },
+    {
+     "name": "E-11 Blaster Rifle",
+     "weight": 5,
+     "id": "WPN-3053"
+    },
+    {
+     "name": "E-5 Blaster Rifle",
+     "weight": 5,
+     "id": "WPN-3068"
+    },
+    {
+     "name": "Heavy Blaster Pistol (Generic)",
+     "weight": 5,
+     "id": "WPN-3028"
+    },
+    {
+     "name": "Republic Blaster Rifle",
+     "weight": 5,
+     "id": "WPN-3090"
+    }
+   ],
+   "Control": [
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 30,
+     "id": "WPN-3056"
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 30,
+     "id": "WPN-3101"
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 30,
+     "id": "WPN-3074"
+    },
+    {
+     "name": "Wookiee Bowcaster",
+     "weight": 30,
+     "id": "WPN-3083"
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 30,
+     "id": "WPN-3099"
+    },
+    {
+     "name": "Light Repeating Blaster",
+     "weight": 20,
+     "id": "WPN-3087"
+    },
+    {
+     "name": "T-21 Light Repeating Blaster",
+     "weight": 20,
+     "id": "WPN-3063"
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 15,
+     "id": "WPN-2020"
+    },
+    {
+     "name": "Echani Duelist Silks",
+     "weight": 15,
+     "id": "CLO-6033"
+    },
+    {
+     "name": "Flamethrower Gauntlet",
+     "weight": 15,
+     "id": "WPN-3043"
+    },
+    {
+     "name": "Geonosian Sonic Blaster",
+     "weight": 15,
+     "id": "WPN-3080"
+    },
+    {
+     "name": "Jedi Knight Field Cloak",
+     "weight": 15,
+     "id": "CLO-6065"
+    },
+    {
+     "name": "Kajidic Factor Regalia",
+     "weight": 15,
+     "id": "CLO-6067"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 15,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Neuronic Whip",
+     "weight": 15,
+     "id": "WPN-2040"
+    },
+    {
+     "name": "Nightsister Energy Bow",
+     "weight": 15,
+     "id": "WPN-3084"
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 15,
+     "id": "CLO-6023"
+    },
+    {
+     "name": "Nightsister War-Sister Vestments",
+     "weight": 15,
+     "id": "CLO-6068"
+    },
+    {
+     "name": "Sith Lord Ceremonial Robe",
+     "weight": 15,
+     "id": "CLO-6066"
+    },
+    {
+     "name": "Sonic Pistol",
+     "weight": 15,
+     "id": "WPN-3026"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 15,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 10,
+     "id": "WPN-2048"
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Concussion Rifle",
+     "weight": 30,
+     "id": "WPN-3102"
+    },
+    {
+     "name": "Firkrann Grenade Launcher",
+     "weight": 30,
+     "id": "WPN-3097"
+    },
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 30,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Cartel Executioner Vibro-Axe",
+     "weight": 30,
+     "id": "WPN-2072"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 30,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 30,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 30,
+     "id": "WPN-3101"
+    },
+    {
+     "name": "Jedi Battlemaster Staff",
+     "weight": 30,
+     "id": "WPN-2071"
+    },
+    {
+     "name": "Mandalorian Beskar War Axe",
+     "weight": 30,
+     "id": "WPN-2069"
+    },
+    {
+     "name": "Nightsister Ichor War Spear",
+     "weight": 30,
+     "id": "WPN-2073"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 30,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Dueling Warblade",
+     "weight": 30,
+     "id": "WPN-2070"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 30,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 30,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Tusken Warlord Gaderffii",
+     "weight": 30,
+     "id": "WPN-2074"
+    },
+    {
+     "name": "CR-2 Heavy Blaster",
+     "weight": 20,
+     "id": "WPN-3098"
+    },
+    {
+     "name": "DLT-19 Heavy Blaster Rifle",
+     "weight": 20,
+     "id": "WPN-3055"
+    },
+    {
+     "name": "Light Repeating Blaster",
+     "weight": 20,
+     "id": "WPN-3087"
+    },
+    {
+     "name": "RT-97C Heavy Blaster Rifle",
+     "weight": 20,
+     "id": "WPN-3064"
+    },
+    {
+     "name": "T-21 Light Repeating Blaster",
+     "weight": 20,
+     "id": "WPN-3063"
+    },
+    {
+     "name": "Cortosis Weave Vibroblade",
+     "weight": 15,
+     "id": "WPN-2024"
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 15,
+     "id": "WPN-2020"
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 15,
+     "id": "ARM-5041"
+    },
+    {
+     "name": "Double-Bladed Vibrosword",
+     "weight": 15,
+     "id": "WPN-2004"
+    },
+    {
+     "name": "Echani Duelist Silks",
+     "weight": 15,
+     "id": "CLO-6033"
+    },
+    {
+     "name": "Echani Vibrosword",
+     "weight": 15,
+     "id": "WPN-2005"
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 15,
+     "id": "ARM-5038"
+    },
+    {
+     "name": "Force Pike",
+     "weight": 15,
+     "id": "WPN-2010"
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 15,
+     "id": "WPN-2049"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 15,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 15,
+     "id": "WPN-2011"
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 15,
+     "id": "WPN-2018"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 15,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Mandalorian Ripper Blade",
+     "weight": 15,
+     "id": "WPN-2058"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 15,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 15,
+     "id": "WPN-2021"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 15,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 15,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 15,
+     "id": "WPN-2022"
+    },
+    {
+     "name": "Trandoshan Double Vibroblade",
+     "weight": 15,
+     "id": "WPN-2017"
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 15,
+     "id": "ARM-5040"
+    },
+    {
+     "name": "Whistling Bird Launcher",
+     "weight": 15,
+     "id": "WPN-3042"
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 15,
+     "id": "WPN-2016"
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 10,
+     "id": "WPN-2048"
+    },
+    {
+     "name": "Gamorrean Vibro-Ax",
+     "weight": 10,
+     "id": "WPN-2008"
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 10,
+     "id": "WPN-2009"
+    },
+    {
+     "name": "Vibro-Ax",
+     "weight": 10,
+     "id": "WPN-2007"
+    },
+    {
+     "name": "Vibro-Bardiche",
+     "weight": 10,
+     "id": "WPN-2044"
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 10,
+     "id": "WPN-2032"
+    },
+    {
+     "name": "Vibro-Hammer",
+     "weight": 10,
+     "id": "WPN-2037"
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 10,
+     "id": "WPN-2038"
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Heavy Training Saber",
+     "weight": 30,
+     "id": "WPN-2501"
+    },
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 30,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 30,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 30,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Mandalorian Jetpack Harness",
+     "weight": 30,
+     "id": "ARM-5082"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 30,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Dueling Warblade",
+     "weight": 30,
+     "id": "WPN-2070"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 30,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 30,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 15,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 15,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 15,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "Jedi Knight Field Cloak",
+     "weight": 15,
+     "id": "CLO-6065"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 15,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 15,
+     "id": "WPN-2018"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 15,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 15,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 15,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 15,
+     "id": "CLO-6023"
+    },
+    {
+     "name": "Nightsister War-Sister Vestments",
+     "weight": 15,
+     "id": "CLO-6068"
+    },
+    {
+     "name": "Sith Lord Ceremonial Robe",
+     "weight": 15,
+     "id": "CLO-6066"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 15,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 15,
+     "id": "WPN-2021"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 15,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 15,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 15,
+     "id": "WPN-2022"
+    },
+    {
+     "name": "Standard Lightsaber Hilt",
+     "weight": 15,
+     "id": "WPN-1001"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 15,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 15,
+     "id": "WPN-2016"
+    }
+   ]
+  },
+  "S": {
+   "Anchor": [
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 15,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 15,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Imperial Purge Trooper Gauntlets",
+     "weight": 15,
+     "id": "ARM-5084"
+    },
+    {
+     "name": "Jedi Battlemaster Staff",
+     "weight": 15,
+     "id": "WPN-2071"
+    },
+    {
+     "name": "Jedi Temple Guard Vambraces",
+     "weight": 15,
+     "id": "ARM-5087"
+    },
+    {
+     "name": "Mandalorian Clan Greaves",
+     "weight": 15,
+     "id": "ARM-5081"
+    },
+    {
+     "name": "Mandalorian Jetpack Harness",
+     "weight": 15,
+     "id": "ARM-5082"
+    },
+    {
+     "name": "Nightsister Ichor War Spear",
+     "weight": 15,
+     "id": "WPN-2073"
+    },
+    {
+     "name": "Nightsister War-Sister Greaves",
+     "weight": 15,
+     "id": "ARM-5090"
+    },
+    {
+     "name": "Rebel Pathfinder Boots",
+     "weight": 15,
+     "id": "ARM-5085"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 15,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 15,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 15,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Tusken Warlord Gaderffii",
+     "weight": 15,
+     "id": "WPN-2074"
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 6,
+     "id": "ARM-5017"
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 6,
+     "id": "ARM-5029"
+    },
+    {
+     "name": "Beskar Greaves",
+     "weight": 6,
+     "id": "ARM-5028"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Beskar Vambraces",
+     "weight": 6,
+     "id": "ARM-5027"
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 6,
+     "id": "ARM-5035"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "Death Trooper Helmet",
+     "weight": 6,
+     "id": "ARM-5018"
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 6,
+     "id": "ARM-5041"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 6,
+     "id": "ARM-5038"
+    },
+    {
+     "name": "Force Pike",
+     "weight": 6,
+     "id": "WPN-2010"
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 6,
+     "id": "WPN-2049"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Katarn-Class Commando Helmet",
+     "weight": 6,
+     "id": "ARM-5016"
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 6,
+     "id": "WPN-2011"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 6,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Helm",
+     "weight": 6,
+     "id": "ARM-5044"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 6,
+     "id": "ARM-5056"
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 6,
+     "id": "ARM-5020"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 6,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 6,
+     "id": "ARM-5040"
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 4,
+     "id": "WPN-2009"
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 4,
+     "id": "WPN-2032"
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 4,
+     "id": "WPN-2038"
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "DC-15x Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3060"
+    },
+    {
+     "name": "Long-Range Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3096"
+    },
+    {
+     "name": "NT-242 Long-Range Rifle",
+     "weight": 30,
+     "id": "WPN-3072"
+    },
+    {
+     "name": "Valken-38x Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3071"
+    },
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 15,
+     "id": "WPN-3056"
+    },
+    {
+     "name": "DXR-6 Disruptor Rifle",
+     "weight": 15,
+     "id": "WPN-3073"
+    },
+    {
+     "name": "Disruptor Pistol",
+     "weight": 15,
+     "id": "WPN-3024"
+    },
+    {
+     "name": "Mandalorian Disruptor",
+     "weight": 15,
+     "id": "WPN-3025"
+    },
+    {
+     "name": "Rebel Pathfinder Boots",
+     "weight": 15,
+     "id": "ARM-5085"
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 15,
+     "id": "WPN-3074"
+    },
+    {
+     "name": "Verpine Shatter Gun",
+     "weight": 15,
+     "id": "WPN-3081"
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 15,
+     "id": "WPN-3099"
+    },
+    {
+     "name": "A180 Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3020"
+    },
+    {
+     "name": "A280-CFE Pistol/Rifle",
+     "weight": 6,
+     "id": "WPN-3066"
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 6,
+     "id": "ARM-5017"
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 6,
+     "id": "ARM-5029"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Bryar Pistol",
+     "weight": 6,
+     "id": "WPN-3013"
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 6,
+     "id": "ARM-5035"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "DC-17m ICWS",
+     "weight": 6,
+     "id": "WPN-3061"
+    },
+    {
+     "name": "DL-44 Heavy Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3003"
+    },
+    {
+     "name": "EE-3 Carbine Rifle",
+     "weight": 6,
+     "id": "WPN-3069"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "K-16 Bryar Pistol",
+     "weight": 6,
+     "id": "WPN-3014"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 6,
+     "id": "ARM-5056"
+    },
+    {
+     "name": "Relby-v10 Mortar Gun",
+     "weight": 6,
+     "id": "WPN-3015"
+    },
+    {
+     "name": "Republic Prototype Pistol",
+     "weight": 6,
+     "id": "WPN-3050"
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 6,
+     "id": "ARM-5020"
+    },
+    {
+     "name": "Scatter Gun",
+     "weight": 6,
+     "id": "WPN-3041"
+    },
+    {
+     "name": "Sith Prototype Pistol",
+     "weight": 6,
+     "id": "WPN-3051"
+    },
+    {
+     "name": "Verpine Shatter Pistol",
+     "weight": 6,
+     "id": "WPN-3047"
+    },
+    {
+     "name": "WESTAR-34 Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3006"
+    },
+    {
+     "name": "WESTAR-35 Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3007"
+    },
+    {
+     "name": "WESTAR-M5 Blaster Rifle",
+     "weight": 6,
+     "id": "WPN-3062"
+    },
+    {
+     "name": "A280 Blaster Rifle",
+     "weight": 4,
+     "id": "WPN-3065"
+    },
+    {
+     "name": "A300 Blaster Rifle",
+     "weight": 4,
+     "id": "WPN-3067"
+    },
+    {
+     "name": "Cycler Rifle",
+     "weight": 4,
+     "id": "WPN-3077"
+    },
+    {
+     "name": "DT-12 Heavy Blaster Pistol",
+     "weight": 4,
+     "id": "WPN-3009"
+    },
+    {
+     "name": "DT-29 Heavy Blaster Pistol",
+     "weight": 4,
+     "id": "WPN-3010"
+    },
+    {
+     "name": "E-11D Blaster Rifle",
+     "weight": 4,
+     "id": "WPN-3054"
+    },
+    {
+     "name": "EE-4 Carbine Rifle",
+     "weight": 4,
+     "id": "WPN-3070"
+    },
+    {
+     "name": "Echani Rifle",
+     "weight": 4,
+     "id": "WPN-3094"
+    },
+    {
+     "name": "Mandalorian Heavy Pistol",
+     "weight": 4,
+     "id": "WPN-3035"
+    },
+    {
+     "name": "S-5 Heavy Blaster Pistol",
+     "weight": 4,
+     "id": "WPN-3019"
+    },
+    {
+     "name": "Sith Blaster Rifle",
+     "weight": 4,
+     "id": "WPN-3091"
+    },
+    {
+     "name": "Zabrak Blaster Rifle",
+     "weight": 4,
+     "id": "WPN-3093"
+    },
+    {
+     "name": "Czerka Blaster Rifle",
+     "weight": 2,
+     "id": "WPN-3092"
+    },
+    {
+     "name": "DC-15A Blaster Rifle",
+     "weight": 2,
+     "id": "WPN-3058"
+    },
+    {
+     "name": "DLT-20A Blaster Rifle",
+     "weight": 2,
+     "id": "WPN-3057"
+    },
+    {
+     "name": "E-1 Blaster Rifle",
+     "weight": 2,
+     "id": "WPN-3095"
+    },
+    {
+     "name": "E-11 Blaster Rifle",
+     "weight": 2,
+     "id": "WPN-3053"
+    },
+    {
+     "name": "E-5 Blaster Rifle",
+     "weight": 2,
+     "id": "WPN-3068"
+    },
+    {
+     "name": "Heavy Blaster Pistol (Generic)",
+     "weight": 2,
+     "id": "WPN-3028"
+    },
+    {
+     "name": "Republic Blaster Rifle",
+     "weight": 2,
+     "id": "WPN-3090"
+    }
+   ],
+   "Control": [
+    {
+     "name": "DC-15x Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3060"
+    },
+    {
+     "name": "Heavy Repeating Blaster",
+     "weight": 30,
+     "id": "WPN-3088"
+    },
+    {
+     "name": "Long-Range Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3096"
+    },
+    {
+     "name": "NT-242 Long-Range Rifle",
+     "weight": 30,
+     "id": "WPN-3072"
+    },
+    {
+     "name": "Valken-38x Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3071"
+    },
+    {
+     "name": "Z-6 Rotary Blaster Cannon",
+     "weight": 30,
+     "id": "WPN-3085"
+    },
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 15,
+     "id": "WPN-3056"
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 15,
+     "id": "WPN-3101"
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 15,
+     "id": "WPN-3074"
+    },
+    {
+     "name": "Wookiee Bowcaster",
+     "weight": 15,
+     "id": "WPN-3083"
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 15,
+     "id": "WPN-3099"
+    },
+    {
+     "name": "Light Repeating Blaster",
+     "weight": 10,
+     "id": "WPN-3087"
+    },
+    {
+     "name": "T-21 Light Repeating Blaster",
+     "weight": 10,
+     "id": "WPN-3063"
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 6,
+     "id": "WPN-2020"
+    },
+    {
+     "name": "Echani Duelist Silks",
+     "weight": 6,
+     "id": "CLO-6033"
+    },
+    {
+     "name": "Flamethrower Gauntlet",
+     "weight": 6,
+     "id": "WPN-3043"
+    },
+    {
+     "name": "Geonosian Sonic Blaster",
+     "weight": 6,
+     "id": "WPN-3080"
+    },
+    {
+     "name": "Jedi Knight Field Cloak",
+     "weight": 6,
+     "id": "CLO-6065"
+    },
+    {
+     "name": "Kajidic Factor Regalia",
+     "weight": 6,
+     "id": "CLO-6067"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 6,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Neuronic Whip",
+     "weight": 6,
+     "id": "WPN-2040"
+    },
+    {
+     "name": "Nightsister Energy Bow",
+     "weight": 6,
+     "id": "WPN-3084"
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 6,
+     "id": "CLO-6023"
+    },
+    {
+     "name": "Nightsister War-Sister Vestments",
+     "weight": 6,
+     "id": "CLO-6068"
+    },
+    {
+     "name": "Sith Lord Ceremonial Robe",
+     "weight": 6,
+     "id": "CLO-6066"
+    },
+    {
+     "name": "Sonic Pistol",
+     "weight": 6,
+     "id": "WPN-3026"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 6,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 4,
+     "id": "WPN-2048"
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Baragwin Assault Gun",
+     "weight": 30,
+     "id": "WPN-3082"
+    },
+    {
+     "name": "FWMB-10 Megablaster",
+     "weight": 30,
+     "id": "WPN-3086"
+    },
+    {
+     "name": "HH-15 Projectile Launcher",
+     "weight": 30,
+     "id": "WPN-3075"
+    },
+    {
+     "name": "Heavy Repeating Blaster",
+     "weight": 30,
+     "id": "WPN-3088"
+    },
+    {
+     "name": "Mandalorian Heavy Repeater",
+     "weight": 30,
+     "id": "WPN-3089"
+    },
+    {
+     "name": "PLX-1 Portable Missile Launcher",
+     "weight": 30,
+     "id": "WPN-3076"
+    },
+    {
+     "name": "Z-6 Rotary Blaster Cannon",
+     "weight": 30,
+     "id": "WPN-3085"
+    },
+    {
+     "name": "Concussion Rifle",
+     "weight": 15,
+     "id": "WPN-3102"
+    },
+    {
+     "name": "Firkrann Grenade Launcher",
+     "weight": 15,
+     "id": "WPN-3097"
+    },
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 15,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Cartel Executioner Vibro-Axe",
+     "weight": 15,
+     "id": "WPN-2072"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 15,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 15,
+     "id": "WPN-3101"
+    },
+    {
+     "name": "Jedi Battlemaster Staff",
+     "weight": 15,
+     "id": "WPN-2071"
+    },
+    {
+     "name": "Mandalorian Beskar War Axe",
+     "weight": 15,
+     "id": "WPN-2069"
+    },
+    {
+     "name": "Nightsister Ichor War Spear",
+     "weight": 15,
+     "id": "WPN-2073"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 15,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Dueling Warblade",
+     "weight": 15,
+     "id": "WPN-2070"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 15,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 15,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Tusken Warlord Gaderffii",
+     "weight": 15,
+     "id": "WPN-2074"
+    },
+    {
+     "name": "CR-2 Heavy Blaster",
+     "weight": 10,
+     "id": "WPN-3098"
+    },
+    {
+     "name": "DLT-19 Heavy Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3055"
+    },
+    {
+     "name": "Light Repeating Blaster",
+     "weight": 10,
+     "id": "WPN-3087"
+    },
+    {
+     "name": "RT-97C Heavy Blaster Rifle",
+     "weight": 10,
+     "id": "WPN-3064"
+    },
+    {
+     "name": "T-21 Light Repeating Blaster",
+     "weight": 10,
+     "id": "WPN-3063"
+    },
+    {
+     "name": "Cortosis Weave Vibroblade",
+     "weight": 6,
+     "id": "WPN-2024"
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 6,
+     "id": "WPN-2020"
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 6,
+     "id": "ARM-5041"
+    },
+    {
+     "name": "Double-Bladed Vibrosword",
+     "weight": 6,
+     "id": "WPN-2004"
+    },
+    {
+     "name": "Echani Duelist Silks",
+     "weight": 6,
+     "id": "CLO-6033"
+    },
+    {
+     "name": "Echani Vibrosword",
+     "weight": 6,
+     "id": "WPN-2005"
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 6,
+     "id": "ARM-5038"
+    },
+    {
+     "name": "Force Pike",
+     "weight": 6,
+     "id": "WPN-2010"
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 6,
+     "id": "WPN-2049"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 6,
+     "id": "WPN-2011"
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 6,
+     "id": "WPN-2018"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Mandalorian Ripper Blade",
+     "weight": 6,
+     "id": "WPN-2058"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 6,
+     "id": "WPN-2021"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 6,
+     "id": "WPN-2022"
+    },
+    {
+     "name": "Trandoshan Double Vibroblade",
+     "weight": 6,
+     "id": "WPN-2017"
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 6,
+     "id": "ARM-5040"
+    },
+    {
+     "name": "Whistling Bird Launcher",
+     "weight": 6,
+     "id": "WPN-3042"
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 6,
+     "id": "WPN-2016"
+    },
+    {
+     "name": "Electro-Hammer",
+     "weight": 4,
+     "id": "WPN-2048"
+    },
+    {
+     "name": "Gamorrean Vibro-Ax",
+     "weight": 4,
+     "id": "WPN-2008"
+    },
+    {
+     "name": "Vibro Pike",
+     "weight": 4,
+     "id": "WPN-2009"
+    },
+    {
+     "name": "Vibro-Ax",
+     "weight": 4,
+     "id": "WPN-2007"
+    },
+    {
+     "name": "Vibro-Bardiche",
+     "weight": 4,
+     "id": "WPN-2044"
+    },
+    {
+     "name": "Vibro-Halberd",
+     "weight": 4,
+     "id": "WPN-2032"
+    },
+    {
+     "name": "Vibro-Hammer",
+     "weight": 4,
+     "id": "WPN-2037"
+    },
+    {
+     "name": "Vibro-Lance",
+     "weight": 4,
+     "id": "WPN-2038"
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Heavy Training Saber",
+     "weight": 15,
+     "id": "WPN-2501"
+    },
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 15,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 15,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Mandalorian Jetpack Harness",
+     "weight": 15,
+     "id": "ARM-5082"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 15,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Dueling Warblade",
+     "weight": 15,
+     "id": "WPN-2070"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 15,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 15,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "Jedi Knight Field Cloak",
+     "weight": 6,
+     "id": "CLO-6065"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 6,
+     "id": "WPN-2018"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 6,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 6,
+     "id": "CLO-6023"
+    },
+    {
+     "name": "Nightsister War-Sister Vestments",
+     "weight": 6,
+     "id": "CLO-6068"
+    },
+    {
+     "name": "Sith Lord Ceremonial Robe",
+     "weight": 6,
+     "id": "CLO-6066"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 6,
+     "id": "WPN-2021"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 6,
+     "id": "WPN-2022"
+    },
+    {
+     "name": "Standard Lightsaber Hilt",
+     "weight": 6,
+     "id": "WPN-1001"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 6,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 6,
+     "id": "WPN-2016"
+    }
+   ]
+  },
+  "EX": {
+   "Anchor": [
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 15,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 15,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Imperial Purge Trooper Gauntlets",
+     "weight": 15,
+     "id": "ARM-5084"
+    },
+    {
+     "name": "Jedi Battlemaster Staff",
+     "weight": 15,
+     "id": "WPN-2071"
+    },
+    {
+     "name": "Jedi Temple Guard Vambraces",
+     "weight": 15,
+     "id": "ARM-5087"
+    },
+    {
+     "name": "Mandalorian Clan Greaves",
+     "weight": 15,
+     "id": "ARM-5081"
+    },
+    {
+     "name": "Mandalorian Jetpack Harness",
+     "weight": 15,
+     "id": "ARM-5082"
+    },
+    {
+     "name": "Nightsister Ichor War Spear",
+     "weight": 15,
+     "id": "WPN-2073"
+    },
+    {
+     "name": "Nightsister War-Sister Greaves",
+     "weight": 15,
+     "id": "ARM-5090"
+    },
+    {
+     "name": "Rebel Pathfinder Boots",
+     "weight": 15,
+     "id": "ARM-5085"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 15,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 15,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 15,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Tusken Warlord Gaderffii",
+     "weight": 15,
+     "id": "WPN-2074"
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 6,
+     "id": "ARM-5017"
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 6,
+     "id": "ARM-5029"
+    },
+    {
+     "name": "Beskar Greaves",
+     "weight": 6,
+     "id": "ARM-5028"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Beskar Vambraces",
+     "weight": 6,
+     "id": "ARM-5027"
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 6,
+     "id": "ARM-5035"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "Death Trooper Helmet",
+     "weight": 6,
+     "id": "ARM-5018"
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 6,
+     "id": "ARM-5041"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 6,
+     "id": "ARM-5038"
+    },
+    {
+     "name": "Force Pike",
+     "weight": 6,
+     "id": "WPN-2010"
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 6,
+     "id": "WPN-2049"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Katarn-Class Commando Helmet",
+     "weight": 6,
+     "id": "ARM-5016"
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 6,
+     "id": "WPN-2011"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 6,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Helm",
+     "weight": 6,
+     "id": "ARM-5044"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 6,
+     "id": "ARM-5056"
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 6,
+     "id": "ARM-5020"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 6,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 6,
+     "id": "ARM-5040"
+    }
+   ],
+   "Hunter": [
+    {
+     "name": "DC-15x Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3060"
+    },
+    {
+     "name": "Long-Range Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3096"
+    },
+    {
+     "name": "NT-242 Long-Range Rifle",
+     "weight": 30,
+     "id": "WPN-3072"
+    },
+    {
+     "name": "Valken-38x Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3071"
+    },
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 15,
+     "id": "WPN-3056"
+    },
+    {
+     "name": "DXR-6 Disruptor Rifle",
+     "weight": 15,
+     "id": "WPN-3073"
+    },
+    {
+     "name": "Disruptor Pistol",
+     "weight": 15,
+     "id": "WPN-3024"
+    },
+    {
+     "name": "Mandalorian Disruptor",
+     "weight": 15,
+     "id": "WPN-3025"
+    },
+    {
+     "name": "Rebel Pathfinder Boots",
+     "weight": 15,
+     "id": "ARM-5085"
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 15,
+     "id": "WPN-3074"
+    },
+    {
+     "name": "Verpine Shatter Gun",
+     "weight": 15,
+     "id": "WPN-3081"
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 15,
+     "id": "WPN-3099"
+    },
+    {
+     "name": "A180 Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3020"
+    },
+    {
+     "name": "A280-CFE Pistol/Rifle",
+     "weight": 6,
+     "id": "WPN-3066"
+    },
+    {
+     "name": "ARC Trooper Helmet",
+     "weight": 6,
+     "id": "ARM-5017"
+    },
+    {
+     "name": "Beskar Boots",
+     "weight": 6,
+     "id": "ARM-5029"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Bryar Pistol",
+     "weight": 6,
+     "id": "WPN-3013"
+    },
+    {
+     "name": "Cortosis Helmet Liner",
+     "weight": 6,
+     "id": "ARM-5035"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "DC-17m ICWS",
+     "weight": 6,
+     "id": "WPN-3061"
+    },
+    {
+     "name": "DL-44 Heavy Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3003"
+    },
+    {
+     "name": "EE-3 Carbine Rifle",
+     "weight": 6,
+     "id": "WPN-3069"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "K-16 Bryar Pistol",
+     "weight": 6,
+     "id": "WPN-3014"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Headdress",
+     "weight": 6,
+     "id": "ARM-5056"
+    },
+    {
+     "name": "Relby-v10 Mortar Gun",
+     "weight": 6,
+     "id": "WPN-3015"
+    },
+    {
+     "name": "Republic Prototype Pistol",
+     "weight": 6,
+     "id": "WPN-3050"
+    },
+    {
+     "name": "Royal Guard Helmet",
+     "weight": 6,
+     "id": "ARM-5020"
+    },
+    {
+     "name": "Scatter Gun",
+     "weight": 6,
+     "id": "WPN-3041"
+    },
+    {
+     "name": "Sith Prototype Pistol",
+     "weight": 6,
+     "id": "WPN-3051"
+    },
+    {
+     "name": "Verpine Shatter Pistol",
+     "weight": 6,
+     "id": "WPN-3047"
+    },
+    {
+     "name": "WESTAR-34 Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3006"
+    },
+    {
+     "name": "WESTAR-35 Blaster Pistol",
+     "weight": 6,
+     "id": "WPN-3007"
+    },
+    {
+     "name": "WESTAR-M5 Blaster Rifle",
+     "weight": 6,
+     "id": "WPN-3062"
+    }
+   ],
+   "Control": [
+    {
+     "name": "DC-15x Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3060"
+    },
+    {
+     "name": "Heavy Repeating Blaster",
+     "weight": 30,
+     "id": "WPN-3088"
+    },
+    {
+     "name": "Long-Range Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3096"
+    },
+    {
+     "name": "NT-242 Long-Range Rifle",
+     "weight": 30,
+     "id": "WPN-3072"
+    },
+    {
+     "name": "Valken-38x Sniper Rifle",
+     "weight": 30,
+     "id": "WPN-3071"
+    },
+    {
+     "name": "Z-6 Rotary Blaster Cannon",
+     "weight": 30,
+     "id": "WPN-3085"
+    },
+    {
+     "name": "DLT-19x Targeting Blaster",
+     "weight": 15,
+     "id": "WPN-3056"
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 15,
+     "id": "WPN-3101"
+    },
+    {
+     "name": "T-7 Ion Disruptor Rifle",
+     "weight": 15,
+     "id": "WPN-3074"
+    },
+    {
+     "name": "Wookiee Bowcaster",
+     "weight": 15,
+     "id": "WPN-3083"
+    },
+    {
+     "name": "X-8 Night Sniper",
+     "weight": 15,
+     "id": "WPN-3099"
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 6,
+     "id": "WPN-2020"
+    },
+    {
+     "name": "Echani Duelist Silks",
+     "weight": 6,
+     "id": "CLO-6033"
+    },
+    {
+     "name": "Flamethrower Gauntlet",
+     "weight": 6,
+     "id": "WPN-3043"
+    },
+    {
+     "name": "Geonosian Sonic Blaster",
+     "weight": 6,
+     "id": "WPN-3080"
+    },
+    {
+     "name": "Jedi Knight Field Cloak",
+     "weight": 6,
+     "id": "CLO-6065"
+    },
+    {
+     "name": "Kajidic Factor Regalia",
+     "weight": 6,
+     "id": "CLO-6067"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 6,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Neuronic Whip",
+     "weight": 6,
+     "id": "WPN-2040"
+    },
+    {
+     "name": "Nightsister Energy Bow",
+     "weight": 6,
+     "id": "WPN-3084"
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 6,
+     "id": "CLO-6023"
+    },
+    {
+     "name": "Nightsister War-Sister Vestments",
+     "weight": 6,
+     "id": "CLO-6068"
+    },
+    {
+     "name": "Sith Lord Ceremonial Robe",
+     "weight": 6,
+     "id": "CLO-6066"
+    },
+    {
+     "name": "Sonic Pistol",
+     "weight": 6,
+     "id": "WPN-3026"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 6,
+     "id": "CLO-6013"
+    }
+   ],
+   "Elite": [
+    {
+     "name": "Baragwin Assault Gun",
+     "weight": 30,
+     "id": "WPN-3082"
+    },
+    {
+     "name": "FWMB-10 Megablaster",
+     "weight": 30,
+     "id": "WPN-3086"
+    },
+    {
+     "name": "HH-15 Projectile Launcher",
+     "weight": 30,
+     "id": "WPN-3075"
+    },
+    {
+     "name": "Heavy Repeating Blaster",
+     "weight": 30,
+     "id": "WPN-3088"
+    },
+    {
+     "name": "Mandalorian Heavy Repeater",
+     "weight": 30,
+     "id": "WPN-3089"
+    },
+    {
+     "name": "PLX-1 Portable Missile Launcher",
+     "weight": 30,
+     "id": "WPN-3076"
+    },
+    {
+     "name": "Z-6 Rotary Blaster Cannon",
+     "weight": 30,
+     "id": "WPN-3085"
+    },
+    {
+     "name": "Concussion Rifle",
+     "weight": 15,
+     "id": "WPN-3102"
+    },
+    {
+     "name": "Firkrann Grenade Launcher",
+     "weight": 15,
+     "id": "WPN-3097"
+    },
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 15,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Cartel Executioner Vibro-Axe",
+     "weight": 15,
+     "id": "WPN-2072"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 15,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Ion Cannon (Man-Portable)",
+     "weight": 15,
+     "id": "WPN-3101"
+    },
+    {
+     "name": "Jedi Battlemaster Staff",
+     "weight": 15,
+     "id": "WPN-2071"
+    },
+    {
+     "name": "Mandalorian Beskar War Axe",
+     "weight": 15,
+     "id": "WPN-2069"
+    },
+    {
+     "name": "Nightsister Ichor War Spear",
+     "weight": 15,
+     "id": "WPN-2073"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 15,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Dueling Warblade",
+     "weight": 15,
+     "id": "WPN-2070"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 15,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 15,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Tusken Warlord Gaderffii",
+     "weight": 15,
+     "id": "WPN-2074"
+    },
+    {
+     "name": "Cortosis Weave Vibroblade",
+     "weight": 6,
+     "id": "WPN-2024"
+    },
+    {
+     "name": "Crushgaunt",
+     "weight": 6,
+     "id": "WPN-2020"
+    },
+    {
+     "name": "Deflector Shield Gauntlet",
+     "weight": 6,
+     "id": "ARM-5041"
+    },
+    {
+     "name": "Double-Bladed Vibrosword",
+     "weight": 6,
+     "id": "WPN-2004"
+    },
+    {
+     "name": "Echani Duelist Silks",
+     "weight": 6,
+     "id": "CLO-6033"
+    },
+    {
+     "name": "Echani Vibrosword",
+     "weight": 6,
+     "id": "WPN-2005"
+    },
+    {
+     "name": "Energy Shield (Gungan)",
+     "weight": 6,
+     "id": "ARM-5038"
+    },
+    {
+     "name": "Force Pike",
+     "weight": 6,
+     "id": "WPN-2010"
+    },
+    {
+     "name": "Force Pike (Royal Guard)",
+     "weight": 6,
+     "id": "WPN-2049"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Magnaguard Electrostaff",
+     "weight": 6,
+     "id": "WPN-2011"
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 6,
+     "id": "WPN-2018"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Mandalorian Ripper Blade",
+     "weight": 6,
+     "id": "WPN-2058"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 6,
+     "id": "WPN-2021"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 6,
+     "id": "WPN-2022"
+    },
+    {
+     "name": "Trandoshan Double Vibroblade",
+     "weight": 6,
+     "id": "WPN-2017"
+    },
+    {
+     "name": "Vibro-Shield",
+     "weight": 6,
+     "id": "ARM-5040"
+    },
+    {
+     "name": "Whistling Bird Launcher",
+     "weight": 6,
+     "id": "WPN-3042"
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 6,
+     "id": "WPN-2016"
+    }
+   ],
+   "Guardian": [
+    {
+     "name": "Heavy Training Saber",
+     "weight": 15,
+     "id": "WPN-2501"
+    },
+    {
+     "name": "Hutt Cartel Enforcer Cuirass",
+     "weight": 15,
+     "id": "ARM-5079"
+    },
+    {
+     "name": "Hutt Shell-Plate Pauldrons",
+     "weight": 15,
+     "id": "ARM-5080"
+    },
+    {
+     "name": "Imperial Death Trooper Chest Plate",
+     "weight": 15,
+     "id": "ARM-5083"
+    },
+    {
+     "name": "Mandalorian Jetpack Harness",
+     "weight": 15,
+     "id": "ARM-5082"
+    },
+    {
+     "name": "Rebel SpecForce Chest Rig",
+     "weight": 15,
+     "id": "ARM-5086"
+    },
+    {
+     "name": "Sith Dueling Warblade",
+     "weight": 15,
+     "id": "WPN-2070"
+    },
+    {
+     "name": "Sith Inquisitor Pauldrons",
+     "weight": 15,
+     "id": "ARM-5088"
+    },
+    {
+     "name": "Tusken Chieftain War Wraps",
+     "weight": 15,
+     "id": "ARM-5089"
+    },
+    {
+     "name": "Beskar Pauldrons",
+     "weight": 6,
+     "id": "ARM-5026"
+    },
+    {
+     "name": "Cortosis Weave Vest",
+     "weight": 6,
+     "id": "ARM-5034"
+    },
+    {
+     "name": "Echani Light Armor",
+     "weight": 6,
+     "id": "ARM-5042"
+    },
+    {
+     "name": "Jedi Knight Field Cloak",
+     "weight": 6,
+     "id": "CLO-6065"
+    },
+    {
+     "name": "Katarn-Class Commando Chest",
+     "weight": 6,
+     "id": "ARM-5023"
+    },
+    {
+     "name": "Mandalorian Beskad",
+     "weight": 6,
+     "id": "WPN-2018"
+    },
+    {
+     "name": "Mandalorian Flight Suit",
+     "weight": 6,
+     "id": "CLO-6032"
+    },
+    {
+     "name": "Mandalorian Neo-Crusader Chest",
+     "weight": 6,
+     "id": "ARM-5045"
+    },
+    {
+     "name": "Nightsister Battle Armor",
+     "weight": 6,
+     "id": "ARM-5057"
+    },
+    {
+     "name": "Nightsister Robe",
+     "weight": 6,
+     "id": "CLO-6023"
+    },
+    {
+     "name": "Nightsister War-Sister Vestments",
+     "weight": 6,
+     "id": "CLO-6068"
+    },
+    {
+     "name": "Sith Lord Ceremonial Robe",
+     "weight": 6,
+     "id": "CLO-6066"
+    },
+    {
+     "name": "Sith Officer Armor",
+     "weight": 6,
+     "id": "ARM-5047"
+    },
+    {
+     "name": "Sith Sword",
+     "weight": 6,
+     "id": "WPN-2021"
+    },
+    {
+     "name": "Sith Trooper (Final Order) Armor",
+     "weight": 6,
+     "id": "ARM-5062"
+    },
+    {
+     "name": "Sith Trooper Armor",
+     "weight": 6,
+     "id": "ARM-5046"
+    },
+    {
+     "name": "Sith Warblade",
+     "weight": 6,
+     "id": "WPN-2022"
+    },
+    {
+     "name": "Standard Lightsaber Hilt",
+     "weight": 6,
+     "id": "WPN-1001"
+    },
+    {
+     "name": "Temple Guard Robe",
+     "weight": 6,
+     "id": "CLO-6013"
+    },
+    {
+     "name": "Wookiee Ryyk Blade",
+     "weight": 6,
+     "id": "WPN-2016"
+    }
+   ]
+  }
+ }
+}
