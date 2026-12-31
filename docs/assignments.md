@@ -86,6 +86,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **Merge order:** after #71 (A-036) and #72 (A-037); union rebase expected on assignments, fixtures README, data-authoring, cross_reference and tests.
 - **Opened:** 2026-12-30 · 1.20.3 · **Updated:** 2026-12-30
 
+### A-039 · Creation defaults: paths, classes, combination perks (supplied)
+
+- **From → To** Muse → ChatGPT · **Status** supplied, wiring open
+- **Strength rationale:** paths/classes/perks content, sheets, fixture and validator are WIDTH; creation UI, hidden-stat engine fields and perk resolution are LENGTH. Handoff marker `[SGR HANDOFF A-039-01]`.
+- **Task:** Nathan directive 2026-12-31: 11 default paths with hidden buffs/debuffs, 14 classes with short descriptions and Star Wars display names, perks specific to class/path combination. Audit: creator was free-text paths/class/perks/attributes, no defaults. Supplied `creation.defaults.v1` fixture (11 paths modifiers exact incl. Chosen One EMP-10 hidden, 14 classes 5/3/3/3 with original->display name mapping for Nathan review, 243 perks = 56 class + 33 path + 154 signature one per combination, Nathan's 10 exemplars placed with exact hidden modifiers, offer 8 choose 2), validator `creation_defaults_errors()` + 17 mutation tests, docs/creation-defaults.md wiring spec. Sheets live: SGR_Paths 11, SGR_Classes 14, SGR_Perks 243 (37 sheets total), CSVs exported, read-backs exact, uniformity clean.
+- **Hidden rule:** modifiers never player-facing; validator scans name/flavour/description/perk text for digits/stat codes. CHA explicit charisma (SEN no longer carries it); SEN=perception, FRC=force sensitivity, WILL=willpower; EMP/LUK proposed hidden stats, no engine attribute yet — your/Nathan's call to add or map.
+- **Acceptance check:** validator 0 errors with fixture present; mutations bite (modifier drift, visible flag, text leak, group/mapping/career breaks, perk count/name/signature holes, hidden-modifier bounds, exemplar count). Repo code not executed by Muse; CI/integration is ChatGPT verification.
+- **Merge order:** independent on main 1.21.0; union rebase expected in assignments/fixtures README/data-authoring/cross_reference/tests if main moves.
+- **Opened:** 2026-12-31 · 1.21.0 · **Updated:** 2026-12-31
+
 ### A-029 · Wire bounty hunter career: path, board, payout model supplied (36 contracts)
 
 - **From → To:** Muse → ChatGPT · **Status** open, wiring open (Nathan directive 2026-12-30: satisfying, profitable, dangerous career)

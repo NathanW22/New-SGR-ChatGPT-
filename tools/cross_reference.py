@@ -7720,6 +7720,20 @@ def check(root):
                       're-review the A-036 suite')
 
 
+
+    # --- creation defaults fixture (A-039) ---------------------------
+    # 11 paths (hidden modifiers), 14 classes, 243 perks (154 signature).
+    # Presence-aware; creation UI wiring is ChatGPT LENGTH.
+    creation_src = _read(root, 'test/fixtures/creation_defaults.v1.json')
+    if creation_src:
+        creation_fixture, creation_dupes = _json_no_dupes(creation_src)
+        if creation_dupes:
+            rep.error('creation.defaults', 'creation_defaults',
+                      f'fixture has duplicate keys {creation_dupes}')
+        for check_name, key, message in \
+                creation_defaults_errors(creation_fixture):
+            rep.error(check_name, key, message)
+
     # --- table manifest (A-038) --------------------------------------
     manifest_src = _read(root, 'test/fixtures/table_manifest.v1.json')
     if manifest_src:
@@ -10518,6 +10532,147 @@ def trigger_automation_errors(fixture):
     if 'magic' in text:
         errors.append((name, 'fixture',
                        'canon lint: the Force, never magic'))
+    return errors
+
+
+# --- creation defaults (A-039) ---------------------------------------
+# test/fixtures/creation_defaults.v1.json is creation.defaults.v1:
+# Nathan's 11 default paths (hidden modifiers, engine-only), 14 classes
+# (Star Wars display names, originals mapped), and perk pools specific
+# to class/path combination: 56 class + 33 path + 154 signature perks
+# (one per 14x11 combination). Player-facing strings must never carry
+# digits, stat codes or signed numbers: the buffs/debuffs are hidden
+# from the user. Creation UI wiring is ChatGPT LENGTH
+# (docs/creation-defaults.md).
+CREATION_PATH_MODIFIERS = {
+    'PTH-01': {'STR': 2}, 'PTH-02': {'CHA': 2}, 'PTH-03': {'INT': 2},
+    'PTH-04': {'AGI': 2}, 'PTH-05': {'FRC': 2}, 'PTH-06': {'EMP': 2},
+    'PTH-07': {'SEN': 2}, 'PTH-08': {'INT': 2, 'SEN': 5},
+    'PTH-09': {'FRC': 2, 'SEN': 5}, 'PTH-10': {'SEN': 2, 'INT': 5},
+    'PTH-11': {'LUK': 5, 'AGI': 5, 'INT': 5, 'CHA': 5, 'EMP': -10,
+               'ENG': 5, 'FRC': 5},
+}
+CREATION_CAREERS = {
+    'jedi_order', 'sith_collective', 'nightsister_clan',
+    'independent_force_adept', 'mandalorian_warrior', 'soldier_trooper',
+    'smuggler', 'covert_operative', 'crime_enforcer', 'aegis_agent',
+    'state_officer', 'pilot', 'slicer', 'engineer_crafter', 'medic',
+    'merchant_trader', 'diplomat', 'scout_ranger', 'archaeologist',
+    'beast_handler', 'droid_specialist', 'entertainer', 'gambler',
+    'dancer', 'companion', 'bounty_hunter',
+}
+
+
+def creation_defaults_errors(fixture):
+    """A-039 checks; returns [(check, key, message)]. Pure: no I/O."""
+    import re as _re
+    name = 'creation.defaults'
+    errors = []
+    if not isinstance(fixture, dict) \
+            or fixture.get('schema') != 'creation.defaults.v1':
+        return [(name, 'schema', 'schema must be creation.defaults.v1')]
+    paths = fixture.get('paths') or []
+    classes = fixture.get('classes') or []
+    perks = fixture.get('perks') or []
+    if [p.get('id') for p in paths] != [f'PTH-{i:02}' for i in range(1, 12)]:
+        errors.append((name, 'paths', 'exactly PTH-01..PTH-11 in order'))
+    if [c.get('id') for c in classes] != [f'CLS-{i:02}' for i in range(1, 15)]:
+        errors.append((name, 'classes', 'exactly CLS-01..CLS-14 in order'))
+    for p in paths:
+        if p.get('hidden_modifiers') != CREATION_PATH_MODIFIERS.get(p.get('id')):
+            errors.append((name, str(p.get('id')),
+                           'hidden modifiers must match Nathan table exactly'))
+        if p.get('modifiers_visible') is not False:
+            errors.append((name, str(p.get('id')),
+                           'modifiers_visible must be false (hidden from user)'))
+        for ref in p.get('career_affinities') or []:
+            if ref not in CREATION_CAREERS:
+                errors.append((name, str(p.get('id')),
+                               f'unknown career affinity {ref}'))
+    groups = [c.get('group') for c in classes]
+    if groups != (['frontline'] * 5 + ['stealth'] * 3
+                  + ['support'] * 3 + ['unique'] * 3):
+        errors.append((name, 'classes', 'groups must be 5/3/3/3 as Nathan grouped'))
+    mapping = {m.get('class_id'): m for m in fixture.get('name_mapping') or []}
+    for c in classes:
+        m = mapping.get(c.get('id')) or {}
+        if m.get('display') != c.get('name') \
+                or m.get('original') != c.get('original_name'):
+            errors.append((name, str(c.get('id')),
+                           'name_mapping must cover original -> display'))
+        for ref in c.get('career_mapping') or []:
+            if ref not in CREATION_CAREERS:
+                errors.append((name, str(c.get('id')),
+                               f'unknown career mapping {ref}'))
+        for ref in c.get('kit_affinities') or []:
+            if not _re.fullmatch(r'START-[A-Z]{4}-[12]', str(ref)):
+                errors.append((name, str(c.get('id')),
+                               f'kit affinity {ref} not a starting-kit ID'))
+        for ref in c.get('ability_affinities') or []:
+            if not _re.fullmatch(r'FRC-\d{4}', str(ref)):
+                errors.append((name, str(c.get('id')),
+                               f'ability affinity {ref} not an FRC ID'))
+    kinds = {}
+    for x in perks:
+        kinds[x.get('kind')] = kinds.get(x.get('kind'), 0) + 1
+    if kinds != {'class': 56, 'path': 33, 'signature': 154}:
+        errors.append((name, 'perks',
+                       f'perk kinds must be 56/33/154, got {kinds}'))
+    names = [x.get('name') for x in perks]
+    if len(names) != len(set(names)):
+        errors.append((name, 'perks', 'perk names must be unique'))
+    sig = {(x.get('class_id'), x.get('path_id')) for x in perks
+           if x.get('kind') == 'signature'}
+    want = {(c.get('id'), p.get('id')) for c in classes for p in paths}
+    if sig != want:
+        errors.append((name, 'signature',
+                       'exactly one signature perk per class/path combination'))
+    for c in classes:
+        pool = [x['id'] for x in perks
+                if x.get('kind') == 'class' and x.get('class_id') == c.get('id')]
+        if c.get('perk_pool') != pool or len(pool) != 4:
+            errors.append((name, str(c.get('id')), 'class perk pool must be its 4'))
+    for p in paths:
+        pool = [x['id'] for x in perks
+                if x.get('kind') == 'path' and x.get('path_id') == p.get('id')]
+        if p.get('perk_pool') != pool or len(pool) != 3:
+            errors.append((name, str(p.get('id')), 'path perk pool must be its 3'))
+    # Hidden-modifier enforcement: no digits/stat codes in player text.
+    leak = _re.compile(r'\d|\b(STR|CHA|INT|AGI|FRC|EMP|SEN|LUK|ENG|WILL)\b')
+    facing = []
+    for p in paths:
+        facing += [(p.get('id'), p.get(k)) for k in ('name', 'flavour', 'identity')]
+    for c in classes:
+        facing += [(c.get('id'), c.get(k)) for k in ('name', 'description')]
+    for x in perks:
+        facing += [(x.get('id'), x.get(k)) for k in ('name', 'effect', 'flavour')]
+    for key, text in facing:
+        if not isinstance(text, str) or not text.strip() or leak.search(text):
+            errors.append((name, str(key),
+                           'player-facing text leaks a number/stat code '
+                           'or is empty; modifiers stay hidden'))
+    for x in perks:
+        hm = x.get('hidden_modifiers') or {}
+        if not hm or any(k not in ('STR','CHA','INT','AGI','FRC','EMP','SEN',
+                                   'LUK','ENG','WILL')
+                         or not isinstance(v, int) or v == 0 or abs(v) > 5
+                         for k, v in hm.items()):
+            errors.append((name, str(x.get('id')),
+                           'perk hidden_modifiers must be stat codes, '
+                           'nonzero, within five'))
+        if x.get('hidden_risk') not in ('-', 'corruption_risk',
+                                        'corruption_risk_high'):
+            errors.append((name, str(x.get('id')), 'hidden_risk token invalid'))
+    exemplars = [x for x in perks if x.get('exemplar')]
+    if len(exemplars) != 10:
+        errors.append((name, 'exemplars',
+                       f'Nathan 10 perk exemplars required, got {len(exemplars)}'))
+    rules = fixture.get('choice_rules') or {}
+    if rules.get('choose') != 2 or '8' not in str(rules.get('perk_pool_offered')):
+        errors.append((name, 'choice_rules', 'offer 8 (1+4+3), choose 2'))
+    text = json.dumps(fixture).lower()
+    if 'magic' in text:
+        errors.append((name, 'fixture', 'canon lint: the Force, never magic'))
     return errors
 
 

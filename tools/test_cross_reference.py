@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSION_REVIEW, CAREER_EXISTING_PATHS, CAREER_GENERAL,
+from cross_reference import (creation_defaults_errors, gate_site_errors, staged_gate_source, NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSION_REVIEW, CAREER_EXISTING_PATHS, CAREER_GENERAL,
                              CAREER_INCOME, PLACE_KINDS, PLACE_LABELS,
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
@@ -1642,6 +1642,46 @@ class TableManifestTests(unittest.TestCase):
             self.assertTrue(table_manifest_errors(fixture, existing))
         fixture = self._load()
         self.assertTrue(table_manifest_errors(fixture, set()))
+
+
+
+class CreationDefaultsTests(unittest.TestCase):
+    """A-039 creation defaults (creation.defaults.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'creation_defaults.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        self.assertEqual(creation_defaults_errors(self._load()), [])
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m.update(schema='creation.defaults.v0'),
+            lambda m: m['paths'][0]['hidden_modifiers'].update(STR=3),
+            lambda m: m['paths'][10]['hidden_modifiers'].update(EMP=0),
+            lambda m: m['paths'][0].update(modifiers_visible=True),
+            lambda m: m['paths'][0].update(flavour='STR+2 forever'),
+            lambda m: m['classes'][0].update(group='stealth'),
+            lambda m: m['classes'][0].update(name='Renamed'),
+            lambda m: m['classes'][0]['career_mapping'].append('nope'),
+            lambda m: m['perks'].pop(),
+            lambda m: m['perks'][0].update(name=m['perks'][1]['name']),
+            lambda m: [x.update(path_id='PTH-02') for x in m['perks']
+                       if x['id'] == 'PRK-SIG-CLS-01-PTH-01'],
+            lambda m: m['perks'][0].update(flavour='Gain 5 power'),
+            lambda m: m['perks'][0].update(hidden_modifiers={}),
+            lambda m: m['perks'][0].update(hidden_modifiers={'STR': 9}),
+            lambda m: m['perks'][0].update(hidden_risk='doom'),
+            lambda m: m['choice_rules'].update(choose=3),
+            lambda m: m['classes'][0].update(perk_pool=[]),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            self.assertTrue(creation_defaults_errors(fixture))
 
 
 if __name__ == '__main__':
