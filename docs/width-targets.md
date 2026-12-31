@@ -12,7 +12,7 @@ D-011 · 1.20.0 · 0/24 · `test/fixtures/impression_sources.json` · source `to
 
 ## public_event.v1
 
-D-012 · 1.21.0 · 4/32 live templates at `assets/public_events.json`. Stable PE plus three digits, unique. Each row carries site, warning, duration, trace, sign, active, aftermath, option, minutes, item and result. All times in positive integer campaign minutes. Use an existing gear name or null. Preserve PE001–PE004 and their site vocabulary. Reserve new site types for provisional fixtures. See [issue 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43) for the 58 remaining test combinations across entry, ambush and settlement. Name each fixture after its contract, with source `tools/public_events.py`.
+D-012 · 1.21.0 · 32/32 distinct causes (4 live templates at `assets/public_events.json` plus 28 provisional PE005–PE032 in `test/fixtures/public_event.templates.v1.json`), entry 24/24, ambush 18/18 and settlement 16/16 in the matching `public_event.entry.v1`, `public_event.ambush.v1` and `public_event.settlement.v1` fixtures; supplied, awaiting ChatGPT review and wiring (A-019). Stable PE plus three digits, unique. Each row carries site, warning, duration, trace, sign, active, aftermath, option, minutes, item and result. All times in positive integer campaign minutes. Use an existing gear name or null. Preserve PE001–PE004 and their site vocabulary. Reserve new site types for provisional fixtures. See [issue 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43) for the 58 remaining test combinations across entry, ambush and settlement. Name each fixture after its contract, with source `tools/public_events.py`.
 
 ## reunion.knowledge.v1
 

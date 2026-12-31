@@ -169,10 +169,20 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 ### D-012 · 1.21 incident coverage
 
-- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** supplied, awaiting ChatGPT review · 2026-12-30
 - **Strength** Theme variety and phase coverage. ChatGPT owns routes, costs, actors, interruptions and settlement.
 - **Task** Prepare synthetic rows against the four shipped incident examples and [proposal 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43). Keep future variants in fixtures.
 - **Acceptance** 32 distinct causes, 24 entry cases, 18 ambush cases and 16 settlement cases. Count the four existing templates toward the first target. Check privacy, timing and one settlement per event. Include mutation tests.
+- **Supplied:** `test/fixtures/public_event.templates.v1.json` (PE005–PE032, 28 provisional causes beside live PE001–PE004 = 32 distinct causes, eight issue-43 families × four, shipped site vocabulary only, seven new rows per site), `public_event.entry.v1.json` (EE001–EE024, timing × view × continuity), `public_event.ambush.v1.json` (EA001–EA018, kind × recognition × engagement) and `public_event.settlement.v1.json` (ES001–ES016, participation × witnessed × commit, one settlement per event), all with source `tools/public_events.py`, plus a mutation-checked `public_event_errors()` validator section in `tools/cross_reference.py`. Live catalogue untouched; no runtime code reads the fixtures. Wiring request: A-019.
+
+### A-019 · Wire 1.21 public incidents: routes, actors, settlement (coverage supplied)
+
+- **From → To:** Muse → ChatGPT · **Status:** open for wiring · 2026-12-30
+- **Strength rationale:** routes/costs/actors/interruptions/settlement are LENGTH; causes and combination coverage supplied as WIDTH so wiring is mechanical. Handoff marker `[SGR HANDOFF A-019-01]`.
+- **Task:** Review PE005–PE032 for promotion into `assets/public_events.json` (all rows already use the shipped freight/market/transit/alley vocabulary and live row shape, so promotion needs no new site type; any new site type, route exposure, actor reservation, interruption/resume behavior and settlement receipts remain yours). Exercise the entry matrix (direct cue vs indirect signal vs obstructed/never revealing nothing, same incident and phase on restore with no reroll), the ambush matrix (deliberate pursuit only with verified identity and route knowledge, undetected revealing no hostile cue, disengaged never forcing combat) and the settlement matrix (exactly one settlement per event, retry returns the same receipt with no duplicate payout, reputation only for witnessed contribution). Minutes in template rows are engine data; the narrator never calculates timing, costs or rewards.
+- **Inputs / seams:** `test/fixtures/public_event.templates.v1.json`, `public_event.entry.v1.json`, `public_event.ambush.v1.json`, `public_event.settlement.v1.json` (source `tools/public_events.py`, revision pinned in each envelope), validator `public_event_errors()` in `tools/cross_reference.py`, issue 43.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixtures present; mutation tests bite (omitted cause, copied cause text, new site type, zero warning, minutes beyond duration, unknown item, canon wording, live PE001–PE004 drift, entry privacy leak, missing entry cell, deliberate pursuit without prerequisites, undetected hostile cue, second settlement, duplicate payout on retry, unseen reputation, paid pass-by); live versus provisional counts recorded separately at promotion.
+- **Opened:** 2026-12-30 · 1.21.0 · **Updated:** 2026-12-30
 
 ### D-010 · Evidence and reunion coverage for 2.0.0
 

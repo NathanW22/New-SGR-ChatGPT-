@@ -11,6 +11,7 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              force_vocabulary_errors,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
+                             public_event_errors,
                              transfer_parity_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -195,6 +196,133 @@ class PrefillFixtureTests(unittest.TestCase):
         self.assertIn('reunion.knowledge',
                       self._checks(reunion_knowledge_errors(mutated)))
 
+
+    def test_public_event_addition_and_mutations(self):
+        import copy
+        templates = self._load('public_event.templates.v1.json')
+        entry = self._load('public_event.entry.v1.json')
+        ambush = self._load('public_event.ambush.v1.json')
+        settlement = self._load('public_event.settlement.v1.json')
+        live = json.loads(
+            (ROOT / 'assets/public_events.json')
+            .read_text(encoding='utf-8'))['rows']
+        gear = {'Repair kit', 'Engineering toolkit', 'Comlink',
+                'Secure communicator', 'Encrypted datapad'}
+        gear |= {row['name'] for row in
+                 self._load('consumables.json')['consumables']}
+        gear |= set(json.loads(
+            (ROOT / 'assets/gear_registry.json')
+            .read_text(encoding='utf-8')).get('gear', {}))
+
+        def errors(t=templates, e=entry, a=ambush, s=settlement,
+                   rows=live, names=gear):
+            return public_event_errors(t, e, a, s, rows, names)
+
+        self.assertEqual(errors(), [])
+        self.assertEqual(len(live) + len(templates['rows']), 32)
+        self.assertEqual(
+            [len(f['rows']) for f in (entry, ambush, settlement)],
+            [24, 18, 16])
+        # Canonical bytes regenerate twice, identical to shipped.
+        for fixture, filename in (
+                (templates, 'public_event.templates.v1.json'),
+                (entry, 'public_event.entry.v1.json'),
+                (ambush, 'public_event.ambush.v1.json'),
+                (settlement, 'public_event.settlement.v1.json')):
+            shipped = (ROOT / 'test/fixtures' / filename) \
+                .read_text(encoding='utf-8')
+            for _ in range(2):
+                self.assertEqual(
+                    json.dumps(fixture, indent=2) + '\n', shipped)
+        # Omitted provisional cause fails the 32-cause count.
+        mutated = copy.deepcopy(templates)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('public_event.templates',
+                      self._checks(errors(t=mutated)))
+        # A copied cause cannot inflate the distinct count.
+        mutated = copy.deepcopy(templates)
+        mutated['rows'][1]['active'] = mutated['rows'][0]['active']
+        self.assertIn('public_event.templates',
+                      self._checks(errors(t=mutated)))
+        # A new site type stays out of the shipped vocabulary.
+        mutated = copy.deepcopy(templates)
+        mutated['rows'][0]['site'] = 'cantina'
+        self.assertIn('public_event.templates',
+                      self._checks(errors(t=mutated)))
+        # Timing: zero warning and minutes beyond duration fail.
+        mutated = copy.deepcopy(templates)
+        mutated['rows'][0]['warning'] = 0
+        mutated['rows'][1]['minutes'] = \
+            mutated['rows'][1]['duration'] + 1
+        self.assertIn('public_event.templates',
+                      self._checks(errors(t=mutated)))
+        # Unknown item and canon-breaking wording fail.
+        mutated = copy.deepcopy(templates)
+        mutated['rows'][0]['item'] = 'Imaginary gadget'
+        mutated['rows'][1]['result'] = 'A magic fix settles it.'
+        self.assertIn('public_event.templates',
+                      self._checks(errors(t=mutated)))
+        # Live PE001-PE004 drift fails; provisional rows never
+        # rewrite the shipped catalogue.
+        mutated_live = copy.deepcopy(live)
+        mutated_live[0]['site'] = 'market'
+        self.assertIn('public_event.templates',
+                      self._checks(errors(rows=mutated_live)))
+        # Entry privacy: never present and obstructed reveal
+        # nothing, and a leaked marker fails.
+        mutated = copy.deepcopy(entry)
+        never = next(r for r in mutated['rows']
+                     if r['timing'] == 'never')
+        never['visible'] = 'active_cue'
+        self.assertIn('public_event.entry',
+                      self._checks(errors(e=mutated)))
+        mutated = copy.deepcopy(entry)
+        mutated['rows'][0]['visible'] = 'PRIVATE_EE001'
+        self.assertIn('public_event.entry',
+                      self._checks(errors(e=mutated)))
+        # Entry matrix: a missing combination fails.
+        mutated = copy.deepcopy(entry)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('public_event.entry',
+                      self._checks(errors(e=mutated)))
+        # Ambush: deliberate pursuit without verified identity and
+        # route knowledge fails; undetected reveals no hostile cue.
+        mutated = copy.deepcopy(ambush)
+        deliberate = next(r for r in mutated['rows']
+                          if r['kind'] == 'deliberate')
+        deliberate['prerequisite'] = 'observable_opportunity'
+        self.assertIn('public_event.ambush',
+                      self._checks(errors(a=mutated)))
+        mutated = copy.deepcopy(ambush)
+        mutated['rows'][0]['visible'] = 'hostile_cue'
+        self.assertIn('public_event.ambush',
+                      self._checks(errors(a=mutated)))
+        # Settlement: a second settlement, a duplicate payout on
+        # retry, and unseen reputation all fail.
+        mutated = copy.deepcopy(settlement)
+        mutated['rows'][0]['settlements'] = 2
+        self.assertIn('public_event.settlement',
+                      self._checks(errors(s=mutated)))
+        mutated = copy.deepcopy(settlement)
+        retry = next(r for r in mutated['rows']
+                     if r['commit'] == 'retry')
+        retry['expected'] = 'second_receipt|duplicate_payout'
+        self.assertIn('public_event.settlement',
+                      self._checks(errors(s=mutated)))
+        mutated = copy.deepcopy(settlement)
+        unseen = next(r for r in mutated['rows']
+                      if r['participation'] == 'intervene'
+                      and r['witnessed'] == 'unseen')
+        unseen['reputation'] = 'attributed_contribution'
+        self.assertIn('public_event.settlement',
+                      self._checks(errors(s=mutated)))
+        # Passing by pays nothing.
+        mutated = copy.deepcopy(settlement)
+        passing = next(r for r in mutated['rows']
+                       if r['participation'] == 'pass')
+        passing['reward_basis'] = 'contribution_once'
+        self.assertIn('public_event.settlement',
+                      self._checks(errors(s=mutated)))
 
     def test_force_abilities_addition_and_mutations(self):
         import copy

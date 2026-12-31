@@ -18,7 +18,9 @@ the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
 salvage corpus, unified policy), the engine input fixtures, and the
 portrait observation fixture (D-007 synthetic 5x4 matrix), and the
-reunion knowledge fixture (D-010 synthetic 3x2x2 matrix). It
+reunion knowledge fixture (D-010 synthetic 3x2x2 matrix), and
+the public event fixtures (D-012: 28 provisional causes beside
+the four live templates, entry/ambush/settlement matrices). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -824,6 +826,509 @@ def reunion_knowledge_errors(fixture):
     for row_id in sorted(set(canonical) - seen_ids):
         errors.append((name, row_id,
                        f'omitted approved reunion case {row_id}'))
+    return errors
+
+
+# public_event.*.v1 (D-012, 1.21.0): provisional incident coverage
+# against the four shipped templates in assets/public_events.json and
+# issue 43. PE001-PE004 stay live and unchanged; PE005-PE032 are
+# fixture-only causes, so 4 live + 28 provisional = 32 distinct
+# causes across the eight issue-43 families, four per family. Entry
+# (24), ambush (18) and settlement (16) pin the full combination
+# matrices. Privacy: visible cues never carry hidden causes,
+# participants or future phases, and every row carries a forbidden
+# private marker that must stay out of the public fields. Timing:
+# all template times are positive integer campaign minutes and the
+# response minutes never exceed the active duration. Settlement:
+# exactly one settlement per event; a retry returns the same
+# receipt and never pays twice. ChatGPT owns routes, costs, actors,
+# interruptions and settlement wiring; no runtime code reads these
+# fixtures and no new site type is introduced.
+PUBLIC_EVENT_SITES = ('freight', 'market', 'transit', 'alley')
+PUBLIC_EVENT_LIVE_SITES = {'PE001': 'freight', 'PE002': 'market',
+                           'PE003': 'transit', 'PE004': 'alley'}
+PUBLIC_EVENT_FAMILIES = {
+    'public_clash': ('PE001', 'PE005', 'PE006', 'PE007'),
+    'predatory': ('PE004', 'PE008', 'PE009', 'PE010'),
+    'personal_pursuit': ('PE011', 'PE012', 'PE013', 'PE014'),
+    'gate_emergency': ('PE015', 'PE016', 'PE017', 'PE018'),
+    'infrastructure_rescue': ('PE003', 'PE019', 'PE020', 'PE021'),
+    'civic_political': ('PE022', 'PE023', 'PE024', 'PE025'),
+    'prosperity_ordinary': ('PE002', 'PE026', 'PE027', 'PE028'),
+    'discovery': ('PE029', 'PE030', 'PE031', 'PE032'),
+}
+PUBLIC_EVENT_TEXT = ('sign', 'active', 'aftermath', 'option', 'result')
+PUBLIC_EVENT_TIMES = ('warning', 'duration', 'trace', 'minutes')
+PUBLIC_EVENT_ROW_KEYS = {'id', 'site', 'item', *PUBLIC_EVENT_TEXT,
+                         *PUBLIC_EVENT_TIMES}
+PUBLIC_EVENT_CANON_RE = (
+    r'\b(magic|magick|spell|wizard|sorcerer|vader|credits?|xp|loot|'
+    r'knights of the old republic|force unleashed|fallen order|'
+    r'battlefront|the old republic)\b')
+PUBLIC_EVENT_ENTRY_TIMING = ('before', 'during', 'aftermath', 'never')
+PUBLIC_EVENT_ENTRY_VIEW = ('direct', 'indirect', 'obstructed')
+PUBLIC_EVENT_ENTRY_CONTINUITY = ('continuous', 'restored')
+PUBLIC_EVENT_ENTRY_PHASE = {'before': 'sign', 'during': 'active',
+                            'aftermath': 'aftermath',
+                            'never': 'unobserved'}
+PUBLIC_EVENT_ENTRY_VISIBLE = {
+    ('before', 'direct'): 'sign_cue',
+    ('during', 'direct'): 'active_cue',
+    ('aftermath', 'direct'): 'aftermath_cue',
+    ('before', 'indirect'): 'indirect_signal',
+    ('during', 'indirect'): 'indirect_signal',
+    ('aftermath', 'indirect'): 'indirect_signal',
+}
+PUBLIC_EVENT_AMBUSH_KIND = ('bystander', 'opportunistic', 'deliberate')
+PUBLIC_EVENT_AMBUSH_RECOGNITION = ('undetected', 'suspected',
+                                   'recognized')
+PUBLIC_EVENT_AMBUSH_ENGAGEMENT = ('engaged', 'disengaged')
+PUBLIC_EVENT_AMBUSH_PREREQUISITE = {
+    'bystander': 'existing_conflict',
+    'opportunistic': 'observable_opportunity',
+    'deliberate': 'verified_identity|route_knowledge',
+}
+PUBLIC_EVENT_AMBUSH_BASIS = {
+    'bystander': 'other_party',
+    'opportunistic': 'observable_opportunity',
+    'deliberate': 'verified_pursuit',
+}
+PUBLIC_EVENT_AMBUSH_VISIBLE = {'undetected': 'ambient_only',
+                               'suspected': 'warning_cue',
+                               'recognized': 'hostile_cue'}
+PUBLIC_EVENT_AMBUSH_EXPECTED = {
+    ('undetected', 'engaged'): 'validated_surprise|stop_at_decision',
+    ('undetected', 'disengaged'): 'pass_unnoticed|no_forced_combat',
+    ('suspected', 'engaged'): 'warning_choice|no_surprise',
+    ('suspected', 'disengaged'): 'withdraw|no_forced_combat',
+    ('recognized', 'engaged'): 'combat_choices|stop_at_decision',
+    ('recognized', 'disengaged'): 'leave_open|no_forced_combat',
+}
+PUBLIC_EVENT_SETTLE_PARTICIPATION = ('intervene', 'observe', 'pass',
+                                     'return')
+PUBLIC_EVENT_SETTLE_WITNESSED = ('witnessed', 'unseen')
+PUBLIC_EVENT_SETTLE_COMMIT = ('original', 'retry')
+
+
+def _public_event_marker_errors(name, row, seen_markers):
+    errors = []
+    row_id = row.get('id')
+    forbidden = row.get('forbidden')
+    if not (isinstance(forbidden, list) and forbidden
+            and all(isinstance(m, str)
+                    and re.fullmatch(r'[A-Z][A-Z0-9_]+', m)
+                    for m in forbidden)):
+        return [(name, str(row_id),
+                 'forbidden must be a nonempty list of private '
+                 'marker strings')]
+    if len(set(forbidden)) != len(forbidden):
+        errors.append((name, str(row_id),
+                       'forbidden markers must be distinct'))
+    public = json.dumps(
+        {k: v for k, v in row.items() if k != 'forbidden'})
+    for marker in forbidden:
+        if marker in seen_markers:
+            errors.append((name, str(row_id),
+                           f'forbidden marker {marker} repeats '
+                           f'across rows'))
+        seen_markers.add(marker)
+        if marker in public:
+            errors.append((name, str(row_id),
+                           f'forbidden marker {marker} leaked into '
+                           f'the public row'))
+    return errors
+
+
+def _public_event_template_errors(name, row, gear_names):
+    errors = []
+    if not isinstance(row, dict):
+        return [(name, 'row', 'template row must be an object')]
+    row_id = row.get('id')
+    if set(row) != PUBLIC_EVENT_ROW_KEYS:
+        errors.append((name, str(row_id),
+                       'template row keys must be exactly id, site, '
+                       'warning, duration, trace, sign, active, '
+                       'aftermath, option, minutes, item, result'))
+    if row.get('site') not in PUBLIC_EVENT_SITES:
+        errors.append((name, str(row_id),
+                       f"site {row.get('site')!r} is not in the "
+                       f"shipped vocabulary {list(PUBLIC_EVENT_SITES)}; "
+                       f"new site types stay out until routes are "
+                       f"wired"))
+    times_ok = all(type(row.get(k)) is int
+                   and 0 < row[k] <= 1440
+                   for k in PUBLIC_EVENT_TIMES)
+    if not times_ok:
+        errors.append((name, str(row_id),
+                       'warning, duration, trace and minutes must '
+                       'be positive integer campaign minutes'))
+    elif row['minutes'] > row['duration']:
+        errors.append((name, str(row_id),
+                       'response minutes must not exceed the '
+                       'active duration'))
+    for field in PUBLIC_EVENT_TEXT:
+        value = row.get(field)
+        if not (isinstance(value, str)
+                and 0 < len(value.strip()) <= 320):
+            errors.append((name, str(row_id),
+                           f'{field} must be nonempty text of at '
+                           f'most 320 characters'))
+        elif re.search(PUBLIC_EVENT_CANON_RE, value, re.I):
+            errors.append((name, str(row_id),
+                           f'{field} breaks canon voice or grants '
+                           f'a reward; the Force is never magic and '
+                           f'incidents pay nothing by themselves'))
+    item = row.get('item')
+    if item is not None and item not in gear_names:
+        errors.append((name, str(row_id),
+                       f'item {item!r} is not an existing gear or '
+                       f'consumable name; use an existing name or '
+                       f'null'))
+    return errors
+
+
+def public_event_errors(templates, entry, ambush, settlement,
+                        live_rows, gear_names):
+    """D-012 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    live_rows are the shipped assets/public_events.json rows and
+    gear_names the resolvable gear/consumable names, both supplied
+    by the caller so mutations can simulate drift.
+    """
+    errors = []
+    gear_names = set(gear_names or ())
+    fixtures = (
+        (templates, 'public_event.templates.v1',
+         'public_event.templates', 28),
+        (entry, 'public_event.entry.v1', 'public_event.entry', 24),
+        (ambush, 'public_event.ambush.v1', 'public_event.ambush', 18),
+        (settlement, 'public_event.settlement.v1',
+         'public_event.settlement', 16),
+    )
+    rows_by_name = {}
+    for fixture, schema, name, count in fixtures:
+        errors.extend(_fixture_envelope_errors(
+            fixture, schema, 'tools/public_events.py', name))
+        if isinstance(fixture, dict) and set(fixture) != {
+                'schema', 'source', 'revision', 'rows'}:
+            errors.append((name, 'fixture',
+                           'fixture keys must be exactly schema, '
+                           'source, revision, rows'))
+        rows = fixture.get('rows') if isinstance(fixture, dict) \
+            else None
+        rows_by_name[name] = rows if isinstance(rows, list) else []
+        if isinstance(rows, list) and len(rows) != count:
+            errors.append((name, 'rows',
+                           f'{schema} must hold {count} rows, '
+                           f'got {len(rows)}'))
+    # Live templates are preserved exactly: PE001-PE004, shipped
+    # sites, valid rows. The provisional fixture never rewrites them.
+    name = 'public_event.templates'
+    live_ids = []
+    if not isinstance(live_rows, list):
+        errors.append((name, 'live',
+                       'live public event rows must be a list'))
+        live_rows = []
+    for position, row in enumerate(live_rows, start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'live',
+                           'live template row must be an object'))
+            continue
+        live_ids.append(row.get('id'))
+        if row.get('id') != f'PE{position:03d}' or position > 4:
+            errors.append((name, str(row.get('id')),
+                           'live templates must stay PE001-PE004 '
+                           'in order; new causes stay provisional'))
+        if PUBLIC_EVENT_LIVE_SITES.get(row.get('id')) != \
+                row.get('site'):
+            errors.append((name, str(row.get('id')),
+                           'live template site drifted from the '
+                           'shipped vocabulary pin'))
+        errors.extend(_public_event_template_errors(
+            name, row, gear_names))
+    if live_ids != ['PE001', 'PE002', 'PE003', 'PE004']:
+        errors.append((name, 'live',
+                       f'live templates must be PE001-PE004, '
+                       f'got {live_ids}'))
+    template_rows = rows_by_name[name]
+    template_ids = []
+    for position, row in enumerate(template_rows, start=5):
+        if not isinstance(row, dict):
+            errors.append((name, 'row',
+                           'template row must be an object'))
+            continue
+        template_ids.append(row.get('id'))
+        if row.get('id') != f'PE{position:03d}':
+            errors.append((name, str(row.get('id')),
+                           'provisional templates must stay '
+                           'PE005-PE032 in order'))
+        errors.extend(_public_event_template_errors(
+            name, row, gear_names))
+    all_ids = live_ids + template_ids
+    if len(set(all_ids)) != 32 or set(all_ids) != {
+            f'PE{n:03d}' for n in range(1, 33)}:
+        errors.append((name, 'causes',
+                       'distinct causes must total 32: the four '
+                       'live templates plus PE005-PE032'))
+    family_ids = [row_id for ids in PUBLIC_EVENT_FAMILIES.values()
+                  for row_id in ids]
+    if len(PUBLIC_EVENT_FAMILIES) != 8 or any(
+            len(ids) != 4
+            for ids in PUBLIC_EVENT_FAMILIES.values()) or \
+            sorted(family_ids) != [f'PE{n:03d}'
+                                   for n in range(1, 33)]:
+        errors.append((name, 'families',
+                       'eight issue-43 families must hold four '
+                       'distinct causes each, covering PE001-PE032'))
+    # Distinct causes: no phase text repeats across live or
+    # provisional rows, so a renamed copy cannot inflate the count.
+    for field in PUBLIC_EVENT_TEXT:
+        seen_text = {}
+        for row in list(live_rows) + list(template_rows):
+            if not isinstance(row, dict):
+                continue
+            value = row.get(field)
+            if not isinstance(value, str):
+                continue
+            key = value.strip().lower()
+            if key in seen_text:
+                errors.append((name, str(row.get('id')),
+                               f'{field} repeats {seen_text[key]}; '
+                               f'causes must be distinct'))
+            seen_text[key] = row.get('id')
+    valid_templates = set(all_ids)
+    # Entry: timing x view x continuity. Only a direct view reveals
+    # a phase cue; indirect reveals a signal, obstructed and never
+    # present reveal nothing. Continuity never rerolls or advances
+    # the phase.
+    name = 'public_event.entry'
+    seen_markers = set()
+    expected = [(timing, view, continuity)
+                for timing in PUBLIC_EVENT_ENTRY_TIMING
+                for view in PUBLIC_EVENT_ENTRY_VIEW
+                for continuity in PUBLIC_EVENT_ENTRY_CONTINUITY]
+    seen_combos = set()
+    for position, row in enumerate(rows_by_name[name], start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'entry row must be an object'))
+            continue
+        row_id = row.get('id')
+        if set(row) != {'id', 'template_id', 'timing', 'view',
+                        'continuity', 'phase', 'visible', 'resume',
+                        'forbidden', 'tags'}:
+            errors.append((name, str(row_id),
+                           'entry row keys must be exactly id, '
+                           'template_id, timing, view, continuity, '
+                           'phase, visible, resume, forbidden, tags'))
+        if row_id != f'EE{position:03d}':
+            errors.append((name, str(row_id),
+                           'entry rows must stay EE001-EE024 in '
+                           'matrix order'))
+        combo = (row.get('timing'), row.get('view'),
+                 row.get('continuity'))
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate entry combination {combo}'))
+        seen_combos.add(combo)
+        if position <= len(expected) and combo != expected[position - 1]:
+            errors.append((name, str(row_id),
+                           'entry row differs from the approved '
+                           'matrix pin (timing/view/continuity)'))
+        if row.get('template_id') not in valid_templates:
+            errors.append((name, str(row_id),
+                           f"template_id {row.get('template_id')!r} "
+                           f"is not a live or provisional cause"))
+        timing, view = row.get('timing'), row.get('view')
+        if row.get('phase') != PUBLIC_EVENT_ENTRY_PHASE.get(timing):
+            errors.append((name, str(row_id),
+                           'phase must follow timing; entry never '
+                           'advances or rewinds the incident'))
+        want_visible = PUBLIC_EVENT_ENTRY_VISIBLE.get(
+            (timing, view), 'none')
+        if row.get('visible') != want_visible:
+            errors.append((name, str(row_id),
+                           f'visible must be {want_visible} for '
+                           f'{timing} x {view}; hidden causes, '
+                           f'participants and future phases stay '
+                           f'private'))
+        if row.get('resume') != 'same_incident|same_phase|no_reroll':
+            errors.append((name, str(row_id),
+                           'resume must pin the same incident and '
+                           'phase with no reroll, continuous or '
+                           'restored'))
+        if row.get('tags') != 'entry|privacy|timing':
+            errors.append((name, str(row_id),
+                           "tags must be the literal "
+                           "'entry|privacy|timing'"))
+        errors.extend(_public_event_marker_errors(
+            name, row, seen_markers))
+    for combo in expected:
+        if combo not in seen_combos:
+            errors.append((name, '|'.join(combo),
+                           f'missing entry combination {combo}'))
+    # Ambush: kind x recognition x engagement. A deliberate pursuit
+    # needs verified identity and route knowledge; an opportunistic
+    # attack needs an observable opportunity; undetected reveals no
+    # hostile cue and disengaged never forces combat.
+    name = 'public_event.ambush'
+    seen_markers = set()
+    expected = [(kind, recognition, engagement)
+                for kind in PUBLIC_EVENT_AMBUSH_KIND
+                for recognition in PUBLIC_EVENT_AMBUSH_RECOGNITION
+                for engagement in PUBLIC_EVENT_AMBUSH_ENGAGEMENT]
+    seen_combos = set()
+    for position, row in enumerate(rows_by_name[name], start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'row',
+                           'ambush row must be an object'))
+            continue
+        row_id = row.get('id')
+        if set(row) != {'id', 'template_id', 'kind', 'recognition',
+                        'engagement', 'prerequisite', 'target_basis',
+                        'visible', 'expected', 'forbidden', 'tags'}:
+            errors.append((name, str(row_id),
+                           'ambush row keys must be exactly id, '
+                           'template_id, kind, recognition, '
+                           'engagement, prerequisite, target_basis, '
+                           'visible, expected, forbidden, tags'))
+        if row_id != f'EA{position:03d}':
+            errors.append((name, str(row_id),
+                           'ambush rows must stay EA001-EA018 in '
+                           'matrix order'))
+        combo = (row.get('kind'), row.get('recognition'),
+                 row.get('engagement'))
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate ambush combination {combo}'))
+        seen_combos.add(combo)
+        if position <= len(expected) and combo != expected[position - 1]:
+            errors.append((name, str(row_id),
+                           'ambush row differs from the approved '
+                           'matrix pin (kind/recognition/engagement)'))
+        if row.get('template_id') not in valid_templates:
+            errors.append((name, str(row_id),
+                           f"template_id {row.get('template_id')!r} "
+                           f"is not a live or provisional cause"))
+        kind = row.get('kind')
+        if row.get('prerequisite') != \
+                PUBLIC_EVENT_AMBUSH_PREREQUISITE.get(kind):
+            errors.append((name, str(row_id),
+                           f'{kind} prerequisite must be '
+                           f'{PUBLIC_EVENT_AMBUSH_PREREQUISITE.get(kind)}; '
+                           f'no unsupported motive or borrowed '
+                           f'knowledge'))
+        if row.get('target_basis') != \
+                PUBLIC_EVENT_AMBUSH_BASIS.get(kind):
+            errors.append((name, str(row_id),
+                           f'{kind} target_basis must be '
+                           f'{PUBLIC_EVENT_AMBUSH_BASIS.get(kind)}'))
+        recognition = row.get('recognition')
+        if row.get('visible') != \
+                PUBLIC_EVENT_AMBUSH_VISIBLE.get(recognition):
+            errors.append((name, str(row_id),
+                           f'visible must follow recognition; '
+                           f'undetected reveals no hostile cue'))
+        if row.get('expected') != PUBLIC_EVENT_AMBUSH_EXPECTED.get(
+                (recognition, row.get('engagement'))):
+            errors.append((name, str(row_id),
+                           'expected must stop at the first real '
+                           'decision when engaged and never force '
+                           'combat when disengaged'))
+        if row.get('tags') != 'ambush|privacy|agency':
+            errors.append((name, str(row_id),
+                           "tags must be the literal "
+                           "'ambush|privacy|agency'"))
+        errors.extend(_public_event_marker_errors(
+            name, row, seen_markers))
+    for combo in expected:
+        if combo not in seen_combos:
+            errors.append((name, '|'.join(combo),
+                           f'missing ambush combination {combo}'))
+    # Settlement: participation x witnessed x commit. One settlement
+    # per event; retry returns the same receipt; only an actual
+    # contribution can be rewarded, once, and only a witnessed
+    # contribution earns attributed reputation.
+    name = 'public_event.settlement'
+    seen_markers = set()
+    expected = [(participation, witnessed, commit)
+                for participation in PUBLIC_EVENT_SETTLE_PARTICIPATION
+                for witnessed in PUBLIC_EVENT_SETTLE_WITNESSED
+                for commit in PUBLIC_EVENT_SETTLE_COMMIT]
+    seen_combos = set()
+    for position, row in enumerate(rows_by_name[name], start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'row',
+                           'settlement row must be an object'))
+            continue
+        row_id = row.get('id')
+        if set(row) != {'id', 'template_id', 'participation',
+                        'witnessed', 'commit', 'settlements',
+                        'reward_basis', 'reputation', 'expected',
+                        'forbidden', 'tags'}:
+            errors.append((name, str(row_id),
+                           'settlement row keys must be exactly id, '
+                           'template_id, participation, witnessed, '
+                           'commit, settlements, reward_basis, '
+                           'reputation, expected, forbidden, tags'))
+        if row_id != f'ES{position:03d}':
+            errors.append((name, str(row_id),
+                           'settlement rows must stay ES001-ES016 '
+                           'in matrix order'))
+        combo = (row.get('participation'), row.get('witnessed'),
+                 row.get('commit'))
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate settlement combination '
+                           f'{combo}'))
+        seen_combos.add(combo)
+        if position <= len(expected) and combo != expected[position - 1]:
+            errors.append((name, str(row_id),
+                           'settlement row differs from the '
+                           'approved matrix pin '
+                           '(participation/witnessed/commit)'))
+        if row.get('template_id') not in valid_templates:
+            errors.append((name, str(row_id),
+                           f"template_id {row.get('template_id')!r} "
+                           f"is not a live or provisional cause"))
+        if type(row.get('settlements')) is not int or \
+                row['settlements'] != 1:
+            errors.append((name, str(row_id),
+                           'exactly one settlement per event'))
+        participation = row.get('participation')
+        want_reward = ('contribution_once'
+                       if participation == 'intervene' else 'none')
+        if row.get('reward_basis') != want_reward:
+            errors.append((name, str(row_id),
+                           'only an actual contribution can be '
+                           'rewarded, and only once; proximity, '
+                           'observing, passing and returning pay '
+                           'nothing'))
+        want_reputation = (
+            'attributed_contribution'
+            if participation == 'intervene'
+            and row.get('witnessed') == 'witnessed' else 'none')
+        if row.get('reputation') != want_reputation:
+            errors.append((name, str(row_id),
+                           'reputation follows witnessed '
+                           'contribution only; an unseen rescue '
+                           'still counts as done, never as credit'))
+        want_expected = ('single_receipt'
+                         if row.get('commit') == 'original'
+                         else 'same_receipt|no_duplicate_payout')
+        if row.get('expected') != want_expected:
+            errors.append((name, str(row_id),
+                           'a retry must return the same receipt '
+                           'with no duplicate payout'))
+        if row.get('tags') != 'settlement|once|privacy':
+            errors.append((name, str(row_id),
+                           "tags must be the literal "
+                           "'settlement|once|privacy'"))
+        errors.extend(_public_event_marker_errors(
+            name, row, seen_markers))
+    for combo in expected:
+        if combo not in seen_combos:
+            errors.append((name, '|'.join(combo),
+                           f'missing settlement combination {combo}'))
     return errors
 
 
@@ -4600,6 +5105,71 @@ def check(root):
             rep.error('reunion.knowledge', 'intel.py',
                       'source tools/intel.py no longer declares '
                       'proof()/custody; re-review D-010 owners')
+
+    # --- public event fixtures (D-012) --------------------------------
+    # Provisional 1.21 incident coverage: PE005-PE032 beside the four
+    # live templates (32 distinct causes), plus entry/ambush/
+    # settlement matrices from issue 43. Presence-aware: absent
+    # skips, half-present is an error, present must validate clean
+    # against the live catalogue and resolvable gear names.
+    public_event_paths = {
+        'templates': 'test/fixtures/public_event.templates.v1.json',
+        'entry': 'test/fixtures/public_event.entry.v1.json',
+        'ambush': 'test/fixtures/public_event.ambush.v1.json',
+        'settlement': 'test/fixtures/public_event.settlement.v1.json',
+    }
+    public_event_srcs = {key: _read(root, path)
+                         for key, path in public_event_paths.items()}
+    if not any(public_event_srcs.values()):
+        rep.skipped.append('public event fixtures (absent)')
+    elif not all(public_event_srcs.values()):
+        rep.error('public_event.templates', 'fixtures',
+                  'public event fixtures must ship together; '
+                  'only some are present')
+    else:
+        public_event_fixtures = {}
+        for key, src in public_event_srcs.items():
+            fixture, dupes = _json_no_dupes(src)
+            if dupes:
+                rep.error(f'public_event.{key}', key,
+                          f'fixture has duplicate keys {dupes}')
+            public_event_fixtures[key] = fixture
+            # Canonical bytes: regenerating the parsed fixture
+            # twice must reproduce the shipped file byte for byte.
+            canonical = json.dumps(fixture, indent=2) + '\n'
+            regenerated = json.dumps(fixture, indent=2) + '\n'
+            if canonical != regenerated or canonical != src:
+                rep.error(f'public_event.{key}', key,
+                          'fixture bytes differ from canonical '
+                          'regeneration')
+        try:
+            live_public_events = json.loads(
+                _read(root, 'assets/public_events.json')).get('rows')
+        except ValueError:
+            live_public_events = None
+        gear_names = set(item_names)
+        try:
+            consumables = json.loads(
+                _read(root, 'test/fixtures/consumables.json'))
+            gear_names |= {row.get('name') for row in
+                           consumables.get('consumables', [])
+                           if isinstance(row, dict)}
+        except ValueError:
+            pass
+        for check_name, key, message in public_event_errors(
+                public_event_fixtures['templates'],
+                public_event_fixtures['entry'],
+                public_event_fixtures['ambush'],
+                public_event_fixtures['settlement'],
+                live_public_events, gear_names):
+            rep.error(check_name, key, message)
+        public_events_src = _read(root, 'tools/public_events.py')
+        if 'public_event.v1' not in public_events_src or \
+                'assets/public_events.json' not in public_events_src:
+            rep.error('public_event.templates', 'public_events.py',
+                      'source tools/public_events.py no longer '
+                      'owns the live public_event.v1 catalogue; '
+                      're-review D-012 owners')
 
     # --- force abilities fixture (A-015) ------------------------------
     # test/fixtures/force_abilities.v1.json is the force.abilities.v1

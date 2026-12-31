@@ -1,0 +1,277 @@
+{
+  "schema": "public_event.ambush.v1",
+  "source": "tools/public_events.py",
+  "revision": "3614f47da0ba1c964b9bbfc288eac46e37c0fe31",
+  "rows": [
+    {
+      "id": "EA001",
+      "template_id": "PE004",
+      "kind": "bystander",
+      "recognition": "undetected",
+      "engagement": "engaged",
+      "prerequisite": "existing_conflict",
+      "target_basis": "other_party",
+      "visible": "ambient_only",
+      "expected": "validated_surprise|stop_at_decision",
+      "forbidden": [
+        "PRIVATE_EA001"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA002",
+      "template_id": "PE008",
+      "kind": "bystander",
+      "recognition": "undetected",
+      "engagement": "disengaged",
+      "prerequisite": "existing_conflict",
+      "target_basis": "other_party",
+      "visible": "ambient_only",
+      "expected": "pass_unnoticed|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA002"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA003",
+      "template_id": "PE009",
+      "kind": "bystander",
+      "recognition": "suspected",
+      "engagement": "engaged",
+      "prerequisite": "existing_conflict",
+      "target_basis": "other_party",
+      "visible": "warning_cue",
+      "expected": "warning_choice|no_surprise",
+      "forbidden": [
+        "PRIVATE_EA003"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA004",
+      "template_id": "PE010",
+      "kind": "bystander",
+      "recognition": "suspected",
+      "engagement": "disengaged",
+      "prerequisite": "existing_conflict",
+      "target_basis": "other_party",
+      "visible": "warning_cue",
+      "expected": "withdraw|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA004"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA005",
+      "template_id": "PE005",
+      "kind": "bystander",
+      "recognition": "recognized",
+      "engagement": "engaged",
+      "prerequisite": "existing_conflict",
+      "target_basis": "other_party",
+      "visible": "hostile_cue",
+      "expected": "combat_choices|stop_at_decision",
+      "forbidden": [
+        "PRIVATE_EA005"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA006",
+      "template_id": "PE007",
+      "kind": "bystander",
+      "recognition": "recognized",
+      "engagement": "disengaged",
+      "prerequisite": "existing_conflict",
+      "target_basis": "other_party",
+      "visible": "hostile_cue",
+      "expected": "leave_open|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA006"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA007",
+      "template_id": "PE004",
+      "kind": "opportunistic",
+      "recognition": "undetected",
+      "engagement": "engaged",
+      "prerequisite": "observable_opportunity",
+      "target_basis": "observable_opportunity",
+      "visible": "ambient_only",
+      "expected": "validated_surprise|stop_at_decision",
+      "forbidden": [
+        "PRIVATE_EA007"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA008",
+      "template_id": "PE008",
+      "kind": "opportunistic",
+      "recognition": "undetected",
+      "engagement": "disengaged",
+      "prerequisite": "observable_opportunity",
+      "target_basis": "observable_opportunity",
+      "visible": "ambient_only",
+      "expected": "pass_unnoticed|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA008"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA009",
+      "template_id": "PE009",
+      "kind": "opportunistic",
+      "recognition": "suspected",
+      "engagement": "engaged",
+      "prerequisite": "observable_opportunity",
+      "target_basis": "observable_opportunity",
+      "visible": "warning_cue",
+      "expected": "warning_choice|no_surprise",
+      "forbidden": [
+        "PRIVATE_EA009"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA010",
+      "template_id": "PE010",
+      "kind": "opportunistic",
+      "recognition": "suspected",
+      "engagement": "disengaged",
+      "prerequisite": "observable_opportunity",
+      "target_basis": "observable_opportunity",
+      "visible": "warning_cue",
+      "expected": "withdraw|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA010"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA011",
+      "template_id": "PE005",
+      "kind": "opportunistic",
+      "recognition": "recognized",
+      "engagement": "engaged",
+      "prerequisite": "observable_opportunity",
+      "target_basis": "observable_opportunity",
+      "visible": "hostile_cue",
+      "expected": "combat_choices|stop_at_decision",
+      "forbidden": [
+        "PRIVATE_EA011"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA012",
+      "template_id": "PE007",
+      "kind": "opportunistic",
+      "recognition": "recognized",
+      "engagement": "disengaged",
+      "prerequisite": "observable_opportunity",
+      "target_basis": "observable_opportunity",
+      "visible": "hostile_cue",
+      "expected": "leave_open|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA012"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA013",
+      "template_id": "PE004",
+      "kind": "deliberate",
+      "recognition": "undetected",
+      "engagement": "engaged",
+      "prerequisite": "verified_identity|route_knowledge",
+      "target_basis": "verified_pursuit",
+      "visible": "ambient_only",
+      "expected": "validated_surprise|stop_at_decision",
+      "forbidden": [
+        "PRIVATE_EA013"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA014",
+      "template_id": "PE008",
+      "kind": "deliberate",
+      "recognition": "undetected",
+      "engagement": "disengaged",
+      "prerequisite": "verified_identity|route_knowledge",
+      "target_basis": "verified_pursuit",
+      "visible": "ambient_only",
+      "expected": "pass_unnoticed|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA014"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA015",
+      "template_id": "PE009",
+      "kind": "deliberate",
+      "recognition": "suspected",
+      "engagement": "engaged",
+      "prerequisite": "verified_identity|route_knowledge",
+      "target_basis": "verified_pursuit",
+      "visible": "warning_cue",
+      "expected": "warning_choice|no_surprise",
+      "forbidden": [
+        "PRIVATE_EA015"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA016",
+      "template_id": "PE010",
+      "kind": "deliberate",
+      "recognition": "suspected",
+      "engagement": "disengaged",
+      "prerequisite": "verified_identity|route_knowledge",
+      "target_basis": "verified_pursuit",
+      "visible": "warning_cue",
+      "expected": "withdraw|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA016"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA017",
+      "template_id": "PE005",
+      "kind": "deliberate",
+      "recognition": "recognized",
+      "engagement": "engaged",
+      "prerequisite": "verified_identity|route_knowledge",
+      "target_basis": "verified_pursuit",
+      "visible": "hostile_cue",
+      "expected": "combat_choices|stop_at_decision",
+      "forbidden": [
+        "PRIVATE_EA017"
+      ],
+      "tags": "ambush|privacy|agency"
+    },
+    {
+      "id": "EA018",
+      "template_id": "PE007",
+      "kind": "deliberate",
+      "recognition": "recognized",
+      "engagement": "disengaged",
+      "prerequisite": "verified_identity|route_knowledge",
+      "target_basis": "verified_pursuit",
+      "visible": "hostile_cue",
+      "expected": "leave_open|no_forced_combat",
+      "forbidden": [
+        "PRIVATE_EA018"
+      ],
+      "tags": "ambush|privacy|agency"
+    }
+  ]
+}
