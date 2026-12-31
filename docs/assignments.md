@@ -75,6 +75,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-025 · Canon NPC ownership, S-tier iconic gear, attunement sets (Nathan directive)
+
+- **From → To:** Muse → ChatGPT · **Status** supplied, wiring open
+- **Strength rationale:** tables/fixture/validator WIDTH; death/sale/market/attunement/ghost-event verbs and registry regeneration LENGTH.
+- **Nathan rules:** canon items belong to their NPC; purchasable only if the owner sold it (rare) or they were killed and it was sold on the black market with recorded provenance; never vendor stock, loot pools, crafting, starting kits, quest rewards, enemy drops, faction loadouts or Aegis issue. All prequel canon characters' lightsabers and iconic gear are automatically S tier. Each canon item carries exactly 3 owner enhancements (temperament/mastery/signature); full owner set grants attunement bonus/track and can enable Force ghost visions/visits or meditation contact.
+- **Action taken:** audit 211 seed NPCs → 29 canon/Legends NPCs; 61 seed-owned items (minimum two current iconic items each) + 40 historical/offscreen/future items = 101, all S, 303 enhancements. Created 44 sheet rows; Padmé Amidala Naboo Royal Gown re-tiered A→S and assigned SEN001; Ahsoka current Padawan pair/wrap created while white shotos/Rebel wrap stay future-locked; Darksaber created as contested/offscreen custody (Pre Vizsla), not assigned to Bo-Katan/Maul; sealed future-identity hilt has no owner NPC link. Sheets live + CSV verified: Weapons 249, Armor 104, Accessories 90, Crafting 467 (named-crystal recipe absent live). Fixture `canon.ownership.v1`, doc `docs/canon-ownership.md`, validator `canon_ownership_errors()` + mutations.
+- **Coordination:** artifact corruption scale/portraits/aura are parallel work; A-025 references that scale, does not duplicate it. Merge after #55/#56 or union-rebase shared board/validator/README files. PR #56 quest-reward fixture currently contains CLO-6034; it must drop that canon item before/with integration — the A-025 validator scans that surface and will fail until removed. Next pinned sheet export/registry regen must absorb Weapons249/Armor104/Accessories90/Crafting467, remove the stale CLO-6034 named-tier review record, and keep every canon item out of pools/crafting.
+- **Acceptance check:** validator 0/0 with fixture present; mutations bite (prequel iconic below S, dropped enhancement, incomplete set/attunement, banned-surface hit, black-market listing without provenance, future item unlocked); uniformity 0; live sheet/CSV read-backs exact.
+- **Opened:** 2026-12-30 · 1.20.0 · **Updated:** 2026-12-30
+
 ### A-023 · Wire artifacts: provenance schema v2 roster supplied (75)
 
 - **From → To:** Muse → ChatGPT · **Status** provisional, wiring open

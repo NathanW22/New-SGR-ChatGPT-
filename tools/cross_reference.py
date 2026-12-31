@@ -1799,6 +1799,173 @@ FORCE_ABILITY_CANON_RE = (
     r'the old republic)\b')
 
 
+
+CANON_OWNERSHIP_FORBIDDEN = {
+    'vendor_stock', 'loot_pool', 'crafting', 'starting_kit',
+    'quest_reward', 'enemy_drop', 'faction_loadout', 'aegis_issue'}
+
+
+def canon_ownership_errors(fixture, seed_npc_ids=None, surface_texts=None):
+    """A-025 canon ownership checks. Pure: no I/O.
+
+    Nathan hard rules: prequel canon lightsabers/iconic gear are
+    automatically S; canon items belong to their owner and are never
+    vendor stock, loot-pool, crafting, kit, quest or drop content.
+    Purchase is owner sale (rare/story-gated) or black-market resale
+    downstream of a recorded death-loot/owner-sale/theft provenance
+    event. Every canon item carries exactly three owner enhancements
+    (temperament, mastery, signature); each seed canon NPC has a
+    complete owner set with an attunement bonus/track.
+    """
+    name = 'canon.ownership'
+    errors = []
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'canon.ownership.v1':
+        return [(name, 'schema', 'canon ownership schema drifted')]
+    npcs = fixture.get('canon_npcs') or []
+    items = fixture.get('items') or []
+    sets = fixture.get('owner_sets') or []
+    counts = fixture.get('counts') or {}
+    if (len(npcs), len(items), len(sets)) != (29, 101, 29) or \
+            counts.get('seed_owned_items') != 61 or \
+            counts.get('historical_offscreen_future_items') != 40:
+        errors.append((name, 'counts',
+                       'canon ownership counts must be 29 NPCs, '
+                       '61 seed-owned + 40 historical/offscreen/future '
+                       'items, 29 owner sets'))
+    npc_ids = [n.get('npc_id') for n in npcs if isinstance(n, dict)]
+    if len(npc_ids) != len(set(npc_ids)):
+        errors.append((name, 'npcs', 'duplicate canon NPC IDs'))
+    if seed_npc_ids is not None:
+        missing = [i for i in npc_ids if i not in seed_npc_ids]
+        if missing:
+            errors.append((name, 'seed',
+                           f'canon NPCs absent from seed: {missing}'))
+    by_owner = {}
+    item_ids = []
+    for item in items:
+        if not isinstance(item, dict):
+            errors.append((name, 'items', 'canon item row is not an object'))
+            continue
+        iid = item.get('item_id'); item_ids.append(iid)
+        if item.get('tier') != 'S':
+            errors.append((name, str(iid),
+                           'canon-owner item must be S tier'))
+        if item.get('prequel_era') and item.get('iconic') and \
+                item.get('tier') != 'S':
+            errors.append((name, str(iid),
+                           'prequel canon iconic gear is '
+                           'automatically S tier'))
+        enh = item.get('enhancements') or []
+        if [e.get('slot') for e in enh if isinstance(e, dict)] != \
+                ['temperament', 'mastery', 'signature'] or \
+                any(not re.fullmatch(r'[a-z][a-z0-9_]*(\+\d+)?',
+                                     str(e.get('token', '')))
+                    for e in enh if isinstance(e, dict)):
+            errors.append((name, str(iid),
+                           'canon item must carry exactly three '
+                           'owner enhancements: temperament, '
+                           'mastery, signature'))
+        if set(item.get('forbidden_paths') or []) != \
+                CANON_OWNERSHIP_FORBIDDEN:
+            errors.append((name, str(iid),
+                           'canon item forbidden paths drifted'))
+        if any((item.get('channels') or {}).values()):
+            errors.append((name, str(iid),
+                           'canon item channel must be closed: '
+                           'vendor/pool/craft/kit'))
+        if item.get('owner_kind') == 'seed_npc':
+            if item.get('owner_npc_id') not in npc_ids:
+                errors.append((name, str(iid),
+                               'seed-owned canon item owner does '
+                               'not resolve to canon roster'))
+            by_owner.setdefault(item.get('owner_npc_id'), []).append(iid)
+            if item.get('existence_status') == 'exists_now' and \
+                    item.get('acquisition') != 'owner_bound':
+                errors.append((name, str(iid),
+                               'current seed-owned item must be '
+                               'owner_bound'))
+        elif item.get('owner_npc_id') is not None:
+            errors.append((name, str(iid),
+                           'non-seed canon item must not invent '
+                           'an owner NPC ID'))
+        if item.get('existence_status') == 'not_yet_created' and \
+                item.get('acquisition') != 'locked_unavailable':
+            errors.append((name, str(iid),
+                           'future canon item must stay '
+                           'locked_unavailable'))
+        chain = str(item.get('custody_chain') or '')
+        if chain.count('>') < 2 or 'current_' not in chain:
+            errors.append((name, str(iid),
+                           'custody chain must end at a current '
+                           'owner/custodian/sealed state'))
+    if len(item_ids) != len(set(item_ids)):
+        errors.append((name, 'items', 'duplicate canon item IDs'))
+    for npc in npcs:
+        owned = by_owner.get(npc.get('npc_id'), [])
+        if len(owned) < 2 or set(npc.get('item_ids') or []) != set(owned):
+            errors.append((name, str(npc.get('npc_id')),
+                           'canon NPC must own at least two '
+                           'linked iconic items'))
+    set_owners = [x.get('owner_npc_id') for x in sets
+                  if isinstance(x, dict)]
+    if set(set_owners) != set(npc_ids):
+        errors.append((name, 'sets',
+                       'every canon NPC needs exactly one owner set'))
+    for owner_set in sets:
+        if not isinstance(owner_set, dict):
+            continue
+        current = [x['item_id'] for x in items
+                   if x.get('owner_npc_id') ==
+                   owner_set.get('owner_npc_id') and
+                   x.get('existence_status') == 'exists_now']
+        bonus = owner_set.get('set_bonus') or {}
+        track = owner_set.get('attunement_track') or {}
+        if owner_set.get('item_ids') != current or \
+                owner_set.get('required_count') != len(current):
+            errors.append((name, str(owner_set.get('set_id')),
+                           'owner set must list every current '
+                           'owner-bound item'))
+        if not str(bonus.get('attunement_token', '')).startswith(
+                'attunement_') or \
+                [t.get('at') for t in track.get('thresholds') or []] != \
+                [25, 50, 75, 100]:
+            errors.append((name, str(owner_set.get('set_id')),
+                           'owner set needs attunement bonus and '
+                           '25/50/75/100 track'))
+    paths = fixture.get('acquisition_paths') or {}
+    if set(paths) != {'owner_sale', 'owner_death_loot',
+                      'black_market_resale', 'theft',
+                      'gift_bequest', 'hand_placed_discovery'}:
+        errors.append((name, 'paths', 'acquisition path matrix drifted'))
+    bm = (paths.get('black_market_resale') or {})
+    if not any('provenance_event' in str(r)
+               for r in bm.get('requires') or []):
+        errors.append((name, 'black_market',
+                       'black-market resale requires a recorded '
+                       'provenance event'))
+    locked = {x['item_id'] for x in items
+              if x.get('acquisition') == 'locked_unavailable'}
+    for case in fixture.get('black_market_cases') or []:
+        valid = bool(case.get('provenance_event_id')) and \
+            case.get('provenance_kind') in {
+                'owner_death_loot', 'owner_sale', 'theft'} and \
+            case.get('item_id') not in locked and \
+            case.get('heat', 0) >= 4 and case.get('aegis_flag') is True
+        if valid != case.get('valid'):
+            errors.append((name, str(case.get('case_id')),
+                           'black-market case validity drifted; '
+                           'no provenance event means no listing'))
+    if surface_texts:
+        for surface, text in surface_texts.items():
+            hits = sorted(i for i in item_ids if i and i in text)
+            if hits:
+                errors.append((name, surface,
+                               f'canon items in forbidden surface '
+                               f'{surface}: {hits}'))
+    return errors
+
+
 def force_abilities_errors(fixture):
     """A-015 checks; returns [(check, key, message)]. Pure: no I/O."""
     name = 'force.abilities'
@@ -6055,6 +6222,39 @@ def check(root):
         for check_name, key, message in force_abilities_errors(
                 json.loads(force_src)):
             rep.error(check_name, key, message)
+
+    # --- canon ownership fixture (A-025) -----------------------------
+    # Nathan hard rules: prequel canon iconic gear is automatically
+    # S; canon items are owner-bound and never vendor/pool/craft/kit
+    # content. Presence-aware. Banned sourcing fixtures are scanned
+    # when present; the pinned crafting fixture joins at the next
+    # sheet-export regeneration (live sheet already drops the named
+    # crystal recipe).
+    canon_src = _read(root, 'test/fixtures/canon_ownership.v1.json')
+    if not canon_src:
+        rep.skipped.append('canon ownership fixture (absent)')
+    else:
+        seed_ids = set()
+        seed_src = _read(root, 'assets/seed.json')
+        if seed_src:
+            seed_ids = {n.get('npc_id') for n in
+                        json.loads(seed_src).get('npcs', [])}
+        surfaces = {}
+        for rel in ('assets/gate_loot_pools.json',
+                    'test/fixtures/gate_loot_pools.idkeyed.v1.json',
+                    'test/fixtures/vendor_stock.v1.json',
+                    'test/fixtures/starting_kits.v1.json',
+                    'test/fixtures/faction_role_loadouts.v1.json',
+                    'test/fixtures/quest_reward_bands.v1.json',
+                    'test/fixtures/enemy_family_drops.v1.json',
+                    'test/fixtures/aegis_issue_contraband.v1.json'):
+            text = _read(root, rel)
+            if text:
+                surfaces[rel] = text
+        for check_name, key, message in canon_ownership_errors(
+                json.loads(canon_src), seed_ids, surfaces):
+            rep.error(check_name, key, message)
+
     # --- artifact provenance fixture (A-023) --------------------------
     # test/fixtures/artifact_provenance.v1.json is the
     # artifact.provenance.v1 roster (Sith Artifacts schema v2 full

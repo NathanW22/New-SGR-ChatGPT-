@@ -9,6 +9,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              career_exercise_errors,
                              FORCE_VOCAB_SHIPPED,
                              artifact_provenance_errors,
+                             canon_ownership_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -520,6 +521,57 @@ class PrefillFixtureTests(unittest.TestCase):
         sample['name'] = 'Force Shove'
         self.assertIn('force.abilities',
                       self._checks(force_abilities_errors(mutated)))
+
+    def test_canon_ownership_addition_and_mutations(self):
+        import copy
+        fixture = self._load('canon_ownership.v1.json')
+        seed = json.loads((ROOT / 'assets/seed.json').read_text(
+            encoding='utf-8'))
+        seed_ids = {n['npc_id'] for n in seed['npcs']}
+        self.assertEqual(
+            canon_ownership_errors(fixture, seed_ids, {}), [])
+        self.assertEqual(fixture['counts']['canon_npcs'], 29)
+        self.assertEqual(fixture['counts']['items'], 101)
+        self.assertTrue(all(len(x['enhancements']) == 3
+                            for x in fixture['items']))
+        # Prequel iconic re-tier below S fails (Naboo gown rule).
+        mutated = copy.deepcopy(fixture)
+        gown = next(x for x in mutated['items']
+                    if x['item_id'] == 'CLO-6034')
+        gown['tier'] = 'A'
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+        # Dropping an owner enhancement fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['items'][0]['enhancements'] = \
+            mutated['items'][0]['enhancements'][:2]
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+        # Owner set missing an item / attunement fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['owner_sets'][0]['item_ids'] = \
+            mutated['owner_sets'][0]['item_ids'][:1]
+        mutated['owner_sets'][0]['set_bonus']['attunement_token'] = ''
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+        # Canon item in a banned surface fails.
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(
+                fixture, seed_ids,
+                {'vendor_stock.v1.json': 'CLO-6034'})))
+        # Black-market listing without provenance cannot be valid.
+        mutated = copy.deepcopy(fixture)
+        mutated['black_market_cases'][1]['valid'] = True
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+        # Future item unlocked fails.
+        mutated = copy.deepcopy(fixture)
+        future = next(x for x in mutated['items']
+                      if x['existence_status'] == 'not_yet_created')
+        future['acquisition'] = 'owner_bound'
+        self.assertIn('canon.ownership', self._checks(
+            canon_ownership_errors(mutated, seed_ids, {})))
+
     def test_force_vocabulary_addition_and_mutations(self):
         import copy
         fixture = self._load('force_vocabulary.json')
