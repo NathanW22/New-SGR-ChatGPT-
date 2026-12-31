@@ -1,4 +1,4 @@
-# Shared campaign folders · SGR 1.16.0
+# Shared campaign folders · SGR 1.16.1
 
 Use [faction contracts](factions.md) for public sponsorship, fees, influence and desk transactions.
 
@@ -40,6 +40,35 @@ Alternatively place a folder named `gamesave` next to the app's `universe.sqlite
 The folder route supports same-location narrative decisions. It writes the new prose, objective, six suggestions, exact player action and next turn to the shared snapshot. It leaves elapsed world time and mechanics unchanged. It respects saved header and status field selection, numbering and write-in visibility. It does not reproduce all chat artwork or charts. Use `/menu`, `/character`, `/inventory`, `/missions`, `/contacts`, `/intel`, `/galaxy`, `/history` or `/save` as read-only input. `/editui` and `update game` remain file-host operations. Active Gates, pending actions, moves requiring mechanical resolution, new NPCs and travel require the file-enabled host. Reopen Play after another host commits. No automatic conversion into the native SQLite database takes place.
 
 The linked narrator receives scene text, time, basic PC status, selected visible information, recent public events and the player action. Use a trusted endpoint. It cannot directly overwrite campaign fields. Verify narrative claims against the saved record.
+
+## What is in a save (10 RECORDS + 6 ledgers)
+
+The checksummed `campaign_state.json` snapshot (`schema: 1`, revision,
+action ledger, sha256) is authoritative. Its `records` map carries ten
+campaign records plus six engine ledgers; the same names project to
+`<name>.json` files beside the snapshot. Projections are copies — the
+snapshot wins any disagreement.
+
+| Kind | Names |
+|---|---|
+| RECORDS (proposal-editable) | `character`, `inventory`, `npcs`, `missions`, `intelligence`, `history`, `clock_state`, `context_pack`, `gate_run`, `save_metadata` |
+| Ledgers (engine-rebuilt, not proposal-editable) | `appearance`, `world_sim`, `social`, `progression`, `factions`, `flight` |
+
+Semantics that look contradictory until stated once:
+
+- **Unknown fields inside a record are preserved** across commits, so
+  newer state survives older hosts. **Unknown records are rejected**
+  (`Unknown record`): a proposal may only replace the ten RECORDS;
+  ledger changes go through their management/decision/flight proposals.
+- **Unknown records in a snapshot are dropped from projections** (only
+  the 10+6 names project). They remain in the snapshot until a commit
+  rebuilds it — accept-and-preserve is a 1.17/1.18 parity item, recorded
+  in `test/fixtures/parity_matrix.json`.
+- **`schema != 1` is hard-rejected** by both folder hosts. There is no
+  second delta-proposal format: proposals are complete replacement
+  objects for changed records, exactly as below.
+- `campaign_previous.json` retains the prior snapshot; a checksum failure
+  means restore, never hand-edit.
 
 ## Commit from chat
 

@@ -13,7 +13,16 @@ LANES = {
                'A clean manifest comes back. The depot starts issuing radios again.'),
     'safety': ('Reinforced Work Gloves', ('Padded Work Vest','Reinforced Work Gloves','Armored civilian clothing'),
                'A torn seal has left the safety lockers empty at shift change.',
-               'The inspectors sign the release. Workers collect their gear in pairs.')
+               'The inspectors sign the release. Workers collect their gear in pairs.'),
+    'shelter': ('Hooded Poncho', ('Hooded Poncho','Insulated Coveralls','Thermal Scarf'),
+                'A storm front has soaked the relief tents and the dry stores are under tarpaulin and argument.',
+                'The dry stores open. Families collect coverings in order of the queue the clerk kept.'),
+    'field': ('Ashwalker survival kit', ('Ashwalker survival kit','Dust Goggles','Armored Dust Boots'),
+              'Ash and grit have closed the field track, and the survey crews are short of working kit.',
+              'The track crew signs the kit back in. Dust goggles go out with the next survey pair.'),
+    'transit': ('Flight jacket', ('Flight jacket','Spacer Jacket','Cargo Pants'),
+                'A grounded shuttle has stranded its crew without flight gear for the relief run.',
+                'The crew kits up in the hangar office. The relief shuttle lifts on the next window.')
 }
 # Elapsed minutes, stage, markup, contract base, automatic response.
 STAGES = [(0,'warning',0,120,'The desk is calling for local help.'),
@@ -26,7 +35,13 @@ QUIET = ['Ask the clerk who signed the original manifest',
          'Find out who is waiting for the next consignment',
          'Check the public arrival board for another route',
          'Ask the shift supervisor about the delay',
-         'Leave the desk and return to the previous lead']
+         'Leave the desk and return to the previous lead',
+         'Ask who the relief is actually for',
+         'Check the weather board for the next window',
+         'Find the crew that unloaded the last shipment',
+         'Compare the price board with yesterday',
+         'Ask the desk what runs out next',
+         'Walk the queue and listen before deciding']
 
 
 def identity(port,lane):

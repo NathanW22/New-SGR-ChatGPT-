@@ -2,7 +2,7 @@
  "meta": {
   "table": "SGR Gear Registry",
   "generated_from": "sheet_export.json (SGR_Weapons/SGR_Armor/SGR_Accessories)",
-  "game": "Star Gate Runner 1.16.0",
+  "game": "Star Gate Runner 1.16.1",
   "generator": "tools/gear_import.py",
   "generator_version": 1,
   "input": {
@@ -50,7 +50,8 @@
     "tier": "B"
    }
   ],
-  "dropped_duplicates_note": "name-keyed registry keeps the more complete entry per pair; merge/rename in the sheets is Nathan's pending call"
+  "dropped_duplicates_note": "name-keyed registry keeps the more complete entry per pair; merge/rename in the sheets is Nathan's pending call",
+  "batch3_fills": "Reviewed PR 31 registry_fills in test/fixtures/polish_pack.json. Apply only to blank or identical cells. Awaiting upstream source sync."
  },
  "gear": {
   "Armored Dust Boots": {
@@ -114,7 +115,7 @@
     "common",
     "aff_AGI"
    ],
-   "buff": "",
+   "buff": "shock+1|herding",
    "lore": "Herd-driver on frontier worlds",
    "description": "Braided whip with a shock tip",
    "weapon_class": "Whip",
@@ -244,7 +245,7 @@
     "common",
     "aff_STR"
    ],
-   "buff": "",
+   "buff": "breach+1",
    "lore": "Shipboard emergency tool",
    "description": "Red emergency axe",
    "weapon_class": "Heavy Melee",
@@ -486,7 +487,7 @@
     "common",
     "aff_STR"
    ],
-   "buff": "",
+   "buff": "unstable|blast+1",
    "lore": "Pipe-and-prayer ordnance",
    "description": "Tube launcher with questionable welds",
    "weapon_class": "Heavy Weapon",
@@ -690,7 +691,7 @@
     "common",
     "aff_STR"
    ],
-   "buff": "",
+   "buff": "brawl+1",
    "lore": "The universal argument-settler",
    "description": "Length of heavy pipe",
    "weapon_class": "Heavy Melee",
@@ -818,7 +819,7 @@
     "common",
     "aff_AGI"
    ],
-   "buff": "",
+   "buff": "slug|unreliable",
    "lore": "Pre-blaster tech, still kicking",
    "description": "Chemical-propellant slug pistol",
    "weapon_class": "Blaster Pistol",
@@ -842,7 +843,7 @@
     "common",
     "aff_AGI"
    ],
-   "buff": "",
+   "buff": "cutting+1",
    "lore": "Cleared brush on a hundred worlds",
    "description": "Heavy-bladed work machete",
    "weapon_class": "Blade",
@@ -866,7 +867,7 @@
     "common",
     "aff_AGI"
    ],
-   "buff": "",
+   "buff": "unreliable",
    "lore": "Jakku salvage rebuild",
    "description": "Rifle cobbled from wreck parts",
    "weapon_class": "Blaster Rifle",
@@ -930,7 +931,7 @@
     "common",
     "aff_STR"
    ],
-   "buff": "",
+   "buff": "reach+1",
    "lore": "Militia line weapon",
    "description": "Long scrap-metal pike",
    "weapon_class": "Polearm",
@@ -1113,7 +1114,7 @@
     "common",
     "aff_AGI"
    ],
-   "buff": "",
+   "buff": "accuracy+1|worn",
    "lore": "Militia surplus stock",
    "description": "Long, worn scout rifle",
    "weapon_class": "Sniper",
@@ -1617,7 +1618,7 @@
    ],
    "buff": "corporate|tough+1",
    "lore": "Czerka corporate security",
-   "description": "",
+   "description": "Corporate-issue plate in Czerka colours, built for checkpoint duty.",
    "armor_value": 3
   },
   "Electro-Prod": {
@@ -2470,7 +2471,7 @@
    ],
    "buff": "tough+2|heavy",
    "lore": "Mercenary heavy plate",
-   "description": "",
+   "description": "A mercenary staple: heavy durasteel over a padded gambeson.",
    "armor_value": 5
   },
   "Durasteel Gauntlets": {
@@ -2490,7 +2491,7 @@
    ],
    "buff": "brawl+1|tough+1",
    "lore": "Brawler's gauntlets",
-   "description": "",
+   "description": "Knuckle-plated gauntlets that double as a statement.",
    "armor_value": 2
   },
   "Durasteel Helmet": {
@@ -2510,7 +2511,7 @@
    ],
    "buff": "tough+1|visor+1",
    "lore": "Bounty hunter bucket",
-   "description": "",
+   "description": "A bounty hunter bucket with a narrow, mean visor slit.",
    "armor_value": 3
   },
   "Durasteel Leg Plates": {
@@ -2530,7 +2531,7 @@
    ],
    "buff": "tough+1|heavy",
    "lore": "Shock trooper greaves",
-   "description": "",
+   "description": "Heavy leg plates that trade speed for certainty.",
    "armor_value": 3
   },
   "ELG-3A Blaster Pistol": {
@@ -2575,7 +2576,7 @@
    ],
    "buff": "speed+1|dueling+1",
    "lore": "Light Echani body armor",
-   "description": "",
+   "description": "Light Echani weave that moves like cloth and stops like plate.",
    "armor_value": 2
   },
   "Echani Pistol": {
@@ -2831,7 +2832,7 @@
    ],
    "buff": "tough+2",
    "lore": "Neo-Crusader standard",
-   "description": "",
+   "description": "Neo-Crusader standard chest plate, clan-marked.",
    "armor_value": 4
   },
   "Mandalorian Helmet (Durasteel)": {
@@ -2851,7 +2852,7 @@
    ],
    "buff": "visor+1|tough+1",
    "lore": "Neo-Crusader durasteel",
-   "description": "",
+   "description": "The T-visor helm of the Mandalorian Wars, durasteel cast.",
    "armor_value": 3
   },
   "Massassi War Sword": {
@@ -3057,7 +3058,7 @@
    ],
    "buff": "authority_aura|military",
    "lore": "the Old Republic era Republic officer",
-   "description": "",
+   "description": "Old Republic officer plate, authority built into the silhouette.",
    "armor_value": 3
   },
   "Riot Baton": {
@@ -3360,7 +3361,7 @@
    ],
    "buff": "hunt_synergy|tough+1",
    "lore": "Hunter's scale armor",
-   "description": "",
+   "description": "Overlapping scale vest favoured by Trandoshan hunters.",
    "armor_value": 3
   },
   "Tusken Slugthrower Pistol": {
@@ -3826,7 +3827,7 @@
    ],
    "buff": "martial+1|tough+1",
    "lore": "Zabrak martial armor",
-   "description": "",
+   "description": "Zabrak-forged battle armor, horn-clear and unyielding.",
    "armor_value": 4
   },
   "Zabrak Blaster Pistol": {
@@ -4126,7 +4127,7 @@
    ],
    "buff": "saber_resist|mind_shield+1",
    "lore": "Anti-Jedi headgear",
-   "description": "",
+   "description": "A cortosis-woven liner that deadens a lightsaber’s bite.",
    "armor_value": 2
   },
   "Cortosis Weave Vest": {
@@ -4439,7 +4440,7 @@
    ],
    "buff": "energy_block+1|compact",
    "lore": "Personal deflector unit",
-   "description": "",
+   "description": "A compact personal deflector on a duelist’s gauntlet.",
    "armor_value": 2
   },
   "Double-Bladed Vibrosword": {
@@ -4654,7 +4655,7 @@
    ],
    "buff": "dueling+2|speed+1",
    "lore": "Echani ritual light armor",
-   "description": "",
+   "description": "Ritual light armor of the Echani, dueling-cut.",
    "armor_value": 3
   },
   "Echani Rifle": {
@@ -4944,7 +4945,7 @@
    ],
    "buff": "tough+2|carry+1",
    "lore": "Katarn-class; backpack hardpoint",
-   "description": "",
+   "description": "Katarn-class commando plate with a backpack hardpoint.",
    "armor_value": 6
   },
   "Katarn-Class Commando Helmet": {
@@ -4966,7 +4967,7 @@
    ],
    "buff": "hud+2|visor+2",
    "lore": "Delta Squad Katarn armor; HUD",
-   "description": "",
+   "description": "Commando helm with full HUD and sealed visor.",
    "armor_value": 4
   },
   "Magnaguard Electrostaff": {
@@ -5083,7 +5084,7 @@
    ],
    "buff": "tough+2|brutal+1",
    "lore": "Shock infantry plate",
-   "description": "",
+   "description": "Brutal Neo-Crusader chest plate from the Mandalorian Wars.",
    "armor_value": 6
   },
   "Mandalorian Neo-Crusader Helm": {
@@ -5104,7 +5105,7 @@
    ],
    "buff": "intimidate+2|tough+1",
    "lore": "Mandalorian Wars heavy helm",
-   "description": "",
+   "description": "Intimidation cast in durasteel; the Wars in one silhouette.",
    "armor_value": 4
   },
   "Mandalorian Ripper Blade": {
@@ -5435,7 +5436,7 @@
    ],
    "buff": "authority_aura|dark_synergy",
    "lore": "Sith command plate",
-   "description": "",
+   "description": "Sith officer plate, dark-synergy weave under the rank marks.",
    "armor_value": 4
   },
   "Sith Prototype Pistol": {
@@ -5527,7 +5528,7 @@
    ],
    "buff": "dark_synergy|tough+2",
    "lore": "the Old Republic era Sith trooper",
-   "description": "",
+   "description": "Old Republic Sith trooper plate, heavy and anonymous.",
    "armor_value": 5
   },
   "Sith Warblade": {
@@ -5844,7 +5845,7 @@
    ],
    "buff": "bash+1|armor_pierce+1",
    "lore": "Gladiator vibro shield",
-   "description": "",
+   "description": "A shield that hums; bashing with it is a weapon strike.",
    "armor_value": 3
   },
   "WESTAR-34 Blaster Pistol": {

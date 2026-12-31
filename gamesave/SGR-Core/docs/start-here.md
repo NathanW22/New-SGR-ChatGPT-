@@ -1,6 +1,29 @@
-# Star Gate Runner 1.16.0
+# Star Gate Runner 1.16.1
 
 Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and resume my campaign.** The archive contains private campaign details and narrator-only material. Share it only where you want those details accessible.
+
+Before development read `gamesave/SGR-Core/docs/length-width-protocol.md`, `gamesave/SGR-Core/skills/README.md` and `gamesave/SGR-Core/docs/assignments.md`. During play use only engine results. Omit absent numbers or request resolution. Never supply the player's speech. If a result seems wrong, honor it and use optional top-level `flags` on the confirmed scene proposal. Keep the local review log out of story and exports. See `gamesave/SGR-Core/docs/narrator-flags.md`.
+
+## Which route am I on?
+
+- **Resuming** (you have a campaign ZIP or `gamesave/` folder): extract to a
+  fresh directory, run `python3 -B SGR.py verify` then
+  `python3 -B SGR.py resume` from the extracted root, and continue at the
+  saved decision. Never silently start a new game over a save.
+- **Fresh start** (no campaign yet): there is no campaign to resume, so do
+  not invent one from chat history. Start from the complete game ZIP (or a
+  release extraction), create the character through the game's opening
+  flow, and let the first commit create the `gamesave/` snapshot; from
+  then on the resume route above applies. For an isolated practice run,
+  `python3 tools/demo_campaign.py /new/path/gamesave` creates a demo save
+  in a new destination — it is not your campaign and must never replace
+  one.
+- **`SGR.py` truth:** `SGR.py` exists only inside the portable game ZIP
+  (it is `tools/chat_entry.py` packaged at the ZIP root by
+  `tools/portable.py`). In a source checkout there is no `SGR.py`; use the
+  `tools/*.py` commands directly (see
+  [campaign persistence](gamesave/SGR-Core/docs/campaign-persistence.md)).
+  Docs that invoke `SGR.py` assume the extracted ZIP root.
 
 ## Living portraits
 
@@ -65,7 +88,7 @@ python3 -B SGR.py campaign_check
 Make a new complete download after play or updates. Choose an unused path outside gamesave. Extract it to a separate location, verify it and check that resume returns the latest checkpoint before handing it over.
 
 ```
-python3 -B SGR.py pack SGR-1.16.0-turn-006.zip
+python3 -B SGR.py pack SGR-1.16.1-turn-006.zip
 ```
 
 Always deliver one full game archive. Keep engine-only staging files and internal snapshots out of player downloads. If the player explicitly says **update game** with another save active, follow the new core's UPDATE-GAME.md in a separate directory. Preserve the active campaign and import only the incoming engine.

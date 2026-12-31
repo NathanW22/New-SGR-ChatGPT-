@@ -1,11 +1,12 @@
 {
  "meta": {
   "table": "polish_pack",
-  "status": "fixture",
+  "status": "fixture + Batch 3 landed rows (see docs/polish-pack.md)",
   "batch": "C2",
   "base": "main 99a83ada (1.12.1+29)",
   "hard_rule": "All calculations, formulas and derivative values are handled by the engine; the AI uses the results. The AI never calculates, derives or estimates a number.",
-  "note": "Tier-3 polish as provisional fixture rows in owning-table shape. Pool widenings shift seeded draws: land with a version bump, never silently (scan caveat). No engine code reads this file yet."
+  "note": "Tier-3 polish as provisional fixture rows in owning-table shape. Pool widenings shift seeded draws: land with a version bump, never silently (scan caveat). No engine code reads this file yet.",
+  "batch3": "Pool lifts landed in owning tables 2026-12-30: life goals 24, contact pools 8, catalog paths 3x25, duties 58/211, crate names resolvable, registry fills applied. Gate palettes, compiler pools, contact origins, flight incident-response selection and forge approach remain staged/spec. Contact pool additions use catalog classes only (validator join)."
  },
  "validator_pack2": [
   {
@@ -372,9 +373,9 @@
     "Dockworker",
     "Courier",
     "Mechanic",
-    "Loadmaster",
-    "Fuel Tech",
-    "Manifest Clerk"
+    "Convoy Captain",
+    "Transport Specialist",
+    "Shipyard Mechanic"
    ],
    "origins": [
     "Worked the same freight route",
@@ -389,10 +390,10 @@
     "Technician",
     "Merchant",
     "Mechanic",
-    "Rigger",
-    "Armourer",
-    "Droidwright",
-    "Inspector"
+    "Droid Engineer",
+    "Smith",
+    "Containment Engineer",
+    "Architect"
    ],
    "origins": [
     "Shared a repair contract",
@@ -407,10 +408,10 @@
     "Translator",
     "Courier",
     "Journalist",
-    "Cipher Tech",
-    "Archivist",
-    "Fixer",
-    "Watcher"
+    "Intelligence Agent",
+    "Broker",
+    "Cipher Technician",
+    "Security Analyst"
    ],
    "origins": [
     "Exchanged tips through a mutual source",
@@ -425,10 +426,10 @@
     "Teacher",
     "Translator",
     "Journalist",
-    "Copyist",
+    "Archivist",
     "Librarian",
-    "Surveyor",
-    "Antiquarian"
+    "Archaeologist",
+    "Linguist"
    ],
    "origins": [
     "Used the same research collection",
@@ -443,10 +444,10 @@
     "Researcher",
     "Technician",
     "Courier",
-    "Surgeon",
-    "Orderly",
+    "Medic",
+    "Healer",
     "Herbalist",
-    "Quartermaster"
+    "Combat Medic"
    ],
    "origins": [
     "Coordinated a clinic supply run",
@@ -461,10 +462,10 @@
     "Shopkeeper",
     "Freighter Captain",
     "Investigator",
-    "Escrow Clerk",
+    "Bonded Merchant",
     "Factor",
-    "Auditor",
-    "Broker"
+    "Accountant",
+    "Escrow Broker"
    ],
    "origins": [
     "Met through a trade counter",
@@ -480,9 +481,9 @@
     "Artist",
     "Musician",
     "Shopkeeper",
-    "Neighbour",
-    "Cousin",
-    "Old Friend"
+    "Farmer",
+    "Accountant",
+    "Surveyor"
    ],
    "origins": [
     "Knew each other through a local gathering",
@@ -497,29 +498,29 @@
    "theme": "medic",
    "items": [
     {
-     "name": "Trauma scanner",
+     "name": "Repair kit",
      "slot": "utility",
      "effect": "engineering"
     },
     {
-     "name": "Sterile weave",
+     "name": "Padded Work Vest",
      "slot": "chest",
      "effect": "armor"
     },
     {
-     "name": "Triage visor",
+     "name": "Dust Goggles",
      "slot": "head",
-     "effect": "aim"
+     "effect": "social"
     },
     {
-     "name": "Calm ring",
+     "name": "Charter signet",
      "slot": "ring",
      "effect": "social"
     },
     {
-     "name": "Swift boots",
+     "name": "Armored Dust Boots",
      "slot": "feet",
-     "effect": "duel"
+     "effect": "armor"
     }
    ],
    "selection_keywords": [
@@ -533,29 +534,29 @@
    "theme": "slicer",
    "items": [
     {
-     "name": "Cipher deck",
+     "name": "Slicer intrusion kit",
      "slot": "utility",
      "effect": "engineering"
     },
     {
-     "name": "Ghost weave",
-     "slot": "chest",
+     "name": "Stealth Cloak",
+     "slot": "back",
      "effect": "armor"
     },
     {
-     "name": "Signal visor",
+     "name": "Broker identity loom",
      "slot": "head",
-     "effect": "aim"
-    },
-    {
-     "name": "Dead-drop ring",
-     "slot": "ring",
      "effect": "social"
     },
     {
-     "name": "Soft-step boots",
-     "slot": "feet",
-     "effect": "duel"
+     "name": "Encrypted whisper comm",
+     "slot": "utility",
+     "effect": "social"
+    },
+    {
+     "name": "Work Greaves",
+     "slot": "legs",
+     "effect": "armor"
     }
    ],
    "selection_keywords": [
@@ -569,27 +570,27 @@
    "theme": "duelist",
    "items": [
     {
-     "name": "Dueling bracer",
+     "name": "Shadow dueling glove",
      "slot": "off",
      "effect": "duel"
     },
     {
-     "name": "Echani weave",
+     "name": "Echani Fiber Armor",
      "slot": "chest",
      "effect": "armor"
     },
     {
-     "name": "Focus visor",
+     "name": "Bounty Hunter Helmet",
      "slot": "head",
      "effect": "aim"
     },
     {
-     "name": "Oath ring",
+     "name": "Meditation band",
      "slot": "ring",
      "effect": "force"
     },
     {
-     "name": "Pivot boots",
+     "name": "Ashwalker boots",
      "slot": "feet",
      "effect": "duel"
     }
@@ -605,29 +606,29 @@
    "theme": "smuggler",
    "items": [
     {
-     "name": "False-bottom pack",
+     "name": "Exchange courier satchel",
      "slot": "back",
-     "effect": "social"
+     "effect": "engineering"
     },
     {
-     "name": "Smuggler vest",
+     "name": "Cartel leather coat",
      "slot": "chest",
      "effect": "armor"
     },
     {
-     "name": "Customs visor",
+     "name": "Pack tracker scope",
      "slot": "head",
      "effect": "aim"
     },
     {
-     "name": "Bribe ring",
+     "name": "Cartel seal",
      "slot": "ring",
      "effect": "social"
     },
     {
-     "name": "Runner boots",
-     "slot": "feet",
-     "effect": "duel"
+     "name": "Jedi Pathfinder Cloak",
+     "slot": "back",
+     "effect": "social"
     }
    ],
    "selection_keywords": [
@@ -829,23 +830,56 @@
  "qol_display": [
   {
    "id": "menu_complete",
-   "fix": "/menu lists all 13 readCommands (adds /brief /factions /ship /crew), not 8"
+   "fix": "/menu lists all 13 readCommands (adds /brief /factions /ship /crew), not 8",
+   "example": [
+    "/menu",
+    "/brief",
+    "/save",
+    "/character",
+    "/inventory",
+    "/missions",
+    "/contacts",
+    "/intel",
+    "/galaxy",
+    "/factions",
+    "/ship",
+    "/crew",
+    "/history"
+   ]
   },
   {
    "id": "inventory_dedupe",
-   "fix": "/inventory lists equipped once, marked equipped, not again in items"
+   "fix": "/inventory lists equipped once, marked equipped, not again in items",
+   "example": [
+    "main · Training Lightsaber Hilt (saber +6) [equipped]",
+    "Repair kit"
+   ]
   },
   {
    "id": "history_stamped",
-   "fix": "/history lines carry day/turn stamps from the ledger"
+   "fix": "/history lines carry day/turn stamps from the ledger",
+   "example": [
+    "Day 6 · Turn 41 · <event text>"
+   ]
   },
   {
    "id": "unknown_menu",
-   "fix": "unknown command error lists valid commands instead of a bare failure"
+   "fix": "unknown command error lists valid commands instead of a bare failure",
+   "example": "Unknown menu '/xyz'. Valid commands: /menu /brief /save /character /inventory /missions /contacts /intel /galaxy /factions /ship /crew /history. No turn spent."
+  },
+  {
+   "id": "missions_stage_deadline",
+   "fix": "/missions lines carry stage and deadline countdown when the record has them (engine-derived, never recomputed in display)",
+   "example": [
+    "<title> · active · stage 2/4 · due in 3 days"
+   ]
   },
   {
    "id": "derived_display",
-   "fix": "display shows engine-derived totals (tier, countdowns, balances); UI never recomputes"
+   "fix": "display shows engine-derived totals (tier, countdowns, balances); UI never recomputes",
+   "example": [
+    "HP 18/24 · Force 9/12 · 450 cr"
+   ]
   }
  ],
  "armor_ceiling": {
@@ -1910,5 +1944,11 @@
   "Dispatch HTML stamps / fingerprint (Dispatch closure; ChatGPT rebuild)",
   "Armor cap decision itself (Nathan/ChatGPT tuning; measurement shipped)",
   "Sheet-side fills for registry empties (sheets canonical; fixture fills await sheet sync)"
- ]
+ ],
+ "forge_approach_decision": {
+  "status": "open Nathan/ChatGPT call; not decided in Batch 3",
+  "option_keep_6": "approach stays exactly six (docs/data-authoring.md): it indexes each case six actions and six resolution checks; fixture additions stay staged.",
+  "option_widen_10": "widen to ten with negotiation/misdirection/endurance/sacrifice; schema change owned by game side: storyLocks, costs/text maps and case actions must grow together, seeded draws shift.",
+  "validator": "accepts either state; errors only if additions collide with the live pool or the live pool is neither 6 nor 10."
+ }
 }

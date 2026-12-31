@@ -34,18 +34,42 @@ class Life {
       'Save enough for an independent posting',
       'Train a successor I can trust',
       'Find the source of the missing reports',
-      'Keep my home out of the war'
-    ][keyOf('$id/$role') % 6];
+      'Keep my home out of the war',
+      'Close one warrant without a body',
+      'Hold a charter no syndicate can buy',
+      'Reopen a route the charts gave up on',
+      'Bring the displaced home by name'
+    ][keyOf('$id/$role') % 10];
   }
 
+  // Batch 3 pool lift: 6 -> 24 goals (fixture rows, existing six first).
+  // Widening shifts seeded draws; land with a version bump.
   String goal(int day) => [
         'Check on an overdue contact',
         'Secure supplies for the next shift',
         'Follow up a disputed report',
         'Find someone willing to cover tomorrow',
         'Practice a weak skill',
-        'Pay back an old favor'
-      ][(key + day) % 6];
+        'Pay back an old favor',
+        'Walk the perimeter before the light changes',
+        'Audit the seal ledger twice',
+        'Copy the disputed inscription before it is sealed',
+        'Price the cargo before customs clocks it',
+        'Chart an exit nobody else has marked',
+        'Feed the crew before the next crossing',
+        'Sit with the wounded until the medic returns',
+        'Reconcile the tribute count aloud',
+        'Test the beacon and log the drift',
+        'Hide the registry copy where only family looks',
+        'Verify the report by a second road',
+        'Mend armour where the dent faces out',
+        'Leave an offering without witnesses',
+        'Check fuel and faces in one glance',
+        'Prove the charter fee was accounted',
+        'Name who is missing, then search',
+        'Sharpen the blade the clan issued',
+        'Write the letter that cannot be sent',
+      ][(key + day) % 24];
   String activity(int day, int hour) {
     final n = slot(hour);
     if (nonhumanCycle)

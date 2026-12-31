@@ -1,3 +1,18 @@
+## Coordination handoff
+
+- Axis, assignment IDs, owner and milestone
+- Exact interface names, owning paths, example results and compatibility fallback
+- Counts before and after, provisional rows, remaining gaps and next owner
+- Validation totals, mutation tests, regeneration diff and Dispatch fingerprint
+- Narrator size change, flags triaged, recurrence fixture IDs and decisions for Nathan
+
+## Primary developer review
+
+- Player-facing benefit and one representative example checked in context
+- Consumer paths exercised, independent regressions and privacy checks
+- What changed during review, useful intent retained and anything deferred
+- Next work for Muse and why that assignment saves development time
+
 ## Roadmap and coordination
 
 - Work ID from [ROADMAP.md](ROADMAP.md) or reason for an independent fix

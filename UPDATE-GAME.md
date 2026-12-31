@@ -1,4 +1,4 @@
-# SGR 1.16.0 · Update game
+# SGR 1.16.1 · Update game
 
 **Trigger** — When the player says **update game** and attaches an SGR release ZIP, pause narration and perform maintenance. This is an out-of-story command. Spend no turn, advance no clock and make no player decisions. The file-enabled AI host performs the update. The in-game narrator cannot install an attachment.
 
@@ -9,8 +9,8 @@
 3. Use Python 3.11 or later. Existing SQLite Gates and Dispatch replays also use Dart on PATH. From the trusted matching release, run the check and then apply on success. Replace the two paths with the actual files.
 
 ```sh
-python3 tools/update_game.py --zip /path/SGR-1.16.0.zip --save /path/current-save --check
-python3 tools/update_game.py --zip /path/SGR-1.16.0.zip --save /path/current-save
+python3 tools/update_game.py --zip /path/SGR-1.16.1.zip --save /path/current-save --check
+python3 tools/update_game.py --zip /path/SGR-1.16.1.zip --save /path/current-save
 ```
 
 4. Confirm the success result and read `SGR-RESUME.json`. Use the complete new `SGR-Core/` inside the current save for game rules, generation and tools. Save state takes precedence over example and seed data. Retain the sibling backup. For an uploaded copy, return a new private ZIP of the updated campaign and keep the original upload intact. For a writable local campaign, report the saved path and backup.
@@ -35,9 +35,9 @@ Follow [the rebuild procedure](docs/rebuild.md). Verify the [progression ledger]
 
 For an explicitly requested rollback, close the app and run `python3 tools/update_game.py --save /path/current-save --rollback`. It checks the backup fingerprint and retains the later campaign separately.
 
-| Change | Next version from 1.16.0 |
+| Change | Next version from 1.16.1 |
 | --- | --- |
-| Small fix, data expansion or polish | 1.16.1 |
+| Small fix, data expansion or polish | 1.16.2 |
 | Substantial feature within one system | 1.17.0 |
 | Major change affecting the whole game | 2.0.0 |
 

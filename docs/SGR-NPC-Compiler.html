@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGR | Master NPC Compiler</title><style> *{box-sizing:border-box}body{margin:0;background:#101722;color:#e7edf5;font:15px system-ui}main{max-width:1000px;margin:auto;padding:24px}h1{font-size:28px;margin:8px 0}small,p{color:#aab9cc}section{background:#1b2635;border:1px solid #344358;border-radius:12px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:block;color:#aab9cc;font-size:13px}select,input,button{width:100%;font:inherit;padding:10px;border-radius:7px;border:1px solid #53657c;background:#111b29;color:#fff;margin-top:5px}button{background:#254d66;cursor:pointer;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#101722;padding:12px;text-align:center;border-radius:8px}.stat strong{display:block;font-size:22px}.line{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #344358}.line span:first-child{color:#aab9cc}.line span:last-child{text-align:right;overflow-wrap:anywhere}.item{padding:12px 0;border-bottom:1px solid #344358}.item small{display:block;margin-top:5px}#error{color:#ffb3a8}progress{width:100%;accent-color:#78b9b0}details{margin:12px 0}summary{cursor:pointer} @media(max-width:480px){main{padding:12px}.line{gap:8px}}</style><main><small>STAR GATE RUNNER / DEVELOPMENT TOOLS</small><h1>Master NPC Compiler</h1><p>Expanded edition · deterministic generation · inventory compiled last</p><section><div id="locks" class="grid"></div><details><summary>Advanced locks</summary><div id="advanced" class="grid"></div></details><div class="grid"><button id="roll">Generate NPC</button><button id="reset">Reset locks</button><button id="export">Export complete JSON</button></div><p id="error" role="alert"></p></section><section><h2 id="name"></h2><p id="subtitle"></p><div id="stats" class="stats"></div></section><section><label>Character dossier section<select id="tab"></select></label><div id="content"></div></section><small>Standalone prototype. World registration, source-authoritative equipment, appearance references and historical validation are not yet integrated.</small></main><!-- SGR 1.16.0 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGR | Master NPC Compiler</title><style> *{box-sizing:border-box}body{margin:0;background:#101722;color:#e7edf5;font:15px system-ui}main{max-width:1000px;margin:auto;padding:24px}h1{font-size:28px;margin:8px 0}small,p{color:#aab9cc}section{background:#1b2635;border:1px solid #344358;border-radius:12px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:block;color:#aab9cc;font-size:13px}select,input,button{width:100%;font:inherit;padding:10px;border-radius:7px;border:1px solid #53657c;background:#111b29;color:#fff;margin-top:5px}button{background:#254d66;cursor:pointer;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#101722;padding:12px;text-align:center;border-radius:8px}.stat strong{display:block;font-size:22px}.line{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #344358}.line span:first-child{color:#aab9cc}.line span:last-child{text-align:right;overflow-wrap:anywhere}.item{padding:12px 0;border-bottom:1px solid #344358}.item small{display:block;margin-top:5px}#error{color:#ffb3a8}progress{width:100%;accent-color:#78b9b0}details{margin:12px 0}summary{cursor:pointer} @media(max-width:480px){main{padding:12px}.line{gap:8px}}</style><main><small>STAR GATE RUNNER / DEVELOPMENT TOOLS</small><h1>Master NPC Compiler</h1><p>Expanded edition · deterministic generation · inventory compiled last</p><section><div id="locks" class="grid"></div><details><summary>Advanced locks</summary><div id="advanced" class="grid"></div></details><div class="grid"><button id="roll">Generate NPC</button><button id="reset">Reset locks</button><button id="export">Export complete JSON</button></div><p id="error" role="alert"></p></section><section><h2 id="name"></h2><p id="subtitle"></p><div id="stats" class="stats"></div></section><section><label>Character dossier section<select id="tab"></select></label><div id="content"></div></section><small>Standalone prototype. World registration, source-authoritative equipment, appearance references and historical validation are not yet integrated.</small></main><!-- SGR 1.16.1 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
 <script>// SGR 1.5.2 • Adds a single dossier field before Inventory. The original
 // generator still performs every existing roll. The Dart compiler builds ties.
 let resolveNetwork
@@ -115,10 +115,10 @@ if(p==null)p=$.cC=A.cO(o)
 q=r[p]}if(q!=null)return q
 q=A.hj(a)
 if(q!=null)return q
-if(typeof a=="function")return B.a2
+if(typeof a=="function")return B.a3
 t=Object.getPrototypeOf(a)
-if(t==null)return B.D
-if(t===Object.prototype)return B.D
+if(t==null)return B.E
+if(t===Object.prototype)return B.E
 if(typeof r=="function"){p=$.cC
 if(p==null)p=$.cC=A.cO(o)
 Object.defineProperty(r,p,{value:B.m,enumerable:false,writable:true,configurable:true})
@@ -177,7 +177,7 @@ di(a,b){if(typeof a=="number"&&typeof b=="number")return a+b
 return J.ea(a).T(a,b)},
 r(a,b){if(a==null)return b==null
 if(typeof a!="object")return b!=null&&a===b
-return J.aq(a).M(a,b)},
+return J.aq(a).N(a,b)},
 p(a,b){if(typeof b==="number")if(Array.isArray(a)||typeof a=="string"||A.hh(a,a[v.dispatchPropertyName]))if(b>>>0===b&&b<a.length)return a[b]
 return J.ar(a).h(a,b)},
 ew(a,b,c){return J.c3(a).j(a,b,c)},
@@ -223,7 +223,7 @@ a^=a>>>11
 return a+((a&16383)<<15)&536870911},
 e8(a,b,c){return a},
 de(a){var t,s
-for(t=$.Q.length,s=0;s<t;++s)if(a===$.Q[s])return!0
+for(t=$.R.length,s=0;s<t;++s)if(a===$.R[s])return!0
 return!1},
 dI(a,b,c,d){A.d1(b,"start")
 if(c!=null){A.d1(c,"end")
@@ -287,13 +287,13 @@ t=a[s]
 if(t==null){t=Math.random()*0x3fffffff|0
 a[s]=t}return t},
 bP(a){var t,s,r,q
-if(a instanceof A.n)return A.P(A.ab(a),null)
+if(a instanceof A.n)return A.Q(A.ab(a),null)
 t=J.aq(a)
-if(t===B.a1||t===B.a3||u.o.b(a)){s=B.n(a)
+if(t===B.a2||t===B.a4||u.o.b(a)){s=B.n(a)
 if(s!=="Object"&&s!=="")return s
 r=a.constructor
 if(typeof r=="function"){q=r.name
-if(typeof q=="string"&&q!=="Object"&&q!=="")return q}}return A.P(A.ab(a),null)},
+if(typeof q=="string"&&q!=="Object"&&q!=="")return q}}return A.Q(A.ab(a),null)},
 dD(a){var t,s,r
 if(a==null||typeof a=="number"||A.d8(a))return J.av(a)
 if(typeof a=="string")return JSON.stringify(a)
@@ -541,8 +541,8 @@ t["~"+p]=m
 t["-"+p]=m
 t["+"+p]=m
 t["*"+p]=m}}},
-hd(){var t,s,r,q,p,o,n=B.E()
-n=A.aH(B.F,A.aH(B.G,A.aH(B.o,A.aH(B.o,A.aH(B.H,A.aH(B.I,A.aH(B.J(B.n),n)))))))
+hd(){var t,s,r,q,p,o,n=B.F()
+n=A.aH(B.G,A.aH(B.H,A.aH(B.o,A.aH(B.o,A.aH(B.I,A.aH(B.J,A.aH(B.K(B.n),n)))))))
 if(typeof dartNativeDispatchHooksTransformer!="undefined"){t=dartNativeDispatchHooksTransformer
 if(typeof t=="function")t=[t]
 if(Array.isArray(t))for(s=0;s<t.length;++s){r=t[s]
@@ -843,8 +843,8 @@ throw A.I(A.e1(a,t),new Error())},
 fE(a){var t=this
 if(a==null||t.b(a))return a
 throw A.I(A.e1(a,t),new Error())},
-e1(a,b){return new A.bi("TypeError: "+A.dL(a,A.P(b,null)))},
-dL(a,b){return A.bt(a)+": type '"+A.P(A.da(a),null)+"' is not a subtype of type '"+b+"'"},
+e1(a,b){return new A.bi("TypeError: "+A.dL(a,A.Q(b,null)))},
+dL(a,b){return A.bt(a)+": type '"+A.Q(A.da(a),null)+"' is not a subtype of type '"+b+"'"},
 S(a,b){return new A.bi("TypeError: "+A.dL(a,b))},
 fL(a){var t=this
 return t.x.b(a)||A.d2(v.typeUniverse,t).b(a)},
@@ -891,7 +891,7 @@ fx(a){if(a==null)return a
 if(A.e4(a))return a
 throw A.I(A.S(a,"JSObject?"),new Error())},
 e6(a,b){var t,s,r
-for(t="",s="",r=0;r<a.length;++r,s=", ")t+=s+A.P(a[r],b)
+for(t="",s="",r=0;r<a.length;++r,s=", ")t+=s+A.Q(a[r],b)
 return t},
 fX(a,b){var t,s,r,q,p,o,n=a.x,m=a.y
 if(""===n)return"("+A.e6(m,b)+")"
@@ -900,7 +900,7 @@ s=n.split(",")
 r=s.length-t
 for(q="(",p="",o=0;o<t;++o,p=", "){q+=p
 if(r===0)q+="{"
-q+=A.P(m[o],b)
+q+=A.Q(m[o],b)
 if(r>=0)q+=" "+s[r];++r}return q+"})"},
 e2(a2,a3,a4){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=", ",a1=null
 if(a4!=null){t=a4.length
@@ -914,7 +914,7 @@ if(!(m>=0))return A.k(a3,m)
 p=p+o+a3[m]
 l=a4[r]
 k=l.w
-if(!(k===2||k===3||k===4||k===5||l===q))p+=" extends "+A.P(l,a3)}p+=">"}else p=""
+if(!(k===2||k===3||k===4||k===5||l===q))p+=" extends "+A.Q(l,a3)}p+=">"}else p=""
 q=a2.x
 j=a2.y
 i=j.a
@@ -923,25 +923,25 @@ g=j.b
 f=g.length
 e=j.c
 d=e.length
-c=A.P(q,a3)
-for(b="",a="",r=0;r<h;++r,a=a0)b+=a+A.P(i[r],a3)
+c=A.Q(q,a3)
+for(b="",a="",r=0;r<h;++r,a=a0)b+=a+A.Q(i[r],a3)
 if(f>0){b+=a+"["
-for(a="",r=0;r<f;++r,a=a0)b+=a+A.P(g[r],a3)
+for(a="",r=0;r<f;++r,a=a0)b+=a+A.Q(g[r],a3)
 b+="]"}if(d>0){b+=a+"{"
 for(a="",r=0;r<d;r+=3,a=a0){b+=a
 if(e[r+1])b+="required "
-b+=A.P(e[r+2],a3)+" "+e[r]}b+="}"}if(a1!=null){a3.toString
+b+=A.Q(e[r+2],a3)+" "+e[r]}b+="}"}if(a1!=null){a3.toString
 a3.length=a1}return p+"("+b+") => "+c},
-P(a,b){var t,s,r,q,p,o,n,m=a.w
+Q(a,b){var t,s,r,q,p,o,n,m=a.w
 if(m===5)return"erased"
 if(m===2)return"dynamic"
 if(m===3)return"void"
 if(m===1)return"Never"
 if(m===4)return"any"
 if(m===6){t=a.x
-s=A.P(t,b)
+s=A.Q(t,b)
 r=t.w
-return(r===11||r===12?"("+s+")":s)+"?"}if(m===7)return"FutureOr<"+A.P(a.x,b)+">"
+return(r===11||r===12?"("+s+")":s)+"?"}if(m===7)return"FutureOr<"+A.Q(a.x,b)+">"
 if(m===8){q=A.h1(a.x)
 p=a.y
 return p.length>0?q+("<"+A.e6(p,b)+">"):q}if(m===10)return A.fX(a,b)
@@ -1379,7 +1379,7 @@ aF:function aF(a,b){this.a=a
 this.$ti=b},
 dx(a,b){return new A.Y(a.i("@<0>").D(b).i("Y<1,2>"))},
 D(a,b,c){return b.i("@<0>").D(c).i("dw<1,2>").a(A.ha(a,new A.Y(b.i("@<0>").D(c).i("Y<1,2>"))))},
-R(a,b){return new A.Y(a.i("@<0>").D(b).i("Y<1,2>"))},
+O(a,b){return new A.Y(a.i("@<0>").D(b).i("Y<1,2>"))},
 eY(a){return new A.bb(a.i("bb<0>"))},
 d4(){var t=Object.create(null)
 t["<non-identifier-key>"]=t
@@ -1395,12 +1395,12 @@ d0(a){var t,s
 if(A.de(a))return"{...}"
 t=new A.aC("")
 try{s={}
-B.a.p($.Q,a)
+B.a.p($.R,a)
 t.a+="{"
 s.a=!0
 a.I(0,new A.cm(s,t))
-t.a+="}"}finally{if(0>=$.Q.length)return A.k($.Q,-1)
-$.Q.pop()}s=t.a
+t.a+="}"}finally{if(0>=$.R.length)return A.k($.R,-1)
+$.R.pop()}s=t.a
 return s.charCodeAt(0)==0?s:s},
 bb:function bb(a){var _=this
 _.a=0
@@ -1476,7 +1476,7 @@ if(Array.isArray(a))return A.j(a.slice(0),b.i("A<0>"))
 t=A.j([],b.i("A<0>"))
 for(s=J.au(a);s.m();)B.a.p(t,s.gn())
 return t},
-O(a,b){return new A.bz(a,A.eX(a,!1,b,!1,!1,""))},
+P(a,b){return new A.bz(a,A.eX(a,!1,b,!1,!1,""))},
 dH(a,b,c){var t=J.au(b)
 if(!t.m())return a
 if(c.length===0){do a+=A.t(t.gn())
@@ -1503,17 +1503,17 @@ aP(a,b){return new A.z(a,b)},
 eS(a,b,c){var t,s
 if(A.de(a)){if(b==="("&&c===")")return"(...)"
 return b+"..."+c}t=A.j([],u.s)
-B.a.p($.Q,a)
-try{A.fV(a,t)}finally{if(0>=$.Q.length)return A.k($.Q,-1)
-$.Q.pop()}s=A.dH(b,u.R.a(t),", ")+c
+B.a.p($.R,a)
+try{A.fV(a,t)}finally{if(0>=$.R.length)return A.k($.R,-1)
+$.R.pop()}s=A.dH(b,u.R.a(t),", ")+c
 return s.charCodeAt(0)==0?s:s},
 cd(a,b,c){var t,s
 if(A.de(a))return b+"..."+c
 t=new A.aC(b)
-B.a.p($.Q,a)
+B.a.p($.R,a)
 try{s=t
-s.a=A.dH(s.a,a,", ")}finally{if(0>=$.Q.length)return A.k($.Q,-1)
-$.Q.pop()}t.a+=c
+s.a=A.dH(s.a,a,", ")}finally{if(0>=$.R.length)return A.k($.R,-1)
+$.R.pop()}t.a+=c
 s=t.a
 return s.charCodeAt(0)==0?s:s},
 fV(a,b){var t,s,r,q,p,o,n,m=a.gt(a),l=0,k=0
@@ -1601,13 +1601,13 @@ aC:function aC(a){this.a=a},
 dq(a,b,c){var t,s,r=c==null,q=!r
 if(q){t=!0
 if(!(c<0))if(!(c>80))t=a==null&&c!==0}else t=!1
-if(t)throw A.c(B.Q)
+if(t)throw A.c(B.R)
 if(r)s=a==null?0:8+B.e.aZ((a-21)*0.65)+new A.aB(A.cw(2166136261,b)).a8("network:size",0,4)
 else s=c
 r=s===0?"complete":"awaiting backstory"
 return A.D(["target",s,"locked",q,"state",r,"links",A.j([],u.s)],u.N,u.z)},
 eL(e5,e6,e7,e8){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2=null,d3="dossier",d4="id",d5="Known contacts",d6="backstory",d7="Progression",d8="Home",d9="target",e0="name",e1="Identity",e2="links",e3="homeland",e4="complete"
-if(B.c.J(e6).length===0||e6.length>8000)throw A.c(B.U)
+if(B.c.J(e6).length===0||e6.length>8000)throw A.c(B.V)
 t=e5.h(0,d3)
 s=A.e(e5.h(0,d4))
 r=e5.h(0,"seed")
@@ -1616,60 +1616,60 @@ if(q==null)q=s
 r=J.ar(t)
 p=u.G
 o=p.a(r.h(t,d5))
-if(o.h(0,d6)!=null){if(!J.r(o.h(0,d6),e6)||e8.length!==0)throw A.c(B.V)
+if(o.h(0,d6)!=null){if(!J.r(o.h(0,d6),e6)||e8.length!==0)throw A.c(B.W)
 return A.dy(o,u.N,u.z)}n=e6+" "+A.t(J.p(r.h(t,d7),"class"))
 m=u.s
 l=A.j([],m)
 for(k=B.cb.gS(),j=k.$ti,k=new A.an(k.a(),j.i("an<1>")),j=j.c;k.m();){i=k.b
 if(i==null)i=j.a(i)
-h=A.O(i.b,!1)
+h=A.P(i.b,!1)
 if(h.b.test(n))l.push(i.a)}l.push(d8)
 g=A.w(o.h(0,d9))
 k=u.N
-f=A.R(k,u.P)
-e=A.R(k,k)
+f=A.O(k,u.P)
+e=A.O(k,k)
 d=new A.cc()
-for(j=u.t,i=A.j([e5],j),B.a.P(i,e7),h=i.length,c=0;c<i.length;i.length===h||(0,A.c4)(i),++c){b=i[c]
+for(j=u.t,i=A.j([e5],j),B.a.L(i,e7),h=i.length,c=0;c<i.length;i.length===h||(0,A.c4)(i),++c){b=i[c]
 a=A.e(b.h(0,d4))
-if(B.c.J(a).length===0||f.q(a))throw A.c(B.a_)
+if(B.c.J(a).length===0||f.q(a))throw A.c(B.a0)
 f.j(0,a,b)
 a0=b.h(0,e0)
 if(a0==null){a1=b.h(0,d3)
 if(a1==null)a0=d2
 else{a1=J.p(a1,e1)
 a1=a1==null?d2:J.p(a1,e0)
-a0=a1}}if(typeof a0=="string"&&a0.length!==0){if(e.q(d.$1(a0)))throw A.c(B.T)
+a0=a1}}if(typeof a0=="string"&&a0.length!==0){if(e.q(d.$1(a0)))throw A.c(B.U)
 e.j(0,d.$1(a0),a)}}a2=A.j([],m)
 a3=A.j([],j)
 a4=A.j([],j)
 i=u.a
-a5=A.R(k,i)
+a5=A.O(k,i)
 a6=new A.cb(A.eY(k),a3)
 a7=new A.c7(a2,s,a6,a5)
 j=A.j([],j)
 for(h=J.au(u.R.a(o.h(0,e2))),a1=u.z;h.m();){a=h.gn()
-if(!B.a.H(e8,new A.c8(a)))j.push(A.D(["id",a,"basis","Already linked"],k,a1))}B.a.P(j,e8)
+if(!B.a.H(e8,new A.c8(a)))j.push(A.D(["id",a,"basis","Already linked"],k,a1))}B.a.L(j,e8)
 for(h=new A.U(e,e.$ti.i("U<1,2>")).gt(0);h.m();){a8=h.d
 a9=a8.b
-if(a9!==s){b0=A.O("(?:^|[^a-z0-9])"+A.eg(a8.a)+"(?![a-z0-9])",!0)
+if(a9!==s){b0=A.P("(?:^|[^a-z0-9])"+A.eg(a8.a)+"(?![a-z0-9])",!0)
 b1=A.e(d.$1(e6))
 b0=!b0.b.test(b1)}else b0=!0
 if(b0)continue
-if(!B.a.H(j,new A.c9(a8,d)))B.a.p(j,A.D(["id",a9,"basis","Named in the supplied backstory"],k,a1))}if(j.length>g)throw A.c(B.Y)
+if(!B.a.H(j,new A.c9(a8,d)))B.a.p(j,A.D(["id",a9,"basis","Named in the supplied backstory"],k,a1))}if(j.length>g)throw A.c(B.Z)
 b2=new A.aB(A.cw(2166136261,q))
 for(h=s+":tie:",b3=0;b3<g;++b3){b4=b3<j.length
-b5=b4?j[b3]:A.R(k,a1)
+b5=b4?j[b3]:A.O(k,a1)
 a9=b5.h(0,"locks")
-b6=A.dy(p.a(a9==null?A.R(a1,a1):a9),k,a1)
+b6=A.dy(p.a(a9==null?A.O(a1,a1):a9),k,a1)
 b7=b5.h(0,"circle")
 if(b7==null)b7=b4?"Established":l[B.d.ap(B.d.aJ(b3-j.length,3),l.length)]
 a9=b5.h(0,"basis")
-b8=a9==null?B.B.h(0,b7):a9
+b8=a9==null?B.C.h(0,b7):a9
 if(b8==null)b8="Established in the backstory"
 b9=b5.h(0,d4)
 if(b9==null)b9=b6.h(0,e0)==null?d2:e.h(0,d.$1(A.e(b6.h(0,e0))))
 if(b9!=null){b=f.h(0,b9)
-if(b==null)throw A.c(B.S)
+if(b==null)throw A.c(B.T)
 c0=b.h(0,d3)
 for(a9=new A.ae(b6,b6.r,b6.e,A.u(b6).i("ae<1,2>")),b0=c0==null;a9.m();){a8=a9.d
 b1=a8.a
@@ -1690,35 +1690,37 @@ c1=c1==null?d2:J.p(c1,b1)
 c3=c1}if(!J.r(c3,a8.b))throw A.c(A.aP("Review existing contact lock "+b1+".",d2))}a7.$3(A.e(b9),A.e(b7),A.e(b8))
 continue}a9=""+b3
 a=h+a9
-if(f.q(a))throw A.c(B.M)
-if(!b4){b6.j(0,"faction","NONE")
-b0=B.cc.h(0,b7)
+if(f.q(a))throw A.c(B.N)
+if(!b4){b0=B.cc.h(0,b7)
 b0.toString
 i.a(b0)
-b1=b0.length
-c1=B.e.L(b2.G("job:"+a9)*(b1-1+1))
-if(!(c1>=0&&c1<b1))return A.k(b0,c1)
-b6.j(0,"class",b0[c1])
+b1=B.e.M(b2.G("job:"+a9)*8)
+if(!(b1>=0&&b1<8))return A.k(b0,b1)
+b1=b0[b1]
+b0=A.O(k,a1)
+b0.j(0,"class",b1)
+if(B.a.u(B.r,b1))b0.j(0,"faction","NONE")
+b6.L(0,b0)
 if(J.r(b7,d8))b6.j(0,e3,J.p(r.h(t,e1),e3))}c4=b5.h(0,"location")
 if(c4==null)c4=J.r(b7,d8)?J.p(r.h(t,e1),e3):J.p(r.h(t,e1),"residence")
 A.e(c4)
 A.e(b8)
 c5=A.dB(a,c4,b6,b8)
-if(e.q(d.$1(A.e(c5.h(0,e0))))){if(b6.q(e0))throw A.c(B.L)
+if(e.q(d.$1(A.e(c5.h(0,e0))))){if(b6.q(e0))throw A.c(B.M)
 for(b0="last:"+a9+":",a9="first:"+a9+":",c6=1;c6<=500;++c6){b1=""+c6
-c1=B.A.h(0,J.p(J.p(c5.h(0,d3),e1),"sex"))
+c1=B.B.h(0,J.p(J.p(c5.h(0,d3),e1),"sex"))
 c1=i.a(c1==null?B.p:c1)
 c2=c1.length
-c7=B.e.L(b2.G(a9+b1)*(c2-1+1))
+c7=B.e.M(b2.G(a9+b1)*(c2-1+1))
 if(!(c7>=0&&c7<c2))return A.k(c1,c7)
 c7=J.di(c1[c7]," ")
 i.a(B.f)
 c1=B.f.length
-b1=B.e.L(b2.G(b0+b1)*(c1-1+1))
+b1=B.e.M(b2.G(b0+b1)*(c1-1+1))
 if(!(b1>=0&&b1<c1))return A.k(B.f,b1)
 a0=B.c.T(c7,B.f[b1])
 if(!e.q(d.$1(a0))){b6.j(0,e0,a0)
-break}}if(!b6.q(e0))throw A.c(B.X)
+break}}if(!b6.q(e0))throw A.c(B.Y)
 c5=A.dB(a,c4,b6,b8)}e.j(0,d.$1(A.e(c5.h(0,e0))),a)
 f.j(0,a,c5)
 B.a.p(a4,c5)
@@ -1729,7 +1731,7 @@ p=b7.a
 if(p==="Established")continue
 for(l="Worked together through "+p,c9=1;c9<c8.length;++c9){j=c8[c9-1]
 i=c8[c9]
-h=B.B.h(0,p)
+h=B.C.h(0,p)
 a6.$3(j,i,h==null?l:h)}}for(r=a4.length,c=0;c<a4.length;a4.length===r||(0,A.c4)(a4),++c){b=a4[c]
 a=b.h(0,d4)
 d0=J.p(b.h(0,d3),d5)
@@ -1739,9 +1741,9 @@ if(J.r(a8.h(0,"a"),a)||J.r(a8.h(0,"b"),a))p.push(A.e(J.r(a8.h(0,"a"),a)?a8.h(0,"
 j=l.h(d0,d9)
 i=p.length
 if(typeof j!=="number")return j.B()
-if(j<i)throw A.c(B.N)
+if(j<i)throw A.c(B.O)
 l.j(d0,e2,p)
-l.j(d0,"state",p.length===l.h(d0,d9)?e4:"frontier")}r=A.R(k,a1)
+l.j(d0,"state",p.length===l.h(d0,d9)?e4:"frontier")}r=A.O(k,a1)
 for(p=o.gS(),p=p.gt(p);p.m();){m=p.gn()
 r.j(0,A.e(m.a),m.b)}r.j(0,"state",e4)
 r.j(0,d6,e6)
@@ -1756,7 +1758,7 @@ r=a^(s<65536?s:55296+B.d.a3(s-65536,10))
 a=(r&65535)*16777619+(((r>>>16)*16777619&65535)<<16>>>0)>>>0}return a},
 dB(g4,g5,g6,g7){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2,d3,d4,d5,d6,d7,d8,d9,e0,e1,e2,e3=null,e4="demeanor",e5="sex",e6="faction",e7="Precursor construct",e8="name",e9="presentation",f0="physique",f1="orientation",f2="Bisexual",f3="Registry validation pending",f4="None established",f5="face",f6="hair",f7="open",f8="Construct component",f9="Equipped",g0="Personal possession",g1="Personal purchase",g2="Carried",g3={}
 g3.a=g6
-if(g4.length===0||B.c.J(g5).length===0||B.c.J(g7).length===0)throw A.c(B.Z)
+if(g4.length===0||B.c.J(g5).length===0||B.c.J(g7).length===0)throw A.c(B.a_)
 t=new A.aB(A.cw(2166136261,g4))
 s=t.gb_()
 r=t.gaU()
@@ -1772,19 +1774,19 @@ l=A.bD(B.i,o)
 l.push(e4)
 if(B.a.H(l,g3.a.gR())){l=g3.a
 k=A.dx(o,u.z)
-k.P(0,l)
+k.L(0,l)
 l=g3.a.h(0,e5)
 k.j(0,e5,l==null?"Female":l)
 g3.a=k
-if(!J.r(k.h(0,e5),"Female"))throw A.c(B.O)}j=new A.ct(g3,p)
+if(!J.r(k.h(0,e5),"Female"))throw A.c(B.P)}j=new A.ct(g3,p)
 i=new A.cp(e3)
 l=B.j.gE()
 k=A.u(l)
 h=k.i("W<d.E>")
 g=A.bD(new A.W(l,k.i("E(d.E)").a(new A.cq(g3,i)),h),h.i("d.E"))
-if(!g3.a.q(e6)&&B.a.H(g,new A.cr())){l=A.K(g).i("E(1)").a(B.z.gR())
+if(!g3.a.q(e6)&&B.a.H(g,new A.cr())){l=A.K(g).i("E(1)").a(B.A.gR())
 g.$flags&1&&A.Z(g,16)
-B.a.aE(g,l,!0)}if(g.length===0)throw A.c(B.P)
+B.a.aE(g,l,!0)}if(g.length===0)throw A.c(B.Q)
 if(g3.a.q(e6))l=j.$2(e6,g)
 else{if(B.a.u(g,"NONE")){l=q.$1("independent")
 if(typeof l!=="number")return l.B()
@@ -1798,7 +1800,7 @@ else h=l==="NIGH"?["Female"]:["Female","Male"]
 e=A.e(j.$2(e5,h))
 if(f)h=[e7]
 else if(l==="NIGH")h=["Dathomirian Zabrak"]
-else h=B.a.ar(B.av,0,11)
+else h=B.a.ar(B.ai,0,20)
 d=A.e(j.$2("species",h))
 c=A.e(j.$2("class",i.$1(l)))
 b=A.e(j.$2("wing",u.j.a(k.h(0,"wings"))))
@@ -1812,13 +1814,13 @@ else{a3=g3.a.h(0,"age")
 if(a3==null)a3=r.$3("age",21,76)}A.c1(a3)
 if(a3!=null)a4=a3<21||a3>120
 else a4=!1
-if(a4)throw A.c(B.K)
+if(a4)throw A.c(B.L)
 a4=g3.a.h(0,"homeland")
 if(a4==null){a4=q.$1("local")
 if(typeof a4!=="number")return a4.B()
-a4=a4<0.65?p.$1$2("home",u.a.a(k.h(0,"homes")),o):p.$1$2("home",B.aD,o)}A.e(a4)
+a4=a4<0.65?p.$1$2("home",u.a.a(k.h(0,"homes")),o):p.$1$2("home",B.aE,o)}A.e(a4)
 a5=g3.a.h(0,e8)
-if(a5==null){a5=B.A.h(0,f?"Neutral":e)
+if(a5==null){a5=B.B.h(0,f?"Neutral":e)
 a5.toString
 a5=B.c.T(J.di(p.$1$2("first",a5,o)," "),p.$1$2("surname",B.f,o))}A.e(a5)
 a6=B.a.u(A.j(["JEDI","SITH","NIGH"],n),l)||c==="Independent Force Adept"
@@ -1828,11 +1830,11 @@ if(f)a7=40
 else{a3.toString
 a7=a3-18}a9=a1?7:40
 b0=r.$3("level",1,Math.min(a7,a9))
-a9=A.R(o,a0)
+a9=A.O(o,a0)
 for(a7=["VIT","STR","AGI","SEN","FRC","STM","INT"],b1=a7.length,b2=0;b2<b1;++b2){b3=a7[b2]
 if(b3==="FRC")b4=a6?r.$3(b3,12,28):r.$3(b3,0,5)
 else{b4=r.$3(b3,7,19)
-if(b3==="INT"){b5=A.O("Engineer|Scholar|Research",!0)
+if(b3==="INT"){b5=A.P("Engineer|Scholar|Research",!0)
 b5=b5.b.test(c)}else b5=!1
 b5=b5?4:0
 if(typeof b4!=="number")return b4.T()
@@ -1850,9 +1852,9 @@ c0=A.cK(b1?e3:b9.h(0,e9))
 if(c0==null)c0=b8
 c1=A.cK(b1?e3:b9.h(0,f0))
 if(c1==null)c1=""
-b4=A.O("Tall|Statuesque|Long",!0)
+b4=A.P("Tall|Statuesque|Long",!0)
 c2=b4.b.test(c1)
-b4=A.O("Petite|Compact|Short",!0)
+b4=A.P("Petite|Compact|Short",!0)
 c3=b4.b.test(c1)
 c4=r.$3("credits",100,1000+b0*900)
 if(f)c5=e3
@@ -1867,17 +1869,17 @@ if(typeof b4!=="number")return b4.B()
 if(b4<0.99)b4=c5
 else{b4=q.$1(f1)
 if(typeof b4!=="number")return b4.B()
-b4=b4<0.998?f2:"Gay"}c5=b4}}c6=f?e3:j.$2("exclusive",B.aW)
+b4=b4<0.998?f2:"Gay"}c5=b4}}c6=f?e3:j.$2("exclusive",B.aQ)
 c7=f?e3:j.$2("primary",B.l)
 b4=u.t
 if(f)c8=A.j([],b4)
 else{b5=A.j([],b4)
 for(c9=u.z,b2=0;b2<26;++b2){d0=B.l[b2]
-b5.push(A.D(["name",d0,"score",d0===c7?r.$3(d0,85,100):B.e.L(Math.pow(q.$1(d0),1.8)*85)],o,c9))}c8=b5}a0=A.R(o,a0)
+b5.push(A.D(["name",d0,"score",d0===c7?r.$3(d0,85,100):B.e.M(Math.pow(q.$1(d0),1.8)*85)],o,c9))}c8=b5}a0=A.O(o,a0)
 for(d1=0;d1<26;++d1)a0.j(0,B.l[d1],d1)
 B.a.X(c8,new A.cs(a0))
 a0=u.z
-b5=A.R(o,a0)
+b5=A.O(o,a0)
 c9=u.X
 b5.j(0,"Identity",A.D(["name",a5,"sex",e,"species",d,"age",a3,"homeland",a4,"residence",g5,"languages","Galactic Basic; local language pending","citizenship",f3],o,c9))
 d2=A.e(k.h(0,e8))
@@ -1895,8 +1897,8 @@ b5.j(0,"Progression",A.D(["class",c,"level",b0,"paths",d2,"subclass",c+" special
 c9=!b1
 if(c9)b5.j(0,"Portrait sources",b9.h(0,"sources"))
 if(f)a7=A.D(["form",e7],o,o)
-else{d2=A.R(o,a0)
-if(c9)d2.P(0,A.D(["demeanor",b9.h(0,e4),"expression",b9.h(0,"expression")],o,a0))
+else{d2=A.O(o,a0)
+if(c9)d2.L(0,A.D(["demeanor",b9.h(0,e4),"expression",b9.h(0,"expression")],o,a0))
 c9=b1?e3:b9.h(0,f0)
 d2.j(0,f0,c9==null?s.$2("build","Broad muscular|Lean athletic|Tall athletic|Compact muscular|Average build|Heavyset|Wiry|Stocky|Long-limbed"):c9)
 if(c2)c9=174
@@ -1907,7 +1909,7 @@ d2.j(0,"heightCm",r.$3("height",c9,a7))
 a7=b1?e3:b9.h(0,f5)
 d2.j(0,f5,a7==null?s.$2(f5,"Angular|Soft-featured|Refined|Rounded|Defined|Heart-shaped|Oval|Square|Prominent cheekbones"):a7)
 d2.j(0,"eyes",s.$2("eyes","Amber|Brown|Green|Blue|Gray|Hazel|Gold|Violet"))
-if(B.a.u(A.j(["Twi\u2019lek","Togruta","Nautolan","Duros","Rodian"],n),d))a7="Species-specific head anatomy"
+if(B.a.u(A.j(["Twi\u2019lek","Togruta","Nautolan","Duros","Rodian","Wookiee","Trandoshan","Gamorrean","Bothan","Mon Calamari","Kel Dor","Ithorian","Sullustan","Kaminoan"],n),d))a7="Species-specific head anatomy"
 else{a7=b1?e3:b9.h(0,f6)
 if(a7==null)a7=s.$2(f6,"Dark waves|Auburn curls|Short black hair|Blonde|Copper|Silver|Braided brown|Shaved|Dark straight|Salt and pepper")}d2.j(0,f6,a7)
 a7=l==="NIGH"
@@ -1969,17 +1971,17 @@ h.$5("personal","Personal journal|Family keepsake|Personal correspondence|Photog
 if(!a7||a2)d9="Professional purchase"
 else d9=a1?"Training loan":"Professional issue"
 e0=!a7||a2?a5:A.e(k.h(0,e8))
-a0=A.O("Engineer|Mechanic|Smith|Armorer|Technician|Artisan",!0)
+a0=A.P("Engineer|Mechanic|Smith|Armorer|Technician|Artisan",!0)
 if(a0.b.test(c))e1="Precision tool kit|Diagnostic scanner|Fusion cutter|Circuit tester|Calibration gauge|Insulated gloves|Spare regulator|Repair manual"
-else{a0=A.O("Merchant|Broker|Executive|Factor|Accountant|Auditor",!0)
+else{a0=A.P("Merchant|Broker|Executive|Factor|Accountant|Auditor",!0)
 if(a0.b.test(c))e1="Commercial datapad|Trade contracts|Merchandise samples|Credit terminal|Price ledger|Cargo manifest|Customs permits|Inventory scanner"
-else{a0=A.O("Medic|Healer|Physician|Herbalist",!0)
+else{a0=A.P("Medic|Healer|Physician|Herbalist",!0)
 if(a0.b.test(c))a0="Medical scanner|Medical kit|Medpac|Sterile supplies|Diagnostic tablet|Splint kit|Herbal pouch|Emergency blanket"
-else{a0=A.O("Pilot|Transport|Captain|Courier",!0)
+else{a0=A.P("Pilot|Transport|Captain|Courier",!0)
 if(a0.b.test(c))a0="Navigation datapad|Flight headset|Flight documents|Route charts|Emergency beacon|Flight gloves|Cargo manifest|Repair kit"
-else{a0=A.O("Research|Archivist|Scholar|Archaeologist|Relic|Linguist|Conservator",!0)
+else{a0=A.P("Research|Archivist|Scholar|Archaeologist|Relic|Linguist|Conservator",!0)
 if(a0.b.test(c))a0="Research scanner|Research notes|Sample container|Translation tablet|Archive access token|Field notebook|Survey probe|Preservation case"
-else{a0=A.O("Warrior|Vanguard|Hunter|Sniper|Enforcer|Assassin|Scout|Security|Military|Guardian",!0)
+else{a0=A.P("Warrior|Vanguard|Hunter|Sniper|Enforcer|Assassin|Scout|Security|Military|Guardian",!0)
 a0=a0.b.test(c)?"Protective vest|Field binoculars|Utility belt|Medpac|Rangefinder|Field pack|Emergency beacon|Protective gloves":"Professional datapad|Assignment records|Utility pouch|Reference manual|Portable scanner|Work gloves|Field notebook|Travel case"}}}e1=a0}}h.$6("role",e1,r.$3("rolecount",3,5),d9,g2,e0)
 if(B.a.u(A.j(["JEDI","SITH"],n),l)&&!a2){n=a1?"Training Lightsaber Hilt":"Lightsaber"
 a0=a1?"Mentor loan":"Personal construction"
@@ -1990,18 +1992,18 @@ if(l==="RUNR"&&!a2)h.$6("gate","Gate mapping device|Emergency beacon|Environment
 e2=B.ca.h(0,l)
 if(e2!=null&&!a2)h.$6("factionkit",e2.b,3,e2.a,g2,A.e(k.h(0,e8)))
 if(a7&&!a2){n=a1?"Temporary authorization":"Membership record"
-o.$5("Faction credentials",1,n,g2,A.e(k.h(0,e8)))}n=A.O("Travel|Purchasing|Delivering",!0)
+o.$5("Faction credentials",1,n,g2,A.e(k.h(0,e8)))}n=A.P("Travel|Purchasing|Delivering",!0)
 if(n.b.test(g7))o.$4("Travel bag",1,g1,g2)
 if(c4>4000)h.$5("stored","Spare clothing|Personal archive|Household tools|Emergency supplies|Professional reference library|Spare equipment",2,g1,"Stored")}b5.j(0,"Inventory",d8)
 return d7},
-h8(a,a0,a1,a2,a3,a4,a5,a6){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f="Seductive",e=u.a,d=A.bD($.ev(),e),c=u.N,b=A.R(c,e)
+h8(a,a0,a1,a2,a3,a4,a5,a6){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f="Seductive",e=u.a,d=A.bD($.ev(),e),c=u.N,b=A.O(c,e)
 for(t=u.Q.a(a0.gR()),s=B.a.gt(B.i),t=new A.a2(s,t,u.A),r=A.K(d),q=r.i("E(1)"),r=r.i("W<1>");t.m();){p=s.gn()
 o=A.eR(new A.W(d,q.a(new A.cM(a0,p)),r),e)
 if(o==null)throw A.c(A.aP("Unknown or duplicate "+p,null))
 b.j(0,p,o)
 B.a.aY(d,o)}for(n=0;n<3;++n){m=B.i[n]
 if(!b.q(m)){e=d.length
-e=B.e.L(a.G(m)*(e-1+1))
+e=B.e.M(a.G(m)*(e-1+1))
 d.$flags&1&&A.Z(d,"removeAt",1)
 if(e<0||e>=d.length)A.c5(A.dE(e,null))
 b.j(0,m,d.splice(e,1)[0])}}l=a1==="NIGH"&&!a5
@@ -2017,10 +2019,10 @@ if(t<s)t=f
 else if(j)t="Playful"
 else if(B.a.u(a3,"Sophisticated"))t="Regal"
 else t=B.a.u(a3,"Compassionate")?"Serene":"Pragmatic"
-i=t}if(!B.a.u(B.aC,i))throw A.c(B.a0)
-if(!a4){t=A.O("Huntress|Guardian|Soldier|Trooper|Guard|Assassin|Commando|Scout|Warrior|Raider",!0)
+i=t}if(!B.a.u(B.aC,i))throw A.c(B.a1)
+if(!a4){t=A.P("Huntress|Guardian|Soldier|Trooper|Guard|Assassin|Commando|Scout|Warrior|Raider",!0)
 h=t.b.test(a2)}else h=!0
-t=A.O("Pilot|Mechanic|Engineer|Medic|Healer|Herbalist|Technician|Miner",!0)
+t=A.P("Pilot|Mechanic|Engineer|Medic|Healer|Herbalist|Technician|Miner",!0)
 g=t.b.test(a2)
 switch(i){case"Seductive":t=B.cn
 break
@@ -2046,7 +2048,7 @@ break A}if(g){e="Tailored work suit with secured cuffs and a utility belt"
 break A}s=B.c.u(a2,"Broker")
 if(s){e=J.r(i,"Guarded")?"Tailored charcoal suit with a stand collar and concealed fastenings":"Midnight teal velvet suit with sweeping gold lapels over fitted satin"
 break A}e=J.r(i,f)?a.V("finery",A.j("Midnight teal velvet suit with sweeping gold lapels over fitted satin|Backless amethyst evening gown with an opaque draped front|Fitted black high-slit coat over a bronze silk jumpsuit".split("|"),e),c):a6
-break A}s=A.R(c,c)
+break A}s=A.O(c,c)
 for(n=0;n<3;++n){m=B.i[n]
 r=b.h(0,m)
 if(0>=r.length)return A.k(r,0)
@@ -2107,7 +2109,7 @@ var w=[A,J,B]
 var $={}
 A.cZ.prototype={}
 J.bv.prototype={
-M(a,b){return a===b},
+N(a,b){return a===b},
 gA(a){return A.bO(a)},
 k(a){return"Instance of '"+A.bP(a)+"'"},
 gv(a){return A.ap(A.d7(this))}}
@@ -2118,7 +2120,7 @@ gv(a){return A.ap(u.y)},
 $io:1,
 $iE:1}
 J.aR.prototype={
-M(a,b){return null==b},
+N(a,b){return null==b},
 k(a){return"null"},
 gA(a){return 0},
 $io:1}
@@ -2160,7 +2162,7 @@ this.sl(a,p)
 for(r=0;r<t.length;++r)a[r]=t[r]},
 al(a,b){var t=A.K(a)
 return new A.W(a,t.i("E(1)").a(b),t.i("W<1>"))},
-P(a,b){A.K(a).i("d<1>").a(b)
+L(a,b){A.K(a).i("d<1>").a(b)
 a.$flags&1&&A.Z(a,"addAll",2)
 this.aw(a,b)
 return},
@@ -2258,7 +2260,7 @@ if(this.ga7(a))return-1
 return 1}return 0}else if(isNaN(a)){if(isNaN(b))return 0
 return 1}else return-1},
 ga7(a){return a===0?1/a<0:a<0},
-L(a){var t,s
+M(a){var t,s
 if(a>=0){if(a<=2147483647)return a|0}else if(a>=-2147483648){t=a|0
 return a===t?t:t-1}s=Math.floor(a)
 if(isFinite(s))return s
@@ -2301,7 +2303,7 @@ gv(a){return A.ap(u.i)},
 $io:1}
 J.ad.prototype={
 T(a,b){return a+b},
-N(a,b,c){return a.substring(b,A.f2(b,c,a.length))},
+O(a,b,c){return a.substring(b,A.f2(b,c,a.length))},
 J(a){var t,s,r,q=a.trim(),p=q.length
 if(p===0)return q
 if(0>=p)return A.k(q,0)
@@ -2514,7 +2516,7 @@ k(a){var t=this.$static_name
 if(t==null)return"Closure of unknown static method"
 return"Closure '"+A.ei(t)+"'"}}
 A.aw.prototype={
-M(a,b){if(b==null)return!1
+N(a,b){if(b==null)return!1
 if(this===b)return!0
 if(!(b instanceof A.aw))return!1
 return this.$_target===b.$_target&&this.a===b.a},
@@ -2536,7 +2538,7 @@ return s[a]!=null}else return this.aR(a)},
 aR(a){var t=this.d
 if(t==null)return!1
 return this.a5(this.ab(t,a),a)>=0},
-P(a,b){A.u(this).i("G<1,2>").a(b).I(0,new A.cf(this))},
+L(a,b){A.u(this).i("G<1,2>").a(b).I(0,new A.cf(this))},
 h(a,b){var t,s,r,q,p=null
 if(typeof b=="string"){t=this.b
 if(t==null)return p
@@ -2671,7 +2673,7 @@ l.$flags=3
 return l}}
 A.aE.prototype={
 ac(){return[this.a,this.b]},
-M(a,b){if(b==null)return!1
+N(a,b){if(b==null)return!1
 return b instanceof A.aE&&this.$s===b.$s&&J.r(this.a,b.a)&&J.r(this.b,b.b)},
 gA(a){return A.f1(this.$s,this.a,this.b,B.k)}}
 A.bz.prototype={
@@ -2767,7 +2769,7 @@ i(a){return A.bm(v.typeUniverse,this,a)},
 D(a){return A.dV(v.typeUniverse,this,a)}}
 A.bY.prototype={}
 A.cH.prototype={
-k(a){return A.P(this.a,null)}}
+k(a){return A.Q(this.a,null)}}
 A.bX.prototype={
 k(a){return this.a}}
 A.bi.prototype={}
@@ -2920,7 +2922,7 @@ if(s==null)return this.c.h(0,b)
 else if(typeof b!="string")return null
 else{t=s[b]
 return typeof t=="undefined"?this.aD(b):t}},
-gl(a){return this.b==null?this.c.a:this.O().length},
+gl(a){return this.b==null?this.c.a:this.P().length},
 gK(a){return this.gl(0)===0},
 gE(){if(this.b==null){var t=this.c
 return new A.af(t,A.u(t).i("af<1>"))}return new A.c_(this)},
@@ -2935,19 +2937,19 @@ return Object.prototype.hasOwnProperty.call(this.a,a)},
 I(a,b){var t,s,r,q,p=this
 u.E.a(b)
 if(p.b==null)return p.c.I(0,b)
-t=p.O()
+t=p.P()
 for(s=0;s<t.length;++s){r=t[s]
 q=p.b[r]
 if(typeof q=="undefined"){q=A.cL(p.a[r])
 p.b[r]=q}b.$2(r,q)
 if(t!==p.c)throw A.c(A.T(p))}},
-O(){var t=u._.a(this.c)
+P(){var t=u._.a(this.c)
 if(t==null)t=this.c=A.j(Object.keys(this.a),u.s)
 return t},
 aL(){var t,s,r,q,p,o=this
 if(o.b==null)return o.c
-t=A.R(u.N,u.z)
-s=o.O()
+t=A.O(u.N,u.z)
+s=o.P()
 for(r=0;q=s.length,r<q;++r){p=s[r]
 t.j(0,p,o.h(0,p))}if(q===0)B.a.p(s,"")
 else B.a.aM(s)
@@ -2961,12 +2963,12 @@ A.c_.prototype={
 gl(a){return this.a.gl(0)},
 C(a,b){var t=this.a
 if(t.b==null)t=t.gE().C(0,b)
-else{t=t.O()
+else{t=t.P()
 if(!(b>=0&&b<t.length))return A.k(t,b)
 t=t[b]}return t},
 gt(a){var t=this.a
 if(t.b==null){t=t.gE()
-t=t.gt(t)}else{t=t.O()
+t=t.gt(t)}else{t=t.P()
 t=new J.ac(t,t.length,A.K(t).i("ac<1>"))}return t}}
 A.bq.prototype={}
 A.bs.prototype={}
@@ -2980,8 +2982,8 @@ aN(a,b){var t=A.fW(a,this.gaO().a)
 return t},
 a4(a,b){var t=A.fb(a,this.gaP().b,null)
 return t},
-gaP(){return B.a5},
-gaO(){return B.a4}}
+gaP(){return B.a6},
+gaO(){return B.a5}}
 A.ci.prototype={}
 A.ch.prototype={}
 A.cE.prototype={
@@ -2993,7 +2995,7 @@ o=!(o<n&&(a.charCodeAt(o)&64512)===56320)}else o=!1
 if(!o)if(p===56320){p=r-1
 p=!(p>=0&&(a.charCodeAt(p)&64512)===55296)}else p=!1
 else p=!0
-if(p){if(r>s)t.a+=B.c.N(a,s,r)
+if(p){if(r>s)t.a+=B.c.O(a,s,r)
 s=r+1
 p=A.H(92)
 t.a+=p
@@ -3009,7 +3011,7 @@ p=A.H(p<10?48+p:87+p)
 t.a+=p
 p=q&15
 p=A.H(p<10?48+p:87+p)
-t.a+=p}}continue}if(q<32){if(r>s)t.a+=B.c.N(a,s,r)
+t.a+=p}}continue}if(q<32){if(r>s)t.a+=B.c.O(a,s,r)
 s=r+1
 p=A.H(92)
 t.a+=p
@@ -3038,13 +3040,13 @@ t.a+=p
 p=q&15
 p=A.H(p<10?48+p:87+p)
 t.a+=p
-break}}else if(q===34||q===92){if(r>s)t.a+=B.c.N(a,s,r)
+break}}else if(q===34||q===92){if(r>s)t.a+=B.c.O(a,s,r)
 s=r+1
 p=A.H(92)
 t.a+=p
 p=A.H(q)
 t.a+=p}}if(s===0)t.a+=a
-else if(s<n)t.a+=B.c.N(a,s,n)},
+else if(s<n)t.a+=B.c.O(a,s,n)},
 Y(a){var t,s,r,q
 for(t=this.a,s=t.length,r=0;r<s;++r){q=t[r]
 if(a==null?q==null:a===q)throw A.c(new A.bB(a,null))}B.a.p(t,a)},
@@ -3160,7 +3162,7 @@ A.cB.prototype={
 k(a){return"Exception: "+this.a}}
 A.z.prototype={
 k(a){var t=this.a,s=""!==t?"FormatException: "+t:"FormatException",r=this.b
-if(typeof r=="string"){if(r.length>78)r=B.c.N(r,0,75)+"..."
+if(typeof r=="string"){if(r.length>78)r=B.c.O(r,0,75)+"..."
 return s+"\n"+r}else return s}}
 A.d.prototype={
 aj(a,b,c){var t=A.u(this)
@@ -3179,7 +3181,7 @@ A.b1.prototype={
 gA(a){return A.n.prototype.gA.call(this,0)},
 k(a){return"null"}}
 A.n.prototype={$in:1,
-M(a,b){return this===b},
+N(a,b){return this===b},
 gA(a){return A.bO(this)},
 k(a){return"Instance of '"+A.bP(this)+"'"},
 gv(a){return A.hb(this)},
@@ -3210,12 +3212,12 @@ $S:5}
 A.cb.prototype={
 $3(a,b,c){var t=A.j([a,b],u.s)
 B.a.aq(t)
-if(a===b||B.c.J(c).length===0)throw A.c(B.R)
+if(a===b||B.c.J(c).length===0)throw A.c(B.S)
 if(this.a.p(0,A.cd(t,"[","]")))B.a.p(this.b,A.D(["a",t[0],"b",t[1],"basis",c],u.N,u.z))},
 $S:6}
 A.c7.prototype={
 $3(a,b,c){var t,s=this,r=s.a
-if(B.a.u(r,a)||a===s.b)throw A.c(B.W)
+if(B.a.u(r,a)||a===s.b)throw A.c(B.X)
 B.a.p(r,a)
 s.c.$3(s.b,a,c)
 r=s.d
@@ -3248,7 +3250,7 @@ G(a){var t=A.cw(this.a,a)
 t=A.dF((t^t>>>16)>>>0,2146121005)
 t=A.dF((t^t>>>15)>>>0,2221713035)
 return((t^t>>>16)>>>0)/4294967296},
-a8(a,b,c){return b+B.e.L(this.G(a)*(c-b+1))},
+a8(a,b,c){return b+B.e.M(this.G(a)*(c-b+1))},
 V(a,b,c){var t
 c.i("i<0>").a(b)
 t=this.a8(a,0,b.length-1)
@@ -3308,7 +3310,7 @@ else t=!0
 return t},
 $S:2}
 A.cr.prototype={
-$1(a){return!B.z.q(A.e(a))},
+$1(a){return!B.A.q(A.e(a))},
 $S:2}
 A.cs.prototype={
 $2(a,b){var t,s,r=u.P
@@ -3351,7 +3353,7 @@ q=A.dq(A.c1(J.p(J.p(r,"Identity"),"age")),A.e(J.p(s,"seed")),A.c1(J.p(t,"count")
 J.ew(r,"Known contacts",q)
 if(J.p(t,"story")==null){o=B.h.a4(q,l)
 return o}n=u.P
-o=B.h.a4(A.eL(n.a(s),A.e(J.p(t,"story")),B.bn,A.dA(u.R.a(J.p(t,"ties")),!0,n)),l)
+o=B.h.a4(A.eL(n.a(s),A.e(J.p(t,"story")),B.bj,A.dA(u.R.a(J.p(t,"ties")),!0,n)),l)
 return o}catch(m){p=A.dg(m)
 n=u.N
 o=B.h.a4(A.D(["error",J.av(p)],n,n),l)
@@ -3415,20 +3417,20 @@ A.fq(v.typeUniverse,JSON.parse('{"bN":"a7","aD":"a7","a6":"a7","ht":"az","bx":{"
 A.fp(v.typeUniverse,JSON.parse('{"f":1,"aA":1,"bh":1,"bq":2,"bs":2}'))
 var u=(function rtii(){var t=A.aI
 return{U:t("a0<@>"),M:t("h<b,n>"),w:t("h<b,b>"),O:t("h<b,i<b>>"),V:t("h<b,G<b,n>>"),W:t("f<@>"),C:t("x"),Z:t("ax"),R:t("d<@>"),t:t("A<G<b,@>>"),f:t("A<n>"),s:t("A<b>"),n:t("A<@>"),T:t("aR"),m:t("B"),g:t("a6"),p:t("N<@>"),a:t("i<b>"),j:t("i<@>"),P:t("G<b,@>"),G:t("G<@,@>"),b:t("b1"),K:t("n"),L:t("hu"),F:t("+()"),N:t("b"),k:t("o"),o:t("aD"),A:t("a2<b>"),y:t("E"),Q:t("E(b)"),i:t("l"),z:t("@"),S:t("a"),Y:t("dr<b1>?"),B:t("B?"),_:t("i<@>?"),X:t("n?"),v:t("b?"),c:t("c0?"),u:t("E?"),I:t("l?"),x:t("a?"),D:t("M?"),H:t("M"),E:t("~(b,@)")}})();(function constants(){var t=hunkHelpers.makeConstList
-B.a1=J.bv.prototype
+B.a2=J.bv.prototype
 B.a=J.A.prototype
 B.d=J.aQ.prototype
 B.e=J.ay.prototype
 B.c=J.ad.prototype
-B.a2=J.a6.prototype
-B.a3=J.aT.prototype
-B.D=J.bN.prototype
+B.a3=J.a6.prototype
+B.a4=J.aT.prototype
+B.E=J.bN.prototype
 B.m=J.aD.prototype
 B.n=function getTagFallback(o) {
   var s = Object.prototype.toString.call(o);
   return s.substring(8, s.length - 1);
 }
-B.E=function() {
+B.F=function() {
   var toStringFunction = Object.prototype.toString;
   function getTag(o) {
     var s = toStringFunction.call(o);
@@ -3460,7 +3462,7 @@ B.E=function() {
     prototypeForTag: prototypeForTag,
     discriminator: discriminator };
 }
-B.J=function(getTagFallback) {
+B.K=function(getTagFallback) {
   return function(hooks) {
     if (typeof navigator != "object") return hooks;
     var userAgent = navigator.userAgent;
@@ -3475,11 +3477,11 @@ B.J=function(getTagFallback) {
     hooks.getTag = getTagFallback;
   };
 }
-B.F=function(hooks) {
+B.G=function(hooks) {
   if (typeof dartExperimentalFixupGetTag != "function") return hooks;
   hooks.getTag = dartExperimentalFixupGetTag(hooks.getTag);
 }
-B.I=function(hooks) {
+B.J=function(hooks) {
   if (typeof navigator != "object") return hooks;
   var userAgent = navigator.userAgent;
   if (typeof userAgent != "string") return hooks;
@@ -3498,7 +3500,7 @@ B.I=function(hooks) {
   }
   hooks.getTag = getTagFirefox;
 }
-B.H=function(hooks) {
+B.I=function(hooks) {
   if (typeof navigator != "object") return hooks;
   var userAgent = navigator.userAgent;
   if (typeof userAgent != "string") return hooks;
@@ -3529,7 +3531,7 @@ B.H=function(hooks) {
   hooks.getTag = getTagIE;
   hooks.prototypeForTag = prototypeForTagIE;
 }
-B.G=function(hooks) {
+B.H=function(hooks) {
   var getTag = hooks.getTag;
   var prototypeForTag = hooks.prototypeForTag;
   function getTagFixed(o) {
@@ -3551,33 +3553,34 @@ B.o=function(hooks) { return hooks; }
 
 B.h=new A.cg()
 B.k=new A.cy()
-B.K=new A.z("Adult age must be 21\u2013120",null)
-B.L=new A.z("Use the established ID.",null)
-B.M=new A.z("Existing contact slot. Reuse its ID.",null)
-B.N=new A.z("Contact lock excludes established edges.",null)
-B.O=new A.z("Portrait locks require an adult female profile",null)
-B.P=new A.z("No compatible faction",null)
-B.Q=new A.z("Known contacts must be 0\u201380 for a person or 0 for a construct.",null)
-B.R=new A.z("Invalid relationship.",null)
-B.S=new A.z("Unknown contact ID. Supply locks for a new person.",null)
-B.T=new A.z("Ambiguous names. Resolve IDs before linking.",null)
-B.U=new A.z("Provide a backstory of up to 8000 characters.",null)
-B.V=new A.z("Review the established web before revising it.",null)
-B.W=new A.z("Duplicate or self contact.",null)
-B.X=new A.z("Name pool exhausted.",null)
-B.Y=new A.z("Increase the contact count to preserve all established ties.",null)
-B.Z=new A.z("Missing NPC context",null)
-B.a_=new A.z("Duplicate or missing contact ID.",null)
-B.a0=new A.z("Invalid demeanor",null)
-B.a4=new A.ch(null)
-B.a5=new A.ci(null)
-B.p=t(["Echo","Beacon","Fragment","Witness","Archive","Signal","Sentinel"],u.s)
-B.av=t(["Human","Twi\u2019lek","Mirialan","Zabrak","Togruta","Dathomirian Zabrak","Chiss","Pantoran","Nautolan","Rodian","Duros","Precursor construct"],u.s)
+B.L=new A.z("Adult age must be 21\u2013120",null)
+B.M=new A.z("Use the established ID.",null)
+B.N=new A.z("Existing contact slot. Reuse its ID.",null)
+B.O=new A.z("Contact lock excludes established edges.",null)
+B.P=new A.z("Portrait locks require an adult female profile",null)
+B.Q=new A.z("No compatible faction",null)
+B.R=new A.z("Known contacts must be 0\u201380 for a person or 0 for a construct.",null)
+B.S=new A.z("Invalid relationship.",null)
+B.T=new A.z("Unknown contact ID. Supply locks for a new person.",null)
+B.U=new A.z("Ambiguous names. Resolve IDs before linking.",null)
+B.V=new A.z("Provide a backstory of up to 8000 characters.",null)
+B.W=new A.z("Review the established web before revising it.",null)
+B.X=new A.z("Duplicate or self contact.",null)
+B.Y=new A.z("Name pool exhausted.",null)
+B.Z=new A.z("Increase the contact count to preserve all established ties.",null)
+B.a_=new A.z("Missing NPC context",null)
+B.a0=new A.z("Duplicate or missing contact ID.",null)
+B.a1=new A.z("Invalid demeanor",null)
+B.a5=new A.ch(null)
+B.a6=new A.ci(null)
+B.p=t(["Echo","Beacon","Fragment","Witness","Archive","Signal","Sentinel","Lantern","Meridian","Threshold","Chorus","Vigil","Harbour","Compass","Ember","Tide","Monolith","Parallax","Covenant","Reliquary","Sextant","Aurora","Bastion","Cipher","Drift","Eclipse","Fathom","Glyph","Halo","Index","Jubilee","Keel","Lattice","Mnemosyne","Nadir","Orrery","Pilgrim","Quiver","Resonance","Solace","Tessellate","Umbra","Vector","Warden","Zenith","Archive-keeper","Bellwether","Cartographer","Doorward","Evenfall","Firstlight","Gateward","Hollow","Interlude","Keystone","Lowtide","Morrow","Nightwatch","Outpost","Palefire"],u.s)
+B.ai=t(["Human","Twi\u2019lek","Mirialan","Zabrak","Togruta","Dathomirian Zabrak","Chiss","Pantoran","Nautolan","Rodian","Duros","Wookiee","Trandoshan","Gamorrean","Bothan","Mon Calamari","Kel Dor","Ithorian","Sullustan","Kaminoan","Precursor construct"],u.s)
 B.q=t(["Interested","Candidate","Recruited","Initiate","Probationary","Full member","Veteran","Leadership","Suspended","Former member","Defector"],u.s)
 B.aC=t(["Seductive","Playful","Regal","Guarded","Pragmatic","Serene"],u.s)
-B.aD=t(["Coruscant","Naboo","Corellia","Tatooine","Nar Shaddaa","Dathomir","Mandalore","Alderaan","Ord Mantell","Bespin","Korriban","Raxus","Serenno","Mirial","Ryloth","Shili","Iridonia","Concordia","Nal Hutta","Mustafar","Hoth","Utapau","Kashyyyk","Felucia","Saleucami","Mygeeto","Corporate Sector"],u.s)
-B.aW=t(["Strictly monogamous","Negotiable exclusivity","Mutually open","Polyamorous"],u.s)
-B.bn=t([],u.t)
+B.aE=t(["Coruscant","Naboo","Corellia","Tatooine","Nar Shaddaa","Dathomir","Mandalore","Alderaan","Ord Mantell","Bespin","Korriban","Raxus","Serenno","Mirial","Ryloth","Shili","Iridonia","Concordia","Nal Hutta","Mustafar","Hoth","Utapau","Kashyyyk","Felucia","Saleucami","Mygeeto","Corporate Sector"],u.s)
+B.r=t(["Merchant","Engineer","Physician","Pilot","Researcher","Independent Force Adept","Artist","Mechanic","Farmer","Teacher","Journalist","Chef","Courier","Miner","Architect","Translator","Dockworker","Shopkeeper","Musician","Investigator","Technician","Freighter Captain"],u.s)
+B.aQ=t(["Strictly monogamous","Negotiable exclusivity","Mutually open","Polyamorous"],u.s)
+B.bj=t([],u.t)
 B.i=t(["frameRef","faceRef","accentRef"],u.s)
 B.f=t(["Voss","Korr","Venn","Vael","Morrow","Solis","Dray","Renn","Kest","Arden","Bex","Cairn","Dorne","Eris","Fane","Gant","Hale","Istran","Jex","Kade","Lorne","Merr","Nox","Orrel","Pryce","Quell","Rusk","Saren","Tarn","Ulric","Vey","Wex","Xand","Yarrow","Zane","Aster","Bral","Cress","Drell","Eland","Frost","Grell","Hark","Iven","Jast","Krell","Lask","Morn","Neral","Oss","Pell","Rath","Sorn","Trell","Varn","Wren","Zell","Kavan","Rellis","Tovan"],u.s)
 B.l=t(["Dominant","Submissive","Switch","Brat","Brat tamer","Master/Mistress","Slave","Rigger","Rope bunny","Sadist","Masochist","Degrader","Degradee","Primal Hunter","Primal Prey","Owner","Pet","Exhibitionist","Voyeur","Experimentalist","Non-monogamist","Vanilla","Praise","Affection","Adult roleplay","Sensory preferences"],u.s)
@@ -3585,30 +3588,30 @@ B.cj={MERG:0,EXIL:1,SHBR:2,WAYF:3,SHCO:4}
 B.b={id:0,name:1,wings:2,classes:3,paths:4,min:5,max:6,homes:7,goal:8}
 B.au=t(["Charter Court","Free Port Factors","Caravan Office"],u.s)
 B.bP=t(["Bonded Merchant","Cargo Auditor","Escrow Broker","Caravan Captain"],u.s)
-B.b4=t(["Charter Law","Commercial Diplomacy"],u.s)
+B.bc=t(["Charter Law","Commercial Diplomacy","Bonded Trade"],u.s)
 B.an=t(["Corellia","Coruscant","Naboo"],u.s)
-B.v=new A.h(B.b,["MERG","Merchants' Guild",B.au,B.bP,B.b4,0,70,B.an,"Keep the free ports supplied without surrendering their charters"],u.M)
-B.b_=t(["Haven Council","Lost Fleet","Returners"],u.s)
-B.aQ=t(["Haven Scout","Shipyard Mechanic","Diaspora Medic","Exile Archivist"],u.s)
-B.b7=t(["Restoration","Sanctuary"],u.s)
-B.bm=t(["Ord Mantell","Tatooine","Nar Shaddaa"],u.s)
-B.w=new A.h(B.b,["EXIL","The Exiled",B.b_,B.aQ,B.b7,0,90,B.bm,"Recover the names of the displaced and secure a refuge"],u.M)
-B.be=t(["Dead Letters","Quiet Exchange","Witness Vault"],u.s)
-B.bu=t(["Intelligence Broker","Cipher Technician","Dead Drop Courier","Evidence Archivist"],u.s)
-B.aY=t(["Source Protection","Information Trade"],u.s)
-B.ab=t(["Nar Shaddaa","Coruscant","Corellia"],u.s)
-B.u=new A.h(B.b,["SHBR","Shadow Brokers",B.be,B.bu,B.aY,5,95,B.ab,"Verify a contested report while keeping its source alive"],u.M)
-B.bw=t(["Beacon Keepers","Rescue Flotilla","Chart House"],u.s)
-B.aa=t(["Beacon Engineer","Rescue Pilot","Route Scout","Passage Broker"],u.s)
-B.ae=t(["Deep Navigation","Mutual Aid"],u.s)
-B.b1=t(["Corellia","Ord Mantell","Naboo"],u.s)
-B.y=new A.h(B.b,["WAYF","Wayfarers' Exchange",B.bw,B.aa,B.ae,0,60,B.b1,"Reopen a lost route and bring its stranded crews home"],u.M)
-B.bg=t(["Tribute Office","Syndicate Liaisons","Night Convoys"],u.s)
-B.bz=t(["Tribute Enforcer","Syndicate Broker","Convoy Captain","Vault Security"],u.s)
-B.bs=t(["Underworld Dominion","Covert Logistics"],u.s)
-B.az=t(["Mandalore","Dathomir","Nar Shaddaa"],u.s)
-B.x=new A.h(B.b,["SHCO","Maul's Shadow Collective",B.bg,B.bz,B.bs,35,100,B.az,"Keep rival syndicates bound to the same fragile bargain"],u.M)
-B.z=new A.h(B.cj,[B.v,B.w,B.u,B.y,B.x],u.V)
+B.v=new A.h(B.b,["MERG","Merchants' Guild",B.au,B.bP,B.bc,0,70,B.an,"Keep the free ports supplied without surrendering their charters"],u.M)
+B.aU=t(["Haven Council","Lost Fleet","Returners"],u.s)
+B.aL=t(["Haven Scout","Shipyard Mechanic","Diaspora Medic","Exile Archivist"],u.s)
+B.aO=t(["Restoration","Sanctuary","Name Keeping"],u.s)
+B.bi=t(["Ord Mantell","Tatooine","Nar Shaddaa"],u.s)
+B.z=new A.h(B.b,["EXIL","The Exiled",B.aU,B.aL,B.aO,0,90,B.bi,"Recover the names of the displaced and secure a refuge"],u.M)
+B.bb=t(["Dead Letters","Quiet Exchange","Witness Vault"],u.s)
+B.bq=t(["Intelligence Broker","Cipher Technician","Dead Drop Courier","Evidence Archivist"],u.s)
+B.bA=t(["Source Protection","Information Trade","Dead-Letter Craft"],u.s)
+B.ae=t(["Nar Shaddaa","Coruscant","Corellia"],u.s)
+B.y=new A.h(B.b,["SHBR","Shadow Brokers",B.bb,B.bq,B.bA,5,95,B.ae,"Verify a contested report while keeping its source alive"],u.M)
+B.br=t(["Beacon Keepers","Rescue Flotilla","Chart House"],u.s)
+B.ad=t(["Beacon Engineer","Rescue Pilot","Route Scout","Passage Broker"],u.s)
+B.aT=t(["Deep Navigation","Mutual Aid","Rescue Coordination"],u.s)
+B.aX=t(["Corellia","Ord Mantell","Naboo"],u.s)
+B.w=new A.h(B.b,["WAYF","Wayfarers' Exchange",B.br,B.ad,B.aT,0,60,B.aX,"Reopen a lost route and bring its stranded crews home"],u.M)
+B.bf=t(["Tribute Office","Syndicate Liaisons","Night Convoys"],u.s)
+B.bv=t(["Tribute Enforcer","Syndicate Broker","Convoy Captain","Vault Security"],u.s)
+B.az=t(["Underworld Dominion","Covert Logistics","Tribute Enforcement"],u.s)
+B.ax=t(["Mandalore","Dathomir","Nar Shaddaa"],u.s)
+B.x=new A.h(B.b,["SHCO","Maul's Shadow Collective",B.bf,B.bv,B.az,35,100,B.ax,"Keep rival syndicates bound to the same fragile bargain"],u.M)
+B.A=new A.h(B.cj,[B.v,B.z,B.y,B.w,B.x],u.V)
 B.ch={JEDI:0,SITH:1,RUNR:2,HUNT:3,AEGI:4,ARCA:5,CRIM:6,PREC:7,REPU:8,SEPA:9,MAND:10,HUTT:11,BLAC:12,CORP:13,NIGH:14,VAGA:15,REDR:16,NOCT:17,FORB:18,MERG:19,EXIL:20,SHBR:21,WAYF:22,SHCO:23}
 B.cH=new A.m("Temple issue","Jedi Field Tunic|Jedi Pathfinder Cloak|Jedi Traveler Staff|Alderaanian Diplomat Robe|Secure communicator")
 B.cs=new A.m("Collective issue","Sith Acolyte Shank|Sith Cultist Robe|Sith War Mask|Sith Blaster Pistol|Massassi War Sword")
@@ -3636,123 +3639,122 @@ B.cr=new A.m("Exchange issue","Rebel Flight Helmet|Rebel Hoth Helmet|Thermal Sca
 B.cD=new A.m("Shadow issue","Zabrak Battle Armor|Zabrak Blaster Pistol|Zabrak Vibroblade|Vibro-Falchion|Vibro-Sabre")
 B.ca=new A.h(B.ch,[B.cH,B.cs,B.cx,B.co,B.ct,B.cG,B.cu,B.cK,B.cI,B.cw,B.cy,B.cl,B.cB,B.cE,B.cz,B.cp,B.cL,B.ck,B.cq,B.cN,B.cM,B.cF,B.cr,B.cD],A.aI("h<b,+(b,b)>"))
 B.ce={JEDI:0,SITH:1,RUNR:2,HUNT:3,AEGI:4,ARCA:5,CRIM:6,PREC:7,REPU:8,SEPA:9,MAND:10,HUTT:11,BLAC:12,CORP:13,NIGH:14,VAGA:15,REDR:16,NOCT:17,FORB:18,NONE:19,MERG:20,EXIL:21,SHBR:22,WAYF:23,SHCO:24}
-B.aA=t(["Traditionalists","War Hawks","Reformists","Gate Skeptics"],u.s)
+B.ay=t(["Traditionalists","War Hawks","Reformists","Gate Skeptics"],u.s)
 B.aF=t(["Guardian","Consular","Sentinel","Healer","Jedi Guardian","Jedi Sentinel","Jedi Consular","Jedi Healer","Librarian","Temple Artisan"],u.s)
-B.a6=t(["Light Side","Jedi Discipline"],u.s)
+B.bM=t(["Light Side","Jedi Discipline","Gate Containment"],u.s)
 B.ar=t(["Coruscant","Naboo","Corellia"],u.s)
-B.c6=new A.h(B.b,["JEDI","Jedi Order",B.aA,B.aF,B.a6,0,25,B.ar,"Protect peace"],u.M)
-B.b0=t(["Sidious circle","Dooku loyalists","Maul collective","Noctis project","Tenebrous scholars"],u.s)
-B.bk=t(["Warrior","Assassin","Sorcerer","Sith Warrior","Sith Sorcerer","Sith Assassin","Sith Alchemist","Relic Seeker"],u.s)
-B.aI=t(["Dark Side","Sith Mastery"],u.s)
-B.aT=t(["Korriban","Serenno"],u.s)
-B.bW=new A.h(B.b,["SITH","Sith Collective",B.b0,B.bk,B.aI,75,100,B.aT,"Acquire power"],u.M)
-B.bM=t(["Stabilizers","Researchers","Mercenaries","Exiles"],u.s)
-B.ay=t(["Scout","Gate Engineer","Expedition Vanguard","Gate Vanguard","Relic Specialist","Expedition Scout","Combat Medic","Survey Pilot"],u.s)
-B.bl=t(["Expedition","Gate Craft"],u.s)
+B.c4=new A.h(B.b,["JEDI","Jedi Order",B.ay,B.aF,B.bM,0,25,B.ar,"Protect peace"],u.M)
+B.aV=t(["Sidious circle","Dooku loyalists","Maul collective","Noctis project","Tenebrous scholars"],u.s)
+B.bg=t(["Warrior","Assassin","Sorcerer","Sith Warrior","Sith Sorcerer","Sith Assassin","Sith Alchemist","Relic Seeker"],u.s)
+B.b1=t(["Dark Side","Sith Mastery","Succession"],u.s)
+B.aN=t(["Korriban","Serenno"],u.s)
+B.c5=new A.h(B.b,["SITH","Sith Collective",B.aV,B.bg,B.b1,75,100,B.aN,"Acquire power"],u.M)
+B.bL=t(["Stabilizers","Researchers","Mercenaries","Exiles"],u.s)
+B.aw=t(["Scout","Gate Engineer","Expedition Vanguard","Gate Vanguard","Relic Specialist","Expedition Scout","Combat Medic","Survey Pilot"],u.s)
+B.b0=t(["Expedition","Gate Craft","Route Keeping"],u.s)
 B.am=t(["Corellia","Coruscant"],u.s)
-B.bS=new A.h(B.b,["RUNR","Gate Runners",B.bM,B.ay,B.bl,0,100,B.am,"Earn merit through clears"],u.M)
-B.ah=t(["Corporate packs","Sith cultist packs","Independent mercenaries","Noctis packs"],u.s)
-B.b5=t(["Tracker","Hunter","Salvager","Bounty Hunter","Relic Hunter","Sniper","Tracker Medic"],u.s)
-B.aH=t(["Hunt","Contract"],u.s)
-B.bF=t(["Tatooine","Nar Shaddaa"],u.s)
-B.bX=new A.h(B.b,["HUNT","Gate Hunters",B.ah,B.b5,B.aH,0,100,B.bF,"Recover trophies"],u.M)
-B.bH=t(["Vex Harlan loyalists","Palpatine infiltrators","Noctis agents","Idealists"],u.s)
-B.bO=t(["Intelligence Agent","Containment Specialist","Intelligence Officer","Security Analyst","Field Medic","Warrant Hunter","Classification Officer","Corrections Officer"],u.s)
-B.b9=t(["Security","Intelligence"],u.s)
+B.bZ=new A.h(B.b,["RUNR","Gate Runners",B.bL,B.aw,B.b0,0,100,B.am,"Earn merit through clears"],u.M)
+B.ak=t(["Corporate packs","Sith cultist packs","Independent mercenaries","Noctis packs"],u.s)
+B.aZ=t(["Tracker","Hunter","Salvager","Bounty Hunter","Relic Hunter","Sniper","Tracker Medic"],u.s)
+B.a7=t(["Hunt","Contract","Pack Contract"],u.s)
+B.bD=t(["Tatooine","Nar Shaddaa"],u.s)
+B.bV=new A.h(B.b,["HUNT","Gate Hunters",B.ak,B.aZ,B.a7,0,100,B.bD,"Recover trophies"],u.M)
+B.bF=t(["Vex Harlan loyalists","Palpatine infiltrators","Noctis agents","Idealists"],u.s)
+B.bN=t(["Intelligence Agent","Containment Specialist","Intelligence Officer","Security Analyst","Field Medic","Warrant Hunter","Classification Officer","Corrections Officer"],u.s)
+B.b4=t(["Security","Intelligence","Custody"],u.s)
 B.aq=t(["Coruscant","Kaelor"],u.s)
-B.bV=new A.h(B.b,["AEGI","Aegis Accord",B.bH,B.bO,B.b9,0,100,B.aq,"Evaluate, hunt, hold"],u.M)
-B.bp=t(["Order of the Gate","Traditionalists","Activists","Researchers"],u.s)
-B.bE=t(["Archivist","Archaeologist","Researcher","Force Scholar","Conservator","Linguist"],u.s)
-B.aS=t(["Knowledge","Preservation"],u.s)
-B.aX=t(["Mustafar","Coruscant"],u.s)
-B.c2=new A.h(B.b,["ARCA","The Arcanum",B.bp,B.bE,B.aS,0,100,B.aX,"Preserve restricted knowledge"],u.M)
-B.a9=t(["Leadership","Artifact Division","Gate Operations","Republic Infiltrators"],u.s)
-B.af=t(["Smuggler","Broker","Operative","Artifact Broker","Enforcer","Fence"],u.s)
-B.aw=t(["Enterprise","Underworld"],u.s)
-B.t=t(["Nar Shaddaa"],u.s)
-B.c0=new A.h(B.b,["CRIM","Crimson Syndicate",B.a9,B.af,B.aw,0,100,B.t,"Profit from artifact trade"],u.M)
+B.c_=new A.h(B.b,["AEGI","Aegis Accord",B.bF,B.bN,B.b4,0,100,B.aq,"Evaluate, hunt, hold"],u.M)
+B.bl=t(["Order of the Gate","Traditionalists","Activists","Researchers"],u.s)
+B.bC=t(["Archivist","Archaeologist","Researcher","Force Scholar","Conservator","Linguist"],u.s)
+B.aW=t(["Knowledge","Preservation","Sealed Reading"],u.s)
+B.aR=t(["Mustafar","Coruscant"],u.s)
+B.bT=new A.h(B.b,["ARCA","The Arcanum",B.bl,B.bC,B.aW,0,100,B.aR,"Preserve restricted knowledge"],u.M)
+B.ac=t(["Leadership","Artifact Division","Gate Operations","Republic Infiltrators"],u.s)
+B.ag=t(["Smuggler","Broker","Operative","Artifact Broker","Enforcer","Fence"],u.s)
+B.bO=t(["Enterprise","Underworld","Priced Cargo"],u.s)
+B.u=t(["Nar Shaddaa"],u.s)
+B.bU=new A.h(B.b,["CRIM","Crimson Syndicate",B.ac,B.ag,B.bO,0,100,B.u,"Profit from artifact trade"],u.M)
 B.aG=t(["Beacons","Warning Frequencies","Gate Guardians","Wound Healers"],u.s)
 B.at=t(["Guardian","Beacon","Wound Healer","Ancient Guardian","Memory Custodian","Wound Stabilizer"],u.s)
-B.aV=t(["Memory","Preservation"],u.s)
-B.r=t(["Unknown"],u.s)
-B.c3=new A.h(B.b,["PREC","Precursor Remnant",B.aG,B.at,B.aV,0,100,B.r,"Preserve ancient memory"],u.M)
-B.aO=t(["Military command","Civil administration"],u.s)
-B.bd=t(["Officer","Diplomat","Engineer","Military Officer","Intelligence Agent","Logistics Officer","Physician"],u.s)
-B.bj=t(["Public Service","Duty"],u.s)
+B.bG=t(["Memory","Preservation","Sequence Breaking"],u.s)
+B.t=t(["Unknown"],u.s)
+B.bR=new A.h(B.b,["PREC","Precursor Remnant",B.aG,B.at,B.bG,0,100,B.t,"Preserve ancient memory"],u.M)
+B.aK=t(["Military command","Civil administration"],u.s)
+B.ba=t(["Officer","Diplomat","Engineer","Military Officer","Intelligence Agent","Logistics Officer","Physician"],u.s)
+B.b7=t(["Public Service","Duty","Civic Order"],u.s)
 B.ao=t(["Coruscant","Alderaan","Naboo"],u.s)
-B.bY=new A.h(B.b,["REPU","Galactic Republic",B.aO,B.bd,B.bj,0,100,B.ao,"Protect Republic interests"],u.M)
-B.bA=t(["Military command","Corporate backers"],u.s)
-B.bf=t(["Officer","Droid Engineer","Diplomat","Military Strategist","Logistics Officer","Technician"],u.s)
-B.aK=t(["Independence","Industry"],u.s)
-B.b6=t(["Raxus","Serenno"],u.s)
-B.c9=new A.h(B.b,["SEPA","Separatist Alliance",B.bA,B.bf,B.aK,0,100,B.b6,"Secure independence"],u.M)
-B.bL=t(["New Mandalorians","Death Watch","Independents"],u.s)
-B.br=t(["Warrior","Smith","Scout","Administrator","Clan Warrior","Beskar Smith","Armorer","Clan Medic"],u.s)
-B.aj=t(["Clan","Honor"],u.s)
-B.aU=t(["Mandalore","Concordia"],u.s)
-B.c5=new A.h(B.b,["MAND","Mandalorian Clans",B.bL,B.br,B.aj,0,100,B.aU,"Serve the clan"],u.M)
-B.ba=t(["Kajidic factors","Artifact traders"],u.s)
-B.bB=t(["Factor","Broker","Enforcer","Contract Broker","Smuggler","Accountant"],u.s)
-B.ak=t(["Contract","Commerce"],u.s)
-B.b3=t(["Nal Hutta","Nar Shaddaa"],u.s)
-B.bR=new A.h(B.b,["HUTT","Hutt Cartel",B.ba,B.bB,B.ak,0,100,B.b3,"Collect tribute"],u.M)
-B.bD=t(["Information brokers","Front businesses"],u.s)
+B.bS=new A.h(B.b,["REPU","Galactic Republic",B.aK,B.ba,B.b7,0,100,B.ao,"Protect Republic interests"],u.M)
+B.bw=t(["Military command","Corporate backers"],u.s)
+B.be=t(["Officer","Droid Engineer","Diplomat","Military Strategist","Logistics Officer","Technician"],u.s)
+B.aD=t(["Independence","Industry","Industrial Independence"],u.s)
+B.b2=t(["Raxus","Serenno"],u.s)
+B.c9=new A.h(B.b,["SEPA","Separatist Alliance",B.bw,B.be,B.aD,0,100,B.b2,"Secure independence"],u.M)
+B.bK=t(["New Mandalorians","Death Watch","Independents"],u.s)
+B.bo=t(["Warrior","Smith","Scout","Administrator","Clan Warrior","Beskar Smith","Armorer","Clan Medic"],u.s)
+B.b8=t(["Clan","Honor","Foundling Duty"],u.s)
+B.aP=t(["Mandalore","Concordia"],u.s)
+B.c1=new A.h(B.b,["MAND","Mandalorian Clans",B.bK,B.bo,B.b8,0,100,B.aP,"Serve the clan"],u.M)
+B.b5=t(["Kajidic factors","Artifact traders"],u.s)
+B.bx=t(["Factor","Broker","Enforcer","Contract Broker","Smuggler","Accountant"],u.s)
+B.bd=t(["Contract","Commerce","Kajidic Tribute"],u.s)
+B.aY=t(["Nal Hutta","Nar Shaddaa"],u.s)
+B.c6=new A.h(B.b,["HUTT","Hutt Cartel",B.b5,B.bx,B.bd,0,100,B.aY,"Collect tribute"],u.M)
+B.bB=t(["Information brokers","Front businesses"],u.s)
 B.aB=t(["Broker","Operative","Enforcer","Intelligence Broker","Underboss","Courier"],u.s)
-B.aN=t(["Influence","Underworld"],u.s)
-B.bb=t(["Coruscant","Nar Shaddaa"],u.s)
-B.bZ=new A.h(B.b,["BLAC","Black Sun",B.bD,B.aB,B.aN,0,100,B.bb,"Gain leverage"],u.M)
-B.bo=t(["Research division","Defense contractors"],u.s)
-B.aJ=t(["Researcher","Executive","Engineer","Corporate Executive","Auditor","Technician"],u.s)
-B.aM=t(["Industry","Commerce"],u.s)
-B.bI=t(["Corporate Sector"],u.s)
-B.c1=new A.h(B.b,["CORP","Corporate Sector",B.bo,B.aJ,B.aM,0,100,B.bI,"Secure commercial rights"],u.M)
-B.by=t(["Witches","Clan defenders"],u.s)
-B.bq=t(["Witch","Spirit Binder","Clan Guardian","Nightsister Witch","Shadow Huntress","Ritualist","Herbalist"],u.s)
-B.aP=t(["Dathomiri Magick","Clan Duty"],u.s)
+B.aJ=t(["Influence","Underworld","Leverage"],u.s)
+B.b6=t(["Coruscant","Nar Shaddaa"],u.s)
+B.c3=new A.h(B.b,["BLAC","Black Sun",B.bB,B.aB,B.aJ,0,100,B.b6,"Gain leverage"],u.M)
+B.bk=t(["Research division","Defense contractors"],u.s)
+B.aH=t(["Researcher","Executive","Engineer","Corporate Executive","Auditor","Technician"],u.s)
+B.aA=t(["Industry","Commerce","Licensed Containment"],u.s)
+B.bH=t(["Corporate Sector"],u.s)
+B.c7=new A.h(B.b,["CORP","Corporate Sector",B.bk,B.aH,B.aA,0,100,B.bH,"Secure commercial rights"],u.M)
+B.bt=t(["Witches","Clan defenders"],u.s)
+B.bn=t(["Witch","Spirit Binder","Clan Guardian","Nightsister Witch","Shadow Huntress","Ritualist","Herbalist"],u.s)
+B.bz=t(["Dathomiri Magick","Clan Duty","Clan Prophecy"],u.s)
 B.as=t(["Dathomir"],u.s)
-B.c_=new A.h(B.b,["NIGH","Nightsisters",B.by,B.bq,B.aP,40,95,B.as,"Protect the clan"],u.M)
-B.bG=t(["Guild Masters","Gate Transporters","Independent Operators","Sith Infiltrators"],u.s)
-B.bt=t(["Pilot","Mechanic","Transporter","Transport Specialist","Explorer","Freighter Captain"],u.s)
-B.bQ=t(["Travel","Guild Craft"],u.s)
-B.bC=t(["Corellia","Nar Shaddaa"],u.s)
-B.c7=new A.h(B.b,["VAGA","Vagabond Guild",B.bG,B.bt,B.bQ,0,100,B.bC,"Complete contracts"],u.M)
+B.bY=new A.h(B.b,["NIGH","Nightsisters",B.bt,B.bn,B.bz,40,95,B.as,"Protect the clan"],u.M)
+B.bE=t(["Guild Masters","Gate Transporters","Independent Operators","Sith Infiltrators"],u.s)
+B.bp=t(["Pilot","Mechanic","Transporter","Transport Specialist","Explorer","Freighter Captain"],u.s)
+B.ah=t(["Travel","Guild Craft","Guild Rescue"],u.s)
+B.by=t(["Corellia","Nar Shaddaa"],u.s)
+B.c8=new A.h(B.b,["VAGA","Vagabond Guild",B.bE,B.bp,B.ah,0,100,B.by,"Complete contracts"],u.M)
 B.bJ=t(["Unknowing Employees","Nocturne Operatives","Inner Circle","Possessed Hosts"],u.s)
-B.ac=t(["Security Officer","Surveyor","Engineer","Containment Engineer","Contract Operative","Medic"],u.s)
-B.b8=t(["Security","Contract"],u.s)
+B.af=t(["Security Officer","Surveyor","Engineer","Containment Engineer","Contract Operative","Medic"],u.s)
+B.ab=t(["Security","Contract","Site Preparation"],u.s)
 B.ap=t(["Coruscant","Corellia"],u.s)
-B.bU=new A.h(B.b,["REDR","Redrock Security Consortium",B.bJ,B.ac,B.b8,0,100,B.ap,"Fulfill security contracts"],u.M)
-B.a8=t(["Nocturne operatives","Cover detail"],u.s)
-B.aR=t(["Anchor Agent","Operative","Anchor Specialist","Covert Operative","Strategist"],u.s)
-B.bv=t(["Order","Anchor Doctrine"],u.s)
-B.bT=new A.h(B.b,["NOCT","The Hollow Veil",B.a8,B.aR,B.bv,65,100,B.r,"Advance the Anchor Project"],u.M)
-B.bc=t(["House cell","Bride cell"],u.s)
-B.ax=t(["Acolyte","Initiate","Devoted","Ritualist","Forbidden Archivist","Relic Custodian"],u.s)
-B.ai=t(["Forbidden Knowledge","Cell Duty"],u.s)
-B.c4=new A.h(B.b,["FORB","Keepers of the Forbidden",B.bc,B.ax,B.ai,0,100,B.t,"Serve the cell"],u.M)
-B.aL=t(["Independent"],u.s)
-B.aE=t(["Merchant","Engineer","Physician","Pilot","Researcher","Independent Force Adept","Artist","Mechanic","Farmer","Teacher","Journalist","Chef","Courier","Miner","Architect","Translator","Dockworker","Shopkeeper","Musician","Investigator","Technician","Freighter Captain"],u.s)
-B.bh=t(["Independence","Professional Mastery"],u.s)
+B.c2=new A.h(B.b,["REDR","Redrock Security Consortium",B.bJ,B.af,B.ab,0,100,B.ap,"Fulfill security contracts"],u.M)
+B.aa=t(["Nocturne operatives","Cover detail"],u.s)
+B.aM=t(["Anchor Agent","Operative","Anchor Specialist","Covert Operative","Strategist"],u.s)
+B.b3=t(["Order","Anchor Doctrine","Controlled Wounds"],u.s)
+B.c0=new A.h(B.b,["NOCT","The Hollow Veil",B.aa,B.aM,B.b3,65,100,B.t,"Advance the Anchor Project"],u.M)
+B.b9=t(["House cell","Bride cell"],u.s)
+B.av=t(["Acolyte","Initiate","Devoted","Ritualist","Forbidden Archivist","Relic Custodian"],u.s)
+B.bI=t(["Forbidden Knowledge","Cell Duty","Door Keeping"],u.s)
+B.bX=new A.h(B.b,["FORB","Keepers of the Forbidden",B.b9,B.av,B.bI,0,100,B.u,"Serve the cell"],u.M)
+B.aI=t(["Independent"],u.s)
+B.bQ=t(["Independence","Professional Mastery","Independent Practice"],u.s)
 B.al=t(["Corellia"],u.s)
-B.c8=new A.h(B.b,["NONE","Unaffiliated",B.aL,B.aE,B.bh,0,100,B.al,"Build an independent life"],u.M)
-B.j=new A.h(B.ce,[B.c6,B.bW,B.bS,B.bX,B.bV,B.c2,B.c0,B.c3,B.bY,B.c9,B.c5,B.bR,B.bZ,B.c1,B.c_,B.c7,B.bU,B.bT,B.c4,B.c8,B.v,B.w,B.u,B.y,B.x],u.V)
+B.bW=new A.h(B.b,["NONE","Unaffiliated",B.aI,B.r,B.bQ,0,100,B.al,"Build an independent life"],u.M)
+B.j=new A.h(B.ce,[B.c4,B.c5,B.bZ,B.bV,B.c_,B.bT,B.bU,B.bR,B.bS,B.c9,B.c1,B.c6,B.c3,B.c7,B.bY,B.c8,B.c2,B.c0,B.bX,B.bW,B.v,B.z,B.y,B.w,B.x],u.V)
 B.ci={}
 B.d0=new A.h(B.ci,[],A.aI("h<b,@>"))
 B.cf={Female:0,Male:1,Neutral:2}
-B.aZ=t(["Nyra","Veyra","Serena","Kaela","Valena","Elara","Mira","Sariya","Talia","Selene","Avara","Liora","Nessa","Rhea","Vessa","Kira","Zara","Ilyana","Maren","Asha","Tessara","Nima","Sela","Rinna","Vanya","Cerys","Dara","Evara","Fenna","Galia","Hessa","Isara","Jessa","Kessa","Lysa","Maela","Nerissa","Orla","Pyria","Quenna","Ravia","Sora","Thessa","Una","Vela","Wrenna","Xara","Ylena","Zevra","Amara","Briya","Calira","Delia","Elyra","Farah","Nalia","Oriana","Ravena","Savia","Teyla"],u.s)
-B.bx=t(["Kael","Darian","Varek","Ronan","Cassian","Jarek","Talon","Daven","Aric","Bren","Cadan","Dax","Eron","Fenn","Garran","Halen","Iven","Joran","Kellan","Loran","Marek","Naren","Oren","Perrin","Quin","Rellan","Soren","Tavian","Ulan","Varen","Wylan","Xeran","Yoren","Zarek","Alden","Bastian","Corin","Draven","Elias","Faron","Galen","Hadrin","Ilan","Jovan","Korin","Lucan","Miran","Nolan","Orin","Pavel","Riven","Silas","Torin","Vossan","Zev","Kato","Rask","Teren","Dorian","Niko"],u.s)
-B.A=new A.h(B.cf,[B.aZ,B.bx,B.p],u.O)
+B.aS=t(["Nyra","Veyra","Serena","Kaela","Valena","Elara","Mira","Sariya","Talia","Selene","Avara","Liora","Nessa","Rhea","Vessa","Kira","Zara","Ilyana","Maren","Asha","Tessara","Nima","Sela","Rinna","Vanya","Cerys","Dara","Evara","Fenna","Galia","Hessa","Isara","Jessa","Kessa","Lysa","Maela","Nerissa","Orla","Pyria","Quenna","Ravia","Sora","Thessa","Una","Vela","Wrenna","Xara","Ylena","Zevra","Amara","Briya","Calira","Delia","Elyra","Farah","Nalia","Oriana","Ravena","Savia","Teyla"],u.s)
+B.bs=t(["Kael","Darian","Varek","Ronan","Cassian","Jarek","Talon","Daven","Aric","Bren","Cadan","Dax","Eron","Fenn","Garran","Halen","Iven","Joran","Kellan","Loran","Marek","Naren","Oren","Perrin","Quin","Rellan","Soren","Tavian","Ulan","Varen","Wylan","Xeran","Yoren","Zarek","Alden","Bastian","Corin","Draven","Elias","Faron","Galen","Hadrin","Ilan","Jovan","Korin","Lucan","Miran","Nolan","Orin","Pavel","Riven","Silas","Torin","Vossan","Zev","Kato","Rask","Teren","Dorian","Niko"],u.s)
+B.B=new A.h(B.cf,[B.aS,B.bs,B.p],u.O)
 B.cd={Freight:0,Workshop:1,Intelligence:2,Archives:3,Clinic:4,Trade:5}
 B.cb=new A.h(B.cd,["freight|port|dock|ship|pilot|cargo|courier|transport","workshop|repair|engineer|mechanic|technician|artisan","undercover|intelligence|informant|agent|spy|broker|surveillance|investigator","archive|temple|jedi|library|scholar|research|teacher","clinic|medic|hospital|healer|physician","trade|mercantile|merchant|market|bank|shopkeeper"],u.w)
-B.C={Freight:0,Workshop:1,Intelligence:2,Archives:3,Clinic:4,Trade:5,Home:6}
-B.ag=t(["Pilot","Freighter Captain","Dockworker","Courier","Mechanic"],u.s)
-B.bK=t(["Engineer","Technician","Merchant","Mechanic"],u.s)
-B.ad=t(["Investigator","Translator","Courier","Journalist"],u.s)
-B.bN=t(["Researcher","Teacher","Translator","Journalist"],u.s)
-B.a7=t(["Physician","Researcher","Technician","Courier"],u.s)
-B.bi=t(["Merchant","Shopkeeper","Freighter Captain","Investigator"],u.s)
-B.b2=t(["Teacher","Chef","Artist","Musician","Shopkeeper"],u.s)
-B.cc=new A.h(B.C,[B.ag,B.bK,B.ad,B.bN,B.a7,B.bi,B.b2],u.O)
-B.B=new A.h(B.C,["Worked the same freight route","Shared a repair contract","Exchanged tips through a mutual source","Used the same research collection","Coordinated a clinic supply run","Met through a trade counter","Knew each other through a local gathering"],u.w)
+B.D={Freight:0,Workshop:1,Intelligence:2,Archives:3,Clinic:4,Trade:5,Home:6}
+B.b_=t(["Pilot","Freighter Captain","Dockworker","Courier","Mechanic","Convoy Captain","Transport Specialist","Shipyard Mechanic"],u.s)
+B.bm=t(["Engineer","Technician","Merchant","Mechanic","Droid Engineer","Smith","Containment Engineer","Architect"],u.s)
+B.bu=t(["Investigator","Translator","Courier","Journalist","Intelligence Agent","Broker","Cipher Technician","Security Analyst"],u.s)
+B.aj=t(["Researcher","Teacher","Translator","Journalist","Archivist","Librarian","Archaeologist","Linguist"],u.s)
+B.bh=t(["Physician","Researcher","Technician","Courier","Medic","Healer","Herbalist","Combat Medic"],u.s)
+B.a9=t(["Merchant","Shopkeeper","Freighter Captain","Investigator","Bonded Merchant","Factor","Accountant","Escrow Broker"],u.s)
+B.a8=t(["Teacher","Chef","Artist","Musician","Shopkeeper","Farmer","Accountant","Surveyor"],u.s)
+B.cc=new A.h(B.D,[B.b_,B.bm,B.bu,B.aj,B.bh,B.a9,B.a8],u.O)
+B.C=new A.h(B.D,["Worked the same freight route","Shared a repair contract","Exchanged tips through a mutual source","Used the same research collection","Coordinated a clinic supply run","Met through a trade counter","Knew each other through a local gathering"],u.w)
 B.cm=new A.m("clean pressed seams and a close practical cut","alert eyes, economical posture")
 B.cn=new A.m("sculpted waist, sweeping diagonal lines, satin accents","knowing half-smile, chin slightly lowered, steady eye contact")
 B.cv=new A.m("asymmetric folds and bright contrast piping","one lifted brow, a smile just forming")
@@ -3773,7 +3775,7 @@ B.cX=A.X("f6")
 B.cY=A.X("f7")
 B.cZ=A.X("f8")
 B.d_=A.X("f9")})();(function staticFields(){$.cC=null
-$.Q=A.j([],u.f)
+$.R=A.j([],u.f)
 $.dC=null
 $.dm=null
 $.dl=null
@@ -3862,7 +3864,7 @@ if(typeof dartMainRunner==="function"){dartMainRunner(t,[])}else{t([])}})})()
 const catalog=Object.fromEntries(rows.map(([id,name,wings,classes,paths,min,max,homes,goal])=>[id,{id,name,wings:wings.split('|'),classes:classes.split('|'),paths:paths.split('|'),min,max,homes:homes.split('|'),goal}]));
 const split=s=>s.split('|');
 catalog.NONE={id:'NONE',name:'Unaffiliated',wings:['Independent'],classes:split('Merchant|Engineer|Physician|Pilot|Researcher|Independent Force Adept|Artist|Mechanic|Farmer|Teacher|Journalist|Chef|Courier|Miner|Architect|Translator|Dockworker|Shopkeeper|Musician|Investigator|Technician|Freighter Captain'),paths:['Independence','Professional Mastery'],min:0,max:100,homes:['Corellia'],goal:'Build an independent life'};
-const extraFactions={"MERG":{"id":"MERG","name":"Merchants' Guild","wings":["Charter Court","Free Port Factors","Caravan Office"],"classes":["Bonded Merchant","Cargo Auditor","Escrow Broker","Caravan Captain"],"paths":["Charter Law","Commercial Diplomacy"],"min":0,"max":70,"homes":["Corellia","Coruscant","Naboo"],"goal":"Keep the free ports supplied without surrendering their charters"},"EXIL":{"id":"EXIL","name":"The Exiled","wings":["Haven Council","Lost Fleet","Returners"],"classes":["Haven Scout","Shipyard Mechanic","Diaspora Medic","Exile Archivist"],"paths":["Restoration","Sanctuary"],"min":0,"max":90,"homes":["Ord Mantell","Tatooine","Nar Shaddaa"],"goal":"Recover the names of the displaced and secure a refuge"},"SHBR":{"id":"SHBR","name":"Shadow Brokers","wings":["Dead Letters","Quiet Exchange","Witness Vault"],"classes":["Intelligence Broker","Cipher Technician","Dead Drop Courier","Evidence Archivist"],"paths":["Source Protection","Information Trade"],"min":5,"max":95,"homes":["Nar Shaddaa","Coruscant","Corellia"],"goal":"Verify a contested report while keeping its source alive"},"WAYF":{"id":"WAYF","name":"Wayfarers' Exchange","wings":["Beacon Keepers","Rescue Flotilla","Chart House"],"classes":["Beacon Engineer","Rescue Pilot","Route Scout","Passage Broker"],"paths":["Deep Navigation","Mutual Aid"],"min":0,"max":60,"homes":["Corellia","Ord Mantell","Naboo"],"goal":"Reopen a lost route and bring its stranded crews home"},"SHCO":{"id":"SHCO","name":"Maul's Shadow Collective","wings":["Tribute Office","Syndicate Liaisons","Night Convoys"],"classes":["Tribute Enforcer","Syndicate Broker","Convoy Captain","Vault Security"],"paths":["Underworld Dominion","Covert Logistics"],"min":35,"max":100,"homes":["Mandalore","Dathomir","Nar Shaddaa"],"goal":"Keep rival syndicates bound to the same fragile bargain"}}
+const extraFactions={"MERG":{"id":"MERG","name":"Merchants' Guild","wings":["Charter Court","Free Port Factors","Caravan Office"],"classes":["Bonded Merchant","Cargo Auditor","Escrow Broker","Caravan Captain"],"paths":["Charter Law","Commercial Diplomacy","Bonded Trade"],"min":0,"max":70,"homes":["Corellia","Coruscant","Naboo"],"goal":"Keep the free ports supplied without surrendering their charters"},"EXIL":{"id":"EXIL","name":"The Exiled","wings":["Haven Council","Lost Fleet","Returners"],"classes":["Haven Scout","Shipyard Mechanic","Diaspora Medic","Exile Archivist"],"paths":["Restoration","Sanctuary","Name Keeping"],"min":0,"max":90,"homes":["Ord Mantell","Tatooine","Nar Shaddaa"],"goal":"Recover the names of the displaced and secure a refuge"},"SHBR":{"id":"SHBR","name":"Shadow Brokers","wings":["Dead Letters","Quiet Exchange","Witness Vault"],"classes":["Intelligence Broker","Cipher Technician","Dead Drop Courier","Evidence Archivist"],"paths":["Source Protection","Information Trade","Dead-Letter Craft"],"min":5,"max":95,"homes":["Nar Shaddaa","Coruscant","Corellia"],"goal":"Verify a contested report while keeping its source alive"},"WAYF":{"id":"WAYF","name":"Wayfarers' Exchange","wings":["Beacon Keepers","Rescue Flotilla","Chart House"],"classes":["Beacon Engineer","Rescue Pilot","Route Scout","Passage Broker"],"paths":["Deep Navigation","Mutual Aid","Rescue Coordination"],"min":0,"max":60,"homes":["Corellia","Ord Mantell","Naboo"],"goal":"Reopen a lost route and bring its stranded crews home"},"SHCO":{"id":"SHCO","name":"Maul's Shadow Collective","wings":["Tribute Office","Syndicate Liaisons","Night Convoys"],"classes":["Tribute Enforcer","Syndicate Broker","Convoy Captain","Vault Security"],"paths":["Underworld Dominion","Covert Logistics","Tribute Enforcement"],"min":35,"max":100,"homes":["Mandalore","Dathomir","Nar Shaddaa"],"goal":"Keep rival syndicates bound to the same fragile bargain"}}
 ;Object.assign(catalog,extraFactions);const additions={JEDI:'Jedi Guardian|Jedi Sentinel|Jedi Consular|Jedi Healer|Librarian|Temple Artisan',SITH:'Sith Warrior|Sith Sorcerer|Sith Assassin|Sith Alchemist|Relic Seeker',RUNR:'Gate Vanguard|Relic Specialist|Expedition Scout|Combat Medic|Survey Pilot',HUNT:'Bounty Hunter|Relic Hunter|Sniper|Tracker Medic',AEGI:'Intelligence Officer|Security Analyst|Field Medic',ARCA:'Force Scholar|Conservator|Linguist',CRIM:'Artifact Broker|Enforcer|Fence',PREC:'Ancient Guardian|Memory Custodian|Wound Stabilizer',REPU:'Military Officer|Intelligence Agent|Logistics Officer|Physician',SEPA:'Military Strategist|Logistics Officer|Technician',MAND:'Clan Warrior|Beskar Smith|Armorer|Clan Medic',HUTT:'Contract Broker|Smuggler|Accountant',BLAC:'Intelligence Broker|Underboss|Courier',CORP:'Corporate Executive|Auditor|Technician',NIGH:'Nightsister Witch|Shadow Huntress|Ritualist|Herbalist',VAGA:'Transport Specialist|Explorer|Freighter Captain',REDR:'Containment Engineer|Contract Operative|Medic',NOCT:'Anchor Specialist|Covert Operative|Strategist',FORB:'Ritualist|Forbidden Archivist|Relic Custodian'};
 for(const [k,v] of Object.entries(additions))catalog[k].classes.push(...split(v));
 const planets=split('Coruscant|Naboo|Corellia|Tatooine|Nar Shaddaa|Dathomir|Mandalore|Alderaan|Ord Mantell|Bespin|Korriban|Raxus|Serenno|Mirial|Ryloth|Shili|Iridonia|Concordia|Nal Hutta|Mustafar|Hoth|Utapau|Kashyyyk|Felucia|Saleucami|Mygeeto|Corporate Sector');

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "kind": "narrator_flags_contract",
-  "status": "provisional fixture; no engine code reads this yet (docs/parallel-development.md)",
+  "status": "1.16.1 local diagnostics contract and regression examples",
   "emission": {
     "max_per_turn": 2,
     "categories": {

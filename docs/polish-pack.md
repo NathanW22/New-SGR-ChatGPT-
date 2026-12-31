@@ -1,5 +1,15 @@
 # Polish pack — Batch C2 (engine-dependence Tier 3, #19–#34)
 
+> Batch 3 update (2026-12-30): pool lifts landed in owning tables —
+> life goals 6→24, contact circle pools 4–5→8, catalog paths 2→3 for all
+> 25 factions, duties 24→58 of 211 seed NPCs, crate theme names all
+> resolvable in a gear table, registry empty buffs (9) and descriptions
+> (21) filled, flight incident responses tabled in `tools/flight.py`.
+> Still staged/spec: gate palettes, compiler pools/schedules, contact
+> origins (single-string type), flight response *selection*, QoL display
+> wiring, forge approach (open call, both options in fixture). Pool
+> widenings shift seeded draws: land with a version bump.
+
 Second half of Batch C: small strengthening items, guarded by validator
 coverage pack 2 (#19). **Fixture + validator + one doc-fossil fix; no
 engine wiring** (ChatGPT creates the game; Muse adds
@@ -68,7 +78,7 @@ silently. Rows are in owning-table shape so ChatGPT can lift them into
   slot aliases, three attribute systems recorded; validator errors on
   drift, no renames proposed. EMP stays sheet/hidden only.
 - **#32 Routes/timeline** — duties for 34 faction leads/seconds not
-  already covered (24 existing + 34 = 58 of 196 NPCs with duties),
+  already covered (24 existing + 34 = 58 of 211 NPCs with duties (Batch 3 landed the 34 rows)),
   places joining seed locations. Hidden-house NPCs keep secrecy: duty
   place is their seed loc, never routed publicly.
 - **#33 Doc fossils** — `docs/next-milestone.md` replaced with a pointer
@@ -89,6 +99,7 @@ Fixture is 40,429 chars on disk, 0 tok/call until wired (not bundled).
 ## Decisions for Nathan
 
 1. Armor cap (30 / 40 / none) — measurement shipped, tuning is yours.
-2. Registry fills are fixture-side; sheets are canonical, so confirm
-   before syncing buff/description fills back to the sheets.
+2. Registry fills landed in `assets/gear_registry.json` (Batch 3);
+   sheets stay canonical, so sync the 30 values back to the sheets
+   before the next gear_import regeneration overwrites them.
 3. Pool widenings shift seeded draws — confirm the version-bump landing.

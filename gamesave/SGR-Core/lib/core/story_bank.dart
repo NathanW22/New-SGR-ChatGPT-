@@ -1218,5 +1218,373 @@ const cases = {
       '⚡ Confront the quartermaster with the commissary ledger.|He has survived worse rooms than this one.',
       '👁️ Watch who visits the chart after lights-out.|Night visitors get classified too.'
     ]
+  },
+  'pack': {
+    'title': 'The wreck that answers',
+    'locations': [
+      'Jakku · Wreck spine',
+      'Jakku · Scavenger exchange',
+    ],
+    'details': [
+      'Sand ticks against a hull that should be cold.',
+      'A pack marker has been moved two ribs down the spine.',
+      'Something inside the wreck knocks back, once.',
+    ],
+    'beat':
+        'Garrick Hunt has tracked a Gate scar across the Jakku wreck fields to a capital-ship spine that knocks when the pack knocks. The scavenger exchange wants the hull priced; the pack wants whatever is answering named before it is sold.',
+    'object': 'the moved pack marker',
+    'actor': 'Garrick Hunt',
+    'actorClass': 'Tracker',
+    'actorFaction': 'HUNT',
+    'line':
+        'We mark what we mean to come back for. Somebody moved the mark, and the wreck noticed before we did.',
+    'goal': 'Learn what answers from inside the wreck before the exchange sells the hull.',
+    'tests': [
+      'Compare the marker scratches with pack sign from the last hunt.',
+      'Ask the exchange clerk who priced the spine, and when.',
+    ],
+    'truths': [
+      'A survivor crew sealed itself in a shielded compartment and is signalling in pack code it should not know.',
+      'The Gate scar is replaying the wreck crew final knocking, and the exchange clerk is selling tickets to the echo.',
+    ],
+    'faction': 'Gate Hunters',
+    'stages': [
+      'The exchange auctioneer opens the spine lot.',
+      'Sand starts moving against the wind.',
+      'The knocking answers in a new rhythm.',
+    ],
+    'fallback':
+        'The marker paint is fresh on the underside, where only a pack hand would check.',
+    'reward': 'A pack hunting right over the wreck fields, witnessed at the exchange.',
+    'actions': [
+      '🔎 Read the marker scratches under raking light.|Sand is already filling the cuts.',
+      '💬 Ask Garrick what the pack code for trapped sounds like.|He will want to know why you ask.',
+      '🛡️ Clear the auction crowd off the spine.|The exchange will remember who cost it a sale.',
+      '🤝 Offer the clerk a witnessed claim split for a delay.|Claims split in public bind in public.',
+      '⚡ Knock the pack pattern yourself and listen.|Whatever answers will know your rhythm.',
+      '👁️ Let the auction open and watch who bids first.|The first bid is a confession of prior knowledge.',
+    ]
+  },
+  'ashworks': {
+    'title': 'Scores in the ash',
+    'locations': [
+      'Mustafar · Ash causeway',
+      'Mustafar · Research annex',
+    ],
+    'details': [
+      'Ash falls upward past the annex vents.',
+      'A containment score is chalked on a door that has no handle.',
+      'The causeway lights burn blue where the ash is thickest.',
+    ],
+    'beat':
+        'Dr. Elara Day runs Redrock research above the Mustafar ash fields, and her containment scores have started appearing on doors her team has not opened. Someone is grading her facility from inside the ash.',
+    'object': 'the chalked containment score',
+    'actor': 'Dr. Elara Day',
+    'actorClass': 'Engineer',
+    'actorFaction': 'REDR',
+    'line':
+        'My scores are defensible. The ones in chalk are better. That is the part I cannot file.',
+    'goal': 'Find who is scoring the annex before the next grade is enforced.',
+    'tests': [
+      'Match the chalk hand against annex shift logs.',
+      'Ask which doors the scores have appeared on, in order.',
+    ],
+    'truths': [
+      'A former Redrock auditor is living in the vent system and grading the facility that erased her.',
+      'Elara own night team is chalking warnings it cannot put in writing.',
+    ],
+    'faction': 'Redrock Security Consortium',
+    'stages': [
+      'The ash thickens over the causeway.',
+      'A new score appears during the shift change.',
+      'The annex vents reverse.',
+    ],
+    'fallback':
+        'The chalk is annex-issue, from a store that has been sealed for a year.',
+    'reward': 'A Redrock research annex that owes you an unfiled answer.',
+    'actions': [
+      '🔎 Photograph the score before the ash takes it.|Images of sealed research are contraband here.',
+      '💬 Ask Elara which score she would defend last.|She will remember being asked.',
+      '🛡️ Walk the causeway with the shift change.|Ash lung is a real price for curiosity.',
+      '🤝 Offer the night team a channel that is not a file.|Channels offered become channels used.',
+      '⚡ Chalk a score of your own and wait.|Graders answer graders.',
+      '👁️ Watch the vent mouths through the ash fall.|Stillness in ash is information.',
+    ]
+  },
+  'anchor': {
+    'title': 'The shoal that holds',
+    'locations': [
+      'Unknown Regions · Anchor shoal',
+      'Unknown Regions · Silent relay',
+    ],
+    'details': [
+      'A distress call skips the same word twice.',
+      'Compasses argue, then agree on the wrong bearing.',
+      'Breath comes back a second early.',
+    ],
+    'beat':
+        'Maren Ilvoss plans anchor placements for the Hollow Veil beyond the charted lanes, and one of her shoals has started holding ships that never entered it. The silent relay repeats their names in the wrong order.',
+    'object': 'the split-circle seal',
+    'actor': 'Maren Ilvoss',
+    'actorClass': 'Strategist',
+    'actorFaction': 'NOCT',
+    'line':
+        'An anchor holds a route open. This one is holding something else, and it learned the names from us.',
+    'goal': 'Learn what the shoal is holding before the next ship is named.',
+    'tests': [
+      'Compare the relay name order against Veil placement logs.',
+      'Ask Tovin Ashkar how a seal is seated, and how it is unseated.',
+    ],
+    'truths': [
+      'A Precursor fragment is using the anchor as a harbour and paying in safe passage.',
+      'A rival Veil cell seated a second seal and is collecting ships as leverage.',
+    ],
+    'faction': 'The Hollow Veil',
+    'stages': [
+      'The relay repeats a name not yet spoken.',
+      'The shoal bearing shifts a degree.',
+      'A held ship answers its own distress call.',
+    ],
+    'fallback':
+        'The seal chalk marks are Veil work, but the second circle was drawn from inside.',
+    'reward': 'A Veil anchor chart with one shoal honestly marked.',
+    'actions': [
+      '🔎 Read the seal circles from the relay side.|Reading a seal is a kind of touching it.',
+      '💬 Ask Maren which name the relay should never say.|Names spoken here get repeated.',
+      '🛡️ Hold the relay channel open for the held ships.|An open channel is a road both ways.',
+      '🤝 Offer the Veil a witnessed unseating.|Witnesses to Veil work become Veil problems.',
+      '⚡ Answer the distress call in the skipped word.|The shoal will know your voice.',
+      '👁️ Let the relay finish its list and count the names.|Counting is also a kind of answer.',
+    ]
+  },
+  'escrow': {
+    'title': 'Held in good faith',
+    'locations': [
+      'Naboo · Free port bonded quay',
+      'Kamino · Contract escrow gallery',
+    ],
+    'details': [
+      'Bonded crates sweat in the Naboo sun.',
+      'An escrow seal has been re-pressed over an older seal.',
+      'The quay clerk keeps two ledgers and trusts neither.',
+    ],
+    'beat':
+        'Brennic Tal audits bonded cargo for the Merchants Guild, and one escrow has been held in good faith by three different owners at once: a Naboo factor, a Kamino contract and a name that is only a seal. The Guild charter is the collateral.',
+    'object': 'the re-pressed escrow seal',
+    'actor': 'Brennic Tal',
+    'actorClass': 'Cargo Auditor',
+    'actorFaction': 'MERG',
+    'line':
+        'Escrow is trust with paperwork. Somebody has been spending the trust and filing the paperwork.',
+    'goal': 'Establish who actually holds the escrow before the charter court does.',
+    'tests': [
+      'Compare the seal pressings against Guild die records.',
+      'Ask the quay clerk which ledger the harbourmaster reads.',
+    ],
+    'truths': [
+      'A Kamino contract registrar pledged the same escrow twice to cover a batch shortfall.',
+      'The Guild itself quietly borrowed against the escrow to save a free port charter.',
+    ],
+    'faction': "Merchants' Guild",
+    'stages': [
+      'The charter court sends a runner.',
+      'The bonded quay closes for audit.',
+      'A third seal pressing appears.',
+    ],
+    'fallback':
+        'The older seal under the new one is Guild-issue, from a die retired a decade ago.',
+    'reward': 'A Guild escrow introduction that survives audit.',
+    'actions': [
+      '🔎 Lift the seal pressing under raking light.|Breaking a seal is a charter offence.',
+      '💬 Ask Brennic who profits if the escrow is void.|Auditors remember who asked.',
+      '🛡️ Stand witness at the quay while the ledgers are compared.|Witnesses to Guild audits get subpoenaed by charter.',
+      '🤝 Offer the factor a witnessed settlement before court.|Settlements need a guarantor.',
+      '⚡ Call the charter court runner by name.|Naming a runner makes you part of the filing.',
+      '👁️ Let the audit close the quay and watch who leaves first.|First out is rarely first innocent.',
+    ]
+  },
+  'refuge': {
+    'title': 'The names we keep',
+    'locations': [
+      'Endor · Refuge rootline',
+      'Jakku · Lost Fleet yard',
+    ],
+    'details': [
+      'Refuge smoke rises where the drums allow.',
+      'A registry page is weighted with a river stone.',
+      'The rootline fence is mended with ship cable and patience.',
+    ],
+    'beat':
+        'Tamsin Ardo keeps the Endor refuge for the Exiled and speaks for the Haven Council. Someone has been copying pages from the registry of displaced names, and the copies are surfacing at the Jakku yards with prices attached.',
+    'object': 'the weighted registry page',
+    'actor': 'Tamsin Ardo',
+    'actorClass': 'Haven Scout',
+    'actorFaction': 'EXIL',
+    'line':
+        'We keep the names so families can find each other. Somebody is selling the finding.',
+    'goal': 'Trace the copied registry pages before the next family is priced.',
+    'tests': [
+      'Compare the copy hand against refuge visitor logs.',
+      'Ask Jorun Pell who buys paper at the Lost Fleet yard.',
+    ],
+    'truths': [
+      'A Returner scout is selling names to fund passage home for her own family first.',
+      'A bounty broker planted a copyist in the refuge to harvest displaced identities.',
+    ],
+    'faction': 'The Exiled',
+    'stages': [
+      'The drums change pattern at dusk.',
+      'A copied page surfaces with a price.',
+      'The rootline fence is cut, politely.',
+    ],
+    'fallback':
+        'The river stone on the page is Endor stone; the copyist stood in this room.',
+    'reward': 'The Haven Council trust, and a refuge door that opens for you.',
+    'actions': [
+      '🔎 Read the registry page margins for copy marks.|Handling the registry is a Council matter.',
+      '💬 Ask Tamsin which names are most at risk.|She will weigh you before answering.',
+      '🛡️ Walk the rootline with the wall-keepers.|The forest prices curiosity in bites.',
+      '🤝 Offer the Council a witnessed copy of your own findings.|Findings shared become Council record.',
+      '⚡ Confront the yard buyer with a priced page.|Buyers of names collect sellers too.',
+      '👁️ Let the drums finish and see who does not come in.|Absence is a kind of signature.',
+    ]
+  },
+  'deadletter': {
+    'title': 'The letter that arrived twice',
+    'locations': [
+      'Corellia · Charter dead-letter kiosk',
+      'Nar Shaddaa · Quiet Exchange booth',
+    ],
+    'details': [
+      'A dead-letter kiosk hums with unclaimed post.',
+      'Two identical seals, one warm, one cold.',
+      'The booth curtain moves without wind.',
+    ],
+    'beat':
+        'Odessa Cho prices information at the Nar Shaddaa exchange for the Shadow Brokers, and a dead letter has arrived twice: once at her booth, once at a Corellia charter kiosk, with one line different. The different line is a name.',
+    'object': 'the twice-arrived letter',
+    'actor': 'Odessa Cho',
+    'actorClass': 'Intelligence Broker',
+    'actorFaction': 'SHBR',
+    'line':
+        'A dead letter is a promise nobody collected. Two of them is a threat with postage.',
+    'goal': 'Learn which letter is the forgery before the name in it is used.',
+    'tests': [
+      'Compare the seal wax against Broker die records.',
+      'Ask Corin Vask who verified the first arrival.',
+    ],
+    'truths': [
+      'A source is warning the Brokers that their vault is already read.',
+      'A rival broker is seeding a false name to burn a real source.',
+    ],
+    'faction': 'Shadow Brokers',
+    'stages': [
+      'The kiosk posts its unclaimed list.',
+      'The booth curtain stills.',
+      'A third letter is announced, not delivered.',
+    ],
+    'fallback':
+        'The cold seal was pressed with a Broker die; the warm one was pressed by hand.',
+    'reward': 'A Shadow Broker dead-drop that answers when you knock.',
+    'actions': [
+      '🔎 Compare the two letters line by line.|Reading Broker post is a debt.',
+      '💬 Ask Odessa what the different line costs.|Prices quoted become prices owed.',
+      '🛡️ Watch the kiosk while the list is posted.|Watchers get catalogued too.',
+      '🤝 Offer a witnessed burn of the false letter.|Burning evidence is also a message.',
+      '⚡ Post a reply to the dead-letter address.|Replies prove the address lives.',
+      '👁️ Let the third letter arrive and see who flinches.|Flinches are a currency here.',
+    ]
+  },
+  'beacon': {
+    'title': 'The light below the canopy',
+    'locations': [
+      'Kashyyyk · Canopy beacon',
+      'Kashyyyk · Shadowlands route marker',
+    ],
+    'details': [
+      'Sap coats the ladder rungs, warm as skin.',
+      'A route beacon blinks below the canopy, where no route is charted.',
+      'The forest sways without wind.',
+    ],
+    'beat':
+        'Fenwick Arlo charts lost routes through the Kashyyyk approaches for the Wayfarers Exchange, and a beacon has lit below the canopy on a route the Wookiee guides say was closed in honour. Something is asking to be rescued, or asking rescuers to descend.',
+    'object': 'the uncharted beacon',
+    'actor': 'Fenwick Arlo',
+    'actorClass': 'Route Scout',
+    'actorFaction': 'WAYF',
+    'line':
+        'A beacon is a promise that somebody wants finding. Below the canopy, promises have teeth.',
+    'goal': 'Establish who lit the beacon before a rescue crew descends.',
+    'tests': [
+      'Compare the blink pattern against Exchange rescue codes.',
+      'Ask Rorvakk what the honour closure on this route cost.',
+    ],
+    'truths': [
+      'A stranded crew lit the beacon and is rationing air in the Shadowlands dark.',
+      'A tribute convoy is using a rescue beacon to pull Wayfarer crews off the charted lanes.',
+    ],
+    'faction': "Wayfarers' Exchange",
+    'stages': [
+      'The beacon pattern changes to distress.',
+      'Canopy guides close the ladder road.',
+      'Something below answers the blink.',
+    ],
+    'fallback':
+        'The beacon is Exchange-issue, from a crew lost two seasons ago.',
+    'reward': 'A Wayfarer route chart with the closed lane honestly marked.',
+    'actions': [
+      '🔎 Read the blink pattern against the rescue code book.|Reading distress obliges response.',
+      '💬 Ask Fenwick which crew the beacon was issued to.|Lost crews have families on the lanes.',
+      '🛡️ Hold the ladder road while the guides decide.|Holding Wookiee roads is an honour matter.',
+      '🤝 Offer the guides a witnessed descent, their terms.|Terms set in honour bind in honour.',
+      '⚡ Answer the beacon with the Exchange all-clear.|An answer tells the dark you are coming.',
+      '👁️ Let the pattern repeat and time what changes.|Timing distress is also a decision.',
+    ]
+  },
+  'tithe': {
+    'title': 'The second counting house',
+    'locations': [
+      'Nal Hutta · Tribute counting house',
+      'Mandalore · Night convoy muster',
+    ],
+    'details': [
+      'Tribute chits change hands without being spent.',
+      'A second counting table stands folded against the wall.',
+      'The convoy muster board lists a ship twice.',
+    ],
+    'beat':
+        'Serafina Dross negotiates the Shadow Collective bargain at the Hutt court, and tribute is being counted a second time in a house that does not exist on the court plan. The night convoys out of Mandalore are paying the difference.',
+    'object': 'the folded counting table',
+    'actor': 'Serafina Dross',
+    'actorClass': 'Syndicate Broker',
+    'actorFaction': 'SHCO',
+    'line':
+        'The Collective bargain holds because everyone is cheated equally. Somebody is being cheated extra.',
+    'goal': 'Find the second counting house before the syndicates recount with guns.',
+    'tests': [
+      'Trace a tribute chit from court table to convoy muster.',
+      'Ask Orlan Pyke what the clans were promised this season.',
+    ],
+    'truths': [
+      'A Hutt factor is skimming the Collective tribute to buy a rival syndicate quiet.',
+      'The Collective itself runs the second count to test which syndicates notice.',
+    ],
+    'faction': "Maul's Shadow Collective",
+    'stages': [
+      'The court recount is announced.',
+      'A night convoy musters early.',
+      'The folded table is unfolded.',
+    ],
+    'fallback':
+        'The second table bears Hutt court joinery and Collective chalk marks.',
+    'reward': 'A Collective liaison who answers before the convoy sails.',
+    'actions': [
+      '🔎 Follow one chit through both countings.|Chits remember hands.',
+      '💬 Ask Serafina who is cheated extra.|Brokers price their answers.',
+      '🛡️ Stand witness at the recount.|Witnesses to tribute become part of the bargain.',
+      '🤝 Offer the factor a witnessed amnesty for the skim.|Amnesty needs a guarantor syndicates accept.',
+      '⚡ Name the second house in open court.|Naming it makes it real, and taxable.',
+      '👁️ Let the convoy muster and watch who pays twice.|Double payment is a confession.',
+    ]
   }
 };

@@ -6,6 +6,8 @@ import 'life.dart';
 const unknown = 'Unverified whereabouts',
     ship = 'Republic cruiser from Mandalore',
     capital = 'Coruscant';
+// Batch 3 pool lift: duties 24 -> 58 of 211 seed NPCs (fixture rows
+// appended; existing 24 unchanged, so existing postings do not shift).
 const duties = <String, (String, String, String, String)>{
   'JEDI001': (
     'Outer Rim Fronts',
@@ -145,6 +147,210 @@ const duties = <String, (String, String, String, String)>{
     'Read field notes',
     'Study gate healing',
     'Test rival theories'
+  ),
+  'AEGI001': (
+    'Kaelor',
+    'Hold the AEGI brief at Kaelor',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'AEGI002': (
+    'Coruscant',
+    'Hold the AEGI brief at Coruscant',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'ARCA006': (
+    'Lehon (Rakata Prime)',
+    'Hold the ARCA brief at Lehon (Rakata Prime)',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'ARCA001': (
+    'Coruscant',
+    'Hold the ARCA brief at Coruscant',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'CORP002': (
+    'Etti IV',
+    'Hold the CORP brief at Etti IV',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'CRIM001': (
+    'Nar Shaddaa',
+    'Hold the CRIM brief at Nar Shaddaa',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'CRIM002': (
+    'Nar Shaddaa',
+    'Hold the CRIM brief at Nar Shaddaa',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'EXIL001': (
+    'Endor',
+    'Hold the EXIL brief at Endor',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'EXIL002': (
+    'Jakku',
+    'Hold the EXIL brief at Jakku',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'FORB001': (
+    'The Ear’s Temple',
+    'Hold the FORB brief at The Ear’s Temple',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'FORB002': (
+    'The Sooted Till',
+    'Hold the FORB brief at The Sooted Till',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'HUNT001': (
+    'Jakku',
+    'Hold the HUNT brief at Jakku',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'HUNT002': (
+    'Felucia',
+    'Hold the HUNT brief at Felucia',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'MAND002': (
+    'Mandalore',
+    'Hold the MAND brief at Mandalore',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'MERG001': (
+    'Coruscant',
+    'Hold the MERG brief at Coruscant',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'MERG002': (
+    'Naboo',
+    'Hold the MERG brief at Naboo',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'NIGH001': (
+    'Dathomir',
+    'Hold the NIGH brief at Dathomir',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'NIGH002': (
+    'Nar Shaddaa',
+    'Hold the NIGH brief at Nar Shaddaa',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'NOCT001': (
+    'Unknown Regions',
+    'Hold the NOCT brief at Unknown Regions',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'NOCT002': (
+    'Unknown Regions',
+    'Hold the NOCT brief at Unknown Regions',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'PREC001': (
+    'Lehon (Rakata Prime)',
+    'Hold the PREC brief at Lehon (Rakata Prime)',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'PREC002': (
+    'Nar Shaddaa',
+    'Hold the PREC brief at Nar Shaddaa',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'REDR001': (
+    'Etti IV',
+    'Hold the REDR brief at Etti IV',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'REDR002': (
+    'Coruscant',
+    'Hold the REDR brief at Coruscant',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'RUNR001': (
+    'Nar Shaddaa',
+    'Hold the RUNR brief at Nar Shaddaa',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'RUNR002': (
+    'Tatooine',
+    'Hold the RUNR brief at Tatooine',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'SHBR001': (
+    'Nar Shaddaa',
+    'Hold the SHBR brief at Nar Shaddaa',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'SHBR002': (
+    'Coruscant',
+    'Hold the SHBR brief at Coruscant',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'SHCO001': (
+    'Dathomir',
+    'Hold the SHCO brief at Dathomir',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'SHCO002': (
+    'Nal Hutta',
+    'Hold the SHCO brief at Nal Hutta',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'VAGA001': (
+    'Nar Shaddaa',
+    'Hold the VAGA brief at Nar Shaddaa',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'VAGA002': (
+    'The Sooted Till',
+    'Hold the VAGA brief at The Sooted Till',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'WAYF001': (
+    'Hoth',
+    'Hold the WAYF brief at Hoth',
+    'Review reports and commitments',
+    'Report to faction lead'
+  ),
+  'WAYF002': (
+    'Outer Rim Fronts',
+    'Hold the WAYF brief at Outer Rim Fronts',
+    'Review reports and commitments',
+    'Report to faction lead'
   ),
 };
 const retired = <String, String>{
@@ -350,6 +556,40 @@ const castNames = <String, String>{
   "MAND006": "Duchess Satine Kryze",
   "MAND007": "Bo-Katan Kryze",
   "CLONE001": "Captain Rex",
+  "AEGI001": "Vex Harlan",
+  "AEGI002": "Marcus Finn",
+  "ARCA006": "Dr. Sera Veylan",
+  "ARCA001": "Soren Vale",
+  "CORP002": "Elara Vrenn",
+  "CRIM001": "Vex Renn",
+  "CRIM002": "Nyra Quill",
+  "EXIL001": "Tamsin Ardo",
+  "EXIL002": "Jorun Pell",
+  "FORB001": "Veyra Kael",
+  "FORB002": "Mira Kael",
+  "HUNT001": "Garrick Hunt",
+  "HUNT002": "Kara Nash",
+  "MAND002": "Vera Kryze",
+  "MERG001": "Ondine Farr",
+  "MERG002": "Brennic Tal",
+  "NIGH001": "Talia Kael",
+  "NIGH002": "Nyra Solari",
+  "NOCT001": "Maren Ilvoss",
+  "NOCT002": "Tovin Ashkar",
+  "PREC001": "Solen Rell",
+  "PREC002": "Lira Host",
+  "REDR001": "Hal Ashford",
+  "REDR002": "Marcus Wade",
+  "RUNR001": "Jax Dorvan",
+  "RUNR002": "Sera Dalton",
+  "SHBR001": "Corin Vask",
+  "SHBR002": "Ilya Sorn",
+  "SHCO001": "Kargath Mol",
+  "SHCO002": "Serafina Dross",
+  "VAGA001": "Ryn Harlan",
+  "VAGA002": "Kara “Ghost” Korr",
+  "WAYF001": "Hollis Brandt",
+  "WAYF002": "Rhea Solace",
   "CRIM011": "Cad Bane",
   "CRIM012": "Hondo Ohnaka",
   "JEDI006": "Aayla Secura"

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SGR 1.16.0 · Story Forge
+<!-- SGR 1.16.1 · Story Forge
 Uses night-freight for the fixed opening artwork and twilight palette.
 Uses the story bank for linked clues, clocks, characters, choices and fallout.
 Rebuild with tools/preview/build.py. See assets/workshop/story-forge for the exact source and pinned ancestors. -->
@@ -24,7 +24,7 @@ summary{cursor:pointer;padding:15px 0}details{border-top:1px solid #3d4a50;margi
 footer{padding-top:22px}#err{color:#ffa485}#err:empty{display:none}
 @media(max-width:770px){.columns{display:block}aside{padding:14px}article{padding:24px 3px}.hero{padding:19px 14px}.hero p{font-size:14px;max-width:245px}.fields{gap:9px}select{padding:8px;font-size:15px}}
 </style>
-<main><header>✦ &nbsp; Star Gate Runner <span>1.16.0 · Host tools</span></header>
+<main><header>✦ &nbsp; Star Gate Runner <span>1.16.1 · Host tools</span></header>
 <section class="hero"><h1>Story Forge</h1><p>Build a scene around a single decision. Keep the clues and consequences behind the screen.</p></section>
 <div class="columns"><aside><label>Story seed<input id="seed" value="quay-7" maxlength="100"></label>
 <p class="hint">Select a value to lock it. Random fields change with the seed. The small roll button changes one unlocked field.</p>
@@ -837,7 +837,7 @@ if(a4!=null){t=a4.length
 if(a3==null)a3=A.x([],u.s)
 else a1=a3.length
 s=a3.length
-for(r=t;r>0;--r)B.a.t(a3,"T"+(s+r))
+for(r=t;r>0;--r)B.b.t(a3,"T"+(s+r))
 for(q=u.X,p="<",o="",r=0;r<t;++r,o=a0){n=a3.length
 m=n-1-r
 if(!(m>=0))return A.j(a3,m)
@@ -1310,7 +1310,7 @@ c5(a){var t,s
 if(A.ch(a))return"{...}"
 t=new A.a8("")
 try{s={}
-B.a.t($.C,a)
+B.b.t($.C,a)
 t.a+="{"
 s.a=!0
 a.B(0,new A.bB(s,t))
@@ -1368,7 +1368,7 @@ t.$flags=1
 s=t
 return s},
 dK(a,b){var t,s,r=A.x([],b.j("t<0>"))
-for(t=a.length,s=0;s<t;++s)B.a.t(r,b.a(a[s]))
+for(t=a.length,s=0;s<t;++s)B.b.t(r,b.a(a[s]))
 return r},
 dP(a){return new A.bt(a,A.dH(a,!1,!0,!1,!1,""))},
 cF(a,b,c){var t=J.dq(b)
@@ -1394,14 +1394,14 @@ c2(a,b){return new A.I(a,b)},
 dE(a,b,c){var t,s
 if(A.ch(a)){if(b==="("&&c===")")return"(...)"
 return b+"..."+c}t=A.x([],u.s)
-B.a.t($.C,a)
+B.b.t($.C,a)
 try{A.eH(a,t)}finally{if(0>=$.C.length)return A.j($.C,-1)
 $.C.pop()}s=A.cF(b,u.U.a(t),", ")+c
 return s.charCodeAt(0)==0?s:s},
 cw(a,b,c){var t,s
 if(A.ch(a))return b+"..."+c
 t=new A.a8(b)
-B.a.t($.C,a)
+B.b.t($.C,a)
 try{s=t
 s.a=A.cF(s.a,a,", ")}finally{if(0>=$.C.length)return A.j($.C,-1)
 $.C.pop()}t.a+=c
@@ -1411,13 +1411,13 @@ eH(a,b){var t,s,r,q,p,o,n,m=a.gp(a),l=0,k=0
 for(;;){if(!(l<80||k<3))break
 if(!m.m())return
 t=A.i(m.gq())
-B.a.t(b,t)
+B.b.t(b,t)
 l+=t.length+2;++k}if(!m.m()){if(k<=5)return
 if(0>=b.length)return A.j(b,-1)
 s=b.pop()
 if(0>=b.length)return A.j(b,-1)
 r=b.pop()}else{q=m.gq();++k
-if(!m.m()){if(k<=4){B.a.t(b,A.i(q))
+if(!m.m()){if(k<=4){B.b.t(b,A.i(q))
 return}s=A.i(q)
 if(0>=b.length)return A.j(b,-1)
 r=b.pop()
@@ -1425,7 +1425,7 @@ l+=s.length+2}else{p=m.gq();++k
 for(;m.m();q=p,p=o){o=m.gq();++k
 if(k>100){for(;;){if(!(l>75&&k>3))break
 if(0>=b.length)return A.j(b,-1)
-l-=b.pop().length+2;--k}B.a.t(b,"...")
+l-=b.pop().length+2;--k}B.b.t(b,"...")
 return}}r=A.i(q)
 s=A.i(p)
 l+=s.length+r.length+4}}if(k>b.length+2){l+=5
@@ -1434,9 +1434,9 @@ for(;;){if(!(l>80&&b.length>3))break
 if(0>=b.length)return A.j(b,-1)
 l-=b.pop().length+2
 if(n==null){l+=5
-n="..."}}if(n!=null)B.a.t(b,n)
-B.a.t(b,r)
-B.a.t(b,s)},
+n="..."}}if(n!=null)B.b.t(b,n)
+B.b.t(b,r)
+B.b.t(b,s)},
 l:function l(){},
 aL:function aL(a){this.a=a},
 ax:function ax(){},
@@ -1490,7 +1490,7 @@ t[$.ck()]=s
 v.G.bindForge(r,t)},
 c_:function c_(){},
 eT(a){var t,s,r,q=a.toLowerCase()
-for(t=u.N,t=A.p(["shotcaller","yard cages|pod gallery","audit","classification block|audit gallery","referral","liaison annex|referral docket","warrant","warrant board|bounty posting","gate","gate perimeter|breach perimeter","choir","low choir|choir|service lift","till","sooted till|fuel annex|undercity stair","prison","aegis accord prison|intake gallery|transfer dock","vault","precursor vault|archive throat","cathedral","bleeding cathedral|frozen nave|kyber throat","cantina","mos eisley|cantina booth|docking bay 94","boardroom","charter desk|patent vault|boardroom","desk","faction desk|desk row|vertical city","forge","forge row|clan landing|sundari","temple","jedi temple|senate transit","clan","rancor rim|ichor pool","archive","temple archive|kwa ruin","front","field hospital|supply trench|outer rim fronts","foundry","droid foundry|foundry floor|scrap exchange","ice","ice shelf|perimeter trench|hoth","jungle","fungus field|landing scar|felucia","station","centerpoint|docking spine|gravity gallery","shrine","first temple|caretaker village|ahch-to","port","transfer concourse|customs|dock|gantry|quay|transit|spaceport|hangar|boarding","ruins","ruin|shrine|sanctuary|tomb","court","delegat|embassy|treaty|senate|council|diplomat","frontier","settlement|farm|reservoir|outpost|cistern","underworld","market|exchange|cantina|bazaar"],t,t),t=new A.K(t,A.r(t).j("K<1,2>")).gp(0);t.m();){s=t.d
+for(t=u.N,t=A.p(["pack","wreck spine|scavenger exchange","ashworks","ash causeway|research annex|mustafar","anchor","anchor shoal|silent relay|unknown regions","escrow","bonded quay|contract escrow|free port","refuge","refuge rootline|lost fleet yard|endor","deadletter","dead-letter kiosk|quiet exchange booth","beacon","canopy beacon|shadowlands route|kashyyyk","tithe","tribute counting|night convoy muster|nal hutta","shotcaller","yard cages|pod gallery","audit","classification block|audit gallery","referral","liaison annex|referral docket","warrant","warrant board|bounty posting","gate","gate perimeter|breach perimeter","choir","low choir|choir|service lift","till","sooted till|fuel annex|undercity stair","prison","aegis accord prison|intake gallery|transfer dock","vault","precursor vault|archive throat","cathedral","bleeding cathedral|frozen nave|kyber throat","cantina","mos eisley|cantina booth|docking bay 94","boardroom","charter desk|patent vault|boardroom","desk","faction desk|desk row|vertical city","forge","forge row|clan landing|sundari","temple","jedi temple|senate transit","clan","rancor rim|ichor pool","archive","temple archive|kwa ruin","front","field hospital|supply trench|outer rim fronts","foundry","droid foundry|foundry floor|scrap exchange","ice","ice shelf|perimeter trench|hoth","jungle","fungus field|landing scar|felucia","station","centerpoint|docking spine|gravity gallery","shrine","first temple|caretaker village|ahch-to","port","transfer concourse|customs|dock|gantry|quay|transit|spaceport|hangar|boarding","ruins","ruin|shrine|sanctuary|tomb","court","delegat|embassy|treaty|senate|council|diplomat","frontier","settlement|farm|reservoir|outpost|cistern","underworld","market|exchange|cantina|bazaar"],t,t),t=new A.K(t,A.r(t).j("K<1,2>")).gp(0);t.m();){s=t.d
 r=A.dP(s.b)
 if(r.b.test(q))return s.a}return null},
 eV(d7){var t,s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4=null,c5="location",c6="case",c7="locations",c8="day",c9="turn",d0="local_time",d1="object",d2="actor",d3="complication",d4="faction",d5="name",d6="actorClass"
@@ -1508,7 +1508,7 @@ n=A.cA(r.a(s==null?A.an(p,p):s),q,p)
 for(s=new A.K(o,A.r(o).j("K<1,2>")).gp(0);s.m();){m=s.d
 r=m.a
 l=B.f.h(0,r)
-if((l==null?c4:B.a.a_(l,m.b))!==!0)throw A.c(A.c2("Invalid lock: "+r,c4))}for(s=new A.K(n,A.r(n).j("K<1,2>")).gp(0);s.m();){m=s.d
+if((l==null?c4:B.b.a_(l,m.b))!==!0)throw A.c(A.c2("Invalid lock: "+r,c4))}for(s=new A.K(n,A.r(n).j("K<1,2>")).gp(0);s.m();){m=s.d
 if(B.f.C(m.a)){r=m.b
 r=!A.cb(r)||r<0||r>1e6}else r=!0
 if(r)throw A.c(B.D)}k=d7.h(0,c5)
@@ -1520,7 +1520,7 @@ if(l)throw A.c(B.C)
 j=s?c4:A.eT(A.F(k))
 i=o.h(0,c6)
 l=i!=null
-h=l&&typeof k=="string"&&B.a.J(u.j.a(B.q.h(0,i).h(0,c7)),new A.bS(k))
+h=l&&typeof k=="string"&&B.b.J(u.j.a(B.q.h(0,i).h(0,c7)),new A.bS(k))
 g=j==null
 f=!g
 if(f&&l&&!J.bs(i,j)&&!h)throw A.c(B.B)
@@ -1541,15 +1541,15 @@ if(!(c>=0&&c<s.length))return A.j(s,c)
 a=s[c]}else a=k
 s=l.h(0,"pace")
 s.toString
-s=B.cU.h(0,s)
+s=B.dO.h(0,s)
 s.toString
 c=b.$1("details")
 a0=l.h(0,"detail")
 a0.toString
-a1=J.cl(c,B.a.a0(B.o,a0))
+a1=J.cl(c,B.b.a0(B.o,a0))
 a0=l.h(0,"approach")
 a0.toString
-a2=B.a.a0(B.i,a0)
+a2=B.b.a0(B.i,a0)
 a3=b.$1("actions")
 a0=u.s
 a4=A.x([],a0)
@@ -1558,8 +1558,8 @@ a5=A.x([],c)
 for(a6=0;a6<6;++a6){a7=B.d.W(a2+a6,6)
 if(!(a7<a3.length))return A.j(a3,a7)
 a8=a3[a7].split("|")
-B.a.t(a4,B.a.gT(a8))
-B.a.t(a5,A.p(["intent",B.i[a7],"attempt",B.a.gT(a8),"risk",B.a.gaj(a8),"check",B.aL[a7]],q,p))}a9=u.K
+B.b.t(a4,B.b.gT(a8))
+B.b.t(a5,A.p(["intent",B.i[a7],"attempt",B.b.gT(a8),"risk",B.b.gaj(a8),"check",B.b7[a7]],q,p))}a9=u.K
 b0=A.p(["day",1,"turn",0,"local_time","12:00"],q,a9)
 b1="story-"+A.i(b0.h(0,c9))+"-"+B.d.ak(r,16)+"-"+g
 r=A.p(["generator","story-forge","version","1.8.0","request",d7,"source",A.x(["lib/core/story_forge.dart","lib/core/story_bank.dart"],a0),"method","Select a linked case. Preserve explicit locks, rotate keyed fields, and separate proposals from visible options."],q,a9)
@@ -1571,13 +1571,13 @@ a0.l(0,"time",b0.h(0,d0))
 b2=A.p(["title",f.h(0,"title"),"location",a,"opening",a1+" "+A.i(f.h(0,"beat")),"objective",f.h(0,"goal"),"choices",a4,"custom_input",!0],q,p)
 b3=A.p(["anchor",a,"sensoryCue",a1,"focus",f.h(0,d1),"access","Check the saved route and access before entry."],q,p)
 b4=u.X
-b5=A.p(["role",f.h(0,d2),"reason","They can identify "+A.i(f.h(0,d1))+".","motive",B.cT.h(0,l.h(0,"motive")),"voice",B.cV.h(0,l.h(0,"voice")),"sample",f.h(0,"line"),"limit","Use only firsthand observations. The underlying explanation remains unconfirmed."],q,b4)
+b5=A.p(["role",f.h(0,d2),"reason","They can identify "+A.i(f.h(0,d1))+".","motive",B.dN.h(0,l.h(0,"motive")),"voice",B.dP.h(0,l.h(0,"voice")),"sample",f.h(0,"line"),"limit","Use only firsthand observations. The underlying explanation remains unconfirmed."],q,b4)
 b6=A.p(["ask",f.h(0,"goal"),"stake",B.p.h(0,l.h(0,d3)),"opportunity",f.h(0,"reward"),"exit","Leave the obligation unaccepted. Only established clocks continue."],q,b4)
 b7=f.h(0,d1)
 b8=b.$1("truths")
 b9=A.p(["schema",1,"recipe",r,"id",b1,"status","proposal","seed",t,"fields",l,"basis",a0,"preview",b2,"private",A.p(["place",b3,"contact",b5,"mission",b6,"evidence",A.p(["lead",b7,"hypothesis",J.cl(b8,l.h(0,"interpretation")==="first"?0:1),"independentChecks",b.$1("tests"),"custody","Unclaimed. Record the actual holder if acquired."],q,b4),"pressure",A.p(["minutesPerStage",s,"proposedAuthority",f.h(0,d4),"stages",b.$1("stages")],q,b4),"resolution",a5,"aftermath",A.p(["success",f.h(0,"reward"),"partial","Verify one clue at the cost of a visible complication. "+A.i(B.p.h(0,l.h(0,d3))),"setback",f.h(0,"fallback"),"callback","On return, check who now controls "+A.i(f.h(0,d1))+" and who witnessed the choice."],q,b4),"art",A.p(["subject",A.i(a)+". "+a1+" "+A.i(f.h(0,"beat")),"focus",f.h(0,d1),"visibility","Show only approved details. Keep the explanation hidden."],q,b4)],q,a9)],q,p)
 c0=b0.h(0,d0)
-c1=typeof c0=="string"?A.dL(B.a.gT(c0.split(":")),c4):c4
+c1=typeof c0=="string"?A.dL(B.b.gT(c0.split(":")),c4):c4
 r=A.an(q,p)
 r.l(0,"kind",B.j.C(g)?"roster":"generate")
 if(B.j.C(g))r.ac(0,A.p(["npc_id",B.j.h(0,g),"actor",f.h(0,d2),"instruction","Resolve by stable ID and verified aliases before any generation. Use the locked request only for missing details after checking the original sheet. Never duplicate or teleport this actor."],q,b4))
@@ -2014,11 +2014,11 @@ $S:4}
 A.bt.prototype={
 i(a){return"RegExp/"+this.a+"/"+this.b.flags}}
 A.a6.prototype={
-gn(a){return B.d8},
+gn(a){return B.e2},
 $ih:1}
 A.aq.prototype={}
 A.b1.prototype={
-gn(a){return B.d9},
+gn(a){return B.e3},
 $ih:1}
 A.a7.prototype={
 gk(a){return a.length},
@@ -2026,32 +2026,32 @@ $iy:1}
 A.ao.prototype={$id:1,$if:1}
 A.ap.prototype={$id:1,$if:1}
 A.b2.prototype={
-gn(a){return B.da},
+gn(a){return B.e4},
 $ih:1}
 A.b3.prototype={
-gn(a){return B.db},
+gn(a){return B.e5},
 $ih:1}
 A.b4.prototype={
-gn(a){return B.dc},
+gn(a){return B.e6},
 $ih:1}
 A.b5.prototype={
-gn(a){return B.dd},
+gn(a){return B.e7},
 $ih:1}
 A.b6.prototype={
-gn(a){return B.de},
+gn(a){return B.e8},
 $ih:1}
 A.b7.prototype={
-gn(a){return B.df},
+gn(a){return B.e9},
 $ih:1}
 A.b8.prototype={
-gn(a){return B.dg},
+gn(a){return B.ea},
 $ih:1}
 A.ar.prototype={
-gn(a){return B.dh},
+gn(a){return B.eb},
 gk(a){return a.length},
 $ih:1}
 A.b9.prototype={
-gn(a){return B.di},
+gn(a){return B.ec},
 gk(a){return a.length},
 $ih:1}
 A.aB.prototype={}
@@ -2214,7 +2214,7 @@ t.a+=p}}if(s===0)t.a+=a
 else if(s<n)t.a+=B.c.E(a,s,n)},
 L(a){var t,s,r,q
 for(t=this.a,s=t.length,r=0;r<s;++r){q=t[r]
-if(a==null?q==null:a===q)throw A.c(new A.aY(a,null))}B.a.t(t,a)},
+if(a==null?q==null:a===q)throw A.c(new A.aY(a,null))}B.b.t(t,a)},
 K(a){var t,s,r,q,p=this
 if(p.a5(a))return
 p.L(a)
@@ -2274,8 +2274,8 @@ $2(a,b){var t,s
 if(typeof a!="string")this.a.b=!1
 t=this.b
 s=this.a
-B.a.l(t,s.a++,a)
-B.a.l(t,s.a++,b)},
+B.b.l(t,s.a++,a)
+B.b.l(t,s.a++,b)},
 $S:1}
 A.bI.prototype={
 gZ(){var t=this.c.a
@@ -2387,7 +2387,7 @@ return s}},
 $S:2}
 A.bR.prototype={
 $1(a){A.F(a)
-return!B.a.a_(A.x(["seed","locks","location","reroll"],u.s),a)},
+return!B.b.a_(A.x(["seed","locks","location","reroll"],u.s),a)},
 $S:6}
 A.bS.prototype={
 $1(a){return A.F(a).toLowerCase()===B.c.V(this.a).toLowerCase()},
@@ -2445,7 +2445,7 @@ A.ea(v.typeUniverse,JSON.parse('{"af":1,"a7":1,"aO":2,"aQ":2}'))
 var u=(function rtii(){var t=A.aJ
 return{M:t("b<e,n>"),w:t("b<e,e>"),C:t("l"),Z:t("a2"),U:t("d<@>"),J:t("t<z<e,n>>"),t:t("t<z<e,@>>"),s:t("t<e>"),b:t("t<@>"),T:t("ah"),m:t("o"),g:t("N"),p:t("y<@>"),D:t("f<z<e,@>>"),h:t("f<e>"),j:t("f<@>"),a:t("z<e,@>"),f:t("z<@,@>"),P:t("as"),K:t("n"),L:t("fg"),N:t("e"),R:t("h"),o:t("ay"),y:t("G"),i:t("k"),z:t("@"),S:t("a"),O:t("ct<as>?"),A:t("o?"),Q:t("f<@>?"),X:t("n?"),v:t("e?"),u:t("G?"),I:t("k?"),x:t("a?"),n:t("Z?"),H:t("Z"),B:t("~(e,@)")}})();(function constants(){var t=hunkHelpers.makeConstList
 B.G=J.aT.prototype
-B.a=J.t.prototype
+B.b=J.t.prototype
 B.d=J.ag.prototype
 B.n=J.ai.prototype
 B.c=J.a3.prototype
@@ -2588,238 +2588,294 @@ B.E=new A.I("Provide a short seed",null)
 B.F=new A.I("Select a compatible case for this unrecognized site",null)
 B.J=new A.bx(null)
 B.K=new A.by(null)
-B.aL=t(["Sense or technical skill","Credibility and what the contact could know","Time, cover and witnesses","Resources and meaningful agreement","Risk, tools and reversibility","Deadline and line of sight"],u.s)
+B.b7=t(["Sense or technical skill","Credibility and what the contact could know","Time, cover and witnesses","Resources and meaningful agreement","Risk, tools and reversibility","Deadline and line of sight"],u.s)
 B.o=t(["first","second","third"],u.s)
 B.i=t(["observation","dialogue","protection","exchange","intervention","patience"],u.s)
-B.d2={witness:0,custody:1,debt:2,publicity:3,delay:4,collateral:5,loyalty:6,access:7}
-B.p=new A.b(B.d2,["A witness can help but will be seen helping. Give them a chance to decline.","Moving the evidence could break its chain of custody. Make a record first.","A useful favor may create an obligation. State the price before an agreement.","Public proof could endanger a source. Offer a quieter way to verify it.","Every hour spent verifying closes another door. Say what waiting will cost.","Something valued must stay behind as surety. Name who holds it and when it returns.","Helping here means refusing someone else. Do not pretend both promises can stand.","The way in is open once, under one name. A second visit will be remembered."],u.w)
-B.d5={choir:0,till:1,prison:2,vault:3,cathedral:4,cantina:5,desk:6,forge:7,temple:8,clan:9,boardroom:10,archive:11,front:12,foundry:13,ice:14,jungle:15,station:16,shrine:17,referral:18,warrant:19,shotcaller:20,audit:21}
-B.j=new A.b(B.d5,["FORB008","VAGA010","AEGI008","PREC003","PREC004","CIV002","CRIM001","MAND001","JEDI002","NIGH001","CORP002","PREC001","CLONE001","CORP005","RUNR004","HUNT002","VAGA012","ARC-ZV","REPU001","AEGI013","BLAC006","AEGI015"],u.w)
-B.d4={protect:0,repay:1,expose:2,escape:3,warn:4,recruit:5,conceal:6,atone:7}
-B.cT=new A.b(B.d4,["Keep a dependent out of the official account. Offer a private route to cooperate.","Settle a favor without naming the creditor. A small concession can open the conversation.","Get independent corroboration before speaking publicly. A second source matters more than money.","Leave before the next shift arrives. A safe exit is worth more than a promise.","Pass a warning without being named as its source. Proof that it arrived matters more than thanks.","Test whether a stranger can be trusted with a small task before offering a larger one.","Keep one fact out of every record. A plausible, boring explanation is the safest cover.","Repair an old harm without asking for forgiveness. Let the work speak before any confession."],u.w)
-B.d3={immediate:0,tight:1,patient:2,slow:3,instant:4,brief:5,measured:6,lingering:7}
-B.cU=new A.b(B.d3,[3,15,60,240,1,8,30,120],A.aJ("b<e,a>"))
-B.d6={terse:0,courteous:1,wry:2,guarded:3,formal:4,blunt:5,warm:6,solemn:7}
-B.cV=new A.b(B.d6,["Use short clauses and one concrete fact. Let silence carry the request.","Use a title, then ask permission before an uncomfortable question.","Make one dry observation about the situation. Drop the humor when danger becomes personal.","Answer the literal question. Volunteer one precise detail only after trust is earned.","Use full titles and complete sentences. Let protocol carry the threat.","State the price and the deadline first. Soften nothing, threaten nothing.","Ask after people by name before business. Remember one kindness and repay it plainly.","Speak as if the words will be recorded. Pause before names of the dead."],u.w)
-B.d7={port:0,frontier:1,court:2,ruins:3,underworld:4,gate:5,choir:6,till:7,prison:8,vault:9,cathedral:10,cantina:11,desk:12,forge:13,temple:14,clan:15,boardroom:16,archive:17,front:18,foundry:19,ice:20,jungle:21,station:22,shrine:23,referral:24,warrant:25,shotcaller:26,audit:27}
+B.dX={witness:0,custody:1,debt:2,publicity:3,delay:4,collateral:5,loyalty:6,access:7}
+B.p=new A.b(B.dX,["A witness can help but will be seen helping. Give them a chance to decline.","Moving the evidence could break its chain of custody. Make a record first.","A useful favor may create an obligation. State the price before an agreement.","Public proof could endanger a source. Offer a quieter way to verify it.","Every hour spent verifying closes another door. Say what waiting will cost.","Something valued must stay behind as surety. Name who holds it and when it returns.","Helping here means refusing someone else. Do not pretend both promises can stand.","The way in is open once, under one name. A second visit will be remembered."],u.w)
+B.e1={port:0,frontier:1,court:2,ruins:3,underworld:4,gate:5,choir:6,till:7,prison:8,vault:9,cathedral:10,cantina:11,desk:12,forge:13,temple:14,clan:15,boardroom:16,archive:17,front:18,foundry:19,ice:20,jungle:21,station:22,shrine:23,referral:24,warrant:25,shotcaller:26,audit:27,pack:28,ashworks:29,anchor:30,escrow:31,refuge:32,deadletter:33,beacon:34,tithe:35}
 B.e={title:0,locations:1,details:2,beat:3,object:4,actor:5,line:6,goal:7,tests:8,truths:9,faction:10,stages:11,fallback:12,reward:13,actions:14}
-B.N=t(["Nar Shaddaa \xb7 Passenger gantry","Corellia \xb7 Transfer concourse"],u.s)
-B.aj=t(["A boarding chime repeats with one note missing.","A warm boarding slip curls against the grille.","A route lamp makes the wet floor look a mile deep."],u.s)
-B.aR=t(["Compare the gate punches under a raking light.","Ask each queue which hand carried the bag."],u.s)
-B.c2=t(["A witness borrowed a dead traveler\u2019s credentials to reach a hearing.","A transit clerk records one person twice to move an unnamed prisoner in the empty seat."],u.s)
-B.al=t(["The last boarding bell sounds.","The concourse doors close.","The shuttle leaves its clamp."],u.s)
-B.b0=t(["\ud83d\udd0e Compare the two punches before the ink dries.|The slip may tear at the second punch.","\ud83d\udcac Ask the courier to describe the second traveler without offering a name.|The courier wants a promise of anonymity.","\ud83d\udee1\ufe0f Get the bystanders clear of the boarding lane.|The queue will remember who intervened.","\ud83e\ude99 Offer to cover a missed fare in exchange for a fresh witness account.|Check available credits before offering a sum.","\u26a1 Call for a departure hold over the public channel.|Both travelers will hear the warning.","\ud83d\udc41\ufe0f Let boarding continue and watch who collects the unattended bag.|The shuttle may leave before anyone answers."],u.s)
-B.cX=new A.b(B.e,["The second boarding",B.N,B.aj,"The departure board counts one passenger twice. On the second line, the destination has been replaced by a time of death.","the doubled boarding slip","Courier","I watched her board. I was holding her bag when the other one asked for it.","Learn why two travelers share one departure record.",B.aR,B.c2,"Transit control",B.al,"The lost luggage desk still has the bag and a claim ticket with two signatures.","A route into the records office through the baggage corridor.",B.b0],u.M)
-B.bu=t(["Tatooine \xb7 Vapor farm","Outer Rim \xb7 Reservoir steps"],u.s)
-B.aD=t(["The air tastes of copper.","Children have tied cups to the fence with wire.","The pump knocks once every nine breaths."],u.s)
-B.cc=t(["Feel which return pipe warms first.","Compare the collar scratches with the clinic shift ledger."],u.s)
-B.ab=t(["The clinic is cooling an unlicensed surgical unit during an emergency.","The relief crew is flushing a contaminated tank before the evening draw."],u.s)
-B.ah=t(["The trough drops below its fill mark.","The last public tap sputters.","A guard chains the pump housing."],u.s)
-B.P=t(["\ud83d\udd0e Follow the warmth in the return pipe.|The pipe disappears beneath the clinic.","\ud83d\udcac Ask the mechanic which sound to listen for.|They need a quiet moment away from the crowd.","\ud83d\udee1\ufe0f Organize the waiting families around the remaining water.|A place in line becomes politically valuable.","\ud83e\udd1d Offer labor in exchange for a look inside the pump house.|Repairs could consume the next hour.","\u26a1 Try to slow the return valve one notch.|Watch for a change in the clinic before closing it further.","\ud83d\udc41\ufe0f Let the pump run while you time its uneven strokes.|The water level keeps dropping."],u.s)
-B.cY=new A.b(B.e,["The price of rain",B.bu,B.aD,"The last pump is running backwards. Clear water climbs out of the ration trough and vanishes under the clinic wall.","the brass valve collar","Mechanic","If you stop it, stay here long enough to hear what stops with it.","Trace the water before the ration line runs dry.",B.cc,B.ab,"Water council",B.ah,"A wet wheel track leads from the clinic to a second cistern.","Access to a maintenance tunnel under the settlement.",B.P],u.M)
-B.au=t(["Coruscant \xb7 Treaty gallery","Alderaan \xb7 Delegates\u2019 hall"],u.s)
-B.bR=t(["The translation headsets hum out of tune.","Someone has folded a black ribbon into a perfect square.","A glass of water trembles on the vacant desk."],u.s)
-B.cl=t(["Compare the delay between the original feed and the translation.","Check which cable carries a pulse into the desk."],u.s)
-B.c3=t(["A concealed successor is exercising a lawful proxy under threat.","The chair is replaying a vote from an earlier motion."],u.s)
-B.b1=t(["The ushers start collecting headsets.","The tally is read aloud.","The chamber seals the transcript."],u.s)
-B.aS=t(["\ud83d\udd0e Watch the lamp through the next call for votes.|The tally moves closer to closure.","\ud83d\udcac Ask the translator to repeat the original words in private.|A rival interpreter notices the exchange.","\ud83d\udee1\ufe0f Move beside the translator before the ushers arrive.|A public association may expose a source.","\ud83e\udd1d Trade a future favor for a seat at the interpreter desk.|Record any bargain only if accepted.","\u26a1 Challenge the count in open session.|A challenge puts the speaker on the record.","\ud83d\udc41\ufe0f Watch which delegate avoids looking at the empty chair.|A reaction is a lead, never proof."],u.s)
-B.cW=new A.b(B.e,["A vote in mourning",B.au,B.bR,"A black ribbon marks the dead ambassador\u2019s chair. When the vote opens, its lamp lights first.","the voting lamp","Translator","Everyone heard a yes. I translated a question.","Determine who controls the vacant seat before the tally closes.",B.cl,B.c3,"Council ushers",B.b1,"The junior interpreters keep handwritten corrections for their pay claims.","An introduction to the dissenting delegation.",B.aS],u.M)
-B.ba=t(["Dathomir \xb7 Sunken shrine","Forgotten moon \xb7 Broken sanctuary"],u.s)
-B.ch=t(["Pale ash hangs motionless in the doorway.","A red thread pulls tight between two broken stones.","The dust smells faintly of cloves."],u.s)
-B.aJ=t(["Trace vibrations through dust on the stone.","Compare the memorial thread with the bell frame knots."],u.s)
-B.bY=t(["A living caretaker below the shrine is signaling through a buried bronze conduit.","An old warning system responds to pressure on the burial steps."],u.s)
-B.bb=t(["Ash falls from the bell frame.","A stone door descends to shoulder height.","The main approach closes."],u.s)
-B.T=t(["\ud83d\udd0e Sprinkle loose ash across the stones to trace the vibration.|A footprint might be obscured.","\ud83d\udcac Ask the researcher to hum the missing note.|The answer may carry beyond the shrine.","\ud83d\udee1\ufe0f Mark a safe return path for anyone still inside.|The stonework continues moving.","\ud83e\udd1d Offer to leave the memorial intact in exchange for the old burial route.|Someone must be willing to accept the bargain.","\u26a1 Answer the bell with two taps on the floor.|Listen before applying more pressure.","\ud83d\udc41\ufe0f Stand clear and wait for the silence between notes.|The main approach may close."],u.s)
-B.d0=new A.b(B.e,["Where the bell fell",B.ba,B.ch,"An empty bell frame rings from beneath the floor. A second note answers from inside a sealed memorial.","the thread around the memorial","Researcher","There used to be three notes. We buried the last person who could hear the third.","Locate the answering sound without destroying the memorial.",B.aJ,B.bY,"Sanctuary keepers",B.bb,"The echo exposes a narrow ventilation cut in the cliff face.","A chance to earn a keeper\u2019s invitation into the archive.",B.T],u.M)
-B.an=t(["Nar Shaddaa \xb7 Night market","Corellia \xb7 Lower exchange"],u.s)
-B.bl=t(["A vendor turns the same cup over and over.","Blue light catches on a counter slick with rain.","The music cuts out whenever the till opens."],u.s)
-B.c_=t(["Fit the torn edges against the new watermark.","Trace the second printer\u2019s feed beneath the aisle."],u.s)
-B.bD=t(["A syndicate split one debt into two claims without informing the debtor.","The second printer is issuing decoy claims to expose a collector who sells names."],u.s)
-B.aK=t(["A runner marks the debtor\u2019s stall.","A shutter comes down over the second printer.","The collectors take the ledger away."],u.s)
-B.am=t(["\ud83d\udd0e Fit the scraps together under the counter light.|A runner may spot the reconstruction.","\ud83d\udcac Ask the merchant which signature buyers usually ignore.|They want a reason to risk their stall.","\ud83d\udee1\ufe0f Help the debtor find a witness before the shutters fall.|The collectors may notice the gathering.","\ud83e\ude99 Ask what it would cost to buy the disputed paper.|A price is not a purchase.","\u26a1 Call both stalls out in front of the crowd.|A public challenge could close both stalls.","\ud83d\udc41\ufe0f Follow the next runner instead of confronting the sellers.|The paper may be gone when you return."],u.s)
-B.cZ=new A.b(B.e,["A debt paid twice",B.an,B.bl,"The broker tears up a debt voucher. Across the aisle, a second stall prints an identical claim in fresh red ink.","the red voucher","Merchant","Keep the pieces. They are worth more together than the signature.","Find out who keeps a paid debt alive.",B.c_,B.bD,"Market collectors",B.aK,"One torn corner bears the impression of a stamp from the previous page.","A chance to negotiate a debt release in front of witnesses.",B.am],u.M)
-B.aZ=t(["Gate perimeter \xb7 Watch line"],u.s)
-B.bS=t(["A faint echo follows the scrape of a boot.","The air presses against the ears.","A brief patch of silence swallows every other sound."],u.s)
-B.bz=t(["Compare the gaps between repeats.","Use a fresh challenge phrase without disclosing a name."],u.s)
-B.ao=t(["A delayed reflection overlaps the original call.","Someone on the perimeter is redirecting the emergency channel."],u.s)
-B.bW=t(["The watch calls for quiet.","The perimeter channel is restricted.","The watch shuts down the relay."],u.s)
-B.aI=t(["\ud83d\udd0e Count the pauses between repeated words.|A pattern does not identify its source.","\ud83d\udcac Ask the voice to finish a new sentence.|An answer could disclose that someone is listening.","\ud83d\udee1\ufe0f Warn anyone in earshot to hold position.|The warning can be overheard.","\ud83e\udd1d Offer a simple exchange of verifiable details.|Avoid offering a name or a route.","\u26a1 Interrupt the pattern with a deliberate false start.|The caller may stop responding.","\ud83d\udc41\ufe0f Stay silent for one full repetition.|A real caller may have little time."],u.s)
-B.d_=new A.b(B.e,["The borrowed echo",B.aZ,B.bS,"A distress call breaks off mid-word. The same voice begins again, this time asking the listener to stay exactly where they are.","the repeating distress call","Technician","It pauses when we do. Give it a question we have never asked.","Test the distress call without committing to a crossing.",B.bz,B.ao,"Perimeter watch",B.bW,"The spacing of the last three pauses can still be compared with the first call.","A possible lead on the timing of the transmission.",B.aI],u.M)
-B.b={title:0,locations:1,details:2,beat:3,object:4,actor:5,actorClass:6,actorFaction:7,line:8,goal:9,tests:10,truths:11,faction:12,stages:13,fallback:14,reward:15,actions:16}
-B.bL=t(["The Low Choir \xb7 Antechamber","Nar Shaddaa \xb7 Service lift"],u.s)
-B.at=t(["Candle smoke bends toward a door with no draft behind it.","A warden chain rests across the threshold, warm at every link.","Three soft notes repeat from inside the wall, then stop."],u.s)
-B.az=t(["Compare the knots in the keeper cord against Jora Venn\u2019s register.","Ask Sable Quinn which quest each recent guest had completed."],u.s)
-B.bI=t(["A rejected candidate memorized the sentence from a careless sponsor.","The house itself repeats fragments overheard through the service lift shaft."],u.s)
-B.bK=t(["The second note sounds from behind the door.","The warden chain tightens without a hand upon it.","A voice inside begins the sentence in your cadence."],u.s)
-B.b2=t(["\ud83d\udd0e Study the cord knots before the chain is moved.|The antechamber may mark the scrutiny as a refusal.","\ud83d\udcac Ask Nim Tahl who last crossed the threshold alone.|Nim will require silence about the answer.","\ud83d\udee1\ufe0f Place yourself between the guests and the opening door.|Whatever listens will learn your voice first.","\ud83e\udd1d Offer Mira Kael a completed errand in exchange for the guest register.|The house may choose the errand.","\u26a1 Break the repetition by sounding the lift alarm.|Every member inside will know the house was disturbed.","\ud83d\udc41\ufe0f Wait through all three notes and watch who flinches.|The door may finish learning the sentence."],u.s)
-B.cN=new A.b(B.b,["The third repetition",B.bL,B.at,"The antechamber door opens for a sentence no one has spoken aloud. Mira Kael insists the door-sentence is taught only after three completed quests.","the keeper cord of silence","Nim Tahl","Ritualist","FORB","Do not answer the third note. It is learning which of us will.","Learn who taught the door a sentence it should not know.",B.az,B.bI,"Keepers of the Forbidden",B.bK,"Jora Venn will meet in the service lift and name the last three guests admitted.","An introduction to Mira Kael under the house\u2019s own terms.",B.b2],u.M)
-B.aP=t(["The Sooted Till \xb7 Fuel annex","Nar Shaddaa \xb7 Undercity stair"],u.s)
-B.bf=t(["Fresh boot prints cross soot that civic maps call ten years old.","A fuel line ticks as it cools behind the shuttered till.","Rainwater drips upward from a cracked condenser coil."],u.s)
-B.aq=t(["Trace the warm fuel line to its hidden junction.","Match the harness scorch pattern to the annex vents."],u.s)
-B.aB=t(["Kara \u201cGhost\u201d Korr staged a theft to draw guild rivals into the open.","A squatter crew tapped the annex to keep an unregistered clinic running."],u.s)
-B.bs=t(["The meter reaches its final hundred units.","Boots sound on the undercity stair.","The fuel line begins to hiss at the junction."],u.s)
-B.cb=t(["\ud83d\udd0e Read the boot prints before the soot settles.|The trail may lead into a vent too narrow to follow.","\ud83d\udcac Ask Luna what part would be worth reopening this place.|She will want first claim on anything recovered.","\ud83d\udee1\ufe0f Seal the annex door against whoever is coming down the stair.|You may trap the evidence inside with you.","\ud83e\ude99 Offer the guild a cut of any salvage for the annex access log.|Check available credits before naming a share.","\u26a1 Vent the fuel line before the meter reaches zero.|The flare will announce you to the whole stair.","\ud83d\udc41\ufe0f Kill the lights and watch who returns for the harness.|The countdown will not wait with you."],u.s)
-B.cJ=new A.b(B.b,["The condemned annex",B.aP,B.bf,"The abandoned fuel-and-parts annex drew power three minutes ago. Its meter is counting down, not up.","the scorched salvager harness","Luna \u201cSpark\u201d Spears","Mechanic","VAGA","That harness was cut from the inside. Whoever wore it wanted out fast.","Find who reopened a condemned annex and what they removed.",B.aq,B.aB,"Vagabond Guild",B.bs,"Luna can pull the meter\u2019s last surge record from the till housing.","A guild-marked route through the undercity service cuts.",B.cb],u.M)
-B.c5=t(["Aegis Accord Prison (Kaelor Moon) \xb7 Intake gallery","Kaelor \xb7 Transfer dock"],u.s)
-B.O=t(["A restraint cuff clicks shut on empty air, then opens.","Intake lights sweep a gallery with no prisoner in it.","A transfer manifest flutters though the dock doors are sealed."],u.s)
-B.c4=t(["Compare the cuff wear against the intake gallery rail.","Ask the dock crew which shuttle clamp released first."],u.s)
-B.aM=t(["Brett Wex moved a black-site prisoner off the manifest before the judge could see the name.","A clerk forged the seal to sell a clean transfer slot to an outside buyer."],u.s)
-B.a3=t(["The intake record begins its automatic purge.","A transfer shuttle requests immediate departure clearance.","The gallery doors lock for a prisoner count."],u.s)
-B.a7=t(["\ud83d\udd0e Examine the cuff locks for fresh tool marks.|Handling them may contaminate the only physical record.","\ud83d\udcac Ask Riley which name she expected on the manifest.|She will ask what you are willing to put on record.","\ud83d\udee1\ufe0f Keep the gallery crew clear of the purging terminal.|Accord security may treat it as obstruction.","\ud83e\udd1d Offer Harlan Davis a sealed account in exchange for the original warrant.|The judge may demand the source as well.","\u26a1 Halt the shuttle at the transfer dock.|An innocent crew may be caught in a prison lockdown.","\ud83d\udc41\ufe0f Let the count proceed and watch which cell answers empty.|The purge may finish before the count does."],u.s)
-B.cK=new A.b(B.b,["The empty intake",B.c5,B.O,"Intake has processed a prisoner who never arrived. The record carries Harlan Davis\u2019s seal and a release time already past.","the unmarked restraint cuffs","Riley Malkova","Intelligence Officer","AEGI","Wex says the gallery was empty. The cuffs disagree, and cuffs do not improvise.","Learn whose transfer was erased between the dock and intake.",B.c4,B.aM,"Aegis Accord",B.a3,"The dock clamp log still holds the shuttle\u2019s true departure mass.","A private audience with Riley Malkova beyond the intake gallery.",B.a7],u.M)
-B.bA=t(["Precursor Vault (Unknown) \xb7 Archive throat","Lehon (Rakata Prime) \xb7 Kwa ruin steps"],u.s)
-B.b9=t(["Stone ribs narrow overhead like a held breath.","Dust falls in a spiral against the still air.","A resonance key hums a note the ruin steps answer."],u.s)
-B.c8=t(["Sound the key at each rib and map where the echo changes.","Compare Sera\u2019s extraction sketch against the throat carvings."],u.s)
-B.cm=t(["The Remnant cut the key from a guardian\u2019s memory without Thal\u2019s consent.","The vault grew the key itself when Sera was taken through the sealed chamber."],u.s)
-B.ae=t(["The throat ribs begin to close, one by one.","The key\u2019s hum rises toward the ruin steps\u2019 answering note.","A sealed archive door starts to breathe dust."],u.s)
-B.a4=t(["\ud83d\udd0e Map the echo changes before the ribs close further.|The key may answer a rib you did not sound.","\ud83d\udcac Ask Sera what she heard inside the sealed chamber.|Recalling it may draw the vault\u2019s attention to her.","\ud83d\udee1\ufe0f Shield Sera from the falling dust and shifting stone.|The throat may read the gesture as a claim.","\ud83e\udd1d Offer Thal the key\u2019s return in exchange for one archive answer.|He may accept the key and choose the question.","\u26a1 Strike the key against the nearest rib to force the note.|The archive door may open onto the wrong chamber.","\ud83d\udc41\ufe0f Hold the key silent and listen for what hums without it.|The ribs will keep closing while you wait."],u.s)
-B.cL=new A.b(B.b,["The archive throat",B.bA,B.b9,"The archive throat has opened for a key that was never cut. Sera Veylan recognizes the hum from a chamber she was extracted from, sealed.","the vault resonance key","Thal Veyron","Ancient Guardian","PREC","Thou bearest a question shaped as a key. The vault shall decide whether it is also an answer.","Learn what the resonance key was made to open, and by whom.",B.c8,B.cm,"Precursor Remnant",B.ae,"Sera\u2019s extraction sketch marks a side passage the throat has not yet closed.","Passage to the vault\u2019s outer archive under Thal\u2019s witness.",B.a4],u.M)
-B.br=t(["Bleeding Cathedral Site (Ilum or hidden Sith world) \xb7 Frozen nave","Ilum \xb7 Kyber throat"],u.s)
-B.a0=t(["Frost feathers across the nave floor in the shape of a gate.","Kyber in the walls dims whenever the mantle stirs.","A held note hangs in the cold, neither sung nor ended."],u.s)
-B.aA=t(["Read the frost pattern where the gate first touched the floor.","Ask Lirael which words are hers and which arrive already spoken."],u.s)
-B.aW=t(["Noctis anchored the gate to the mantle\u2019s previous wearer, whose intent still carries through it.","The kyber throat itself is amplifying a dormant anchor buried under the nave."],u.s)
-B.aO=t(["The frost gate gains its second arch.","The mantle turns toward the kyber throat.","The held note resolves into a name not yet spoken."],u.s)
-B.ad=t(["\ud83d\udd0e Trace the frost arch before it completes.|The pattern may record the observer as part of the anchor.","\ud83d\udcac Ask Lirael to repeat only the words she chose herself.|The other voice may answer in her place.","\ud83d\udee1\ufe0f Put the nave pillars between Lirael and the mantle.|The gate may shift its center toward you.","\ud83e\udd1d Offer the Collective a witnessed withdrawal in exchange for the anchor rite.|Noctis may accept on terms you have not heard.","\u26a1 Shatter the frost arch at its keystone point.|A broken A-rank gate may discharge through the kyber.","\ud83d\udc41\ufe0f Let the manifestation finish and watch what it reaches for.|What answers may arrive before you can withdraw."],u.s)
-B.cH=new A.b(B.b,["The frozen nave",B.br,B.a0,"An A-rank signature gate is manifesting through the frozen nave. At its center, a dark lord war mantle stands upright with no one wearing it.","the dark lord war mantle","Lirael Host","Beacon","PREC","He is not calling through it. He built it to call whether he is here or not.","Learn how Darth Noctis anchored the gate and what it answers to.",B.aA,B.aW,"Sith Collective",B.aO,"The kyber throat keeps an echo of the anchor\u2019s first sounding.","A route beneath the nave that the gate cannot see.",B.ad],u.M)
-B.Q=t(["Mos Eisley \xb7 Cantina booth","Tatooine \xb7 Docking bay 94"],u.s)
-B.bh=t(["A booth drink sweats beside a seat no one will take.","Cartel enforcer knuckles rest on the table, still warm.","Docking bay dust tracks across the cantina floor in two sizes."],u.s)
-B.c7=t(["Compare the dust tracks against the docking bay 94 ramp.","Ask Nira Sol who left the booth before the drink was poured."],u.s)
-B.a2=t(["A cartel clerk doubled the debt to skim the second payment.","Hondo staged the second claim to draw Bane away from a real cargo."],u.s)
-B.as=t(["Bane takes the seat facing the door.","Hondo\u2019s crew drifts toward docking bay 94.","The cantina band stops mid-song."],u.s)
-B.c6=t(["\ud83d\udd0e Study the knuckles for fresh scoring before they are claimed.|Touching cartel property draws every eye in the booth row.","\ud83d\udcac Ask Salla who profits if the collectors fight.|She will price the answer in future favors.","\ud83d\udee1\ufe0f Move Nira Sol and the nearby patrons clear of the booth.|Bane will note who cleared his line of fire.","\ud83e\ude99 Offer to buy out the smaller claim in exchange for its contract copy.|Check available credits before the cartel hears the offer.","\u26a1 Name the doubled debt aloud to the whole cantina.|Both collectors may decide you are the debtor.","\ud83d\udc41\ufe0f Let the collectors settle it and watch who leaves for the docking bay.|The real cargo may lift while you watch."],u.s)
-B.cC=new A.b(B.b,["The reserved booth",B.Q,B.bh,"The booth is reserved under a name buried last season. Cad Bane and Hondo Ohnaka have both come to collect the same debt from it.","the cartel enforcer knuckles","Salla Venn","Investigator","NONE","Two hunters, one booth, no debtor. Someone is selling the same chair twice, and I intend to know who.","Learn who sold the same cartel debt to two collectors.",B.c7,B.a2,"Hutt Cartel",B.as,"Nira Sol saw the clerk who reserved the booth and will name the hour.","An introduction through Salla Venn to the cartel\u2019s debt ledger.",B.c6],u.M)
-B.ax=t(["Nar Shaddaa \xb7 Faction desk row","Nar Shaddaa \xb7 Vertical city lift"],u.s)
-B.bj=t(["Stamp pads dry in rows beneath a flickering sign.","Lift cables hum through the floor plates.","Every clerk keeps one hand near a drawer."],u.s)
-B.by=t(["Compare the ledger entry against the lift manifest.","Ask Sylara \u201cSilk\u201d Veyne who fences unclaimed syndicate stores."],u.s)
-B.ay=t(["A clerk backdated the entry to cover goods already stolen from the desk.","The Crimson Syndicate issued the claim early to test which broker would notice."],u.s)
-B.aY=t(["A runner removes the duplicate chit from the tray.","The lift stops answering calls from the desk row.","Sylara closes her stall and takes the ledger page with her."],u.s)
-B.aF=t(["\ud83d\udd0e Read the ledger entry before the page turns.|The clerk may mark your interest.","\ud83d\udcac Ask Vex Renn whose seal his buyers trust most.|He will want a name in return.","\ud83d\udee1\ufe0f Keep the quartermaster in sight until the shift changes.|The desk row dislikes witnesses.","\ud83e\ude99 Offer to buy the disputed claim outright.|Ownership may make you the target.","\u26a1 Challenge the collection stamp at the desk.|Both clerks could deny the record exists.","\ud83d\udc41\ufe0f Ride the lift and watch who avoids the desk floor.|The goods may move while you wait."],u.s)
-B.cF=new A.b(B.b,["Collected before it was filed",B.ax,B.bj,"A quartermaster files a fresh requisition, but the syndicate master ledger already marks it collected under Vex Renn\u2019s seal.","the collected requisition chit","Vex Renn","Broker","CRIM","I sell information, not signatures. Someone is borrowing mine.","Find who collected the requisition before it existed.",B.by,B.ay,"Crimson Syndicate",B.aY,"The chit\u2019s carbon copy carries a lift number pressed into its edge.","An introduction to a broker who can open faction desks without a seal.",B.aF],u.M)
-B.aU=t(["Mandalore \xb7 Sundari forge row","Mandalore \xb7 Clan landing field"],u.s)
-B.cj=t(["Hammers fall in uneven rhythm along the row.","Heat shimmers above cooling beskar plates.","Clan banners hang still in the forge draft."],u.s)
-B.b7=t(["Trace the forge marks beneath the clan sigil.","Ask Bo-Katan Kryze which landing crew delivered the helm."],u.s)
-B.S=t(["The helm was taken from a fallen warrior and quietly returned through Satine\u2019s household.","A smith added both marks to raise the price of a disputed inheritance."],u.s)
-B.c1=t(["A clan runner asks for the helm by name.","The forge master covers the workbench.","Two banners are raised over the landing field."],u.s)
-B.bC=t(["\ud83d\udd0e Study the marks inside the helm\u2019s lining.|Handling clan beskar draws attention.","\ud83d\udcac Ask Tor Vizsla what proof of provenance he accepts.|A wrong question becomes an insult.","\ud83d\udee1\ufe0f Stand with the smith until both claimants arrive.|Either clan may read it as allegiance.","\ud83e\udd1d Offer to carry the helm to a neutral forge master.|Custody makes you part of the dispute.","\u26a1 Name both seals aloud before the forge row.|Honor may answer faster than evidence.","\ud83d\udc41\ufe0f Watch who follows the helm toward the landing field.|The claimant may act before you return."],u.s)
-B.cB=new A.b(B.b,["The helm remembers its maker",B.aU,B.cj,"A beskar war helm arrives for repair bearing Tor Vizsla\u2019s clan mark, yet its inner lining carries Duchess Satine Kryze\u2019s household seal.","the beskar war helm","Tor Vizsla","Clan Warrior","MAND","Beskar does not lie. Men do, when they claim what they did not earn.","Learn whose hands the helm passed through before it reached the forge.",B.b7,B.S,"Mandalorian Clans",B.c1,"A repair rivet matches metal used only in Sundari household armor.","A clan escort through the landing field and a hearing before the forge masters.",B.bC],u.M)
-B.b_=t(["Coruscant \xb7 Jedi Temple steps","Coruscant \xb7 Senate transit hall"],u.s)
-B.cq=t(["Morning traffic moves below the Temple steps.","A guard\u2019s shadow crosses the stone at intervals.","Transit announcements echo through the hall."],u.s)
-B.bP=t(["Compare the roster seal with the transit hall arrival log.","Ask Obi-Wan Kenobi when the named Jedi last entered the Temple."],u.s)
-B.a6=t(["The Jedi was recalled in secret and the roster was never corrected.","Someone inserted the name to leave the post empty at a chosen hour."],u.s)
-B.L=t(["The dawn guard changes without the named Jedi.","A transit clerk seals the arrival log.","The pike rack is moved behind a closed door."],u.s)
-B.cn=t(["\ud83d\udd0e Examine the pike rack and roster together.|Temple guards will note your scrutiny.","\ud83d\udcac Ask Obi-Wan Kenobi who last saw the named Jedi.|The answer may be guarded.","\ud83d\udee1\ufe0f Remain at the unfilled post until the next rotation.|You may be mistaken for part of the watch.","\ud83e\udd1d Offer the transit clerk a discreet exchange of records.|Senate staff fear Temple inquiries.","\u26a1 Report the empty post to Mace Windu at once.|A formal inquiry may seal every record.","\ud83d\udc41\ufe0f Watch the transit hall at the next dawn change.|Another name may vanish from the roster."],u.s)
-B.cx=new A.b(B.b,["The guard who never reported",B.b_,B.cq,"The Temple guard rotation lists a Jedi for dawn duty, but the temple guard pike assigned to that post has not left its rack in three days.","the untouched temple guard pike","Mace Windu","Jedi Guardian","JEDI","A name on a roster is not a presence. Find where the record breaks.","Discover why the rotation names a Jedi who never reported.",B.bP,B.a6,"Jedi Order",B.L,"Dust on the pike grip preserves the outline of a gloved hand.","Permission to consult the Temple duty archive with an escort.",B.cn],u.M)
-B.bZ=t(["Dathomir \xb7 Rancor rim","Dathomir \xb7 Ichor pool"],u.s)
-B.bd=t(["Mist clings to the rancor tracks at the rim.","Green light moves beneath the pool\u2019s surface.","Roots creak where no wind reaches."],u.s)
-B.bv=t(["Follow the ichor thread from the bowstring to the water.","Ask Rina Boone what she felt through the Force when she drew it."],u.s)
-B.cp=t(["Mother Talzin prepared the bow for a successor she has not named.","The pool\u2019s ichor reacted to Rina\u2019s intent, not to any clan rite."],u.s)
-B.b5=t(["Sisters gather along the rancor rim.","The pool brightens around Rina\u2019s reflection.","Mother Talzin\u2019s attendants close the path to the water."],u.s)
-B.af=t(["\ud83d\udd0e Watch the ichor thread as the bow is lowered.|The sisters may read observation as challenge.","\ud83d\udcac Ask Talia Kael what sign the clan expects.|She may test your understanding first.","\ud83d\udee1\ufe0f Keep Rina Boone clear of the gathering sisters.|Protection can look like favoritism.","\ud83e\udd1d Offer a service to the clan in exchange for an audience.|The price may bind you to the rim.","\u26a1 Ask Mother Talzin to judge the sign now.|A public judgment cannot be withdrawn.","\ud83d\udc41\ufe0f Wait beside the pool until the light settles.|The bow may answer again without witnesses."],u.s)
-B.cR=new A.b(B.b,["A bow strung with green light",B.bZ,B.bd,"Rina Boone draws an ichor war bow at the pool, and the string answers with a note Talia Kael says only Mother Talzin has ever drawn from it.","the ichor war bow","Talia Kael","Nightsister Witch","NIGH","The ichor remembers every hand. It does not choose lightly.","Learn why the bow answered Rina Boone at the pool.",B.bv,B.cp,"Nightsisters",B.b5,"A green strand remains caught on Rina\u2019s glove after the string fades.","Safe passage to the clan mother\u2019s fire under a sister\u2019s escort.",B.af],u.M)
-B.ca=t(["Etti IV \xb7 Charter desk","Etti IV \xb7 Patent vault"],u.s)
-B.bU=t(["Polished stone reflects the charter desk lights.","A vault door cycles open on a timed chime.","Assistants carry sealed cases in matched pairs."],u.s)
-B.cr=t(["Compare the vault seal against the charter desk registry.","Ask Hal Ashford who delivered his copy to Redrock."],u.s)
-B.aC=t(["A registrar sold a second validated copy to force a hostile acquisition.","Both firms inherited the claim from a dissolved subsidiary neither disclosed."],u.s)
-B.aX=t(["The vault timer shortens its cycle.","An executive armored suit is brought to the charter desk.","Both firms file injunctions before the hour ends."],u.s)
-B.bi=t(["\ud83d\udd0e Compare both charters seal by seal.|Corporate security records every inspection.","\ud83d\udcac Ask Elara Vrenn who handled her filing.|She may turn the question into a negotiation.","\ud83d\udee1\ufe0f Keep the charter copies together until the registrar arrives.|Either firm may accuse you of favoring the other.","\ud83e\ude99 Ask what settlement both owners would accept.|A price can become an admission.","\u26a1 Demand the vault open both ownership files.|The disclosure may trigger the injunctions.","\ud83d\udc41\ufe0f Watch which assistant leaves before the vault chime.|The registrar may vanish into the crowd."],u.s)
-B.cz=new A.b(B.b,["Two owners, one charter",B.ca,B.bU,"Elara Vrenn presents a patent charter bearing her seal, but the vault copy names Hal Ashford as owner and both documents validate.","the duplicated patent charter","Elara Vrenn","Corporate Executive","CORP","A charter with two owners is either a merger or a theft. I did not agree to a merger.","Determine how one patent came to carry two lawful owners.",B.cr,B.aC,"Corporate Sector",B.aX,"The charter paper carries a vault watermark from a retired press.","Access to the patent vault reading room under executive escort.",B.bi],u.M)
-B.a5=t(["Lehon (Rakata Prime) \xb7 Kwa ruin steps","Yavin 4 \xb7 Temple archive"],u.s)
-B.aQ=t(["Salt wind moves through broken Kwa stonework.","Archive lamps burn low over sealed shelves.","Dust hangs where the air should be still."],u.s)
-B.Y=t(["Match the wheel\u2019s outer ring against the Yavin 4 archive rubbings.","Ask Torin Steele which symbols changed after the first reading."],u.s)
-B.bx=t(["The wheel is a lock that tests intent through the Force before revealing its pattern.","Solen Rell\u2019s many memories include a warning the Arcanum mistook for a key."],u.s)
-B.aE=t(["A second ring unlocks without being touched.","Archive shelves seal row by row.","Solen Rell begins answering in overlapping voices."],u.s)
-B.bg=t(["\ud83d\udd0e Study the wheel without turning it.|The rings may respond to attention alone.","\ud83d\udcac Ask Solen Rell who locked the cipher.|Many answers may arrive at once.","\ud83d\udee1\ufe0f Keep the wheel covered while the shelves seal.|The Arcanum may demand custody.","\ud83e\udd1d Offer Torin Steele the Lehon rubbing for archive access.|The exchange may expose your source.","\u26a1 Read the outer ring aloud in reverse.|Whatever listens may answer.","\ud83d\udc41\ufe0f Wait for the wheel to turn on its own.|The archive may close around the delay."],u.s)
-B.cQ=new A.b(B.b,["The wheel turns backward",B.a5,B.aQ,"A precursor cipher wheel recovered on Lehon turns against its gears whenever Torin Steele reads its outer ring aloud.","the precursor cipher wheel","Solen Rell","Memory Custodian","PREC","We remember the hand that locked it. We do not remember agreeing to open it.","Learn what the cipher wheel is keeping closed.",B.Y,B.bx,"The Arcanum",B.aE,"A rubbing shows one symbol reversed from every archive copy.","A guided route into the sealed archive stacks with Torin Steele.",B.bg],u.M)
-B.bp=t(["Outer Rim Fronts \xb7 Field hospital","Outer Rim Fronts \xb7 Supply trench"],u.s)
-B.V=t(["Bacta vapour hangs over the cots in a low, sweet haze.","A clone trooper cuirass leans by the door, its tally marks freshly painted.","The casualty board ticks as names are added in amber."],u.s)
-B.bB=t(["Compare the entry\u2019s timestamp with the trooper\u2019s duty log.","Check whether the cuirass tally marks match the recorded unit."],u.s)
-B.bE=t(["A records droid merged two troopers who share a number fragment.","Someone is clearing the trooper\u2019s identity for another use."],u.s)
-B.bH=t(["Ahsoka Tano asks for the board to be frozen.","The trench runner arrives to collect the list.","Command seals the hospital records."],u.s)
-B.bN=t(["\ud83d\udd0e Read the entries added before and after the false one.|The board may update while it is watched.","\ud83d\udcac Ask the trooper where he was at the recorded time.|He may learn what the list says.","\ud83d\udee1\ufe0f Keep the trooper inside the hospital until it is settled.|His absence from the trench will be noticed.","\ud83e\udd1d Offer the medic help sorting the board for a look at its source feed.|The feed may be restricted for a reason.","\u26a1 Strike the entry from the board before the runner arrives.|Deleting it may erase the only proof.","\ud83d\udc41\ufe0f Watch who checks the board next.|The list may travel faster than the watch."],u.s)
-B.cS=new A.b(B.b,["The name still standing",B.bp,B.V,"The casualty list updates with a trooper\u2019s number, time, and cause of death. The trooper named is standing in the room, helmet under one arm, reading it over the medic\u2019s shoulder.","the casualty list","Captain Rex","Military Officer","REPU","Nobody tells him yet. First we find out who wrote him dead.","Trace the entry before the list reaches the supply trench.",B.bB,B.bE,"Galactic Republic",B.bH,"The order of names added around the false entry can still be reconstructed.","An introduction to the trench quartermaster who signs the lists.",B.bN],u.M)
-B.ci=t(["Geonosis \xb7 Droid foundry floor","Raxus Prime \xb7 Scrap exchange"],u.s)
-B.co=t(["The foundry floor rings with cooling metal and conveyor clatter.","A MagnaGuard electrostaff rests in a scrap lot, its tips still warm.","Dust from the exchange hangs in the light like ground rust."],u.s)
-B.bo=t(["Compare the trophy marks under magnification.","Pull the foundry count for the shift the staff appeared."],u.s)
-B.aN=t(["A corporate buyer ordered a replica good enough to fool a collector.","The foundry template was altered to divert weapons to the scrap market."],u.s)
-B.bO=t(["The exchange lot is moved to a private viewing.","A MagnaGuard patrol sweeps the foundry floor.","General Grievous claims both staffs as his property."],u.s)
-B.bk=t(["\ud83d\udd0e Examine the trophy mark for tool wear.|Handling the staff may trip its lot alarm.","\ud83d\udcac Ask the lot keeper who consigned the staff.|Questions raise the price of answers.","\ud83d\udee1\ufe0f Stand between the staff and the viewing crowd.|A collector\u2019s guard may take offence.","\ud83e\ude99 Bid a deposit for an hour alone with the lot.|The deposit marks the bidder in the ledger.","\u26a1 Trigger the staff\u2019s charge cycle to test its cells.|A live weapon draws every eye on the floor.","\ud83d\udc41\ufe0f Watch the foundry line for a second extra unit.|The shift may end before it repeats."],u.s)
-B.cE=new A.b(B.b,["The extra staff",B.ci,B.co,"The foundry line produces one electrostaff beyond its order count, stamped with a trophy mark no Geonosian die should carry. An identical staff is already tagged for sale on Raxus Prime.","the uncounted electrostaff","Jace Briggs","Auditor","CORP","Grievous collects trophies. He does not usually let the foundry mint them.","Learn which staff came first without drawing the General\u2019s attention.",B.bo,B.aN,"Separatist Alliance",B.bO,"The scrap tag\u2019s lot number can still be traced through the exchange ledger.","A route into the exchange\u2019s private viewing floor.",B.bk],u.M)
-B.Z=t(["Hoth \xb7 Perimeter trench","Hoth \xb7 Ice shelf relay"],u.s)
-B.b3=t(["Wind drives ice crystals sideways through the trench lights.","Gate anchor spikes stand in a row, frost feathering their heads.","The relay mast hums a note that changes with the cold."],u.s)
-B.a1=t(["Compare the frost patterns with the gate\u2019s last opening record.","Ask Vorn to name everything he carried, in order."],u.s)
-B.R=t(["Gate exposure clung to the spikes and is using his voice to anchor itself.","Vorn picked up a second passenger by choice and is hiding the bargain."],u.s)
-B.cd=t(["The second tone begins finishing Vorn\u2019s sentences.","The relay starts repeating his words to the trench.","The guild orders the spikes buried and Vorn held."],u.s)
-B.W=t(["\ud83d\udd0e Study the frost patterns before they melt.|Close study means standing within earshot.","\ud83d\udcac Ask Vorn what he carried through, item by item.|The other tone may answer first.","\ud83d\udee1\ufe0f Move Vorn away from the relay and the trench line.|He may not agree to be moved.","\ud83e\udd1d Offer Reid East a share of the salvage for his account of the crossing.|Guild salvage has its own claimants.","\u26a1 Drive a clean spike into the ice to break the pattern.|A fresh anchor may give it a better hold.","\ud83d\udc41\ufe0f Listen for which tone speaks first.|Waiting lets the relay keep repeating him."],u.s)
-B.cP=new A.b(B.b,["What he carried through",B.Z,B.b3,"Vorn Frost returns from the ice shelf speaking in two tones at once, one his own and one a breath behind. The spikes he carried through the gate are warm, and the frost on them forms patterns like writing.","the warm anchor spikes","Reid East","Expedition Vanguard","RUNR","It is not who he serves. Ask what he brought back with him.","Separate Vorn from whatever crossed with him before the relay hears it.",B.a1,B.R,"Gate Runners",B.cd,"The order he carried the spikes in can still be checked against the trench log.","A guild introduction to the ice shelf relay keeper.",B.W],u.M)
-B.c9=t(["Felucia \xb7 Fungus field","Felucia \xb7 Republic landing scar"],u.s)
-B.cf=t(["Spore motes drift through shafts of green light.","A vault stalker carbine lies oiled and ready beside a cold camp.","The fungus caps pulse faintly, all in the same slow rhythm."],u.s)
-B.b8=t(["Record the signal from two points and compare the delay.","Check the carbine\u2019s owner against the landing scar manifest."],u.s)
-B.M=t(["Spore exposure is shaping random static into a voice each listener expects.","A real transmitter is buried in the field, timed to the fungus pulse."],u.s)
-B.bn=t(["Laric the Black sends scouts toward the signal.","The spore drift thickens over the landing scar.","Black Sun claims the field and clears it by force."],u.s)
-B.ag=t(["\ud83d\udd0e Triangulate the signal from the scar\u2019s edge.|Standing still invites the spores in.","\ud83d\udcac Ask Kara Nash what words she hears in it.|Her answer may shape what others hear.","\ud83d\udee1\ufe0f Mask the patrol and pull them upwind.|Masks mark the patrol as afraid of the field.","\ud83e\ude99 Offer Laric the recording before he commits his scouts.|He may take the recording and move anyway.","\u26a1 Fire a ranging shot over the signal\u2019s source.|The shot may answer something that was listening.","\ud83d\udc41\ufe0f Wait through one full spore pulse and listen again.|The signal may be timed to the waiting."],u.s)
-B.cA=new A.b(B.b,["The signal in the spores",B.c9,B.cf,"A distress signal repeats from the fungus field in a pattern too regular for a failing transmitter. Half the patrol hears words in it; the other half hears only sporesong.","the repeating signal","Kara Nash","Tracker","HUNT","Laric pays for certainty. Out here, certainty gets people killed.","Prove whether the signal is real before Black Sun moves on it.",B.b8,B.M,"Black Sun",B.bn,"The carbine\u2019s camp can still be searched for a transmitter log.","A scout\u2019s route through the fungus field that avoids the drift.",B.ag],u.M)
-B.ct=t(["Centerpoint Station \xb7 Docking spine","Centerpoint Station \xb7 Gravity gallery"],u.s)
-B.a_=t(["The docking spine groans as clamps cycle with no ship present.","In the gravity gallery, loose tools drift toward one wall.","A sector authority master key turns in its lock by itself, slowly."],u.s)
-B.bX=t(["Compare the alignment with the oldest route charts on file.","Ask Vira Cross what her instruments recorded at the first tilt."],u.s)
-B.bQ=t(["Celestial systems are completing a course laid down before the station was found.","A researcher fed the construct a route and is letting it take the blame."],u.s)
-B.cw=t(["The spine clears a berth no ship has claimed.","Sector authority locks the gravity gallery.","The station begins drawing power for a full alignment."],u.s)
-B.bt=t(["\ud83d\udd0e Watch the key and time its turns against the tilt.|The gallery floor may not stay level.","\ud83d\udcac Ask Sandra Lewis what the station has done before.|Her answer may be logged by sector authority.","\ud83d\udee1\ufe0f Clear the docking spine before the clamps cycle again.|An empty spine may invite the arrival.","\ud83e\udd1d Offer Vira Cross the alignment data for her readings.|Her readings may be company property.","\u26a1 Pull the master key mid-turn to break the sequence.|The station may treat it as an instruction.","\ud83d\udc41\ufe0f Let the alignment finish one full cycle and record it.|A finished cycle may be hard to undo."],u.s)
-B.cD=new A.b(B.b,["The remembered route",B.ct,B.a_,"Centerpoint Station begins aligning its docking spine for an arrival that is not on any schedule. The gravity gallery tilts along a route older than the Corporate Sector\u2019s charts, as if the construct remembers a course.","the turning master key","Sandra Lewis","Mechanic","VAGA","I maintain this station. I did not teach it that route.","Learn where the station thinks it is going before it commits.",B.bX,B.bQ,"Corporate Sector",B.cw,"The master key\u2019s turning pattern can still be timed against the tilt.","Access to the gallery\u2019s restricted observation deck.",B.bt],u.M)
-B.bT=t(["Ahch-To \xb7 First Temple steps","Ahch-To \xb7 Caretaker village"],u.s)
-B.av=t(["Sea wind carries the smell of salt and wet stone up the steps.","A lastsignal tuning crown rests on a cloth, its bands humming faintly.","Caretakers sweep the village lane and pointedly do not look up."],u.s)
-B.c0=t(["Ask Zara Ven to describe the sound again without interpreting it.","Compare Lyra Jett\u2019s notes with the caretakers\u2019 account of the hour."],u.s)
-B.ck=t(["The Force nexus is replaying an old moment, and the crown is tuning it in.","Someone below the steps is shaping the vision toward a chosen meaning."],u.s)
-B.aT=t(["The tone returns, closer to words.","The caretakers close the village lane to visitors.","The crown\u2019s bands lock into a single sustained note."],u.s)
-B.aw=t(["\ud83d\udd0e Note the sounds in sequence before naming them.|Writing may fix a meaning too early.","\ud83d\udcac Ask Zara Ven what the vision felt like, not what it said.|Her description may pull others into it.","\ud83d\udee1\ufe0f Keep the crown covered and the steps clear.|The caretakers may read it as disrespect.","\ud83e\udd1d Offer Lyra Jett a copy of the sequence for her records.|Records have a way of travelling.","\u26a1 Touch the crown to sharpen the tone.|A sharper tone may cut both ways.","\ud83d\udc41\ufe0f Sit with the sound until it fades on its own.|Fading may take the warning with it."],u.s)
-B.cM=new A.b(B.b,["The sound before meaning",B.bT,B.av,"At the First Temple steps, a vision arrives as sound before meaning: a tone like a struck bell, then a texture of rain on cloth. Only afterward does it begin to resemble a warning.","the tuning crown","Zara Ven","Beacon","PREC","First it is a bell under water. Then it is rain. The meaning comes last, if it comes.","Hold the vision in its raw form long enough to read it truly.",B.c0,B.ck,"Precursor Remnant",B.aT,"The order of sounds can still be written down before meaning overwrites it.","An introduction to the caretaker who keeps the temple path.",B.aw],u.M)
-B.ac=t(["Coruscant \xb7 Republic liaison annex","Coruscant \xb7 Referral docket office"],u.s)
-B.b6=t(["A referral file arrives with the suspect name already redacted by two different hands.","The annex caf machine has been broken for a year; nobody with clearance drinks here.","A Senate aide leaves by the service lift, carrying nothing, carefully."],u.s)
-B.b4=t(["Compare the two redaction hands against the annex sign-in ledger.","Ask which court issued the original warrant, and watch who answers."],u.s)
-B.bM=t(["The suspect burned an empty warehouse and surrendered; the sermon risk was invented to move him off-world.","The suspect is guilty and connected; a public trial would name a senator who paid for the fire."],u.s)
-B.U=t(["The docket office begins its nightly shredding cycle.","A warrant hunter is quietly assigned before the referral is signed.","The Senate aide returns with a cleaner copy of the file."],u.s)
-B.a8=t(["\ud83d\udd0e Read the redactions by their edges, not their centres.|Handling the file puts your prints in an Accord audit.","\ud83d\udcac Ask Liora which sentence she signed.|She will answer the question you did not ask.","\ud83d\udee1\ufe0f Insist the suspect gets a named charge before any transfer.|The annex may route the case around you.","\ud83e\udd1d Offer Sella a witness the Republic cannot redact.|Witnesses become referrals too.","\u26a1 Confront the aide at the service lift.|A scene here becomes the story the referral was built to avoid.","\ud83d\udc41\ufe0f Let the shredder run and memorise what it eats.|Memory is not evidence, and the Accord knows it."],u.s)
-B.cO=new A.b(B.b,["The case nobody signs",B.ac,B.b6,"The Republic wants a Force-using arsonist taken quietly before the trial becomes a recruitment sermon. Liora Fen carries the referral; Sella Marr will only accept it if the evidence survives daylight.","the double-redacted referral file","Liora Fen","Intelligence Agent","REPU","My office wants him gone, not tried. I want him tried, not gone. The Accord is where those two sentences meet.","Decide what the referral really asks for, and what accepting it would make you part of.",B.b4,B.bM,"Aegis Accord",B.U,"The annex lift log still shows who visited the docket office after hours.","A standing introduction to the liaison annex and its unsigned cases.",B.a8],u.M)
-B.cg=t(["Nar Shaddaa \xb7 Warrant board alcove","Nar Shaddaa \xb7 Bounty posting row"],u.s)
-B.ap=t(["A warrant board refreshes; one face stays pinned through every cycle.","Restraint cuffs hang from a hunter belt, polished by use, never by display.","A street kid is paid to watch the alcove and is watching the wrong door."],u.s)
-B.ai=t(["Check the warrant bounty against the injury deductions already filed.","Ask the street kid who pays him, and in what currency."],u.s)
-B.bF=t(["The subject is ready to surrender; a rival hunter is being paid to make sure he cannot.","The subject is bait: the Accord wants the gang that protects him to show itself."],u.s)
-B.aH=t(["The subject changes bolt-holes an hour early.","A second hunter takes position across the posting row.","The neighbourhood goes quiet in the way that precedes a crowd."],u.s)
-B.bJ=t(["\ud83d\udd0e Read the warrant deductions before the name.|The warrant office notices who reads the small print.","\ud83d\udcac Ask Tamsin who profits if he arrives injured.|She may name her own warrant master.","\ud83d\udee1\ufe0f Offer the subject surrender terms on record, witnesses present.|A recorded offer binds you as well as him.","\ud83e\udd1d Pay the street kid for the right door.|Kids sell the same door twice.","\u26a1 Move on the bolt-hole before the second hunter does.|Alive gets harder in a crossfire.","\ud83d\udc41\ufe0f Watch the crowd instead of the subject.|Crowds telegraph, and telegraphs get read."],u.s)
-B.cG=new A.b(B.b,["Alive is the contract",B.cg,B.ap,"Tamsin Rook has tracked a Force-using debt collector who breaks bones with the Force and pays his mother\u2019s rent on time. The warrant says alive. The neighbourhood says otherwise.","the pinned warrant","Tamsin Rook","Containment Specialist","AEGI","Everyone here wants him dead or gone. My contract only pays for breathing. Help me keep him that way.","Bring the subject in alive, or learn why the warrant was written to fail.",B.ai,B.bF,"Aegis Accord",B.aH,"The rent receipts still lead to the one door he never skips.","A warrant hunter who owes you a live one.",B.bJ],u.M)
-B.cs=t(["Aegis Accord Prison (Kaelor Moon) \xb7 Yard cages","Aegis Accord Prison (Kaelor Moon) \xb7 Pod gallery"],u.s)
-B.ak=t(["Two yard cages face each other; the space between them belongs to whoever is owed.","A commissary chit changes hands three times without being spent.","Guards watch the yard through glass that only reflects one way, mostly."],u.s)
-B.bc=t(["Trace the commissary chit back to the quartermaster ledger.","Ask the Penitents which pod they refuse to enter, and why."],u.s)
-B.cu=t(["The tax war is real, and the witness is leverage both sides want intact.","The war is theatre: both shot-callers are raising prices while the quartermaster takes his cut."],u.s)
-B.ar=t(["Yard rotations are redrawn an hour before the bell.","A debt is called in on the witness pod.","The Quiet Tier takes a name nobody expected."],u.s)
-B.cv=t(["\ud83d\udd0e Follow the chit, not the contraband.|Ledgers remember what people deny.","\ud83d\udcac Ask Marek what the absence of accidents costs this week.|Prices quoted to you become prices owed by you.","\ud83d\udee1\ufe0f Move the witness under Penitent protection.|The Penitents will ask what he did, and believe the answer.","\ud83e\udd1d Offer the Table a debt settlement instead of a war.|Settlements need a guarantor, and guarantors get collected.","\u26a1 Call the quartermaster\u2019s cut out in front of both cages.|Accusations here are a kind of currency too.","\ud83d\udc41\ufe0f Let the rotation bell ring and see who does not move.|Stillness is information, and information is taxed."],u.s)
-B.cI=new A.b(B.b,["The ledger and the table",B.cs,B.ak,"The Sun Remnant and the Kajidic Table are in a tax war over contraband, and a witness the Republic needs alive is sleeping in the wrong pod. Marek Voss will trade the witness safety for a price nobody wants to write down.","the contraband ledger","Marek Voss","Intelligence Broker","BLAC","I do not sell people. I sell the absence of accidents. The witness is currently very accident-prone.","Keep the witness alive through the tax war without buying the prison.",B.bc,B.cu,"Aegis Accord",B.ar,"The Penitents still keep a cot empty for anyone who asks properly.","A shot-caller\u2019s word, which on Kaelor is a kind of currency.",B.cv],u.M)
-B.aV=t(["Kaelor \xb7 Classification block","Kaelor \xb7 Audit gallery"],u.s)
-B.aa=t(["Classification scores glow on a wall chart; two names changed colour overnight.","A medic chart and a bounty filing disagree about the same broken arm.","The audit gallery coffee is real, which means someone important is expected."],u.s)
-B.bw=t(["Match score changes against yard-rotation dates and incident reports.","Compare the medic injury charts with the bounty deductions filed."],u.s)
-B.bm=t(["Scores are being nudged for shot-callers who pay through outside accounts.","The scores are honest and the prison is worse than the chart admits; the audit is the cover story."],u.s)
-B.X=t(["The wall chart refreshes and a third name changes colour.","The auditor\u2019s shuttle is delayed by weather that is not happening.","A Quiet Tier review is moved up without a signature."],u.s)
-B.bV=t(["\ud83d\udd0e Photograph the chart before the next refresh.|Images of sealed records are contraband here.","\ud83d\udcac Ask Petra which score she would defend last.|She will remember being asked.","\ud83d\udee1\ufe0f Shield the medic notes from the audit sweep.|Protecting evidence can look like hiding it.","\ud83e\udd1d Offer Liora the pattern in exchange for the witness pod.|Auditors trade in findings, not favours, officially.","\u26a1 Confront the quartermaster with the commissary ledger.|He has survived worse rooms than this one.","\ud83d\udc41\ufe0f Watch who visits the chart after lights-out.|Night visitors get classified too."],u.s)
-B.cy=new A.b(B.b,["Scores that pay",B.aV,B.aa,"Classification reviews on Kaelor have started following money instead of risk. Petra Lin signs the scores; Liora Fen audits them; the medic keeps a second set of notes.","the wall chart of scores","Petra Lin","Security Analyst","AEGI","My scores are defensible. Every one of them. That is exactly what should worry you.","Prove whether classification is for sale, and decide who gets told.",B.bw,B.bm,"Aegis Accord",B.X,"The medic second notes still exist, if she trusts you with them.","An auditor\u2019s private channel and a classification chief who knows your name.",B.bV],u.M)
-B.q=new A.b(B.d7,[B.cX,B.cY,B.cW,B.d0,B.cZ,B.d_,B.cN,B.cJ,B.cK,B.cL,B.cH,B.cC,B.cF,B.cB,B.cx,B.cR,B.cz,B.cQ,B.cS,B.cE,B.cP,B.cA,B.cD,B.cM,B.cO,B.cG,B.cI,B.cy],A.aJ("b<e,z<e,n>>"))
-B.d1={case:0,pace:1,voice:2,motive:3,approach:4,interpretation:5,detail:6,complication:7}
-B.ce=t(["port","frontier","court","ruins","underworld","gate","choir","till","prison","vault","cathedral","cantina","desk","forge","temple","clan","boardroom","archive","front","foundry","ice","jungle","station","shrine","referral","warrant","shotcaller","audit"],u.s)
-B.be=t(["immediate","tight","patient","slow","instant","brief","measured","lingering"],u.s)
-B.bq=t(["terse","courteous","wry","guarded","formal","blunt","warm","solemn"],u.s)
-B.aG=t(["protect","repay","expose","escape","warn","recruit","conceal","atone"],u.s)
-B.bG=t(["first","second"],u.s)
-B.a9=t(["witness","custody","debt","publicity","delay","collateral","loyalty","access"],u.s)
-B.f=new A.b(B.d1,[B.ce,B.be,B.bq,B.aG,B.i,B.bG,B.o,B.a9],A.aJ("b<e,f<e>>"))
-B.d8=A.H("fb")
-B.d9=A.H("fc")
-B.da=A.H("dz")
-B.db=A.H("dA")
-B.dc=A.H("dB")
-B.dd=A.H("dC")
-B.de=A.H("dD")
-B.df=A.H("dS")
-B.dg=A.H("dT")
-B.dh=A.H("dU")
-B.di=A.H("dV")})();(function staticFields(){$.bH=null
+B.O=t(["Nar Shaddaa \xb7 Passenger gantry","Corellia \xb7 Transfer concourse"],u.s)
+B.ar=t(["A boarding chime repeats with one note missing.","A warm boarding slip curls against the grille.","A route lamp makes the wet floor look a mile deep."],u.s)
+B.bd=t(["Compare the gate punches under a raking light.","Ask each queue which hand carried the bag."],u.s)
+B.cD=t(["A witness borrowed a dead traveler\u2019s credentials to reach a hearing.","A transit clerk records one person twice to move an unnamed prisoner in the empty seat."],u.s)
+B.at=t(["The last boarding bell sounds.","The concourse doors close.","The shuttle leaves its clamp."],u.s)
+B.bq=t(["\ud83d\udd0e Compare the two punches before the ink dries.|The slip may tear at the second punch.","\ud83d\udcac Ask the courier to describe the second traveler without offering a name.|The courier wants a promise of anonymity.","\ud83d\udee1\ufe0f Get the bystanders clear of the boarding lane.|The queue will remember who intervened.","\ud83e\ude99 Offer to cover a missed fare in exchange for a fresh witness account.|Check available credits before offering a sum.","\u26a1 Call for a departure hold over the public channel.|Both travelers will hear the warning.","\ud83d\udc41\ufe0f Let boarding continue and watch who collects the unattended bag.|The shuttle may leave before anyone answers."],u.s)
+B.dR=new A.b(B.e,["The second boarding",B.O,B.ar,"The departure board counts one passenger twice. On the second line, the destination has been replaced by a time of death.","the doubled boarding slip","Courier","I watched her board. I was holding her bag when the other one asked for it.","Learn why two travelers share one departure record.",B.bd,B.cD,"Transit control",B.at,"The lost luggage desk still has the bag and a claim ticket with two signatures.","A route into the records office through the baggage corridor.",B.bq],u.M)
+B.bZ=t(["Tatooine \xb7 Vapor farm","Outer Rim \xb7 Reservoir steps"],u.s)
+B.aY=t(["The air tastes of copper.","Children have tied cups to the fence with wire.","The pump knocks once every nine breaths."],u.s)
+B.cQ=t(["Feel which return pipe warms first.","Compare the collar scratches with the clinic shift ledger."],u.s)
+B.af=t(["The clinic is cooling an unlicensed surgical unit during an emergency.","The relief crew is flushing a contaminated tank before the evening draw."],u.s)
+B.ap=t(["The trough drops below its fill mark.","The last public tap sputters.","A guard chains the pump housing."],u.s)
+B.Q=t(["\ud83d\udd0e Follow the warmth in the return pipe.|The pipe disappears beneath the clinic.","\ud83d\udcac Ask the mechanic which sound to listen for.|They need a quiet moment away from the crowd.","\ud83d\udee1\ufe0f Organize the waiting families around the remaining water.|A place in line becomes politically valuable.","\ud83e\udd1d Offer labor in exchange for a look inside the pump house.|Repairs could consume the next hour.","\u26a1 Try to slow the return valve one notch.|Watch for a change in the clinic before closing it further.","\ud83d\udc41\ufe0f Let the pump run while you time its uneven strokes.|The water level keeps dropping."],u.s)
+B.dS=new A.b(B.e,["The price of rain",B.bZ,B.aY,"The last pump is running backwards. Clear water climbs out of the ration trough and vanishes under the clinic wall.","the brass valve collar","Mechanic","If you stop it, stay here long enough to hear what stops with it.","Trace the water before the ration line runs dry.",B.cQ,B.af,"Water council",B.ap,"A wet wheel track leads from the clinic to a second cistern.","Access to a maintenance tunnel under the settlement.",B.Q],u.M)
+B.aK=t(["Coruscant \xb7 Treaty gallery","Alderaan \xb7 Delegates\u2019 hall"],u.s)
+B.cp=t(["The translation headsets hum out of tune.","Someone has folded a black ribbon into a perfect square.","A glass of water trembles on the vacant desk."],u.s)
+B.cZ=t(["Compare the delay between the original feed and the translation.","Check which cable carries a pulse into the desk."],u.s)
+B.cE=t(["A concealed successor is exercising a lawful proxy under threat.","The chair is replaying a vote from an earlier motion."],u.s)
+B.br=t(["The ushers start collecting headsets.","The tally is read aloud.","The chamber seals the transcript."],u.s)
+B.be=t(["\ud83d\udd0e Watch the lamp through the next call for votes.|The tally moves closer to closure.","\ud83d\udcac Ask the translator to repeat the original words in private.|A rival interpreter notices the exchange.","\ud83d\udee1\ufe0f Move beside the translator before the ushers arrive.|A public association may expose a source.","\ud83e\udd1d Trade a future favor for a seat at the interpreter desk.|Record any bargain only if accepted.","\u26a1 Challenge the count in open session.|A challenge puts the speaker on the record.","\ud83d\udc41\ufe0f Watch which delegate avoids looking at the empty chair.|A reaction is a lead, never proof."],u.s)
+B.dQ=new A.b(B.e,["A vote in mourning",B.aK,B.cp,"A black ribbon marks the dead ambassador\u2019s chair. When the vote opens, its lamp lights first.","the voting lamp","Translator","Everyone heard a yes. I translated a question.","Determine who controls the vacant seat before the tally closes.",B.cZ,B.cE,"Council ushers",B.br,"The junior interpreters keep handwritten corrections for their pay claims.","An introduction to the dissenting delegation.",B.be],u.M)
+B.bC=t(["Dathomir \xb7 Sunken shrine","Forgotten moon \xb7 Broken sanctuary"],u.s)
+B.cV=t(["Pale ash hangs motionless in the doorway.","A red thread pulls tight between two broken stones.","The dust smells faintly of cloves."],u.s)
+B.b4=t(["Trace vibrations through dust on the stone.","Compare the memorial thread with the bell frame knots."],u.s)
+B.cx=t(["A living caretaker below the shrine is signaling through a buried bronze conduit.","An old warning system responds to pressure on the burial steps."],u.s)
+B.bD=t(["Ash falls from the bell frame.","A stone door descends to shoulder height.","The main approach closes."],u.s)
+B.X=t(["\ud83d\udd0e Sprinkle loose ash across the stones to trace the vibration.|A footprint might be obscured.","\ud83d\udcac Ask the researcher to hum the missing note.|The answer may carry beyond the shrine.","\ud83d\udee1\ufe0f Mark a safe return path for anyone still inside.|The stonework continues moving.","\ud83e\udd1d Offer to leave the memorial intact in exchange for the old burial route.|Someone must be willing to accept the bargain.","\u26a1 Answer the bell with two taps on the floor.|Listen before applying more pressure.","\ud83d\udc41\ufe0f Stand clear and wait for the silence between notes.|The main approach may close."],u.s)
+B.dV=new A.b(B.e,["Where the bell fell",B.bC,B.cV,"An empty bell frame rings from beneath the floor. A second note answers from inside a sealed memorial.","the thread around the memorial","Researcher","There used to be three notes. We buried the last person who could hear the third.","Locate the answering sound without destroying the memorial.",B.b4,B.cx,"Sanctuary keepers",B.bD,"The echo exposes a narrow ventilation cut in the cliff face.","A chance to earn a keeper\u2019s invitation into the archive.",B.X],u.M)
+B.aw=t(["Nar Shaddaa \xb7 Night market","Corellia \xb7 Lower exchange"],u.s)
+B.bP=t(["A vendor turns the same cup over and over.","Blue light catches on a counter slick with rain.","The music cuts out whenever the till opens."],u.s)
+B.cz=t(["Fit the torn edges against the new watermark.","Trace the second printer\u2019s feed beneath the aisle."],u.s)
+B.c9=t(["A syndicate split one debt into two claims without informing the debtor.","The second printer is issuing decoy claims to expose a collector who sells names."],u.s)
+B.b5=t(["A runner marks the debtor\u2019s stall.","A shutter comes down over the second printer.","The collectors take the ledger away."],u.s)
+B.au=t(["\ud83d\udd0e Fit the scraps together under the counter light.|A runner may spot the reconstruction.","\ud83d\udcac Ask the merchant which signature buyers usually ignore.|They want a reason to risk their stall.","\ud83d\udee1\ufe0f Help the debtor find a witness before the shutters fall.|The collectors may notice the gathering.","\ud83e\ude99 Ask what it would cost to buy the disputed paper.|A price is not a purchase.","\u26a1 Call both stalls out in front of the crowd.|A public challenge could close both stalls.","\ud83d\udc41\ufe0f Follow the next runner instead of confronting the sellers.|The paper may be gone when you return."],u.s)
+B.dT=new A.b(B.e,["A debt paid twice",B.aw,B.bP,"The broker tears up a debt voucher. Across the aisle, a second stall prints an identical claim in fresh red ink.","the red voucher","Merchant","Keep the pieces. They are worth more together than the signature.","Find out who keeps a paid debt alive.",B.cz,B.c9,"Market collectors",B.b5,"One torn corner bears the impression of a stamp from the previous page.","A chance to negotiate a debt release in front of witnesses.",B.au],u.M)
+B.bo=t(["Gate perimeter \xb7 Watch line"],u.s)
+B.cq=t(["A faint echo follows the scrape of a boot.","The air presses against the ears.","A brief patch of silence swallows every other sound."],u.s)
+B.c4=t(["Compare the gaps between repeats.","Use a fresh challenge phrase without disclosing a name."],u.s)
+B.ay=t(["A delayed reflection overlaps the original call.","Someone on the perimeter is redirecting the emergency channel."],u.s)
+B.cv=t(["The watch calls for quiet.","The perimeter channel is restricted.","The watch shuts down the relay."],u.s)
+B.b3=t(["\ud83d\udd0e Count the pauses between repeated words.|A pattern does not identify its source.","\ud83d\udcac Ask the voice to finish a new sentence.|An answer could disclose that someone is listening.","\ud83d\udee1\ufe0f Warn anyone in earshot to hold position.|The warning can be overheard.","\ud83e\udd1d Offer a simple exchange of verifiable details.|Avoid offering a name or a route.","\u26a1 Interrupt the pattern with a deliberate false start.|The caller may stop responding.","\ud83d\udc41\ufe0f Stay silent for one full repetition.|A real caller may have little time."],u.s)
+B.dU=new A.b(B.e,["The borrowed echo",B.bo,B.cq,"A distress call breaks off mid-word. The same voice begins again, this time asking the listener to stay exactly where they are.","the repeating distress call","Technician","It pauses when we do. Give it a question we have never asked.","Test the distress call without committing to a crossing.",B.c4,B.ay,"Perimeter watch",B.cv,"The spacing of the last three pauses can still be compared with the first call.","A possible lead on the timing of the transmission.",B.b3],u.M)
+B.a={title:0,locations:1,details:2,beat:3,object:4,actor:5,actorClass:6,actorFaction:7,line:8,goal:9,tests:10,truths:11,faction:12,stages:13,fallback:14,reward:15,actions:16}
+B.ci=t(["The Low Choir \xb7 Antechamber","Nar Shaddaa \xb7 Service lift"],u.s)
+B.aJ=t(["Candle smoke bends toward a door with no draft behind it.","A warden chain rests across the threshold, warm at every link.","Three soft notes repeat from inside the wall, then stop."],u.s)
+B.aS=t(["Compare the knots in the keeper cord against Jora Venn\u2019s register.","Ask Sable Quinn which quest each recent guest had completed."],u.s)
+B.cf=t(["A rejected candidate memorized the sentence from a careless sponsor.","The house itself repeats fragments overheard through the service lift shaft."],u.s)
+B.ch=t(["The second note sounds from behind the door.","The warden chain tightens without a hand upon it.","A voice inside begins the sentence in your cadence."],u.s)
+B.bs=t(["\ud83d\udd0e Study the cord knots before the chain is moved.|The antechamber may mark the scrutiny as a refusal.","\ud83d\udcac Ask Nim Tahl who last crossed the threshold alone.|Nim will require silence about the answer.","\ud83d\udee1\ufe0f Place yourself between the guests and the opening door.|Whatever listens will learn your voice first.","\ud83e\udd1d Offer Mira Kael a completed errand in exchange for the guest register.|The house may choose the errand.","\u26a1 Break the repetition by sounding the lift alarm.|Every member inside will know the house was disturbed.","\ud83d\udc41\ufe0f Wait through all three notes and watch who flinches.|The door may finish learning the sentence."],u.s)
+B.dG=new A.b(B.a,["The third repetition",B.ci,B.aJ,"The antechamber door opens for a sentence no one has spoken aloud. Mira Kael insists the door-sentence is taught only after three completed quests.","the keeper cord of silence","Nim Tahl","Ritualist","FORB","Do not answer the third note. It is learning which of us will.","Learn who taught the door a sentence it should not know.",B.aS,B.cf,"Keepers of the Forbidden",B.ch,"Jora Venn will meet in the service lift and name the last three guests admitted.","An introduction to Mira Kael under the house\u2019s own terms.",B.bs],u.M)
+B.bb=t(["The Sooted Till \xb7 Fuel annex","Nar Shaddaa \xb7 Undercity stair"],u.s)
+B.bH=t(["Fresh boot prints cross soot that civic maps call ten years old.","A fuel line ticks as it cools behind the shuttered till.","Rainwater drips upward from a cracked condenser coil."],u.s)
+B.aD=t(["Trace the warm fuel line to its hidden junction.","Match the harness scorch pattern to the annex vents."],u.s)
+B.aU=t(["Kara \u201cGhost\u201d Korr staged a theft to draw guild rivals into the open.","A squatter crew tapped the annex to keep an unregistered clinic running."],u.s)
+B.bX=t(["The meter reaches its final hundred units.","Boots sound on the undercity stair.","The fuel line begins to hiss at the junction."],u.s)
+B.cP=t(["\ud83d\udd0e Read the boot prints before the soot settles.|The trail may lead into a vent too narrow to follow.","\ud83d\udcac Ask Luna what part would be worth reopening this place.|She will want first claim on anything recovered.","\ud83d\udee1\ufe0f Seal the annex door against whoever is coming down the stair.|You may trap the evidence inside with you.","\ud83e\ude99 Offer the guild a cut of any salvage for the annex access log.|Check available credits before naming a share.","\u26a1 Vent the fuel line before the meter reaches zero.|The flare will announce you to the whole stair.","\ud83d\udc41\ufe0f Kill the lights and watch who returns for the harness.|The countdown will not wait with you."],u.s)
+B.dC=new A.b(B.a,["The condemned annex",B.bb,B.bH,"The abandoned fuel-and-parts annex drew power three minutes ago. Its meter is counting down, not up.","the scorched salvager harness","Luna \u201cSpark\u201d Spears","Mechanic","VAGA","That harness was cut from the inside. Whoever wore it wanted out fast.","Find who reopened a condemned annex and what they removed.",B.aD,B.aU,"Vagabond Guild",B.bX,"Luna can pull the meter\u2019s last surge record from the till housing.","A guild-marked route through the undercity service cuts.",B.cP],u.M)
+B.cG=t(["Aegis Accord Prison (Kaelor Moon) \xb7 Intake gallery","Kaelor \xb7 Transfer dock"],u.s)
+B.P=t(["A restraint cuff clicks shut on empty air, then opens.","Intake lights sweep a gallery with no prisoner in it.","A transfer manifest flutters though the dock doors are sealed."],u.s)
+B.cF=t(["Compare the cuff wear against the intake gallery rail.","Ask the dock crew which shuttle clamp released first."],u.s)
+B.b8=t(["Brett Wex moved a black-site prisoner off the manifest before the judge could see the name.","A clerk forged the seal to sell a clean transfer slot to an outside buyer."],u.s)
+B.a7=t(["The intake record begins its automatic purge.","A transfer shuttle requests immediate departure clearance.","The gallery doors lock for a prisoner count."],u.s)
+B.ab=t(["\ud83d\udd0e Examine the cuff locks for fresh tool marks.|Handling them may contaminate the only physical record.","\ud83d\udcac Ask Riley which name she expected on the manifest.|She will ask what you are willing to put on record.","\ud83d\udee1\ufe0f Keep the gallery crew clear of the purging terminal.|Accord security may treat it as obstruction.","\ud83e\udd1d Offer Harlan Davis a sealed account in exchange for the original warrant.|The judge may demand the source as well.","\u26a1 Halt the shuttle at the transfer dock.|An innocent crew may be caught in a prison lockdown.","\ud83d\udc41\ufe0f Let the count proceed and watch which cell answers empty.|The purge may finish before the count does."],u.s)
+B.dD=new A.b(B.a,["The empty intake",B.cG,B.P,"Intake has processed a prisoner who never arrived. The record carries Harlan Davis\u2019s seal and a release time already past.","the unmarked restraint cuffs","Riley Malkova","Intelligence Officer","AEGI","Wex says the gallery was empty. The cuffs disagree, and cuffs do not improvise.","Learn whose transfer was erased between the dock and intake.",B.cF,B.b8,"Aegis Accord",B.a7,"The dock clamp log still holds the shuttle\u2019s true departure mass.","A private audience with Riley Malkova beyond the intake gallery.",B.ab],u.M)
+B.c6=t(["Precursor Vault (Unknown) \xb7 Archive throat","Lehon (Rakata Prime) \xb7 Kwa ruin steps"],u.s)
+B.bB=t(["Stone ribs narrow overhead like a held breath.","Dust falls in a spiral against the still air.","A resonance key hums a note the ruin steps answer."],u.s)
+B.cK=t(["Sound the key at each rib and map where the echo changes.","Compare Sera\u2019s extraction sketch against the throat carvings."],u.s)
+B.d1=t(["The Remnant cut the key from a guardian\u2019s memory without Thal\u2019s consent.","The vault grew the key itself when Sera was taken through the sealed chamber."],u.s)
+B.aj=t(["The throat ribs begin to close, one by one.","The key\u2019s hum rises toward the ruin steps\u2019 answering note.","A sealed archive door starts to breathe dust."],u.s)
+B.a8=t(["\ud83d\udd0e Map the echo changes before the ribs close further.|The key may answer a rib you did not sound.","\ud83d\udcac Ask Sera what she heard inside the sealed chamber.|Recalling it may draw the vault\u2019s attention to her.","\ud83d\udee1\ufe0f Shield Sera from the falling dust and shifting stone.|The throat may read the gesture as a claim.","\ud83e\udd1d Offer Thal the key\u2019s return in exchange for one archive answer.|He may accept the key and choose the question.","\u26a1 Strike the key against the nearest rib to force the note.|The archive door may open onto the wrong chamber.","\ud83d\udc41\ufe0f Hold the key silent and listen for what hums without it.|The ribs will keep closing while you wait."],u.s)
+B.dE=new A.b(B.a,["The archive throat",B.c6,B.bB,"The archive throat has opened for a key that was never cut. Sera Veylan recognizes the hum from a chamber she was extracted from, sealed.","the vault resonance key","Thal Veyron","Ancient Guardian","PREC","Thou bearest a question shaped as a key. The vault shall decide whether it is also an answer.","Learn what the resonance key was made to open, and by whom.",B.cK,B.d1,"Precursor Remnant",B.aj,"Sera\u2019s extraction sketch marks a side passage the throat has not yet closed.","Passage to the vault\u2019s outer archive under Thal\u2019s witness.",B.a8],u.M)
+B.bW=t(["Bleeding Cathedral Site (Ilum or hidden Sith world) \xb7 Frozen nave","Ilum \xb7 Kyber throat"],u.s)
+B.a4=t(["Frost feathers across the nave floor in the shape of a gate.","Kyber in the walls dims whenever the mantle stirs.","A held note hangs in the cold, neither sung nor ended."],u.s)
+B.aT=t(["Read the frost pattern where the gate first touched the floor.","Ask Lirael which words are hers and which arrive already spoken."],u.s)
+B.bj=t(["Noctis anchored the gate to the mantle\u2019s previous wearer, whose intent still carries through it.","The kyber throat itself is amplifying a dormant anchor buried under the nave."],u.s)
+B.ba=t(["The frost gate gains its second arch.","The mantle turns toward the kyber throat.","The held note resolves into a name not yet spoken."],u.s)
+B.ai=t(["\ud83d\udd0e Trace the frost arch before it completes.|The pattern may record the observer as part of the anchor.","\ud83d\udcac Ask Lirael to repeat only the words she chose herself.|The other voice may answer in her place.","\ud83d\udee1\ufe0f Put the nave pillars between Lirael and the mantle.|The gate may shift its center toward you.","\ud83e\udd1d Offer the Collective a witnessed withdrawal in exchange for the anchor rite.|Noctis may accept on terms you have not heard.","\u26a1 Shatter the frost arch at its keystone point.|A broken A-rank gate may discharge through the kyber.","\ud83d\udc41\ufe0f Let the manifestation finish and watch what it reaches for.|What answers may arrive before you can withdraw."],u.s)
+B.dA=new A.b(B.a,["The frozen nave",B.bW,B.a4,"An A-rank signature gate is manifesting through the frozen nave. At its center, a dark lord war mantle stands upright with no one wearing it.","the dark lord war mantle","Lirael Host","Beacon","PREC","He is not calling through it. He built it to call whether he is here or not.","Learn how Darth Noctis anchored the gate and what it answers to.",B.aT,B.bj,"Sith Collective",B.ba,"The kyber throat keeps an echo of the anchor\u2019s first sounding.","A route beneath the nave that the gate cannot see.",B.ai],u.M)
+B.S=t(["Mos Eisley \xb7 Cantina booth","Tatooine \xb7 Docking bay 94"],u.s)
+B.bJ=t(["A booth drink sweats beside a seat no one will take.","Cartel enforcer knuckles rest on the table, still warm.","Docking bay dust tracks across the cantina floor in two sizes."],u.s)
+B.cI=t(["Compare the dust tracks against the docking bay 94 ramp.","Ask Nira Sol who left the booth before the drink was poured."],u.s)
+B.a6=t(["A cartel clerk doubled the debt to skim the second payment.","Hondo staged the second claim to draw Bane away from a real cargo."],u.s)
+B.aI=t(["Bane takes the seat facing the door.","Hondo\u2019s crew drifts toward docking bay 94.","The cantina band stops mid-song."],u.s)
+B.cH=t(["\ud83d\udd0e Study the knuckles for fresh scoring before they are claimed.|Touching cartel property draws every eye in the booth row.","\ud83d\udcac Ask Salla who profits if the collectors fight.|She will price the answer in future favors.","\ud83d\udee1\ufe0f Move Nira Sol and the nearby patrons clear of the booth.|Bane will note who cleared his line of fire.","\ud83e\ude99 Offer to buy out the smaller claim in exchange for its contract copy.|Check available credits before the cartel hears the offer.","\u26a1 Name the doubled debt aloud to the whole cantina.|Both collectors may decide you are the debtor.","\ud83d\udc41\ufe0f Let the collectors settle it and watch who leaves for the docking bay.|The real cargo may lift while you watch."],u.s)
+B.du=new A.b(B.a,["The reserved booth",B.S,B.bJ,"The booth is reserved under a name buried last season. Cad Bane and Hondo Ohnaka have both come to collect the same debt from it.","the cartel enforcer knuckles","Salla Venn","Investigator","NONE","Two hunters, one booth, no debtor. Someone is selling the same chair twice, and I intend to know who.","Learn who sold the same cartel debt to two collectors.",B.cI,B.a6,"Hutt Cartel",B.aI,"Nira Sol saw the clerk who reserved the booth and will name the hour.","An introduction through Salla Venn to the cartel\u2019s debt ledger.",B.cH],u.M)
+B.aQ=t(["Nar Shaddaa \xb7 Faction desk row","Nar Shaddaa \xb7 Vertical city lift"],u.s)
+B.bM=t(["Stamp pads dry in rows beneath a flickering sign.","Lift cables hum through the floor plates.","Every clerk keeps one hand near a drawer."],u.s)
+B.c3=t(["Compare the ledger entry against the lift manifest.","Ask Sylara \u201cSilk\u201d Veyne who fences unclaimed syndicate stores."],u.s)
+B.aR=t(["A clerk backdated the entry to cover goods already stolen from the desk.","The Crimson Syndicate issued the claim early to test which broker would notice."],u.s)
+B.bn=t(["A runner removes the duplicate chit from the tray.","The lift stops answering calls from the desk row.","Sylara closes her stall and takes the ledger page with her."],u.s)
+B.b0=t(["\ud83d\udd0e Read the ledger entry before the page turns.|The clerk may mark your interest.","\ud83d\udcac Ask Vex Renn whose seal his buyers trust most.|He will want a name in return.","\ud83d\udee1\ufe0f Keep the quartermaster in sight until the shift changes.|The desk row dislikes witnesses.","\ud83e\ude99 Offer to buy the disputed claim outright.|Ownership may make you the target.","\u26a1 Challenge the collection stamp at the desk.|Both clerks could deny the record exists.","\ud83d\udc41\ufe0f Ride the lift and watch who avoids the desk floor.|The goods may move while you wait."],u.s)
+B.dy=new A.b(B.a,["Collected before it was filed",B.aQ,B.bM,"A quartermaster files a fresh requisition, but the syndicate master ledger already marks it collected under Vex Renn\u2019s seal.","the collected requisition chit","Vex Renn","Broker","CRIM","I sell information, not signatures. Someone is borrowing mine.","Find who collected the requisition before it existed.",B.c3,B.aR,"Crimson Syndicate",B.bn,"The chit\u2019s carbon copy carries a lift number pressed into its edge.","An introduction to a broker who can open faction desks without a seal.",B.b0],u.M)
+B.bg=t(["Mandalore \xb7 Sundari forge row","Mandalore \xb7 Clan landing field"],u.s)
+B.cX=t(["Hammers fall in uneven rhythm along the row.","Heat shimmers above cooling beskar plates.","Clan banners hang still in the forge draft."],u.s)
+B.by=t(["Trace the forge marks beneath the clan sigil.","Ask Bo-Katan Kryze which landing crew delivered the helm."],u.s)
+B.V=t(["The helm was taken from a fallen warrior and quietly returned through Satine\u2019s household.","A smith added both marks to raise the price of a disputed inheritance."],u.s)
+B.cB=t(["A clan runner asks for the helm by name.","The forge master covers the workbench.","Two banners are raised over the landing field."],u.s)
+B.c8=t(["\ud83d\udd0e Study the marks inside the helm\u2019s lining.|Handling clan beskar draws attention.","\ud83d\udcac Ask Tor Vizsla what proof of provenance he accepts.|A wrong question becomes an insult.","\ud83d\udee1\ufe0f Stand with the smith until both claimants arrive.|Either clan may read it as allegiance.","\ud83e\udd1d Offer to carry the helm to a neutral forge master.|Custody makes you part of the dispute.","\u26a1 Name both seals aloud before the forge row.|Honor may answer faster than evidence.","\ud83d\udc41\ufe0f Watch who follows the helm toward the landing field.|The claimant may act before you return."],u.s)
+B.dt=new A.b(B.a,["The helm remembers its maker",B.bg,B.cX,"A beskar war helm arrives for repair bearing Tor Vizsla\u2019s clan mark, yet its inner lining carries Duchess Satine Kryze\u2019s household seal.","the beskar war helm","Tor Vizsla","Clan Warrior","MAND","Beskar does not lie. Men do, when they claim what they did not earn.","Learn whose hands the helm passed through before it reached the forge.",B.by,B.V,"Mandalorian Clans",B.cB,"A repair rivet matches metal used only in Sundari household armor.","A clan escort through the landing field and a hearing before the forge masters.",B.c8],u.M)
+B.bp=t(["Coruscant \xb7 Jedi Temple steps","Coruscant \xb7 Senate transit hall"],u.s)
+B.d6=t(["Morning traffic moves below the Temple steps.","A guard\u2019s shadow crosses the stone at intervals.","Transit announcements echo through the hall."],u.s)
+B.cn=t(["Compare the roster seal with the transit hall arrival log.","Ask Obi-Wan Kenobi when the named Jedi last entered the Temple."],u.s)
+B.aa=t(["The Jedi was recalled in secret and the roster was never corrected.","Someone inserted the name to leave the post empty at a chosen hour."],u.s)
+B.M=t(["The dawn guard changes without the named Jedi.","A transit clerk seals the arrival log.","The pike rack is moved behind a closed door."],u.s)
+B.d2=t(["\ud83d\udd0e Examine the pike rack and roster together.|Temple guards will note your scrutiny.","\ud83d\udcac Ask Obi-Wan Kenobi who last saw the named Jedi.|The answer may be guarded.","\ud83d\udee1\ufe0f Remain at the unfilled post until the next rotation.|You may be mistaken for part of the watch.","\ud83e\udd1d Offer the transit clerk a discreet exchange of records.|Senate staff fear Temple inquiries.","\u26a1 Report the empty post to Mace Windu at once.|A formal inquiry may seal every record.","\ud83d\udc41\ufe0f Watch the transit hall at the next dawn change.|Another name may vanish from the roster."],u.s)
+B.dj=new A.b(B.a,["The guard who never reported",B.bp,B.d6,"The Temple guard rotation lists a Jedi for dawn duty, but the temple guard pike assigned to that post has not left its rack in three days.","the untouched temple guard pike","Mace Windu","Jedi Guardian","JEDI","A name on a roster is not a presence. Find where the record breaks.","Discover why the rotation names a Jedi who never reported.",B.cn,B.aa,"Jedi Order",B.M,"Dust on the pike grip preserves the outline of a gloved hand.","Permission to consult the Temple duty archive with an escort.",B.d2],u.M)
+B.cy=t(["Dathomir \xb7 Rancor rim","Dathomir \xb7 Ichor pool"],u.s)
+B.bF=t(["Mist clings to the rancor tracks at the rim.","Green light moves beneath the pool\u2019s surface.","Roots creak where no wind reaches."],u.s)
+B.c_=t(["Follow the ichor thread from the bowstring to the water.","Ask Rina Boone what she felt through the Force when she drew it."],u.s)
+B.d5=t(["Mother Talzin prepared the bow for a successor she has not named.","The pool\u2019s ichor reacted to Rina\u2019s intent, not to any clan rite."],u.s)
+B.bw=t(["Sisters gather along the rancor rim.","The pool brightens around Rina\u2019s reflection.","Mother Talzin\u2019s attendants close the path to the water."],u.s)
+B.am=t(["\ud83d\udd0e Watch the ichor thread as the bow is lowered.|The sisters may read observation as challenge.","\ud83d\udcac Ask Talia Kael what sign the clan expects.|She may test your understanding first.","\ud83d\udee1\ufe0f Keep Rina Boone clear of the gathering sisters.|Protection can look like favoritism.","\ud83e\udd1d Offer a service to the clan in exchange for an audience.|The price may bind you to the rim.","\u26a1 Ask Mother Talzin to judge the sign now.|A public judgment cannot be withdrawn.","\ud83d\udc41\ufe0f Wait beside the pool until the light settles.|The bow may answer again without witnesses."],u.s)
+B.dK=new A.b(B.a,["A bow strung with green light",B.cy,B.bF,"Rina Boone draws an ichor war bow at the pool, and the string answers with a note Talia Kael says only Mother Talzin has ever drawn from it.","the ichor war bow","Talia Kael","Nightsister Witch","NIGH","The ichor remembers every hand. It does not choose lightly.","Learn why the bow answered Rina Boone at the pool.",B.c_,B.d5,"Nightsisters",B.bw,"A green strand remains caught on Rina\u2019s glove after the string fades.","Safe passage to the clan mother\u2019s fire under a sister\u2019s escort.",B.am],u.M)
+B.cO=t(["Etti IV \xb7 Charter desk","Etti IV \xb7 Patent vault"],u.s)
+B.cs=t(["Polished stone reflects the charter desk lights.","A vault door cycles open on a timed chime.","Assistants carry sealed cases in matched pairs."],u.s)
+B.d7=t(["Compare the vault seal against the charter desk registry.","Ask Hal Ashford who delivered his copy to Redrock."],u.s)
+B.aW=t(["A registrar sold a second validated copy to force a hostile acquisition.","Both firms inherited the claim from a dissolved subsidiary neither disclosed."],u.s)
+B.bm=t(["The vault timer shortens its cycle.","An executive armored suit is brought to the charter desk.","Both firms file injunctions before the hour ends."],u.s)
+B.bK=t(["\ud83d\udd0e Compare both charters seal by seal.|Corporate security records every inspection.","\ud83d\udcac Ask Elara Vrenn who handled her filing.|She may turn the question into a negotiation.","\ud83d\udee1\ufe0f Keep the charter copies together until the registrar arrives.|Either firm may accuse you of favoring the other.","\ud83e\ude99 Ask what settlement both owners would accept.|A price can become an admission.","\u26a1 Demand the vault open both ownership files.|The disclosure may trigger the injunctions.","\ud83d\udc41\ufe0f Watch which assistant leaves before the vault chime.|The registrar may vanish into the crowd."],u.s)
+B.dq=new A.b(B.a,["Two owners, one charter",B.cO,B.cs,"Elara Vrenn presents a patent charter bearing her seal, but the vault copy names Hal Ashford as owner and both documents validate.","the duplicated patent charter","Elara Vrenn","Corporate Executive","CORP","A charter with two owners is either a merger or a theft. I did not agree to a merger.","Determine how one patent came to carry two lawful owners.",B.d7,B.aW,"Corporate Sector",B.bm,"The charter paper carries a vault watermark from a retired press.","Access to the patent vault reading room under executive escort.",B.bK],u.M)
+B.a9=t(["Lehon (Rakata Prime) \xb7 Kwa ruin steps","Yavin 4 \xb7 Temple archive"],u.s)
+B.bc=t(["Salt wind moves through broken Kwa stonework.","Archive lamps burn low over sealed shelves.","Dust hangs where the air should be still."],u.s)
+B.a1=t(["Match the wheel\u2019s outer ring against the Yavin 4 archive rubbings.","Ask Torin Steele which symbols changed after the first reading."],u.s)
+B.c1=t(["The wheel is a lock that tests intent through the Force before revealing its pattern.","Solen Rell\u2019s many memories include a warning the Arcanum mistook for a key."],u.s)
+B.b_=t(["A second ring unlocks without being touched.","Archive shelves seal row by row.","Solen Rell begins answering in overlapping voices."],u.s)
+B.bI=t(["\ud83d\udd0e Study the wheel without turning it.|The rings may respond to attention alone.","\ud83d\udcac Ask Solen Rell who locked the cipher.|Many answers may arrive at once.","\ud83d\udee1\ufe0f Keep the wheel covered while the shelves seal.|The Arcanum may demand custody.","\ud83e\udd1d Offer Torin Steele the Lehon rubbing for archive access.|The exchange may expose your source.","\u26a1 Read the outer ring aloud in reverse.|Whatever listens may answer.","\ud83d\udc41\ufe0f Wait for the wheel to turn on its own.|The archive may close around the delay."],u.s)
+B.dJ=new A.b(B.a,["The wheel turns backward",B.a9,B.bc,"A precursor cipher wheel recovered on Lehon turns against its gears whenever Torin Steele reads its outer ring aloud.","the precursor cipher wheel","Solen Rell","Memory Custodian","PREC","We remember the hand that locked it. We do not remember agreeing to open it.","Learn what the cipher wheel is keeping closed.",B.a1,B.c1,"The Arcanum",B.b_,"A rubbing shows one symbol reversed from every archive copy.","A guided route into the sealed archive stacks with Torin Steele.",B.bI],u.M)
+B.bU=t(["Outer Rim Fronts \xb7 Field hospital","Outer Rim Fronts \xb7 Supply trench"],u.s)
+B.Z=t(["Bacta vapour hangs over the cots in a low, sweet haze.","A clone trooper cuirass leans by the door, its tally marks freshly painted.","The casualty board ticks as names are added in amber."],u.s)
+B.c7=t(["Compare the entry\u2019s timestamp with the trooper\u2019s duty log.","Check whether the cuirass tally marks match the recorded unit."],u.s)
+B.ca=t(["A records droid merged two troopers who share a number fragment.","Someone is clearing the trooper\u2019s identity for another use."],u.s)
+B.ce=t(["Ahsoka Tano asks for the board to be frozen.","The trench runner arrives to collect the list.","Command seals the hospital records."],u.s)
+B.ck=t(["\ud83d\udd0e Read the entries added before and after the false one.|The board may update while it is watched.","\ud83d\udcac Ask the trooper where he was at the recorded time.|He may learn what the list says.","\ud83d\udee1\ufe0f Keep the trooper inside the hospital until it is settled.|His absence from the trench will be noticed.","\ud83e\udd1d Offer the medic help sorting the board for a look at its source feed.|The feed may be restricted for a reason.","\u26a1 Strike the entry from the board before the runner arrives.|Deleting it may erase the only proof.","\ud83d\udc41\ufe0f Watch who checks the board next.|The list may travel faster than the watch."],u.s)
+B.dL=new A.b(B.a,["The name still standing",B.bU,B.Z,"The casualty list updates with a trooper\u2019s number, time, and cause of death. The trooper named is standing in the room, helmet under one arm, reading it over the medic\u2019s shoulder.","the casualty list","Captain Rex","Military Officer","REPU","Nobody tells him yet. First we find out who wrote him dead.","Trace the entry before the list reaches the supply trench.",B.c7,B.ca,"Galactic Republic",B.ce,"The order of names added around the false entry can still be reconstructed.","An introduction to the trench quartermaster who signs the lists.",B.ck],u.M)
+B.cW=t(["Geonosis \xb7 Droid foundry floor","Raxus Prime \xb7 Scrap exchange"],u.s)
+B.d4=t(["The foundry floor rings with cooling metal and conveyor clatter.","A MagnaGuard electrostaff rests in a scrap lot, its tips still warm.","Dust from the exchange hangs in the light like ground rust."],u.s)
+B.bT=t(["Compare the trophy marks under magnification.","Pull the foundry count for the shift the staff appeared."],u.s)
+B.b9=t(["A corporate buyer ordered a replica good enough to fool a collector.","The foundry template was altered to divert weapons to the scrap market."],u.s)
+B.cm=t(["The exchange lot is moved to a private viewing.","A MagnaGuard patrol sweeps the foundry floor.","General Grievous claims both staffs as his property."],u.s)
+B.bN=t(["\ud83d\udd0e Examine the trophy mark for tool wear.|Handling the staff may trip its lot alarm.","\ud83d\udcac Ask the lot keeper who consigned the staff.|Questions raise the price of answers.","\ud83d\udee1\ufe0f Stand between the staff and the viewing crowd.|A collector\u2019s guard may take offence.","\ud83e\ude99 Bid a deposit for an hour alone with the lot.|The deposit marks the bidder in the ledger.","\u26a1 Trigger the staff\u2019s charge cycle to test its cells.|A live weapon draws every eye on the floor.","\ud83d\udc41\ufe0f Watch the foundry line for a second extra unit.|The shift may end before it repeats."],u.s)
+B.dx=new A.b(B.a,["The extra staff",B.cW,B.d4,"The foundry line produces one electrostaff beyond its order count, stamped with a trophy mark no Geonosian die should carry. An identical staff is already tagged for sale on Raxus Prime.","the uncounted electrostaff","Jace Briggs","Auditor","CORP","Grievous collects trophies. He does not usually let the foundry mint them.","Learn which staff came first without drawing the General\u2019s attention.",B.bT,B.b9,"Separatist Alliance",B.cm,"The scrap tag\u2019s lot number can still be traced through the exchange ledger.","A route into the exchange\u2019s private viewing floor.",B.bN],u.M)
+B.a2=t(["Hoth \xb7 Perimeter trench","Hoth \xb7 Ice shelf relay"],u.s)
+B.bt=t(["Wind drives ice crystals sideways through the trench lights.","Gate anchor spikes stand in a row, frost feathering their heads.","The relay mast hums a note that changes with the cold."],u.s)
+B.a5=t(["Compare the frost patterns with the gate\u2019s last opening record.","Ask Vorn to name everything he carried, in order."],u.s)
+B.T=t(["Gate exposure clung to the spikes and is using his voice to anchor itself.","Vorn picked up a second passenger by choice and is hiding the bargain."],u.s)
+B.cR=t(["The second tone begins finishing Vorn\u2019s sentences.","The relay starts repeating his words to the trench.","The guild orders the spikes buried and Vorn held."],u.s)
+B.a_=t(["\ud83d\udd0e Study the frost patterns before they melt.|Close study means standing within earshot.","\ud83d\udcac Ask Vorn what he carried through, item by item.|The other tone may answer first.","\ud83d\udee1\ufe0f Move Vorn away from the relay and the trench line.|He may not agree to be moved.","\ud83e\udd1d Offer Reid East a share of the salvage for his account of the crossing.|Guild salvage has its own claimants.","\u26a1 Drive a clean spike into the ice to break the pattern.|A fresh anchor may give it a better hold.","\ud83d\udc41\ufe0f Listen for which tone speaks first.|Waiting lets the relay keep repeating him."],u.s)
+B.dI=new A.b(B.a,["What he carried through",B.a2,B.bt,"Vorn Frost returns from the ice shelf speaking in two tones at once, one his own and one a breath behind. The spikes he carried through the gate are warm, and the frost on them forms patterns like writing.","the warm anchor spikes","Reid East","Expedition Vanguard","RUNR","It is not who he serves. Ask what he brought back with him.","Separate Vorn from whatever crossed with him before the relay hears it.",B.a5,B.T,"Gate Runners",B.cR,"The order he carried the spikes in can still be checked against the trench log.","A guild introduction to the ice shelf relay keeper.",B.a_],u.M)
+B.cN=t(["Felucia \xb7 Fungus field","Felucia \xb7 Republic landing scar"],u.s)
+B.cS=t(["Spore motes drift through shafts of green light.","A vault stalker carbine lies oiled and ready beside a cold camp.","The fungus caps pulse faintly, all in the same slow rhythm."],u.s)
+B.bz=t(["Record the signal from two points and compare the delay.","Check the carbine\u2019s owner against the landing scar manifest."],u.s)
+B.N=t(["Spore exposure is shaping random static into a voice each listener expects.","A real transmitter is buried in the field, timed to the fungus pulse."],u.s)
+B.bR=t(["Laric the Black sends scouts toward the signal.","The spore drift thickens over the landing scar.","Black Sun claims the field and clears it by force."],u.s)
+B.ao=t(["\ud83d\udd0e Triangulate the signal from the scar\u2019s edge.|Standing still invites the spores in.","\ud83d\udcac Ask Kara Nash what words she hears in it.|Her answer may shape what others hear.","\ud83d\udee1\ufe0f Mask the patrol and pull them upwind.|Masks mark the patrol as afraid of the field.","\ud83e\ude99 Offer Laric the recording before he commits his scouts.|He may take the recording and move anyway.","\u26a1 Fire a ranging shot over the signal\u2019s source.|The shot may answer something that was listening.","\ud83d\udc41\ufe0f Wait through one full spore pulse and listen again.|The signal may be timed to the waiting."],u.s)
+B.ds=new A.b(B.a,["The signal in the spores",B.cN,B.cS,"A distress signal repeats from the fungus field in a pattern too regular for a failing transmitter. Half the patrol hears words in it; the other half hears only sporesong.","the repeating signal","Kara Nash","Tracker","HUNT","Laric pays for certainty. Out here, certainty gets people killed.","Prove whether the signal is real before Black Sun moves on it.",B.bz,B.N,"Black Sun",B.bR,"The carbine\u2019s camp can still be searched for a transmitter log.","A scout\u2019s route through the fungus field that avoids the drift.",B.ao],u.M)
+B.da=t(["Centerpoint Station \xb7 Docking spine","Centerpoint Station \xb7 Gravity gallery"],u.s)
+B.a3=t(["The docking spine groans as clamps cycle with no ship present.","In the gravity gallery, loose tools drift toward one wall.","A sector authority master key turns in its lock by itself, slowly."],u.s)
+B.cw=t(["Compare the alignment with the oldest route charts on file.","Ask Vira Cross what her instruments recorded at the first tilt."],u.s)
+B.co=t(["Celestial systems are completing a course laid down before the station was found.","A researcher fed the construct a route and is letting it take the blame."],u.s)
+B.dg=t(["The spine clears a berth no ship has claimed.","Sector authority locks the gravity gallery.","The station begins drawing power for a full alignment."],u.s)
+B.bY=t(["\ud83d\udd0e Watch the key and time its turns against the tilt.|The gallery floor may not stay level.","\ud83d\udcac Ask Sandra Lewis what the station has done before.|Her answer may be logged by sector authority.","\ud83d\udee1\ufe0f Clear the docking spine before the clamps cycle again.|An empty spine may invite the arrival.","\ud83e\udd1d Offer Vira Cross the alignment data for her readings.|Her readings may be company property.","\u26a1 Pull the master key mid-turn to break the sequence.|The station may treat it as an instruction.","\ud83d\udc41\ufe0f Let the alignment finish one full cycle and record it.|A finished cycle may be hard to undo."],u.s)
+B.dv=new A.b(B.a,["The remembered route",B.da,B.a3,"Centerpoint Station begins aligning its docking spine for an arrival that is not on any schedule. The gravity gallery tilts along a route older than the Corporate Sector\u2019s charts, as if the construct remembers a course.","the turning master key","Sandra Lewis","Mechanic","VAGA","I maintain this station. I did not teach it that route.","Learn where the station thinks it is going before it commits.",B.cw,B.co,"Corporate Sector",B.dg,"The master key\u2019s turning pattern can still be timed against the tilt.","Access to the gallery\u2019s restricted observation deck.",B.bY],u.M)
+B.cr=t(["Ahch-To \xb7 First Temple steps","Ahch-To \xb7 Caretaker village"],u.s)
+B.aM=t(["Sea wind carries the smell of salt and wet stone up the steps.","A lastsignal tuning crown rests on a cloth, its bands humming faintly.","Caretakers sweep the village lane and pointedly do not look up."],u.s)
+B.cA=t(["Ask Zara Ven to describe the sound again without interpreting it.","Compare Lyra Jett\u2019s notes with the caretakers\u2019 account of the hour."],u.s)
+B.cY=t(["The Force nexus is replaying an old moment, and the crown is tuning it in.","Someone below the steps is shaping the vision toward a chosen meaning."],u.s)
+B.bf=t(["The tone returns, closer to words.","The caretakers close the village lane to visitors.","The crown\u2019s bands lock into a single sustained note."],u.s)
+B.aP=t(["\ud83d\udd0e Note the sounds in sequence before naming them.|Writing may fix a meaning too early.","\ud83d\udcac Ask Zara Ven what the vision felt like, not what it said.|Her description may pull others into it.","\ud83d\udee1\ufe0f Keep the crown covered and the steps clear.|The caretakers may read it as disrespect.","\ud83e\udd1d Offer Lyra Jett a copy of the sequence for her records.|Records have a way of travelling.","\u26a1 Touch the crown to sharpen the tone.|A sharper tone may cut both ways.","\ud83d\udc41\ufe0f Sit with the sound until it fades on its own.|Fading may take the warning with it."],u.s)
+B.dF=new A.b(B.a,["The sound before meaning",B.cr,B.aM,"At the First Temple steps, a vision arrives as sound before meaning: a tone like a struck bell, then a texture of rain on cloth. Only afterward does it begin to resemble a warning.","the tuning crown","Zara Ven","Beacon","PREC","First it is a bell under water. Then it is rain. The meaning comes last, if it comes.","Hold the vision in its raw form long enough to read it truly.",B.cA,B.cY,"Precursor Remnant",B.bf,"The order of sounds can still be written down before meaning overwrites it.","An introduction to the caretaker who keeps the temple path.",B.aP],u.M)
+B.ag=t(["Coruscant \xb7 Republic liaison annex","Coruscant \xb7 Referral docket office"],u.s)
+B.bx=t(["A referral file arrives with the suspect name already redacted by two different hands.","The annex caf machine has been broken for a year; nobody with clearance drinks here.","A Senate aide leaves by the service lift, carrying nothing, carefully."],u.s)
+B.bu=t(["Compare the two redaction hands against the annex sign-in ledger.","Ask which court issued the original warrant, and watch who answers."],u.s)
+B.cj=t(["The suspect burned an empty warehouse and surrendered; the sermon risk was invented to move him off-world.","The suspect is guilty and connected; a public trial would name a senator who paid for the fire."],u.s)
+B.Y=t(["The docket office begins its nightly shredding cycle.","A warrant hunter is quietly assigned before the referral is signed.","The Senate aide returns with a cleaner copy of the file."],u.s)
+B.ac=t(["\ud83d\udd0e Read the redactions by their edges, not their centres.|Handling the file puts your prints in an Accord audit.","\ud83d\udcac Ask Liora which sentence she signed.|She will answer the question you did not ask.","\ud83d\udee1\ufe0f Insist the suspect gets a named charge before any transfer.|The annex may route the case around you.","\ud83e\udd1d Offer Sella a witness the Republic cannot redact.|Witnesses become referrals too.","\u26a1 Confront the aide at the service lift.|A scene here becomes the story the referral was built to avoid.","\ud83d\udc41\ufe0f Let the shredder run and memorise what it eats.|Memory is not evidence, and the Accord knows it."],u.s)
+B.dH=new A.b(B.a,["The case nobody signs",B.ag,B.bx,"The Republic wants a Force-using arsonist taken quietly before the trial becomes a recruitment sermon. Liora Fen carries the referral; Sella Marr will only accept it if the evidence survives daylight.","the double-redacted referral file","Liora Fen","Intelligence Agent","REPU","My office wants him gone, not tried. I want him tried, not gone. The Accord is where those two sentences meet.","Decide what the referral really asks for, and what accepting it would make you part of.",B.bu,B.cj,"Aegis Accord",B.Y,"The annex lift log still shows who visited the docket office after hours.","A standing introduction to the liaison annex and its unsigned cases.",B.ac],u.M)
+B.cU=t(["Nar Shaddaa \xb7 Warrant board alcove","Nar Shaddaa \xb7 Bounty posting row"],u.s)
+B.aA=t(["A warrant board refreshes; one face stays pinned through every cycle.","Restraint cuffs hang from a hunter belt, polished by use, never by display.","A street kid is paid to watch the alcove and is watching the wrong door."],u.s)
+B.aq=t(["Check the warrant bounty against the injury deductions already filed.","Ask the street kid who pays him, and in what currency."],u.s)
+B.cb=t(["The subject is ready to surrender; a rival hunter is being paid to make sure he cannot.","The subject is bait: the Accord wants the gang that protects him to show itself."],u.s)
+B.b2=t(["The subject changes bolt-holes an hour early.","A second hunter takes position across the posting row.","The neighbourhood goes quiet in the way that precedes a crowd."],u.s)
+B.cg=t(["\ud83d\udd0e Read the warrant deductions before the name.|The warrant office notices who reads the small print.","\ud83d\udcac Ask Tamsin who profits if he arrives injured.|She may name her own warrant master.","\ud83d\udee1\ufe0f Offer the subject surrender terms on record, witnesses present.|A recorded offer binds you as well as him.","\ud83e\udd1d Pay the street kid for the right door.|Kids sell the same door twice.","\u26a1 Move on the bolt-hole before the second hunter does.|Alive gets harder in a crossfire.","\ud83d\udc41\ufe0f Watch the crowd instead of the subject.|Crowds telegraph, and telegraphs get read."],u.s)
+B.dz=new A.b(B.a,["Alive is the contract",B.cU,B.aA,"Tamsin Rook has tracked a Force-using debt collector who breaks bones with the Force and pays his mother\u2019s rent on time. The warrant says alive. The neighbourhood says otherwise.","the pinned warrant","Tamsin Rook","Containment Specialist","AEGI","Everyone here wants him dead or gone. My contract only pays for breathing. Help me keep him that way.","Bring the subject in alive, or learn why the warrant was written to fail.",B.aq,B.cb,"Aegis Accord",B.b2,"The rent receipts still lead to the one door he never skips.","A warrant hunter who owes you a live one.",B.cg],u.M)
+B.d9=t(["Aegis Accord Prison (Kaelor Moon) \xb7 Yard cages","Aegis Accord Prison (Kaelor Moon) \xb7 Pod gallery"],u.s)
+B.as=t(["Two yard cages face each other; the space between them belongs to whoever is owed.","A commissary chit changes hands three times without being spent.","Guards watch the yard through glass that only reflects one way, mostly."],u.s)
+B.bE=t(["Trace the commissary chit back to the quartermaster ledger.","Ask the Penitents which pod they refuse to enter, and why."],u.s)
+B.db=t(["The tax war is real, and the witness is leverage both sides want intact.","The war is theatre: both shot-callers are raising prices while the quartermaster takes his cut."],u.s)
+B.aF=t(["Yard rotations are redrawn an hour before the bell.","A debt is called in on the witness pod.","The Quiet Tier takes a name nobody expected."],u.s)
+B.df=t(["\ud83d\udd0e Follow the chit, not the contraband.|Ledgers remember what people deny.","\ud83d\udcac Ask Marek what the absence of accidents costs this week.|Prices quoted to you become prices owed by you.","\ud83d\udee1\ufe0f Move the witness under Penitent protection.|The Penitents will ask what he did, and believe the answer.","\ud83e\udd1d Offer the Table a debt settlement instead of a war.|Settlements need a guarantor, and guarantors get collected.","\u26a1 Call the quartermaster\u2019s cut out in front of both cages.|Accusations here are a kind of currency too.","\ud83d\udc41\ufe0f Let the rotation bell ring and see who does not move.|Stillness is information, and information is taxed."],u.s)
+B.dB=new A.b(B.a,["The ledger and the table",B.d9,B.as,"The Sun Remnant and the Kajidic Table are in a tax war over contraband, and a witness the Republic needs alive is sleeping in the wrong pod. Marek Voss will trade the witness safety for a price nobody wants to write down.","the contraband ledger","Marek Voss","Intelligence Broker","BLAC","I do not sell people. I sell the absence of accidents. The witness is currently very accident-prone.","Keep the witness alive through the tax war without buying the prison.",B.bE,B.db,"Aegis Accord",B.aF,"The Penitents still keep a cot empty for anyone who asks properly.","A shot-caller\u2019s word, which on Kaelor is a kind of currency.",B.df],u.M)
+B.bh=t(["Kaelor \xb7 Classification block","Kaelor \xb7 Audit gallery"],u.s)
+B.ae=t(["Classification scores glow on a wall chart; two names changed colour overnight.","A medic chart and a bounty filing disagree about the same broken arm.","The audit gallery coffee is real, which means someone important is expected."],u.s)
+B.c0=t(["Match score changes against yard-rotation dates and incident reports.","Compare the medic injury charts with the bounty deductions filed."],u.s)
+B.bQ=t(["Scores are being nudged for shot-callers who pay through outside accounts.","The scores are honest and the prison is worse than the chart admits; the audit is the cover story."],u.s)
+B.a0=t(["The wall chart refreshes and a third name changes colour.","The auditor\u2019s shuttle is delayed by weather that is not happening.","A Quiet Tier review is moved up without a signature."],u.s)
+B.cu=t(["\ud83d\udd0e Photograph the chart before the next refresh.|Images of sealed records are contraband here.","\ud83d\udcac Ask Petra which score she would defend last.|She will remember being asked.","\ud83d\udee1\ufe0f Shield the medic notes from the audit sweep.|Protecting evidence can look like hiding it.","\ud83e\udd1d Offer Liora the pattern in exchange for the witness pod.|Auditors trade in findings, not favours, officially.","\u26a1 Confront the quartermaster with the commissary ledger.|He has survived worse rooms than this one.","\ud83d\udc41\ufe0f Watch who visits the chart after lights-out.|Night visitors get classified too."],u.s)
+B.dl=new A.b(B.a,["Scores that pay",B.bh,B.ae,"Classification reviews on Kaelor have started following money instead of risk. Petra Lin signs the scores; Liora Fen audits them; the medic keeps a second set of notes.","the wall chart of scores","Petra Lin","Security Analyst","AEGI","My scores are defensible. Every one of them. That is exactly what should worry you.","Prove whether classification is for sale, and decide who gets told.",B.c0,B.bQ,"Aegis Accord",B.a0,"The medic second notes still exist, if she trusts you with them.","An auditor\u2019s private channel and a classification chief who knows your name.",B.cu],u.M)
+B.b6=t(["Jakku \xb7 Wreck spine","Jakku \xb7 Scavenger exchange"],u.s)
+B.cc=t(["Sand ticks against a hull that should be cold.","A pack marker has been moved two ribs down the spine.","Something inside the wreck knocks back, once."],u.s)
+B.al=t(["Compare the marker scratches with pack sign from the last hunt.","Ask the exchange clerk who priced the spine, and when."],u.s)
+B.bv=t(["A survivor crew sealed itself in a shielded compartment and is signalling in pack code it should not know.","The Gate scar is replaying the wreck crew final knocking, and the exchange clerk is selling tickets to the echo."],u.s)
+B.ct=t(["The exchange auctioneer opens the spine lot.","Sand starts moving against the wind.","The knocking answers in a new rhythm."],u.s)
+B.c5=t(["\ud83d\udd0e Read the marker scratches under raking light.|Sand is already filling the cuts.","\ud83d\udcac Ask Garrick what the pack code for trapped sounds like.|He will want to know why you ask.","\ud83d\udee1\ufe0f Clear the auction crowd off the spine.|The exchange will remember who cost it a sale.","\ud83e\udd1d Offer the clerk a witnessed claim split for a delay.|Claims split in public bind in public.","\u26a1 Knock the pack pattern yourself and listen.|Whatever answers will know your rhythm.","\ud83d\udc41\ufe0f Let the auction open and watch who bids first.|The first bid is a confession of prior knowledge."],u.s)
+B.dr=new A.b(B.a,["The wreck that answers",B.b6,B.cc,"Garrick Hunt has tracked a Gate scar across the Jakku wreck fields to a capital-ship spine that knocks when the pack knocks. The scavenger exchange wants the hull priced; the pack wants whatever is answering named before it is sold.","the moved pack marker","Garrick Hunt","Tracker","HUNT","We mark what we mean to come back for. Somebody moved the mark, and the wreck noticed before we did.","Learn what answers from inside the wreck before the exchange sells the hull.",B.al,B.bv,"Gate Hunters",B.ct,"The marker paint is fresh on the underside, where only a pack hand would check.","A pack hunting right over the wreck fields, witnessed at the exchange.",B.c5],u.M)
+B.az=t(["Mustafar \xb7 Ash causeway","Mustafar \xb7 Research annex"],u.s)
+B.cJ=t(["Ash falls upward past the annex vents.","A containment score is chalked on a door that has no handle.","The causeway lights burn blue where the ash is thickest."],u.s)
+B.c2=t(["Match the chalk hand against annex shift logs.","Ask which doors the scores have appeared on, in order."],u.s)
+B.bk=t(["A former Redrock auditor is living in the vent system and grading the facility that erased her.","Elara own night team is chalking warnings it cannot put in writing."],u.s)
+B.bO=t(["The ash thickens over the causeway.","A new score appears during the shift change.","The annex vents reverse."],u.s)
+B.ax=t(["\ud83d\udd0e Photograph the score before the ash takes it.|Images of sealed research are contraband here.","\ud83d\udcac Ask Elara which score she would defend last.|She will remember being asked.","\ud83d\udee1\ufe0f Walk the causeway with the shift change.|Ash lung is a real price for curiosity.","\ud83e\udd1d Offer the night team a channel that is not a file.|Channels offered become channels used.","\u26a1 Chalk a score of your own and wait.|Graders answer graders.","\ud83d\udc41\ufe0f Watch the vent mouths through the ash fall.|Stillness in ash is information."],u.s)
+B.di=new A.b(B.a,["Scores in the ash",B.az,B.cJ,"Dr. Elara Day runs Redrock research above the Mustafar ash fields, and her containment scores have started appearing on doors her team has not opened. Someone is grading her facility from inside the ash.","the chalked containment score","Dr. Elara Day","Engineer","REDR","My scores are defensible. The ones in chalk are better. That is the part I cannot file.","Find who is scoring the annex before the next grade is enforced.",B.c2,B.bk,"Redrock Security Consortium",B.bO,"The chalk is annex-issue, from a store that has been sealed for a year.","A Redrock research annex that owes you an unfiled answer.",B.ax],u.M)
+B.dh=t(["Unknown Regions \xb7 Anchor shoal","Unknown Regions \xb7 Silent relay"],u.s)
+B.d0=t(["A distress call skips the same word twice.","Compasses argue, then agree on the wrong bearing.","Breath comes back a second early."],u.s)
+B.cM=t(["Compare the relay name order against Veil placement logs.","Ask Tovin Ashkar how a seal is seated, and how it is unseated."],u.s)
+B.L=t(["A Precursor fragment is using the anchor as a harbour and paying in safe passage.","A rival Veil cell seated a second seal and is collecting ships as leverage."],u.s)
+B.aC=t(["The relay repeats a name not yet spoken.","The shoal bearing shifts a degree.","A held ship answers its own distress call."],u.s)
+B.d_=t(["\ud83d\udd0e Read the seal circles from the relay side.|Reading a seal is a kind of touching it.","\ud83d\udcac Ask Maren which name the relay should never say.|Names spoken here get repeated.","\ud83d\udee1\ufe0f Hold the relay channel open for the held ships.|An open channel is a road both ways.","\ud83e\udd1d Offer the Veil a witnessed unseating.|Witnesses to Veil work become Veil problems.","\u26a1 Answer the distress call in the skipped word.|The shoal will know your voice.","\ud83d\udc41\ufe0f Let the relay finish its list and count the names.|Counting is also a kind of answer."],u.s)
+B.dn=new A.b(B.a,["The shoal that holds",B.dh,B.d0,"Maren Ilvoss plans anchor placements for the Hollow Veil beyond the charted lanes, and one of her shoals has started holding ships that never entered it. The silent relay repeats their names in the wrong order.","the split-circle seal","Maren Ilvoss","Strategist","NOCT","An anchor holds a route open. This one is holding something else, and it learned the names from us.","Learn what the shoal is holding before the next ship is named.",B.cM,B.L,"The Hollow Veil",B.aC,"The seal chalk marks are Veil work, but the second circle was drawn from inside.","A Veil anchor chart with one shoal honestly marked.",B.d_],u.M)
+B.aO=t(["Naboo \xb7 Free port bonded quay","Kamino \xb7 Contract escrow gallery"],u.s)
+B.cC=t(["Bonded crates sweat in the Naboo sun.","An escrow seal has been re-pressed over an older seal.","The quay clerk keeps two ledgers and trusts neither."],u.s)
+B.cL=t(["Compare the seal pressings against Guild die records.","Ask the quay clerk which ledger the harbourmaster reads."],u.s)
+B.d3=t(["A Kamino contract registrar pledged the same escrow twice to cover a batch shortfall.","The Guild itself quietly borrowed against the escrow to save a free port charter."],u.s)
+B.aN=t(["The charter court sends a runner.","The bonded quay closes for audit.","A third seal pressing appears."],u.s)
+B.aG=t(["\ud83d\udd0e Lift the seal pressing under raking light.|Breaking a seal is a charter offence.","\ud83d\udcac Ask Brennic who profits if the escrow is void.|Auditors remember who asked.","\ud83d\udee1\ufe0f Stand witness at the quay while the ledgers are compared.|Witnesses to Guild audits get subpoenaed by charter.","\ud83e\udd1d Offer the factor a witnessed settlement before court.|Settlements need a guarantor.","\u26a1 Call the charter court runner by name.|Naming a runner makes you part of the filing.","\ud83d\udc41\ufe0f Let the audit close the quay and watch who leaves first.|First out is rarely first innocent."],u.s)
+B.dw=new A.b(B.a,["Held in good faith",B.aO,B.cC,"Brennic Tal audits bonded cargo for the Merchants Guild, and one escrow has been held in good faith by three different owners at once: a Naboo factor, a Kamino contract and a name that is only a seal. The Guild charter is the collateral.","the re-pressed escrow seal","Brennic Tal","Cargo Auditor","MERG","Escrow is trust with paperwork. Somebody has been spending the trust and filing the paperwork.","Establish who actually holds the escrow before the charter court does.",B.cL,B.d3,"Merchants' Guild",B.aN,"The older seal under the new one is Guild-issue, from a die retired a decade ago.","A Guild escrow introduction that survives audit.",B.aG],u.M)
+B.bl=t(["Endor \xb7 Refuge rootline","Jakku \xb7 Lost Fleet yard"],u.s)
+B.bS=t(["Refuge smoke rises where the drums allow.","A registry page is weighted with a river stone.","The rootline fence is mended with ship cable and patience."],u.s)
+B.de=t(["Compare the copy hand against refuge visitor logs.","Ask Jorun Pell who buys paper at the Lost Fleet yard."],u.s)
+B.ah=t(["A Returner scout is selling names to fund passage home for her own family first.","A bounty broker planted a copyist in the refuge to harvest displaced identities."],u.s)
+B.cl=t(["The drums change pattern at dusk.","A copied page surfaces with a price.","The rootline fence is cut, politely."],u.s)
+B.an=t(["\ud83d\udd0e Read the registry page margins for copy marks.|Handling the registry is a Council matter.","\ud83d\udcac Ask Tamsin which names are most at risk.|She will weigh you before answering.","\ud83d\udee1\ufe0f Walk the rootline with the wall-keepers.|The forest prices curiosity in bites.","\ud83e\udd1d Offer the Council a witnessed copy of your own findings.|Findings shared become Council record.","\u26a1 Confront the yard buyer with a priced page.|Buyers of names collect sellers too.","\ud83d\udc41\ufe0f Let the drums finish and see who does not come in.|Absence is a kind of signature."],u.s)
+B.dm=new A.b(B.a,["The names we keep",B.bl,B.bS,"Tamsin Ardo keeps the Endor refuge for the Exiled and speaks for the Haven Council. Someone has been copying pages from the registry of displaced names, and the copies are surfacing at the Jakku yards with prices attached.","the weighted registry page","Tamsin Ardo","Haven Scout","EXIL","We keep the names so families can find each other. Somebody is selling the finding.","Trace the copied registry pages before the next family is priced.",B.de,B.ah,"The Exiled",B.cl,"The river stone on the page is Endor stone; the copyist stood in this room.","The Haven Council trust, and a refuge door that opens for you.",B.an],u.M)
+B.aZ=t(["Corellia \xb7 Charter dead-letter kiosk","Nar Shaddaa \xb7 Quiet Exchange booth"],u.s)
+B.aB=t(["A dead-letter kiosk hums with unclaimed post.","Two identical seals, one warm, one cold.","The booth curtain moves without wind."],u.s)
+B.bL=t(["Compare the seal wax against Broker die records.","Ask Corin Vask who verified the first arrival."],u.s)
+B.aL=t(["A source is warning the Brokers that their vault is already read.","A rival broker is seeding a false name to burn a real source."],u.s)
+B.W=t(["The kiosk posts its unclaimed list.","The booth curtain stills.","A third letter is announced, not delivered."],u.s)
+B.dd=t(["\ud83d\udd0e Compare the two letters line by line.|Reading Broker post is a debt.","\ud83d\udcac Ask Odessa what the different line costs.|Prices quoted become prices owed.","\ud83d\udee1\ufe0f Watch the kiosk while the list is posted.|Watchers get catalogued too.","\ud83e\udd1d Offer a witnessed burn of the false letter.|Burning evidence is also a message.","\u26a1 Post a reply to the dead-letter address.|Replies prove the address lives.","\ud83d\udc41\ufe0f Let the third letter arrive and see who flinches.|Flinches are a currency here."],u.s)
+B.dk=new A.b(B.a,["The letter that arrived twice",B.aZ,B.aB,"Odessa Cho prices information at the Nar Shaddaa exchange for the Shadow Brokers, and a dead letter has arrived twice: once at her booth, once at a Corellia charter kiosk, with one line different. The different line is a name.","the twice-arrived letter","Odessa Cho","Intelligence Broker","SHBR","A dead letter is a promise nobody collected. Two of them is a threat with postage.","Learn which letter is the forgery before the name in it is used.",B.bL,B.aL,"Shadow Brokers",B.W,"The cold seal was pressed with a Broker die; the warm one was pressed by hand.","A Shadow Broker dead-drop that answers when you knock.",B.dd],u.M)
+B.R=t(["Kashyyyk \xb7 Canopy beacon","Kashyyyk \xb7 Shadowlands route marker"],u.s)
+B.d8=t(["Sap coats the ladder rungs, warm as skin.","A route beacon blinks below the canopy, where no route is charted.","The forest sways without wind."],u.s)
+B.av=t(["Compare the blink pattern against Exchange rescue codes.","Ask Rorvakk what the honour closure on this route cost."],u.s)
+B.aV=t(["A stranded crew lit the beacon and is rationing air in the Shadowlands dark.","A tribute convoy is using a rescue beacon to pull Wayfarer crews off the charted lanes."],u.s)
+B.aE=t(["The beacon pattern changes to distress.","Canopy guides close the ladder road.","Something below answers the blink."],u.s)
+B.bA=t(["\ud83d\udd0e Read the blink pattern against the rescue code book.|Reading distress obliges response.","\ud83d\udcac Ask Fenwick which crew the beacon was issued to.|Lost crews have families on the lanes.","\ud83d\udee1\ufe0f Hold the ladder road while the guides decide.|Holding Wookiee roads is an honour matter.","\ud83e\udd1d Offer the guides a witnessed descent, their terms.|Terms set in honour bind in honour.","\u26a1 Answer the beacon with the Exchange all-clear.|An answer tells the dark you are coming.","\ud83d\udc41\ufe0f Let the pattern repeat and time what changes.|Timing distress is also a decision."],u.s)
+B.dM=new A.b(B.a,["The light below the canopy",B.R,B.d8,"Fenwick Arlo charts lost routes through the Kashyyyk approaches for the Wayfarers Exchange, and a beacon has lit below the canopy on a route the Wookiee guides say was closed in honour. Something is asking to be rescued, or asking rescuers to descend.","the uncharted beacon","Fenwick Arlo","Route Scout","WAYF","A beacon is a promise that somebody wants finding. Below the canopy, promises have teeth.","Establish who lit the beacon before a rescue crew descends.",B.av,B.aV,"Wayfarers' Exchange",B.aE,"The beacon is Exchange-issue, from a crew lost two seasons ago.","A Wayfarer route chart with the closed lane honestly marked.",B.bA],u.M)
+B.bi=t(["Nal Hutta \xb7 Tribute counting house","Mandalore \xb7 Night convoy muster"],u.s)
+B.U=t(["Tribute chits change hands without being spent.","A second counting table stands folded against the wall.","The convoy muster board lists a ship twice."],u.s)
+B.cT=t(["Trace a tribute chit from court table to convoy muster.","Ask Orlan Pyke what the clans were promised this season."],u.s)
+B.aX=t(["A Hutt factor is skimming the Collective tribute to buy a rival syndicate quiet.","The Collective itself runs the second count to test which syndicates notice."],u.s)
+B.ak=t(["The court recount is announced.","A night convoy musters early.","The folded table is unfolded."],u.s)
+B.dc=t(["\ud83d\udd0e Follow one chit through both countings.|Chits remember hands.","\ud83d\udcac Ask Serafina who is cheated extra.|Brokers price their answers.","\ud83d\udee1\ufe0f Stand witness at the recount.|Witnesses to tribute become part of the bargain.","\ud83e\udd1d Offer the factor a witnessed amnesty for the skim.|Amnesty needs a guarantor syndicates accept.","\u26a1 Name the second house in open court.|Naming it makes it real, and taxable.","\ud83d\udc41\ufe0f Let the convoy muster and watch who pays twice.|Double payment is a confession."],u.s)
+B.dp=new A.b(B.a,["The second counting house",B.bi,B.U,"Serafina Dross negotiates the Shadow Collective bargain at the Hutt court, and tribute is being counted a second time in a house that does not exist on the court plan. The night convoys out of Mandalore are paying the difference.","the folded counting table","Serafina Dross","Syndicate Broker","SHCO","The Collective bargain holds because everyone is cheated equally. Somebody is being cheated extra.","Find the second counting house before the syndicates recount with guns.",B.cT,B.aX,"Maul's Shadow Collective",B.ak,"The second table bears Hutt court joinery and Collective chalk marks.","A Collective liaison who answers before the convoy sails.",B.dc],u.M)
+B.q=new A.b(B.e1,[B.dR,B.dS,B.dQ,B.dV,B.dT,B.dU,B.dG,B.dC,B.dD,B.dE,B.dA,B.du,B.dy,B.dt,B.dj,B.dK,B.dq,B.dJ,B.dL,B.dx,B.dI,B.ds,B.dv,B.dF,B.dH,B.dz,B.dB,B.dl,B.dr,B.di,B.dn,B.dw,B.dm,B.dk,B.dM,B.dp],A.aJ("b<e,z<e,n>>"))
+B.dZ={protect:0,repay:1,expose:2,escape:3,warn:4,recruit:5,conceal:6,atone:7}
+B.dN=new A.b(B.dZ,["Keep a dependent out of the official account. Offer a private route to cooperate.","Settle a favor without naming the creditor. A small concession can open the conversation.","Get independent corroboration before speaking publicly. A second source matters more than money.","Leave before the next shift arrives. A safe exit is worth more than a promise.","Pass a warning without being named as its source. Proof that it arrived matters more than thanks.","Test whether a stranger can be trusted with a small task before offering a larger one.","Keep one fact out of every record. A plausible, boring explanation is the safest cover.","Repair an old harm without asking for forgiveness. Let the work speak before any confession."],u.w)
+B.dY={immediate:0,tight:1,patient:2,slow:3,instant:4,brief:5,measured:6,lingering:7}
+B.dO=new A.b(B.dY,[3,15,60,240,1,8,30,120],A.aJ("b<e,a>"))
+B.e_={terse:0,courteous:1,wry:2,guarded:3,formal:4,blunt:5,warm:6,solemn:7}
+B.dP=new A.b(B.e_,["Use short clauses and one concrete fact. Let silence carry the request.","Use a title, then ask permission before an uncomfortable question.","Make one dry observation about the situation. Drop the humor when danger becomes personal.","Answer the literal question. Volunteer one precise detail only after trust is earned.","Use full titles and complete sentences. Let protocol carry the threat.","State the price and the deadline first. Soften nothing, threaten nothing.","Ask after people by name before business. Remember one kindness and repay it plainly.","Speak as if the words will be recorded. Pause before names of the dead."],u.w)
+B.e0={choir:0,till:1,prison:2,vault:3,cathedral:4,cantina:5,desk:6,forge:7,temple:8,clan:9,boardroom:10,archive:11,front:12,foundry:13,ice:14,jungle:15,station:16,shrine:17,referral:18,warrant:19,shotcaller:20,audit:21,pack:22,ashworks:23,anchor:24,escrow:25,refuge:26,deadletter:27,beacon:28,tithe:29}
+B.j=new A.b(B.e0,["FORB008","VAGA010","AEGI008","PREC003","PREC004","CIV002","CRIM001","MAND001","JEDI002","NIGH001","CORP002","PREC001","CLONE001","CORP005","RUNR004","HUNT002","VAGA012","ARC-ZV","REPU001","AEGI013","BLAC006","AEGI015","HUNT001","REDR008","NOCT001","MERG002","EXIL001","SHBR005","WAYF003","SHCO002"],u.w)
+B.dW={case:0,pace:1,voice:2,motive:3,approach:4,interpretation:5,detail:6,complication:7}
+B.aH=t(["port","frontier","court","ruins","underworld","gate","choir","till","prison","vault","cathedral","cantina","desk","forge","temple","clan","boardroom","archive","front","foundry","ice","jungle","station","shrine","referral","warrant","shotcaller","audit","pack","ashworks","anchor","escrow","refuge","deadletter","beacon","tithe"],u.s)
+B.bG=t(["immediate","tight","patient","slow","instant","brief","measured","lingering"],u.s)
+B.bV=t(["terse","courteous","wry","guarded","formal","blunt","warm","solemn"],u.s)
+B.b1=t(["protect","repay","expose","escape","warn","recruit","conceal","atone"],u.s)
+B.cd=t(["first","second"],u.s)
+B.ad=t(["witness","custody","debt","publicity","delay","collateral","loyalty","access"],u.s)
+B.f=new A.b(B.dW,[B.aH,B.bG,B.bV,B.b1,B.i,B.cd,B.o,B.ad],A.aJ("b<e,f<e>>"))
+B.e2=A.H("fb")
+B.e3=A.H("fc")
+B.e4=A.H("dz")
+B.e5=A.H("dA")
+B.e6=A.H("dB")
+B.e7=A.H("dC")
+B.e8=A.H("dD")
+B.e9=A.H("dS")
+B.ea=A.H("dT")
+B.eb=A.H("dU")
+B.ec=A.H("dV")})();(function staticFields(){$.bH=null
 $.C=A.x([],A.aJ("t<n>"))
 $.cB=null
 $.cq=null

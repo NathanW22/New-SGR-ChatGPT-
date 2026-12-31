@@ -1,0 +1,225 @@
+{
+  "cases": {
+    "batch": {
+      "entry": "the double-numbered batch",
+      "hook": "On Kamino one gestation batch carries two contract numbers. Both buyers have paid, and the cloners are politely waiting to see which army complains first.",
+      "record": "contract batch slate",
+      "subject": "contract registrar",
+      "title": "A batch with two numbers",
+      "trace": "nutrient feed counter",
+      "witness": "gestation technician",
+      "zone": "Kamino"
+    },
+    "canopy": {
+      "entry": "the sap-cask toll",
+      "hook": "On Kashyyyk a canopy toll was paid in marked sap casks that the platform ledger records as honour debt, not cargo. The casks are heavier than sap explains.",
+      "record": "toll ledger bark",
+      "subject": "toll factor",
+      "title": "A debt paid in sap",
+      "trace": "lift winch counter",
+      "witness": "platform rigger",
+      "zone": "Kashyyyk"
+    },
+    "charter": {
+      "entry": "the cabinet company charter",
+      "hook": "On Etti IV a Corporate Sector charter desk issued a trading charter to a company that exists only inside its own filing cabinet. Its ships, however, keep arriving.",
+      "record": "charter filing slate",
+      "subject": "charter registrar",
+      "title": "The charter with no charter",
+      "trace": "dock arrival counter",
+      "witness": "charter desk clerk",
+      "zone": "Etti IV"
+    },
+    "clan_tally": {
+      "entry": "the overweight tally",
+      "hook": "At Sundari a clan tally records beskar ingots heavier than the forge poured. The smith swears the scale was honest yesterday.",
+      "record": "clan tally plate",
+      "subject": "tally keeper",
+      "title": "Beskar by the wrong weight",
+      "trace": "forge scale counter",
+      "witness": "forge apprentice",
+      "zone": "Mandalore"
+    },
+    "debt": {
+      "entry": "the transfer of debt",
+      "hook": "A collector has posted a debt notice on a shelter. The embossed signature belongs to a trustee who never learned to write.",
+      "record": "debt instrument",
+      "subject": "collections officer",
+      "title": "A price on the wrong door",
+      "trace": "stamp press counter",
+      "witness": "shelter steward",
+      "zone": "any"
+    },
+    "foundry_count": {
+      "entry": "the pre-counted legion",
+      "hook": "On Geonosis a foundry shift counted a full droid legion before the activation racks were powered. The extra battalion exists on every ledger and nowhere on the floor.",
+      "record": "activation ledger",
+      "subject": "shift registrar",
+      "title": "Droids counted before waking",
+      "trace": "rack power counter",
+      "witness": "foundry counter",
+      "zone": "Geonosis"
+    },
+    "freight": {
+      "entry": "the second release",
+      "hook": "Two different crews have signed for the same consignment. Inside the crate, loose bolts rattle against a false floor.",
+      "record": "dispatch ribbon",
+      "subject": "release agent",
+      "title": "The second seal",
+      "trace": "loader counter",
+      "witness": "freight porter",
+      "zone": "any"
+    },
+    "gallery": {
+      "entry": "the posthumous lease",
+      "hook": "Below Alderaan delegate hall a crystal gallery lease was signed by a delegate who died last season. The chimes below the gallery have started sounding at signing hours.",
+      "record": "gallery lease slate",
+      "subject": "lease broker",
+      "title": "The lease below the hall",
+      "trace": "chime resonance log",
+      "witness": "cave guide",
+      "zone": "Alderaan"
+    },
+    "intake": {
+      "entry": "the second intake",
+      "hook": "On Kaelor one bunk receives two meals. The second tray comes back empty even on days the cell is sealed.",
+      "record": "intake register",
+      "subject": "transport officer",
+      "title": "A cell with two shadows",
+      "trace": "meal hatch counter",
+      "witness": "galley orderly",
+      "zone": "Kaelor"
+    },
+    "lease": {
+      "entry": "the reserve lease",
+      "hook": "At Coronet the reserve berth has an owner before the auction bell. A tug waits outside the fuel boom with its last engine running.",
+      "record": "sealed tender",
+      "subject": "lease officer",
+      "title": "The hour before bidding",
+      "trace": "auction clock",
+      "witness": "Coronet bid clerk",
+      "zone": "Corellia"
+    },
+    "payroll": {
+      "entry": "the wage withdrawal",
+      "hook": "Half a shift of missing workers collected pay today. The coins are still warm in a sealed counting tray.",
+      "record": "payroll strip",
+      "subject": "shift paymaster",
+      "title": "A dead shift draws pay",
+      "trace": "cash drawer journal",
+      "witness": "pay clerk",
+      "zone": "any"
+    },
+    "procession": {
+      "entry": "the second banner pass",
+      "hook": "In Theed the same festival banner has been carried past the palace steps twice in one procession. The second bearer wore a guard uniform that fits nobody on the roster.",
+      "record": "guard roster slate",
+      "subject": "uniform issuer",
+      "title": "The banner carried twice",
+      "trace": "palace step camera spool",
+      "witness": "procession marshal",
+      "zone": "Naboo"
+    },
+    "pylon": {
+      "entry": "the winning lap",
+      "hook": "The Nine Pylons race marshal has paid out two winners. Both pilots produce the same image of the finish line.",
+      "record": "finish strip",
+      "subject": "payout steward",
+      "title": "A lap before dawn",
+      "trace": "pylon timing drum",
+      "witness": "track marshal",
+      "zone": "Corellia"
+    },
+    "relay": {
+      "entry": "the cancellation",
+      "hook": "An emergency call ends in seven seconds of dead air. The response crew insists the caller withdrew the request.",
+      "record": "signal spool",
+      "subject": "relay supervisor",
+      "title": "Seven seconds of silence",
+      "trace": "repeater buffer",
+      "witness": "relay operator",
+      "zone": "any"
+    },
+    "relief": {
+      "entry": "the final admission",
+      "hook": "A clinic keeps billing for a ward that went dark last month. Tonight a delivery of fresh blankets turns up at its locked doors.",
+      "record": "ward register",
+      "subject": "billing agent",
+      "title": "The empty ward",
+      "trace": "bed pressure sensor",
+      "witness": "night orderly",
+      "zone": "any"
+    },
+    "roll_call": {
+      "entry": "the answering delegate",
+      "hook": "On Raxus Prime the parliament roll call rattles from broken speakers and one dead delegate keeps answering present. Separatist clerks have started leaving his seat warm.",
+      "record": "roll call slate",
+      "subject": "roll keeper",
+      "title": "The roll call answers itself",
+      "trace": "speaker relay buffer",
+      "witness": "parliament clerk",
+      "zone": "Raxus Prime"
+    },
+    "salvage_claim": {
+      "entry": "the dead-crew claim",
+      "hook": "On Jakku a capital-ship wreck has been claimed in the names of its dead crew. The scavenger exchange honoured the claim because the hull stamps match perfectly.",
+      "record": "salvage claim slate",
+      "subject": "claim broker",
+      "title": "A wreck claimed by its crew",
+      "trace": "hull stamp press counter",
+      "witness": "exchange clerk",
+      "zone": "Jakku"
+    },
+    "senate": {
+      "entry": "the second relief order",
+      "hook": "A Senate aide has signed two contradictory relief orders in the same hour. One signature is still wet; the other was filed before the aide reached Coruscant.",
+      "record": "relief order slate",
+      "subject": "signing aide",
+      "title": "The aide who signed twice",
+      "trace": "lift arrival log",
+      "witness": "annex usher",
+      "zone": "Coruscant"
+    },
+    "spire": {
+      "entry": "the unlisted stop",
+      "hook": "On Nar Shaddaa a service lift keeps stopping at a floor the tower does not admit to having. Someone is paying the toll in unmarked chits.",
+      "record": "toll chit ledger",
+      "subject": "toll collector",
+      "title": "A lift that stops nowhere",
+      "trace": "cable tension counter",
+      "witness": "lift tender",
+      "zone": "Nar Shaddaa"
+    },
+    "tribute": {
+      "entry": "the candlelight count",
+      "hook": "At the Hutt court the tribute count happens twice: once for the ledger, once by candlelight for someone off the books. The second count is always smaller.",
+      "record": "court tribute ledger",
+      "subject": "counting-house factor",
+      "title": "Tribute counted by candlelight",
+      "trace": "vault door counter",
+      "witness": "tribute scribe",
+      "zone": "Nal Hutta"
+    },
+    "warrant": {
+      "entry": "the custody authorization",
+      "hook": "An unmarked escort presents a custody order. The seal looks right, but the paper smells of fresh solvent.",
+      "record": "custody slate",
+      "subject": "escort captain",
+      "title": "The borrowed badge",
+      "trace": "seal reader",
+      "witness": "intake clerk",
+      "zone": "any"
+    }
+  },
+  "officers": {
+    "closed": "AEGI012",
+    "cornered": "assigned hunter",
+    "evaluated": "AEGI011",
+    "referred": "AEGI019",
+    "remanded": "AEGI020",
+    "taken": "assigned hunter",
+    "tracked": "assigned hunter",
+    "warranted": "AEGI012"
+  },
+  "recipe": "investigation-bank-1161"
+}

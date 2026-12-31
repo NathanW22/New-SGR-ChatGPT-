@@ -7,7 +7,9 @@ const storyLocks = {
     'choir', 'till', 'prison', 'vault', 'cathedral', 'cantina',
     'desk', 'forge', 'temple', 'clan', 'boardroom', 'archive',
     'front', 'foundry', 'ice', 'jungle', 'station', 'shrine',
-    'referral', 'warrant', 'shotcaller', 'audit'
+    'referral', 'warrant', 'shotcaller', 'audit',
+    'pack', 'ashworks', 'anchor', 'escrow',
+    'refuge', 'deadletter', 'beacon', 'tithe'
   ],
   'pace': [
     'immediate', 'tight', 'patient', 'slow',
@@ -60,7 +62,15 @@ const storyRoster = {
   'referral': 'REPU001',
   'warrant': 'AEGI013',
   'shotcaller': 'BLAC006',
-  'audit': 'AEGI015'
+  'audit': 'AEGI015',
+  'pack': 'HUNT001',
+  'ashworks': 'REDR008',
+  'anchor': 'NOCT001',
+  'escrow': 'MERG002',
+  'refuge': 'EXIL001',
+  'deadletter': 'SHBR005',
+  'beacon': 'WAYF003',
+  'tithe': 'SHCO002'
 };
 
 const motives = {
@@ -124,6 +134,14 @@ String? environment(String location) {
   // dock reaches its own case instead of the generic keyword below.
   // The original six generic patterns keep their keywords and order.
   for (final e in {
+    'pack': 'wreck spine|scavenger exchange',
+    'ashworks': 'ash causeway|research annex|mustafar',
+    'anchor': 'anchor shoal|silent relay|unknown regions',
+    'escrow': 'bonded quay|contract escrow|free port',
+    'refuge': 'refuge rootline|lost fleet yard|endor',
+    'deadletter': 'dead-letter kiosk|quiet exchange booth',
+    'beacon': 'canopy beacon|shadowlands route|kashyyyk',
+    'tithe': 'tribute counting|night convoy muster|nal hutta',
     'shotcaller': 'yard cages|pod gallery',
     'audit': 'classification block|audit gallery',
     'referral': 'liaison annex|referral docket',

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:star_gate_runner/core/narrator_flags.dart' show selectFlags;
 import 'package:flutter/material.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:star_gate_runner/play.dart';
@@ -46,6 +47,58 @@ void main() {
       'choices': choices,
       'locationId': savedScene(checkpoint)['locationId']
     };
+  });
+  test('private flags match every fixture and never become scene state',
+      () async {
+    final fixture = jsonDecode(
+        File('test/fixtures/narrator_flags.json').readAsStringSync());
+    for (final item in fixture['examples']) {
+      final flag = selectFlags([item['flag']]).single;
+      expect(flag['fp'], item['expect_fp']);
+      expect(flag['id'], item['expect_id']);
+    }
+    for (final item in fixture['emission_cases']) {
+      expect(selectFlags(item['input']).length, item['expect_kept'],
+          reason: item['name']);
+    }
+    final flag = fixture['examples'][0]['flag'];
+    final data = {
+      ...reply,
+      'flags': [{}, flag, flag]
+    };
+    final next =
+        await continueCampaign(folder, Reply(data), checkpoint, 'Listen');
+    final file = folder.file('narrator_flags.jsonl');
+    final line = jsonDecode(file.readAsLinesSync().single);
+    expect(line['revision'], next['revision']);
+    expect(line['turn'], next['records']['clock_state']['turn']);
+    expect(jsonEncode(next), isNot(contains(flag['why'])));
+    expect(jsonEncode(narratorContext(next, 'Wait')),
+        isNot(contains(flag['why'])));
+    await expectLater(
+        continueCampaign(folder, Reply(data), checkpoint, 'Listen'),
+        throwsStateError);
+    expect(file.readAsLinesSync(), hasLength(1));
+  });
+  test('unwritable review log does not undo a scene', () async {
+    Directory(folder.file('narrator_flags.jsonl').path).createSync();
+    final next = await continueCampaign(
+        folder,
+        Reply({
+          ...reply,
+          'flags': [
+            {
+              'cat': 'tone',
+              'sev': 'med',
+              'engine': 'a',
+              'expect': 'b',
+              'why': 'c'
+            }
+          ]
+        }),
+        checkpoint,
+        'Listen');
+    expect(folder.load(), next);
   });
   test('Linked brief and narrator share a read-only public decision', () {
     final before = jsonEncode(checkpoint);
