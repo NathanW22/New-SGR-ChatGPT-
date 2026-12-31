@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.22.0
+# Star Gate Runner · 1.22.1
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## 1.22.1 · Galaxy and Windows development
+
+[Native client plan](docs/native-clients.md) · [Render the approved layout](skills/native-campaign.md). The linked Flutter screen uses the current folder, existing menu projections and verified art. Review linked save offline spends no turn. AI Linking Center tests a selected endpoint with synthetic input only. The target devices are Samsung Galaxy phones, Galaxy tablets and Windows 11 Pro. This is Flutter source. Native installers, automatic sync and live model qualification remain open.
 
 ## 1.22.0 · Returning contacts
 
@@ -234,7 +238,7 @@ See [milestone notes](docs/narrative-integration.md). Flutter AI play now receiv
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 
 ## UI Edit Mode
-See [UI Edit Mode](docs/ui-edit-mode.md). Folder configuration and narrator protocol; native rendering pending.
+See [UI Edit Mode](docs/ui-edit-mode.md). Folder configuration and narrator protocol; native folder rendering covers the header, observed portrait, resource meters, actions and registered menu visibility.
 
 ### 1.5.3 Seamless Contacts
 Offline read-only contact viewer: `python tools/seamless_contacts.py --save /path/gamesave --html /path/contacts.html`. It embeds matching archived portraits and supports local expansion, search and four tabs. Native Flutter and the existing communication workflow are unchanged. Test with `SGR_TEST_SAVE=/path/gamesave python tools/test_seamless_contacts.py` (Playwright and Chromium required).

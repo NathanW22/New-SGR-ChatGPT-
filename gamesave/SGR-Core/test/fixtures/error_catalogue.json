@@ -2,11 +2,11 @@
  "meta": {
   "table": "error_catalogue",
   "status": "catalogue + rewrites spec; Muse-owned messages rewritten in place, game-code strings mapped here for ChatGPT to apply",
-  "stamp": "last reviewed against main 1.22.0+44 (7db4089), 2026-12-31",
+  "stamp": "last reviewed against 1.22.1+45 (base e6daf34), 2026-12-31",
   "measured": {
-   "sites": 745,
-   "unique_messages": 701,
-   "under_25_chars": 307,
+   "sites": 747,
+   "unique_messages": 703,
+   "under_25_chars": 308,
    "scan_1_14": "449 strings, 241 under 25 chars, 36 actionable (scan method); growth since is 1.15/1.16 host code"
   },
   "rule": "Every host-facing error names what failed and the next action a host AI or player can take. A bare 'Invalid X' is a recovery dead end. New require/throw literals must add a catalogue row (validator-enforced)."
@@ -1024,7 +1024,7 @@
   {
    "error": "Empty narrator response",
    "sites": [
-    "lib/narrator.dart:66"
+    "lib/narrator.dart:78"
    ],
    "category": "state",
    "actionable": "Empty narrator response. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1873,7 +1873,7 @@
   {
    "error": "Invalid contact decision",
    "sites": [
-    "lib/narrator.dart:116"
+    "lib/narrator.dart:128"
    ],
    "category": "validation",
    "actionable": "Invalid contact decision. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2219,7 +2219,7 @@
   {
    "error": "Invalid opening",
    "sites": [
-    "lib/narrator.dart:94"
+    "lib/narrator.dart:106"
    ],
    "category": "validation",
    "actionable": "Narrator scene rejected: prose must be non-empty with six distinct choices at the stamped location. Retry the turn; if it repeats, check the narrator contract salvage cases."
@@ -3247,7 +3247,7 @@
   {
    "error": "Model required",
    "sites": [
-    "lib/narrator.dart:19"
+    "lib/narrator.dart:23"
    ],
    "category": "input",
    "actionable": "Model required. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3672,7 +3672,7 @@
   {
    "error": "Provider HTTP ${res.statusCode}",
    "sites": [
-    "lib/narrator.dart:53"
+    "lib/narrator.dart:65"
    ],
    "category": "input",
    "actionable": "Provider HTTP ${res.statusCode}. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3803,10 +3803,18 @@
   {
    "error": "Reload before acting",
    "sites": [
-    "lib/play.dart:243"
+    "lib/play.dart:270"
    ],
    "category": "state",
    "actionable": "Reload before acting. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Remote endpoints require HTTPS",
+   "sites": [
+    "lib/narrator.dart:21"
+   ],
+   "category": "input",
+   "actionable": "Remote endpoints require HTTPS. Enter a trusted HTTPS server or use a keyless model on this device."
   },
   {
    "error": "Repair hull or resolve unavailable crew",
@@ -4689,6 +4697,14 @@
    ],
    "category": "state",
    "actionable": "Unexpected save entry. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Unexpected test response",
+   "sites": [
+    "lib/narrator.dart:30"
+   ],
+   "category": "input",
+   "actionable": "Unexpected test response. Verify the selected model and message format, then run the connection test again."
   },
   {
    "error": "Unfinished campaign switch",

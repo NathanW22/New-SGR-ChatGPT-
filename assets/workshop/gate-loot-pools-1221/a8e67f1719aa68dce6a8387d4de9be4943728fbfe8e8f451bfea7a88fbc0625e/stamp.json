@@ -1,0 +1,57 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/sheet_export.json",
+      "sha256": "44bea9892b0e7a3dac8e135407771250b6c408d4cad316ab911b1e92785a9bd2",
+      "size": 302917
+    },
+    {
+      "path": "inputs/001/sheet_export.stamp.json",
+      "sha256": "27aad165c335209eb44855df1632cfed7d9212803c5275f081253abd0e29f248",
+      "size": 726
+    },
+    {
+      "path": "inputs/002/polish_pack.json",
+      "sha256": "5ce1368ad8c46a8f8714b30eca730f136b0544aac6bdb0beeec7eda5ea5b18b3",
+      "size": 42586
+    }
+  ],
+  "output": {
+    "path": "output/gate_loot_pools.json",
+    "sha256": "8bc790ff5ee4dc708954f1b2027a07c40e16b8c049fc5948ab065f31666b7ab9",
+    "size": 98338
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/gear_import.py",
+    "sha256": "f28b62c3c98409e57efc6ff5fa38d7acebd9a069175f7764fdece5d209117b6a",
+    "size": 33355
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B tools/gear_import.py with the pinned export, then repeat with --check. Keep conversion fixtures out of runtime equipment.",
+    "name": "gate-loot-pools-1221",
+    "provenance": "source",
+    "roles": {
+      "data": "Verified gear data."
+    },
+    "settings": {
+      "paths": [
+        "test/fixtures/sheet_export.json",
+        "test/fixtures/sheet_export.stamp.json",
+        "test/fixtures/polish_pack.json"
+      ],
+      "release": "1.22.1",
+      "source": "tools/gear_import.py",
+      "target": "assets/gate_loot_pools.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Preserve the reviewed game entries and regenerate metadata.",
+        "role": "data",
+        "skill": "gate-loot-pools-181@af87b986140cc2e1c1a051c9d8eb1d58d404f0acef6bf171360c12bf6a379db3"
+      }
+    ]
+  }
+}

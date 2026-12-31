@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.22.0** · **Next milestone 1.23.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.22.1** · **Next milestone 1.23.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -41,6 +41,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | **1.20.4** | [Public rotation, draw replay and 36 engine cases](skills/public-rotation.md) |
 | **1.21.0** | [Independent journeys, route delays, earned travel efficiencies and public encounters](docs/transit.md) |
 | **1.22.0** | [Reunions](docs/reunions.md), bounded private context, shared action checks and class generation |
+| **1.22.1** | [Galaxy phone, tablet and Windows development plan](docs/native-clients.md), linked layout, offline review and session narrator tests |
 | **1.23.0** | Versioned generator inputs and compatibility across existing saves |
 | **2.0.0** | **The Living Galaxy** · release the integrated director after end-to-end compatibility checks |
 
@@ -82,7 +83,9 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-TRIGGERS | 1.20.4 | shipped | SGR-LEADS | Rotate public incidents using saved history | tools/trigger_automation.py, tools/public_events.py, skills/public_events_121.py, tools/test_rotation.py, docs/trigger-automation.md |
 | SGR-PURSUITS | 1.21.0 | shipped | SGR-TRIGGERS | Independent journeys and public encounters | tools/transit.py, tools/transit_demo.py, tools/test_transit.py, tools/pursuits.py, docs/transit.md, tools/flight.py, tools/world_sim.py, tools/ambitions.py, tools/public_events.py, tools/journeys.py, tools/regions.py |
 | SGR-REUNIONS | 1.22.0 | shipped | SGR-PURSUITS | Reunions and shared resolution | tools/pursuits.py, tools/test_reunions.py, docs/reunions.md, tools/spotlight.py, lib/core/spotlight.dart, lib/core/action_director.dart, lib/core/campaign_play.dart, tools/decision.py |
+| SGR-NATIVE | 1.22.1 | shipped | SGR-PARITY | Scaled linked campaign and provider setup in Flutter source | docs/native-clients.md, skills/native-campaign.md, lib/main.dart, lib/ai_center.dart, lib/campaign_deck.dart, lib/play.dart, lib/narrator.dart, lib/contacts.dart, lib/core/contact_book.dart, test/native_deck_test.dart, test/narrator_transport_test.dart, tools/native_preview_test.dart |
 | SGR-GEN-COMPAT | 1.23.0 | planned | SGR-REUNIONS | Versioned generation and compatibility | tools/generate.dart, lib/core/npc_compiler.dart, lib/core/gear_tables.dart, lib/core/gate.dart, skills/class_options_122.py, tools/test_class_menu.py |
+| SGR-DEVICE-TRANSFER | 2.0.0 | proposed | SGR-NATIVE, SGR-GEN-COMPAT | Validate local import and private continuation on Galaxy and Windows | docs/native-clients.md, tools/campaign_handoff.py, lib/core/campaign_folder.dart |
 | SGR-GALAXY | 2.0.0 | planned | SGR-GEN-COMPAT | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |
 | SGR-ATLAS | 1.12.1 | shipped | SGR-BANK | Validate species and distinguish regions from named locations | assets/seed.json, tools/cross_reference.py, lib/core/sites.dart, tools/test_cross_reference.py, docs/data-authoring.md, skills/corellia.py, tools/corellia.py, lib/core/corellia.dart, lib/core/civic.dart, lib/core/network.dart, lib/core/front.dart, lib/core/narrative_context.dart, test/corellia_test.dart, tools/test_corellia.py, docs/corellia.md, skills/accord_roster.json, docs/aegis-accord.md, test/fixtures/aegis_accord.json |
 
@@ -110,6 +113,8 @@ The IDs below are stable across versions. This table drives the read-only planni
 - **SGR-TRIGGERS** — Verify 32 cause and trait pairs, 22 automation examples, all 36 D-015 cases and unchanged saved incidents.
 - **SGR-PURSUITS** — Require evidence, motive and route independently of traits. Test stale efficiency quotes, replay, cost floors and linked parity. Find, miss or abandon a lead without privileged knowledge. Test routes, surprise, public responses, participant availability and a quiet day.
 - **SGR-REUNIONS** — Revisit an old contact without repeating a disclosure. Compare authorized actions, outcomes and privacy across hosts.
+- **SGR-NATIVE** — Review all eight panels from compact and expanded windows, preserve draft text and the ledger, verify both narrator formats on loopback and render three development previews. Device packages remain separate.
+- **SGR-DEVICE-TRANSFER** — Round-trip a verified campaign through Android and Windows. Test simultaneous edits, offline play, interrupted upload, revoked access, rollback and signed distribution using [the device gates](docs/native-clients.md).
 - **SGR-GEN-COMPAT** — Verify equivalent legacy draws, reject ambiguous aliases, validate every gear reference, test legal faction locks and keep private fields out of previews. Re-pin only after comparing the complete source export.
 - **SGR-GALAXY** — Follow one investigation across a journey, a faction deadline and a later reunion. Verify independent world changes, witnesses, costs and six contextual choices plus a write-in. Repeat in a fresh chat and the native client from the same complete game archive.
 - **SGR-PARITY** — Extend the approved Intel, Galaxy, Missions, Ship and History views with the same observation limits. Run a fixed campaign through a decision, interruption, export and fresh import. Compare clock, resources, actors, known facts, pending choices and UI. Exercise both hosts and report unsupported differences. Require two consecutive migration passes without drift.

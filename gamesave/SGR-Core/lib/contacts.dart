@@ -9,7 +9,8 @@ const _gold = Color(0xffe8c488),
 
 class ContactScreen extends StatefulWidget {
   final JsonMap book;
-  const ContactScreen({super.key, required this.book});
+  final bool readOnly;
+  const ContactScreen({super.key, required this.book, this.readOnly = false});
   @override
   State<ContactScreen> createState() => _ContactsState();
 }
@@ -99,7 +100,7 @@ class _ContactsState extends State<ContactScreen> {
                                   if (c['blocked'] != null)
                                     Text(c['blocked'],
                                         style: const TextStyle(color: _mist))
-                                  else
+                                  else if (!widget.readOnly)
                                     FilledButton.icon(
                                         style: FilledButton.styleFrom(
                                             backgroundColor: _gold,

@@ -37,9 +37,9 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
         files = list(dict.fromkeys([*files, 'tools/pursuits.py', 'tools/transit.py', 'tools/trait_lab.py', 'test/fixtures/trait_bank.v1.json']))
     if 'tools/public_events.py' in files and target!='assets/public_events.json':
         files=list(dict.fromkeys([*files,'tools/trigger_automation.py','assets/public_events.json']))
-    spec = dict(name=name+'-1220', kind=kind, tool='Dart 3.14.4 and Python 3',
+    spec = dict(name=name+'-1221', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.22.0'))
+                settings=dict(paths=files, source=source, target=target, release='1.22.1'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
@@ -90,6 +90,13 @@ local = freeze('seamless-contacts','tools/preview/seamless_contacts.html','tools
                'Render public records with tools/seamless_contacts.py. Embed only last observed artwork and the local relay draft.',
                {'layout':'Inline mobile overview, four tabs and reversible navigation.'},
                [dict(skill=screen,role='layout',how='Use the same public fields and relay contract.')])
+freeze('native-campaign','lib/campaign_deck.dart','tools/native_preview_test.dart',
+       ['skills/native-campaign.md','docs/native-clients.md','lib/play.dart','lib/main.dart','lib/ai_center.dart',
+        'lib/contacts.dart','lib/narrator.dart','lib/core/contact_book.dart','lib/core/campaign_play.dart','pubspec.yaml',
+        'test/native_deck_test.dart','test/campaign_folder_test.dart','test/narrator_transport_test.dart'],
+       'Follow skills/native-campaign.md. Render the linked layout with local private inputs. Keep screenshots, endpoint secrets and saves outside the workshop.',
+       {'layout':'Adaptive player card and campaign menus.','workflow':'Offline review and separate synthetic narrator check.'},
+       [dict(skill=screen,role='layout',how='Use verified observed artwork and public local dossier navigation.')])
 trial=freeze('field-trial','docs/SGR-Field-Trial.html','tools/field_trial.py',
        ['tools/preview/field-trial.html','tools/progression.py','tools/campaign_save.py','tools/world_sim.py'],
        'Build both equipment branches with python3 tools/field_trial.py using the linked combat resolver.',
@@ -149,7 +156,7 @@ freeze('class-options','lib/core/class_options.dart','skills/class_options_122.p
 freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
        ['lib/creator.dart','test/class_build_test.dart','tools/test_class_menu.py','tools/test_reunions.py','test/reunions_test.dart','test/fixtures/reunion_evidence.v1.json','docs/reunions.md','docs/creation-defaults.md','tools/test_transit.py','tools/transit_demo.py','docs/transit.md','docs/start-here.md','tools/test_trigger_automation.py','tools/test_rotation.py','test/fixtures/trigger_automation.v1.json',
         'test/fixtures/local_leads.v1.json','test/fixtures/intervention_time.v1.json',
-        'test/fixtures/table_manifest.v1.json','tools/host.dart','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.22.0.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
+        'test/fixtures/table_manifest.v1.json','tools/host.dart','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.22.1.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
         'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',
         'pubspec.yaml','pubspec.lock','tools/HOST-LICENSES.txt','lib/narrator.dart',*core],
        'On Linux x64 run flutter pub get with the locked packages and python3 tools/build_host.py using Dart 3.14.4. Retain original binary for byte identity.',

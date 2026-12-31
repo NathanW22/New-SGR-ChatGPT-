@@ -1,6 +1,6 @@
 # Sheet conversion fixtures
 
-> Stamp: last reviewed against main 1.22.0+44 (7db4089), 2026-12-31.
+> Stamp: last reviewed against main 1.22.1+45 (e6daf34), 2026-12-31.
 
 Provisional data in test fixtures until the receiving code exists
 (`docs/parallel-development.md`). Nothing in the engine reads these
