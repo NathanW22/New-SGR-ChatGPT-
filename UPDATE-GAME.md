@@ -1,4 +1,6 @@
-# SGR 1.17.0 · Update game
+# SGR 1.18.0 · Update game
+
+After a process interruption check for an adjacent switch receipt. Follow [campaign recovery](docs/recovery.md) before retrying the update. Preview with `--recover-switch --check`, then use `--recover-switch` only after closing all writers. Never reconstruct a missing snapshot from loose files.
 
 **Trigger** — When the player says **update game** and attaches an SGR release ZIP, pause narration and perform maintenance. This is an out-of-story command. Spend no turn, advance no clock and make no player decisions. The file-enabled AI host performs the update. The in-game narrator cannot install an attachment.
 
@@ -9,8 +11,8 @@
 3. Use Python 3.11 or later. Existing SQLite Gates and Dispatch replays also use Dart on PATH. From the trusted matching release, run the check and then apply on success. Replace the two paths with the actual files.
 
 ```sh
-python3 tools/update_game.py --zip /path/SGR-1.17.0.zip --save /path/current-save --check
-python3 tools/update_game.py --zip /path/SGR-1.17.0.zip --save /path/current-save
+python3 tools/update_game.py --zip /path/SGR-1.18.0.zip --save /path/current-save --check
+python3 tools/update_game.py --zip /path/SGR-1.18.0.zip --save /path/current-save
 ```
 
 4. Confirm the success result and read `SGR-RESUME.json`. Use the complete new `SGR-Core/` inside the current save for game rules, generation and tools. Save state takes precedence over example and seed data. Retain the sibling backup. For an uploaded copy, return a new private ZIP of the updated campaign and keep the original upload intact. For a writable local campaign, report the saved path and backup.
@@ -35,10 +37,10 @@ Follow [the rebuild procedure](docs/rebuild.md). Verify the [progression ledger]
 
 For an explicitly requested rollback, close the app and run `python3 tools/update_game.py --save /path/current-save --rollback`. It checks the backup fingerprint and retains the later campaign separately.
 
-| Change | Next version from 1.17.0 |
+| Change | Next version from 1.18.0 |
 | --- | --- |
-| Small fix, data expansion or polish | 1.17.1 |
-| Substantial feature within one system | 1.18.0 |
+| Small fix, data expansion or polish | 1.18.1 |
+| Substantial feature within one system | 1.19.0 |
 | Major change affecting the whole game | 2.0.0 |
 
 Increment only the relevant number and reset the numbers to its right. Run `python3 tools/package_release.py --next small`, `--next feature` or `--next major` to calculate the number. Update the package, updater, runtime and preview version together. Rebuild the preview, run python3 tools/preview/build_contacts.py, python3 tools/last_call.py, python3 tools/field_trial.py, python3 tools/ninth_berth.py, python3 tools/refresh_dispatch.py, python3 tools/register_release.py and python3 tools/skill_index.py --write, verify the asset archive, run tests and stage the internal core with `python3 tools/package_release.py`. Never reuse a version for different release contents.

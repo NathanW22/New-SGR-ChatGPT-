@@ -2,10 +2,10 @@
  "meta": {
   "table": "error_catalogue",
   "status": "catalogue + rewrites spec; Muse-owned messages rewritten in place, game-code strings mapped here for ChatGPT to apply",
-  "stamp": "last reviewed against main 1.17.0+35 (ea0225e), 2026-12-30",
+  "stamp": "last reviewed against main 1.18.0+36 (3dcb2b1), 2026-12-30",
   "measured": {
-   "sites": 639,
-   "unique_messages": 618,
+   "sites": 661,
+   "unique_messages": 627,
    "under_25_chars": 286,
    "scan_1_14": "449 strings, 241 under 25 chars, 36 actionable (scan method); growth since is 1.15/1.16 host code"
   },
@@ -23,7 +23,7 @@
   {
    "error": "A gameplay action is required",
    "sites": [
-    "lib/core/campaign_play.dart:224"
+    "lib/core/campaign_play.dart:248"
    ],
    "category": "input",
    "actionable": "A gameplay action is required. Supply the missing or corrected value named above and retry; no turn spent."
@@ -63,7 +63,7 @@
   {
    "error": "Action ID reused with different payload",
    "sites": [
-    "tools/campaign_save.py:136"
+    "tools/campaign_save.py:137"
    ],
    "category": "state",
    "actionable": "This action_id already committed different content. Use a new unique action_id for the new action; exact retries of the same payload are safe."
@@ -111,7 +111,7 @@
   {
    "error": "Already initialized",
    "sites": [
-    "tools/campaign_save.py:107"
+    "tools/campaign_save.py:108"
    ],
    "category": "state",
    "actionable": "Already initialized. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -205,9 +205,17 @@
    "actionable": "Attribute $key must be 1–100. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Authoritative campaign snapshot missing",
+   "sites": [
+    "tools/update_game.py:209"
+   ],
+   "category": "save_integrity",
+   "actionable": "Authoritative campaign snapshot missing. Restore a verified complete game. Do not reconstruct turns from loose files."
+  },
+  {
    "error": "Backfill verification failed",
    "sites": [
-    "tools/update_game.py:222"
+    "tools/update_game.py:227"
    ],
    "category": "state",
    "actionable": "Backfill verification failed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -215,7 +223,8 @@
   {
    "error": "Backup missing or changed",
    "sites": [
-    "tools/update_game.py:380"
+    "tools/update_game.py:369",
+    "tools/update_game.py:473"
    ],
    "category": "concurrency",
    "actionable": "Backup missing or changed. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -294,10 +303,27 @@
    "actionable": "CSV may be a later branch. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Campaign changed after interrupted switch",
+   "sites": [
+    "tools/update_game.py:367"
+   ],
+   "category": "save_integrity",
+   "actionable": "Campaign changed after interrupted switch. Keep both copies. Inspect their checkpoints before resuming either branch."
+  },
+  {
+   "error": "Campaign changed during diagnosis",
+   "sites": [
+    "tools/portable.py:27",
+    "tools/recovery.py:50"
+   ],
+   "category": "save_integrity",
+   "actionable": "Campaign changed during diagnosis. Close active sessions and inspect the current campaign again."
+  },
+  {
    "error": "Campaign changed during export",
    "sites": [
     "tools/campaign_handoff.py:90",
-    "tools/portable.py:76"
+    "tools/portable.py:82"
    ],
    "category": "concurrency",
    "actionable": "Campaign changed during export. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -305,7 +331,7 @@
   {
    "error": "Campaign changed during resume",
    "sites": [
-    "tools/chat_entry.py:59"
+    "tools/chat_entry.py:66"
    ],
    "category": "concurrency",
    "actionable": "Campaign changed during resume. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -313,7 +339,7 @@
   {
    "error": "Campaign changed. Reopen Play before acting.",
    "sites": [
-    "lib/core/campaign_play.dart:229"
+    "lib/core/campaign_play.dart:253"
    ],
    "category": "concurrency",
    "actionable": "Campaign changed under Play. Reopen Play to load the current revision before acting; no turn was spent."
@@ -321,7 +347,7 @@
   {
    "error": "Campaign is locked",
    "sites": [
-    "lib/core/campaign_play.dart:226"
+    "lib/core/campaign_play.dart:250"
    ],
    "category": "concurrency",
    "actionable": "Another host holds the campaign write lock. Close the other host or wait for its commit to finish; never remove a live lock."
@@ -329,7 +355,7 @@
   {
    "error": "Campaign writer lock present",
    "sites": [
-    "tools/update_game.py:208"
+    "tools/recovery.py:10"
    ],
    "category": "concurrency",
    "actionable": "Campaign writer lock present. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -433,7 +459,7 @@
   {
    "error": "Character mismatch",
    "sites": [
-    "tools/campaign_save.py:46"
+    "tools/campaign_save.py:47"
    ],
    "category": "validation",
    "actionable": "Character mismatch. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -457,8 +483,8 @@
   {
    "error": "Checkpoint changed during inspection",
    "sites": [
-    "tools/chat_entry.py:106",
-    "tools/chat_entry.py:51"
+    "tools/chat_entry.py:113",
+    "tools/chat_entry.py:58"
    ],
    "category": "concurrency",
    "actionable": "Checkpoint changed during inspection. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -482,7 +508,7 @@
   {
    "error": "Choose a fresh directory outside the save",
    "sites": [
-    "tools/chat_entry.py:155"
+    "tools/chat_entry.py:163"
    ],
    "category": "input",
    "actionable": "Choose a fresh directory outside the save. Select an unused sibling folder outside the active gamesave directory."
@@ -562,7 +588,7 @@
   {
    "error": "Close SGR and finish pending database writes first",
    "sites": [
-    "tools/update_game.py:316"
+    "tools/update_game.py:393"
    ],
    "category": "concurrency",
    "actionable": "Close SGR and finish pending database writes first. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -570,7 +596,7 @@
   {
    "error": "Close SGR before restoring",
    "sites": [
-    "tools/update_game.py:382"
+    "tools/update_game.py:475"
    ],
    "category": "state",
    "actionable": "Close SGR before restoring. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -586,7 +612,7 @@
   {
    "error": "Commit verification failed",
    "sites": [
-    "tools/campaign_save.py:229"
+    "tools/campaign_save.py:230"
    ],
    "category": "state",
    "actionable": "Commit verification failed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -610,7 +636,8 @@
   {
    "error": "Concurrent change detected",
    "sites": [
-    "tools/update_game.py:360"
+    "tools/update_game.py:445",
+    "tools/update_game.py:484"
    ],
    "category": "state",
    "actionable": "Concurrent change detected. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -787,7 +814,7 @@
   {
    "error": "Different packages have the same version",
    "sites": [
-    "tools/update_game.py:328"
+    "tools/update_game.py:405"
    ],
    "category": "save_integrity",
    "actionable": "Different packages have the same version. Stop and restore from campaign_previous.json or a backup ZIP; do not hand-edit the snapshot."
@@ -1051,7 +1078,7 @@
   {
    "error": "Existing untracked update folder requires review",
    "sites": [
-    "tools/update_game.py:322"
+    "tools/update_game.py:399"
    ],
    "category": "state",
    "actionable": "Existing untracked update folder requires review. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1059,7 +1086,7 @@
   {
    "error": "Existing, local save folder required",
    "sites": [
-    "tools/update_game.py:311"
+    "tools/update_game.py:385"
    ],
    "category": "input",
    "actionable": "Existing, local save folder required. Supply the missing or corrected value named above and retry; no turn spent."
@@ -1171,7 +1198,9 @@
   {
    "error": "Final verification failed",
    "sites": [
-    "tools/update_game.py:362"
+    "tools/update_game.py:375",
+    "tools/update_game.py:448",
+    "tools/update_game.py:450"
    ],
    "category": "state",
    "actionable": "Final verification failed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1179,7 +1208,7 @@
   {
    "error": "Finish or cancel pending UI edits first",
    "sites": [
-    "tools/portable.py:28"
+    "tools/portable.py:30"
    ],
    "category": "concurrency",
    "actionable": "Finish or cancel pending UI edits first. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -1187,7 +1216,7 @@
   {
    "error": "Finish the UI edit first",
    "sites": [
-    "tools/chat_entry.py:148"
+    "tools/chat_entry.py:156"
    ],
    "category": "save_integrity",
    "actionable": "Finish the UI edit first. Apply or cancel the layout change before starting a transfer."
@@ -1275,7 +1304,7 @@
   {
    "error": "Gate context mismatch",
    "sites": [
-    "tools/campaign_save.py:81"
+    "tools/campaign_save.py:82"
    ],
    "category": "validation",
    "actionable": "Gate context mismatch. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1299,7 +1328,7 @@
   {
    "error": "Gate state mismatch",
    "sites": [
-    "tools/campaign_save.py:78"
+    "tools/campaign_save.py:79"
    ],
    "category": "validation",
    "actionable": "Gate state mismatch. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1315,7 +1344,7 @@
   {
    "error": "History must be append-only",
    "sites": [
-    "tools/campaign_save.py:183"
+    "tools/campaign_save.py:184"
    ],
    "category": "state",
    "actionable": "History must be append-only. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -1435,7 +1464,8 @@
   {
    "error": "Installed file mismatch",
    "sites": [
-    "tools/update_game.py:341"
+    "tools/update_game.py:419",
+    "tools/update_game.py:438"
    ],
    "category": "validation",
    "actionable": "Installed file mismatch. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1518,7 +1548,7 @@
   {
    "error": "Invalid Gate",
    "sites": [
-    "tools/campaign_save.py:80"
+    "tools/campaign_save.py:81"
    ],
    "category": "validation",
    "actionable": "Invalid Gate. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1566,7 +1596,7 @@
   {
    "error": "Invalid action ledger",
    "sites": [
-    "tools/campaign_save.py:90"
+    "tools/campaign_save.py:91"
    ],
    "category": "validation",
    "actionable": "Invalid action ledger. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -1614,7 +1644,9 @@
   {
    "error": "Invalid backup reference",
    "sites": [
-    "tools/update_game.py:377"
+    "tools/update_game.py:355",
+    "tools/update_game.py:358",
+    "tools/update_game.py:470"
    ],
    "category": "validation",
    "actionable": "Invalid backup reference. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2136,7 +2168,7 @@
   {
    "error": "Invalid record type",
    "sites": [
-    "tools/campaign_save.py:40"
+    "tools/campaign_save.py:41"
    ],
    "category": "validation",
    "actionable": "Invalid record type. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2304,7 +2336,7 @@
   {
    "error": "Invalid snapshot checksum/schema",
    "sites": [
-    "tools/campaign_save.py:89"
+    "tools/campaign_save.py:90"
    ],
    "category": "save_integrity",
    "actionable": "Save snapshot failed checksum/schema. Stop: do not edit campaign_state.json by hand. Restore campaign_previous.json or a backup ZIP, then resume and verify."
@@ -2400,7 +2432,7 @@
   {
    "error": "Invalid turn progression",
    "sites": [
-    "tools/campaign_save.py:181"
+    "tools/campaign_save.py:182"
    ],
    "category": "validation",
    "actionable": "Invalid turn progression. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2408,7 +2440,7 @@
   {
    "error": "Invalid world cursor",
    "sites": [
-    "tools/campaign_save.py:75",
+    "tools/campaign_save.py:76",
     "tools/world_sim.py:110"
    ],
    "category": "validation",
@@ -2417,7 +2449,7 @@
   {
    "error": "Invalid world ledger",
    "sites": [
-    "tools/campaign_save.py:76"
+    "tools/campaign_save.py:77"
    ],
    "category": "validation",
    "actionable": "Invalid world ledger. Compare the named record against the committed save and fix it in a reviewed proposal; do not patch the snapshot directly."
@@ -2457,7 +2489,7 @@
   {
    "error": "Investigation records require a reviewed decision",
    "sites": [
-    "tools/campaign_save.py:171"
+    "tools/campaign_save.py:172"
    ],
    "category": "state",
    "actionable": "Investigation records require a reviewed decision. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -2505,7 +2537,7 @@
   {
    "error": "Keep updater and attached ZIP outside the save",
    "sites": [
-    "tools/update_game.py:313"
+    "tools/update_game.py:387"
    ],
    "category": "state",
    "actionable": "Keep updater and attached ZIP outside the save. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -2574,6 +2606,14 @@
    ],
    "category": "state",
    "actionable": "Linked portrait directory. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Linked projection requires manual review",
+   "sites": [
+    "tools/recovery.py:23"
+   ],
+   "category": "save_integrity",
+   "actionable": "Linked projection requires manual review. Use an isolated local copy with regular files to run recovery."
   },
   {
    "error": "Linked save directory",
@@ -2658,7 +2698,7 @@
   {
    "error": "Manage separately from gameplay",
    "sites": [
-    "tools/campaign_save.py:148"
+    "tools/campaign_save.py:149"
    ],
    "category": "state",
    "actionable": "Manage separately from gameplay. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -2682,7 +2722,7 @@
   {
    "error": "Migration did not converge",
    "sites": [
-    "tools/update_game.py:345"
+    "tools/update_game.py:423"
    ],
    "category": "state",
    "actionable": "Migration did not converge. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -2706,7 +2746,7 @@
   {
    "error": "Missing action ID",
    "sites": [
-    "tools/campaign_save.py:132"
+    "tools/campaign_save.py:133"
    ],
    "category": "input",
    "actionable": "Missing action ID. Supply the missing or corrected value named above and retry; no turn spent."
@@ -2722,7 +2762,7 @@
   {
    "error": "Missing campaign records",
    "sites": [
-    "tools/campaign_save.py:39"
+    "tools/campaign_save.py:40"
    ],
    "category": "input",
    "actionable": "Missing campaign records. Supply the missing or corrected value named above and retry; no turn spent."
@@ -2738,7 +2778,7 @@
   {
    "error": "Missing committed action event",
    "sites": [
-    "tools/campaign_save.py:184"
+    "tools/campaign_save.py:185"
    ],
    "category": "input",
    "actionable": "Missing committed action event. Supply the missing or corrected value named above and retry; no turn spent."
@@ -2778,7 +2818,7 @@
   {
    "error": "Missing event ledger",
    "sites": [
-    "tools/campaign_save.py:53"
+    "tools/campaign_save.py:54"
    ],
    "category": "input",
    "actionable": "Missing event ledger. Supply the missing or corrected value named above and retry; no turn spent."
@@ -2802,7 +2842,7 @@
   {
    "error": "Missing location",
    "sites": [
-    "tools/campaign_save.py:47"
+    "tools/campaign_save.py:48"
    ],
    "category": "input",
    "actionable": "Missing location. Supply the missing or corrected value named above and retry; no turn spent."
@@ -2818,7 +2858,7 @@
   {
    "error": "Missing mortality state",
    "sites": [
-    "tools/campaign_save.py:48"
+    "tools/campaign_save.py:49"
    ],
    "category": "input",
    "actionable": "Missing mortality state. Supply the missing or corrected value named above and retry; no turn spent."
@@ -2858,7 +2898,7 @@
   {
    "error": "Missing or linked game file",
    "sites": [
-    "tools/portable.py:67"
+    "tools/portable.py:73"
    ],
    "category": "input",
    "actionable": "Missing or linked game file. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3043,6 +3083,14 @@
    "actionable": "No observed appearance. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "No trusted recovery marker",
+   "sites": [
+    "tools/update_game.py:350"
+   ],
+   "category": "save_integrity",
+   "actionable": "No trusted recovery marker. Check the original folder location and retain all backups for manual review."
+  },
+  {
    "error": "No witness or origin",
    "sites": [
     "lib/core/network.dart:123"
@@ -3109,7 +3157,7 @@
   {
    "error": "Outdated equipment proposal",
    "sites": [
-    "tools/campaign_save.py:150"
+    "tools/campaign_save.py:151"
    ],
    "category": "state",
    "actionable": "Outdated equipment proposal. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3133,7 +3181,7 @@
   {
    "error": "Package verification failed",
    "sites": [
-    "tools/portable.py:74"
+    "tools/portable.py:80"
    ],
    "category": "state",
    "actionable": "Package verification failed. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3142,9 +3190,10 @@
    "error": "Pending campaign writes",
    "sites": [
     "tools/campaign_handoff.py:54",
-    "tools/campaign_save.py:133",
-    "tools/campaign_save.py:94",
-    "tools/update_game.py:213"
+    "tools/campaign_save.py:134",
+    "tools/campaign_save.py:95",
+    "tools/recovery.py:12",
+    "tools/update_game.py:218"
    ],
    "category": "concurrency",
    "actionable": "A previous write did not finish projecting. Inspect the snapshot first, then run repair-projections; do not start a new commit until it clears."
@@ -3160,7 +3209,7 @@
   {
    "error": "Pending save writes",
    "sites": [
-    "tools/chat_entry.py:40",
+    "tools/chat_entry.py:47",
     "tools/check_integration.py:50"
    ],
    "category": "concurrency",
@@ -3169,7 +3218,7 @@
   {
    "error": "Pending writes",
    "sites": [
-    "tools/campaign_save.py:108"
+    "tools/campaign_save.py:109"
    ],
    "category": "concurrency",
    "actionable": "Pending writes. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -3185,7 +3234,7 @@
   {
    "error": "Preview this exact decision before commit",
    "sites": [
-    "tools/chat_entry.py:166"
+    "tools/chat_entry.py:174"
    ],
    "category": "state",
    "actionable": "Preview this exact decision before commit. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3209,7 +3258,7 @@
   {
    "error": "Private review only. Use actors --host [NPC_ID]",
    "sites": [
-    "tools/chat_entry.py:130"
+    "tools/chat_entry.py:137"
    ],
    "category": "state",
    "actionable": "Private review only. Use actors --host [NPC_ID]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3311,6 +3360,14 @@
    "actionable": "Reconcile legacy level, progress toward the next level and unspent AP before migrating. Check the current balance with /character, then choose an option the character can afford; no turn spent."
   },
   {
+   "error": "Recovered copy failed inspection",
+   "sites": [
+    "tools/portable.py:42"
+   ],
+   "category": "save_integrity",
+   "actionable": "Recovered copy failed inspection. Keep your source. Verify the engine and source snapshot before retrying."
+  },
+  {
    "error": "Refresh scene after checkpoint change",
    "sites": [
     "tools/spotlight.py:98"
@@ -3329,7 +3386,7 @@
   {
    "error": "Refusing downgrade or unrecognized update record",
    "sites": [
-    "tools/update_game.py:324"
+    "tools/update_game.py:401"
    ],
    "category": "state",
    "actionable": "Refusing downgrade or unrecognized update record. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3505,7 +3562,7 @@
   {
    "error": "Resolve the flight decision",
    "sites": [
-    "tools/campaign_save.py:166"
+    "tools/campaign_save.py:167"
    ],
    "category": "state",
    "actionable": "Resolve the flight decision. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3521,7 +3578,7 @@
   {
    "error": "Resource exceeds maximum",
    "sites": [
-    "tools/campaign_save.py:52"
+    "tools/campaign_save.py:53"
    ],
    "category": "state",
    "actionable": "Resource exceeds maximum. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3609,7 +3666,7 @@
   {
    "error": "Rollback cannot be combined with --check",
    "sites": [
-    "tools/update_game.py:402"
+    "tools/update_game.py:506"
    ],
    "category": "state",
    "actionable": "Rollback cannot be combined with --check. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3649,7 +3706,7 @@
   {
    "error": "Save changed during staging",
    "sites": [
-    "tools/update_game.py:332"
+    "tools/update_game.py:410"
    ],
    "category": "concurrency",
    "actionable": "Save changed during staging. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -3665,7 +3722,8 @@
   {
    "error": "Save changed. Retry with the game closed.",
    "sites": [
-    "tools/update_game.py:355"
+    "tools/update_game.py:425",
+    "tools/update_game.py:437"
    ],
    "category": "concurrency",
    "actionable": "Save changed. Retry with the game closed. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -3681,7 +3739,7 @@
   {
    "error": "Save directory required",
    "sites": [
-    "tools/update_game.py:374"
+    "tools/update_game.py:467"
    ],
    "category": "input",
    "actionable": "Save directory required. Supply the missing or corrected value named above and retry; no turn spent."
@@ -3769,7 +3827,7 @@
   {
    "error": "Snapshot changed while packing",
    "sites": [
-    "tools/portable.py:36"
+    "tools/portable.py:38"
    ],
    "category": "save_integrity",
    "actionable": "Snapshot changed while packing. Stop and restore from campaign_previous.json or a backup ZIP; do not hand-edit the snapshot."
@@ -3807,6 +3865,14 @@
    "actionable": "Sponsor is already on the notice. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Staged records changed before installation",
+   "sites": [
+    "tools/update_game.py:324"
+   ],
+   "category": "save_integrity",
+   "actionable": "Staged records changed before installation. Close the campaign and retry from an unchanged source folder."
+  },
+  {
    "error": "Stale Gate command",
    "sites": [
     "lib/store.dart:211"
@@ -3841,7 +3907,7 @@
   {
    "error": "Stale revision",
    "sites": [
-    "tools/campaign_save.py:142"
+    "tools/campaign_save.py:143"
    ],
    "category": "concurrency",
    "actionable": "Proposal was built on an old revision. Reload the campaign, rebuild the proposal at the current revision, preview again, then commit once."
@@ -3881,7 +3947,7 @@
   {
    "error": "Supply a proposal file",
    "sites": [
-    "tools/chat_entry.py:162"
+    "tools/chat_entry.py:170"
    ],
    "category": "state",
    "actionable": "Supply a proposal file. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -3905,7 +3971,7 @@
   {
    "error": "Supply one proposal file",
    "sites": [
-    "tools/chat_entry.py:168"
+    "tools/chat_entry.py:176"
    ],
    "category": "state",
    "actionable": "Supply one proposal file. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4009,7 +4075,7 @@
   {
    "error": "The original package and this checkpoint differ",
    "sites": [
-    "tools/chat_entry.py:43"
+    "tools/chat_entry.py:50"
    ],
    "category": "state",
    "actionable": "The original package and this checkpoint differ. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4049,7 +4115,8 @@
   {
    "error": "UI edit pending",
    "sites": [
-    "tools/campaign_save.py:141"
+    "tools/campaign_save.py:142",
+    "tools/recovery.py:43"
    ],
    "category": "concurrency",
    "actionable": "UI edit pending. Reload the current campaign state, rebuild the proposal at the current revision, and retry once."
@@ -4129,7 +4196,7 @@
   {
    "error": "Unexpected fields in scene response",
    "sites": [
-    "lib/core/campaign_play.dart:256"
+    "lib/core/campaign_play.dart:280"
    ],
    "category": "state",
    "actionable": "Scene response carried unexpected fields. Under the narrator contract unknown keys are ignored and flags[] is accepted; update the parser instead of re-calling the narrator."
@@ -4149,6 +4216,16 @@
    ],
    "category": "state",
    "actionable": "Unexpected save entry. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
+  },
+  {
+   "error": "Unfinished campaign switch",
+   "sites": [
+    "tools/update_game.py:342",
+    "tools/update_game.py:390",
+    "tools/update_game.py:466"
+   ],
+   "category": "save_integrity",
+   "actionable": "Unfinished campaign switch. Close every updater and run --recover-switch --check before recovery."
   },
   {
    "error": "Universe changed",
@@ -4315,7 +4392,7 @@
   {
    "error": "Unknown menu",
    "sites": [
-    "lib/core/campaign_play.dart:116"
+    "lib/core/campaign_play.dart:110"
    ],
    "category": "input",
    "actionable": "Unknown menu. Valid commands: /menu /brief /save /character /inventory /missions /contacts /intel /galaxy /factions /ship /crew /history. No turn spent; choose one and retry."
@@ -4363,7 +4440,7 @@
   {
    "error": "Unknown record",
    "sites": [
-    "tools/campaign_save.py:167"
+    "tools/campaign_save.py:168"
    ],
    "category": "input",
    "actionable": "Proposal names a record outside the 10 RECORDS. Move the change into a named record or a management/flight/decision proposal; unknown fields inside a record are preserved, unknown records are not."
@@ -4491,7 +4568,7 @@
   {
    "error": "Update save before export",
    "sites": [
-    "tools/portable.py:51"
+    "tools/portable.py:57"
    ],
    "category": "state",
    "actionable": "Update save before export. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4515,7 +4592,7 @@
   {
    "error": "Use a Linux x64 file host or install Dart with package dependencies",
    "sites": [
-    "tools/chat_entry.py:186"
+    "tools/chat_entry.py:194"
    ],
    "category": "state",
    "actionable": "Use a Linux x64 file host or install Dart with package dependencies. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4547,7 +4624,7 @@
   {
    "error": "Use a reviewed regional decision",
    "sites": [
-    "tools/campaign_save.py:143"
+    "tools/campaign_save.py:144"
    ],
    "category": "state",
    "actionable": "Use a reviewed regional decision. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4571,7 +4648,7 @@
   {
    "error": "Use ambitions demo, --offer or --host ID",
    "sites": [
-    "tools/chat_entry.py:81"
+    "tools/chat_entry.py:88"
    ],
    "category": "state",
    "actionable": "Use ambitions demo, --offer or --host ID. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4619,7 +4696,7 @@
   {
    "error": "Use betrayal INTENT.json TARGET \"established act\" [ACTUAL_WITNESSES...]",
    "sites": [
-    "tools/chat_entry.py:89"
+    "tools/chat_entry.py:96"
    ],
    "category": "state",
    "actionable": "Use betrayal INTENT.json TARGET \"established act\" [ACTUAL_WITNESSES...]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4627,7 +4704,7 @@
   {
    "error": "Use brief [--host or --text]",
    "sites": [
-    "tools/chat_entry.py:47"
+    "tools/chat_entry.py:54"
    ],
    "category": "state",
    "actionable": "Use brief [--host or --text]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4635,7 +4712,7 @@
   {
    "error": "Use capabilities [system]",
    "sites": [
-    "tools/chat_entry.py:85"
+    "tools/chat_entry.py:92"
    ],
    "category": "state",
    "actionable": "Use capabilities [system]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4643,7 +4720,7 @@
   {
    "error": "Use choices [--host]",
    "sites": [
-    "tools/chat_entry.py:134"
+    "tools/chat_entry.py:141"
    ],
    "category": "state",
    "actionable": "Use choices [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4651,7 +4728,7 @@
   {
    "error": "Use choose NUMBER or choose 7 \"your action\"",
    "sites": [
-    "tools/chat_entry.py:138"
+    "tools/chat_entry.py:145"
    ],
    "category": "state",
    "actionable": "Use choose NUMBER or choose 7 \"your action\". Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4659,7 +4736,7 @@
   {
    "error": "Use corellia [--host]",
    "sites": [
-    "tools/chat_entry.py:126"
+    "tools/chat_entry.py:133"
    ],
    "category": "state",
    "actionable": "Use corellia [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4673,9 +4750,17 @@
    "actionable": "Use distinct, existing participants. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
+   "error": "Use doctor or recover NEW.zip",
+   "sites": [
+    "tools/chat_entry.py:42"
+   ],
+   "category": "input",
+   "actionable": "Use doctor or recover NEW.zip. Run python3 -B SGR.py doctor to inspect your current checkpoint."
+  },
+  {
    "error": "Use effects INTENT.json [ACTOR]",
    "sites": [
-    "tools/chat_entry.py:93"
+    "tools/chat_entry.py:100"
    ],
    "category": "state",
    "actionable": "Use effects INTENT.json [ACTOR]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4707,7 +4792,7 @@
   {
    "error": "Use intel [--host]",
    "sites": [
-    "tools/chat_entry.py:116"
+    "tools/chat_entry.py:123"
    ],
    "category": "state",
    "actionable": "Use intel [--host]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4715,7 +4800,7 @@
   {
    "error": "Use investigate SEED [THEME] or investigate CASE_ID",
    "sites": [
-    "tools/chat_entry.py:122"
+    "tools/chat_entry.py:129"
    ],
    "category": "state",
    "actionable": "Use investigate SEED [THEME] or investigate CASE_ID. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4763,7 +4848,7 @@
   {
    "error": "Use pack NEW_FILE.zip",
    "sites": [
-    "tools/chat_entry.py:158"
+    "tools/chat_entry.py:166"
    ],
    "category": "state",
    "actionable": "Use pack NEW_FILE.zip. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4771,7 +4856,7 @@
   {
    "error": "Use region [demo | post LANE DESK | crew/express/wait LANE]",
    "sites": [
-    "tools/chat_entry.py:72"
+    "tools/chat_entry.py:79"
    ],
    "category": "state",
    "actionable": "Use region [demo | post LANE DESK | crew/express/wait LANE]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4803,7 +4888,7 @@
   {
    "error": "Use story \"player action\" [ACTOR]",
    "sites": [
-    "tools/chat_entry.py:104"
+    "tools/chat_entry.py:111"
    ],
    "category": "state",
    "actionable": "Use story \"player action\" [ACTOR]. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
@@ -4873,12 +4958,12 @@
    "actionable": "Use up to 64 social updates per turn. Inspect the named state in the committed save, resolve it through the campaign host, then retry."
   },
   {
-   "error": "Use verify, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check",
+   "error": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check",
    "sites": [
-    "tools/chat_entry.py:190"
+    "tools/chat_entry.py:198"
    ],
    "category": "input",
-   "actionable": "Use verify, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check. Run python3 -B SGR.py resume for the current saved decision."
+   "actionable": "Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check. Run python3 -B SGR.py resume for the current saved decision."
   },
   {
    "error": "Use whole faction balances",

@@ -1,4 +1,4 @@
-# Content contracts through 1.18.0
+# Content contracts through 2.0.0
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
@@ -6,9 +6,29 @@ These are proposed coverage targets for Muse. Counts refer to the named fixture 
 
 Submit each JSON file under `test/fixtures/` with `schema` equal to the exact contract name below, `source` set to the reviewed source path, `revision` the source commit, and `rows` a list. IDs are permanent, unique within the file and never recycled. Use UTF-8, pipe-separated tags where specified and exact case. Include an addition and a failing mutation for each validator in the same PR. Regenerate twice and compare bytes. Never send these tables to a narrator.
 
+## reunion.knowledge.v1
+
+D-010 · 2.0.0 · 0/12 · `test/fixtures/reunion_knowledge.json` · source `tools/intel.py`. Assign RK001–RK012 in the order below with witness varying fastest. Provide a distinct synthetic subject token and a forbidden private marker per case. The subject knows only their own observation or the delivered report. The deadline alone grants no knowledge. The existence of a record does not imply the subject possesses it.
+
+| Field | Allowed values |
+|---|---|
+| id | RK001 through RK012 |
+| evidence | original, duplicate, testimony |
+| deadline | ahead, elapsed |
+| witness | present, uninformed |
+| knowledge | witnessed for present, unknown for uninformed |
+| subject | unique synthetic identifier |
+| forbidden | nonempty array of private strings |
+
+```json
+{"id":"RK001","evidence":"original","deadline":"ahead","witness":"present","knowledge":"witnessed","subject":"synthetic-01","forbidden":["PRIVATE_RK001"]}
+```
+
+No report deliveries in this first matrix. Vary travel details only in accompanying notes. ChatGPT will exercise actual custody, travel and time against the agreed expected knowledge.
+
 ## rebuild.faults.v1
 
-D-009 · 1.18.0 · 0/12 · `test/fixtures/rebuild_faults.json` · source `tools/update_game.py`. Cross `missing_projection|stale_projection|writer_busy|corrupt_snapshot` with `preflight|staging|before_publish`. Use one enum value per column. In that order assign RF001 through RF012, boundary varying fastest. Required row keys are id, fault, boundary, outcome, turn_delta and preserve. Outcomes are `repair_copy` for a recoverable projection before final validation, otherwise `abort`. Never publish after a last-moment fault. Preserve the original throughout. Use integer zero and literal `ledger|actors|knowledge|ui`. No game files, real secrets or fault execution. Submit validation and mutation evidence alongside rows.
+D-009 · 1.18.0 · 12/12 executed directly in `tools/test_recovery.py` · separate fixture optional · `test/fixtures/rebuild_faults.json` · source `tools/update_game.py`. Cross `missing_projection|stale_projection|writer_busy|corrupt_snapshot` with `preflight|staging|before_publish`. Use one enum value per column. In that order assign RF001 through RF012, boundary varying fastest. Required row keys are id, fault, boundary, outcome, turn_delta and preserve. Outcomes are `repair_copy` for a recoverable projection before final validation, otherwise `abort`. Never publish after a last-moment fault. Preserve the original throughout. Use integer zero and literal `ledger|actors|knowledge|ui`. No game files, real secrets or fault execution. Submit validation and mutation evidence alongside rows.
 
 ```json
 {"id":"RF001","fault":"missing_projection","boundary":"preflight","outcome":"repair_copy","turn_delta":0,"preserve":"ledger|actors|knowledge|ui"}

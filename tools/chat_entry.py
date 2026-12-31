@@ -36,6 +36,13 @@ def main():
     from ui_edit import load as layout
     from flight import inspect
     from portable import package
+    if cmd in ('doctor','recover'):
+        from recovery import inspect as diagnose,recover
+        if len(args)!=int(cmd=='recover'):
+            raise SystemExit('Use doctor or recover NEW.zip')
+        data=diagnose(SAVE) if cmd=='doctor' else recover(SAVE,Path(args[0]))
+        print(json.dumps(data,indent=2))
+        return
     snap=load(SAVE)
     require(read(SAVE/'pending_save_flush.json')==[], 'Pending save writes')
     if cmd=='verify':
@@ -188,7 +195,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

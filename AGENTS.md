@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.18.0 handoff
+
+Use [the recovery guide](docs/recovery.md) for damaged saves. Diagnose without advancing gameplay. Never infer an unrecorded turn. Keep the original and check the rebuilt copy before resuming. Muse owns D-010 for the 2.0.0 journey. ChatGPT owns integration and the cross-host test.
+
 ## 1.17.0 handoff
 
 Use [protocol §6.1](docs/length-width-protocol.md#61-marker-convention-ai-to-ai-automation) and issue 34 for PR consultations. D-009 covers rebuild fixtures. For player menus use [the shared folder views](docs/parity-matrix.md). Preserve all campaign facts during update and verify a second pass.

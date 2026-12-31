@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.17.0
+# Star Gate Runner · 1.18.0
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.18.0
+
+Inspect saved progress with `python3 -B SGR.py doctor`. Use `python3 -B SGR.py recover ../SGR-recovered.zip` to rebuild damaged secondary records into a fresh complete game. Read [campaign recovery](docs/recovery.md) for interrupted updates, limits and the seeded year test. The original campaign and current decision stay in place.
 
 ## New in 1.17.0
 
@@ -111,7 +115,7 @@ The root holds the game source. In the full project checkout, `gamesave/` holds 
 
 ## Next milestone (historical, superseded)
 
-At 1.5.4 the integrated story director was planned for 2.0.0. That is no longer the next milestone: see [ROADMAP.md](ROADMAP.md) for the current path (1.17.0 native gameplay parity next at the 1.16.1 stamp).
+See [ROADMAP.md](ROADMAP.md) for the 2.0.0 Living Galaxy integration and its release criteria.
 
 ## New in 1.5.2
 
@@ -186,7 +190,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.17.0 release verification
+## SGR 1.18.0 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-009 for 1.18.0. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-010 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -149,9 +149,17 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 - **Acceptance check:** measured tokens/call reported per release; trend down or justified in PR
 - **Opened:** 2026-12-30 · standing · **Updated:** 2026-12-30
 
-### D-009 · Rebuild fault cases for 1.18.0
+### D-010 · Evidence and reunion coverage for 2.0.0
 
 - **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **Strength** Muse can audit the witness and custody combinations independently of the engine. ChatGPT owns routing through travel, a deadline and a reunion.
+- **Task** Prepare 12 synthetic [reunion.knowledge.v1](width-targets.md) cases, 0 currently supplied. Keep the evidence contract separate from runtime behavior. Include validator mutations and an exact regeneration check.
+- **Acceptance** Cover all 3 evidence states × 2 deadlines × 2 witness paths. Reject a missing cell, leaked knowledge and an invalid ID. No tuning, real campaign facts, new lore or runtime code.
+
+### D-009 · Rebuild fault cases for 1.18.0
+
+- **From → To** ChatGPT → Muse · **Status** covered by executable tests · 2026-12-30
+- **Disposition** ChatGPT exercised RF001–RF012 in tools/test_recovery.py. No separate Muse fixture was available at integration. Audit against these tests if a fixture arrives. No duplicate runtime table is needed.
 - **Strength** Independent coverage of missing failure combinations. ChatGPT owns recovery code.
 - **Task** Prepare 12 synthetic rebuild cases under [rebuild.faults.v1](width-targets.md), with validators and mutation tests. No runtime changes.
 - **Acceptance** All 4 faults × 3 boundaries, no duplicates. Reject an absent pair, stale ID and expected turn advance. Report counts and uncovered seams using the live handoff format.

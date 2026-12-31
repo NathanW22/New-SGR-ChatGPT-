@@ -15,7 +15,7 @@ import tempfile
 import uuid
 import zipfile
 
-VERSION = "1.17.0"
+VERSION = "1.18.0"
 MANIFEST = "sgr-update.json"
 CORE = "SGR-Core"
 RESUME = "SGR-RESUME.json"
@@ -203,9 +203,14 @@ def rebuild_sqlite(root, data, fixes):
 
 
 def rebuild_folder(base, fixes):
+    if not (base/'campaign_state.json').exists() and (
+            (base/'campaign_previous.json').exists() or (base/'appearance.json').exists()
+            or (base/'world_sim.json').exists()):
+        raise ValueError('Authoritative campaign snapshot missing')
     if (base/"campaign_state.json").exists():
-        from campaign_save import load, RECORDS
-        require(not (base/".campaign-write.lock").exists(), "Campaign writer lock present")
+        from campaign_save import load
+        from recovery import idle,projection_issues
+        idle(base)
         snapshot = load(base)
         from asset_bridge import campaign_assets
         for _ in campaign_assets(base):
@@ -221,12 +226,7 @@ def rebuild_folder(base, fixes):
             atomic(base/"campaign_state.json", snapshot)
             require(encode(load(base)) == encode(snapshot), "Backfill verification failed")
             fixes.extend(additions)
-        def outdated(key):
-            try:
-                return read(base/(key+".json"))!=snapshot["records"][key]
-            except (FileNotFoundError, json.JSONDecodeError,UnicodeDecodeError):
-                return True
-        stale_keys=[k for k in (*RECORDS,'appearance','world_sim','social','progression','factions','flight') if k in snapshot['records'] and outdated(k)]
+        stale_keys=projection_issues(base,snapshot)
         if stale_keys:
             project(base,snapshot)
             fixes.append("Rebuilt projections from verified snapshot: "+", ".join(stale_keys))
@@ -305,6 +305,80 @@ def identity(source):
     return digest(json.dumps(source, sort_keys=True).encode())
 
 
+def ensure_idle(root):
+    from recovery import idle
+    for folder in (root,root/'core_snapshot'):
+        if folder.is_dir():
+            idle(folder)
+
+
+def verify_candidate(root,report):
+    ensure_idle(root)
+    expected=report['checkpoint'].get('campaignDigest')
+    if expected:
+        from campaign_save import load
+        from recovery import projection_issues
+        folder=root if (root/'campaign_state.json').exists() else root/'core_snapshot'
+        snapshot=load(folder)
+        if snapshot['sha256']!=expected or projection_issues(folder,snapshot):
+            raise ValueError('Staged records changed before installation')
+
+
+def journal_path(src):
+    return src.with_name('.'+src.name+'.sgr-switch.json')
+
+
+def begin_switch(src,backup,original,installed):
+    # Exclusive publication. A crash cannot expose a half-written transaction.
+    marker=journal_path(src)
+    with tempfile.TemporaryDirectory(dir=src.parent) as tmp:
+        record=Path(tmp)/'receipt'
+        from campaign_save import atomic
+        atomic(record,dict(schema=1,save=src.name,backup=backup.name,
+                           original=identity(original),installed=identity(installed)))
+        try:
+            os.link(record,marker)
+        except FileExistsError:
+            raise ValueError('Unfinished campaign switch')
+    return marker
+
+
+def recover_switch(save,check=False):
+    """Recover only the recorded switch. Never search for a likely backup by date."""
+    src=Path(save).absolute()
+    marker=journal_path(src)
+    require(marker.is_file() and not marker.is_symlink() and not src.is_symlink(),
+            'No trusted recovery marker')
+    record=read(marker)
+    name=record['backup']
+    pattern=re.escape(src.name)+r'\.(?:before-SGR-\d+\.\d+\.\d+|before-restore)-[a-f0-9]{10}'
+    require(record['schema']==1 and record['save']==src.name and re.fullmatch(pattern,name),
+            'Invalid backup reference')
+    backup=src.with_name(name)
+    require(not backup.is_symlink(),'Invalid backup reference')
+    if src.exists():
+        ensure_idle(src)
+        fingerprint=identity(files(src))
+        if fingerprint==record['installed']:
+            status='installation verified'
+        elif fingerprint==record['original']:
+            status='original intact'
+        else:
+            raise ValueError('Campaign changed after interrupted switch')
+    else:
+        require(backup.is_dir() and identity(files(backup))==record['original'],
+                'Backup missing or changed')
+        ensure_idle(backup)
+        status='restore original'
+        if not check:
+            backup.rename(src)
+            require(identity(files(src))==record['original'],'Final verification failed')
+            status='original restored'
+    if not check:
+        marker.unlink()
+    return dict(status=status,preview=check)
+
+
 def update(archive, save, check=False):
     data = release(archive)
     src = Path(save).absolute()
@@ -312,6 +386,9 @@ def update(archive, save, check=False):
     src = src.resolve()
     require(src.parent!=src and src not in Path(archive).resolve().parents and
             src not in Path(__file__).resolve().parents, "Keep updater and attached ZIP outside the save")
+    if journal_path(src).exists() or journal_path(src).is_symlink():
+        raise ValueError('Unfinished campaign switch')
+    ensure_idle(src)
     original = files(src)
     require(not any(n.endswith(("-wal","-shm","-journal")) for n in original),
             "Close SGR and finish pending database writes first")
@@ -329,6 +406,7 @@ def update(archive, save, check=False):
     with tempfile.TemporaryDirectory(dir=src.parent,prefix=".sgr-stage-") as tmp:
         staged = Path(tmp)/"campaign"
         shutil.copytree(src, staged, symlinks=True)
+        ensure_idle(staged)
         require(files(staged)==original, "Save changed during staging")
         target = staged/CORE
         if target.exists():
@@ -343,6 +421,8 @@ def update(archive, save, check=False):
         # A second independent read must reproduce the same checkpoint with no new repairs.
         verified, more = rebuild(staged,data)
         require(verified==report and not more, "Migration did not converge")
+        ensure_idle(src)
+        require(files(src)==original, "Save changed. Retry with the game closed.")
         current = {"owner":"SGR","version":VERSION,"release":release_id,**report}
         if previous and all(previous.get(k)==v for k,v in current.items()) and not fixes and files(core)==expected:
             return {"status":"already current",**current}
@@ -352,25 +432,38 @@ def update(archive, save, check=False):
         current.update(fixes=fixes,backup=backup.name,backupFingerprint=identity(original))
         write(staged/RESUME,current)
         installed = files(staged)
+        verify_candidate(staged,report)
+        ensure_idle(src)
         require(files(src)==original, "Save changed. Retry with the game closed.")
+        require(files(target)==expected,"Installed file mismatch")
         if check:
             return {"status":"validated only","files":len(data),**report,"fixes":fixes,"version":VERSION}
-        src.rename(backup)
+        marker=begin_switch(src,backup,original,installed)
         try:
+            ensure_idle(src)
+            src.rename(backup)
             require(files(backup)==original,"Concurrent change detected")
+            ensure_idle(backup)
+            verify_candidate(staged,report)
+            require(files(staged)==installed, "Final verification failed")
             staged.rename(src)
             require(files(src)==installed, "Final verification failed")
         except BaseException:
-            if src.exists() and not staged.exists():
+            if backup.exists() and src.exists() and not staged.exists():
                 src.rename(staged)
-            if not src.exists():
+            if backup.exists() and not src.exists():
                 backup.rename(src)
+            if src.exists() and not backup.exists():
+                marker.unlink()
             raise
+        marker.unlink()
         return {"status":"updated","files":len(data),**current}
 
 
 def rollback(save):
     root = Path(save).absolute()
+    if journal_path(root).exists():
+        raise ValueError('Unfinished campaign switch')
     require(root.is_dir() and not root.is_symlink(), "Save directory required")
     info = read(root/RESUME)
     name = info["backup"]
@@ -380,13 +473,23 @@ def rollback(save):
     require(backup.is_dir() and not backup.is_symlink() and identity(files(backup))==info["backupFingerprint"],
             "Backup missing or changed")
     require(not any(n.endswith(("-wal","-shm","-journal")) for n in files(root)), "Close SGR before restoring")
+    ensure_idle(root)
+    ensure_idle(backup)
     retained = root.with_name(root.name+".before-restore-"+uuid.uuid4().hex[:10])
-    root.rename(retained)
+    original=files(root)
+    marker=begin_switch(root,retained,original,files(backup))
     try:
+        root.rename(retained)
+        ensure_idle(retained)
+        require(files(retained)==original,'Concurrent change detected')
         backup.rename(root)
     except BaseException:
-        retained.rename(root)
+        if retained.exists() and not root.exists():
+            retained.rename(root)
+        if root.exists() and not retained.exists():
+            marker.unlink()
         raise
+    marker.unlink()
     return {"status":"restored","laterCopy":retained.name}
 
 
@@ -395,12 +498,16 @@ def main():
     parser.add_argument("--save",type=Path,required=True)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--zip",type=Path)
+    group.add_argument("--recover-switch",action="store_true")
     group.add_argument("--rollback",action="store_true")
     parser.add_argument("--check",action="store_true")
     args = parser.parse_args()
     try:
         require(not (args.check and args.rollback),"Rollback cannot be combined with --check")
-        output = rollback(args.save) if args.rollback else update(args.zip,args.save,args.check)
+        if args.recover_switch:
+            output=recover_switch(args.save,args.check)
+        else:
+            output = rollback(args.save) if args.rollback else update(args.zip,args.save,args.check)
     except Exception as exc:
         parser.exit(2, f"Update stopped — {exc}\n")
     print(json.dumps(output,indent=2,ensure_ascii=False))
