@@ -7735,6 +7735,18 @@ def check(root):
         except (ValueError, TypeError, AttributeError, KeyError) as exc:
             rep.error('table.manifest', 'shape', str(exc))
 
+    # --- frontline class TLC fixture (A-043) -------------------------
+    # Presence-aware; class verb/rank wiring is ChatGPT LENGTH.
+    front_src = _read(root, 'test/fixtures/classes_frontline.v1.json')
+    if front_src:
+        front_fixture, front_dupes = _json_no_dupes(front_src)
+        if front_dupes:
+            rep.error('classes.frontline', 'classes_frontline',
+                      f'fixture has duplicate keys {front_dupes}')
+        for check_name, key, message in \
+                classes_frontline_errors(front_fixture):
+            rep.error(check_name, key, message)
+
     return rep
 
 
@@ -10613,6 +10625,233 @@ def table_manifest_errors(fixture, existing_paths=None):
             if not row.get('generator') or not row.get('input'):
                 errors.append(('table.manifest', did,
                                'derived domains name generator and input'))
+    return errors
+
+
+# --- frontline class TLC (A-043) --------------------------------------
+# classes.frontline.v1: Berserker/Guardian/Fighter/Jedi Knight/Sith
+# Warrior at bounty-hunter template depth plus Bounty Hunter gap-fill
+# against bounty.hunting.v1 (A-029). Final class names per Nathan
+# correction on A-039; CLS IDs stable. Presence-aware in check().
+CLASSES_FRONTLINE_ROSTER = (('CLS-01', 'Berserker'), ('CLS-02', 'Guardian'),
+                            ('CLS-03', 'Fighter'), ('CLS-04', 'Jedi Knight'),
+                            ('CLS-05', 'Sith Warrior'))
+CLASSES_FRONTLINE_PATHS = ('Violence', 'Social', 'Mystery', 'Chaos', 'Power',
+                           'Roleplay', 'Stealth', 'Codebreaker', 'Balance',
+                           'Scholar', 'Chosen One')
+CLASSES_FRONTLINE_TIERS = ('E', 'D', 'C', 'B', 'A', 'S')
+CLASSES_FRONTLINE_HIDDEN_LOCS = ('LOC027', 'LOC028', 'LOC032', 'LOC033')
+CLASSES_FRONTLINE_BANNED = ('magic', 'magick', 'kotor', 'swtor', 'skyrim',
+                            'diablo', 'warcraft', 'battlefront',
+                            'fallen order', 'jedi academy')
+CLASSES_FRONTLINE_PROSE = ('fantasy', 'promise', 'anti_fantasy', 'first_hook',
+                           'refusal', 'trial', 'risk', 'note', 'objective',
+                           'twist', 'failure', 'hook', 'cue', 'exercise',
+                           'preparation', 'verification', 'legacy',
+                           'identity', 'stance', 'consequence', 'recovery',
+                           'trigger', 'description')
+CLASSES_FRONTLINE_STAT_CODES = ('STR', 'AGI', 'CHA', 'INT', 'SEN', 'EMP',
+                                'LUK', 'ENG', 'WILL', 'CRP')
+
+
+def _classes_frontline_prose_errors(check, node, errors):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in CLASSES_FRONTLINE_PROSE and isinstance(value, str):
+                if any(ch.isdigit() for ch in value):
+                    errors.append((check, key,
+                                   'hidden-modifier rule: no digits in '
+                                   'player-facing prose'))
+                for code in CLASSES_FRONTLINE_STAT_CODES:
+                    if f' {code} ' in f' {value} ':
+                        errors.append((check, key,
+                                       'hidden-modifier rule: no stat '
+                                       'codes in player-facing prose'))
+            _classes_frontline_prose_errors(check, value, errors)
+    elif isinstance(node, list):
+        for value in node:
+            _classes_frontline_prose_errors(check, value, errors)
+
+
+def classes_frontline_errors(fixture):
+    """A-043: frontline class TLC depth (classes.frontline.v1)."""
+    errors = []
+    check = 'classes.frontline'
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'classes.frontline.v1':
+        return [(check, 'classes_frontline',
+                 'schema must be classes.frontline.v1')]
+    text = json.dumps(fixture).lower()
+    for banned in CLASSES_FRONTLINE_BANNED:
+        if banned in text:
+            errors.append((check, banned,
+                           f'source-game/canon wording {banned!r} in data'))
+    _classes_frontline_prose_errors(check, fixture, errors)
+    classes = fixture.get('classes') or []
+    if [(c.get('id'), c.get('name')) for c in classes] != \
+            list(CLASSES_FRONTLINE_ROSTER):
+        errors.append((check, 'roster',
+                       'frontline roster must be CLS-01..05 with final '
+                       'Nathan class names in order'))
+    seen_ids = set()
+
+    def claim(row_id):
+        if not row_id or row_id in seen_ids:
+            errors.append((check, str(row_id), 'duplicate or missing row id'))
+        seen_ids.add(row_id)
+
+    for cls in classes:
+        cid = cls.get('id')
+        identity = cls.get('identity') or {}
+        for field in ('fantasy', 'promise', 'anti_fantasy'):
+            if not identity.get(field):
+                errors.append((check, str(cid), f'identity missing {field}'))
+        if len(identity.get('tokens') or []) < 4 or \
+                len(identity.get('tells') or []) < 3:
+            errors.append((check, str(cid), 'identity needs tokens and tells'))
+        entry = cls.get('entry') or {}
+        if len(entry.get('requirements') or []) < 3 or \
+                not entry.get('first_hook'):
+            errors.append((check, str(cid), 'entry needs requirements and hook'))
+        ranks = cls.get('ranks') or []
+        if len(ranks) < 5 or [r.get('rank') for r in ranks] != \
+                list(range(1, len(ranks) + 1)):
+            errors.append((check, str(cid), 'ranks must be 5+ in order'))
+        for rank in ranks:
+            if not rank.get('title') or not rank.get('unlocks') or \
+                    not rank.get('trial'):
+                errors.append((check, str(cid), 'rank needs title/unlocks/trial'))
+        specs = cls.get('specializations') or []
+        if len(specs) != 4:
+            errors.append((check, str(cid), 'exactly 4 specializations'))
+        for spec in specs:
+            claim(spec.get('id'))
+            if len(spec.get('verbs') or []) < 3 or not spec.get('risk'):
+                errors.append((check, str(spec.get('id')),
+                               'specialization needs verbs and risk'))
+        loop = cls.get('core_loop') or {}
+        if len(loop.get('verbs') or []) < 8 or \
+                len(loop.get('steps') or []) < 5 or \
+                len(loop.get('decisions') or []) < 3:
+            errors.append((check, str(cid),
+                           'core loop needs 8+ verbs, 5 steps, 3 decisions'))
+        for syn in cls.get('frc_synergies') or []:
+            if not str(syn.get('ability_id', '')).startswith('FRC-'):
+                errors.append((check, str(cid), 'FRC synergy must cite FRC id'))
+        if len(cls.get('frc_synergies') or []) < 5:
+            errors.append((check, str(cid), 'need 5+ FRC synergies/counters'))
+        gear = cls.get('gear_progression') or []
+        if [g.get('tier') for g in gear] != list(CLASSES_FRONTLINE_TIERS):
+            errors.append((check, str(cid), 'gear progression must cover E-S'))
+        for row in gear:
+            refs = row.get('item_refs') or []
+            if row.get('tier') == 'S' and refs:
+                errors.append((check, str(cid),
+                               'S tier carries no refs: named canon is '
+                               'owner-bound loot only (A-025)'))
+            if row.get('tier') != 'S' and len(refs) < 2:
+                errors.append((check, str(cid),
+                               'each E-A gear tier needs 2+ canonical refs'))
+            for ref in refs:
+                if ref.get('tier') != row.get('tier') or \
+                        '-' not in str(ref.get('item_id', '')):
+                    errors.append((check, str(ref.get('item_id')),
+                                   'gear ref must be canonical ID at row tier'))
+        economy = cls.get('economy') or {}
+        for field in ('income', 'costs', 'sinks'):
+            if len(economy.get(field) or []) < 3:
+                errors.append((check, str(cid), f'economy needs {field}'))
+        if len(cls.get('danger_failure') or []) < 5:
+            errors.append((check, str(cid), 'need 5+ danger/failure states'))
+        reputation = cls.get('reputation') or {}
+        if len(reputation.get('tracks') or []) < 4 or \
+                len(reputation.get('faction_interactions') or []) < 4:
+            errors.append((check, str(cid),
+                           'reputation needs tracks and faction stances'))
+        rivals = cls.get('rivals') or []
+        if len(rivals) < 4:
+            errors.append((check, str(cid), 'need 4+ rival NPC hooks'))
+        for rival in rivals:
+            if not rival.get('npc_id') or not rival.get('hook'):
+                errors.append((check, str(cid), 'rival needs seed NPC id and hook'))
+        jobs = cls.get('jobs') or []
+        if len(jobs) != 12:
+            errors.append((check, str(cid), 'exactly 12 seed jobs per class'))
+        job_tiers = set()
+        for job in jobs:
+            claim(job.get('id'))
+            job_tiers.add(job.get('tier'))
+            if job.get('location_id') in CLASSES_FRONTLINE_HIDDEN_LOCS:
+                errors.append((check, str(job.get('id')),
+                               'seed jobs never route to hidden locations'))
+            for field in ('title', 'objective', 'twist', 'failure',
+                          'reward_band'):
+                if not job.get(field):
+                    errors.append((check, str(job.get('id')),
+                                   f'job missing {field}'))
+        if job_tiers != set(CLASSES_FRONTLINE_TIERS):
+            errors.append((check, str(cid), 'seed jobs must cover tiers E-S'))
+        cards = cls.get('narrator_cards') or []
+        if len(cards) != 8:
+            errors.append((check, str(cid), 'exactly 8 narrator cards'))
+        for card in cards:
+            claim(card.get('id'))
+            if not card.get('cue'):
+                errors.append((check, str(card.get('id')), 'card needs cue'))
+        ambition = cls.get('ambition_steps') or []
+        if len(ambition) != 6:
+            errors.append((check, str(cid), 'exactly 6 ambition steps'))
+        for step in ambition:
+            claim(step.get('id'))
+            blob = json.dumps(step).lower()
+            if 'credit' in blob or ' xp' in blob:
+                errors.append((check, str(step.get('id')),
+                               'ambition exercises never grant rewards'))
+        mastery = cls.get('mastery') or {}
+        if len(mastery.get('titles') or []) < 3 or \
+                len(mastery.get('trials') or []) < 3 or \
+                not mastery.get('legacy'):
+            errors.append((check, str(cid),
+                           'mastery needs titles, trials and legacy'))
+        combos = cls.get('path_combos') or []
+        if [c.get('path') for c in combos] != \
+                list(CLASSES_FRONTLINE_PATHS):
+            errors.append((check, str(cid),
+                           'path combos must cover all 11 paths in order'))
+        if len(cls.get('trait_affinities') or []) != 6:
+            errors.append((check, str(cid), 'exactly 6 trait affinities'))
+        for trait in cls.get('trait_affinities') or []:
+            if not str(trait.get('trait_id', '')).startswith('TR'):
+                errors.append((check, str(cid), 'trait affinity must cite TR id'))
+    gap = fixture.get('bounty_hunter_gap_fill') or {}
+    if (gap.get('id'), gap.get('name')) != ('CLS-14', 'Bounty Hunter'):
+        errors.append((check, 'bounty_gap', 'gap fill must be CLS-14 Bounty Hunter'))
+    if len(gap.get('specializations') or []) != 4 or \
+            len(gap.get('path_combos') or []) != 11 or \
+            len(gap.get('trait_affinities') or []) != 6 or \
+            len(gap.get('frc_synergies') or []) < 5 or \
+            len(gap.get('failure_states') or []) < 4:
+        errors.append((check, 'bounty_gap',
+                       'bounty gap fill incomplete against template'))
+    if [c.get('path') for c in gap.get('path_combos') or []] != \
+            list(CLASSES_FRONTLINE_PATHS):
+        errors.append((check, 'bounty_gap', 'bounty combos must cover 11 paths'))
+    for spec in gap.get('specializations') or []:
+        claim(spec.get('id'))
+    for card in gap.get('narrator_cards') or []:
+        claim(card.get('id'))
+    counts = fixture.get('counts') or {}
+    expected = {
+        'frontline_classes': len(classes),
+        'ranks': sum(len(c.get('ranks') or []) for c in classes),
+        'seed_jobs': sum(len(c.get('jobs') or []) for c in classes),
+        'path_combos': sum(len(c.get('path_combos') or []) for c in classes)
+                       + len(gap.get('path_combos') or []),
+    }
+    for key, value in expected.items():
+        if counts.get(key) != value:
+            errors.append((check, key,
+                           f'counts.{key} must recompute to {value}'))
     return errors
 
 

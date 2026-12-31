@@ -1,0 +1,4059 @@
+{
+  "schema": "classes.frontline.v1",
+  "source": "A-043 class TLC frontline group (Nathan directive 2026-12-31: all classes get bounty-hunter revamp TLC)",
+  "revision": "2026-12-31",
+  "status": "provisional fixture; class verbs/rank progression wiring is ChatGPT LENGTH (docs/classes-frontline.md)",
+  "depends_on": "A-039 creation defaults (PR #76) plus Nathan class-name correction: final names Berserker, Guardian, Fighter, Jedi Knight, Sith Warrior, Bounty Hunter; CLS IDs stable",
+  "invariants": {
+    "hidden_modifiers": "no digits or stat codes in player-facing prose; path/perk modifiers stay hidden engine-side (A-039)",
+    "gear_sourcing": "every gear ref is a canonical sheet ID at its sheet tier; S tier carries no refs (named canon is owner-bound loot only, A-025)",
+    "corruption": "provenance and witnessed choice only; never a class template stat, never automatic for Sith rows",
+    "engine_calculates": "pay, standing and outcomes are engine tokens here; narrator uses results, never invents numbers",
+    "canon_locks": "Force terminology only; no PC speech; no source-game titles in data"
+  },
+  "audit": {
+    "before": {
+      "basis": "creation.defaults.v1 class rows (A-039, final names per Nathan correction) plus mapped career fixtures",
+      "per_frontline_class": {
+        "description": 1,
+        "verbs": 4,
+        "career_mappings": "1-3",
+        "kit_affinities": 2,
+        "frc_affinities": "0-3",
+        "class_perks": 4,
+        "signature_perks": 11,
+        "ranks": 0,
+        "specializations": 0,
+        "seed_jobs": 0,
+        "narrator_cards": 0,
+        "ambition_steps": 0,
+        "path_combos": 0,
+        "trait_affinities": 0
+      },
+      "note": "mapped careers already carry ranks/jobs/cards at career level; class level had identity only"
+    },
+    "bounty_hunter_before": {
+      "ranks": 7,
+      "contracts": 36,
+      "rivals": 12,
+      "narrator_cards": 8,
+      "ambition_steps": 6,
+      "specializations": 0,
+      "path_combos": 0,
+      "trait_affinities": 0,
+      "frc_synergies": 0,
+      "identity_block": 0
+    }
+  },
+  "classes": [
+    {
+      "id": "CLS-01",
+      "name": "Berserker",
+      "group": "frontline",
+      "description": "Raging storm. Demolish everything.",
+      "career_mapping": [
+        "mandalorian_warrior",
+        "crime_enforcer",
+        "soldier_trooper"
+      ],
+      "kit_affinities": [
+        "START-MAND-1",
+        "START-CRIM-2"
+      ],
+      "identity": {
+        "fantasy": "The fight ends because you refuse to stop. Wounds are fuel, fear is a door, and the room rearranges itself around your charge.",
+        "promise": "Momentum you can feel: every exchange you survive makes the next one worse for whoever is still standing in front of you.",
+        "tokens": [
+          "storm_front",
+          "wound_fuel",
+          "door_breaker",
+          "last_standing"
+        ],
+        "tells": [
+          "Armor worn scarred rather than polished",
+          "Weapon carried loose, never holstered away",
+          "Breathing slows right before the charge, not after"
+        ],
+        "anti_fantasy": "Not a mindless brute and not a duelist. Patience, precision and retreat belong to other classes; the Berserker trades all three for inevitability."
+      },
+      "entry": {
+        "requirements": [
+          "a witnessed act of standing ground when running was safer",
+          "a patron, clan or crew willing to point the storm at their problems",
+          "no active Accord custody classification"
+        ],
+        "first_hook": "Someone who saw the last fight offers pay, a target and a door that needs to stop existing.",
+        "refusal": "Work that requires the storm to stay sheathed for long stretches pays badly and ends early."
+      },
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Blooded",
+          "unlocks": [
+            "street and pit work",
+            "enforcer errands"
+          ],
+          "trial": "Finish a fight you did not start without putting a bystander in the medbay."
+        },
+        {
+          "rank": 2,
+          "title": "Breaker",
+          "unlocks": [
+            "door and barricade work",
+            "convoy shock duty"
+          ],
+          "trial": "Break a defended position while your crew walks through the gap you made."
+        },
+        {
+          "rank": 3,
+          "title": "Stormhand",
+          "unlocks": [
+            "named enforcer contracts",
+            "clan challenge rights"
+          ],
+          "trial": "Win a challenge issued in front of witnesses who came expecting you to fall."
+        },
+        {
+          "rank": 4,
+          "title": "Warpath",
+          "unlocks": [
+            "warband leadership offers",
+            "gate breach duty"
+          ],
+          "trial": "Hold a breach alone long enough for everyone behind you to get clear."
+        },
+        {
+          "rank": 5,
+          "title": "Dread Name",
+          "unlocks": [
+            "factions negotiate before you arrive",
+            "rivals price your absence"
+          ],
+          "trial": "End a standoff by arriving, with no blow struck and no threat spoken."
+        },
+        {
+          "rank": 6,
+          "title": "Living Siege",
+          "unlocks": [
+            "legend contracts",
+            "found a warband or school of the storm"
+          ],
+          "trial": "Break something the whole sector believed could not be broken, and walk out of the wreckage."
+        }
+      ],
+      "specializations": [
+        {
+          "id": "CLS-01-SPEC-1",
+          "name": "Pit Storm",
+          "fantasy": "Crowd-facing fury: the arena, the cantina and the debt pit all learn the same lesson.",
+          "verbs": [
+            "taunt",
+            "overwhelm",
+            "perform"
+          ],
+          "risk": "Fame makes every drunk with a vibroblade a volunteer."
+        },
+        {
+          "id": "CLS-01-SPEC-2",
+          "name": "Clan Breaker",
+          "fantasy": "The clan points, the line breaks. Honor is measured in ground taken for kin.",
+          "verbs": [
+            "charge",
+            "sunder",
+            "avenge"
+          ],
+          "risk": "Clan debts collect in blood whether you owe them or not."
+        },
+        {
+          "id": "CLS-01-SPEC-3",
+          "name": "Gate Wrecker",
+          "fantasy": "First through every breach, where the Gate makes its own weather and the storm answers.",
+          "verbs": [
+            "breach",
+            "endure",
+            "anchor"
+          ],
+          "risk": "Gate exposure leaves marks medics argue about."
+        },
+        {
+          "id": "CLS-01-SPEC-4",
+          "name": "Ash Walker",
+          "fantasy": "Fury gone quiet and cold: fewer swings, worse outcomes, longer memory.",
+          "verbs": [
+            "stalk",
+            "punish",
+            "finish"
+          ],
+          "risk": "The quiet version frightens allies almost as much as enemies."
+        }
+      ],
+      "core_loop": {
+        "verbs": [
+          "charge",
+          "sunder",
+          "intimidate",
+          "endure",
+          "overwhelm",
+          "break",
+          "avenge",
+          "stand"
+        ],
+        "steps": [
+          "Pick the point the enemy line cannot afford to lose",
+          "Commit fully; half a charge is just a target",
+          "Trade wounds for ground and keep the exchange rate unfair",
+          "Break morale before bodies run out",
+          "Stop when the room is yours, then count the cost honestly"
+        ],
+        "decisions": [
+          "Spend fury now or bank it for the worse thing behind the door",
+          "Chase the fleeing leader or hold the ground your crew needs",
+          "Take the hit meant for someone else, knowing what it feeds"
+        ]
+      },
+      "frc_synergies": [
+        {
+          "ability_id": "FRC-0095",
+          "name": "Force-Enhanced Combat",
+          "tier": "D",
+          "role": "ally_synergy",
+          "note": "A Force ally fighting beside the storm turns momentum into rout."
+        },
+        {
+          "ability_id": "FRC-0041",
+          "name": "Force Rage",
+          "tier": "C",
+          "role": "temptation",
+          "note": "Force Rage is the dark shortcut version of the same fire; taking it is a witnessed choice, never a class feature."
+        },
+        {
+          "ability_id": "FRC-0025",
+          "name": "Aura of Dread",
+          "tier": "D",
+          "role": "counterplay",
+          "note": "Aura of Dread tests whether the storm breaks before it lands."
+        },
+        {
+          "ability_id": "FRC-0026",
+          "name": "Energy Resistance",
+          "tier": "D",
+          "role": "ally_synergy",
+          "note": "Energy Resistance from an ally lets the charge cross ground that should stop it."
+        },
+        {
+          "ability_id": "FRC-0005",
+          "name": "Force Barrier",
+          "tier": "C",
+          "role": "counterplay",
+          "note": "A Force Barrier turns the charge into a wall problem, and walls take time."
+        }
+      ],
+      "gear_progression": [
+        {
+          "tier": "E",
+          "item_refs": [
+            {
+              "item_id": "WPN-3115",
+              "name": "Mandalorian Combat Knife",
+              "tier": "E"
+            },
+            {
+              "item_id": "ARM-5075",
+              "name": "Mandalorian Field Plate",
+              "tier": "E"
+            },
+            {
+              "item_id": "WPN-2036",
+              "name": "Vibro-Knucklers",
+              "tier": "E"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "D",
+          "item_refs": [
+            {
+              "item_id": "WPN-2063",
+              "name": "Mandalorian Clan Knife",
+              "tier": "D"
+            },
+            {
+              "item_id": "ARM-5004",
+              "name": "Mandalorian Pauldrons",
+              "tier": "D"
+            },
+            {
+              "item_id": "CLO-6053",
+              "name": "Hutt Cartel Coin Belt",
+              "tier": "D"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "C",
+          "item_refs": [
+            {
+              "item_id": "ARM-5015",
+              "name": "Mandalorian Helmet (Durasteel)",
+              "tier": "C"
+            },
+            {
+              "item_id": "ARM-5025",
+              "name": "Mandalorian Chest Plate (Durasteel)",
+              "tier": "C"
+            },
+            {
+              "item_id": "CSM-9109",
+              "name": "Cartel Enforcer Adrenal",
+              "tier": "C"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "B",
+          "item_refs": [
+            {
+              "item_id": "WPN-2018",
+              "name": "Mandalorian Beskad",
+              "tier": "B"
+            },
+            {
+              "item_id": "WPN-2008",
+              "name": "Gamorrean Vibro-Ax",
+              "tier": "B"
+            },
+            {
+              "item_id": "ARM-5044",
+              "name": "Mandalorian Neo-Crusader Helm",
+              "tier": "B"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "A",
+          "item_refs": [
+            {
+              "item_id": "WPN-2069",
+              "name": "Mandalorian Beskar War Axe",
+              "tier": "A"
+            },
+            {
+              "item_id": "ARM-5014",
+              "name": "Mandalorian Helmet (Beskar)",
+              "tier": "A"
+            },
+            {
+              "item_id": "ARM-5024",
+              "name": "Mandalorian Chest Plate (Beskar)",
+              "tier": "A"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "S",
+          "item_refs": [],
+          "source": "hand_placed_or_masterwork_craft"
+        }
+      ],
+      "economy": {
+        "income": [
+          "enforcer retainers",
+          "pit and challenge purses",
+          "breach and shock-duty hazard pay",
+          "salvage rights from positions you broke"
+        ],
+        "costs": [
+          "medbay bills that arrive like rent",
+          "armor repair after every honest fight",
+          "replacement weapons, plural",
+          "quiet money for rooms you rearranged"
+        ],
+        "sinks": [
+          "better plate",
+          "a crew worth protecting",
+          "debts of honor paid in full and in public"
+        ],
+        "note": "Pay is feast or famine and always provisional until economy calibration; the storm is hired for outcomes, never by the hour."
+      },
+      "danger_failure": [
+        {
+          "state": "overextended",
+          "trigger": "charged past support into a prepared kill ground",
+          "consequence": "alone, surrounded, and the fury has a bottom",
+          "recovery": "crew extraction, a negotiated pause, or fighting back through the same door"
+        },
+        {
+          "state": "spent",
+          "trigger": "fury burned out mid-fight with enemies still standing",
+          "consequence": "shaking hands, tunnel hearing, every wound arriving at once",
+          "recovery": "cover from allies and a medbay before the next contract"
+        },
+        {
+          "state": "collateral_name",
+          "trigger": "a bystander or client was hurt in the storm",
+          "consequence": "Accord attention, faction cold shoulders, witness stories that grow",
+          "recovery": "restitution paid openly and work taken that protects instead of breaks"
+        },
+        {
+          "state": "challenge_magnet",
+          "trigger": "reputation outgrew the local talent",
+          "consequence": "volunteers, ambushes and rigged pits testing the name",
+          "recovery": "lose a public challenge cleanly or leave the sector until it cools"
+        },
+        {
+          "state": "cold_ash",
+          "trigger": "the fire stops answering after too much loss",
+          "consequence": "flat affect, slow starts, allies reading it as contempt",
+          "recovery": "rest, kin, and work with a reason attached to it"
+        }
+      ],
+      "reputation": {
+        "tracks": [
+          "dread_name",
+          "crew_trust",
+          "clan_honor",
+          "accord_heat"
+        ],
+        "faction_interactions": [
+          {
+            "faction_id": "MAND",
+            "stance": "respect earned in challenges, lost in excuses"
+          },
+          {
+            "faction_id": "CRIM",
+            "stance": "valued muscle, watched for the day the storm turns"
+          },
+          {
+            "faction_id": "AEGI",
+            "stance": "a file that thickens with every public fight"
+          },
+          {
+            "faction_id": "HUTT",
+            "stance": "useful pressure with a price for collateral"
+          }
+        ]
+      },
+      "rivals": [
+        {
+          "npc_id": "MAND004",
+          "name": "Toren Vizsla",
+          "role": "mirror_mercenary",
+          "hook": "Another clanless storm selling the same promise cheaper, and taking the contracts meant to test you."
+        },
+        {
+          "npc_id": "CRIM010",
+          "name": "Korrath \"Reaver\" Tate",
+          "role": "enforcer_peer",
+          "hook": "The syndicate's own executioner measures every room you leave standing."
+        },
+        {
+          "npc_id": "MAND005",
+          "name": "Kade Vorn",
+          "role": "clan_hardliner",
+          "hook": "A Death Watch commander who calls your fury undisciplined and means to prove it in front of witnesses."
+        },
+        {
+          "npc_id": "HUNT003",
+          "name": "Darian Holt",
+          "role": "gate_touched_warning",
+          "hook": "A pack hunter the Gates changed; the warning of what breach duty does over years."
+        }
+      ],
+      "jobs": [
+        {
+          "id": "JOB-CLS-01-01",
+          "title": "Collect a debt the polite way failed",
+          "tier": "E",
+          "location_id": "LOC023",
+          "location_name": "Mos Eisley",
+          "issuer": "crime_enforcer",
+          "objective": "Walk a debtor to the table alive and unbroken",
+          "twist": "The debtor hired protection with the money owed",
+          "failure": "The debt doubles and the crew eats the insult",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-01-02",
+          "title": "Hold the cantina door",
+          "tier": "E",
+          "location_id": "LOC023",
+          "location_name": "Mos Eisley",
+          "issuer": "independent",
+          "objective": "Keep a brawl inside the room until the law arrives",
+          "twist": "Half the room is armed and related to each other",
+          "failure": "The street joins in and the Accord writes names down",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-01-03",
+          "title": "Break a barricaded warehouse",
+          "tier": "D",
+          "location_id": "LOC007",
+          "location_name": "Nar Shaddaa",
+          "issuer": "crime_enforcer",
+          "objective": "Open a syndicate storehouse that changed owners overnight",
+          "twist": "The barricade is mined by someone who knows your habits",
+          "failure": "The cargo burns and both owners blame the storm",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-01-04",
+          "title": "Shock duty for a water convoy",
+          "tier": "D",
+          "location_id": "LOC002",
+          "location_name": "Tatooine",
+          "issuer": "independent",
+          "objective": "Ride the lead speeder through Tusken country",
+          "twist": "The raiders want the water, not a fight, and keep offering terms",
+          "failure": "The convoy turns back and farms count cups again",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-01-05",
+          "title": "Win the pit the house rigged",
+          "tier": "C",
+          "location_id": "LOC010",
+          "location_name": "Nal Hutta",
+          "issuer": "hutt_cartel",
+          "objective": "Fight a champion the house feeds and fixes for",
+          "twist": "The crowd has been promised your fall by name",
+          "failure": "The house owns your contract until the debt clears",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-01-06",
+          "title": "First through the foundry breach",
+          "tier": "C",
+          "location_id": "LOC016",
+          "location_name": "Geonosis",
+          "issuer": "separatist",
+          "objective": "Open a sealed foundry deck held by rogue droids",
+          "twist": "The droids learned to shoot the doorway, not the door",
+          "failure": "The deck seals again with the crew on the wrong side",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-01-07",
+          "title": "Break a prison-yard standoff",
+          "tier": "B",
+          "location_id": "LOC026",
+          "location_name": "Aegis Accord Prison (Kaelor Moon)",
+          "issuer": "aegis_accord",
+          "objective": "End a gang standoff inside the wire without a massacre",
+          "twist": "Both gangs would rather unite against the outsider",
+          "failure": "The Quiet Tier gains new residents and your name is attached",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-01-08",
+          "title": "Challenge the clan champion",
+          "tier": "B",
+          "location_id": "LOC006",
+          "location_name": "Mandalore",
+          "issuer": "mandalorian_warrior",
+          "objective": "Answer a formal challenge over a salvage claim",
+          "twist": "The champion fights to yield, and yielding is its own trap",
+          "failure": "The claim, the salvage and a measure of honor change hands",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-01-09",
+          "title": "Hold the gate breach alone",
+          "tier": "A",
+          "location_id": "LOC008",
+          "location_name": "Felucia",
+          "issuer": "gate_hunters",
+          "objective": "Anchor a breach while the pack pulls wounded out",
+          "twist": "The jungle shows familiar faces in the spore light",
+          "failure": "The breach widens and the pack leaves names behind",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-01-10",
+          "title": "End a warlord's siege by arriving",
+          "tier": "A",
+          "location_id": "LOC025",
+          "location_name": "Outer Rim Fronts",
+          "issuer": "republic",
+          "objective": "Walk into a besieged outpost and make the siege pointless",
+          "twist": "The warlord has hostages and a broadcast channel",
+          "failure": "The outpost falls on camera and the front moves",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-01-11",
+          "title": "Break the unbreakable vault guard",
+          "tier": "A",
+          "location_id": "LOC029",
+          "location_name": "Etti IV",
+          "issuer": "corporate",
+          "objective": "Defeat a vault guardian droid no crew has passed",
+          "twist": "The guardian studies every attempt and remembers yours",
+          "failure": "Corporate security sells your failure footage",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-01-12",
+          "title": "Storm the cathedral approach",
+          "tier": "S",
+          "location_id": "LOC004",
+          "location_name": "Ilum",
+          "issuer": "independent",
+          "objective": "Clear the ice approach to a bleeding site no team has held",
+          "twist": "The kyber song turns the fury inward at the threshold",
+          "failure": "The site keeps its approach and the sector keeps its fear",
+          "reward_band": "tier_s_provisional",
+          "rank_min": 6
+        }
+      ],
+      "narrator_cards": [
+        {
+          "id": "CLS-01-NC-01",
+          "cue_key": "charge",
+          "cue": "The room recalculates around a single decision: the storm is coming through, and furniture is now a negotiation."
+        },
+        {
+          "id": "CLS-01-NC-02",
+          "cue_key": "wound_fuel",
+          "cue": "Blood on the plate reads less like damage and more like a promise being kept."
+        },
+        {
+          "id": "CLS-01-NC-03",
+          "cue_key": "morale_break",
+          "cue": "The line does not collapse all at once. It starts with one fighter deciding the pay was never worth this."
+        },
+        {
+          "id": "CLS-01-NC-04",
+          "cue_key": "spent",
+          "cue": "When the fury drains, every wound arrives with its paperwork. The silence after is the expensive part."
+        },
+        {
+          "id": "CLS-01-NC-05",
+          "cue_key": "dread_name",
+          "cue": "Weapons lower before a word is spent. Reputation is just violence that happened earlier, remembered correctly."
+        },
+        {
+          "id": "CLS-01-NC-06",
+          "cue_key": "collateral",
+          "cue": "A storm does not aim. Witnesses remember that longer than they remember who won."
+        },
+        {
+          "id": "CLS-01-NC-07",
+          "cue_key": "challenge",
+          "cue": "The challenge is formal, witnessed and personal. Refusing costs more than bleeding."
+        },
+        {
+          "id": "CLS-01-NC-08",
+          "cue_key": "ash_walker",
+          "cue": "The quiet version is worse. Fewer swings, longer memory, no weather warning at all."
+        }
+      ],
+      "ambition_steps": [
+        {
+          "id": "CLS-01-AMB-1",
+          "exercise": "Run a breach drill against a barricade until the entry is one motion",
+          "preparation": "borrow a training frame and a crew to time it",
+          "verification": "the crew walks through the gap without breaking stride"
+        },
+        {
+          "id": "CLS-01-AMB-2",
+          "exercise": "Take a hit meant for a training partner and keep your feet",
+          "preparation": "agree the drill bounds and the medkit location first",
+          "verification": "you finish the drill standing and shielding"
+        },
+        {
+          "id": "CLS-01-AMB-3",
+          "exercise": "Learn to stop on a signal mid-charge",
+          "preparation": "a partner with a whistle and no fear of you",
+          "verification": "three clean stops from full commitment"
+        },
+        {
+          "id": "CLS-01-AMB-4",
+          "exercise": "Carry a wounded volunteer the length of a dock",
+          "preparation": "rig a harness that does not cut circulation",
+          "verification": "the volunteer arrives breathing easy and unbruised"
+        },
+        {
+          "id": "CLS-01-AMB-5",
+          "exercise": "Sit through a negotiation without standing up",
+          "preparation": "a mediator who will call the moment you loom",
+          "verification": "the deal closes with the table intact"
+        },
+        {
+          "id": "CLS-01-AMB-6",
+          "exercise": "Write down every fight you remember and what it cost",
+          "preparation": "a ledger, a quiet room, no audience",
+          "verification": "the ledger balances: ground taken against price paid"
+        }
+      ],
+      "mastery": {
+        "titles": [
+          "Living Siege",
+          "Name That Ends Sieges",
+          "Storm the Sector Prices Around"
+        ],
+        "legacy": "A warband, a school of the storm, or a name that settles fights in rooms you will never enter.",
+        "trials": [
+          "Break a position a whole sector believed unbreakable",
+          "Protect a crew through a breach with no one left behind",
+          "Refuse a fight your younger self would have taken, in public, for a reason witnesses understand"
+        ]
+      },
+      "path_combos": [
+        {
+          "path": "Violence",
+          "identity": "The storm with the brakes cut: rooms end, then questions start."
+        },
+        {
+          "path": "Social",
+          "identity": "A dread name used like a title; people negotiate with the reputation first."
+        },
+        {
+          "path": "Mystery",
+          "identity": "Fury with a memory: every charge is also an investigation into who set the room up."
+        },
+        {
+          "path": "Chaos",
+          "identity": "Weather with a grudge. Plans survive contact with neither side."
+        },
+        {
+          "path": "Power",
+          "identity": "Dominance proven in the open, where witnesses make it real."
+        },
+        {
+          "path": "Roleplay",
+          "identity": "The legend performed nightly, and the performer starting to believe the billing."
+        },
+        {
+          "path": "Stealth",
+          "identity": "Quiet until the doorway. The ambush is the charge itself."
+        },
+        {
+          "path": "Codebreaker",
+          "identity": "Breaks systems the way doors break: find the load-bearing piece and hit it."
+        },
+        {
+          "path": "Balance",
+          "identity": "Fire banked and aimed; the storm chooses its ground now."
+        },
+        {
+          "path": "Scholar",
+          "identity": "Reads old battles like weather charts and charges where history says lines fold."
+        },
+        {
+          "path": "Chosen One",
+          "identity": "The storm the prophecy warned the other side about."
+        }
+      ],
+      "trait_affinities": [
+        {
+          "trait_id": "TR0010",
+          "label": "Short fuse",
+          "reason": "short_fuse"
+        },
+        {
+          "trait_id": "TR0024",
+          "label": "First through the door",
+          "reason": "first_through_door"
+        },
+        {
+          "trait_id": "TR0047",
+          "label": "Quick temper",
+          "reason": "quick_temper"
+        },
+        {
+          "trait_id": "TR0075",
+          "label": "Creed-bound foundling",
+          "reason": "creed_bound"
+        },
+        {
+          "trait_id": "TR0015",
+          "label": "Rear guard",
+          "reason": "rear_guard"
+        },
+        {
+          "trait_id": "TR0054",
+          "label": "Old injury",
+          "reason": "old_injury"
+        }
+      ]
+    },
+    {
+      "id": "CLS-02",
+      "name": "Guardian",
+      "group": "frontline",
+      "description": "Living wall. Protect others.",
+      "career_mapping": [
+        "soldier_trooper",
+        "aegis_agent",
+        "jedi_order"
+      ],
+      "kit_affinities": [
+        "START-REPU-1",
+        "START-AEGI-1"
+      ],
+      "identity": {
+        "fantasy": "You are the reason other people get to go home. The line holds because you are standing in it, and everyone behind you knows it.",
+        "promise": "Protection as an active verb: intercept, cover, evacuate, and make attackers pay for every step toward your people.",
+        "tokens": [
+          "living_wall",
+          "shield_bearer",
+          "last_out",
+          "oath_keeper"
+        ],
+        "tells": [
+          "Positions checked on entering any room: exits, cover, who is exposed",
+          "Shield and plate maintained like instruments, not trophies",
+          "Counts heads without appearing to"
+        ],
+        "anti_fantasy": "Not a passive tank and not a martyr. A Guardian who only absorbs is a wall; a Guardian who decides where the fight happens is a fortress with judgment."
+      },
+      "entry": {
+        "requirements": [
+          "someone specific you have already protected at cost to yourself",
+          "a charge, post or convoy that needs a wall with a name",
+          "discipline enough to hold position when chasing looks glorious"
+        ],
+        "first_hook": "A client, commander or community asks for protection nobody else will sign for.",
+        "refusal": "Assassination and intimidation work corrodes the oath; Guardians who take it stop being hired to protect."
+      },
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Shieldbearer",
+          "unlocks": [
+            "escort and post duty",
+            "convoy cover"
+          ],
+          "trial": "Bring a charge through a bad street with the charge unmarked."
+        },
+        {
+          "rank": 2,
+          "title": "Wallguard",
+          "unlocks": [
+            "facility and checkpoint command",
+            "evacuation duty"
+          ],
+          "trial": "Hold a doorway against a crowd that wants through it."
+        },
+        {
+          "rank": 3,
+          "title": "Aegis Hand",
+          "unlocks": [
+            "Accord liaison work",
+            "witness protection"
+          ],
+          "trial": "Keep a hunted witness alive until testimony is given."
+        },
+        {
+          "rank": 4,
+          "title": "Bastion",
+          "unlocks": [
+            "siege and breach defense",
+            "unit shield drill instructor"
+          ],
+          "trial": "Hold a position through a full assault cycle with your people intact."
+        },
+        {
+          "rank": 5,
+          "title": "Oathkeeper",
+          "unlocks": [
+            "named protection contracts",
+            "faction safe-conduct duty"
+          ],
+          "trial": "Refuse a bribe that would have set you up for life, in front of witnesses."
+        },
+        {
+          "rank": 6,
+          "title": "Living Wall",
+          "unlocks": [
+            "legend contracts",
+            "found a shield school or household guard"
+          ],
+          "trial": "Stand between a sector and the thing it fears, and still be standing at dawn."
+        }
+      ],
+      "specializations": [
+        {
+          "id": "CLS-02-SPEC-1",
+          "name": "Door Warden",
+          "fantasy": "Thresholds, airlocks and choke points: nothing passes that was not invited.",
+          "verbs": [
+            "hold",
+            "bar",
+            "inspect"
+          ],
+          "risk": "Every grudge in the sector eventually tries the door."
+        },
+        {
+          "id": "CLS-02-SPEC-2",
+          "name": "Convoy Shield",
+          "fantasy": "Moving protection: routes, decoys and the discipline of the rolling wall.",
+          "verbs": [
+            "escort",
+            "screen",
+            "reroute"
+          ],
+          "risk": "Ambushes are scheduled around your habits."
+        },
+        {
+          "id": "CLS-02-SPEC-3",
+          "name": "Witness Keeper",
+          "fantasy": "One life, kept alive against professionals, until the record can speak.",
+          "verbs": [
+            "hide",
+            "move",
+            "misdirect"
+          ],
+          "risk": "The hunters study the keeper, not the witness."
+        },
+        {
+          "id": "CLS-02-SPEC-4",
+          "name": "Siege Bastion",
+          "fantasy": "Positions held past reason: rationing, morale and the mathematics of walls.",
+          "verbs": [
+            "fortify",
+            "ration",
+            "endure"
+          ],
+          "risk": "Relief columns arrive to find the bastion changed by holding."
+        }
+      ],
+      "core_loop": {
+        "verbs": [
+          "hold",
+          "shield",
+          "cover",
+          "evacuate",
+          "intercept",
+          "fortify",
+          "escort",
+          "stand"
+        ],
+        "steps": [
+          "Read the ground for who is exposed and where harm enters",
+          "Place yourself and your people before the threat commits",
+          "Absorb the first exchange and make it expensive",
+          "Move the protected while the attackers regroup",
+          "Count heads, tend wounds, repair the wall"
+        ],
+        "decisions": [
+          "Hold the door or fall back to the stronger room",
+          "Spend your own safety to buy the evacuation its minute",
+          "Trust the quiet street or take the long route home"
+        ]
+      },
+      "frc_synergies": [
+        {
+          "ability_id": "FRC-0021",
+          "name": "Force Armor",
+          "tier": "D",
+          "role": "core_affinity",
+          "note": "Force Armor is the Guardian's own affinity in the creation table; the wall learns to be more than plate."
+        },
+        {
+          "ability_id": "FRC-0005",
+          "name": "Force Barrier",
+          "tier": "C",
+          "role": "ally_synergy",
+          "note": "A Force Barrier extends the wall where bodies cannot stand."
+        },
+        {
+          "ability_id": "FRC-0006",
+          "name": "Force Shield",
+          "tier": "C",
+          "role": "ally_synergy",
+          "note": "Force Shield covers the evacuation lane while the Guardian holds the door."
+        },
+        {
+          "ability_id": "FRC-0037",
+          "name": "Force Stasis",
+          "tier": "C",
+          "role": "counterplay",
+          "note": "Force Stasis can freeze the wall in place while harm walks around it."
+        },
+        {
+          "ability_id": "FRC-0049",
+          "name": "Tutaminis",
+          "tier": "B",
+          "role": "ally_synergy",
+          "note": "Tutaminis turns incoming energy into a problem the other side regrets."
+        }
+      ],
+      "gear_progression": [
+        {
+          "tier": "E",
+          "item_refs": [
+            {
+              "item_id": "ARM-5066",
+              "name": "Padded Work Vest",
+              "tier": "E"
+            },
+            {
+              "item_id": "WPN-2013",
+              "name": "Stun Baton",
+              "tier": "E"
+            },
+            {
+              "item_id": "ARM-5075",
+              "name": "Mandalorian Field Plate",
+              "tier": "E"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "D",
+          "item_refs": [
+            {
+              "item_id": "ARM-5001",
+              "name": "Plastoid Chestplate",
+              "tier": "D"
+            },
+            {
+              "item_id": "WPN-2012",
+              "name": "Electro-Prod",
+              "tier": "D"
+            },
+            {
+              "item_id": "ARM-5004",
+              "name": "Mandalorian Pauldrons",
+              "tier": "D"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "C",
+          "item_refs": [
+            {
+              "item_id": "WPN-2014",
+              "name": "Riot Baton",
+              "tier": "C"
+            },
+            {
+              "item_id": "ARM-5009",
+              "name": "Scout Trooper Helmet",
+              "tier": "C"
+            },
+            {
+              "item_id": "ARM-5048",
+              "name": "Republic Officer Armor",
+              "tier": "C"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "B",
+          "item_refs": [
+            {
+              "item_id": "ARM-5016",
+              "name": "Katarn-Class Commando Helmet",
+              "tier": "B"
+            },
+            {
+              "item_id": "ARM-5023",
+              "name": "Katarn-Class Commando Chest",
+              "tier": "B"
+            },
+            {
+              "item_id": "WPN-3090",
+              "name": "Republic Blaster Rifle",
+              "tier": "B"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "A",
+          "item_refs": [
+            {
+              "item_id": "ARM-5065",
+              "name": "Droideka Shield Generator (Salvaged)",
+              "tier": "A"
+            },
+            {
+              "item_id": "ARM-5014",
+              "name": "Mandalorian Helmet (Beskar)",
+              "tier": "A"
+            },
+            {
+              "item_id": "ARM-5024",
+              "name": "Mandalorian Chest Plate (Beskar)",
+              "tier": "A"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "S",
+          "item_refs": [],
+          "source": "hand_placed_or_masterwork_craft"
+        }
+      ],
+      "economy": {
+        "income": [
+          "protection retainers",
+          "escort and convoy fees",
+          "facility and checkpoint contracts",
+          "safe-conduct and witness-keeping pay"
+        ],
+        "costs": [
+          "plate and shield maintenance",
+          "medical cover for the whole detail",
+          "route scouting and decoy costs",
+          "insurance against the one bad day"
+        ],
+        "sinks": [
+          "better plate and shield systems",
+          "a trained detail that can hold without you",
+          "safehouses along the routes you run"
+        ],
+        "note": "Steady money, provisional bands until economy calibration; clients pay for boring outcomes and renew when nothing happens."
+      },
+      "danger_failure": [
+        {
+          "state": "wall_breached",
+          "trigger": "attackers got past the Guardian to the protected",
+          "consequence": "trust, contract and name damaged in one moment",
+          "recovery": "honest accounting to the client and restitution before new work"
+        },
+        {
+          "state": "oath_strain",
+          "trigger": "orders or pay ask the Guardian to harm the unprotected",
+          "consequence": "hesitation in the line, detail watching for the crack",
+          "recovery": "refuse openly and accept the cost, or resign the post cleanly"
+        },
+        {
+          "state": "attrition",
+          "trigger": "too many watches, too little relief",
+          "consequence": "slow reactions at the exact wrong doorway",
+          "recovery": "rotation, rest, and a detail trained to share the wall"
+        },
+        {
+          "state": "targeted_keeper",
+          "trigger": "hunters stop attacking the charge and hunt the Guardian",
+          "consequence": "every route becomes an ambush problem",
+          "recovery": "change patterns, add decoys, let the Accord know names"
+        },
+        {
+          "state": "survivor_ledger",
+          "trigger": "people protected and people lost, counted nightly",
+          "consequence": "flatness with the living, tenderness only for the list",
+          "recovery": "kin, counsel, and work that ends with everyone home"
+        }
+      ],
+      "reputation": {
+        "tracks": [
+          "charge_trust",
+          "oath_name",
+          "detail_morale",
+          "accord_standing"
+        ],
+        "faction_interactions": [
+          {
+            "faction_id": "REPU",
+            "stance": "trusted with people the Republic cannot lose"
+          },
+          {
+            "faction_id": "AEGI",
+            "stance": "witness and custody work offered to proven walls"
+          },
+          {
+            "faction_id": "JEDI",
+            "stance": "the oath reads familiar; scrutiny reads familiar too"
+          },
+          {
+            "faction_id": "CRIM",
+            "stance": "bribes priced carefully, threats priced higher"
+          }
+        ]
+      },
+      "rivals": [
+        {
+          "npc_id": "AEGI007",
+          "name": "Vara Gray",
+          "role": "strike_commander_peer",
+          "hook": "An Accord strike commander who believes protection is just offense with better manners."
+        },
+        {
+          "npc_id": "MAND008",
+          "name": "Harkon Vess",
+          "role": "prison_wall_mirror",
+          "hook": "The Iron Vow's head holds his yard the way you hold a door; the prison respects both and trusts neither."
+        },
+        {
+          "npc_id": "CLONE001",
+          "name": "Captain Rex",
+          "role": "professional_standard",
+          "hook": "A clone captain whose unit discipline sets the bar every Guardian detail is measured against."
+        },
+        {
+          "npc_id": "CRIM010",
+          "name": "Korrath \"Reaver\" Tate",
+          "role": "hunter_of_charges",
+          "hook": "An enforcer who specializes in reaching the person behind the wall."
+        }
+      ],
+      "jobs": [
+        {
+          "id": "JOB-CLS-02-01",
+          "title": "Escort a medic through a bad district",
+          "tier": "E",
+          "location_id": "LOC023",
+          "location_name": "Mos Eisley",
+          "issuer": "independent",
+          "objective": "Walk a clinic medic to a home visit and back",
+          "twist": "The patient's family owes money to the street",
+          "failure": "The clinic stops making visits and the district notices",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-02-02",
+          "title": "Hold a checkpoint through a festival",
+          "tier": "E",
+          "location_id": "LOC015",
+          "location_name": "Naboo",
+          "issuer": "republic",
+          "objective": "Keep a festival gate orderly without ruining the day",
+          "twist": "A smuggler is using the crowd as a moving wall",
+          "failure": "The festival ends in a search nobody forgets",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-02-03",
+          "title": "Guard a water convoy",
+          "tier": "D",
+          "location_id": "LOC002",
+          "location_name": "Tatooine",
+          "issuer": "independent",
+          "objective": "Bring vaporator parts through raider country",
+          "twist": "The raiders offer to buy the cargo instead of taking it",
+          "failure": "Farms go dry and the route closes",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-02-04",
+          "title": "Witness protection, short notice",
+          "tier": "D",
+          "location_id": "LOC007",
+          "location_name": "Nar Shaddaa",
+          "issuer": "aegis_accord",
+          "objective": "Move a witness between safehouses ahead of hunters",
+          "twist": "The witness keeps contacting the people hunting them",
+          "failure": "Testimony dies and the case collapses",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-02-05",
+          "title": "Hold the medbay door",
+          "tier": "C",
+          "location_id": "LOC025",
+          "location_name": "Outer Rim Fronts",
+          "issuer": "republic",
+          "objective": "Defend a field medbay during a front-line push",
+          "twist": "Wounded from both sides arrive at the same door",
+          "failure": "The medbay evacuates under fire and loses patients",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-02-06",
+          "title": "Escort kyber couriers",
+          "tier": "C",
+          "location_id": "LOC004",
+          "location_name": "Ilum",
+          "issuer": "jedi_order",
+          "objective": "Bring a kyber shipment down from the ice caverns",
+          "twist": "The song in the stone draws things that hunt by hearing",
+          "failure": "The shipment is lost and the caverns close to couriers",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-02-07",
+          "title": "Siege duty at a relief depot",
+          "tier": "B",
+          "location_id": "LOC021",
+          "location_name": "Alderaan",
+          "issuer": "republic",
+          "objective": "Hold a relief depot against a hungry, organized crowd",
+          "twist": "The crowd has a leader worth negotiating with",
+          "failure": "The depot falls and relief stops for a season",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-02-08",
+          "title": "Protect a defector's family",
+          "tier": "B",
+          "location_id": "LOC030",
+          "location_name": "Raxus Prime",
+          "issuer": "independent",
+          "objective": "Keep a defector's family alive until extraction",
+          "twist": "The defector is lying about something that matters",
+          "failure": "Extraction aborts and the family pays for it",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-02-09",
+          "title": "Hold the prison intake gallery",
+          "tier": "A",
+          "location_id": "LOC026",
+          "location_name": "Aegis Accord Prison (Kaelor Moon)",
+          "issuer": "aegis_accord",
+          "objective": "Keep intake orderly during a red-sealed transfer",
+          "twist": "Prison gangs test the gallery to price the new arrival",
+          "failure": "The transfer becomes a riot with a body count",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-02-10",
+          "title": "Safe-conduct through a war zone",
+          "tier": "A",
+          "location_id": "LOC025",
+          "location_name": "Outer Rim Fronts",
+          "issuer": "republic",
+          "objective": "Walk negotiators across a live front and back",
+          "twist": "One side wants the talks to fail loudly",
+          "failure": "The front hardens and the talks die with the escort",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-02-11",
+          "title": "Guard the vault testimony",
+          "tier": "A",
+          "location_id": "LOC029",
+          "location_name": "Etti IV",
+          "issuer": "corporate",
+          "objective": "Protect sealed testimony and its keeper until filing",
+          "twist": "Corporate security is both the threat and the payroll",
+          "failure": "The filing never happens and charters stay buried",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-02-12",
+          "title": "Stand at the cathedral threshold",
+          "tier": "S",
+          "location_id": "LOC004",
+          "location_name": "Ilum",
+          "issuer": "independent",
+          "objective": "Hold a threshold team position at a bleeding site",
+          "twist": "The site tests the wall with familiar voices",
+          "failure": "The team scatters and the site keeps its ground",
+          "reward_band": "tier_s_provisional",
+          "rank_min": 6
+        }
+      ],
+      "narrator_cards": [
+        {
+          "id": "CLS-02-NC-01",
+          "cue_key": "doorway",
+          "cue": "The doorway is occupied, and occupation is a decision the whole room can read."
+        },
+        {
+          "id": "CLS-02-NC-02",
+          "cue_key": "head_count",
+          "cue": "Heads counted without looking like counting. The wall knows exactly who it is for."
+        },
+        {
+          "id": "CLS-02-NC-03",
+          "cue_key": "first_exchange",
+          "cue": "The first exchange lands on plate and shield, priced in advance, paid without flinching."
+        },
+        {
+          "id": "CLS-02-NC-04",
+          "cue_key": "evacuation",
+          "cue": "Movement behind the wall is calm because the wall is not. That is the entire arrangement."
+        },
+        {
+          "id": "CLS-02-NC-05",
+          "cue_key": "oath",
+          "cue": "The bribe is refused the way weather is refused: without drama, and completely."
+        },
+        {
+          "id": "CLS-02-NC-06",
+          "cue_key": "attrition",
+          "cue": "Too many watches show in the hands first. The detail pretends not to see it."
+        },
+        {
+          "id": "CLS-02-NC-07",
+          "cue_key": "breach",
+          "cue": "Something got past. The accounting afterward matters as much as the fight did."
+        },
+        {
+          "id": "CLS-02-NC-08",
+          "cue_key": "dawn",
+          "cue": "Still standing at dawn, with everyone behind the wall accounted for. Boring, and priceless."
+        }
+      ],
+      "ambition_steps": [
+        {
+          "id": "CLS-02-AMB-1",
+          "exercise": "Hold a doorway drill against a pushing crowd",
+          "preparation": "partners, padding and a marked threshold",
+          "verification": "the threshold holds without a strike thrown"
+        },
+        {
+          "id": "CLS-02-AMB-2",
+          "exercise": "Escort a volunteer through a crowded market unseen by watchers",
+          "preparation": "agree the route and the signal for trouble first",
+          "verification": "the volunteer arrives unnoticed and unhurried"
+        },
+        {
+          "id": "CLS-02-AMB-3",
+          "exercise": "Practice shield work until cover is reflex",
+          "preparation": "a partner with training bolts and honest aim",
+          "verification": "the protected dummy takes no marks"
+        },
+        {
+          "id": "CLS-02-AMB-4",
+          "exercise": "Plan an evacuation for a building you know",
+          "preparation": "walk every exit and time the slowest route",
+          "verification": "the plan fits on one card and works in the dark"
+        },
+        {
+          "id": "CLS-02-AMB-5",
+          "exercise": "Sit a full watch without checking a chrono",
+          "preparation": "a post, a thermos and no relief promised",
+          "verification": "the watch ends with the log complete and accurate"
+        },
+        {
+          "id": "CLS-02-AMB-6",
+          "exercise": "Write the names of everyone you have protected",
+          "preparation": "a quiet room and the ledger kept private",
+          "verification": "the list is complete, including the hard entries"
+        }
+      ],
+      "mastery": {
+        "titles": [
+          "Living Wall",
+          "Oath the Sector Borrows",
+          "Wall at the Threshold"
+        ],
+        "legacy": "A shield school, a household guard, or a door in some city that stays safe because your students hold it.",
+        "trials": [
+          "Bring a hunted charge through a full season of attempts",
+          "Hold a position past the point relief was promised",
+          "Train a detail that holds the wall the night you are not there"
+        ]
+      },
+      "path_combos": [
+        {
+          "path": "Violence",
+          "identity": "The wall that hits back: protection with a punitive streak attackers learn once."
+        },
+        {
+          "path": "Social",
+          "identity": "Trust made visible; clients relax in rooms this Guardian has already read."
+        },
+        {
+          "path": "Mystery",
+          "identity": "Protection as investigation: every threat against the charge is a clue with a sender."
+        },
+        {
+          "path": "Chaos",
+          "identity": "An immovable object in a sector of irresistible nonsense, holding anyway."
+        },
+        {
+          "path": "Power",
+          "identity": "Authority that comes from being the safest person in any room to stand behind."
+        },
+        {
+          "path": "Roleplay",
+          "identity": "The oath performed until it stops being performance."
+        },
+        {
+          "path": "Stealth",
+          "identity": "The charge disappears; the wall was never seen at all."
+        },
+        {
+          "path": "Codebreaker",
+          "identity": "Reads security systems like floor plans and finds the door they forgot."
+        },
+        {
+          "path": "Balance",
+          "identity": "Force and plate in equal measure, neither worshipped, both maintained."
+        },
+        {
+          "path": "Scholar",
+          "identity": "Sieges studied like texts; every wall in history is a lesson with names attached."
+        },
+        {
+          "path": "Chosen One",
+          "identity": "The shield prophecy put between the hero and the ending."
+        }
+      ],
+      "trait_affinities": [
+        {
+          "trait_id": "TR0015",
+          "label": "Rear guard",
+          "reason": "rear_guard"
+        },
+        {
+          "trait_id": "TR0027",
+          "label": "Covering watch",
+          "reason": "covering_watch"
+        },
+        {
+          "trait_id": "TR0057",
+          "label": "Shared watch",
+          "reason": "shared_watch"
+        },
+        {
+          "trait_id": "TR0014",
+          "label": "Steady in tight spaces",
+          "reason": "steady_tight_spaces"
+        },
+        {
+          "trait_id": "TR0039",
+          "label": "Even temper",
+          "reason": "even_temper"
+        },
+        {
+          "trait_id": "TR0068",
+          "label": "Steady responder",
+          "reason": "steady_responder"
+        }
+      ]
+    },
+    {
+      "id": "CLS-03",
+      "name": "Fighter",
+      "group": "frontline",
+      "description": "Adaptable warrior.",
+      "career_mapping": [
+        "soldier_trooper",
+        "state_officer",
+        "smuggler"
+      ],
+      "kit_affinities": [
+        "START-REPU-2",
+        "START-SEPA-1"
+      ],
+      "identity": {
+        "fantasy": "Whatever the fight becomes, you become the answer to it. Weapon, range, terrain, odds: the Fighter reads the change first and is already moving.",
+        "promise": "Adaptation as mastery: no single trick, no dead matchups, a full kit of answers drilled until switching is reflex.",
+        "tokens": [
+          "adaptable",
+          "full_kit",
+          "reads_the_fight",
+          "no_dead_matchups"
+        ],
+        "tells": [
+          "Kit maintained across weapon types, nothing decorative",
+          "Watches hands and footing before faces",
+          "Changes stance the way other people change topics"
+        ],
+        "anti_fantasy": "Not a jack of all trades and master of none. The Fighter masters the transition itself, which specialists keep discovering is a discipline."
+      },
+      "entry": {
+        "requirements": [
+          "service, training or survival that taught more than one way to fight",
+          "a unit, crew or patron who needs the adaptable slot filled",
+          "willingness to drill the unglamorous fundamentals daily"
+        ],
+        "first_hook": "A unit short one fighter takes the candidate who can fill any gap in the line.",
+        "refusal": "Pure ceremony and pure intimidation work wastes the kit; Fighters hired as statues leave."
+      },
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Line Fighter",
+          "unlocks": [
+            "unit and crew slots",
+            "escort and patrol work"
+          ],
+          "trial": "Fill a gap in a line mid-fight without being told twice."
+        },
+        {
+          "rank": 2,
+          "title": "Veteran",
+          "unlocks": [
+            "squad second duties",
+            "training-ground instructor work"
+          ],
+          "trial": "Bring a green squad through its first real fight intact."
+        },
+        {
+          "rank": 3,
+          "title": "Weapons Master",
+          "unlocks": [
+            "named duels and challenge circuits",
+            "unit armorer authority"
+          ],
+          "trial": "Win with a weapon chosen by your opponent."
+        },
+        {
+          "rank": 4,
+          "title": "Battle Reader",
+          "unlocks": [
+            "tactical advisory contracts",
+            "combined-arms coordination"
+          ],
+          "trial": "Call a fight's turning point before it happens, in front of witnesses."
+        },
+        {
+          "rank": 5,
+          "title": "Champion",
+          "unlocks": [
+            "faction champion duties",
+            "gate team anchor slot"
+          ],
+          "trial": "Beat a specialist at their own discipline, cleanly."
+        },
+        {
+          "rank": 6,
+          "title": "Complete Fighter",
+          "unlocks": [
+            "legend contracts",
+            "found a school of the full kit"
+          ],
+          "trial": "Win the fight that was designed to have no answer."
+        }
+      ],
+      "specializations": [
+        {
+          "id": "CLS-03-SPEC-1",
+          "name": "Arsenal",
+          "fantasy": "Every weapon in the rack is a language spoken fluently.",
+          "verbs": [
+            "switch",
+            "improvise",
+            "master"
+          ],
+          "risk": "Maintenance eats pay and downtime alike."
+        },
+        {
+          "id": "CLS-03-SPEC-2",
+          "name": "Line Captain",
+          "fantasy": "The adaptable mind turned outward: the whole unit adapts because one fighter reads first.",
+          "verbs": [
+            "direct",
+            "rotate",
+            "rally"
+          ],
+          "risk": "Command makes every loss personally itemized."
+        },
+        {
+          "id": "CLS-03-SPEC-3",
+          "name": "Duelist",
+          "fantasy": "Single combat as science: measure, tempo and the studied counter.",
+          "verbs": [
+            "measure",
+            "counter",
+            "finish"
+          ],
+          "risk": "Duels attract challengers the way light attracts moths."
+        },
+        {
+          "id": "CLS-03-SPEC-4",
+          "name": "Gate Runner",
+          "fantasy": "Adaptation where the rules change mid-room and the room is hungry.",
+          "verbs": [
+            "adapt",
+            "anchor",
+            "extract"
+          ],
+          "risk": "Gate habits follow the runner home."
+        }
+      ],
+      "core_loop": {
+        "verbs": [
+          "adapt",
+          "suppress",
+          "advance",
+          "improvise",
+          "counter",
+          "rotate",
+          "measure",
+          "finish"
+        ],
+        "steps": [
+          "Read the fight: range, numbers, terrain, temperament",
+          "Choose the answer the matchup actually asks for",
+          "Press the advantage before the enemy re-reads you",
+          "Switch when the fight changes, without mourning the last plan",
+          "Debrief honestly and drill the gap it exposed"
+        ],
+        "decisions": [
+          "Commit to the winning approach or keep a reserve for the change",
+          "Take the duel or win the uglier way with the unit",
+          "Spend the exotic tool now or save it for the named threat"
+        ]
+      },
+      "frc_synergies": [
+        {
+          "ability_id": "FRC-0095",
+          "name": "Force-Enhanced Combat",
+          "tier": "D",
+          "role": "core_affinity",
+          "note": "Force-Enhanced Combat is the Fighter's creation-table affinity: the kit, sharpened."
+        },
+        {
+          "ability_id": "FRC-0029",
+          "name": "Battle Precognition",
+          "tier": "C",
+          "role": "ally_synergy",
+          "note": "Battle Precognition from an ally makes adaptation look like prophecy."
+        },
+        {
+          "ability_id": "FRC-0017",
+          "name": "Force Speed",
+          "tier": "D",
+          "role": "counterplay",
+          "note": "Force Speed changes the range problem faster than stance work answers it."
+        },
+        {
+          "ability_id": "FRC-0030",
+          "name": "Force Confusion",
+          "tier": "C",
+          "role": "counterplay",
+          "note": "Force Confusion attacks the read itself, the Fighter's foundation."
+        },
+        {
+          "ability_id": "FRC-0064",
+          "name": "Shatterpoint",
+          "tier": "A",
+          "role": "ally_synergy",
+          "note": "Shatterpoint shows the Fighter exactly where the structure wants to break."
+        }
+      ],
+      "gear_progression": [
+        {
+          "tier": "E",
+          "item_refs": [
+            {
+              "item_id": "WPN-3103",
+              "name": "Scrap Blaster Rifle",
+              "tier": "E"
+            },
+            {
+              "item_id": "ARM-5066",
+              "name": "Padded Work Vest",
+              "tier": "E"
+            },
+            {
+              "item_id": "WPN-3052",
+              "name": "Training Blaster Pistol",
+              "tier": "E"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "D",
+          "item_refs": [
+            {
+              "item_id": "WPN-2012",
+              "name": "Electro-Prod",
+              "tier": "D"
+            },
+            {
+              "item_id": "ARM-5001",
+              "name": "Plastoid Chestplate",
+              "tier": "D"
+            },
+            {
+              "item_id": "WPN-3017",
+              "name": "Q2 Holdout Blaster",
+              "tier": "D"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "C",
+          "item_refs": [
+            {
+              "item_id": "WPN-2014",
+              "name": "Riot Baton",
+              "tier": "C"
+            },
+            {
+              "item_id": "WPN-3004",
+              "name": "DL-18 Blaster Pistol",
+              "tier": "C"
+            },
+            {
+              "item_id": "ARM-5048",
+              "name": "Republic Officer Armor",
+              "tier": "C"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "B",
+          "item_refs": [
+            {
+              "item_id": "WPN-3090",
+              "name": "Republic Blaster Rifle",
+              "tier": "B"
+            },
+            {
+              "item_id": "WPN-3050",
+              "name": "Republic Prototype Pistol",
+              "tier": "B"
+            },
+            {
+              "item_id": "ARM-5017",
+              "name": "ARC Trooper Helmet",
+              "tier": "B"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "A",
+          "item_refs": [
+            {
+              "item_id": "WPN-3099",
+              "name": "X-8 Night Sniper",
+              "tier": "A"
+            },
+            {
+              "item_id": "WPN-3055",
+              "name": "DLT-19 Heavy Blaster Rifle",
+              "tier": "A"
+            },
+            {
+              "item_id": "ARM-5065",
+              "name": "Droideka Shield Generator (Salvaged)",
+              "tier": "A"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "S",
+          "item_refs": [],
+          "source": "hand_placed_or_masterwork_craft"
+        }
+      ],
+      "economy": {
+        "income": [
+          "unit and crew pay with veteran premiums",
+          "instructor and drill-master fees",
+          "challenge circuit purses",
+          "tactical advisory retainers"
+        ],
+        "costs": [
+          "kit maintenance across every weapon type",
+          "training time that cannot be billed",
+          "medical cover for a body used as an instrument",
+          "replacement parts for tools specialists never touch"
+        ],
+        "sinks": [
+          "masterwork pieces for the rack",
+          "a training ground and students",
+          "maps, manuals and hard-won after-action records"
+        ],
+        "note": "Reliable money with skill premiums, provisional bands until economy calibration; adaptability is billed as insurance."
+      },
+      "danger_failure": [
+        {
+          "state": "read_wrong",
+          "trigger": "the matchup was misjudged and the kit answered the wrong fight",
+          "consequence": "ground lost before the switch comes",
+          "recovery": "fall back to fundamentals and re-read under cover"
+        },
+        {
+          "state": "kit_failure",
+          "trigger": "the right tool broke, jammed or was left behind",
+          "consequence": "improvisation at the worst possible tempo",
+          "recovery": "drill the empty-hand answer until it is boring"
+        },
+        {
+          "state": "specialist_trap",
+          "trigger": "a specialist forces the fight onto their single discipline",
+          "consequence": "every exchange happens on their terms",
+          "recovery": "change the terrain, the range or the number of fighters"
+        },
+        {
+          "state": "over_drilled",
+          "trigger": "training replaced rest for too long",
+          "consequence": "reflexes sharp, judgment dull, temper short",
+          "recovery": "enforced downtime and a commander who means it"
+        },
+        {
+          "state": "champion_magnet",
+          "trigger": "the name draws challengers, ambushes and rigged circuits",
+          "consequence": "no quiet ports, no anonymous work",
+          "recovery": "lose a public bout cleanly or retire the name for a season"
+        }
+      ],
+      "reputation": {
+        "tracks": [
+          "professional_name",
+          "unit_trust",
+          "circuit_standing",
+          "instructor_repute"
+        ],
+        "faction_interactions": [
+          {
+            "faction_id": "REPU",
+            "stance": "the adaptable slot every commander requests by name"
+          },
+          {
+            "faction_id": "SEPA",
+            "stance": "respected the same way, which complicates both files"
+          },
+          {
+            "faction_id": "MAND",
+            "stance": "technique honored, clanlessness questioned"
+          },
+          {
+            "faction_id": "AEGI",
+            "stance": "recruited for details that need every answer at once"
+          }
+        ]
+      },
+      "rivals": [
+        {
+          "npc_id": "CLONE001",
+          "name": "Captain Rex",
+          "role": "professional_standard",
+          "hook": "A clone captain whose drilled unit is the benchmark for line work."
+        },
+        {
+          "npc_id": "SEPA001",
+          "name": "Orra Vant",
+          "role": "opposing_logistician",
+          "hook": "A Separatist officer who wins by making your kit irrelevant to the supply war."
+        },
+        {
+          "npc_id": "MAND007",
+          "name": "Bo-Katan Kryze",
+          "role": "clan_warrior_peer",
+          "hook": "A Death Watch lieutenant who adapts the Mandalorian way and contests every claim."
+        },
+        {
+          "npc_id": "ARC-GG",
+          "name": "General Grievous",
+          "role": "jedi_hunter_warning",
+          "hook": "A Separatist general built to kill specialists; the Fighter studies the lesson, not the legend."
+        }
+      ],
+      "jobs": [
+        {
+          "id": "JOB-CLS-03-01",
+          "title": "Fill the escort slot",
+          "tier": "E",
+          "location_id": "LOC023",
+          "location_name": "Mos Eisley",
+          "issuer": "independent",
+          "objective": "Ride escort for a courier who changes routes hourly",
+          "twist": "The courier is carrying more than the manifest admits",
+          "failure": "The route closes and couriers stop trusting the port",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-03-02",
+          "title": "Drill a green militia",
+          "tier": "E",
+          "location_id": "LOC021",
+          "location_name": "Alderaan",
+          "issuer": "republic",
+          "objective": "Turn festival volunteers into a checkpoint detail",
+          "twist": "Half the militia is related to the smugglers",
+          "failure": "The checkpoint folds on its first hard night",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-03-03",
+          "title": "Clear a wreck deck",
+          "tier": "D",
+          "location_id": "LOC022",
+          "location_name": "Jakku",
+          "issuer": "independent",
+          "objective": "Sweep a capital-ship wreck for scavenger crews",
+          "twist": "The wreck's defenses adapt to each sweep",
+          "failure": "The salvage rights go to a crew that bleeds for them",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-03-04",
+          "title": "Win the challenge circuit",
+          "tier": "D",
+          "location_id": "LOC007",
+          "location_name": "Nar Shaddaa",
+          "issuer": "independent",
+          "objective": "Fight a circuit where weapons are drawn by lot",
+          "twist": "The house lot is weighted against the favorite",
+          "failure": "The purse and the name both take the hit",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-03-05",
+          "title": "Hold a foundry line",
+          "tier": "C",
+          "location_id": "LOC016",
+          "location_name": "Geonosis",
+          "issuer": "separatist",
+          "objective": "Keep a foundry security line through a worker rising",
+          "twist": "The workers have a leader worth hearing out",
+          "failure": "The line breaks and the foundry stops for a season",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-03-06",
+          "title": "Advise a convoy defense",
+          "tier": "C",
+          "location_id": "LOC034",
+          "location_name": "Corellia",
+          "issuer": "corporate",
+          "objective": "Rebuild a shipyard convoy's defense after two losses",
+          "twist": "The losses were inside jobs with good paperwork",
+          "failure": "A third convoy burns and the yard changes insurers",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-03-07",
+          "title": "Beat the specialist",
+          "tier": "B",
+          "location_id": "LOC006",
+          "location_name": "Mandalore",
+          "issuer": "mandalorian_warrior",
+          "objective": "Answer a clan specialist's challenge on their ground",
+          "twist": "Their ground includes family, custom and witnesses",
+          "failure": "The claim and a measure of standing change hands",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-03-08",
+          "title": "Anchor a gate team",
+          "tier": "B",
+          "location_id": "LOC008",
+          "location_name": "Felucia",
+          "issuer": "gate_hunters",
+          "objective": "Hold the adaptable slot on a breach team",
+          "twist": "The jungle keeps changing what the fight is",
+          "failure": "The team extracts early and leaves the objective",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-03-09",
+          "title": "Command the rear guard",
+          "tier": "A",
+          "location_id": "LOC025",
+          "location_name": "Outer Rim Fronts",
+          "issuer": "republic",
+          "objective": "Bring a retreating unit through a closing pocket",
+          "twist": "The pocket is closing because someone sold the route",
+          "failure": "The unit is cut off and the front redraws itself",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-03-10",
+          "title": "Duel the champion of two fronts",
+          "tier": "A",
+          "location_id": "LOC030",
+          "location_name": "Raxus Prime",
+          "issuer": "separatist",
+          "objective": "Face a champion both armies use to settle claims",
+          "twist": "The duel is broadcast and the terms keep shifting",
+          "failure": "A claim, a border and a broadcast all go the wrong way",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-03-11",
+          "title": "Win the unwinnable exercise",
+          "tier": "A",
+          "location_id": "LOC014",
+          "location_name": "Kamino",
+          "issuer": "republic",
+          "objective": "Beat a live-fire exercise designed to humble veterans",
+          "twist": "The exercise adapts using your own after-action reports",
+          "failure": "The humbling is public and the reports get longer",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-03-12",
+          "title": "Answer the cathedral guard",
+          "tier": "S",
+          "location_id": "LOC004",
+          "location_name": "Ilum",
+          "issuer": "independent",
+          "objective": "Fight a threshold guardian that mirrors every approach",
+          "twist": "It learns the kit faster than the kit changes",
+          "failure": "The threshold keeps its guard and its reputation",
+          "reward_band": "tier_s_provisional",
+          "rank_min": 6
+        }
+      ],
+      "narrator_cards": [
+        {
+          "id": "CLS-03-NC-01",
+          "cue_key": "read",
+          "cue": "Hands, footing, range, temperament. The fight is read before it is joined."
+        },
+        {
+          "id": "CLS-03-NC-02",
+          "cue_key": "switch",
+          "cue": "The weapon changes mid-exchange and the tempo does not. That is the whole discipline."
+        },
+        {
+          "id": "CLS-03-NC-03",
+          "cue_key": "matchup",
+          "cue": "The specialist discovers their single answer has been studied, priced and countered."
+        },
+        {
+          "id": "CLS-03-NC-04",
+          "cue_key": "improvise",
+          "cue": "The right tool is broken, so the wrong tool becomes right through use."
+        },
+        {
+          "id": "CLS-03-NC-05",
+          "cue_key": "turning_point",
+          "cue": "The call comes before the turn, quietly, and the unit moves like it was obvious."
+        },
+        {
+          "id": "CLS-03-NC-06",
+          "cue_key": "debrief",
+          "cue": "Victory gets the same honest accounting as defeat. The gap found is tomorrow's drill."
+        },
+        {
+          "id": "CLS-03-NC-07",
+          "cue_key": "champion",
+          "cue": "Challengers arrive with the name. The circuit never really closes."
+        },
+        {
+          "id": "CLS-03-NC-08",
+          "cue_key": "complete",
+          "cue": "No dead matchups. The fight changes, and the Fighter is already the answer to the new one."
+        }
+      ],
+      "ambition_steps": [
+        {
+          "id": "CLS-03-AMB-1",
+          "exercise": "Drill a weak-side weapon until it stops feeling weak",
+          "preparation": "a training rack and a partner who keeps score",
+          "verification": "the weak side wins a scored bout"
+        },
+        {
+          "id": "CLS-03-AMB-2",
+          "exercise": "Fight a drill where the rules change mid-round",
+          "preparation": "a referee with a whistle and no mercy",
+          "verification": "you adapt without stopping to argue"
+        },
+        {
+          "id": "CLS-03-AMB-3",
+          "exercise": "Teach a beginner one fundamental properly",
+          "preparation": "a student, a safe ground and patience",
+          "verification": "the student performs it cleanly under pressure"
+        },
+        {
+          "id": "CLS-03-AMB-4",
+          "exercise": "Map a fight you lost, exchange by exchange",
+          "preparation": "the record, a quiet room and no excuses",
+          "verification": "the turning point is named and drilled against"
+        },
+        {
+          "id": "CLS-03-AMB-5",
+          "exercise": "Maintain the whole kit in one sitting",
+          "preparation": "tools, oil, light and a checklist",
+          "verification": "every piece passes inspection, including the boring ones"
+        },
+        {
+          "id": "CLS-03-AMB-6",
+          "exercise": "Spar at half speed against three partners in rotation",
+          "preparation": "partners briefed to change styles each round",
+          "verification": "the read stays ahead of every change"
+        }
+      ],
+      "mastery": {
+        "titles": [
+          "Complete Fighter",
+          "Answer to the Changing Fight",
+          "Master of the Full Kit"
+        ],
+        "legacy": "A school of the full kit, a drill manual units actually use, or students who fill any gap in any line.",
+        "trials": [
+          "Beat a specialist at their discipline, then teach them the counter",
+          "Bring a green unit through a fight that changed three times",
+          "Win with the weapon, ground and odds chosen by the other side"
+        ]
+      },
+      "path_combos": [
+        {
+          "path": "Violence",
+          "identity": "Adaptation with the safeties off: every answer arrives at full commitment."
+        },
+        {
+          "path": "Social",
+          "identity": "Reads rooms like matchups and switches approach before offense lands."
+        },
+        {
+          "path": "Mystery",
+          "identity": "Every fight is evidence; the kit includes questions."
+        },
+        {
+          "path": "Chaos",
+          "identity": "The one fighter who planned for the plan to die."
+        },
+        {
+          "path": "Power",
+          "identity": "Dominance through having no exploitable weakness to press."
+        },
+        {
+          "path": "Roleplay",
+          "identity": "The veteran persona worn like well-kept kit, maintained daily."
+        },
+        {
+          "path": "Stealth",
+          "identity": "Chooses the fight before the other side knows one was offered."
+        },
+        {
+          "path": "Codebreaker",
+          "identity": "Systems, stances and security all have load-bearing habits to find."
+        },
+        {
+          "path": "Balance",
+          "identity": "Force and technique weighed honestly, neither carried as a crutch."
+        },
+        {
+          "path": "Scholar",
+          "identity": "Manuals, after-action records and old duels studied like scripture."
+        },
+        {
+          "path": "Chosen One",
+          "identity": "The adaptable answer prophecy keeps in reserve for the final matchup."
+        }
+      ],
+      "trait_affinities": [
+        {
+          "trait_id": "TR0008",
+          "label": "Improviser",
+          "reason": "improviser"
+        },
+        {
+          "trait_id": "TR0021",
+          "label": "Measured distance",
+          "reason": "measured_distance"
+        },
+        {
+          "trait_id": "TR0066",
+          "label": "Opening reader",
+          "reason": "opening_reader"
+        },
+        {
+          "trait_id": "TR0018",
+          "label": "Contingency planner",
+          "reason": "contingency_planner"
+        },
+        {
+          "trait_id": "TR0038",
+          "label": "Odd-job versatility",
+          "reason": "odd_job_versatility"
+        },
+        {
+          "trait_id": "TR0028",
+          "label": "Methodical hand",
+          "reason": "methodical_hand"
+        }
+      ]
+    },
+    {
+      "id": "CLS-04",
+      "name": "Jedi Knight",
+      "group": "frontline",
+      "description": "Honor and blade.",
+      "career_mapping": [
+        "jedi_order"
+      ],
+      "kit_affinities": [
+        "START-JEDI-1",
+        "START-JEDI-2"
+      ],
+      "identity": {
+        "fantasy": "A blade lit only when it must be, and a presence that makes violence feel like a failure of imagination. The Knight is the Republic's conscience with a lightsaber.",
+        "promise": "Honor as capability: defend, disarm, mediate and sense, winning fights by ending them early and wars by refusing their terms.",
+        "tokens": [
+          "honor_and_blade",
+          "negotiator_first",
+          "guardian_of_peace",
+          "blade_last"
+        ],
+        "tells": [
+          "Lightsaber carried openly and touched rarely",
+          "Listens longer than the room expects",
+          "Positions between threats and the threatened without seeming to move"
+        ],
+        "anti_fantasy": "Not a soldier with a glowing sword and not a monk above the fray. The Knight serves in the mud, under orders that sometimes chafe, with attachments the Code keeps auditing."
+      },
+      "entry": {
+        "requirements": [
+          "Force sensitivity recognized and trained, or a Knight's field commission in wartime",
+          "an oath to the Order and the Republic it serves",
+          "a master, council or commander who can recall the Knight"
+        ],
+        "first_hook": "The Order or the Republic sends the Knight where a blade and a conscience are both required.",
+        "refusal": "Assassination, intimidation and profit work are refused; a Knight who takes them is a story the Order must answer for."
+      },
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Knight Errant",
+          "unlocks": [
+            "field assignments",
+            "mediation and escort duty"
+          ],
+          "trial": "End a dispute with the blade unlit and both sides armed."
+        },
+        {
+          "rank": 2,
+          "title": "Knight of the Line",
+          "unlocks": [
+            "front-line general duties",
+            "clone unit command"
+          ],
+          "trial": "Bring a unit through a battle with the objective and the conscience intact."
+        },
+        {
+          "rank": 3,
+          "title": "Watchman",
+          "unlocks": [
+            "sector watch authority",
+            "temple and enclave defense"
+          ],
+          "trial": "Hold a sector's peace through a season of provocations."
+        },
+        {
+          "rank": 4,
+          "title": "Battlemaster's Peer",
+          "unlocks": [
+            "dueling instruction authority",
+            "gate team leadership"
+          ],
+          "trial": "Disarm a dark-side adept without killing them."
+        },
+        {
+          "rank": 5,
+          "title": "Council Voice",
+          "unlocks": [
+            "council advisory standing",
+            "treaty and succession mediation"
+          ],
+          "trial": "Talk a faction out of a war it had already budgeted for."
+        },
+        {
+          "rank": 6,
+          "title": "Master in All but Name",
+          "unlocks": [
+            "legend assignments",
+            "padawan lineage founded"
+          ],
+          "trial": "Face the dark in a place built to amplify it, and leave it quieter."
+        }
+      ],
+      "specializations": [
+        {
+          "id": "CLS-04-SPEC-1",
+          "name": "Guardian Knight",
+          "fantasy": "The shield of the Order: defense, escort and the held doorway.",
+          "verbs": [
+            "defend",
+            "shield",
+            "escort"
+          ],
+          "risk": "Every siege in the sector sends for the same name."
+        },
+        {
+          "id": "CLS-04-SPEC-2",
+          "name": "Consular Blade",
+          "fantasy": "Negotiation with a lightsaber on the table, unlit and understood.",
+          "verbs": [
+            "mediate",
+            "persuade",
+            "reveal"
+          ],
+          "risk": "Talks fail loudly when the Knight is the story."
+        },
+        {
+          "id": "CLS-04-SPEC-3",
+          "name": "Watchman",
+          "fantasy": "One sector, known street by street, kept peaceful by presence.",
+          "verbs": [
+            "watch",
+            "sense",
+            "intervene"
+          ],
+          "risk": "The sector's peace becomes personal and fragile."
+        },
+        {
+          "id": "CLS-04-SPEC-4",
+          "name": "Gate Knight",
+          "fantasy": "Where the Force bleeds through Gates, a Knight stands in the wound.",
+          "verbs": [
+            "anchor",
+            "purify",
+            "endure"
+          ],
+          "risk": "Gate exposure audits the Knight's attachments nightly."
+        }
+      ],
+      "core_loop": {
+        "verbs": [
+          "defend",
+          "disarm",
+          "mediate",
+          "sense",
+          "protect",
+          "negotiate",
+          "purify",
+          "stand"
+        ],
+        "steps": [
+          "Sense the room: fear, intent and the shape of the coming harm",
+          "Offer the ending where nobody bleeds",
+          "Place yourself between threat and threatened",
+          "Disarm rather than destroy when the blade must light",
+          "Answer for the outcome to Order, Republic and conscience"
+        ],
+        "decisions": [
+          "Obey the order or honor the principle it violates",
+          "Reveal the truth that ends the talks or keep the peace it bought",
+          "Save the many by risking the one who trusts you"
+        ]
+      },
+      "frc_synergies": [
+        {
+          "ability_id": "FRC-0001",
+          "name": "Force Push",
+          "tier": "D",
+          "role": "core_affinity",
+          "note": "Force Push ends fights by changing where everyone is standing."
+        },
+        {
+          "ability_id": "FRC-0009",
+          "name": "Force Sense",
+          "tier": "E",
+          "role": "core_affinity",
+          "note": "Force Sense is the Knight's early warning and lie detector in one."
+        },
+        {
+          "ability_id": "FRC-0012",
+          "name": "Calming Presence",
+          "tier": "E",
+          "role": "core_affinity",
+          "note": "Calming Presence makes mediation a capability, not a hope."
+        },
+        {
+          "ability_id": "FRC-0037",
+          "name": "Force Stasis",
+          "tier": "C",
+          "role": "synergy",
+          "note": "Force Stasis holds a combatant still while words do the work."
+        },
+        {
+          "ability_id": "FRC-0062",
+          "name": "Battle Meditation",
+          "tier": "A",
+          "role": "mastery",
+          "note": "Battle Meditation turns a unit into one calm instrument."
+        },
+        {
+          "ability_id": "FRC-0084",
+          "name": "Kyber Purification",
+          "tier": "B",
+          "role": "mastery",
+          "note": "Kyber Purification answers corruption by provenance with restoration by witnessed choice."
+        }
+      ],
+      "gear_progression": [
+        {
+          "tier": "E",
+          "item_refs": [
+            {
+              "item_id": "CLO-6044",
+              "name": "Jedi Field Tunic",
+              "tier": "E"
+            },
+            {
+              "item_id": "WPN-3113",
+              "name": "Jedi Traveler Staff",
+              "tier": "E"
+            },
+            {
+              "item_id": "CLO-6045",
+              "name": "Jedi Pathfinder Cloak",
+              "tier": "E"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "D",
+          "item_refs": [
+            {
+              "item_id": "WPN-2068",
+              "name": "Jedi Padawan Training Staff",
+              "tier": "D"
+            },
+            {
+              "item_id": "WPN-1002",
+              "name": "Training Lightsaber Hilt",
+              "tier": "D"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "C",
+          "item_refs": [
+            {
+              "item_id": "CLO-6059",
+              "name": "Jedi Archivist Robe",
+              "tier": "C"
+            },
+            {
+              "item_id": "CSM-9105",
+              "name": "Jedi Temple Meditation Tea",
+              "tier": "C"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "B",
+          "item_refs": [
+            {
+              "item_id": "WPN-1001",
+              "name": "Standard Lightsaber Hilt",
+              "tier": "B"
+            },
+            {
+              "item_id": "CLO-6065",
+              "name": "Jedi Knight Field Cloak",
+              "tier": "B"
+            },
+            {
+              "item_id": "CLO-6013",
+              "name": "Temple Guard Robe",
+              "tier": "B"
+            },
+            {
+              "item_id": "CSM-9110",
+              "name": "Jedi Field Bacta Wrap",
+              "tier": "B"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "A",
+          "item_refs": [
+            {
+              "item_id": "ARM-5087",
+              "name": "Jedi Temple Guard Vambraces",
+              "tier": "A"
+            },
+            {
+              "item_id": "WPN-2071",
+              "name": "Jedi Battlemaster Staff",
+              "tier": "A"
+            },
+            {
+              "item_id": "MAT-3001",
+              "name": "Kyber Crystal",
+              "tier": "A"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "S",
+          "item_refs": [],
+          "source": "hand_placed_or_masterwork_craft"
+        }
+      ],
+      "economy": {
+        "income": [
+          "Order stipend and mission support",
+          "Republic general's commission where assigned",
+          "temple and enclave hospitality",
+          "grants for mediation and relief work"
+        ],
+        "costs": [
+          "travel and upkeep the stipend never quite covers",
+          "relief given away before accounts are checked",
+          "hilt and crystal maintenance",
+          "debts of gratitude collected by strangers"
+        ],
+        "sinks": [
+          "a padawan's training",
+          "temple restoration and archives",
+          "relief funds that answer before bureaucracy does"
+        ],
+        "note": "No personal profit economy; provisional support bands until economy calibration, and every credit is auditable by the Order."
+      },
+      "danger_failure": [
+        {
+          "state": "attachment_audit",
+          "trigger": "a bond the Code forbids becomes visible",
+          "consequence": "council scrutiny, reassignment, a padawan watching",
+          "recovery": "honesty to a master before the rumor arrives"
+        },
+        {
+          "state": "orders_against_conscience",
+          "trigger": "the Republic orders what honor refuses",
+          "consequence": "hesitation in front of troops who need certainty",
+          "recovery": "refuse openly and accept the inquiry, or obey and carry it"
+        },
+        {
+          "state": "dark_echo",
+          "trigger": "a place or artifact presses on old wounds",
+          "consequence": "temper, dreams and a blade hand that wants reasons",
+          "recovery": "meditation, counsel and distance from the source"
+        },
+        {
+          "state": "public_failure",
+          "trigger": "a mediation or defense fails on record",
+          "consequence": "the Order's name spent in a sector that needed it",
+          "recovery": "restitution in person, without the robe doing the talking"
+        },
+        {
+          "state": "war_weariness",
+          "trigger": "too many fronts, too few quiet rooms",
+          "consequence": "flatness with the living, tenderness only for the fallen",
+          "recovery": "temple rest, lineage counsel and work that heals"
+        }
+      ],
+      "reputation": {
+        "tracks": [
+          "order_standing",
+          "republic_trust",
+          "sector_peace",
+          "padawan_lineage"
+        ],
+        "faction_interactions": [
+          {
+            "faction_id": "JEDI",
+            "stance": "the oath audited by those who taught it"
+          },
+          {
+            "faction_id": "REPU",
+            "stance": "a general and a conscience in one commission"
+          },
+          {
+            "faction_id": "SITH",
+            "stance": "a named obstacle, studied and priced"
+          },
+          {
+            "faction_id": "AEGI",
+            "stance": "custody and classification work that tests mercy against safety"
+          }
+        ]
+      },
+      "rivals": [
+        {
+          "npc_id": "SITH008",
+          "name": "Darth Vespera (Vespera Nocturne)",
+          "role": "front_line_rival",
+          "hook": "A Sith terror operative who schedules provocations around the Knight's sector."
+        },
+        {
+          "npc_id": "JEDI002",
+          "name": "Mace Windu",
+          "role": "council_scrutiny",
+          "hook": "A council member whose questions are audits wearing courtesy."
+        },
+        {
+          "npc_id": "JEDI007",
+          "name": "Tomas Reil",
+          "role": "penitent_warning",
+          "hook": "A former Knight in Accord custody; the road not taken, kept in a cell."
+        },
+        {
+          "npc_id": "ARC-GG",
+          "name": "General Grievous",
+          "role": "jedi_hunter",
+          "hook": "A Separatist general who collects lightsabers and the stories attached."
+        }
+      ],
+      "jobs": [
+        {
+          "id": "JOB-CLS-04-01",
+          "title": "Mediate a water dispute",
+          "tier": "E",
+          "location_id": "LOC002",
+          "location_name": "Tatooine",
+          "issuer": "jedi_order",
+          "objective": "Settle vaporator rights between farms and a caravan",
+          "twist": "One side has already hired guns as punctuation",
+          "failure": "The dispute turns violent and the farms count cups",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-04-02",
+          "title": "Escort relief through a checkpoint",
+          "tier": "E",
+          "location_id": "LOC021",
+          "location_name": "Alderaan",
+          "issuer": "republic",
+          "objective": "Bring relief past a checkpoint that taxes mercy",
+          "twist": "The checkpoint commander is skimming for a cause",
+          "failure": "Relief stops and the sector learns the price",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-04-03",
+          "title": "Disarm a militia standoff",
+          "tier": "D",
+          "location_id": "LOC015",
+          "location_name": "Naboo",
+          "issuer": "republic",
+          "objective": "End a palace-guard standoff without a shot",
+          "twist": "Both captains need the other to blink first",
+          "failure": "The palace changes hands by accident",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-04-04",
+          "title": "Guard the kyber caverns",
+          "tier": "D",
+          "location_id": "LOC004",
+          "location_name": "Ilum",
+          "issuer": "jedi_order",
+          "objective": "Hold the cavern approach during a pilgrimage",
+          "twist": "Miners and pilgrims want the same ice",
+          "failure": "The caverns close and the song goes unheard",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-04-05",
+          "title": "Negotiate a prisoner exchange",
+          "tier": "C",
+          "location_id": "LOC025",
+          "location_name": "Outer Rim Fronts",
+          "issuer": "republic",
+          "objective": "Trade prisoners across a live front",
+          "twist": "One prisoner is not who the manifest claims",
+          "failure": "The exchange collapses and the front hardens",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-04-06",
+          "title": "Investigate a bleeding shrine",
+          "tier": "C",
+          "location_id": "LOC017",
+          "location_name": "Yavin 4",
+          "issuer": "jedi_order",
+          "objective": "Learn why a temple shrine weeps Force static",
+          "twist": "The archivists have been hiding the pattern",
+          "failure": "The shrine's dreams spread to the camp",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-04-07",
+          "title": "Defend an enclave evacuation",
+          "tier": "B",
+          "location_id": "LOC019",
+          "location_name": "Endor",
+          "issuer": "jedi_order",
+          "objective": "Bring an exile haven out ahead of hunters",
+          "twist": "The haven refuses to leave its wall-keeper",
+          "failure": "The haven falls and the registry burns",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-04-08",
+          "title": "Face the terror operative",
+          "tier": "B",
+          "location_id": "LOC025",
+          "location_name": "Outer Rim Fronts",
+          "issuer": "republic",
+          "objective": "Stop a Sith operative's campaign against a front",
+          "twist": "The campaign is bait for the Knight specifically",
+          "failure": "The front breaks and the bait is remembered",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-04-09",
+          "title": "Mediate a succession crisis",
+          "tier": "A",
+          "location_id": "LOC021",
+          "location_name": "Alderaan",
+          "issuer": "republic",
+          "objective": "Keep a planetary succession from becoming a war",
+          "twist": "Both claimants have Jedi-adjacent patrons",
+          "failure": "The succession war starts with a funeral",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-04-10",
+          "title": "Purify a corrupted site",
+          "tier": "A",
+          "location_id": "LOC003",
+          "location_name": "Mustafar",
+          "issuer": "jedi_order",
+          "objective": "Quiet a Force-bleeding inscription shelf",
+          "twist": "The inscription answers meditation in a familiar voice",
+          "failure": "The bleed widens and researchers evacuate",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-04-11",
+          "title": "Hold the prison gallery with mercy",
+          "tier": "A",
+          "location_id": "LOC026",
+          "location_name": "Aegis Accord Prison (Kaelor Moon)",
+          "issuer": "aegis_accord",
+          "objective": "Keep a classification transfer humane and orderly",
+          "twist": "The prisoner is a former Knight who knows your name",
+          "failure": "The transfer becomes the story every inmate retells",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-04-12",
+          "title": "Stand in the cathedral wound",
+          "tier": "S",
+          "location_id": "LOC004",
+          "location_name": "Ilum",
+          "issuer": "jedi_order",
+          "objective": "Anchor a team inside a bleeding cathedral manifestation",
+          "twist": "The bells ring in a voice the Knight trusts",
+          "failure": "The team scatters and the wound keeps its choir",
+          "reward_band": "tier_s_provisional",
+          "rank_min": 6
+        }
+      ],
+      "narrator_cards": [
+        {
+          "id": "CLS-04-NC-01",
+          "cue_key": "blade_unlit",
+          "cue": "The lightsaber stays dark on the belt, and the room negotiates with what that means."
+        },
+        {
+          "id": "CLS-04-NC-02",
+          "cue_key": "sense",
+          "cue": "Fear has a shape in the Force, and the shape points at the person about to act."
+        },
+        {
+          "id": "CLS-04-NC-03",
+          "cue_key": "between",
+          "cue": "The Knight is simply standing where harm would have to pass. Geography as argument."
+        },
+        {
+          "id": "CLS-04-NC-04",
+          "cue_key": "disarm",
+          "cue": "The blade lights, takes a weapon apart, and goes dark again. The lesson is the brevity."
+        },
+        {
+          "id": "CLS-04-NC-05",
+          "cue_key": "audit",
+          "cue": "Attachment is not accused. It is noticed, the way weather is noticed, by people trained to watch skies."
+        },
+        {
+          "id": "CLS-04-NC-06",
+          "cue_key": "orders",
+          "cue": "The order is lawful. The conscience is also lawful, in an older court."
+        },
+        {
+          "id": "CLS-04-NC-07",
+          "cue_key": "dark_echo",
+          "cue": "The place remembers anger the Knight has not felt yet, and offers it early."
+        },
+        {
+          "id": "CLS-04-NC-08",
+          "cue_key": "quiet",
+          "cue": "The site is quieter for the Knight having stood in it. That is the whole report."
+        }
+      ],
+      "ambition_steps": [
+        {
+          "id": "CLS-04-AMB-1",
+          "exercise": "Meditate at dawn until the room stops arguing",
+          "preparation": "a quiet place and no audience",
+          "verification": "the day starts with the senses sorted"
+        },
+        {
+          "id": "CLS-04-AMB-2",
+          "exercise": "Practice disarming forms against a training remote",
+          "preparation": "a remote set unkindly and a marked floor",
+          "verification": "weapons fall, nobody bleeds, form holds"
+        },
+        {
+          "id": "CLS-04-AMB-3",
+          "exercise": "Listen to a dispute without offering a verdict",
+          "preparation": "two parties and a mediator's patience",
+          "verification": "both sides leave feeling heard accurately"
+        },
+        {
+          "id": "CLS-04-AMB-4",
+          "exercise": "Carry relief supplies the last stretch on foot",
+          "preparation": "a route, a pack and no escort",
+          "verification": "the supplies arrive with the Knight unannounced"
+        },
+        {
+          "id": "CLS-04-AMB-5",
+          "exercise": "Study a treaty that failed and name the clause",
+          "preparation": "the archive copy and a master's questions",
+          "verification": "the failure is explained without blaming the dead"
+        },
+        {
+          "id": "CLS-04-AMB-6",
+          "exercise": "Sit with a prisoner who hates the Order",
+          "preparation": "Accord permission and no robe insignia",
+          "verification": "the visit ends without either side performing"
+        }
+      ],
+      "mastery": {
+        "titles": [
+          "Master in All but Name",
+          "Conscience of the Front",
+          "Blade That Ends Wars Early"
+        ],
+        "legacy": "A padawan lineage, a sector that keeps its peace, or a treaty still holding because a Knight stood in the room.",
+        "trials": [
+          "Disarm a dark-side adept and bring them in alive",
+          "Refuse an unlawful order and survive the inquiry with honor",
+          "Leave a corrupted place quieter than it was found"
+        ]
+      },
+      "path_combos": [
+        {
+          "path": "Violence",
+          "identity": "The blade lights early and the mediation happens afterward, over disarmed opponents."
+        },
+        {
+          "path": "Social",
+          "identity": "Presence as diplomacy: rooms settle because the Knight entered them."
+        },
+        {
+          "path": "Mystery",
+          "identity": "Sense and patience: the Force shows the shape, evidence names it."
+        },
+        {
+          "path": "Chaos",
+          "identity": "Calm carried into nonsense like a lantern into weather."
+        },
+        {
+          "path": "Power",
+          "identity": "Authority refused as often as exercised, which is why it works."
+        },
+        {
+          "path": "Roleplay",
+          "identity": "The legend of the Knight performed until the performance becomes the person."
+        },
+        {
+          "path": "Stealth",
+          "identity": "Unnoticed until standing between, which is the only reveal that matters."
+        },
+        {
+          "path": "Codebreaker",
+          "identity": "Reads systems and souls for the load-bearing lie."
+        },
+        {
+          "path": "Balance",
+          "identity": "Light held without hatred of the dark, which the dark finds unnerving."
+        },
+        {
+          "path": "Scholar",
+          "identity": "Archives, treaties and old failures studied before every assignment."
+        },
+        {
+          "path": "Chosen One",
+          "identity": "The Knight prophecy keeps sending to the exact wrong place at the right time."
+        }
+      ],
+      "trait_affinities": [
+        {
+          "trait_id": "TR0022",
+          "label": "Still point",
+          "reason": "still_point"
+        },
+        {
+          "trait_id": "TR0067",
+          "label": "Quiet center",
+          "reason": "quiet_center"
+        },
+        {
+          "trait_id": "TR0039",
+          "label": "Even temper",
+          "reason": "even_temper"
+        },
+        {
+          "trait_id": "TR0020",
+          "label": "Field arbitrator",
+          "reason": "field_arbitrator"
+        },
+        {
+          "trait_id": "TR0056",
+          "label": "Calm under scrutiny",
+          "reason": "calm_under_scrutiny"
+        },
+        {
+          "trait_id": "TR0019",
+          "label": "Terms of trust",
+          "reason": "terms_of_trust"
+        }
+      ]
+    },
+    {
+      "id": "CLS-05",
+      "name": "Sith Warrior",
+      "group": "frontline",
+      "description": "Strength through power.",
+      "career_mapping": [
+        "sith_collective"
+      ],
+      "kit_affinities": [
+        "START-SITH-1",
+        "START-SITH-2"
+      ],
+      "identity": {
+        "fantasy": "Power is not given, it is taken, held and proven in front of witnesses. The Warrior is the dark side's argument made flesh: strength that answers to no one's permission.",
+        "promise": "Dominance with discipline: break lines, punish defiance, seize ground and make fear do the work of armies.",
+        "tokens": [
+          "strength_through_power",
+          "dominance_proven",
+          "fear_as_instrument",
+          "chain_breaker"
+        ],
+        "tells": [
+          "Armor and mask maintained as regalia, not equipment",
+          "Rooms assessed for who must be broken first",
+          "Silence used the way others use threats"
+        ],
+        "anti_fantasy": "Not a raging brute and not a scheming lord. The Warrior's power is public, physical and proven; politics is what happens after the demonstration."
+      },
+      "entry": {
+        "requirements": [
+          "Force sensitivity strong enough to survive being noticed",
+          "a master, collective or patron who claims the Warrior's service",
+          "a first victory witnessed by people who matter"
+        ],
+        "first_hook": "A master or collective points the Warrior at a problem that requires a demonstration.",
+        "refusal": "Mercy work and anonymous labor are refused unless they serve a larger seizure; the Warrior's name is the weapon."
+      },
+      "ranks": [
+        {
+          "rank": 1,
+          "title": "Acolyte Blade",
+          "unlocks": [
+            "collective errands",
+            "terror and enforcement duty"
+          ],
+          "trial": "Win a first witnessed victory without the master's hand in it."
+        },
+        {
+          "rank": 2,
+          "title": "Warrior",
+          "unlocks": [
+            "named enforcement contracts",
+            "front-line terror duty"
+          ],
+          "trial": "Break a defended position by reputation and blade together."
+        },
+        {
+          "rank": 3,
+          "title": "Marauder",
+          "unlocks": [
+            "independent campaign authority",
+            "rival hunting rights"
+          ],
+          "trial": "Take a stronghold and hold it against the counterclaim."
+        },
+        {
+          "rank": 4,
+          "title": "Dread Lord's Hand",
+          "unlocks": [
+            "collective war council voice",
+            "succession contender status"
+          ],
+          "trial": "Defeat a rival claimant in front of the collective."
+        },
+        {
+          "rank": 5,
+          "title": "Warlord",
+          "unlocks": [
+            "territory and tribute rights",
+            "apprentice-taking authority"
+          ],
+          "trial": "Make a sector pay tribute without occupying it."
+        },
+        {
+          "rank": 6,
+          "title": "Dark Champion",
+          "unlocks": [
+            "legend campaigns",
+            "found a war school or claim a throne"
+          ],
+          "trial": "Face the light's champion in a place built for the dark, and leave it darker."
+        }
+      ],
+      "specializations": [
+        {
+          "id": "CLS-05-SPEC-1",
+          "name": "Juggernaut",
+          "fantasy": "The unstoppable advance: plate, blade and dread in one silhouette.",
+          "verbs": [
+            "advance",
+            "crush",
+            "endure"
+          ],
+          "risk": "Every defense in the sector is designed around you."
+        },
+        {
+          "id": "CLS-05-SPEC-2",
+          "name": "Marauder",
+          "fantasy": "Twin blades and velocity: the duel as execution of a sentence.",
+          "verbs": [
+            "duel",
+            "punish",
+            "finish"
+          ],
+          "risk": "Challengers arrive as tribute and leave as warnings."
+        },
+        {
+          "id": "CLS-05-SPEC-3",
+          "name": "Terror Herald",
+          "fantasy": "Fear scheduled in advance: surrenders arranged before arrival.",
+          "verbs": [
+            "unnerve",
+            "proclaim",
+            "seize"
+          ],
+          "risk": "Populations flee early and take the tribute with them."
+        },
+        {
+          "id": "CLS-05-SPEC-4",
+          "name": "Chain Breaker",
+          "fantasy": "Power seized from masters, prisons and prophecies alike.",
+          "verbs": [
+            "defy",
+            "claim",
+            "ascend"
+          ],
+          "risk": "Every master alive reads the ambition correctly."
+        }
+      ],
+      "core_loop": {
+        "verbs": [
+          "dominate",
+          "break",
+          "punish",
+          "seize",
+          "advance",
+          "unnerve",
+          "claim",
+          "ascend"
+        ],
+        "steps": [
+          "Choose the witness whose fear will do the most work",
+          "Demonstrate power where it cannot be explained away",
+          "Break the strongest defender first",
+          "Seize ground, tribute or obedience before rivals reframe it",
+          "Let survivors carry the story at their own expense"
+        ],
+        "decisions": [
+          "Kill the defiant leader or keep them as a living warning",
+          "Serve the master's plan or spend the victory on your own claim",
+          "Spend dread now or let it compound in silence"
+        ]
+      },
+      "frc_synergies": [
+        {
+          "ability_id": "FRC-0014",
+          "name": "Force Grip",
+          "tier": "D",
+          "role": "core_affinity",
+          "note": "Force Grip is dominance at arm's length, witnessed and understood."
+        },
+        {
+          "ability_id": "FRC-0023",
+          "name": "Force Scream",
+          "tier": "D",
+          "role": "core_affinity",
+          "note": "Force Scream turns the Warrior's arrival into a weapon."
+        },
+        {
+          "ability_id": "FRC-0025",
+          "name": "Aura of Dread",
+          "tier": "D",
+          "role": "core_affinity",
+          "note": "Aura of Dread makes fear do garrison duty."
+        },
+        {
+          "ability_id": "FRC-0041",
+          "name": "Force Rage",
+          "tier": "C",
+          "role": "synergy",
+          "note": "Force Rage is the fire disciplined into a blade edge."
+        },
+        {
+          "ability_id": "FRC-0051",
+          "name": "Crush Opposition",
+          "tier": "B",
+          "role": "mastery",
+          "note": "Crush Opposition ends organized defiance as a category."
+        },
+        {
+          "ability_id": "FRC-0083",
+          "name": "Kyber Bleeding",
+          "tier": "C",
+          "role": "mastery",
+          "note": "Kyber Bleeding forges the blade's allegiance by witnessed will; corruption follows provenance and choice, never the class label."
+        }
+      ],
+      "gear_progression": [
+        {
+          "tier": "E",
+          "item_refs": [
+            {
+              "item_id": "WPN-3114",
+              "name": "Sith Acolyte Shank",
+              "tier": "E"
+            },
+            {
+              "item_id": "CLO-6046",
+              "name": "Sith Cultist Robe",
+              "tier": "E"
+            },
+            {
+              "item_id": "ARM-5074",
+              "name": "Sith War Mask",
+              "tier": "E"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "D",
+          "item_refs": [
+            {
+              "item_id": "WPN-1002",
+              "name": "Training Lightsaber Hilt",
+              "tier": "D"
+            },
+            {
+              "item_id": "ARM-5001",
+              "name": "Plastoid Chestplate",
+              "tier": "D"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "C",
+          "item_refs": [
+            {
+              "item_id": "CLO-6060",
+              "name": "Sith Acolyte Mantle",
+              "tier": "C"
+            },
+            {
+              "item_id": "CSM-9106",
+              "name": "Sith Alchemy Draught",
+              "tier": "C"
+            },
+            {
+              "item_id": "WPN-3031",
+              "name": "Sith Blaster Pistol",
+              "tier": "C"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "B",
+          "item_refs": [
+            {
+              "item_id": "WPN-2021",
+              "name": "Sith Sword",
+              "tier": "B"
+            },
+            {
+              "item_id": "WPN-2022",
+              "name": "Sith Warblade",
+              "tier": "B"
+            },
+            {
+              "item_id": "CLO-6066",
+              "name": "Sith Lord Ceremonial Robe",
+              "tier": "B"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "A",
+          "item_refs": [
+            {
+              "item_id": "ARM-5088",
+              "name": "Sith Inquisitor Pauldrons",
+              "tier": "A"
+            },
+            {
+              "item_id": "WPN-2070",
+              "name": "Sith Dueling Warblade",
+              "tier": "A"
+            }
+          ],
+          "source": "canonical_gear_tables"
+        },
+        {
+          "tier": "S",
+          "item_refs": [],
+          "source": "hand_placed_or_masterwork_craft"
+        }
+      ],
+      "economy": {
+        "income": [
+          "collective war stipend and spoils shares",
+          "tribute from held territory",
+          "terror and enforcement contracts",
+          "challenge and succession stakes"
+        ],
+        "costs": [
+          "regalia, mask and blade upkeep",
+          "retainers who must be paid or feared on schedule",
+          "garrisons for ground seized faster than held",
+          "rivals' assassins, itemized as overhead"
+        ],
+        "sinks": [
+          "a stronghold and its defenses",
+          "an apprentice and a war school",
+          "artifacts acquired with provenance the Warrior can defend"
+        ],
+        "note": "Spoils and tribute economy, provisional bands until economy calibration; wealth is proof, and proof must be visible."
+      },
+      "danger_failure": [
+        {
+          "state": "succession_knife",
+          "trigger": "a rival or apprentice prices the Warrior's position",
+          "consequence": "every meal and doorway becomes a calculation",
+          "recovery": "demonstrate strength publicly before the knife is drawn"
+        },
+        {
+          "state": "master_debt",
+          "trigger": "the master's claim comes due at the worst hour",
+          "consequence": "service that spends the Warrior's name on another's plan",
+          "recovery": "pay, renegotiate from strength, or break the chain openly"
+        },
+        {
+          "state": "dread_backlash",
+          "trigger": "fear curdles into organized resistance",
+          "consequence": "populations stop fleeing and start coordinating",
+          "recovery": "terror replaced with terms, tribute lowered, examples made selective"
+        },
+        {
+          "state": "corruption_provenance",
+          "trigger": "an artifact or place with a hungry history takes hold",
+          "consequence": "whispers, cold rooms and allies stepping back",
+          "recovery": "containment, witnessed renunciation, or mastery proven under Accord scrutiny"
+        },
+        {
+          "state": "hollow_victory",
+          "trigger": "ground taken that cannot be held or fed",
+          "consequence": "garrisons starving inside impressive walls",
+          "recovery": "trade the ground for tribute and call it strategy first"
+        }
+      ],
+      "reputation": {
+        "tracks": [
+          "dread_name",
+          "collective_standing",
+          "tribute_flow",
+          "succession_claim"
+        ],
+        "faction_interactions": [
+          {
+            "faction_id": "SITH",
+            "stance": "standing measured in witnessed victories"
+          },
+          {
+            "faction_id": "SEPA",
+            "stance": "a terror asset with its own agenda, priced accordingly"
+          },
+          {
+            "faction_id": "JEDI",
+            "stance": "a named darkness, studied for the duel to come"
+          },
+          {
+            "faction_id": "AEGI",
+            "stance": "a classification file with custody classes attached"
+          }
+        ]
+      },
+      "rivals": [
+        {
+          "npc_id": "JEDI004",
+          "name": "Anakin Skywalker",
+          "role": "light_mirror",
+          "hook": "A Jedi Knight whose fame matches the Warrior's dread, front by front."
+        },
+        {
+          "npc_id": "SITH003",
+          "name": "Darth Maul",
+          "role": "uncontrolled_rival",
+          "hook": "A shadow-collective leader whose power answers to no master either."
+        },
+        {
+          "npc_id": "SITH010",
+          "name": "Savage Opress",
+          "role": "enforcer_peer",
+          "hook": "A dark-side enforcer whose strength is simpler and therefore harder to answer."
+        },
+        {
+          "npc_id": "SITH011",
+          "name": "Vhal Morath",
+          "role": "imprisoned_warning",
+          "hook": "An Ashen Covenant voice in Accord custody; power that ended in a cell, still preaching."
+        }
+      ],
+      "jobs": [
+        {
+          "id": "JOB-CLS-05-01",
+          "title": "Collect tribute in person",
+          "tier": "E",
+          "location_id": "LOC007",
+          "location_name": "Nar Shaddaa",
+          "issuer": "sith_collective",
+          "objective": "Take a syndicate's tribute without a fight",
+          "twist": "The syndicate hired a duelist to renegotiate",
+          "failure": "Tribute stops and the collective prices the insult",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-05-02",
+          "title": "Punish a defiant garrison",
+          "tier": "E",
+          "location_id": "LOC025",
+          "location_name": "Outer Rim Fronts",
+          "issuer": "separatist",
+          "objective": "Break a garrison that refused Separatist orders",
+          "twist": "The garrison commander is beloved by the troops",
+          "failure": "The front loses a unit and gains a martyr",
+          "reward_band": "tier_e_provisional",
+          "rank_min": 1
+        },
+        {
+          "id": "JOB-CLS-05-03",
+          "title": "Seize a foundry deck",
+          "tier": "D",
+          "location_id": "LOC016",
+          "location_name": "Geonosis",
+          "issuer": "separatist",
+          "objective": "Take a foundry deck from rogue droid control",
+          "twist": "The droids broadcast the assault to the workers",
+          "failure": "The deck is taken ruined and output stops",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-05-04",
+          "title": "Win a succession duel",
+          "tier": "D",
+          "location_id": "LOC003",
+          "location_name": "Mustafar",
+          "issuer": "sith_collective",
+          "objective": "Defeat a rival claimant before witnesses",
+          "twist": "The rival has prepared the ground with old inscriptions",
+          "failure": "The claim passes and the collective watches the fall",
+          "reward_band": "tier_d_provisional",
+          "rank_min": 2
+        },
+        {
+          "id": "JOB-CLS-05-05",
+          "title": "Terrorize a supply route",
+          "tier": "C",
+          "location_id": "LOC030",
+          "location_name": "Raxus Prime",
+          "issuer": "separatist",
+          "objective": "Make a Republic supply route too feared to run",
+          "twist": "The route's escorts include a Jedi Padawan",
+          "failure": "The route hardens and the terror becomes a recruiting story",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-05-06",
+          "title": "Break a prison gang's hold",
+          "tier": "C",
+          "location_id": "LOC026",
+          "location_name": "Aegis Accord Prison (Kaelor Moon)",
+          "issuer": "independent",
+          "objective": "End a gang's tax on a prison pod, for a price",
+          "twist": "The Accord is watching what the demonstration proves",
+          "failure": "The pod unites against the outsider and the file thickens",
+          "reward_band": "tier_c_provisional",
+          "rank_min": 3
+        },
+        {
+          "id": "JOB-CLS-05-07",
+          "title": "Take a stronghold",
+          "tier": "B",
+          "location_id": "LOC006",
+          "location_name": "Mandalore",
+          "issuer": "sith_collective",
+          "objective": "Seize a Death Watch stronghold and hold it",
+          "twist": "The stronghold's clan honor demands a champion's duel",
+          "failure": "The stronghold is retaken and the claim mocked",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-05-08",
+          "title": "Hunt the light's champion",
+          "tier": "B",
+          "location_id": "LOC025",
+          "location_name": "Outer Rim Fronts",
+          "issuer": "sith_collective",
+          "objective": "Face a Jedi Knight whose fame shields a front",
+          "twist": "The Knight refuses the duel and offers terms instead",
+          "failure": "The front holds and dread depreciates",
+          "reward_band": "tier_b_provisional",
+          "rank_min": 4
+        },
+        {
+          "id": "JOB-CLS-05-09",
+          "title": "Claim a tribute sector",
+          "tier": "A",
+          "location_id": "LOC010",
+          "location_name": "Nal Hutta",
+          "issuer": "independent",
+          "objective": "Make a Hutt-adjacent sector pay without occupying it",
+          "twist": "The Hutts answer with economics, not armies",
+          "failure": "Tribute flows to the Hutts and the lesson is public",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-05-10",
+          "title": "Break a siege by dread",
+          "tier": "A",
+          "location_id": "LOC021",
+          "location_name": "Alderaan",
+          "issuer": "separatist",
+          "objective": "End a siege by arriving with a reputation",
+          "twist": "The besieged have a negotiator the Warrior respects",
+          "failure": "The siege lifts on terms that cost the collective face",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-05-11",
+          "title": "Seize a bleeding site",
+          "tier": "A",
+          "location_id": "LOC003",
+          "location_name": "Mustafar",
+          "issuer": "sith_collective",
+          "objective": "Claim a Force-bleeding inscription shelf for the collective",
+          "twist": "The inscription offers the Warrior a private bargain",
+          "failure": "The site is lost and the bargain is rumored",
+          "reward_band": "tier_a_provisional",
+          "rank_min": 5
+        },
+        {
+          "id": "JOB-CLS-05-12",
+          "title": "Ascend in the cathedral",
+          "tier": "S",
+          "location_id": "LOC004",
+          "location_name": "Ilum",
+          "issuer": "sith_collective",
+          "objective": "Claim mastery inside a bleeding cathedral manifestation",
+          "twist": "The bells ring with the master's voice, giving orders",
+          "failure": "The cathedral keeps its choir and the claim dies unheard",
+          "reward_band": "tier_s_provisional",
+          "rank_min": 6
+        }
+      ],
+      "narrator_cards": [
+        {
+          "id": "CLS-05-NC-01",
+          "cue_key": "arrival",
+          "cue": "The Warrior arrives and the room's arithmetic changes before a blade is drawn."
+        },
+        {
+          "id": "CLS-05-NC-02",
+          "cue_key": "demonstration",
+          "cue": "Power demonstrated where it cannot be explained away. Witnesses are the delivery mechanism."
+        },
+        {
+          "id": "CLS-05-NC-03",
+          "cue_key": "dread",
+          "cue": "Fear does garrison duty tonight. No troops required, no orders given."
+        },
+        {
+          "id": "CLS-05-NC-04",
+          "cue_key": "defiance",
+          "cue": "Defiance is answered in front of everyone who might imitate it."
+        },
+        {
+          "id": "CLS-05-NC-05",
+          "cue_key": "tribute",
+          "cue": "Tribute arrives on schedule, which is the schedule fear keeps."
+        },
+        {
+          "id": "CLS-05-NC-06",
+          "cue_key": "succession",
+          "cue": "Every apprentice is a knife being sharpened in plain sight. That is the tradition working."
+        },
+        {
+          "id": "CLS-05-NC-07",
+          "cue_key": "corruption",
+          "cue": "The artifact's history presses close. Provenance is a chain, and chains pull both ways."
+        },
+        {
+          "id": "CLS-05-NC-08",
+          "cue_key": "ascension",
+          "cue": "The chain breaks loudly, on purpose, in front of the people who forged it."
+        }
+      ],
+      "ambition_steps": [
+        {
+          "id": "CLS-05-AMB-1",
+          "exercise": "Drill blade forms until the mask never turns",
+          "preparation": "a training ground and a partner who counts openings",
+          "verification": "the form completes with no opening named"
+        },
+        {
+          "id": "CLS-05-AMB-2",
+          "exercise": "Hold a stance under training fire without flinching",
+          "preparation": "remotes set unkindly and witnesses present",
+          "verification": "the stance holds and the witnesses report it"
+        },
+        {
+          "id": "CLS-05-AMB-3",
+          "exercise": "Study a rival's victories for the pattern",
+          "preparation": "records, holos and no flattery",
+          "verification": "the pattern is named and a counter drilled"
+        },
+        {
+          "id": "CLS-05-AMB-4",
+          "exercise": "Take tribute from a training simulation without a strike",
+          "preparation": "a simulated factor with instructions to resist",
+          "verification": "the tribute is paid to presence alone"
+        },
+        {
+          "id": "CLS-05-AMB-5",
+          "exercise": "Meditate on the chain you intend to break",
+          "preparation": "a quiet room and the master's voice remembered",
+          "verification": "the chain is named precisely, link by link"
+        },
+        {
+          "id": "CLS-05-AMB-6",
+          "exercise": "Maintain regalia to parade standard by hand",
+          "preparation": "tools, polish and no servants",
+          "verification": "the regalia passes a rival's inspection"
+        }
+      ],
+      "mastery": {
+        "titles": [
+          "Dark Champion",
+          "Warlord of the Tribute Sector",
+          "Chain Broken in Public"
+        ],
+        "legacy": "A war school, a held territory, or an apprentice who will one day price the Warrior's position correctly.",
+        "trials": [
+          "Defeat the light's champion before witnesses who matter",
+          "Hold tribute ground through a full succession challenge",
+          "Break a master's chain openly and survive the answer"
+        ]
+      },
+      "path_combos": [
+        {
+          "path": "Violence",
+          "identity": "Dominance without decoration: the demonstration is the message."
+        },
+        {
+          "path": "Social",
+          "identity": "Dread as diplomacy; rooms agree before terms are read."
+        },
+        {
+          "path": "Mystery",
+          "identity": "Power that investigates rivals before breaking them, for maximum witness value."
+        },
+        {
+          "path": "Chaos",
+          "identity": "Terror with improvisation; no defense prepared for the actual arrival."
+        },
+        {
+          "path": "Power",
+          "identity": "The purest form: strength proven, held and priced in tribute."
+        },
+        {
+          "path": "Roleplay",
+          "identity": "The dread legend performed until populations perform it back."
+        },
+        {
+          "path": "Stealth",
+          "identity": "Unseen until the demonstration, which is scheduled for maximum witness."
+        },
+        {
+          "path": "Codebreaker",
+          "identity": "Finds the load-bearing loyalty in every structure and breaks that first."
+        },
+        {
+          "path": "Balance",
+          "identity": "Dark power held with a discipline the light mistakes for restraint."
+        },
+        {
+          "path": "Scholar",
+          "identity": "Old wars and dead lords studied as succession case law."
+        },
+        {
+          "path": "Chosen One",
+          "identity": "The dark champion prophecy warned the light about, arriving on schedule."
+        }
+      ],
+      "trait_affinities": [
+        {
+          "trait_id": "TR0073",
+          "label": "Passion disciplined",
+          "reason": "passion_disciplined"
+        },
+        {
+          "trait_id": "TR0010",
+          "label": "Short fuse",
+          "reason": "short_fuse"
+        },
+        {
+          "trait_id": "TR0021",
+          "label": "Measured distance",
+          "reason": "measured_distance"
+        },
+        {
+          "trait_id": "TR0080",
+          "label": "Known to the Accord",
+          "reason": "known_to_accord"
+        },
+        {
+          "trait_id": "TR0050",
+          "label": "Tunnel vision",
+          "reason": "tunnel_vision"
+        },
+        {
+          "trait_id": "TR0024",
+          "label": "First through the door",
+          "reason": "first_through_door"
+        }
+      ]
+    }
+  ],
+  "bounty_hunter_gap_fill": {
+    "id": "CLS-14",
+    "name": "Bounty Hunter",
+    "group": "unique",
+    "description": "Track and capture. Profit from chaos.",
+    "audit_basis": "bounty.hunting.v1 (A-029, PR #63) audited against the class TLC template; only gaps filled here, nothing duplicated",
+    "already_at_template": {
+      "entry": "guild registration, licence fee, warrant bar, starting gear refs",
+      "ranks": 7,
+      "licence_tiers": 4,
+      "houses": 5,
+      "contract_types": 5,
+      "contracts": 36,
+      "rivals": 12,
+      "narrator_cards": 8,
+      "ambition_steps": 6,
+      "danger_events": 12,
+      "reputation_types": 6,
+      "gear_catalog": 18,
+      "economy": "payout bands E-S with alive premium, guild cuts, golden cases"
+    },
+    "identity": {
+      "fantasy": "A name, a crime, a price and terms in plain words. The hunter turns chaos into a contract and a person into a delivery, preferably breathing.",
+      "promise": "Preparation as power: intel, gear, patience and the surrender offer rehearsed until it sounds like mercy.",
+      "tokens": [
+        "puck_and_terms",
+        "alive_pays_more",
+        "preparation_is_power",
+        "code_of_the_board"
+      ],
+      "tells": [
+        "Reads a room for exits before faces",
+        "Binders checked the way other people check a chrono",
+        "Asks about terms before asking about price"
+      ],
+      "anti_fantasy": "Not an assassin for hire and not a lawman. The hunter serves the contract and the code, and both can be colder than justice."
+    },
+    "specializations": [
+      {
+        "id": "CLS-14-SPEC-1",
+        "name": "Remand Specialist",
+        "fantasy": "Alive, intact and delivered: carbonite, collars and the long quiet ride home.",
+        "verbs": [
+          "capture",
+          "bind",
+          "transport"
+        ],
+        "risk": "Live cargo talks, bargains and remembers."
+      },
+      {
+        "id": "CLS-14-SPEC-2",
+        "name": "Skip Tracer",
+        "fantasy": "Debtors, deserters and vanished witnesses found through paper and habit.",
+        "verbs": [
+          "trace",
+          "interview",
+          "corner"
+        ],
+        "risk": "Paper trails lead to people who burn paper."
+      },
+      {
+        "id": "CLS-14-SPEC-3",
+        "name": "Sealed Hunter",
+        "fantasy": "Named hunts and sealed pucks: the board trust reserved for legends.",
+        "verbs": [
+          "hunt",
+          "negotiate",
+          "deliver"
+        ],
+        "risk": "Sealed work makes sealed enemies."
+      },
+      {
+        "id": "CLS-14-SPEC-4",
+        "name": "Force-Touched Quarry Hunter",
+        "fantasy": "The hunter who takes contracts others refuse because the quarry can move things by wanting to.",
+        "verbs": [
+          "prepare",
+          "counter",
+          "endure"
+        ],
+        "risk": "Preparation is the only armor that works, and it has seams."
+      }
+    ],
+    "frc_synergies": [
+      {
+        "ability_id": "FRC-0009",
+        "name": "Force Sense",
+        "tier": "E",
+        "role": "counterplay",
+        "note": "Force Sense in the quarry means the tail is felt; approach discipline changes."
+      },
+      {
+        "ability_id": "FRC-0002",
+        "name": "Mind Trick",
+        "tier": "C",
+        "role": "counterplay",
+        "note": "Mind Trick turns checkpoints and landlords into open doors for the quarry."
+      },
+      {
+        "ability_id": "FRC-0014",
+        "name": "Force Grip",
+        "tier": "D",
+        "role": "counterplay",
+        "note": "Force Grip makes binder range a negotiation the hunter can lose."
+      },
+      {
+        "ability_id": "FRC-0039",
+        "name": "Force Cloak",
+        "tier": "B",
+        "role": "counterplay",
+        "note": "Force Cloak breaks visual tails; tracking shifts to habit, debt and hunger."
+      },
+      {
+        "ability_id": "FRC-0089",
+        "name": "Force Suppress",
+        "tier": "C",
+        "role": "ally_synergy",
+        "note": "Force Suppress from an ally or device is the difference between capture and funeral."
+      }
+    ],
+    "mastery": {
+      "titles": [
+        "Guild Legend",
+        "Name on the Sealed Board",
+        "Hunter Other Hunters Price Around"
+      ],
+      "legacy": "A house founded, a code amended, or a generation of hunters who learned the surrender offer from your ledger.",
+      "trials": [
+        "Deliver a named quarry alive against rival interference",
+        "Refuse a contract that breaks the code, in front of the board",
+        "Mentor a puck runner to licensed standing without carrying them"
+      ]
+    },
+    "failure_states": [
+      {
+        "state": "poached",
+        "trigger": "a rival delivers the quarry first",
+        "consequence": "costs sunk, standing dented, board gossip",
+        "recovery": "take the next puck clean and let the ledger argue"
+      },
+      {
+        "state": "wrong_terms",
+        "trigger": "delivery breaches alive or proof terms",
+        "consequence": "pay cut, standing loss, issuer cold shoulder",
+        "recovery": "restitution and a run of clean deliveries"
+      },
+      {
+        "state": "code_breach_hearing",
+        "trigger": "poaching, collateral harm or licence fraud proven",
+        "consequence": "expulsion hearing and board access at risk",
+        "recovery": "answer the hearing with records, not excuses"
+      },
+      {
+        "state": "hunted_hunter",
+        "trigger": "notoriety draws an independent contract on the hunter",
+        "consequence": "routes, safehouses and habits all compromised",
+        "recovery": "change patterns, settle the issuer, or deliver the rival first"
+      }
+    ],
+    "path_combos": [
+      {
+        "path": "Violence",
+        "identity": "The contract ends loudly; alive terms survive on preparation alone."
+      },
+      {
+        "path": "Social",
+        "identity": "The surrender offer as art form: quarry walks in smiling at the terms."
+      },
+      {
+        "path": "Mystery",
+        "identity": "Every puck is a case file; the crime behind the crime is the real quarry."
+      },
+      {
+        "path": "Chaos",
+        "identity": "Chaos priced by the contract and collected in person."
+      },
+      {
+        "path": "Power",
+        "identity": "Dominance through reputation: quarry surrenders to the name first."
+      },
+      {
+        "path": "Roleplay",
+        "identity": "The legend performed at every posting hub, ledger open."
+      },
+      {
+        "path": "Stealth",
+        "identity": "Unseen until the binders close; the board hears about it afterward."
+      },
+      {
+        "path": "Codebreaker",
+        "identity": "Systems, manifests and habits cracked like locks, quarry included."
+      },
+      {
+        "path": "Balance",
+        "identity": "Code, contract and conscience weighed before every claim."
+      },
+      {
+        "path": "Scholar",
+        "identity": "Old hunts studied like case law; no quarry is truly new."
+      },
+      {
+        "path": "Chosen One",
+        "identity": "The hunter prophecy keeps hiring for the impossible puck."
+      }
+    ],
+    "trait_affinities": [
+      {
+        "trait_id": "TR0003",
+        "label": "Trail discipline",
+        "reason": "trail_discipline"
+      },
+      {
+        "trait_id": "TR0029",
+        "label": "Repeat business",
+        "reason": "repeat_business"
+      },
+      {
+        "trait_id": "TR0060",
+        "label": "Terms in writing",
+        "reason": "terms_in_writing"
+      },
+      {
+        "trait_id": "TR0044",
+        "label": "Keen watch",
+        "reason": "keen_watch"
+      },
+      {
+        "trait_id": "TR0053",
+        "label": "Debt shadow",
+        "reason": "debt_shadow"
+      },
+      {
+        "trait_id": "TR0080",
+        "label": "Known to the Accord",
+        "reason": "known_to_accord"
+      }
+    ],
+    "narrator_cards": [
+      {
+        "id": "CLS-14-NC-01",
+        "cue_key": "surrender_offer",
+        "cue": "The offer is rehearsed until it sounds like mercy. Terms in plain words, binders in plain sight."
+      },
+      {
+        "id": "CLS-14-NC-02",
+        "cue_key": "live_cargo",
+        "cue": "Live cargo talks. The ride home is a negotiation with a person who has nothing left to trade but truth."
+      },
+      {
+        "id": "CLS-14-NC-03",
+        "cue_key": "poached",
+        "cue": "Another hunter got there first. The board does not care, which is its own kind of honesty."
+      },
+      {
+        "id": "CLS-14-NC-04",
+        "cue_key": "code_hearing",
+        "cue": "The code is read aloud in a quiet room. Every hunter present has imagined this chair."
+      }
+    ]
+  },
+  "counts": {
+    "frontline_classes": 5,
+    "ranks": 30,
+    "specializations": 24,
+    "seed_jobs": 60,
+    "narrator_cards": 44,
+    "ambition_steps": 30,
+    "path_combos": 66,
+    "rivals": 20,
+    "danger_states": 29,
+    "gear_refs": 72,
+    "frc_synergies": 32,
+    "trait_affinities": 36
+  }
+}

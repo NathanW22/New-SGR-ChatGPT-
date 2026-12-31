@@ -23,6 +23,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              trait_evidence_errors, pursuit_decisions_errors,
                              trait_depth_errors,
                              table_manifest_errors,
+                             classes_frontline_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -1642,6 +1643,55 @@ class TableManifestTests(unittest.TestCase):
             self.assertTrue(table_manifest_errors(fixture, existing))
         fixture = self._load()
         self.assertTrue(table_manifest_errors(fixture, set()))
+
+
+class ClassesFrontlineTests(unittest.TestCase):
+    """A-043: frontline class TLC + bounty gap-fill; mutations bite."""
+
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/classes_frontline.v1.json')
+                          .read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        fixture = self._fixture()
+        self.assertEqual(classes_frontline_errors(fixture), [])
+        self.assertEqual(fixture['counts']['seed_jobs'], 60)
+        self.assertEqual(fixture['counts']['ranks'], 30)
+        self.assertEqual(fixture['counts']['path_combos'], 66)
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda f: f['classes'][0].update(name='Warpath Marauder'),
+            lambda f: f['classes'][0].update(ranks=f['classes'][0]['ranks'][:4]),
+            lambda f: f['classes'][1]['specializations'].pop(),
+            lambda f: f['classes'][2]['jobs'].pop(),
+            lambda f: [j.update(tier='E') for j in f['classes'][2]['jobs']],
+            lambda f: f['classes'][3]['jobs'][0].update(location_id='LOC028'),
+            lambda f: f['classes'][4]['narrator_cards'].pop(),
+            lambda f: f['classes'][0]['path_combos'].pop(),
+            lambda f: f['classes'][0]['path_combos'].reverse(),
+            lambda f: f['classes'][1]['trait_affinities'].pop(),
+            lambda f: f['classes'][3]['gear_progression'][5].update(
+                item_refs=[{'item_id': 'WPN-1004', 'tier': 'S'}]),
+            lambda f: f['classes'][0]['gear_progression'][0]['item_refs'][0].update(tier='A'),
+            lambda f: f['classes'][0]['identity'].update(fantasy='Hits for 9 damage'),
+            lambda f: f['classes'][0]['identity'].update(promise='Pure STR fantasy'),
+            lambda f: f['classes'][4]['identity'].update(fantasy='Dark magic rises'),
+            lambda f: f['classes'][2]['ambition_steps'][0].update(
+                exercise='Drill for credits'),
+            lambda f: f['classes'][1]['jobs'][0].update(
+                id=f['classes'][0]['jobs'][0]['id']),
+            lambda f: f['counts'].update(seed_jobs=59),
+            lambda f: f['bounty_hunter_gap_fill'].update(path_combos=[]),
+            lambda f: f['classes'][3]['frc_synergies'][0].update(
+                ability_id='XXX-1'),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._fixture())
+            mutate(fixture)
+            self.assertTrue(classes_frontline_errors(fixture))
+
 
 
 if __name__ == '__main__':
