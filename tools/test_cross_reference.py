@@ -10,6 +10,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              FORCE_VOCAB_SHIPPED,
                              artifact_corruption_errors,
                              artifact_provenance_errors,
+                             careers_martial_errors,
                              gear_browser_errors,
                              gear_browser_expected,
                              SOURCING_CANON_COUNTS, SOURCING_FIXTURES,
@@ -561,6 +562,38 @@ class PrefillFixtureTests(unittest.TestCase):
         self.assertIn('force.vocabulary', self._checks(
             force_vocabulary_errors(fixture, shrunk)))
 
+
+    def test_careers_martial_addition_and_mutations(self):
+        fixture = self._load('careers_martial.v1.json')
+        self.assertEqual(careers_martial_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 7)
+        self.assertEqual(sum(len(r['jobs']) for r in fixture['rows']),
+                         84)
+        mutations = []
+        m = json.loads(json.dumps(fixture)); m['rows'] = m['rows'][:6]
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][0]['jobs'] = m['rows'][0]['jobs'][:11]
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][1]['ranks'][4]['standing_gate'] = 81
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][2]['gear_progression'][0]['tier'] = 'S'
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][3]['danger']['heat'] = 'heat rises'
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][4]['jobs'][0]['sponsor_faction'] = 'EMPI'
+        mutations.append(m)
+        m = json.loads(json.dumps(fixture))
+        m['rows'][5]['fantasy'] += ' Edge of the Empire'
+        mutations.append(m)
+        for mutated in mutations:
+            self.assertIn('careers.martial',
+                          self._checks(
+                              careers_martial_errors(mutated)))
 
     def test_artifact_provenance_addition_and_mutations(self):
         import copy

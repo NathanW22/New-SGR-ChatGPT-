@@ -75,6 +75,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-031 · Wire martial/underworld careers: 7 paths, 84 jobs (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status:** open for wiring (autonomy I-11; Nathan directive 2026-12-30: every career gets bounty-hunter TLC; Group B martial/underworld, bounty hunter not rebuilt). Board ID A-031 assumes A-029/A-030 claimed by parallel bounty/Group A builds; renumber at integration if taken.
+- **Strength rationale:** career verbs/rank state = LENGTH; roster, jobs, gear refs and validator supplied as WIDTH so wiring is mechanical.
+- **Task:** audit of main 1.20 found catalog classes/paths, 48 kits and 96 loadouts but 0 PC ranks/jobs/ambition steps for these paths. Supplied `careers.martial.v1`: 7 paths (Mandalorian Warrior, Soldier/Trooper, Smuggler, Spy/Infiltrator/Assassin, Crime/Gang Enforcer, Aegis Accord Agent, Republic/Separatist Operative-Officer) x 5 ranks (standing gates 5/15/30/55/80), 12 jobs (84 total, E2/D2/C3/B3/A2), 6 ambition steps (42), 3 narrator cards (21), 76 gear refs (E-A, no named/S), economy/danger/heat per `accord.heat.v1`. Flagged absent, not invented: Imperial/Rebel officer paths (no such factions in the 24-faction catalog); generic soldier class is implied by officer/vanguard classes. Wire per docs/careers-martial.md: career state, job board draw, heat emission, narrator card injection, rank requisition eligibility (grants stay A-024).
+- **Inputs / seams:** `test/fixtures/careers_martial.v1.json`, `docs/careers-martial.md`, `tools/cross_reference.py` (`careers_martial_errors`), 7 mutation tests.
+- **Acceptance check:** validator 0 errors / 0 waivers; mutations (path dropped, job dropped, gate drift, S gear, heat ref removed, unknown faction, source title) each fail; drift 0/0.
+- **Undecided / for ChatGPT + Nathan:** (1) Imperial/Rebel paths if those factions are ever added. (2) Soldier/Trooper as its own catalog class vs officer-track label. (3) Pay-band calibration against bounty/crafting economy. Amend/override freely; Nathan outranks both.
+- **Opened:** 2026-12-30 · 1.20 · **Updated:** 2026-12-30
+
 ### A-028 · Wire Accord heat: realistic wanted/response model (fixture supplied)
 
 - **From → To:** Muse → ChatGPT · **Status** provisional, wiring open

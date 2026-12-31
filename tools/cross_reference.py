@@ -2915,6 +2915,122 @@ def staged_gate_source(root, rel):
         line[1:] for line in part.splitlines() if line.startswith('+') and not line.startswith('+++')) + '\n'
 
 
+CAREERS_MARTIAL_PATHS = ('mandalorian_warrior', 'soldier_trooper',
+                         'smuggler', 'covert_operative',
+                         'crime_enforcer', 'aegis_agent',
+                         'state_officer')
+CAREERS_MARTIAL_FACTIONS = {'MAND', 'REPU', 'SEPA', 'REDR', 'CRIM',
+                            'HUTT', 'VAGA', 'SHBR', 'NOCT', 'BLAC',
+                            'SHCO', 'AEGI', 'HUNT'}
+CAREERS_MARTIAL_SKILLS = {'Field calibration', 'Quiet authority',
+                          'Measured focus', 'Counterstep',
+                          'Steady aim', 'Brace for impact',
+                          'Warm introduction', 'Jury-rigged fix',
+                          'Quiet center', 'Closing distance'}
+CAREERS_MARTIAL_GATES = [5, 15, 30, 55, 80]
+CAREERS_MARTIAL_SOURCE_TITLES = ('edge of the empire',
+                                 'age of rebellion',
+                                 'force and destiny', 'grand theft',
+                                 'blades in the dark', 'cyberpunk',
+                                 'red dead', 'assassin\'s creed')
+
+
+def careers_martial_errors(fixture):
+    """A-031 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'careers.martial'
+    errors = _fixture_envelope_errors(
+        fixture, 'careers.martial.v1',
+        'Nathan directive 2026-12-30 career TLC Group B; audit of '
+        'main 1.20 catalog/kits/loadouts', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if [r.get('id') for r in rows if isinstance(r, dict)] != \
+            list(CAREERS_MARTIAL_PATHS):
+        errors.append((name, 'rows',
+                       'path roster/order drifted from the audited '
+                       '7-path Group B roster'))
+    seen_jobs = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'path row must be an object'))
+            continue
+        pid = row.get('id', '?')
+        if len(row.get('ranks') or []) != 5:
+            errors.append((name, pid, 'each path needs exactly '
+                                      '5 ranks'))
+        else:
+            gates = [r.get('standing_gate') for r in row['ranks']]
+            if gates != CAREERS_MARTIAL_GATES:
+                errors.append((name, pid,
+                               'rank standing gates must be the '
+                               'faction access thresholds '
+                               '5/15/30/55/80'))
+            if [r.get('rank') for r in row['ranks']] != [1, 2, 3, 4, 5]:
+                errors.append((name, pid, 'ranks must run 1..5'))
+        jobs = row.get('jobs') or []
+        if len(jobs) != 12:
+            errors.append((name, pid, 'each path needs exactly '
+                                      '12 seed jobs'))
+        tiers = set()
+        for job in jobs:
+            jid = job.get('id')
+            if jid in seen_jobs:
+                errors.append((name, str(jid), 'duplicate job id'))
+            seen_jobs.add(jid)
+            tiers.add(job.get('tier'))
+            if job.get('sponsor_faction') not in \
+                    CAREERS_MARTIAL_FACTIONS:
+                errors.append((name, str(jid),
+                               'sponsor faction outside the '
+                               'audited catalog set'))
+            loc = job.get('location') or ''
+            if not re.fullmatch(r'LOC0\d\d', loc):
+                errors.append((name, str(jid),
+                               'job location must be a LOC id'))
+        if not {'E', 'C', 'A'} <= tiers:
+            errors.append((name, pid, 'jobs must span E, C and A '
+                                      'tiers'))
+        if len(row.get('ambition_steps') or []) != 6:
+            errors.append((name, pid, 'each path needs exactly '
+                                      '6 ambition steps'))
+        if len(row.get('narrator_cards') or []) != 3:
+            errors.append((name, pid, 'each path needs exactly '
+                                      '3 narrator cards'))
+        if not set(row.get('skill_synergies') or []) <= \
+                CAREERS_MARTIAL_SKILLS:
+            errors.append((name, pid, 'skill synergy outside the '
+                                      'shipped 10-skill table'))
+        gear = row.get('gear_progression') or []
+        if {g.get('rank') for g in gear} != {1, 2, 3, 4, 5}:
+            errors.append((name, pid, 'gear progression must '
+                                      'cover ranks 1..5'))
+        for g in gear:
+            if not re.fullmatch(r'(WPN|ARM|CLO|CSM)-\d{4}',
+                                g.get('item_id') or ''):
+                errors.append((name, pid,
+                               'gear ref must be a sheet item id'))
+            if g.get('tier') == 'S':
+                errors.append((name, pid,
+                               'named/S gear is never career '
+                               'progression stock'))
+        if 'accord.heat.v1' not in \
+                (row.get('danger') or {}).get('heat', ''):
+            errors.append((name, pid, 'danger.heat must reference '
+                                      'the accord.heat.v1 bands'))
+        if len(row.get('core_loop_verbs') or []) < 6:
+            errors.append((name, pid, 'core loop needs >=6 verbs'))
+    blob = json.dumps(fixture).lower()
+    for title in CAREERS_MARTIAL_SOURCE_TITLES:
+        if title in blob:
+            errors.append((name, 'source', f'source-game title '
+                                           f'{title!r} in data'))
+    if 'magic' in blob:
+        errors.append((name, 'canon', 'canon lock: the Force, '
+                                      'never magic'))
+    return errors
+
+
 def gate_site_errors(sites_src, civic_src, commerce_src, inhabitants_src,
                      seed_loc_ids, catalog, doctrine):
     """Gate site / civic / commerce sibling rows (A-020).
@@ -7197,6 +7313,18 @@ def check(root):
                 old_republic_gate_loot_errors(json.loads(or_src), surfaces):
             rep.error(check_name, key, message)
 
+    # --- careers martial fixture (A-031) ---------------------------
+    # test/fixtures/careers_martial.v1.json is the Group B career
+    # TLC roster (7 paths x 5 ranks/12 jobs/6 ambition steps)
+    # ahead of any career verb (LENGTH wiring, A-031).
+    # Presence-aware: absent skips, present must validate clean.
+    careers_src = _read(root, 'test/fixtures/careers_martial.v1.json')
+    if not careers_src:
+        rep.skipped.append('careers martial fixture (absent)')
+    else:
+        for check_name, key, message in careers_martial_errors(
+                json.loads(careers_src)):
+            rep.error(check_name, key, message)
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor
     # replacements and the exact magick/sorcerer counts still shipped,
