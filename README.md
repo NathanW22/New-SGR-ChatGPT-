@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.20.3
+# Star Gate Runner · 1.20.4
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## 1.20.4 · What happens on the street
+
+[Public incidents](skills/public-rotation.md) rotate through 32 scenes across freight, market, transit and alley settings. On a committed turn at an established public site, use `world_updates.incidents` with one entry such as `{"site":"market","rotation":true}`. Reveal only the current local cue and let the player pass by. Use `python3 -B SGR.py events` to inspect available responses. Never schedule through a menu or infer a faction victory, pursuit, reward or attack from the template.
 
 ## New in 1.20.3 · Following a lead
 

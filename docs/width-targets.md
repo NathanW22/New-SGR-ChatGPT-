@@ -1,6 +1,6 @@
 # Content contracts through 2.0.0
 
-> Stamp: last reviewed against main 1.20.3+41 (2d790bc), 2026-12-30.
+> Stamp: last reviewed against main 1.20.4+42 (e23c962), 2026-12-30.
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
@@ -12,13 +12,17 @@ Submit each JSON file under `test/fixtures/` with `schema` equal to the exact co
 
 D-013 · 1.21.0 · 18/18 engine combinations · 18/18 independent fixtures · `test/fixtures/pursuit_decisions.json` · source `tools/pursuits.py`. PD001–PD018. Full product of motive (verify, protect, oppose), evidence (suspected, corroborated, withdrawn) and route (open, blocked). Fields id, motive, evidence, route, allowed, forbidden. Synthetic tokens only. Never assume a successful attack, traversal without travel or a target's true identity. See the local resolver in 1.20.3 and the [D-015 duty tests](pursuits.md).
 
+## pursuit.transit.v1
+
+D-016 · 1.21.0 · 0/24 proposed cases. Use test/fixtures/pursuit_transit.v1.json and tools/pursuits.py. Stable PT001–PT024. Cross three motives with open or blocked access, continuous or interrupted duty and active or corrected evidence. Fields id, motive, access, duty, evidence, expected. Use verify, protect, oppose and a single expected result of eligible, wait or abandon. A correction takes precedence, then access and duty. Eligibility never means arrival.
+
 ## impression.sources.v1
 
 D-011 · 1.20.0 · 24/24 live tests · 24/24 independent fixtures · `test/fixtures/impression_sources.json` · source `tools/social.py`. IS001–IS024, full product of channel (witness, independent, echo, failed), identity (recognized, suspected, masked) and correction (unchanged, corrected). Row fields id, channel, identity, correction, origin, recipient, receipt, allowed, forbidden. Synthetic tokens only. A failed report supplies no knowledge. An echo keeps its origin. Masked identities stay protected. Accept corrections only with evidence of delivery.
 
 ## public_event.v1
 
-D-012 · 1.21.0 · 32/32 proposals with 4 live templates and 28 provisional rows at `assets/public_events.json`. Stable PE plus three digits, unique. Each row carries site, warning, duration, trace, sign, active, aftermath, option, minutes, item and result. All times in positive integer campaign minutes. Use an existing gear name or null. Preserve PE001–PE004 and their site vocabulary. Reserve new site types for provisional fixtures. See [issue 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43) for the 58 remaining test combinations across entry, ambush and settlement. Name each fixture after its contract, with source `tools/public_events.py`.
+D-012 · 1.21.0 · 32/32 live templates with 28 reviewed additions at `assets/public_events.json`. Stable PE plus three digits, unique. Each row carries site, warning, duration, trace, sign, active, aftermath, option, minutes, item and result. All times in positive integer campaign minutes. Use an existing gear name or null. Preserve PE001–PE004 and their site vocabulary. Reserve new site types for provisional fixtures. See [issue 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43) for the 58 remaining test combinations across entry, ambush and settlement. Name each fixture after its contract, with source `tools/public_events.py`.
 
 ## reunion.knowledge.v1
 

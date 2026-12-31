@@ -715,6 +715,146 @@
       "action": "protect",
       "context": "danger",
       "id": "PE004"
+    },
+    {
+      "action": "protect",
+      "context": "danger|deadline",
+      "id": "PE005"
+    },
+    {
+      "action": "negotiate",
+      "context": "crowd|deadline",
+      "id": "PE006"
+    },
+    {
+      "action": "protect",
+      "context": "crowd|danger",
+      "id": "PE007"
+    },
+    {
+      "action": "protect",
+      "context": "danger|confined",
+      "id": "PE008"
+    },
+    {
+      "action": "verify",
+      "context": "uncertain|watched",
+      "id": "PE009"
+    },
+    {
+      "action": "protect",
+      "context": "deadline|crowd",
+      "id": "PE010"
+    },
+    {
+      "action": "verify",
+      "context": "uncertain",
+      "id": "PE011"
+    },
+    {
+      "action": "verify",
+      "context": "uncertain|crowd",
+      "id": "PE012"
+    },
+    {
+      "action": "negotiate",
+      "context": "uncertain|crowd",
+      "id": "PE013"
+    },
+    {
+      "action": "verify",
+      "context": "deadline|uncertain",
+      "id": "PE014"
+    },
+    {
+      "action": "protect",
+      "context": "danger|crowd",
+      "id": "PE015"
+    },
+    {
+      "action": "protect",
+      "context": "danger|partner",
+      "id": "PE016"
+    },
+    {
+      "action": "protect",
+      "context": "danger|wounded",
+      "id": "PE017"
+    },
+    {
+      "action": "protect",
+      "context": "danger|crowd",
+      "id": "PE018"
+    },
+    {
+      "action": "repair",
+      "context": "deadline|fault|danger",
+      "id": "PE019"
+    },
+    {
+      "action": "protect",
+      "context": "danger|confined",
+      "id": "PE020"
+    },
+    {
+      "action": "repair",
+      "context": "deadline|fault|crowd",
+      "id": "PE021"
+    },
+    {
+      "action": "protect",
+      "context": "crowd",
+      "id": "PE022"
+    },
+    {
+      "action": "verify",
+      "context": "uncertain|crowd",
+      "id": "PE023"
+    },
+    {
+      "action": "verify",
+      "context": "crowd|watched",
+      "id": "PE024"
+    },
+    {
+      "action": "protect",
+      "context": "crowd",
+      "id": "PE025"
+    },
+    {
+      "action": "protect",
+      "context": "crowd|partner",
+      "id": "PE026"
+    },
+    {
+      "action": "protect",
+      "context": "deadline",
+      "id": "PE027"
+    },
+    {
+      "action": "protect",
+      "context": "crowd|deadline",
+      "id": "PE028"
+    },
+    {
+      "action": "verify",
+      "context": "uncertain",
+      "id": "PE029"
+    },
+    {
+      "action": "verify",
+      "context": "deadline|uncertain",
+      "id": "PE030"
+    },
+    {
+      "action": "protect",
+      "context": "danger|crowd",
+      "id": "PE031"
+    },
+    {
+      "action": "protect",
+      "context": "partner|crowd",
+      "id": "PE032"
     }
   ],
   "revision": "pilot_b1",

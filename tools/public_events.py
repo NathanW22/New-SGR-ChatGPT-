@@ -31,19 +31,38 @@ def index(data):
 TABLE = index(read(BANK))
 
 
+def rotation(book, site, key, shuffle):
+    """Use settled history, including unattended incidents. Exhaust a site before repeats."""
+    from trigger_automation import pick_available
+    pool = sorted(k for k,v in TABLE.items() if v['site']==site)
+    require(pool, 'Unknown public setting')
+    previous = sorted((e['created'], k, e['template']['id']) for k,e in book.items()
+                      if e['template']['site']==site)
+    if not previous and not shuffle:
+        return TABLE[pool[0]]
+    last = {ident:i for i,(_,_,ident) in enumerate(previous)}
+    oldest = min(last.get(k,-1) for k in pool)
+    candidates = [k for k in pool if last.get(k,-1)==oldest]
+    return TABLE[pick_available(candidates,site,key)]
+
+
 def schedule(r, site, action):
     # One confirmed public setting per turn. Pin text and timing for future upgrades.
     world = r['world_sim']
     loc = r['context_pack']['loc']
     at = world['cursor']
-    choices = sorted(k for k,v in TABLE.items() if v['site']==site)
-    require(choices and not blocked(r), 'Public setting unavailable')
+    shuffle = isinstance(site,dict)
+    if shuffle:
+        require(set(site)=={'site','rotation'} and site['rotation'] is True,
+                'Use a site and rotation only')
+        site = site['site']
+    require(isinstance(site,str) and not blocked(r), 'Public setting unavailable')
     book = world.setdefault('incidents', {})
     require(not any(e['location']==loc and (e['phase']!='closed' or
                     e['created']//1440==at//1440) for e in book.values()),
             'Incident already scheduled at this site')
     key = digest([r['character']['id'],loc,at//1440,site])
-    row = TABLE[choices[int(key[:8],16)%len(choices)]]
+    row = rotation(book,site,key,shuffle)
     start = at + int(key[8:16],16)%row['warning']
     book[key] = dict(location=loc, created=at, start=start, template=copy.deepcopy(row),
                      phase='pending', origin=action)

@@ -35,9 +35,11 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
         files = [*files, 'tools/impressions.py']
     if 'tools/campaign_save.py' in files or 'tools/spotlight.py' in files:
         files = list(dict.fromkeys([*files, 'tools/pursuits.py', 'tools/trait_lab.py', 'test/fixtures/trait_bank.v1.json']))
-    spec = dict(name=name+'-1203', kind=kind, tool='Dart 3.14.4 and Python 3',
+    if 'tools/public_events.py' in files and target!='assets/public_events.json':
+        files=list(dict.fromkeys([*files,'tools/trigger_automation.py','assets/public_events.json']))
+    spec = dict(name=name+'-1204', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.20.3'))
+                settings=dict(paths=files, source=source, target=target, release='1.20.4'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
@@ -130,13 +132,20 @@ freeze('gear-browser','test/fixtures/gear_browser.v1.json','tools/gear_browser_e
        ['test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','examples/gear_browser.json','test/fixtures/canon_ownership.v1.json'],
        'Regenerate with python3 -B tools/gear_browser_export.py then use --check. Search and roll through SGR.py gear.',
        {'data':'Pin-verified browser dataset. Only eligible items enter seeded previews.'},kind='data')
+freeze('public-rotation','assets/public_events.json','skills/public_events_121.py',
+       ['test/fixtures/public_event.templates.v1.json','tools/public_events.py','tools/trigger_automation.py',
+        'tools/test_rotation.py','skills/trait_cards_121.json','skills/public-rotation.md'],
+       'Run python3 -B skills/public_events_121.py and repeat with --verify. Test every site and accepted response.',
+       {'data':'Preserve original rows and append reviewed public incidents in ID order.'},kind='data')
 freeze('trait-bank','test/fixtures/trait_bank.v1.json','skills/trait_bank_121.py',
        ['skills/trait_cards_121.json','tools/trait_lab.py','skills/traits-121.md','examples/trait_lab.json',
         'examples/trait_milestone.json','examples/trait_draft.json','examples/trait_quote.json'],
        'Run python3 -B skills/trait_bank_121.py then --verify. Run the trait lab tests and check every incident link.',
        {'data':'Validated background, milestone and efficiency cards with source, resolver and reproduction examples.'},kind='data')
 freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
-       ['tools/host.dart','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.20.3.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
+       ['tools/test_trigger_automation.py','tools/test_rotation.py','test/fixtures/trigger_automation.v1.json',
+        'test/fixtures/local_leads.v1.json','test/fixtures/intervention_time.v1.json',
+        'test/fixtures/table_manifest.v1.json','tools/host.dart','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.20.4.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
         'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',
         'pubspec.yaml','pubspec.lock','tools/HOST-LICENSES.txt','lib/narrator.dart',*core],
        'On Linux x64 run flutter pub get with the locked packages and python3 tools/build_host.py using Dart 3.14.4. Retain original binary for byte identity.',
