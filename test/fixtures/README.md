@@ -53,6 +53,8 @@ shape, references and provenance.
 | `mod_acquisition.v1.json` | 107 | A-024 acquisition sources per mod (craft/loot/vendor-by-tier/desk/quest/loot-only), recipe + host + sockets. Legendary recipes RCP-0355/RCP-0375 removed per Nathan loot-only ruling 2026-12-30 (A-025; crafting 467); findings recorded in validator: 15 pinned sockets absent from host AllowedAffixes |
 | `sourcing.v1.json` | 67 + 33 | A-024 consumable vendor bands (illicit black-market only) and material FoundAt-to-LOC join with unmapped places explicit; 3 materials unused by any recipe recorded as a finding |
 
+| `bounty_hunting.v1.json` | 36 contracts, 7 ranks, 14 goldens | A-029 bounty.hunting.v1 career pre-fill (Nathan directive): licence tiers, guild standing vs notoriety, reputation types, houses, payout bands E-S reconciled to contract/warrant/heat scales (alive 1.5-4x), tracking loop, confrontation outcomes, danger events, rivals incl. CRIM011/AEGI013/014 seed hooks, hunter gear catalog (18 sheet items). Career verbs are ChatGPT LENGTH (docs/bounty-hunting.md) |
+
 Mods, enhancements and enhancement currency are explicitly excluded
 from conversion: they need per-instance socket identity, which
 name-keyed PC items do not have yet. Mod recipes appear in

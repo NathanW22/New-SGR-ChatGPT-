@@ -2906,6 +2906,152 @@ def force_vocabulary_errors(fixture, shipped_counts):
     return errors
 
 
+BOUNTY_HEAT_BANDS = ('clear', 'noted', 'inquiry', 'wanted', 'hunted',
+                     'sealed_hunt', 'aurek_manhunt')
+BOUNTY_TIERS = ('E', 'D', 'C', 'B', 'A', 'S')
+BOUNTY_TERMS = ('alive', 'dead', 'either', 'capture', 'retrieval')
+BOUNTY_BANNED = ('rdr2', 'gta', 'red dead', 'grand theft auto', 'rockstar',
+                 'witcher', 'skyrim', 'fallout', 'cyberpunk')
+BOUNTY_GEAR_ANCHORS = {'E': (80, 450), 'D': (250, 1000), 'C': (500, 1600),
+                       'B': (1000, 2600), 'A': (2200, 5500), 'S': (5000, 15000)}
+
+
+def bounty_hunting_errors(fixture):
+    """A-029: bounty hunter career (bounty.hunting.v1).
+
+    Payout bands monotonic with alive > dead at every tier; contracts
+    complete and covering tier x terms x faction; licence/rank gating
+    monotonic; item refs are canonical sheet IDs priced inside gear
+    anchors; heat bands match accord.heat.v1 (A-028) by reference;
+    golden payouts recompute; exercises carry no reward words; no
+    source-game titles in data.
+    """
+    errors = []
+    check = 'bounty.hunting'
+    if not isinstance(fixture, dict) or fixture.get('schema') != 'bounty.hunting.v1':
+        return [(check, 'bounty_hunting', 'schema must be bounty.hunting.v1')]
+    text = json.dumps(fixture).lower()
+    for banned in BOUNTY_BANNED:
+        if banned in text:
+            errors.append((check, banned, f'source-game title {banned!r} in bounty data'))
+    if 'magic' in text:
+        errors.append((check, 'canon', 'Force lock: no magic wording in bounty data'))
+    bands = fixture.get('payout_bands') or []
+    if [b.get('tier') for b in bands] != list(BOUNTY_TIERS):
+        errors.append((check, 'payout_bands', 'bands must cover E-S in order'))
+    prev_high = 0
+    for band in bands:
+        tier = band.get('tier')
+        if not (band.get('dead_low', 0) < band.get('dead_high', 0)):
+            errors.append((check, str(tier), 'dead band must be a range'))
+        if band.get('dead_low', 0) < prev_high:
+            errors.append((check, str(tier), 'payout bands must be monotonic across tiers'))
+        prev_high = band.get('dead_high', 0)
+        if not (band.get('alive_mult', 0) > 1):
+            errors.append((check, str(tier), 'alive must pay more than dead'))
+        if band.get('alive_low') != round(band.get('dead_low', 0) * band.get('alive_mult', 0)) \
+                or band.get('alive_high') != round(band.get('dead_high', 0) * band.get('alive_mult', 0)):
+            errors.append((check, str(tier), 'alive band must recompute from dead band x multiplier'))
+    formula = fixture.get('payout_formula') or {}
+    danger = formula.get('danger_mult') or {}
+    bonuses = formula.get('bonuses') or {}
+    cuts = formula.get('guild_cut') or {}
+    if sorted(danger.values()) != list(danger.values()) or min(danger.values() or [0]) < 1:
+        errors.append((check, 'danger_mult', 'danger multipliers must ascend from 1.0'))
+    contracts = fixture.get('contracts') or []
+    if len(contracts) < 36:
+        errors.append((check, 'contracts', f'board seed needs >=36 contracts, got {len(contracts)}'))
+    seen_ids, tiers_seen, terms_seen, factions, locs = set(), set(), set(), set(), set()
+    band_by_tier = {b.get('tier'): b for b in bands}
+    for c in contracts:
+        cid = c.get('id')
+        if cid in seen_ids:
+            errors.append((check, str(cid), 'duplicate contract id'))
+        seen_ids.add(cid)
+        tiers_seen.add(c.get('tier')); terms_seen.add(c.get('terms'))
+        factions.add(c.get('issuer_faction')); locs.add(c.get('location_id'))
+        for field in ('target_name', 'archetype', 'crime', 'issuer_faction',
+                      'location_id', 'tier', 'terms', 'protection', 'twist',
+                      'base_credits', 'licence_min', 'rank_min', 'proof_required'):
+            if not c.get(field):
+                errors.append((check, str(cid), f'contract missing {field}'))
+        if c.get('terms') not in BOUNTY_TERMS:
+            errors.append((check, str(cid), 'terms off the contract vocabulary'))
+        band = band_by_tier.get(c.get('tier')) or {}
+        if not (band.get('dead_low', 0) <= c.get('base_credits', -1) <= band.get('dead_high', 0)):
+            errors.append((check, str(cid), 'base_credits outside its tier band'))
+        if c.get('licence_min') != band.get('licence_min') or c.get('rank_min') != band.get('rank_min'):
+            errors.append((check, str(cid), 'licence/rank gate must match tier band'))
+        if c.get('terms') in ('alive', 'capture') and not c.get('alive_pays_more'):
+            errors.append((check, str(cid), 'alive/capture terms must pay the alive premium'))
+    if tiers_seen != set(BOUNTY_TIERS):
+        errors.append((check, 'coverage', 'contracts must cover every tier E-S'))
+    if terms_seen != set(BOUNTY_TERMS):
+        errors.append((check, 'coverage', 'contracts must cover every terms type'))
+    if len(factions) < 8 or len(locs) < 2:
+        errors.append((check, 'coverage', 'contracts need >=8 issuer factions and both posting hubs'))
+    ranks = (fixture.get('path') or {}).get('ranks') or []
+    if len(ranks) != 7 or [r.get('rank') for r in ranks] != list(range(1, 8)):
+        errors.append((check, 'ranks', 'career needs exactly 7 ranks'))
+    standings = [r.get('standing_min') for r in ranks]
+    if standings != sorted(standings) or standings[0] != 0:
+        errors.append((check, 'ranks', 'rank standing gates must ascend from 0'))
+    licences = {l.get('id'): l for l in (fixture.get('path') or {}).get('licence_tiers') or []}
+    for lic in ('unlicensed', 'provisional', 'licensed', 'sealed'):
+        if lic not in licences:
+            errors.append((check, lic, 'licence tier missing'))
+    if licences.get('unlicensed', {}).get('legal_cover'):
+        errors.append((check, 'unlicensed', 'unlicensed work must carry no legal cover'))
+    heat = fixture.get('heat_reference') or {}
+    if tuple(heat.get('bands') or ()) != BOUNTY_HEAT_BANDS:
+        errors.append((check, 'heat_reference', 'heat bands must match accord.heat.v1'))
+    if heat.get('independent_hunter_engagement_credits') != 10000:
+        errors.append((check, 'heat_reference', 'independent engagement threshold stays 10000cr'))
+    catalog = fixture.get('item_catalog') or []
+    if len(catalog) < 18:
+        errors.append((check, 'item_catalog', 'hunter gear catalog needs >=18 sheet items'))
+    catalog_ids = set()
+    for item in catalog:
+        iid = item.get('item_id')
+        catalog_ids.add(iid)
+        if not isinstance(iid, str) or '-' not in iid:
+            errors.append((check, str(iid), 'item ref must be a canonical sheet ID'))
+        lo, hi = BOUNTY_GEAR_ANCHORS.get(item.get('tier'), (0, 0))
+        if not (lo <= item.get('price_credits', -1) <= hi):
+            errors.append((check, str(iid), 'price outside gear anchor for its tier'))
+    for row in (fixture.get('target_generation') or {}).get('traits_counters') or []:
+        if row.get('counter_item') not in catalog_ids:
+            errors.append((check, str(row.get('trait')), 'trait counter must resolve to catalog item'))
+    rivals = fixture.get('rivals') or []
+    if len(rivals) < 8:
+        errors.append((check, 'rivals', 'need >=8 named rival hunters'))
+    for seed in ('CRIM011', 'AEGI013', 'AEGI014'):
+        if seed not in {r.get('id') for r in rivals}:
+            errors.append((check, seed, 'seed hunter hook missing from rivals'))
+    for step in fixture.get('ambition_steps') or []:
+        blob = json.dumps(step).lower()
+        if 'xp' in blob or 'credit' in blob:
+            errors.append((check, str(step.get('id')), 'exercise rows never grant rewards'))
+    goldens = fixture.get('golden_cases') or []
+    if len(goldens) < 12:
+        errors.append((check, 'golden_cases', 'need >=12 golden cases'))
+    terms_mult = {'dead': 1.0, 'either': 1.25, 'retrieval': 1.5}
+    for case in goldens:
+        band = band_by_tier.get(case.get('tier')) or {}
+        mult = band.get('alive_mult') if case.get('terms') in ('alive', 'capture') \
+            else terms_mult.get(case.get('terms'))
+        if mult is None or case.get('danger') not in danger or case.get('licence') not in cuts:
+            errors.append((check, str(case.get('id')), 'golden case references unknown row'))
+            continue
+        gross = case['base_credits'] * mult * danger[case['danger']] \
+            * (1 + sum(bonuses[b] for b in case.get('bonuses') or []))
+        net = round(gross * (1 - cuts[case['licence']])) - case.get('costs', 0)
+        if net != case.get('expected_net'):
+            errors.append((check, str(case.get('id')),
+                           f'golden net recomputes to {net}, fixture says {case.get("expected_net")}'))
+    return errors
+
+
 def staged_gate_source(root, rel):
     """Read proposed rows as data. Never patch the running engine."""
     proposal = _read(root, 'test/fixtures/gate_sites_121.patch')
@@ -7632,6 +7778,22 @@ def check(root):
             rep.error('accord.heat', 'accord_heat',
                       f'fixture has duplicate keys {heat_dupes}')
         for check_name, key, message in accord_heat_errors(heat_fixture):
+            rep.error(check_name, key, message)
+
+    # --- bounty hunting fixture (A-029) -------------------------------
+    # test/fixtures/bounty_hunting.v1.json is the bounty.hunting.v1
+    # career model: 7 ranks, 36 contracts, payout bands reconciled to
+    # contract/warrant/heat scales, 14 goldens. Presence-aware;
+    # career verbs are ChatGPT LENGTH.
+    bounty_src = _read(root, 'test/fixtures/bounty_hunting.v1.json')
+    if not bounty_src:
+        rep.skipped.append('bounty hunting fixture (absent)')
+    else:
+        bounty_fixture, bounty_dupes = _json_no_dupes(bounty_src)
+        if bounty_dupes:
+            rep.error('bounty.hunting', 'bounty_hunting',
+                      f'fixture has duplicate keys {bounty_dupes}')
+        for check_name, key, message in bounty_hunting_errors(bounty_fixture):
             rep.error(check_name, key, message)
 
     return rep

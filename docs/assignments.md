@@ -75,6 +75,17 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-029 · Wire bounty hunter career: path, board, payout model supplied (36 contracts)
+
+- **From → To:** Muse → ChatGPT · **Status** open, wiring open (Nathan directive 2026-12-30: satisfying, profitable, dangerous career)
+- **Strength rationale:** career verbs/state/progression = LENGTH; gear rows, contract board, payout tables, fixture and validator supplied as WIDTH so wiring is mechanical. Handoff marker `[SGR HANDOFF A-029-01]`.
+- **Task:** wire contract verbs per docs/bounty-hunting.md (board refresh, claim/poaching lock, intel/alert, confrontation outcomes, transport, exactly-once settlement, rival tick, code breach/expulsion). Payout reconciliation: contract fees routine/sensitive/critical = tiers E/D/C base; Aegis warrant alive range sits on E-C capture bands; heat bounties post contracts (B tier starts at the 10,000cr independent-engagement threshold), they are not hunter pay. Alive pays 1.5-4x by tier; net = base x terms x danger x bonuses x (1 - guild cut) - costs, engine-computed.
+- **Inputs / seams:** `test/fixtures/bounty_hunting.v1.json` (bounty.hunting.v1: 7 ranks, 4 licence tiers, 6 reputation types, 5 houses, 36 contracts, 12 rivals incl. CRIM011/AEGI013/014 seed hooks, 14 goldens), validator `bounty_hunting_errors()`, `docs/bounty-hunting.md`. Sheets live: Accessories 98→108 (CLO-6099..6108 hunter utility), Consumables 67→73 (CSM-9201..9206 capture), Mods 107→109 (ENM-0029/0030); CSV v11 re-exported, read-backs exact. Ship prisoner hold is fixture-only (no ship schema).
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; 10 mutation tests bite (alive premium, monotonicity, coverage, base-in-band, heat drift, price anchor, counter ref, golden drift, exercise reward word, source title).
+- **Merge order:** after #60 (accord heat A-028) and #61 integration; union rebase expected on assignments/fixtures README/cross_reference/tests.
+- **Decisions for Nathan/ChatGPT:** alive multipliers and guild cuts; 250cr entry fee vs 300cr start; S alive ceiling 400,000 above heat table; Accessories `utility` category; notoriety-70 bounty-on-hunter threshold.
+- **Opened:** 2026-12-30 · 1.20.0+38 · **Updated:** 2026-12-30
+
 ### A-028 · Wire Accord heat: realistic wanted/response model (fixture supplied)
 
 - **From → To:** Muse → ChatGPT · **Status** provisional, wiring open

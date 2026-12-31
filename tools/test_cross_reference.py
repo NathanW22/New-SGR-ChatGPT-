@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSION_REVIEW, CAREER_EXISTING_PATHS, CAREER_GENERAL,
+from cross_reference import (bounty_hunting_errors, gate_site_errors, staged_gate_source, NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSION_REVIEW, CAREER_EXISTING_PATHS, CAREER_GENERAL,
                              CAREER_INCOME, PLACE_KINDS, PLACE_LABELS,
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
@@ -1177,6 +1177,66 @@ class AccordHeatTests(unittest.TestCase):
         fixture = self._fixture()
         fixture['meta']['purpose'] += ' gta'
         self.assertTrue(accord_heat_errors(fixture))
+
+class BountyHuntingTests(unittest.TestCase):
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/bounty_hunting.v1.json')
+                          .read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        self.assertEqual(bounty_hunting_errors(self._fixture()), [])
+
+    def test_alive_premium_removal_bites(self):
+        fixture = self._fixture()
+        fixture['payout_bands'][2]['alive_mult'] = 1.0
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_band_monotonicity_bites(self):
+        fixture = self._fixture()
+        fixture['payout_bands'][3]['dead_low'] = 100
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_contract_coverage_bites(self):
+        fixture = self._fixture()
+        fixture['contracts'] = [c for c in fixture['contracts']
+                                if c['terms'] != 'retrieval']
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_contract_base_outside_band_bites(self):
+        fixture = self._fixture()
+        fixture['contracts'][0]['base_credits'] = 99999
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_heat_band_drift_bites(self):
+        fixture = self._fixture()
+        fixture['heat_reference']['bands'][3] = 'wanted_badly'
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_item_price_outside_anchor_bites(self):
+        fixture = self._fixture()
+        fixture['item_catalog'][0]['price_credits'] = 99999
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_counter_ref_bites(self):
+        fixture = self._fixture()
+        fixture['target_generation']['traits_counters'][0]['counter_item'] = 'CLO-0000'
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_golden_drift_bites(self):
+        fixture = self._fixture()
+        fixture['golden_cases'][0]['expected_net'] += 1
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_exercise_reward_word_bites(self):
+        fixture = self._fixture()
+        fixture['ambition_steps'][0]['exercise'] += ' for credits'
+        self.assertTrue(bounty_hunting_errors(fixture))
+
+    def test_source_title_bites(self):
+        fixture = self._fixture()
+        fixture['meta']['purpose'] += ' skyrim'
+        self.assertTrue(bounty_hunting_errors(fixture))
+
 
 if __name__ == '__main__':
     unittest.main()
