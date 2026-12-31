@@ -1,0 +1,199 @@
+{
+  "schema": "reunion.evidence.v1",
+  "source": "tools/spotlight.py",
+  "revision": "7db40891d058d1390cd0e8762783a588d62a7e52",
+  "rows": [
+    {
+      "id": "RE001",
+      "journey": "on_time",
+      "presence": "possible",
+      "knowledge": "private",
+      "prior_use": "new",
+      "allow_hint": false
+    },
+    {
+      "id": "RE002",
+      "journey": "on_time",
+      "presence": "possible",
+      "knowledge": "private",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE003",
+      "journey": "on_time",
+      "presence": "possible",
+      "knowledge": "disclosed",
+      "prior_use": "new",
+      "allow_hint": false
+    },
+    {
+      "id": "RE004",
+      "journey": "on_time",
+      "presence": "possible",
+      "knowledge": "disclosed",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE005",
+      "journey": "on_time",
+      "presence": "confirmed",
+      "knowledge": "private",
+      "prior_use": "new",
+      "allow_hint": true
+    },
+    {
+      "id": "RE006",
+      "journey": "on_time",
+      "presence": "confirmed",
+      "knowledge": "private",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE007",
+      "journey": "on_time",
+      "presence": "confirmed",
+      "knowledge": "disclosed",
+      "prior_use": "new",
+      "allow_hint": true
+    },
+    {
+      "id": "RE008",
+      "journey": "on_time",
+      "presence": "confirmed",
+      "knowledge": "disclosed",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE009",
+      "journey": "delayed",
+      "presence": "possible",
+      "knowledge": "private",
+      "prior_use": "new",
+      "allow_hint": false
+    },
+    {
+      "id": "RE010",
+      "journey": "delayed",
+      "presence": "possible",
+      "knowledge": "private",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE011",
+      "journey": "delayed",
+      "presence": "possible",
+      "knowledge": "disclosed",
+      "prior_use": "new",
+      "allow_hint": false
+    },
+    {
+      "id": "RE012",
+      "journey": "delayed",
+      "presence": "possible",
+      "knowledge": "disclosed",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE013",
+      "journey": "delayed",
+      "presence": "confirmed",
+      "knowledge": "private",
+      "prior_use": "new",
+      "allow_hint": true
+    },
+    {
+      "id": "RE014",
+      "journey": "delayed",
+      "presence": "confirmed",
+      "knowledge": "private",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE015",
+      "journey": "delayed",
+      "presence": "confirmed",
+      "knowledge": "disclosed",
+      "prior_use": "new",
+      "allow_hint": true
+    },
+    {
+      "id": "RE016",
+      "journey": "delayed",
+      "presence": "confirmed",
+      "knowledge": "disclosed",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE017",
+      "journey": "cancelled",
+      "presence": "possible",
+      "knowledge": "private",
+      "prior_use": "new",
+      "allow_hint": false
+    },
+    {
+      "id": "RE018",
+      "journey": "cancelled",
+      "presence": "possible",
+      "knowledge": "private",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE019",
+      "journey": "cancelled",
+      "presence": "possible",
+      "knowledge": "disclosed",
+      "prior_use": "new",
+      "allow_hint": false
+    },
+    {
+      "id": "RE020",
+      "journey": "cancelled",
+      "presence": "possible",
+      "knowledge": "disclosed",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE021",
+      "journey": "cancelled",
+      "presence": "confirmed",
+      "knowledge": "private",
+      "prior_use": "new",
+      "allow_hint": false
+    },
+    {
+      "id": "RE022",
+      "journey": "cancelled",
+      "presence": "confirmed",
+      "knowledge": "private",
+      "prior_use": "repeated",
+      "allow_hint": false
+    },
+    {
+      "id": "RE023",
+      "journey": "cancelled",
+      "presence": "confirmed",
+      "knowledge": "disclosed",
+      "prior_use": "new",
+      "allow_hint": false
+    },
+    {
+      "id": "RE024",
+      "journey": "cancelled",
+      "presence": "confirmed",
+      "knowledge": "disclosed",
+      "prior_use": "repeated",
+      "allow_hint": false
+    }
+  ]
+}

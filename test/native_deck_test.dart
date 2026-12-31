@@ -55,6 +55,13 @@ void main() {
         .addAll({'credits': 184975, 'force': 84, 'max_force': 100});
     final unchanged = jsonEncode(original);
     for (final (w, h, s) in [
+      for (final row in jsonDecode(File('test/fixtures/native_layout.v1.json')
+          .readAsStringSync())['rows'])
+        (
+          row['width'] as int,
+          row['height'] as int,
+          (row['text_scale'] as num).toDouble()
+        ),
       (320, 700, 1.0),
       (360, 800, 1.0),
       (412, 915, 1.0),
@@ -78,7 +85,7 @@ void main() {
       await t.pumpAndSettle();
       expect(t.takeException(), isNull, reason: '$w × $h @ $s');
       expect(find.byKey(const ValueKey('two panes')),
-          w >= 960 ? findsOneWidget : findsNothing);
+          w >= 960 && h >= 420 ? findsOneWidget : findsNothing);
       for (final name in menuIcons.keys.take(8)) {
         final button = find.byKey(ValueKey('menu-$name'));
         expect(t.getSize(button).height, greaterThanOrEqualTo(48));

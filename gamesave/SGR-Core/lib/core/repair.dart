@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'gate.dart';
+import 'generator_contract.dart';
 
 /// Empty lists, zero, false, redacted values and explicit "unknown" are facts.
 /// An absent field is distinct from an intentionally blank protected path.
@@ -52,6 +53,8 @@ class SheetRepair {
         lock(e.key, atPath(sheet, path));
       }
     }
+    final section = atPath(sheet, 'dossier.Progression');
+    if (section is Map) recordedBuild(section).forEach(lock);
     final affiliation = atPath(sheet, 'dossier.Faction.affiliation');
     if (!blank(affiliation)) {
       final code = catalog.keys
@@ -162,10 +165,12 @@ class SheetRepair {
   static List<RecordMap> checkRoom(RecordMap g) {
     final changed = <RecordMap>[];
     if (g['status'] == 'cleared') return changed;
+    checkGeneratorVersion(g);
     final index = g['currentRoom'] as int;
     final room = g['rooms'][index];
     final slots = room['bindings'] as List,
         residents = room['inhabitants'] as List;
+    final proposed = <int, RecordMap>{};
     for (var j = 0; j < residents.length; j++) {
       final current = residents[j] as RecordMap;
       if (atPath(current, 'state.status') != 'active') continue;
@@ -210,13 +215,25 @@ class SheetRepair {
             atPath(template, key) != atPath(current, key))
           throw FormatException('Gate context conflict — $key');
       }
+      final recorded = atPath(current, 'dossier.Progression');
+      if (recorded is Map) {
+        final original = atPath(template, 'dossier.Progression');
+        if (recordedBuild(recorded)
+            .entries
+            .any((e) => original is! Map || original[e.key] != e.value)) {
+          throw const FormatException(
+              'Gate build conflicts with original slot. Review before repair.');
+        }
+      }
       final r =
           _fill(current, template, 'Restore missing original Gate fields');
       if (r.added.isNotEmpty) {
-        residents[j] = r.after;
+        proposed[j] = r.after;
         changed.add({'id': r.id, 'added': r.added});
       }
     }
+    // Publish only after every active binding passes, including the last.
+    proposed.forEach((slot, value) => residents[slot] = value);
     return changed;
   }
 

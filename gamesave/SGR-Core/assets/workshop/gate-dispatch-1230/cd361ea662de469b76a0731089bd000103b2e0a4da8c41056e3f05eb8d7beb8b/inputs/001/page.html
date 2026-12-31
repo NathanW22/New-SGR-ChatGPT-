@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGR • Gate dispatch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091219;color:#edf4f4;font:16px/1.54 system-ui,sans-serif}main{width:min(960px,92%);margin:auto;padding:26px 0 52px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font:600 12px monospace;letter-spacing:2px;color:#83ddd5}header b{color:#e6b87a}#banner{margin:22px 0;padding:34px;border:1px solid #324954;border-radius:14px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#162833,#11202c)}#orb{position:absolute;width:310px;aspect-ratio:1;right:-40px;top:-40px;border-radius:50%;z-index:-2;background:radial-gradient(circle at 82% 84%,#07111c 40%,transparent 68%),repeating-linear-gradient(152deg,transparent 2px,#17253044 9px,transparent 15px),linear-gradient(120deg,var(--glow,#52aaac),#101925);box-shadow:-6px -4px 28px #8eede322}#banner:after{content:"";position:absolute;inset:0;background:linear-gradient(92deg,#12212d 20%,transparent 100%);z-index:-1}
+h1{font:normal clamp(31px,5vw,50px)/1.12 Georgia;margin:4px 0 16px}#status{font:14px/1.65 monospace;color:#ffcf91}#grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+article{min-width:0;background:#111f29;border:1px solid #243843;border-radius:12px;padding:18px 20px;margin-bottom:12px}h2{font-size:17px;margin:0 0 7px;color:#8cdfd4}p{margin:0;white-space:pre-line;color:#d1dce2;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer;text-align:left;border-radius:9px;border:1px solid #375464;color:#e7efef;background:#172a35;padding:12px 16px;min-height:48px;transition:background .15s}button:hover,button:focus-visible{background:#234958;border-color:#93e5d9}nav{display:grid;gap:9px;min-width:0}nav button{overflow-wrap:anywhere}nav button:first-child{background:#efc58b;color:#11202a;font-weight:650}nav button:first-child:hover{background:#ffda9a}.atlas #grid{display:block}.atlas nav{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}footer{margin-top:24px;font-size:13px;color:#a3b8c0}footer button{padding:8px 12px}#error{color:#ffd096}small{font:12px monospace;color:#8cdfd4;letter-spacing:2px;text-transform:uppercase} @media(max-width:690px){#grid{display:block}#banner{padding:19px}#orb{opacity:.55}main{padding-top:16px}.atlas nav{grid-template-columns:1fr 1fr}nav button{font-size:15px;padding:12px}#status{font-size:13px}}
+</style>
+<main><header><span>◉ &nbsp; STAR GATE RUNNER</span><b>GATE DISPATCH &nbsp; / &nbsp; 1.23.0</b></header>
+<div id="banner"><div id="orb"></div><small id="tag">Local expedition</small><h1 id="title">Opening the dispatch board…</h1><div id="status"></div></div><div id="error" role="alert"></div><div id="grid"><section id="story" aria-live="polite"></section><nav id="actions"></nav></div>
+<footer><span id="saved">Local timeline · Offline</span><button id="again">Start fresh</button></footer></main>
+<script>
+const $=id=>document.getElementById(id),key="sgr.gate.front.v1";let act;
+function listen(f){act=f}function fail(s){$('error').textContent=s}
+function loadGame(){try{return localStorage.getItem(key)||""}catch{return ""}}
+function paint(data,save){
+const v=JSON.parse(data);document.body.className=['map','home'].includes(v.page)?'atlas':'';
+$('title').textContent=v.title;$('tag').textContent=({home:'Local expedition',town:'Port authority',map:'Passage',news:'Datapad',local:'Outpost',gate:'Threshold',inside:'Expedition',claim:'Extraction',fallen:'Loss report',ledger:'Civic register',routes:'Timeline lab',agenda:'Schedule',coronet:'Shift board',lead:'Yard job'})[v.page];$('status').textContent=v.subtitle;
+$('orb').style.setProperty('--glow','hsl('+((v.place*53+285)%360)+' 55% 63%)');
+$('story').replaceChildren();$('actions').replaceChildren();
+for(const [a,b] of v.sections){const el=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=a;p.textContent=b;el.append(h,p);$('story').append(el)}
+for(const [id,name] of Object.entries(v.actions)){const el=document.createElement('button');el.textContent=name;el.dataset.cmd=id;el.onclick=()=>act(id);$('actions').append(el)}
+try{localStorage.setItem(key,save);$('saved').textContent="Saved in this browser · Separate demo timeline"}catch{$('saved').textContent="Storage unavailable · Session only"}
+$('error').textContent='';window.scrollTo(0,0)}
+$('again').onclick=()=>{if(confirm('Erase this browser’s Gate Dispatch demo and start fresh?')){try{localStorage.removeItem(key)}catch{}location.reload()}};
+</script><script>/*DART*/</script></html>

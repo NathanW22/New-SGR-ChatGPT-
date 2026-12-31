@@ -1,4 +1,4 @@
-# SGR 1.22.1 · Update game
+# SGR 1.23.0 · Update game
 
 After a process interruption check for an adjacent switch receipt. Follow [campaign recovery](docs/recovery.md) before retrying the update. Preview with `--recover-switch --check`, then use `--recover-switch` only after closing all writers. Never reconstruct a missing snapshot from loose files.
 

@@ -174,3 +174,15 @@ if __name__=='__main__':
         result=package(a.save,a.output)
     print(encode(result).decode())
 
+
+def stage_device(root, target):
+    """Publish a data-only checkpoint after verifying it in a temporary folder."""
+    root = root.resolve()
+    target = target.absolute()
+    require(not target.is_symlink() and not target.exists() and target.parent.is_dir()
+            and not target.parent.is_symlink() and root not in target.resolve().parents,
+            'Use a new device folder outside the save under an existing local directory')
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Path(tmp) / 'device.zip'
+        export(root, archive)
+        return restore(archive, target)

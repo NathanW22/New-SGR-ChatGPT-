@@ -1,3 +1,4 @@
+import 'campaign_shelf.dart';
 import 'ai_center.dart';
 export 'ai_center.dart' show AiCenter;
 import 'core/release.dart';
@@ -49,6 +50,18 @@ class _Home extends State<Home> {
                 const Text('A galaxy that remembers',
                     style: TextStyle(fontSize: 28)),
                 const SizedBox(height: 24),
+                FutureBuilder<Store>(
+                    future: store,
+                    builder: (c, s) => OutlinedButton.icon(
+                        icon: const Icon(Icons.folder_open),
+                        onPressed: !s.hasData
+                            ? null
+                            : () => Navigator.push(
+                                c,
+                                MaterialPageRoute(
+                                    builder: (_) => CampaignShelf(
+                                        store: s.data!, narrator: narrator))),
+                        label: const Text('Local campaigns'))),
                 FilledButton(
                     onPressed: () => Navigator.push(
                         context,

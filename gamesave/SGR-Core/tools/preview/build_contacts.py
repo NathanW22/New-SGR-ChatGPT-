@@ -15,7 +15,7 @@ swap(key, "if(!locks.faction&&eligible.some(k=>!extraFactions[k])){for(let j=eli
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)/'bridge.js'
     subprocess.run(['dart','compile','js','-O2','--no-source-maps',str(p/'web_contacts.dart'),'-o',str(path)],check=True)
-    swap('<script>const rows=',"""<!-- SGR 1.22.0 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
+    swap('<script>const rows=',"""<!-- SGR 1.23.0 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
 <script>"""+(p/'npc-web.js').read_text()+"\n"+path.read_text().replace('</script','<\\/script')+"\n</script><script>const rows=")
 swap("fields[key]=e;return e", "e.setAttribute('aria-label',label);fields[key]=e;return e")
 swap("function generate(seed,locks={},scene={}){", """function buildRequest(op,params={}){

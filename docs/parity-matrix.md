@@ -1,6 +1,6 @@
 # Parity host matrix — 1.17 fixture (Batch 3)
 
-> Stamp: last reviewed against main 1.22.1+45 (e6daf34), 2026-12-31.
+> Stamp: last reviewed against main 1.23.0+46 (9fa5cbe), 2026-12-31.
 
 ROADMAP 1.17 PARITY: same decisions and mechanical outcomes on both
 hosts. Machine-readable matrix: `test/fixtures/parity_matrix.json`
@@ -31,7 +31,7 @@ For a new chat always use `python3 -B SGR.py pack ../complete-game.zip`. A snaps
 - **`assets/intel_cases.json` is not in `pubspec.yaml` assets.** Only
   `tools/intel.py` consumes it, so native Play cannot load intel cases.
   Bundle it or port the bank before claiming intel parity.
-- **25 of 42 `lib/core` files sit outside the Dispatch closure**,
+- **28 of 46 `lib/core` files sit outside the Dispatch closure**,
   including everything from 1.11–1.16. Dispatch divergence is structural,
   not a fingerprint problem: `GearTables.load` is never called there
   (loot falls back to signatures) and seed/intel are not embedded.

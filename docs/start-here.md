@@ -4,6 +4,10 @@ Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and r
 
 Before development read `gamesave/SGR-Core/docs/length-width-protocol.md`, `gamesave/SGR-Core/skills/README.md` and `gamesave/SGR-Core/docs/assignments.md`. During play use only engine results. Omit absent numbers or request resolution. Never supply the player's speech. If a result seems wrong, honor it and use optional top-level `flags` on the confirmed scene proposal. Keep the local review log out of story and exports. See `gamesave/SGR-Core/docs/narrator-flags.md`.
 
+## 1.23.0 · Compatible generators and local campaigns
+
+Use the [versioned generator contract](../skills/generator-compat.md) for exact build names and safe restoration of missing IDs. Keep established builds and inventory intact. [Stage a verified copy](native-clients.md) with `python3 SGR.py device NEW_FOLDER` and open Local campaigns in the Flutter client. Keep a single active writer. Opening a folder or browsing offline spends no turn.
+
 ## 1.22.0 · Returning contacts
 
 Read [the reunion contract](gamesave/SGR-Core/docs/reunions.md) before narrating a returning contact. Check private spotlight once per scene entry. The engine supplies a verified approach on the first shared turn. Keep the underlying journey private unless separately revealed. The [creation preview](gamesave/SGR-Core/docs/creation-defaults.md) offers compatible perks. Lock the class, either path or either specialty when generating an NPC. Sentient Gate occupants use the same rules.

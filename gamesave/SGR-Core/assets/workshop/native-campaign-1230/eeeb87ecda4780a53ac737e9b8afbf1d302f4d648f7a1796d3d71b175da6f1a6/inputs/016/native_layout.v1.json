@@ -1,0 +1,167 @@
+{
+  "schema": "native.layout.v1",
+  "rows": [
+    {
+      "id": "NL001",
+      "device": "phone",
+      "scenario": "portrait",
+      "width": 412,
+      "height": 915,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL002",
+      "device": "phone",
+      "scenario": "narrow",
+      "width": 320,
+      "height": 640,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL003",
+      "device": "phone",
+      "scenario": "keyboard",
+      "width": 360,
+      "height": 360,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL004",
+      "device": "phone",
+      "scenario": "large_text",
+      "width": 360,
+      "height": 820,
+      "text_scale": 2,
+      "panes": 1
+    },
+    {
+      "id": "NL005",
+      "device": "phone",
+      "scenario": "resize",
+      "width": 700,
+      "height": 340,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL006",
+      "device": "phone",
+      "scenario": "offline",
+      "width": 390,
+      "height": 844,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL007",
+      "device": "tablet",
+      "scenario": "portrait",
+      "width": 800,
+      "height": 1280,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL008",
+      "device": "tablet",
+      "scenario": "narrow",
+      "width": 550,
+      "height": 900,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL009",
+      "device": "tablet",
+      "scenario": "keyboard",
+      "width": 1120,
+      "height": 408,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL010",
+      "device": "tablet",
+      "scenario": "large_text",
+      "width": 1200,
+      "height": 800,
+      "text_scale": 2,
+      "panes": 2
+    },
+    {
+      "id": "NL011",
+      "device": "tablet",
+      "scenario": "resize",
+      "width": 960,
+      "height": 600,
+      "text_scale": 1,
+      "panes": 2
+    },
+    {
+      "id": "NL012",
+      "device": "tablet",
+      "scenario": "offline",
+      "width": 1280,
+      "height": 800,
+      "text_scale": 1,
+      "panes": 2
+    },
+    {
+      "id": "NL013",
+      "device": "windows",
+      "scenario": "portrait",
+      "width": 900,
+      "height": 1100,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL014",
+      "device": "windows",
+      "scenario": "narrow",
+      "width": 540,
+      "height": 720,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL015",
+      "device": "windows",
+      "scenario": "keyboard",
+      "width": 1024,
+      "height": 450,
+      "text_scale": 1,
+      "panes": 2
+    },
+    {
+      "id": "NL016",
+      "device": "windows",
+      "scenario": "large_text",
+      "width": 1366,
+      "height": 768,
+      "text_scale": 2,
+      "panes": 2
+    },
+    {
+      "id": "NL017",
+      "device": "windows",
+      "scenario": "resize",
+      "width": 959,
+      "height": 580,
+      "text_scale": 1,
+      "panes": 1
+    },
+    {
+      "id": "NL018",
+      "device": "windows",
+      "scenario": "offline",
+      "width": 1920,
+      "height": 1080,
+      "text_scale": 1,
+      "panes": 2
+    }
+  ]
+}

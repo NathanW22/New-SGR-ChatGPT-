@@ -7987,7 +7987,58 @@ def check(root):
                 (classes_frontline_errors(front_fixture) + class_gear_errors(front_fixture,root)):
             rep.error(check_name, key, message)
 
+    for name in ('generator_compat', 'native_layout'):
+        source = _read(root, f'test/fixtures/{name}.v1.json')
+        if source or _read(root, 'lib/core/generator_contract.dart'):
+            try:
+                fixture, duplicates = _json_no_dupes(source)
+                if duplicates:
+                    raise ValueError('Duplicate keys in '+name)
+                check_client_fixture(root, name, fixture)
+            except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
+                rep.error(name, 'shape', str(exc))
+
     return rep
+
+
+def check_client_fixture(root, name, obj):
+    native = name == 'native_layout'
+    rows = obj['rows']
+    schema = 'native.layout.v1' if native else 'generator.compat.v1'
+    fields = {'schema', 'rows'}
+    if not native:
+        fields.update(('baseline', 'gate_count', 'profiles', 'gates'))
+        if (obj['baseline'] != '1.22.1' or type(obj['gate_count']) is not int or obj['gate_count'] != 162
+                or any(not re.fullmatch('[a-f0-9]{64}', obj[k]) for k in ('profiles', 'gates'))):
+            raise ValueError('Invalid generation baseline')
+        labels = json.loads(_read(root, 'lib/core/class_options.dart').split('const classNames = ')[1].split(';')[0])
+        factions = set(re.findall(r'"id": "([A-Z0-9]+)"', _read(root, 'lib/core/npc_catalog.dart')))
+    if obj['schema'] != schema or set(obj) != fields or not isinstance(rows, list) or len(rows) != (18 if native else 30):
+        raise ValueError('Wrong fixture schema or count')
+    seen = set()
+    for i, row in enumerate(rows):
+        key = ('NL' if native else 'GC') + f'{i+1:03d}'
+        if row['id'] != key:
+            raise ValueError('Missing or repeated case '+key)
+        if native:
+            w, h, scale = row['width'], row['height'], row['text_scale']
+            pair = row['device'], row['scenario']
+            valid = (set(row) == set('id device scenario width height text_scale panes'.split())
+                     and pair[0] in ('phone','tablet','windows')
+                     and pair[1] in ('portrait','narrow','keyboard','large_text','resize','offline')
+                     and all(type(x) is int and x > 0 for x in (w, h, row['panes']))
+                     and type(scale) in (int, float) and 1 <= scale <= 2
+                     and row['panes'] == 1 + int(w >= 960 and h >= 420))
+        else:
+            pair = row['class_id'], row['scenario']
+            valid = (set(row) == set('id class_id faction legacy_name scenario result'.split())
+                     and pair[0] in labels and row['legacy_name'] == labels[pair[0]]
+                     and row['faction'] in factions and pair[1] in ('legacy','conflict')
+                     and row['result'] == ('match' if pair[1] == 'legacy' else 'reject'))
+        if not valid or pair in seen:
+            raise ValueError('Invalid or repeated case '+key)
+        seen.add(pair)
+
 
 
 # --- gear browser fixture (A-024) -------------------------------------

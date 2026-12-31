@@ -1,0 +1,51 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/seed.json",
+      "sha256": "9a6836ae95d40d3865cbb33a6c2fe95462166759b15a41751545d1eb96ec4193",
+      "size": 103166
+    },
+    {
+      "path": "inputs/001/roster_1161.json",
+      "sha256": "9b5d9ae01875b4499ff16ec7439321a4bf7e2ef95bf00be3b53e297047f53c72",
+      "size": 16844
+    }
+  ],
+  "output": {
+    "path": "output/seed.json",
+    "sha256": "13fc03c33e030c0b2bab4eb76445c9ca70ced88275114ddabd7363210458b5f8",
+    "size": 113619
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/roster_1161.py",
+    "sha256": "23470e40cdb6f5488efd2b151b1bf1916a5153b45d5c3e915743ba2a0cd0ebd8",
+    "size": 1244
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 -B skills/roster_1161.py to reproduce voice revisions, location notes and additional residents from the archived roster. Compare with --verify.",
+    "name": "roster-1230",
+    "provenance": "source",
+    "roles": {
+      "data": "Reviewed species labels and stable NPC and location IDs."
+    },
+    "settings": {
+      "paths": [
+        "assets/workshop/roster-1160/27beb2c831b19e2a93da626dd31620895cfc22605f2aaff4059509f421d3f039/output/seed.json",
+        "skills/roster_1161.json"
+      ],
+      "release": "1.23.0",
+      "source": "skills/roster_1161.py",
+      "target": "assets/seed.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Keep the prior roster and location lore.",
+        "role": "data",
+        "skill": "roster-1160@27beb2c831b19e2a93da626dd31620895cfc22605f2aaff4059509f421d3f039"
+      }
+    ]
+  }
+}
