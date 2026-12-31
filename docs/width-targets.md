@@ -8,7 +8,7 @@ Submit each JSON file under `test/fixtures/` with `schema` equal to the exact co
 
 ## impression.sources.v1
 
-D-011 · 1.20.0 · 0/24 · `test/fixtures/impression_sources.json` · source `tools/social.py`. IS001–IS024, full product of channel (witness, independent, echo, failed), identity (recognized, suspected, masked) and correction (unchanged, corrected). Row fields id, channel, identity, correction, origin, recipient, receipt, allowed, forbidden. Synthetic tokens only. A failed report supplies no knowledge. An echo keeps its origin. Masked identities stay protected. Accept corrections only with evidence of delivery.
+D-011 · 1.20.0 · 24/24 supplied, pending integration review · `test/fixtures/impression_sources.json` · source `tools/social.py`. IS001–IS024, full product of channel (witness, independent, echo, failed), identity (recognized, suspected, masked) and correction (unchanged, corrected). Row fields id, channel, identity, correction, origin, recipient, receipt, allowed, forbidden. Synthetic tokens only. A failed report supplies no knowledge. An echo keeps its origin. Masked identities stay protected. Accept corrections only with evidence of delivery.
 
 ## public_event.v1
 

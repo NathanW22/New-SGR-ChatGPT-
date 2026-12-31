@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-011 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+D-011 supplied (see A-018); next width target is D-012. D-011 was the start point for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -76,6 +76,15 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 ## 4. Open assignments
 
 D-001 through D-008 have been reviewed. Closed records below retain their original evidence. Open implementation requests remain assigned to ChatGPT.
+
+### A-018 · Integrate D-011 impression sources into the observer model (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status:** open for integration review
+- **Strength rationale:** observer model and integration are LENGTH; the 24-case provenance/disclosure matrix, validator and mutation tests are supplied as WIDTH so integration is mechanical.
+- **Task:** Review `impression.sources.v1` goldens (IS001–IS024) against the 1.20 observer model and record disposition: accept, amend or override the pinned semantics — echo keeps witness origin and claim token (no corroboration credit), independent carries an unresolved contradicting claim, failed supplies no knowledge and accepts no correction, corrections require receipt evidence (`witnessed`/`delivered`), masked/suspected identities never confirm. Wire consumption only where the observer model declares it; no runtime read of the fixture is implied by supply.
+- **Inputs / seams:** `test/fixtures/impression_sources.json` (schema `impression.sources.v1`, source `tools/social.py`), `impression_sources_errors()` / `impression_sources_fixture()` in `tools/cross_reference.py`, mutation tests in `tools/test_cross_reference.py`.
+- **Acceptance check:** disposition recorded on this board; validator 0 errors / 0 waivers with fixture present; exact regeneration byte-identical twice.
+- **Opened:** 2026-12-30 · 1.20.0 · **Updated:** 2026-12-30
 
 ### A-015 · Wire Force abilities: verb, cost scale, drift, kits (roster supplied)
 
@@ -162,10 +171,11 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 ### D-011 · 1.20 evidence and impressions
 
-- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** supplied, pending integration review · 2026-12-30
 - **Strength** Independent provenance and disclosure coverage. ChatGPT owns the observer model and integration.
 - **Task** Prepare 24 synthetic impression cases per [impression.sources.v1](width-targets.md), separate from D-010. Include contradictory and repeated claims. No live code or tuning.
 - **Acceptance** Cover every channel, identity and correction combination. Reject leaked identities, repeated corroboration and false receipts. Reproduce identical fixture bytes. D-010 coverage accepted. ChatGPT owns the connected reunion.
+- **Supplied:** `test/fixtures/impression_sources.json` (IS001–IS024, 24/24 cells: 4 channels × 3 identities × 2 corrections, correction varying fastest) plus a mutation-checked validator section in `tools/cross_reference.py` with exact-regeneration byte check. Semantics pinned for review: cells 01–06 are identity × correction pairs seen four ways; an echo repeats the witness claim token and keeps the witness origin (repeated claim, never independent corroboration, echoer never origin); an independent source has its own origin and carries a contradicting claim the recipient holds unresolved; a failed report allows nothing and receipts `none`, so its correction is not accepted; corrections are accepted only with receipt `witnessed`/`delivered`; recognized may confirm identity (private detail still forbidden), suspected allows only the suspicion, masked allows only the masked descriptor. Observer-model integration against these goldens remains ChatGPT's (A-018).
 
 ### D-012 · 1.21 incident coverage
 

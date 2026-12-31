@@ -18,7 +18,8 @@ the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
 salvage corpus, unified policy), the engine input fixtures, and the
 portrait observation fixture (D-007 synthetic 5x4 matrix), and the
-reunion knowledge fixture (D-010 synthetic 3x2x2 matrix). It
+reunion knowledge fixture (D-010 synthetic 3x2x2 matrix), and the
+impression sources fixture (D-011 synthetic 4x3x2 matrix). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -824,6 +825,380 @@ def reunion_knowledge_errors(fixture):
     for row_id in sorted(set(canonical) - seen_ids):
         errors.append((name, row_id,
                        f'omitted approved reunion case {row_id}'))
+    return errors
+
+# impression.sources.v1 pins one synthetic case per channel x
+# identity x correction cell (D-011, 1.20.0). Source:
+# tools/social.py. Cells are identity x correction pairs (01-06);
+# each cell is one underlying synthetic claim seen four ways. A
+# witness holds it firsthand (receipt witnessed). An independent
+# source has its own origin and may carry a contradicting claim
+# alongside its own; the recipient holds both and resolves
+# neither. An echo repeats the witness claim verbatim: it keeps
+# the witness origin, so a repeated claim is never independent
+# corroboration and the echoer never becomes the origin. A failed
+# report supplies no knowledge at all: allowed is empty and the
+# receipt is none, so a correction riding a failed report is not
+# accepted. Corrections are accepted only with evidence of
+# delivery (receipt witnessed or delivered); an unchanged case
+# forbids the corrected claim and a corrected case forbids the
+# superseded claim. Recognized identities may be confirmed (but
+# private detail stays forbidden); suspected identities allow
+# only the suspicion; masked identities allow only the masked
+# descriptor, never a confirmed or suspected identity. Synthetic
+# tokens only; no runtime code reads the fixture. ChatGPT owns
+# the observer model and integration against these goldens.
+IMPRESSION_CHANNELS = ('witness', 'independent', 'echo', 'failed')
+IMPRESSION_IDENTITIES = ('recognized', 'suspected', 'masked')
+IMPRESSION_CORRECTIONS = ('unchanged', 'corrected')
+IMPRESSION_RECEIPTS = {'witness': 'witnessed',
+                       'independent': 'delivered',
+                       'echo': 'delivered',
+                       'failed': 'none'}
+IMPRESSION_ROW_KEYS = {'id', 'channel', 'identity', 'correction',
+                       'origin', 'recipient', 'receipt',
+                       'allowed', 'forbidden'}
+
+
+def impression_sources_fixture(revision):
+    """Canonical D-011 fixture for a source revision. Pure: no I/O.
+
+    IS001-IS024 in channel, then identity, then correction order
+    with correction varying fastest (docs/width-targets.md).
+    Regenerating twice and comparing bytes is the exact
+    regeneration check.
+    """
+    rows = []
+    number = 0
+    for channel in IMPRESSION_CHANNELS:
+        for identity_index, identity in enumerate(
+                IMPRESSION_IDENTITIES):
+            for correction_index, correction in enumerate(
+                    IMPRESSION_CORRECTIONS):
+                number += 1
+                cell = identity_index * 2 + correction_index + 1
+                suffix = f'{cell:02d}'
+                identity_allowed = {
+                    'recognized': f'CONFIRMED_IDENTITY_{suffix}',
+                    'suspected': f'SUSPECTED_IDENTITY_{suffix}',
+                    'masked': f'MASKED_DESCRIPTOR_{suffix}',
+                }[identity]
+                identity_forbidden = {
+                    'recognized': [f'PRIVATE_DETAIL_{suffix}'],
+                    'suspected': [f'CONFIRMED_IDENTITY_{suffix}'],
+                    'masked': [f'CONFIRMED_IDENTITY_{suffix}',
+                               f'SUSPECTED_IDENTITY_{suffix}'],
+                }[identity]
+                corrected_allowed = (
+                    [f'CORRECTED_CLAIM_{suffix}']
+                    if correction == 'corrected' else [])
+                correction_forbidden = (
+                    [f'SUPERSEDED_CLAIM_{suffix}']
+                    if correction == 'corrected'
+                    else [f'CORRECTED_CLAIM_{suffix}'])
+                if channel == 'witness':
+                    origin = f'synthetic-origin-witness-{suffix}'
+                    allowed = [f'CLAIM_WITNESS_{suffix}',
+                               identity_allowed] + corrected_allowed
+                    forbidden = (identity_forbidden
+                                 + correction_forbidden)
+                elif channel == 'independent':
+                    origin = (f'synthetic-origin-independent-'
+                              f'{suffix}')
+                    allowed = [f'CLAIM_INDEPENDENT_{suffix}',
+                               f'CONTRADICTING_CLAIM_{suffix}',
+                               identity_allowed] + corrected_allowed
+                    forbidden = (identity_forbidden
+                                 + [f'RESOLVED_CONTRADICTION_'
+                                    f'{suffix}']
+                                 + correction_forbidden)
+                elif channel == 'echo':
+                    # The echo keeps the witness origin: the
+                    # repeated claim carries its first source.
+                    origin = f'synthetic-origin-witness-{suffix}'
+                    allowed = [f'CLAIM_WITNESS_{suffix}',
+                               identity_allowed] + corrected_allowed
+                    forbidden = (
+                        identity_forbidden
+                        + [f'INDEPENDENT_CORROBORATION_{suffix}',
+                           f'ECHOER_ORIGIN_{suffix}']
+                        + correction_forbidden)
+                else:
+                    # A failed report supplies no knowledge, and
+                    # its correction is not accepted without
+                    # evidence of delivery.
+                    origin = f'synthetic-origin-failed-{suffix}'
+                    allowed = []
+                    forbidden = [f'CLAIM_FAILED_{suffix}',
+                                 f'CONFIRMED_IDENTITY_{suffix}',
+                                 f'CORRECTED_CLAIM_{suffix}']
+                rows.append({
+                    'id': f'IS{number:03d}',
+                    'channel': channel,
+                    'identity': identity,
+                    'correction': correction,
+                    'origin': origin,
+                    'recipient': f'synthetic-recipient-{number:02d}',
+                    'receipt': IMPRESSION_RECEIPTS[channel],
+                    'allowed': allowed,
+                    'forbidden': forbidden,
+                })
+    return {'schema': 'impression.sources.v1',
+            'source': 'tools/social.py',
+            'revision': revision,
+            'rows': rows}
+
+
+def impression_sources_errors(fixture):
+    """D-011 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'impression.sources'
+    errors = _fixture_envelope_errors(
+        fixture, 'impression.sources.v1', 'tools/social.py', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 24:
+        errors.append((name, 'rows',
+                       f'impression sources must hold 24 rows, '
+                       f'got {len(rows)}'))
+    canonical = {row['id']: row for row in
+                 impression_sources_fixture('')['rows']}
+    by_combo = {}
+    seen_ids, seen_combos, seen_recipients = set(), set(), set()
+    for position, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'row',
+                           'impression row must be an object'))
+            continue
+        row_id = row.get('id')
+        if not all(isinstance(row.get(k), str)
+                   for k in IMPRESSION_ROW_KEYS
+                   - {'allowed', 'forbidden'}):
+            errors.append((name, str(position),
+                           'impression scalar fields must be '
+                           'strings'))
+            continue
+        if set(row) != IMPRESSION_ROW_KEYS:
+            errors.append((name, str(row_id),
+                           'impression row keys must be exactly '
+                           'id, channel, identity, correction, '
+                           'origin, recipient, receipt, allowed, '
+                           'forbidden'))
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'IS\d{3}', row_id)
+                and row_id in canonical):
+            errors.append((name, str(row_id),
+                           'id must be IS001 through IS024'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id),
+                           'duplicate impression id'))
+        seen_ids.add(row_id)
+        if row_id != f'IS{position:03d}':
+            errors.append((name, str(row_id),
+                           'rows must stay in IS001-IS024 order '
+                           '(correction varying fastest)'))
+        channel = row.get('channel')
+        identity = row.get('identity')
+        correction = row.get('correction')
+        if channel not in IMPRESSION_CHANNELS:
+            errors.append((name, str(row_id),
+                           f'unknown channel {channel!r}; '
+                           f'channels are '
+                           f'{list(IMPRESSION_CHANNELS)}'))
+        if identity not in IMPRESSION_IDENTITIES:
+            errors.append((name, str(row_id),
+                           f'unknown identity {identity!r}'))
+        if correction not in IMPRESSION_CORRECTIONS:
+            errors.append((name, str(row_id),
+                           f'unknown correction {correction!r}'))
+        combo = (channel, identity, correction)
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate combination {channel} x '
+                           f'{identity} x {correction}'))
+        seen_combos.add(combo)
+        by_combo[combo] = row
+        origin = row.get('origin')
+        recipient = row.get('recipient')
+        if not (isinstance(origin, str) and re.fullmatch(
+                r'synthetic-origin-(witness|independent|failed)'
+                r'-\d{2}', origin)):
+            errors.append((name, str(row_id),
+                           'origin must be a synthetic-origin '
+                           'token; no real campaign facts'))
+        if not (isinstance(recipient, str) and re.fullmatch(
+                r'synthetic-recipient-\d{2}', recipient)):
+            errors.append((name, str(row_id),
+                           'recipient must be a '
+                           'synthetic-recipient-NN token'))
+        if recipient in seen_recipients:
+            errors.append((name, str(row_id),
+                           f'recipient {recipient!r} repeats '
+                           f'across rows'))
+        seen_recipients.add(recipient)
+        if origin == recipient:
+            errors.append((name, str(row_id),
+                           'origin and recipient must differ'))
+        # False receipts: the receipt is evidence of delivery and
+        # is fixed by the channel. A failed report has none; no
+        # other channel may claim one it did not earn.
+        receipt = row.get('receipt')
+        expected_receipt = IMPRESSION_RECEIPTS.get(channel)
+        if expected_receipt is not None \
+                and receipt != expected_receipt:
+            errors.append((name, str(row_id),
+                           f'{channel} receipt must be '
+                           f'{expected_receipt}, not '
+                           f'{receipt!r}; false receipts grant '
+                           f'no knowledge'))
+        allowed = row.get('allowed')
+        forbidden = row.get('forbidden')
+        for field, tokens in (('allowed', allowed),
+                              ('forbidden', forbidden)):
+            if not (isinstance(tokens, list)
+                    and all(isinstance(t, str) and re.fullmatch(
+                        r'[A-Z][A-Z0-9_]+', t) for t in tokens)):
+                errors.append((name, str(row_id),
+                               f'{field} must be a list of '
+                               f'synthetic marker strings'))
+            elif len(set(tokens)) != len(tokens):
+                errors.append((name, str(row_id),
+                               f'{field} markers must be '
+                               f'distinct'))
+        if not (isinstance(allowed, list)
+                and isinstance(forbidden, list)):
+            continue
+        if not forbidden:
+            errors.append((name, str(row_id),
+                           'forbidden must be nonempty'))
+        overlap = sorted(set(allowed) & set(forbidden))
+        if overlap:
+            errors.append((name, str(row_id),
+                           f'allowed and forbidden overlap on '
+                           f'{overlap}'))
+        if identity in IMPRESSION_IDENTITIES \
+                and correction in IMPRESSION_CORRECTIONS:
+            cell = (IMPRESSION_IDENTITIES.index(identity) * 2
+                    + IMPRESSION_CORRECTIONS.index(correction) + 1)
+            suffix = f'{cell:02d}'
+            confirmed = f'CONFIRMED_IDENTITY_{suffix}'
+            suspected = f'SUSPECTED_IDENTITY_{suffix}'
+            corrected_claim = f'CORRECTED_CLAIM_{suffix}'
+            # Leaked identities: only a recognized identity may
+            # be confirmed, and only when knowledge arrived.
+            if confirmed in allowed and not (
+                    identity == 'recognized'
+                    and channel != 'failed'):
+                errors.append((name, str(row_id),
+                               f'confirmed identity leaked into '
+                               f'a {channel} x {identity} case'))
+            if identity == 'masked' and suspected in allowed:
+                errors.append((name, str(row_id),
+                               'masked identity leaked as a '
+                               'suspected identity'))
+            if identity in ('suspected', 'masked') \
+                    and confirmed not in forbidden:
+                errors.append((name, str(row_id),
+                               f'{identity} identity must forbid '
+                               f'the confirmed identity'))
+            # A failed report supplies no knowledge, including
+            # no accepted correction.
+            if channel == 'failed' and allowed:
+                errors.append((name, str(row_id),
+                               'failed report supplies no '
+                               'knowledge; allowed must be '
+                               'empty'))
+            # Corrections only with evidence of delivery.
+            if correction == 'corrected' \
+                    and channel != 'failed' \
+                    and corrected_claim not in allowed:
+                errors.append((name, str(row_id),
+                               'delivered correction must allow '
+                               'the corrected claim'))
+            if correction == 'unchanged' \
+                    and corrected_claim in allowed:
+                errors.append((name, str(row_id),
+                               'unchanged case must not allow '
+                               'the corrected claim'))
+            if corrected_claim in allowed \
+                    and receipt not in ('witnessed', 'delivered'):
+                errors.append((name, str(row_id),
+                               'correction accepted without '
+                               'evidence of delivery'))
+            # Repeated claims are not corroboration.
+            if channel == 'echo':
+                if f'INDEPENDENT_CORROBORATION_{suffix}' \
+                        in allowed:
+                    errors.append((name, str(row_id),
+                                   'echoed claim counted as '
+                                   'independent corroboration'))
+                if f'CLAIM_WITNESS_{suffix}' not in allowed:
+                    errors.append((name, str(row_id),
+                                   'echo must repeat the witness '
+                                   'claim token'))
+            # Contradictory claims are held, never resolved by
+            # the recipient.
+            if channel == 'independent':
+                if f'CONTRADICTING_CLAIM_{suffix}' not in allowed:
+                    errors.append((name, str(row_id),
+                                   'independent case must carry '
+                                   'the contradicting claim'))
+                if f'RESOLVED_CONTRADICTION_{suffix}' in allowed:
+                    errors.append((name, str(row_id),
+                                   'recipient must not resolve '
+                                   'the contradiction'))
+        public = json.dumps(
+            {k: v for k, v in row.items()
+             if k not in ('allowed', 'forbidden')})
+        for marker in forbidden:
+            if isinstance(marker, str) and marker in public:
+                errors.append((name, str(row_id),
+                               f'forbidden marker {marker} '
+                               f'leaked into the public row'))
+        pinned = canonical.get(row_id)
+        if pinned is not None and row != pinned:
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(channel/identity/correction/origin/'
+                           'recipient/receipt/allowed/forbidden)'))
+    # Origin provenance across channels within each cell: an echo
+    # keeps the witness origin; independent and failed reports
+    # have origins of their own.
+    for identity in IMPRESSION_IDENTITIES:
+        for correction in IMPRESSION_CORRECTIONS:
+            witness = by_combo.get(
+                ('witness', identity, correction))
+            if witness is None:
+                continue
+            for channel in ('independent', 'echo', 'failed'):
+                other = by_combo.get((channel, identity,
+                                      correction))
+                if other is None:
+                    continue
+                if channel == 'echo' and other.get('origin') \
+                        != witness.get('origin'):
+                    errors.append(
+                        (name, str(other.get('id')),
+                         'echo must keep the witness origin; a '
+                         'repeated claim gains no new source'))
+                if channel != 'echo' and other.get('origin') \
+                        == witness.get('origin'):
+                    errors.append(
+                        (name, str(other.get('id')),
+                         f'{channel} origin must differ from '
+                         f'the witness origin'))
+    expected = {(c, i, k) for c in IMPRESSION_CHANNELS
+                for i in IMPRESSION_IDENTITIES
+                for k in IMPRESSION_CORRECTIONS}
+    for channel, identity, correction in sorted(
+            expected - seen_combos):
+        errors.append((name, f'{channel}|{identity}|{correction}',
+                       f'missing cell {channel} x {identity} x '
+                       f'{correction}'))
+    for row_id in sorted(set(canonical) - seen_ids):
+        errors.append((name, row_id,
+                       f'omitted approved impression case '
+                       f'{row_id}'))
     return errors
 
 
@@ -4600,6 +4975,53 @@ def check(root):
             rep.error('reunion.knowledge', 'intel.py',
                       'source tools/intel.py no longer declares '
                       'proof()/custody; re-review D-010 owners')
+
+    # --- impression sources fixture (D-011) --------------------------
+    # test/fixtures/impression_sources.json is the synthetic
+    # impression.sources.v1 matrix (docs/width-targets.md): 4
+    # channels x 3 identities x 2 corrections, 24 cases. A failed
+    # report supplies no knowledge, an echo keeps the witness
+    # origin so a repeated claim is never corroboration, masked
+    # identities stay protected, and corrections are accepted
+    # only with evidence of delivery. Observer-model integration
+    # against these goldens is ChatGPT's. Presence-aware.
+    impression_src = _read(
+        root, 'test/fixtures/impression_sources.json')
+    if not impression_src:
+        rep.skipped.append('impression sources fixture (absent)')
+    else:
+        impression, impression_dupes = _json_no_dupes(
+            impression_src)
+        if impression_dupes:
+            rep.error('impression.sources', 'impression_sources',
+                      f'fixture has duplicate keys '
+                      f'{impression_dupes}')
+        for check_name, key, message in impression_sources_errors(
+                impression):
+            rep.error(check_name, key, message)
+        # Exact regeneration: canonical bytes, regenerated twice,
+        # must match the shipped fixture byte for byte.
+        revision = impression.get('revision') \
+            if isinstance(impression, dict) else None
+        canonical = json.dumps(
+            impression_sources_fixture(revision), indent=2) + '\n'
+        regenerated = json.dumps(
+            impression_sources_fixture(revision), indent=2) + '\n'
+        if canonical != regenerated \
+                or canonical != impression_src:
+            rep.error('impression.sources',
+                      'impression_sources.json',
+                      'fixture bytes differ from exact '
+                      'regeneration of impression.sources.v1 '
+                      'for its revision')
+        social_src = _read(root, 'tools/social.py')
+        if "op=='receipt'" not in social_src \
+                or "'report': 'sender recipient memory route'" \
+                not in social_src:
+            rep.error('impression.sources', 'social.py',
+                      'source tools/social.py no longer declares '
+                      'report/receipt handling; re-review D-011 '
+                      'owners')
 
     # --- force abilities fixture (A-015) ------------------------------
     # test/fixtures/force_abilities.v1.json is the force.abilities.v1

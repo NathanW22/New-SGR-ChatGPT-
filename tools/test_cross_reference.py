@@ -9,6 +9,8 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              FORCE_VOCAB_SHIPPED,
                              force_abilities_errors,
                              force_vocabulary_errors,
+                             impression_sources_errors,
+                             impression_sources_fixture,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
                              transfer_parity_errors)
@@ -67,7 +69,7 @@ class CrossReferenceTests(unittest.TestCase):
 
 
 class PrefillFixtureTests(unittest.TestCase):
-    """D-006/D-008/D-010 additions pass; each mutation must bite."""
+    """D-006/D-008/D-010/D-011 additions pass; mutations must bite."""
 
     def _load(self, name):
         return json.loads(
@@ -195,6 +197,138 @@ class PrefillFixtureTests(unittest.TestCase):
         self.assertIn('reunion.knowledge',
                       self._checks(reunion_knowledge_errors(mutated)))
 
+
+
+    def test_impression_sources_addition_and_mutations(self):
+        import copy
+        fixture = self._load('impression_sources.json')
+        self.assertEqual(impression_sources_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 24)
+        combos = {(r['channel'], r['identity'], r['correction'])
+                  for r in fixture['rows']}
+        self.assertEqual(len(combos), 24)
+        for channel in ('witness', 'independent', 'echo',
+                        'failed'):
+            self.assertEqual(
+                sum(r['channel'] == channel
+                    for r in fixture['rows']), 6)
+        for identity in ('recognized', 'suspected', 'masked'):
+            self.assertEqual(
+                sum(r['identity'] == identity
+                    for r in fixture['rows']), 8)
+        for correction in ('unchanged', 'corrected'):
+            self.assertEqual(
+                sum(r['correction'] == correction
+                    for r in fixture['rows']), 12)
+        # Exact regeneration: twice, byte-identical to the fixture.
+        shipped = (ROOT / 'test/fixtures/impression_sources.json') \
+            .read_text(encoding='utf-8')
+        for _ in range(2):
+            regenerated = json.dumps(
+                impression_sources_fixture(fixture['revision']),
+                indent=2) + '\n'
+            self.assertEqual(regenerated, shipped)
+
+        def mutated_errors(mutate):
+            mutated = copy.deepcopy(fixture)
+            mutate(mutated)
+            return impression_sources_errors(mutated)
+
+        def by_id(mutated, row_id):
+            return next(r for r in mutated['rows']
+                        if r['id'] == row_id)
+
+        # Missing cell fails.
+        errors = mutated_errors(
+            lambda m: m.update(rows=m['rows'][:-1]))
+        self.assertIn('impression.sources', self._checks(errors))
+        # Leaked masked identity fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS017')
+                                ['allowed'].append(
+                                    'CONFIRMED_IDENTITY_05'))
+        self.assertTrue(any('leaked' in msg
+                            for _, _, msg in errors))
+        # Suspected identity confirmed by fiat fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS003')
+                                ['allowed'].append(
+                                    'CONFIRMED_IDENTITY_03'))
+        self.assertIn('impression.sources', self._checks(errors))
+        # Echo re-origined to the echoer fails (repeated claim
+        # must keep the witness origin).
+        errors = mutated_errors(lambda m: by_id(m, 'IS013')
+                                .update(
+                                    origin='synthetic-origin-'
+                                           'independent-01'))
+        self.assertTrue(any('keep the witness origin' in msg
+                            for _, _, msg in errors))
+        # Echo counted as independent corroboration fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS013')
+                                ['allowed'].append(
+                                    'INDEPENDENT_CORROBORATION_01'))
+        self.assertTrue(any('corroboration' in msg
+                            for _, _, msg in errors))
+        # Independent source sharing the witness origin fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS007')
+                                .update(
+                                    origin='synthetic-origin-'
+                                           'witness-01'))
+        self.assertIn('impression.sources', self._checks(errors))
+        # False receipt on a failed report fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS019')
+                                .update(receipt='delivered'))
+        self.assertTrue(any('false receipts' in msg
+                            for _, _, msg in errors))
+        # Failed report supplying knowledge fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS019')
+                                ['allowed'].append(
+                                    'CLAIM_FAILED_01'))
+        self.assertTrue(any('supplies no knowledge' in msg
+                            for _, _, msg in errors))
+        # Correction accepted without delivery evidence fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS020')
+                                ['allowed'].append(
+                                    'CORRECTED_CLAIM_02'))
+        self.assertTrue(any('evidence of delivery' in msg
+                            or 'supplies no knowledge' in msg
+                            for _, _, msg in errors))
+        # Delivered correction dropped fails; unchanged case
+        # gaining a correction fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS002')
+                                ['allowed'].remove(
+                                    'CORRECTED_CLAIM_02'))
+        self.assertIn('impression.sources', self._checks(errors))
+        errors = mutated_errors(lambda m: by_id(m, 'IS001')
+                                ['allowed'].append(
+                                    'CORRECTED_CLAIM_01'))
+        self.assertIn('impression.sources', self._checks(errors))
+        # Contradiction resolved by the recipient fails.
+        errors = mutated_errors(lambda m: by_id(m, 'IS007')
+                                ['allowed'].append(
+                                    'RESOLVED_CONTRADICTION_01'))
+        self.assertTrue(any('resolve' in msg
+                            for _, _, msg in errors))
+        # Invalid ID, duplicate combination and malformed
+        # scalar fields fail.
+        errors = mutated_errors(lambda m: by_id(m, 'IS001')
+                                .update(id='IS025'))
+        self.assertIn('impression.sources', self._checks(errors))
+        errors = mutated_errors(lambda m: by_id(m, 'IS002')
+                                .update(correction='unchanged'))
+        self.assertIn('impression.sources', self._checks(errors))
+        for key in ('id', 'channel', 'identity', 'correction',
+                    'origin', 'recipient', 'receipt'):
+            errors = mutated_errors(
+                lambda m, k=key: by_id(m, 'IS001').update({k: []}))
+            self.assertTrue(any('must be strings' in msg
+                                for _, _, msg in errors))
+        # Allowed/forbidden overlap and empty forbidden fail.
+        errors = mutated_errors(lambda m: by_id(m, 'IS001')
+                                ['forbidden'].append(
+                                    'CLAIM_WITNESS_01'))
+        self.assertIn('impression.sources', self._checks(errors))
+        errors = mutated_errors(lambda m: by_id(m, 'IS001')
+                                .update(forbidden=[]))
+        self.assertIn('impression.sources', self._checks(errors))
 
     def test_force_abilities_addition_and_mutations(self):
         import copy
