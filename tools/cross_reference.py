@@ -10667,7 +10667,27 @@ def creation_defaults_errors(fixture):
     if len(exemplars) != 10:
         errors.append((name, 'exemplars',
                        f'Nathan 10 perk exemplars required, got {len(exemplars)}'))
+    custom = fixture.get('custom_options') or {}
+    cases = custom.get('cases') or []
+    if [c.get('id') for c in cases] != [f'CUST-{i:02}' for i in range(1, 7)]:
+        errors.append((name, 'custom_options',
+                       'six custom-option cases CUST-01..06 required'))
+    if {c.get('kind') for c in cases} != {'custom_path', 'custom_class',
+                                          'custom_perk', 'full_custom'}:
+        errors.append((name, 'custom_options',
+                       'custom cases must cover path/class/perk/full'))
+    for c in cases:
+        if not c.get('maps_to') or not c.get('hidden_modifier_bound') \
+                or not c.get('narrator_tag'):
+            errors.append((name, str(c.get('id')),
+                           'custom case needs mapping, bound, narrator tag'))
     rules = fixture.get('choice_rules') or {}
+    if rules.get('custom_always_available') is not True:
+        errors.append((name, 'choice_rules',
+                       'custom option must always be available'))
+    if 'flow unchanged' not in str(rules.get('flow')):
+        errors.append((name, 'choice_rules',
+                       'creator flow must stay unchanged; data only'))
     if rules.get('choose') != 2 or '8' not in str(rules.get('perk_pool_offered')):
         errors.append((name, 'choice_rules', 'offer 8 (1+4+3), choose 2'))
     text = json.dumps(fixture).lower()

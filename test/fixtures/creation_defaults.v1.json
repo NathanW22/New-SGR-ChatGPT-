@@ -79,7 +79,9 @@
   "chosen_one_cost": "EMP-10 preserved exactly as Nathan specified; felt in play, never displayed"
  },
  "choice_rules": {
-  "pick": "one default path + one class (free-text custom path/class remains as override, existing behaviour)",
+  "flow": "creator flow unchanged (Nathan 2026-12-31): same steps, same order; only the data to choose from is tweaked",
+  "pick": "one default path + one class from the supplied data, or a custom free-text entry at every choice point",
+  "custom_always_available": true,
   "perk_pool_offered": "1 signature (combination) + 4 class + 3 path = 8",
   "choose": 2,
   "exclusivity": "signature perks exist only for their exact class/path combination; class perks require the class; path perks require the path",
@@ -4593,5 +4595,61 @@
   "class_perks": 56,
   "path_perks": 33,
   "combinations": 154
+ },
+ "custom_options": {
+  "rule": "every creator choice point (path, class, perk, attributes, backstory) always offers a custom free-text option; defaults are data, never a gate",
+  "mapping": "engine maps custom text to the nearest path/class/perk profile; hidden modifiers inferred from keywords, bounded by the same caps as defaults (path total within Chosen One envelope, perk modifiers within five per stat)",
+  "narrator": "narrator AI molds the story around custom choices: custom labels enter context assembly as identity tags with a narrator card (honor the custom concept, never display inferred numbers, never write PC speech)",
+  "guardrails": "custom never breaks validator or canon locks (Force vocabulary, no Vader label without proof, consent rules); custom perks bounded to the combination power budget; unmapped custom text falls back to nearest profile plus flavour, never an error",
+  "cases": [
+   {
+    "id": "CUST-01",
+    "kind": "custom_path",
+    "input": "Revenge",
+    "maps_to": "PTH-01",
+    "hidden_modifier_bound": "within path envelope",
+    "narrator_tag": "custom_path:revenge"
+   },
+   {
+    "id": "CUST-02",
+    "kind": "custom_path",
+    "input": "Redemption",
+    "maps_to": "PTH-09",
+    "hidden_modifier_bound": "within path envelope",
+    "narrator_tag": "custom_path:redemption"
+   },
+   {
+    "id": "CUST-03",
+    "kind": "custom_class",
+    "input": "Dathomiri Witch",
+    "maps_to": "CLS-13",
+    "hidden_modifier_bound": "class perk budget",
+    "narrator_tag": "custom_class:dathomiri_witch"
+   },
+   {
+    "id": "CUST-04",
+    "kind": "custom_class",
+    "input": "Clone Medic",
+    "maps_to": "CLS-02",
+    "hidden_modifier_bound": "class perk budget",
+    "narrator_tag": "custom_class:clone_medic"
+   },
+   {
+    "id": "CUST-05",
+    "kind": "custom_perk",
+    "input": "Never Miss Twice",
+    "maps_to": "combination_signature_budget",
+    "hidden_modifier_bound": "within five per stat",
+    "narrator_tag": "custom_perk:never_miss_twice"
+   },
+   {
+    "id": "CUST-06",
+    "kind": "full_custom",
+    "input": "path+class+perks all custom",
+    "maps_to": "nearest_profiles_each",
+    "hidden_modifier_bound": "all caps apply",
+    "narrator_tag": "custom_full"
+   }
+  ]
  }
 }

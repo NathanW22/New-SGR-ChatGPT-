@@ -94,10 +94,17 @@ re-derives the signature perk.
 
 ## Wiring spec (ChatGPT LENGTH)
 
-1. Creator: replace free-text path/class steps with pickers over the
-   11 paths / 14 classes (name + flavour/description only), keeping
-   free-text custom as an override. Second path slot becomes the
-   optional custom/secondary entry.
+1. Creator flow unchanged (Nathan 2026-12-31): same steps, same
+   order — only the data to choose from is tweaked. Path/class/perk
+   steps offer the supplied defaults (name + flavour/description
+   only) and always a custom free-text option at every choice point.
+   Engine maps custom text to the nearest profile with inferred
+   hidden modifiers bounded by the same caps; the narrator AI molds
+   the story around custom choices via identity tags in context
+   assembly (honor the concept, never display inferred numbers,
+   never PC speech). Custom never breaks validator/canon locks;
+   custom perks bounded to the combination power budget. Six
+   custom-option cases (CUST-01..06) pin the bounds.
 2. Apply hidden modifiers engine-side at compile
    (`CharacterMechanics.compile` seam); add EMP/LUK hidden stats or
    map them per Nathan's call; never serialize modifiers into
