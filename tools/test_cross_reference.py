@@ -30,6 +30,8 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              intel_coverage_errors,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
+                             reunion_evidence_errors,
+                             reunion_evidence_fixture,
                              public_event_errors,
                              local_leads_errors,
                              intervention_time_errors,
@@ -218,6 +220,66 @@ class PrefillFixtureTests(unittest.TestCase):
                       self._checks(reunion_knowledge_errors(mutated)))
 
 
+
+    def test_reunion_evidence_addition_and_mutations(self):
+        import copy
+        fixture = self._load('reunion_evidence.v1.json')
+        self.assertEqual(reunion_evidence_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 24)
+        combos = {(r['journey'], r['presence'], r['knowledge'],
+                   r['prior_use']) for r in fixture['rows']}
+        self.assertEqual(len(combos), 24)
+        # Exactly four rows permit the one private hint: new,
+        # confirmed returns from completed trips, either knowledge.
+        self.assertEqual(
+            [r['id'] for r in fixture['rows'] if r['allow_hint']],
+            ['RE005', 'RE007', 'RE013', 'RE015'])
+        shipped = (ROOT / 'test/fixtures/reunion_evidence.v1.json') \
+            .read_text(encoding='utf-8')
+        for _ in range(2):
+            regenerated = json.dumps(
+                reunion_evidence_fixture(fixture['revision']),
+                indent=2) + '\n'
+            self.assertEqual(regenerated, shipped)
+        # One negative test per row (D-017): flipping allow_hint
+        # on any single row must fail validation.
+        for index in range(24):
+            mutated = copy.deepcopy(fixture)
+            mutated['rows'][index]['allow_hint'] = \
+                not mutated['rows'][index]['allow_hint']
+            self.assertIn(
+                'reunion.evidence',
+                self._checks(reunion_evidence_errors(mutated)),
+                f"row {index + 1} hint flip must fail")
+        # Missing cell, duplicate combo, prose field, bad enum,
+        # non-Boolean hint and malformed scalars fail.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][1]['prior_use'] = 'new'
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['note'] = 'prose'
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['journey'] = 'rerouted'
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['allow_hint'] = 'yes'
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        for key in ('id', 'journey', 'presence', 'knowledge',
+                    'prior_use'):
+            malformed = copy.deepcopy(fixture)
+            malformed['rows'][0][key] = []
+            self.assertTrue(any(
+                'must be strings' in msg
+                for _, _, msg in reunion_evidence_errors(malformed)))
 
     def test_impression_sources_addition_and_mutations(self):
         import copy

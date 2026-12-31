@@ -861,6 +861,151 @@ def reunion_knowledge_errors(fixture):
     return errors
 
 
+# reunion.evidence.v1 (D-017, 1.22.0): what a return can reveal.
+# 3 journeys x 2 presence x 2 knowledge x 2 prior_use = 24 cases,
+# RE001-RE024, prior_use varying fastest. A new, confirmed return
+# from a completed trip (on_time or delayed) permits one private
+# hint; only independent disclosure makes any detail public, a
+# cancelled trip provides no arrival cue, possible presence is an
+# unknown identity and reveals nothing, and a repeated use is a
+# second disclosure and never hints again. No prose, names or
+# route IDs in the fixture. ChatGPT owns receipt matching, cue
+# selection and host parity; no runtime code reads the fixture.
+REUNION_JOURNEYS = ('on_time', 'delayed', 'cancelled')
+REUNION_PRESENCE = ('possible', 'confirmed')
+REUNION_KNOWLEDGE_STATES = ('private', 'disclosed')
+REUNION_PRIOR_USE = ('new', 'repeated')
+REUNION_EVIDENCE_ROW_KEYS = {'id', 'journey', 'presence',
+                             'knowledge', 'prior_use', 'allow_hint'}
+
+
+def reunion_evidence_fixture(revision):
+    """Canonical D-017 fixture for a source revision. Pure: no I/O."""
+    rows = []
+    number = 0
+    for journey in REUNION_JOURNEYS:
+        for presence in REUNION_PRESENCE:
+            for knowledge in REUNION_KNOWLEDGE_STATES:
+                for prior_use in REUNION_PRIOR_USE:
+                    number += 1
+                    rows.append({
+                        'id': f'RE{number:03d}',
+                        'journey': journey,
+                        'presence': presence,
+                        'knowledge': knowledge,
+                        'prior_use': prior_use,
+                        'allow_hint': (journey != 'cancelled'
+                                       and presence == 'confirmed'
+                                       and prior_use == 'new'),
+                    })
+    return {'schema': 'reunion.evidence.v1',
+            'source': 'tools/spotlight.py',
+            'revision': revision,
+            'rows': rows}
+
+
+def reunion_evidence_errors(fixture):
+    """D-017 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'reunion.evidence'
+    errors = _fixture_envelope_errors(
+        fixture, 'reunion.evidence.v1', 'tools/spotlight.py', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 24:
+        errors.append((name, 'rows',
+                       f'reunion evidence must hold 24 rows, '
+                       f'got {len(rows)}'))
+    canonical = {row['id']: row for row in
+                 reunion_evidence_fixture('')['rows']}
+    seen_ids, seen_combos = set(), set()
+    for position, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'reunion row must be an object'))
+            continue
+        row_id = row.get('id')
+        if not all(isinstance(row.get(k), str)
+                   for k in REUNION_EVIDENCE_ROW_KEYS - {'allow_hint'}):
+            errors.append((name, str(position),
+                           'reunion scalar fields must be strings'))
+            continue
+        if set(row) != REUNION_EVIDENCE_ROW_KEYS:
+            errors.append((name, str(row_id),
+                           'reunion row keys must be exactly id, '
+                           'journey, presence, knowledge, prior_use, '
+                           'allow_hint; no prose, names or route IDs'))
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'RE\d{3}', row_id)
+                and row_id in canonical):
+            errors.append((name, str(row_id),
+                           'id must be RE001 through RE024'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id), 'duplicate reunion id'))
+        seen_ids.add(row_id)
+        if row_id != f'RE{position:03d}':
+            errors.append((name, str(row_id),
+                           'rows must stay in RE001-RE024 order '
+                           '(prior_use varying fastest)'))
+        journey = row.get('journey')
+        presence = row.get('presence')
+        knowledge = row.get('knowledge')
+        prior_use = row.get('prior_use')
+        allow_hint = row.get('allow_hint')
+        if journey not in REUNION_JOURNEYS:
+            errors.append((name, str(row_id),
+                           f'unknown journey {journey!r}'))
+        if presence not in REUNION_PRESENCE:
+            errors.append((name, str(row_id),
+                           f'unknown presence {presence!r}'))
+        if knowledge not in REUNION_KNOWLEDGE_STATES:
+            errors.append((name, str(row_id),
+                           f'unknown knowledge {knowledge!r}'))
+        if prior_use not in REUNION_PRIOR_USE:
+            errors.append((name, str(row_id),
+                           f'unknown prior_use {prior_use!r}'))
+        if not isinstance(allow_hint, bool):
+            errors.append((name, str(row_id),
+                           'allow_hint must be a Boolean'))
+        combo = (journey, presence, knowledge, prior_use)
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate combination {combo}'))
+        seen_combos.add(combo)
+        # The hint rule: one private hint exactly for a new,
+        # confirmed return from a completed trip. Cancelled trips
+        # give no arrival cue (hidden trip), possible presence is
+        # an unknown identity, repeated use is a second disclosure.
+        # Knowledge state never gates the private hint; only
+        # independent disclosure makes a detail public.
+        expected_hint = (journey != 'cancelled'
+                         and presence == 'confirmed'
+                         and prior_use == 'new')
+        if isinstance(allow_hint, bool) \
+                and allow_hint != expected_hint:
+            errors.append((name, str(row_id),
+                           f'allow_hint must be {expected_hint} for '
+                           f'{journey}/{presence}/{knowledge}/'
+                           f'{prior_use}; a hint needs a new, '
+                           f'confirmed return from a completed trip'))
+        pinned = canonical.get(row_id)
+        if pinned is not None and row != pinned:
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(journey/presence/knowledge/prior_use/'
+                           'allow_hint)'))
+    expected = {(j, p, k, u) for j in REUNION_JOURNEYS
+                for p in REUNION_PRESENCE
+                for k in REUNION_KNOWLEDGE_STATES
+                for u in REUNION_PRIOR_USE}
+    for combo in sorted(expected - seen_combos):
+        errors.append((name, '|'.join(combo),
+                       f'missing cell {combo}'))
+    for row_id in sorted(set(canonical) - seen_ids):
+        errors.append((name, row_id,
+                       f'omitted approved reunion case {row_id}'))
+    return errors
+
+
 # public_event.*.v1 (D-012, 1.21.0): provisional incident coverage
 # against the four shipped templates in assets/public_events.json and
 # issue 43. PE001-PE004 stay live and unchanged; PE005-PE032 are
@@ -6998,6 +7143,42 @@ def check(root):
             rep.error('reunion.knowledge', 'intel.py',
                       'source tools/intel.py no longer declares '
                       'proof()/custody; re-review D-010 owners')
+
+    # --- reunion evidence fixture (D-017) -----------------------------
+    # test/fixtures/reunion_evidence.v1.json is the synthetic
+    # reunion.evidence.v1 matrix (docs/width-targets.md): 3 journeys
+    # x 2 presence x 2 knowledge x 2 prior_use, 24 cases. One
+    # private hint exactly for a new, confirmed return from a
+    # completed trip; cancelled gives no arrival cue, possible
+    # presence reveals nothing, repeated use never hints again.
+    # Receipt matching, cue selection and host parity are
+    # ChatGPT's. Presence-aware.
+    reunion_ev_src = _read(root, 'test/fixtures/reunion_evidence.v1.json')
+    if not reunion_ev_src:
+        rep.skipped.append('reunion evidence fixture (absent)')
+    else:
+        reunion_ev, reunion_ev_dupes = _json_no_dupes(reunion_ev_src)
+        if reunion_ev_dupes:
+            rep.error('reunion.evidence', 'reunion_evidence',
+                      f'fixture has duplicate keys {reunion_ev_dupes}')
+        for check_name, key, message in reunion_evidence_errors(
+                reunion_ev):
+            rep.error(check_name, key, message)
+        revision = reunion_ev.get('revision') \
+            if isinstance(reunion_ev, dict) else None
+        canonical = json.dumps(reunion_evidence_fixture(revision),
+                               indent=2) + '\n'
+        regenerated = json.dumps(reunion_evidence_fixture(revision),
+                                 indent=2) + '\n'
+        if canonical != regenerated or canonical != reunion_ev_src:
+            rep.error('reunion.evidence', 'reunion_evidence.v1.json',
+                      'fixture bytes differ from exact regeneration '
+                      'of reunion.evidence.v1 for its revision')
+        spotlight_src = _read(root, 'tools/spotlight.py')
+        if 'reunionLead' not in spotlight_src:
+            rep.error('reunion.evidence', 'spotlight.py',
+                      'source tools/spotlight.py no longer declares '
+                      'reunionLead; re-review D-017 owners')
 
     # --- impression sources fixture (D-011) --------------------------
     # test/fixtures/impression_sources.json is the synthetic

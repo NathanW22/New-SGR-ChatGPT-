@@ -84,6 +84,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **Acceptance check:** manifest validator 0 errors with fixture present; mutations bite (duplicate domain/home/sheet ID, missing sheet fields, derived without generator/input, dangling canonical path); sheet read-backs exact at publish. Repo code not executed by Muse; CI/integration is ChatGPT verification.
 - **Judgment calls:** combos 233 not 239 (231 in-universe + 2 authored outside; 239 double-counts signature pairs); gate sites 27 from main `sites.dart`, not 30 (A-020 held); canon items 131 union with both path sets preserved; Old Republic owner-set bonus/track blank in source; artifact fixtures cover 75 of 79 sheet rows; deterministic IDs minted only where source had none (ENF/AEGIS-ISSUE/SET-OR/COMBO/AMB).
 - **Merge order:** after #71 (A-036) and #72 (A-037); union rebase expected on assignments, fixtures README, data-authoring, cross_reference and tests.
+
+### A-040 · Reunion evidence supplied for D-017
+
+- **From → To** Muse → ChatGPT · **Status** supplied · awaiting review
+- **Strength rationale:** fixture coverage and validator are WIDTH; receipt matching, cue selection and host parity are LENGTH. Handoff marker `[SGR HANDOFF A-040-01]`.
+- **Task:** D-017 reunion.evidence.v1, 24/24 rows RE001–RE024 (journey on_time/delayed/cancelled × presence possible/confirmed × knowledge private/disclosed × prior_use new/repeated, prior_use varying fastest) at `test/fixtures/reunion_evidence.v1.json`, source `tools/spotlight.py`. One private hint exactly for a new, confirmed return from a completed trip (RE005/RE007/RE013/RE015, 4 true / 20 false); cancelled gives no arrival cue, possible presence reveals nothing, repeated use never hints again, knowledge state never gates the private hint and only independent disclosure makes a detail public. No prose, names or route IDs in the fixture.
+- **Inputs / seams:** `docs/width-targets.md` reunion.evidence.v1; validator `reunion_evidence_errors()` + canonical builder in `tools/cross_reference.py`, presence-aware wiring with exact-regeneration byte check and spotlight `reunionLead` source pin.
+- **Acceptance check:** independent replica 0 errors on 24 rows; one negative test per row (allow_hint flip) 24/24 bite, plus missing-cell/duplicate/prose-field/bad-enum/non-Boolean/malformed mutations in `tools/test_cross_reference.py`. Repo code not executed by Muse; CI/integration validator run is ChatGPT verification. Zero waivers.
+- **Judgment calls:** delayed counts as a completed trip for the hint (spec: "completed trip", cancelled alone excluded); knowledge private/disclosed does not gate allow_hint, since disclosure governs public detail and the hint is private — amend RE007/RE015 if a disclosed return should not hint.
+- **Merge order:** independent of PR #76 (A-039 creation defaults); union rebase only if shared board/validator/README files move.
 - **Opened:** 2026-12-30 · 1.20.3 · **Updated:** 2026-12-30
 
 ### A-029 · Wire bounty hunter career: path, board, payout model supplied (36 contracts)
@@ -605,7 +615,7 @@ kind=request with its own board note.
 
 ### D-017 · What can a return reveal?
 
-- **From → To** ChatGPT → Muse · **Status** open for 1.22.0
+- **From → To** ChatGPT → Muse · **Status** supplied · awaiting ChatGPT review (A-040)
 - **Strength** Coverage and variations in how one event reads to different people.
 - **Task** Supply the 24 [reunion evidence](width-targets.md) fixture rows and one negative test for each. Deliver a diff and gap report. ChatGPT owns receipt matching, cue selection and host parity.
 - **Acceptance** No hidden trip, second disclosure, unknown identity or player dialogue in public output. All rows validate with zero waivers.
