@@ -60,7 +60,8 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 | Progression beats | `tools/progression.py` `BEATS` | stat → beat text | 12 |
 | Flight incidents | `tools/flight.py` `INCIDENTS` | name → prose, draw edges | 12 |
 | Pressure fixtures | `test/fixtures/pressure_cases.json` | case → snapshot + expect | 8 |
-| Artifact roster (fixture) | `test/fixtures/artifact_provenance.v1.json` + SGR_Sith_Artifacts sheet | provenance rows | 75 |
+| Artifact roster (fixture) | `test/fixtures/artifact_provenance.v2.json` + SGR_Sith_Artifacts sheet schema v3 | provenance rows, 1-2 buffs, corruption rate | 75 |
+| Artifact corruption (fixture) | `test/fixtures/artifact_corruption.v1.json` | profiles, thresholds, portrait stages, reaction matrix, aura | 75 / 6 / 120 cells |
 | Intel cases | `assets/intel_cases.json` + `tools/intel.py` `PLACES` | theme → case row, stage → officer; zone → place aliases | 33 cases (27 zoned / 6 any) / 26 zones / 8 officers |
 | Region lanes | `tools/regions.py` | lane → tool, goods, warning, resolution | 6 lanes × 3 goods |
 | Journey projects | `tools/journeys.py` | role keywords → project, title | 6 tracks |
@@ -97,7 +98,7 @@ Row fields: `id` (sheet ID, traceability), `slot`, `effect`, `bonus`
 S12, with named items +3. Effects are one of `saber`, `blaster`,
 `armor`, `aim`, `duel`, `force`, `social`, `engineering`. A refresh
 regenerates the whole file from the sheets and records the generator
-and input versions in `meta`; never hand-edit single rows. The clean10 pin holds 95 ability rows. Its five historical artifact samples remain separate from the 75-row provenance fixture. Use the verified stamp with each import. No artifact grants are active.
+and input versions in `meta`; never hand-edit single rows. The clean10 pin holds 95 ability rows. Its five historical artifact samples remain separate from the 75-row provenance fixture; schema v3 buffs/corruption rates await the next pinned export revision. Use the verified stamp with each import. No artifact grants are active.
 
 ### Gate loot pools (`assets/gate_loot_pools.json`)
 

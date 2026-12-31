@@ -8,6 +8,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
                              FORCE_VOCAB_SHIPPED,
+                             artifact_corruption_errors,
                              artifact_provenance_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
@@ -557,7 +558,7 @@ class PrefillFixtureTests(unittest.TestCase):
 
     def test_artifact_provenance_addition_and_mutations(self):
         import copy
-        fixture = self._load('artifact_provenance.v1.json')
+        fixture = self._load('artifact_provenance.v2.json')
         self.assertEqual(artifact_provenance_errors(fixture), [])
         self.assertEqual(len(fixture['rows']), 75)
         for field in fixture['rows'][0]:
@@ -623,6 +624,18 @@ class PrefillFixtureTests(unittest.TestCase):
         sample['name'] = 'Mask of the Overseer'
         self.assertIn('artifact.provenance',
                       self._checks(artifact_provenance_errors(mutated)))
+        # A third buff fails Nathan's 1-2 buff cap.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['buffs'] += '|resist:fear:3'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # A benign row carrying a corruption rate fails.
+        mutated = copy.deepcopy(fixture)
+        benign = next(r for r in mutated['rows']
+                      if r['corruption_rule'] == 'none')
+        benign['corruption_rate'] = 'steady'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
         # Making every sith row conditional fails the provenance proof.
         mutated = copy.deepcopy(fixture)
         for row in mutated['rows']:
@@ -632,6 +645,94 @@ class PrefillFixtureTests(unittest.TestCase):
                 row['tags'] += '|drift_dark|witnessed'
         self.assertIn('artifact.provenance',
                       self._checks(artifact_provenance_errors(mutated)))
+
+
+    def test_artifact_corruption_addition_and_mutations(self):
+        import copy
+        artifacts = self._load('artifact_provenance.v2.json')
+        fixture = self._load('artifact_corruption.v1.json')
+        self.assertEqual(
+            artifact_corruption_errors(fixture, artifacts), [])
+        self.assertEqual(len(fixture['artifact_profiles']), 75)
+        self.assertEqual(
+            len(fixture['reaction_matrix']['cells']), 120)
+        self.assertEqual(
+            fixture['reaction_matrix']
+            ['resolved_combination_count'], 1440)
+        # Benign artifact given gain fails.
+        mutated = copy.deepcopy(fixture)
+        benign = next(r for r in mutated['artifact_profiles']
+                      if r['corruption_rule'] == 'none')
+        benign['trigger_gain'] = 1
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Conditional artifact stripped of witnessed requirement fails.
+        mutated = copy.deepcopy(fixture)
+        cond = next(r for r in mutated['artifact_profiles']
+                    if r['corruption_rule'] != 'none')
+        cond['requires_witnessed_condition'] = False
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Sealed proximity gain fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['artifact_profiles'][0][
+            'sealed_proximity_gain_per_week'] = 1
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Buff count drift fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['artifact_profiles'][0]['buff_count'] = 3
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Threshold gap fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['thresholds'][2]['min'] = 26
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Missing portrait channel fails.
+        mutated = copy.deepcopy(fixture)
+        del mutated['thresholds'][5]['portrait']['shadow']
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Removing the 100% whisper token fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['thresholds'][5]['engine_tokens'].remove(
+            'aura:sith_whispers')
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Reaction cell omission fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['reaction_matrix']['cells'] = (
+            mutated['reaction_matrix']['cells'][:-1])
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Stage 5 reaction not reporting to the Accord fails.
+        mutated = copy.deepcopy(fixture)
+        cell = next(c for c in mutated['reaction_matrix']['cells']
+                    if c['stage'] == 5)
+        cell['report'] = 'none'
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Aura radius drift fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['aura_100']['radius_bands'][1]['max_m'] = 10
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Accord custody floor drift fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['aura_100']['aegis_accord']['custody_floor'] = 'Besh'
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Golden-case stage drift fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['golden_cases'][8]['expected_stage'] = 4
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
+        # Source-title lint fails anywhere in the fixture.
+        mutated = copy.deepcopy(fixture)
+        mutated['narrator_cards'][0]['voice'] += ' one ring'
+        self.assertIn('artifact.corruption', self._checks(
+            artifact_corruption_errors(mutated, artifacts)))
 
     def test_gate_sites_addition_and_mutations(self):
         # A-020: LOC023/026/031 sibling rows; every public location

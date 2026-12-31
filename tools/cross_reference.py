@@ -497,7 +497,8 @@ FORCE_VOCAB_ALIASES = {
     'FV110': ('class', 'sorcerer', 'sorcerer'),
     'FV111': ('path', 'Sorcerer', 'Sorcerer'),
 }
-def _fixture_envelope_errors(fixture, schema, source, check_name):
+def _fixture_envelope_errors(fixture, schema, source, check_name,
+                             rows_key='rows'):
     errors = []
     if not isinstance(fixture, dict):
         return [(check_name, 'fixture', 'fixture must be a JSON object')]
@@ -514,8 +515,9 @@ def _fixture_envelope_errors(fixture, schema, source, check_name):
             and re.fullmatch(r'[0-9a-f]{40}', revision)):
         errors.append((check_name, 'revision',
                        'revision must be the 40-hex source commit'))
-    if not isinstance(fixture.get('rows'), list):
-        errors.append((check_name, 'rows', 'rows must be a list'))
+    if not isinstance(fixture.get(rows_key), list):
+        errors.append((check_name, rows_key,
+                       f'{rows_key} must be a list'))
     return errors
 
 
@@ -1972,7 +1974,7 @@ def force_abilities_errors(fixture):
                                f'{counts.get(key, 0)} below {minimum}'))
     return errors
 
-# artifact.provenance.v1 (A-023): the Sith Artifacts sheet schema v2
+# artifact.provenance.v2 (A-026): the Sith Artifacts sheet schema v3
 # full fill, Nathan approved 2026-12-30. 75 rows (E10/D14/C19/B16/
 # A9/S7) across 11 provenance types; the 5 sheet samples
 # ART-0001..0005 are extended in place with stable IDs and
@@ -1986,7 +1988,10 @@ def force_abilities_errors(fixture):
 # (nightsister ichor, imperial, hutt, unknown). Custody class is
 # the Aegis Accord scale (Cresh/Besh/Aurek/Aurek-Sealed). No engine
 # verb reads artifacts yet; wiring is LENGTH (ChatGPT), this
-# fixture + the canonical sheet are the record.
+# fixture + the canonical sheet are the record. A-026 renames the
+# old effect column to buffs (1-2 engine tokens, Nathan directive)
+# and adds corruption_rate, which is none on benign rows and a
+# tier-derived rate class only where the conditional rule can fire.
 ARTIFACT_COUNT = 75
 ARTIFACT_ID_ORDER = (
     'ART-0006', 'ART-0007', 'ART-0008', 'ART-0009', 'ART-0010', 'ART-0011',
@@ -2016,7 +2021,8 @@ ARTIFACT_SAMPLES = {
 }
 ARTIFACT_FIELDS = {
     'id', 'name', 'tier', 'form', 'provenance_type', 'origin_source',
-    'custody_chain', 'maker_intent', 'corruption_rule', 'effect',
+    'custody_chain', 'maker_intent', 'corruption_rule',
+    'corruption_rate', 'buffs',
     'drawback', 'attunement', 'learn_ref', 'counters', 'containment',
     'custody_class', 'weight', 'tags', 'description'}
 ARTIFACT_INTENT = {'protect', 'teach', 'dominate', 'heal', 'remember',
@@ -2033,16 +2039,26 @@ ARTIFACT_EFFECT_RE = (r'[a-z][a-z_]*'
 ARTIFACT_CANON_RE = (
     r'\b(magic|magick|vader|spell|wizard|sorcerer|aff_crp|crp|'
     r'knights of the old republic|force unleashed|fallen order|'
-    r'battlefront|the old republic)\b')
+    r'battlefront|the old republic|lord of the rings|one ring)\b')
+ARTIFACT_RATE_BY_TIER = {'D': 'faint', 'C': 'steady',
+    'B': 'hungry', 'A': 'ravenous', 'S': 'devouring'}
+ARTIFACT_TRIGGER_BASE = {'D': 2, 'C': 3, 'B': 4, 'A': 6, 'S': 8}
+ARTIFACT_WEEKLY_GAIN = {'D': 1, 'C': 2, 'B': 3, 'A': 5, 'S': 7}
+ARTIFACT_INTENT_GAIN_MOD = {'dominate': 1, 'weaponize': 1,
+    'bind': 1, 'protect': -1, 'heal': -1}
+ARTIFACT_FACTIONS = (
+    'JEDI', 'SITH', 'RUNR', 'HUNT', 'AEGI', 'ARCA', 'CRIM', 'PREC',
+    'REPU', 'SEPA', 'MAND', 'HUTT', 'BLAC', 'CORP', 'NIGH', 'VAGA',
+    'REDR', 'NOCT', 'FORB', 'MERG', 'EXIL', 'SHBR', 'WAYF', 'SHCO')
 
 
 def artifact_provenance_errors(fixture):
     """A-023 checks; returns [(check, key, message)]. Pure: no I/O."""
     name = 'artifact.provenance'
     errors = _fixture_envelope_errors(
-        fixture, 'artifact.provenance.v1',
-        'SGR_Sith_Artifacts sheet (schema v2, A-023; '
-        'Nathan approved 2026-12-30)', name)
+        fixture, 'artifact.provenance.v2',
+        'SGR_Sith_Artifacts sheet (schema v3, A-026; '
+        'Nathan directive 2026-12-30)', name)
     rows = fixture.get('rows') if isinstance(fixture, dict) else None
     if not isinstance(rows, list):
         return errors
@@ -2062,7 +2078,7 @@ def artifact_provenance_errors(fixture):
                        'row IDs/order drifted from the pinned '
                        'Tier-sorted (E->S) roster'))
     id_set = set(ids)
-    seen_names, seen_effects = set(), set()
+    seen_names, seen_buffs = set(), set()
     tier_counts, prov_counts = {}, {}
     none_count = conditional_count = 0
     sith_none = nonsith_conditional = 0
@@ -2139,20 +2155,33 @@ def artifact_provenance_errors(fixture):
                            f'corruption_rule {rule!r} must be none '
                            f'or drift_if_<condition>; flat CRP '
                            f'values are forbidden'))
+        expected_rate = (ARTIFACT_RATE_BY_TIER.get(tier, 'none')
+                         if rule != 'none' else 'none')
+        if row['corruption_rate'] != expected_rate:
+            errors.append((name, row_id,
+                           f"corruption_rate "
+                           f"{row['corruption_rate']!r} must be "
+                           f"{expected_rate!r}; rate exists only "
+                           'where the conditional rule can fire'))
         if 'aff_CRP' in row['tags'] or 'crp' in tag_set:
             errors.append((name, row_id,
                            'aff_CRP/crp is forbidden as a static tag'))
-        effect = row['effect']
+        buffs = row['buffs']
+        buff_tokens = buffs.split('|')
+        if not 1 <= len(buff_tokens) <= 2:
+            errors.append((name, row_id,
+                           'buffs must hold 1-2 engine tokens '
+                           '(Nathan artifact directive)'))
         if not all(re.fullmatch(ARTIFACT_EFFECT_RE, tok)
-                   for tok in effect.split('|')):
+                   for tok in buff_tokens):
             errors.append((name, row_id,
-                           'effect must be pipe-separated engine '
+                           'buffs must be pipe-separated engine '
                            'tokens (verb:value, lowercase)'))
-        if effect in seen_effects:
+        if buffs in seen_buffs:
             errors.append((name, row_id,
-                           'duplicate effect; every artifact keeps '
+                           'duplicate buffs; every artifact keeps '
                            'a distinct mechanical identity'))
-        seen_effects.add(effect)
+        seen_buffs.add(buffs)
         if row['drawback'] != '-' and not all(
                 re.fullmatch(ARTIFACT_TOKEN_RE, tok)
                 for tok in row['drawback'].split('|')):
@@ -2255,6 +2284,357 @@ def artifact_provenance_errors(fixture):
                        'at least 10 non-Sith rows must carry '
                        'conditional drift; provenance, not faction'))
     return errors
+
+
+def artifact_corruption_errors(fixture, artifact_fixture):
+    """A-026 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    The corruption track is provenance-gated: only the 32 rows whose
+    corruption_rule names a witnessed condition can gain, at a rate
+    derived from tier and maker intent. Benign rows (43, including
+    Sith-provenance rows) never gain. Thresholds drive portrait
+    stages, NPC reactions and, at 100, the whisper/cold/despair aura.
+    """
+    name = 'artifact.corruption'
+    errors = _fixture_envelope_errors(
+        fixture, 'artifact.corruption.v1',
+        'Nathan artifact directive 2026-12-30; '
+        'SGR_Sith_Artifacts schema v3 (A-026)', name,
+        rows_key='artifact_profiles')
+    if not isinstance(fixture, dict):
+        return errors
+    profiles = fixture.get('artifact_profiles')
+    if not isinstance(profiles, list):
+        return errors
+    artifact_rows = {}
+    if isinstance(artifact_fixture, dict):
+        for row in artifact_fixture.get('rows', []):
+            if isinstance(row, dict) and isinstance(row.get('id'), str):
+                artifact_rows[row['id']] = row
+    if len(profiles) != ARTIFACT_COUNT:
+        errors.append((name, 'artifact_profiles',
+                       f'profiles must hold {ARTIFACT_COUNT} rows, '
+                       f'got {len(profiles)}'))
+    profile_fields = {
+        'id', 'tier', 'provenance_type', 'maker_intent', 'buffs',
+        'buff_count', 'corruption_rule', 'corruption_rate',
+        'trigger_gain', 'sustained_gain_per_week',
+        'unsealed_proximity_gain_per_week',
+        'sealed_proximity_gain_per_week',
+        'requires_witnessed_condition',
+        'requires_attunement_for_sustained_gain',
+        'containment', 'custody_class'}
+    conditional = benign = 0
+    for profile in profiles:
+        if (not isinstance(profile, dict)
+                or set(profile) != profile_fields):
+            errors.append((name, 'artifact_profiles',
+                           'invalid artifact profile fields'))
+            continue
+        row_id = profile['id']
+        source = artifact_rows.get(row_id)
+        if source is None:
+            errors.append((name, str(row_id),
+                           'profile does not resolve to the '
+                           'artifact provenance roster'))
+            continue
+        for field in ('tier', 'provenance_type', 'maker_intent',
+                      'buffs', 'corruption_rule', 'corruption_rate',
+                      'containment', 'custody_class'):
+            if profile[field] != source[field]:
+                errors.append((name, row_id,
+                               f'profile {field} drifted from the '
+                               'canonical artifact row'))
+        buff_tokens = profile['buffs'].split('|') \
+            if isinstance(profile['buffs'], str) else []
+        if (profile['buff_count'] != len(buff_tokens)
+                or not 1 <= len(buff_tokens) <= 2):
+            errors.append((name, row_id,
+                           'buff_count must mirror 1-2 buff tokens'))
+        is_conditional = profile['corruption_rule'] != 'none'
+        if is_conditional:
+            conditional += 1
+            expected_trigger = max(
+                1, ARTIFACT_TRIGGER_BASE[profile['tier']]
+                + ARTIFACT_INTENT_GAIN_MOD.get(
+                    profile['maker_intent'], 0))
+            expected_weekly = ARTIFACT_WEEKLY_GAIN[profile['tier']]
+            expected_proximity = (
+                1 if profile['tier'] in ('A', 'S') else 0)
+        else:
+            benign += 1
+            expected_trigger = expected_weekly = 0
+            expected_proximity = 0
+            if profile['corruption_rate'] != 'none':
+                errors.append((name, row_id,
+                               'benign artifact carries a '
+                               'corruption rate'))
+        if profile['trigger_gain'] != expected_trigger:
+            errors.append((name, row_id,
+                           f"trigger_gain {profile['trigger_gain']} "
+                           f'must be {expected_trigger} '
+                           '(tier base + intent modifier)'))
+        if profile['sustained_gain_per_week'] != expected_weekly:
+            errors.append((name, row_id,
+                           'sustained weekly gain drifted from '
+                           'the tier rate'))
+        if (profile['unsealed_proximity_gain_per_week']
+                != expected_proximity
+                or profile['sealed_proximity_gain_per_week'] != 0):
+            errors.append((name, row_id,
+                           'proximity gain must be A/S-only '
+                           'unsealed and always 0 sealed'))
+        if (profile['requires_witnessed_condition']
+                is not is_conditional
+                or profile['requires_attunement_for_sustained_gain']
+                is not is_conditional):
+            errors.append((name, row_id,
+                           'conditional gain requires the '
+                           'witnessed condition and attunement; '
+                           'benign rows require neither'))
+    if conditional != 32 or benign != 43:
+        errors.append((name, 'corruption',
+                       f'profile split {benign} benign / '
+                       f'{conditional} conditional drifted from '
+                       '43/32; provenance, not faction'))
+
+    principles = fixture.get('principles')
+    for required in ('corruption_requires_source_custody_intent',
+                     'conditional_rule_must_be_witnessed',
+                     'sith_provenance_is_not_automatic_corruption',
+                     'benign_artifacts_never_gain_corruption',
+                     'engine_calculates_ai_narrates_results',
+                     'portrait_identity_is_preserved_at_every_stage',
+                     'corruption_never_writes_pc_speech_or_choices'):
+        if not isinstance(principles, list) or required not in principles:
+            errors.append((name, 'principles',
+                           f'missing principle {required}'))
+    track = fixture.get('track') or {}
+    if (track.get('min'), track.get('max')) != (0, 100):
+        errors.append((name, 'track',
+                       'corruption track must run 0-100'))
+    if track.get('sealed_containment_blocks_proximity_gain') is not True:
+        errors.append((name, 'track',
+                       'sealed containment must block proximity gain'))
+    if track.get('unattuned_possession_gain') != 0:
+        errors.append((name, 'track',
+                       'unattuned possession must gain 0'))
+
+    expected_stages = [
+        (0, 'untouched', 0, 0, 0, 0),
+        (1, 'touched', 1, 24, 1, 0),
+        (2, 'marked', 25, 49, 2, 1),
+        (3, 'shadowed', 50, 74, 3, 2),
+        (4, 'hollowed', 75, 99, 4, 3),
+        (5, 'consumed', 100, 100, 5, 5),
+    ]
+    thresholds = fixture.get('thresholds')
+    if not isinstance(thresholds, list) or len(thresholds) != 6:
+        errors.append((name, 'thresholds',
+                       'thresholds must hold 6 stages (0-5)'))
+        thresholds = []
+    for stage_row, expected in zip(thresholds, expected_stages):
+        stage, stage_id, low, high, visibility, heat = expected
+        if not isinstance(stage_row, dict):
+            errors.append((name, 'thresholds', 'stage must be object'))
+            continue
+        if (stage_row.get('stage'), stage_row.get('id'),
+                stage_row.get('min'), stage_row.get('max'),
+                stage_row.get('visibility'),
+                stage_row.get('aegis_heat')) != expected:
+            errors.append((name, f'stage-{stage}',
+                           'stage range/visibility/heat drifted '
+                           f'from {expected}'))
+        portrait = stage_row.get('portrait') or {}
+        if set(portrait) != {'eyes', 'skin', 'posture', 'shadow'}:
+            errors.append((name, f'stage-{stage}',
+                           'portrait stage must cover eyes, skin, '
+                           'posture and shadow'))
+        elif not all(isinstance(v, str) and len(v) >= 40
+                     for v in portrait.values()):
+            errors.append((name, f'stage-{stage}',
+                           'portrait descriptors must be concrete '
+                           '(>=40 chars per channel)'))
+        card = stage_row.get('narrator_card') or {}
+        if (not isinstance(card.get('voice'), str)
+                or not card.get('cues') or not card.get('never')):
+            errors.append((name, f'stage-{stage}',
+                           'narrator card needs voice, cues and '
+                           'never rules'))
+    if thresholds:
+        stage5_tokens = set(thresholds[-1].get('engine_tokens') or [])
+        for token in ('aura:sith_whispers', 'aura:physical_cold',
+                      'aura:sadness', 'aura:hopelessness'):
+            if token not in stage5_tokens:
+                errors.append((name, 'stage-5',
+                               f'100% stage must carry {token}'))
+    portrait_rules = fixture.get('portrait_rules') or {}
+    if portrait_rules.get('channels') != ['eyes', 'skin', 'posture',
+                                           'shadow']:
+        errors.append((name, 'portrait_rules',
+                       'portrait channels must be eyes/skin/'
+                       'posture/shadow'))
+    if len(portrait_rules.get('species_adaptation') or []) < 5:
+        errors.append((name, 'portrait_rules',
+                       'species adaptation rules incomplete'))
+    if portrait_rules.get('hidden_change_rule') != \
+            'portrait_updates_on_observation_not_on_hidden_tick':
+        errors.append((name, 'portrait_rules',
+                       'hidden corruption must update portraits '
+                       'on observation, not on the hidden tick'))
+
+    resistance = fixture.get('resistance') or []
+    resistance_by_id = {r.get('id'): r for r in resistance
+                        if isinstance(r, dict)}
+    for resist_id, percent in (
+            ('light_anchor', -25), ('dark_lean', 15),
+            ('dark_committed', 30), ('daily_meditation', -20),
+            ('warded_containment', -50), ('witnessed_refusal', -100)):
+        if resistance_by_id.get(resist_id, {}).get(
+                'gain_percent') != percent:
+            errors.append((name, 'resistance',
+                           f'{resist_id} must modify gain by '
+                           f'{percent}%'))
+    decay = fixture.get('decay_and_removal') or []
+    decay_ids = {r.get('id') for r in decay if isinstance(r, dict)}
+    for decay_id in ('separation', 'meditation_and_restitution',
+                     'guided_purification', 'severance',
+                     'accord_containment', 'artifact_destruction',
+                     'stage_five_recovery', 'scar_floor'):
+        if decay_id not in decay_ids:
+            errors.append((name, 'decay_and_removal',
+                           f'missing removal path {decay_id}'))
+
+    matrix = fixture.get('reaction_matrix') or {}
+    if tuple(matrix.get('factions') or ()) != ARTIFACT_FACTIONS:
+        errors.append((name, 'reaction_matrix',
+                       'reaction factions must be the 24 faction '
+                       'codes in canonical order'))
+    if matrix.get('stages') != [1, 2, 3, 4, 5]:
+        errors.append((name, 'reaction_matrix',
+                       'reaction stages must be 1-5'))
+    relationships = [r.get('id') for r in
+                     matrix.get('relationships') or []
+                     if isinstance(r, dict)]
+    if relationships != ['intimate', 'ally', 'neutral', 'hostile']:
+        errors.append((name, 'reaction_matrix',
+                       'relationships must be intimate/ally/'
+                       'neutral/hostile'))
+    sensitivity = [r.get('id') for r in
+                   matrix.get('force_sensitivity') or []
+                   if isinstance(r, dict)]
+    if sensitivity != ['none', 'untrained_sensitive', 'trained']:
+        errors.append((name, 'reaction_matrix',
+                       'Force sensitivity bands incomplete'))
+    cells = matrix.get('cells') or []
+    cell_keys = {(c.get('faction'), c.get('stage')) for c in cells
+                 if isinstance(c, dict)}
+    expected_cells = {(f, stage) for f in ARTIFACT_FACTIONS
+                      for stage in range(1, 6)}
+    if len(cells) != 120 or cell_keys != expected_cells:
+        errors.append((name, 'reaction_matrix',
+                       'reaction cells must cover 24 factions x '
+                       '5 stages exactly (120)'))
+    for cell in cells:
+        if not isinstance(cell, dict):
+            continue
+        for field in ('stance', 'notice', 'comment', 'offer',
+                      'action', 'report', 'temptation'):
+            if not isinstance(cell.get(field), str) \
+                    or not cell[field]:
+                errors.append((name, 'reaction_matrix',
+                               f"cell {cell.get('faction')}/"
+                               f"{cell.get('stage')} missing "
+                               f'{field}'))
+        if cell.get('stage', 0) >= 4 and \
+                cell.get('report') != 'aegis_accord':
+            errors.append((name, 'reaction_matrix',
+                           'stage 4-5 reactions must report to '
+                           'the Aegis Accord'))
+    if matrix.get('resolved_combination_count') != 24 * 5 * 4 * 3:
+        errors.append((name, 'reaction_matrix',
+                       'resolved combinations must be '
+                       '24x5x4x3=1440'))
+
+    aura = fixture.get('aura_100') or {}
+    if aura.get('trigger') != 'corruption_equals_100':
+        errors.append((name, 'aura_100',
+                       'aura triggers exactly at 100'))
+    bands = aura.get('radius_bands') or []
+    if [(b.get('id'), b.get('min_m'), b.get('max_m'))
+            for b in bands if isinstance(b, dict)] != [
+            ('intimate', 0, 3), ('near', 3, 12), ('room', 12, 30)]:
+        errors.append((name, 'aura_100',
+                       'aura radius bands must be intimate 0-3m, '
+                       'near 3-12m, room 12-30m'))
+    aura_tokens = {token for band in bands if isinstance(band, dict)
+                   for token in band.get('tokens') or []}
+    for stem in ('aura:sith_whispers', 'aura:physical_cold',
+                 'aura:sadness', 'aura:hopelessness'):
+        if not any(token.startswith(stem) for token in aura_tokens):
+            errors.append((name, 'aura_100',
+                           f'aura bands must carry {stem}'))
+    accord = aura.get('aegis_accord') or {}
+    if (accord.get('heat_gain') != 5
+            or accord.get('custody_floor') != 'Aurek'
+            or accord.get('doctrine')
+            != 'separate_bearer_and_artifact_alive_first'):
+        errors.append((name, 'aura_100',
+                       'Accord aura response must be heat 5, '
+                       'Aurek floor, alive-first separation'))
+
+    cards = fixture.get('narrator_cards') or []
+    card_ids = [c.get('id') for c in cards if isinstance(c, dict)]
+    if card_ids != ['artifact_attunement', 'corruption_trigger',
+                    'threshold_crossing', 'npc_notice', 'aura_100',
+                    'recovery']:
+        errors.append((name, 'narrator_cards',
+                       'narrator cards must cover attunement, '
+                       'trigger, threshold, notice, aura, recovery'))
+
+    def stage_for(value):
+        for stage, _sid, low, high, _vis, _heat in expected_stages:
+            if low <= value <= high:
+                return stage
+        return None
+
+    cases = fixture.get('golden_cases') or []
+    if len(cases) != 24:
+        errors.append((name, 'golden_cases',
+                       'golden cases must hold 24 rows'))
+    profile_by_id = {p['id']: p for p in profiles
+                     if isinstance(p, dict) and 'id' in p}
+    for case in cases:
+        if not isinstance(case, dict):
+            errors.append((name, 'golden_cases',
+                           'case must be object'))
+            continue
+        profile = profile_by_id.get(case.get('artifact'))
+        if profile is None:
+            errors.append((name, str(case.get('id')),
+                           'golden case artifact does not resolve'))
+            continue
+        expected_end = max(0, min(100, case.get('start', 0)
+                                  + case.get('expected_gain', 0)))
+        if case.get('expected_end') != expected_end:
+            errors.append((name, case.get('id'),
+                           'expected_end must clamp start+gain '
+                           'to 0-100'))
+        if case.get('expected_stage') != stage_for(expected_end):
+            errors.append((name, case.get('id'),
+                           'expected_stage drifted from the '
+                           'threshold table'))
+        if (profile['corruption_rule'] == 'none'
+                and case.get('expected_gain', 0) > 0):
+            errors.append((name, case.get('id'),
+                           'benign artifact gains corruption in '
+                           'a golden case'))
+    if re.search(ARTIFACT_CANON_RE, json.dumps(fixture), re.I):
+        errors.append((name, 'canon',
+                       'canon lint: the Force, never magic; no '
+                       'source titles in game data'))
+    return errors
+
 
 def force_vocabulary_errors(fixture, shipped_counts):
     """A-008 checks; returns [(check, key, message)]. Pure: no I/O.
@@ -6055,18 +6435,30 @@ def check(root):
         for check_name, key, message in force_abilities_errors(
                 json.loads(force_src)):
             rep.error(check_name, key, message)
-    # --- artifact provenance fixture (A-023) --------------------------
-    # test/fixtures/artifact_provenance.v1.json is the
-    # artifact.provenance.v1 roster (Sith Artifacts schema v2 full
-    # fill, Nathan approved 2026-12-30) ahead of any artifact verb
-    # (LENGTH wiring, A-023). Presence-aware: absent skips, present
-    # must validate clean.
-    artifact_src = _read(root, 'test/fixtures/artifact_provenance.v1.json')
+    # --- artifact provenance + corruption fixtures (A-026) ------------
+    # test/fixtures/artifact_provenance.v2.json is the
+    # artifact.provenance.v2 roster (Sith Artifacts schema v3: 1-2
+    # buffs + corruption rate, Nathan directive 2026-12-30) and
+    # artifact_corruption.v1.json is the 0-100 corruption track with
+    # portrait stages, NPC reactions and the 100% aura. Wiring is
+    # LENGTH (ChatGPT). Presence-aware: absent skips, present must
+    # validate clean.
+    artifact_src = _read(root, 'test/fixtures/artifact_provenance.v2.json')
+    artifact_fixture = None
     if not artifact_src:
         rep.skipped.append('artifact provenance fixture (absent)')
     else:
+        artifact_fixture = json.loads(artifact_src)
         for check_name, key, message in artifact_provenance_errors(
-                json.loads(artifact_src)):
+                artifact_fixture):
+            rep.error(check_name, key, message)
+    corruption_src = _read(
+        root, 'test/fixtures/artifact_corruption.v1.json')
+    if not corruption_src:
+        rep.skipped.append('artifact corruption fixture (absent)')
+    else:
+        for check_name, key, message in artifact_corruption_errors(
+                json.loads(corruption_src), artifact_fixture):
             rep.error(check_name, key, message)
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor

@@ -75,6 +75,18 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-026 · Wire artifact corruption: buffs, portrait stages, reactions, 100% aura (fixture supplied)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** corruption tick, portrait rendering and NPC reaction emission are LENGTH; sheet schema, roster profiles, matrices, narrator cards and validator supplied as WIDTH so wiring is mechanical.
+- **Nathan directive (2026-12-30):** artifacts provide 1-2 buffs plus a slow corruption effect; NPC/PC portraits show corruption; other NPCs notice, point it out and react; at 100% corruption those nearby hear Sith whispers, feel physical cold, and carry a sadness/hopelessness aura.
+- **Action taken (I-11):** SGR_Sith_Artifacts schema v2 → v3 (20 cols): `Effect` renamed `Buffs`, capped at 1-2 engine tokens (75/75 rows exactly two, 150 tokens; ART-0001/0071/0074 third tokens removed), `CorruptionRate` added (`none` 43 / `faint` 5 / `steady` 8 / `hungry` 9 / `ravenous` 6 / `devouring` 4). Sheet + Schema tab + Drive CSV updated in place, uniformity audit 0, live read-backs exact. Fixtures: `artifact_provenance.v2.json` (75) and `artifact_corruption.v1.json` (75 profiles, 6 thresholds, 24 portrait channel descriptors, 120 reaction cells resolving 1,440 combinations, 24 golden cases). Validator `artifact_corruption_errors()` + mutation tests.
+- **Design invariants:** corruption requires source+custody+intent and a witnessed condition; 43 benign rows never gain, including Sith ART-0011/0043; sealed containment blocks proximity gain; unattuned possession gains 0; portrait identity preserved and updated on observation; corruption never writes PC speech/choices; 100% aura bands 0-3m/3-12m/12-30m with whispers, physical cold, sadness and hopelessness; Accord heat +5, Aurek custody floor, alive-first separation.
+- **Inputs / seams:** `docs/artifact-corruption.md`, `docs/artifacts-provenance.md`, fixtures above, canonical sheet schema v3 + CSV. Pinned `sheet_export.json` still carries the older artifact pin; regeneration is a reviewed data refresh at integration.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixtures present; mutations bite (benign gain, unwitnessed trigger, sealed proximity gain, third buff, threshold gap, missing portrait channel, missing whisper token, reaction-cell omission, stage-5 non-report, aura radius/custody drift, golden stage drift, source-title lint). Repo code was not executed by Muse; independent data checker 0 errors, CI/integration run is ChatGPT's verification.
+- **Merge order:** after #55, #56 and #57 (shared validator/board/fixtures README union rebases expected); canon-owner set/attunement work is A-025/#57 and is referenced, not duplicated. Sheet schema v3 is already live, so integration should not re-apply the sheet change.
+- **Opened:** 2026-12-30 · 1.20.0 · **Updated:** 2026-12-30
+
 ### A-023 · Wire artifacts: provenance schema v2 roster supplied (75)
 
 - **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
