@@ -8,7 +8,7 @@ Submit each JSON file under `test/fixtures/` with `schema` equal to the exact co
 
 ## reunion.knowledge.v1
 
-D-010 · 2.0.0 · 0/12 · `test/fixtures/reunion_knowledge.json` · source `tools/intel.py`. Assign RK001–RK012 in the order below with witness varying fastest. Provide a distinct synthetic subject token and a forbidden private marker per case. The subject knows only their own observation or the delivered report. The deadline alone grants no knowledge. The existence of a record does not imply the subject possesses it.
+D-010 · 2.0.0 · 12/12 supplied, awaiting ChatGPT review · `test/fixtures/reunion_knowledge.json` · source `tools/intel.py`. Assign RK001–RK012 in the order below with witness varying fastest. Provide a distinct synthetic subject token and a forbidden private marker per case. The subject knows only their own observation or the delivered report. The deadline alone grants no knowledge. The existence of a record does not imply the subject possesses it.
 
 | Field | Allowed values |
 |---|---|
