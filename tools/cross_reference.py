@@ -1191,15 +1191,16 @@ SOURCING_FIXTURES = (
 SOURCING_CANON_COUNTS = {
     'SGR_Weapons': 233, 'SGR_Armor': 98, 'SGR_Accessories': 68,
     'SGR_Consumables': 67, 'SGR_Materials': 33, 'SGR_Mods': 107,
-    'SGR_Crafting': 469}
+    'SGR_Crafting': 467}
 # Canonical anomalies that pre-date these fixtures, recorded as checked
 # findings, never waived: when canonical data is present the validator
 # fails if a finding stops being accurate, so the record cannot
 # fossilize. Nathan/ChatGPT own each disposition (board A-024).
 SOURCING_FINDINGS = {
-    # Named/legendary mods with recipes: conflict with named loot-only.
-    # Fixture treats both as loot-only; sheet untouched.
-    'legendary_mod_recipes': ('RCP-0355', 'RCP-0375'),
+    # Named/legendary mods with recipes: none. Nathan ruled loot-only
+    # 2026-12-30 (A-025); RCP-0355/RCP-0375 removed from the sheet,
+    # WVM-0014/WVM-0011 remain loot/hand-placed only.
+    'legendary_mod_recipes': (),
     # Recipes whose result is a dropped duplicate generic (Nathan's
     # open duplicate call; registry is name-keyed without them).
     'dropped_duplicate_recipes': ('RCP-0079', 'RCP-0158', 'RCP-0259'),

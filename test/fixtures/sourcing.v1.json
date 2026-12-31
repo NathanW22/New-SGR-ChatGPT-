@@ -1,6 +1,6 @@
 {
  "schema": "sourcing.v1",
- "source": "SGR_Consumables (67) + SGR_Materials (33) + SGR_Crafting (469)",
+ "source": "SGR_Consumables (67) + SGR_Materials (33) + SGR_Crafting (467)",
  "revision": "3614f47da0ba1c964b9bbfc288eac46e37c0fe31",
  "status": "provisional_fixture_no_runtime_read",
  "rules": [

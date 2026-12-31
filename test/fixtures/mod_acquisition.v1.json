@@ -1,6 +1,6 @@
 {
  "schema": "mod.acquisition.v1",
- "source": "SGR_Mods (107) + SGR_Crafting (469) + weapon AllowedAffixes/LinkedModIDs",
+ "source": "SGR_Mods (107) + SGR_Crafting (467) + weapon AllowedAffixes/LinkedModIDs",
  "revision": "3614f47da0ba1c964b9bbfc288eac46e37c0fe31",
  "status": "provisional_fixture_no_runtime_read",
  "rules": [
@@ -1150,8 +1150,8 @@
    "sources": [
     "loot_only_hand_placed"
    ],
-   "recipe_id": "RCP-0375",
-   "recipe_conflict_named_loot_only": true,
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
    "host_id": "WPN-1001",
    "sockets": [
     "crystal"
@@ -1217,8 +1217,8 @@
    "sources": [
     "loot_only_hand_placed"
    ],
-   "recipe_id": "RCP-0355",
-   "recipe_conflict_named_loot_only": true,
+   "recipe_id": null,
+   "recipe_conflict_named_loot_only": false,
    "host_id": "WPN-1001",
    "sockets": [
     "crystal"
