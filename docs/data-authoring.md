@@ -77,6 +77,7 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 | Vocabulary + secrecy | `docs/vocabulary.md` | tier ladders, prefixes, location types, secrecy surfaces | 28 prefixes, 10 types |
 | Canonical content sheets | Google Sheets SGR/Spreadsheets + SGR_CSVs | one flat tab per domain, ID first / Name second | 34 sheets (A-038) |
 | Table manifest | `test/fixtures/table_manifest.v1.json` | domain -> canonical home, sheet ID/tab/row floor/CSV ID, sync direction | 90 domains |
+| Class TLC, unique group | `test/fixtures/class_unique_tlc.v1.json` | class -> ranks/specializations/jobs/cards/combos/traits/rivals (CLS-12/13/15) | 3 classes, 36 jobs |
 
 Counts are a snapshot at the stamp above, for orientation; the
 validator enforces floors and joins, not these exact numbers.

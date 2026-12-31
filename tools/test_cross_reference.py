@@ -23,6 +23,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              trait_evidence_errors, pursuit_decisions_errors,
                              trait_depth_errors,
                              table_manifest_errors,
+                             class_unique_tlc_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -1597,6 +1598,79 @@ class LocalLeadInterventionTests(unittest.TestCase):
                     row['id'], saved = 'bad', row['id']
                     self.assertTrue(validator(fixture))
                     row['id']=saved
+
+
+
+class ClassUniqueTlcTests(unittest.TestCase):
+    """A-043 class TLC, unique group (class.unique.tlc.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'class_unique_tlc.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean_and_counts(self):
+        fixture = self._load()
+        self.assertEqual(class_unique_tlc_errors(fixture), [])
+        self.assertEqual(fixture['counts'], {
+            'classes': 3, 'ranks': 18, 'specializations': 12,
+            'seed_jobs': 36, 'narrator_cards': 24, 'ambition_steps': 18,
+            'path_combos': 33, 'trait_affinities': 24, 'rival_hooks': 18,
+            'danger_states': 18, 'gear_tier_rows': 18,
+            'frc_synergy_rows': 27})
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m.update(schema='class.unique.tlc.v0'),
+            lambda m: m['invariants'].update(automatic_corruption=True),
+            lambda m: m['classes'][0].update(name='Wartime Daughter'),
+            lambda m: m['classes'][2].update(
+                description_status='nathan_verbatim'),
+            lambda m: m['classes'][0]['consent_agency'].update(
+                romance_label=True),
+            lambda m: m['classes'][0]['consent_agency'].update(
+                refusal_final=False),
+            lambda m: m['classes'][0]['entry'].update(unlock='default'),
+            lambda m: m['classes'][1]['ranks'][3].update(standing_min=49),
+            lambda m: m['classes'][1]['specializations'].pop(),
+            lambda m: m['classes'][0]['frc_synergies'][0].update(
+                learned=True),
+            lambda m: m['classes'][1]['frc_synergies'][0].update(
+                ability_id='FRC-0071', alignment='Dark'),
+            lambda m: [r.update(alignment='Universal')
+                       for r in m['classes'][1]['frc_synergies']
+                       if r['alignment'] == 'Dark'],
+            lambda m: m['classes'][2]['gear_progression'][5].update(
+                item_refs=[{'item_id': 'WPN-1004', 'tier': 'S'}]),
+            lambda m: m['classes'][2]['gear_progression'][0][
+                'item_refs'][0].update(tier='D'),
+            lambda m: m['classes'][0]['seed_jobs'][0].update(
+                base_credits=99999),
+            lambda m: m['classes'][0]['seed_jobs'][0].update(
+                location_id='LOC032'),
+            lambda m: m['classes'][1]['seed_jobs'][0].update(
+                consent_guard='fees_buy_consent'),
+            lambda m: m['classes'][1]['narrator_cards'][0].update(
+                never=['no_hidden_modifiers']),
+            lambda m: m['classes'][2]['ambition_steps'][0].update(
+                exercise='Earn credits for the drill'),
+            lambda m: m['classes'][2]['path_combos'][0].update(
+                signature_perk_ref='PRK-SIG-CLS-15-PTH-02'),
+            lambda m: m['classes'][0]['trait_affinities'][0].update(
+                trait_id='TR999'),
+            lambda m: m['classes'][1]['corruption_attunement'].update(
+                automatic_corruption=True),
+            lambda m: m['classes'][2]['corruption_attunement'].update(
+                provenance_only=False),
+            lambda m: m['counts'].update(seed_jobs=35),
+            lambda m: m['classes'][1]['identity'].update(
+                fantasy='A magic walker between orders'),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            self.assertTrue(class_unique_tlc_errors(fixture))
 
 
 class TableManifestTests(unittest.TestCase):
