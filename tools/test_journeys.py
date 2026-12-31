@@ -49,6 +49,9 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(current['contact-5']['practice'],5)
 
     def test_scene_entry_links_and_privacy(self):
+        r=self.before['records']
+        r['npcs']['records'][1]['locationId']=r['context_pack']['loc']
+        atomic(self.root/'campaign_state.json',envelope(r,0,{}))
         snap=jump(self.root,4)
         p=choose(snap,7,'Look around.')
         p['outcome']=dict(scene=dict(prose='The doors open.',objective='Decide.',

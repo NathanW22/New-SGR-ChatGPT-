@@ -222,6 +222,7 @@ class FolderCampaign {
       };
       context.remove('scene_cast');
       context.remove('cast_turn');
+      context.remove('scene_spoke');
       if (contactId == null) {
         context.remove('action_rules');
         context.remove('action_requirements');

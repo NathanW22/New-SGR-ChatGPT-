@@ -72,6 +72,10 @@ def validate(records):
         from world_sim import minute
         from journeys import validate as validate_journeys
         validate_journeys(records)
+        from encounters import validate as validate_encounters
+        from public_events import validate as validate_events
+        validate_encounters(records)
+        validate_events(records)
         w=records['world_sim']
         require(w['schema']==1 and w['cursor']<=minute(clock),'Invalid world cursor')
         require(isinstance(w['events'],list) and isinstance(w['activities'],dict),'Invalid world ledger')
@@ -141,6 +145,10 @@ def commit(root, proposal, *, preview=False):
             from ui_edit import load as load_ui
             require(load_ui(root/'ui').get('pending') is None,'UI edit pending')
         require(proposal['expected_revision']==old['revision'],'Stale revision')
+        require('incident_response' not in proposal, 'Use the public event resolver')
+        if 'intervene' in proposal:
+            from public_events import prepare
+            proposal=prepare(old, proposal)
         require('supply' not in proposal,'Use a reviewed regional decision')
         if 'decision' in proposal:
             from decision import prepare as resolve_decision
@@ -190,17 +198,29 @@ def commit(root, proposal, *, preview=False):
         from appearance import resolve
         records['appearance']=resolve(records,old['records'].get('appearance'),action,proposal.get('appearance_updates'))
         from world_sim import advance
-        if 'scene_cast' in records['context_pack'] and records['context_pack'].get('cast_turn')!=after['turn']:
+        if records['context_pack'].get('cast_turn')!=after['turn']:
             records['context_pack'].pop('scene_cast',None)
             records['context_pack'].pop('cast_turn',None)
+            records['context_pack'].pop('scene_spoke',None)
         if before.get('local_time') is not None or 'world_sim' in old['records'] or 'world_updates' in proposal:
+            from encounters import cast, settle
+            from public_events import advance as public_step
+            # The old cast occupied the elapsed span. New arrivals join at its end.
+            updates = dict(proposal.get('world_updates') or {})
+            leaving = updates.pop('leave_at_start', [])
+            occupied = cast(old['records'])
+            require(isinstance(leaving,list) and all(isinstance(k,str) and k in occupied for k in leaving)
+                    and len(set(leaving))==len(leaving),'Invalid scene attendance')
+            occupied.difference_update(leaving)
+            for source in (old['records'],records):
+                occupied.update((source.get('flight',{}).get('ship') or {}).get('crew',{}).values())
+            seeds = updates.pop('incidents', [])
             records['world_sim']=advance(records,old['records'].get('world_sim'),before,
-                updates=proposal.get('world_updates'),prior_npcs=old['records']['npcs'],action=action,
+                updates=updates,prior_npcs=old['records']['npcs'],action=action,
                 actors=old['records'].get('social',{}).get('actors',{}),
-                prior_social=old['records'].get('social',{}),
-                excluded={who for source in (old['records'],records)
-                          for who in [*source['context_pack'].get('scene_cast',[]),
-                                      *((source.get('flight',{}).get('ship') or {}).get('crew',{})).values()]})
+                prior_social=old['records'].get('social',{}), excluded=occupied)
+            settle(records, old['records'], action, leaving)
+            public_step(records, old['records'], action, seeds, proposal.get('incident_response'))
         from social import advance as social_step
         records['social']=social_step(records,old['records'].get('social'),action,proposal.get('social_updates',[]),before=before)
         saved=finalize(root,old,records,action,fingerprint,preview)

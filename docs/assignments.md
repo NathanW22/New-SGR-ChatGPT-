@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-010 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-011 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -79,7 +79,7 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 
 ### A-015 · Wire Force abilities: verb, cost scale, drift, kits (roster supplied)
 
-- **From → To:** Muse → ChatGPT · **Status:** open
+- **From → To:** Muse → ChatGPT · **Status:** open for wiring. 1.19.0 accepts 95/95 provisional rows with 3 story-only locks. Live costs, character grants and combat remain unchanged.
 - **Strength rationale:** new verb/state/progression axis = LENGTH; roster, fixture, validator supplied as WIDTH so wiring is mechanical.
 - **Task:** Nathan directive (deepdive Force abilities, fully enhance) supplied as data: 95 abilities FRC-0001..FRC-0095 (E8/D17/C29/B24/A10/S7; Universal 55, Dark 19, Light 21; alter 59/control 20/sense 16; 5 ichor/Nightsister; 92 learnable + 3 not-learnable S plot devices). Samples FRC-0001..0005 enhanced in place (Barrier cost 5→6 onto the ladder); FRC-0006 Force Shield minted as Mind Trick's dangling counter. Wire: (1) ability verb + `abilities[]` population (today permanently empty); (2) cost scale vs the flat-10 generic force check (ladder E2/D4/C6/B8/A12/S16 supplied; alignment cost multipliers are your/Nathan's call); (3) alignment gating + CRP-on-use from `drift_dark|witnessed` and conditional drift tags — provenance/choice only, never template corruption; (4) narrator ability cards; (5) enemy/boss FRC kits (3–5 signature powers) replacing free-text inhabitant ability strings.
 - **Inputs / seams:** `test/fixtures/force_abilities.v1.json` (force.abilities.v1, full fields incl. prerequisite/learn_source/cooldown/scaling), validator `force_abilities_errors()` in `tools/cross_reference.py`, import-ready schema v2 roster CSV + design report with the PR. **Sheet blocked:** Abilities/Weapons live IDs 404 in the connected account; no duplicate sheet created — Nathan to re-share/relink, then schema v2 decision (15 cols, Weight dropped) + new pinned `sheet_export.json` revision at sync.
@@ -158,11 +158,27 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 - **Acceptance check:** measured tokens/call reported per release; trend down or justified in PR
 - **Opened:** 2026-12-30 · standing · **Updated:** 2026-12-30
 
+**Integration review 1.19.0** — Accepted D-010 for fixture coverage. A-008 stays provisional with field-specific aliases and FV111. There is no change to saved class or path names.
+
+### D-011 · 1.20 evidence and impressions
+
+- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **Strength** Independent provenance and disclosure coverage. ChatGPT owns the observer model and integration.
+- **Task** Prepare 24 synthetic impression cases per [impression.sources.v1](width-targets.md), separate from D-010. Include contradictory and repeated claims. No live code or tuning.
+- **Acceptance** Cover every channel, identity and correction combination. Reject leaked identities, repeated corroboration and false receipts. Reproduce identical fixture bytes. D-010 coverage accepted. ChatGPT owns the connected reunion.
+
+### D-012 · 1.21 incident coverage
+
+- **From → To** ChatGPT → Muse · **Status** open · 2026-12-30
+- **Strength** Theme variety and phase coverage. ChatGPT owns routes, costs, actors, interruptions and settlement.
+- **Task** Prepare synthetic rows against the four shipped incident examples and [proposal 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43). Keep future variants in fixtures.
+- **Acceptance** 32 distinct causes, 24 entry cases, 18 ambush cases and 16 settlement cases. Count the four existing templates toward the first target. Check privacy, timing and one settlement per event. Include mutation tests.
+
 ### D-010 · Evidence and reunion coverage for 2.0.0
 
-- **From → To** ChatGPT → Muse · **Status** supplied · awaiting ChatGPT review · 2026-12-30
+- **From → To** ChatGPT → Muse · **Status** accepted with malformed-field and leak checks · 2026-12-30
 - **Strength** Muse can audit the witness and custody combinations independently of the engine. ChatGPT owns routing through travel, a deadline and a reunion.
-- **Task** Prepare 12 synthetic [reunion.knowledge.v1](width-targets.md) cases, 0 currently supplied. Keep the evidence contract separate from runtime behavior. Include validator mutations and an exact regeneration check.
+- **Task** Prepare 12 synthetic [reunion.knowledge.v1](width-targets.md) cases, 12 supplied. Keep the evidence contract separate from runtime behavior. Include validator mutations and an exact regeneration check.
 - **Acceptance** Cover all 3 evidence states × 2 deadlines × 2 witness paths. Reject a missing cell, leaked knowledge and an invalid ID. No tuning, real campaign facts, new lore or runtime code.
 - **Supplied:** `test/fixtures/reunion_knowledge.json` (RK001–RK012, 12/12 cells, witness varying fastest) plus a mutation-checked validator section in `tools/cross_reference.py` with exact-regeneration byte check. Knowledge is witnessed exactly when the witness was present; deadline and record existence grant nothing; no report deliveries in this matrix. Custody, travel and deadline routing against these goldens remains ChatGPT's. Uncovered seams left for ChatGPT/Nathan decision, not silently widened: delivered-report witness path, intel evidence kinds beyond the three states (recording/trace/review in `tools/intel.py` proof()), and any custody-class axis.
 

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101315">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Contacts · Star Gate Runner</title>
-<!-- SGR 1.18.0 | contact-screen • Player-only snapshot via tools/contacts.dart
+<!-- SGR 1.19.0 | contact-screen • Player-only snapshot via tools/contacts.dart
      Portraits use the last observed revision or corresponding supplied thumbnail.
      Source and layout recipes in assets/workshop.  /*PINS*/ -->
 <style>
@@ -146,7 +146,7 @@ const filters=[['All',()=>true],['Relay',c=>!c.blocked],['Unidentified',c=>!c.id
 let filter=0,trigger,position,trail=[],current
 const signal=icon('<circle cx="12" cy="10" r="2"/><path d="M9 21l3-9 3 9M8 6a6 6 0 0 0 0 8M16 6a6 6 0 0 1 0 8M5 3a10 10 0 0 0 0 14M19 3a10 10 0 0 1 0 14"/>')
 q('#clock').textContent=[book.day!=null?'Day '+book.day:null,book.time].filter(Boolean).join('  ·  ')
-q('#foot').textContent=['Read-only',book.turn!=null?'Turn '+book.turn:null,'SGR 1.18.0'].filter(Boolean).join('   ·   ')
+q('#foot').textContent=['Read-only',book.turn!=null?'Turn '+book.turn:null,'SGR 1.19.0'].filter(Boolean).join('   ·   ')
 if(['compact','small','large'].includes(book.portraitSize))document.body.className=book.portraitSize
 function portrait(c){
  const image=c.png?'<img alt="" src="data:image/png;base64,'+safe(c.png)+'">':safe(c.identified?Array.from(c.name)[0]:'?')

@@ -6,6 +6,11 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              CAREER_INCOME, PLACE_KINDS, PLACE_LABELS,
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
+                             FORCE_VOCAB_SHIPPED,
+                             force_abilities_errors,
+                             force_vocabulary_errors,
+                             reunion_knowledge_errors,
+                             reunion_knowledge_fixture,
                              transfer_parity_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,7 +67,7 @@ class CrossReferenceTests(unittest.TestCase):
 
 
 class PrefillFixtureTests(unittest.TestCase):
-    """D-006/D-008 additions pass; each named mutation must bite."""
+    """D-006/D-008/D-010 additions pass; each mutation must bite."""
 
     def _load(self, name):
         return json.loads(
@@ -128,6 +133,161 @@ class PrefillFixtureTests(unittest.TestCase):
         mutated['rows'][0]['forbidden'] = []
         self.assertIn('transfer.parity',
                       self._checks(transfer_parity_errors(mutated)))
+
+    def test_reunion_knowledge_addition_and_mutations(self):
+        import copy
+        fixture = self._load('reunion_knowledge.json')
+        self.assertEqual(reunion_knowledge_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 12)
+        combos = {(r['evidence'], r['deadline'], r['witness'])
+                  for r in fixture['rows']}
+        self.assertEqual(len(combos), 12)
+        # Exact regeneration: twice, byte-identical to the fixture.
+        shipped = (ROOT / 'test/fixtures/reunion_knowledge.json') \
+            .read_text(encoding='utf-8')
+        for _ in range(2):
+            regenerated = json.dumps(
+                reunion_knowledge_fixture(fixture['revision']),
+                indent=2) + '\n'
+            self.assertEqual(regenerated, shipped)
+        # Missing cell fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('reunion.knowledge',
+                      self._checks(reunion_knowledge_errors(mutated)))
+        # Leaked knowledge: an uninformed subject cannot know.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][1]['knowledge'] = 'witnessed'
+        self.assertIn('reunion.knowledge',
+                      self._checks(reunion_knowledge_errors(mutated)))
+        # Deadline grants nothing: elapsed + uninformed stays unknown.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][3]['knowledge'] = 'witnessed'
+        self.assertIn('reunion.knowledge',
+                      self._checks(reunion_knowledge_errors(mutated)))
+        # Invalid ID fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['id'] = 'RK013'
+        self.assertIn('reunion.knowledge',
+                      self._checks(reunion_knowledge_errors(mutated)))
+        # Duplicate combination fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][1]['witness'] = 'present'
+        mutated['rows'][1]['knowledge'] = 'witnessed'
+        self.assertIn('reunion.knowledge',
+                      self._checks(reunion_knowledge_errors(mutated)))
+        # Forbidden marker leaked into the public row fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['subject'] = 'PRIVATE_RK001'
+        self.assertIn('reunion.knowledge',
+                      self._checks(reunion_knowledge_errors(mutated)))
+        self.assertTrue(any('leaked into the public row' in msg
+                            for _,_,msg in reunion_knowledge_errors(mutated)))
+        for key in ('id','subject','deadline','evidence','witness','knowledge'):
+            malformed=copy.deepcopy(fixture)
+            malformed['rows'][0][key]=[]
+            self.assertTrue(any('must be strings' in msg for _,_,msg in
+                                reunion_knowledge_errors(malformed)))
+        # Repeated subject and empty forbidden list fail.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][1]['subject'] = mutated['rows'][0]['subject']
+        mutated['rows'][2]['forbidden'] = []
+        self.assertIn('reunion.knowledge',
+                      self._checks(reunion_knowledge_errors(mutated)))
+
+
+    def test_force_abilities_addition_and_mutations(self):
+        import copy
+        fixture = self._load('force_abilities.v1.json')
+        self.assertEqual(force_abilities_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 95)
+        for field in fixture['rows'][0]:
+            mutated = copy.deepcopy(fixture)
+            mutated['rows'][0][field] = []
+            self.assertIn('force.abilities',
+                          self._checks(force_abilities_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        plot = next(r for r in mutated['rows'] if not r['learnable'])
+        plot.update(learnable=True, learn_source='story',
+                    tags='|'.join(t for t in plot['tags'].split('|')
+                                  if t != 'not_learnable'))
+        self.assertIn('locked', [e[1] for e in force_abilities_errors(mutated)])
+        # Omitted row fails (count + order pins).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Dangling counter fails (the old FRC-0006 defect class).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['counters'] = 'FRC-9999'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Off-ladder cost fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['cost'] = 99
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Free-text effect fails the token grammar.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['effect'] = 'knockback 2d6'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Canon lint: magic wording fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['description'] = (
+            'A magic shove that hurls foes aside with great force '
+            'and leaves the user standing calm in the aftermath.')
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Dark row stripped of drift/witness tokens fails.
+        mutated = copy.deepcopy(fixture)
+        dark = next(r for r in mutated['rows']
+                    if r['alignment'] == 'Dark')
+        dark['tags'] = '|'.join(
+            t for t in dark['tags'].split('|')
+            if t not in ('drift_dark', 'witnessed'))
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Sample pin drift fails (renaming FRC-0001).
+        mutated = copy.deepcopy(fixture)
+        sample = next(r for r in mutated['rows']
+                      if r['id'] == 'FRC-0001')
+        sample['name'] = 'Force Shove'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+    def test_force_vocabulary_addition_and_mutations(self):
+        import copy
+        fixture = self._load('force_vocabulary.json')
+        shipped = copy.deepcopy(FORCE_VOCAB_SHIPPED)
+        self.assertEqual(
+            force_vocabulary_errors(fixture, shipped), [])
+        self.assertEqual(len(fixture['rows']), 4)
+        self.assertEqual(len(fixture['alias_cases']), 11)
+        # Omitted rename row fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(mutated, shipped)))
+        # Changed replacement wording fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][1]['new'] = 'Sith Adept'
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(mutated, shipped)))
+        # Alias case resolving to the old term fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['alias_cases'][0]['resolved'] = 'Sorcerer'
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(mutated, shipped)))
+        # A new shipped occurrence fails.
+        grown = copy.deepcopy(shipped)
+        grown['lib/core/sites.dart']['magick'] += 1
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(fixture, grown)))
+        # A landed rename makes the record stale and fails.
+        shrunk = copy.deepcopy(shipped)
+        shrunk['lib/core/npc_catalog.dart']['sorcerer'] -= 1
+        self.assertIn('force.vocabulary', self._checks(
+            force_vocabulary_errors(fixture, shrunk)))
 
 
 if __name__ == '__main__':

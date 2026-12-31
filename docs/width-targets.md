@@ -6,9 +6,17 @@ These are proposed coverage targets for Muse. Counts refer to the named fixture 
 
 Submit each JSON file under `test/fixtures/` with `schema` equal to the exact contract name below, `source` set to the reviewed source path, `revision` the source commit, and `rows` a list. IDs are permanent, unique within the file and never recycled. Use UTF-8, pipe-separated tags where specified and exact case. Include an addition and a failing mutation for each validator in the same PR. Regenerate twice and compare bytes. Never send these tables to a narrator.
 
+## impression.sources.v1
+
+D-011 · 1.20.0 · 0/24 · `test/fixtures/impression_sources.json` · source `tools/social.py`. IS001–IS024, full product of channel (witness, independent, echo, failed), identity (recognized, suspected, masked) and correction (unchanged, corrected). Row fields id, channel, identity, correction, origin, recipient, receipt, allowed, forbidden. Synthetic tokens only. A failed report supplies no knowledge. An echo keeps its origin. Masked identities stay protected. Accept corrections only with evidence of delivery.
+
+## public_event.v1
+
+D-012 · 1.21.0 · 4/32 live templates at `assets/public_events.json`. Stable PE plus three digits, unique. Each row carries site, warning, duration, trace, sign, active, aftermath, option, minutes, item and result. All times in positive integer campaign minutes. Use an existing gear name or null. Preserve PE001–PE004 and their site vocabulary. Reserve new site types for provisional fixtures. See [issue 43](https://github.com/NathanW22/New-SGR-ChatGPT-/issues/43) for the 58 remaining test combinations across entry, ambush and settlement. Name each fixture after its contract, with source `tools/public_events.py`.
+
 ## reunion.knowledge.v1
 
-D-010 · 2.0.0 · 12/12 supplied, awaiting ChatGPT review · `test/fixtures/reunion_knowledge.json` · source `tools/intel.py`. Assign RK001–RK012 in the order below with witness varying fastest. Provide a distinct synthetic subject token and a forbidden private marker per case. The subject knows only their own observation or the delivered report. The deadline alone grants no knowledge. The existence of a record does not imply the subject possesses it.
+D-010 · 2.0.0 · 12/12 verified · `test/fixtures/reunion_knowledge.json` · source `tools/intel.py`. Assign RK001–RK012 in the order below with witness varying fastest. Provide a distinct synthetic subject token and a forbidden private marker per case. The subject knows only their own observation or the delivered report. The deadline alone grants no knowledge. The existence of a record does not imply the subject possesses it.
 
 | Field | Allowed values |
 |---|---|

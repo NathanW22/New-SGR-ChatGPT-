@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.19.0 handoff
+
+Read [Coming back](docs/encounters.md) before handling a returning NPC, public incident or appointment. Record the confirmed cast and direct exchanges. Use private spotlight differences only to inform plausible behavior. Choose occasional public settings from established scene facts. Do not force a player to start an incident through a menu. An elapsed appointment alone leaves the mission outcome unresolved.
+
 ## 1.18.0 handoff
 
 Use [the recovery guide](docs/recovery.md) for damaged saves. Diagnose without advancing gameplay. Never infer an unrecorded turn. Keep the original and check the rebuilt copy before resuming. Muse owns D-010 for the 2.0.0 journey. ChatGPT owns integration and the cross-host test.

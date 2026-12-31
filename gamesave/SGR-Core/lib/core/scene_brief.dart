@@ -129,6 +129,7 @@ Brief decisionBrief(Map snapshot) {
       for (final k in ['title', 'objective', 'location', 'meeting'])
         if (m[k] is String && (m[k] as String).trim().isNotEmpty) k: m[k],
       if (when != null && now != null) 'minutesUntilMeeting': when - now,
+      if (when != null && now != null && now > when) 'window': 'elapsed',
       if (estimate is int && estimate > 0 && m['briefcase_secured'] != true)
         'reportedDepartureEstimateSeconds': estimate,
     };
@@ -172,6 +173,11 @@ Brief decisionBrief(Map snapshot) {
     if (scene['objective'] is String) 'objective': scene['objective'],
     'resolveFirst': blocks,
     'missionNotes': missions,
+    if (blocks.isEmpty &&
+        r['world_sim']?['localEvents']?['site'] == scene['loc'] &&
+        r['world_sim']?['localEvents']?['minute'] == now)
+      'nearby':
+          _texts(r['world_sim']?['localEvents']?['cues']).take(2).toList(),
     'openPromises': obligations,
     if (intelligence['investigations'] is Map)
       'caseNotes': caseLines(intelligence),
@@ -214,6 +220,7 @@ String briefText(Brief view) {
   final lines = <String>[
     "${view['location']} · Day ${view['day']} · ${view['time'] ?? 'time unknown'}",
     if (view['objective'] != null) view['objective'],
+    for (final cue in view['nearby'] ?? const []) 'Nearby · $cue',
     for (final block in view['resolveFirst']) 'Resolve first · $block',
     for (final m in view['missionNotes']) ...[
       if (m['title'] != null || m['objective'] != null)

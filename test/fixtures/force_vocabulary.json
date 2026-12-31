@@ -59,6 +59,12 @@
       "id": "FV110",
       "input": "sorcerer",
       "resolved": "sorcerer"
+    },
+    {
+      "field": "path",
+      "id": "FV111",
+      "input": "Sorcerer",
+      "resolved": "Sorcerer"
     }
   ],
   "revision": "e3fa50af4116e396b521cece27e1996370d7e3a9",

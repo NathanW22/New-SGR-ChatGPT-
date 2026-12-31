@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<!-- SGR / ninth-berth-1180. tools/ninth_berth.py builds both decisions with the campaign resolver.
-Derived from field-trial-1180 for the six choices and narrator handoff. See assets/workshop for exact source and stamps. -->
-<title>The Ninth Berth · SGR 1.18.0</title>
+<!-- SGR / ninth-berth-1190. tools/ninth_berth.py builds both decisions with the campaign resolver.
+Derived from field-trial-1190 for the six choices and narrator handoff. See assets/workshop for exact source and stamps. -->
+<title>The Ninth Berth · SGR 1.19.0</title>
 <style>
 :root{color-scheme:dark;--amber:#f6c67c;--ice:#96e7da;--mist:#b3c0c8;--rule:#30424c}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0,#143038,transparent 58%),#090f15;color:#f5f3ed;font:16px/1.55 system-ui,sans-serif}
@@ -19,7 +19,7 @@ button:focus-visible,textarea:focus-visible,button:hover{outline:2px solid var(-
 #actions small{font-size:11px;letter-spacing:.6px}details{margin:14px 0 24px;padding:13px 16px;border:1px dashed #45616c;border-radius:8px}summary{cursor:pointer;color:var(--amber)}textarea{width:100%;margin:10px 0;cursor:text;resize:vertical}footer{padding-top:16px;border-top:1px solid var(--rule);color:var(--mist);font-size:10px}#hint{font-size:13px;color:var(--mist)}
 @media(max-width:680px){#actions{grid-template-columns:1fr}#orbit{width:55%;opacity:.29}#hero{padding-top:22px}#actions button{padding:14px}header{font-size:11px}}
 </style></head><body><main>
-<header>SGR　/　1.18.0　·　Field story<button id="reset">Restart</button></header>
+<header>SGR　/　1.19.0　·　Field story<button id="reset">Restart</button></header>
 <section id="hero">
 <svg id="orbit" viewBox="0 0 300 195" aria-hidden="true" fill="none">
 <defs><radialGradient id="moon" cx=".86" cy=".27" r=".86"><stop stop-color="#91cbbe"/><stop offset=".56" stop-color="#34747a"/><stop offset="1" stop-color="#13252f"/></radialGradient></defs>
@@ -77,7 +77,7 @@ el('back').onclick=()=>{if(end)end=null;else route=null;render();scrollTo(0,0)};
 el('copy').onclick=async()=>{
  const text=el('draft').value.trim();
  if(!text){el('draft').focus();return}
- const prompt=['SGR 1.18.0 · The Ninth Berth · isolated exercise',el('scene').textContent,route?.title||'',el('story').textContent,el('log').innerText,'My action — '+text].join('\n');
+ const prompt=['SGR 1.19.0 · The Ninth Berth · isolated exercise',el('scene').textContent,route?.title||'',el('story').textContent,el('log').innerText,'My action — '+text].join('\n');
  try{await navigator.clipboard.writeText(prompt);el('hint').textContent='Copied for your narrator.'}
  catch{el('draft').value=prompt;el('draft').select();el('hint').textContent='Copy the selected text for your narrator.'}
 };

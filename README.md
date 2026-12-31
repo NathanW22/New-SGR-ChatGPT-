@@ -1,8 +1,12 @@
-# Star Gate Runner · 1.18.0
+# Star Gate Runner · 1.19.0
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.19.0
+
+[Coming back](docs/encounters.md) records confirmed NPC visits and direct exchanges. Practice earned before an arrival survives long time jumps. Public incidents can advance while you are away. Try `python3 -B SGR.py events demo freight` in a separate extraction for both outcomes without changing your campaign. The complete ZIP restores repeated workshop files locally on first launch.
 
 ## New in 1.18.0
 
@@ -64,7 +68,7 @@ The [data authoring guide](docs/data-authoring.md) accompanies eight pressure ca
 
 ## New in 1.10.0
 
-The [scene brief](docs/scene-brief.md) connects the saved decision to timed mission notes, inventory checks, outstanding promises and evidence. Open `/brief` in linked Play or run `python3 -B SGR.py brief --text` in the extracted game. The [approved release plan](ROADMAP.md) now runs through 1.18.0 and The Living Galaxy.
+The [scene brief](docs/scene-brief.md) connects the saved decision to timed mission notes, inventory checks, outstanding promises and evidence. Open `/brief` in linked Play or run `python3 -B SGR.py brief --text` in the extracted game. The [approved release plan](ROADMAP.md) now runs through 1.22.0 and The Living Galaxy.
 
 ## New in 1.9.1
 
@@ -190,7 +194,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.18.0 release verification
+## SGR 1.19.0 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

@@ -1,6 +1,6 @@
 # SGR vocabulary and secrecy surfaces
 
-> Stamp: last reviewed against main 1.18.0+36 (3dcb2b1), 2026-12-30.
+> Stamp: last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30.
 
 Single source for the vocabularies that used to be documented in
 three places or none. `tools/cross_reference.py` checks the shipped
@@ -150,8 +150,8 @@ Ritualist does not silently gain SITH eligibility. Sith Alchemist
 stays: Sith alchemy is in-universe vocabulary, not a magic term.
 Witch/Witches stay for the same reason (Witches of Dathomir).
 
-Alias contract for saved strings (fixture FV101–FV110): an exact,
-case-sensitive old value resolves to the new value; the new value
+Alias contract for saved strings (fixture FV101–FV111): an exact,
+case-sensitive old value in its owning field resolves to the new value; the new value
 and every unrelated value resolve to themselves, so lowercase
 free-text mentions are never rewritten. The validator also pins
 the exact shipped magick/sorcerer occurrence counts per surface

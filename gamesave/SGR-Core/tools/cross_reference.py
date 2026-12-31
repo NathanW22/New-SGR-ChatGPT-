@@ -17,7 +17,8 @@ decision), crate-theme resolution, vocabulary/secrecy agreement,
 the shipped-table fixture, doc stamps, and the Batch A
 context-diet fixture (selection goldens, delta envelope, ledger,
 salvage corpus, unified policy), the engine input fixtures, and the
-portrait observation fixture (D-007 synthetic 5x4 matrix). It
+portrait observation fixture (D-007 synthetic 5x4 matrix), and the
+reunion knowledge fixture (D-010 synthetic 3x2x2 matrix). It
 parses Dart/Python/JSON data files as text (no imports of game code)
 so it can run anywhere.
 
@@ -411,6 +412,56 @@ TRANSFER_APPROVED = {
 }
 
 
+# A-008 force.vocabulary.v1: Force/ichor wording draft accepted for
+# 1.17 (docs/assignments.md). ChatGPT: draft wording, preserve legacy
+# IDs, test aliases before renaming. The four old values below are
+# still the shipped catalog/site strings; renaming them touches the
+# Dispatch closure (rebuild + fingerprint, LENGTH) and saved
+# class/path/foe-family strings (alias resolution on load), so this
+# record pins the replacement wording and the exact shipped counts.
+# Any new magick/sorcerer occurrence fails; a count dropping below
+# the record means a rename landed and the record is stale.
+# value: (old, new, kind, owner)
+FORCE_VOCAB_APPROVED = {
+    'FV001': ('Sorcerer', 'Dark Ritualist', 'class', 'SITH'),
+    'FV002': ('Sith Sorcerer', 'Sith Ritualist', 'class', 'SITH'),
+    'FV003': ('Dathomiri Magick', 'Dathomiri Ichor', 'path', 'NIGH'),
+    'FV004': ('magick-twisted sentries', 'ichor-twisted sentries',
+              'foe-family', 'LOC005'),
+}
+# Exact magick/sorcerer occurrence counts in shipped surfaces at
+# 1.18.0+36 (e3fa50a). Historical docs (update-proposal), the
+# gamesave mirror and assets/workshop archives are excluded: they
+# are provenance records, never edited. Compiled HTML counts are
+# the Dispatch/NPC-compiler/portrait-studio builds of the lib rows.
+FORCE_VOCAB_SHIPPED = {
+    'lib/core/npc_catalog.dart': {'magick': 1, 'sorcerer': 2},
+    'lib/core/inhabitants.dart': {'magick': 1, 'sorcerer': 0},
+    'lib/core/sites.dart': {'magick': 1, 'sorcerer': 0},
+    'SGR-Gate-Dispatch.html': {'magick': 3, 'sorcerer': 2},
+    'docs/SGR-NPC-Compiler.html': {'magick': 2, 'sorcerer': 4},
+    'docs/SGR-Portrait-Studio.html': {'magick': 1, 'sorcerer': 2},
+    'tools/preview/npc-original.html': {'magick': 1, 'sorcerer': 2},
+}
+# Alias resolution contract for saved strings: exact, case-sensitive
+# old value resolves to the new value; the new value and every
+# unrelated value resolve to themselves (FV110 pins case-sensitivity
+# so a lowercase free-text mention is never rewritten).
+FORCE_VOCAB_ALIASES = {
+    'FV101': ('class', 'Sorcerer', 'Dark Ritualist'),
+    'FV102': ('class', 'Sith Sorcerer', 'Sith Ritualist'),
+    'FV103': ('class', 'Dark Ritualist', 'Dark Ritualist'),
+    'FV104': ('class', 'Sith Ritualist', 'Sith Ritualist'),
+    'FV105': ('path', 'Dathomiri Magick', 'Dathomiri Ichor'),
+    'FV106': ('path', 'Dathomiri Ichor', 'Dathomiri Ichor'),
+    'FV107': ('foe-family', 'magick-twisted sentries',
+              'ichor-twisted sentries'),
+    'FV108': ('foe-family', 'ichor-twisted sentries',
+              'ichor-twisted sentries'),
+    'FV109': ('class', 'Warrior', 'Warrior'),
+    'FV110': ('class', 'sorcerer', 'sorcerer'),
+    'FV111': ('path', 'Sorcerer', 'Sorcerer'),
+}
 def _fixture_envelope_errors(fixture, schema, source, check_name):
     errors = []
     if not isinstance(fixture, dict):
@@ -603,6 +654,514 @@ def transfer_parity_errors(fixture):
                            f'retry each appear at least once per direction'))
     for row_id in sorted(set(TRANSFER_APPROVED) - seen_ids):
         errors.append((name, row_id, f'omitted approved transfer {row_id}'))
+    return errors
+
+
+# reunion.knowledge.v1 pins one synthetic case per evidence x deadline
+# x witness cell (D-010, 2.0.0). Source: tools/intel.py. The subject
+# knows only their own observation or a delivered report; this first
+# matrix has no report deliveries, so knowledge is witnessed exactly
+# when the witness was present and unknown otherwise. Neither the
+# deadline nor the existence of a record grants knowledge. ChatGPT
+# owns routing through custody, travel and time against these
+# expected-knowledge goldens; no runtime code reads the fixture.
+REUNION_EVIDENCE = ('original', 'duplicate', 'testimony')
+REUNION_DEADLINES = ('ahead', 'elapsed')
+REUNION_WITNESSES = ('present', 'uninformed')
+REUNION_ROW_KEYS = {'id', 'evidence', 'deadline', 'witness',
+                    'knowledge', 'subject', 'forbidden'}
+
+
+def reunion_knowledge_fixture(revision):
+    """Canonical D-010 fixture for a source revision. Pure: no I/O.
+
+    RK001-RK012 in evidence, then deadline, then witness order with
+    witness varying fastest (docs/width-targets.md). Regenerating
+    twice and comparing bytes is the exact regeneration check.
+    """
+    rows = []
+    number = 0
+    for evidence in REUNION_EVIDENCE:
+        for deadline in REUNION_DEADLINES:
+            for witness in REUNION_WITNESSES:
+                number += 1
+                rows.append({
+                    'id': f'RK{number:03d}',
+                    'evidence': evidence,
+                    'deadline': deadline,
+                    'witness': witness,
+                    'knowledge': ('witnessed' if witness == 'present'
+                                  else 'unknown'),
+                    'subject': f'synthetic-{number:02d}',
+                    'forbidden': [f'PRIVATE_RK{number:03d}'],
+                })
+    return {'schema': 'reunion.knowledge.v1',
+            'source': 'tools/intel.py',
+            'revision': revision,
+            'rows': rows}
+
+
+def reunion_knowledge_errors(fixture):
+    """D-010 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'reunion.knowledge'
+    errors = _fixture_envelope_errors(
+        fixture, 'reunion.knowledge.v1', 'tools/intel.py', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != 12:
+        errors.append((name, 'rows',
+                       f'reunion knowledge must hold 12 rows, '
+                       f'got {len(rows)}'))
+    canonical = {row['id']: row for row in
+                 reunion_knowledge_fixture('')['rows']}
+    seen_ids, seen_combos, seen_subjects, seen_markers = (
+        set(), set(), set(), set())
+    for position, row in enumerate(rows, start=1):
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'reunion row must be an object'))
+            continue
+        row_id = row.get('id')
+        if not all(isinstance(row.get(k),str) for k in REUNION_ROW_KEYS-{'forbidden'}):
+            errors.append((name, str(position), 'reunion scalar fields must be strings'))
+            continue
+        if set(row) != REUNION_ROW_KEYS:
+            errors.append((name, str(row_id),
+                           'reunion row keys must be exactly id, '
+                           'evidence, deadline, witness, knowledge, '
+                           'subject, forbidden'))
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'RK\d{3}', row_id)
+                and row_id in canonical):
+            errors.append((name, str(row_id),
+                           'id must be RK001 through RK012'))
+        if row_id in seen_ids:
+            errors.append((name, str(row_id), 'duplicate reunion id'))
+        seen_ids.add(row_id)
+        if row_id != f'RK{position:03d}':
+            errors.append((name, str(row_id),
+                           'rows must stay in RK001-RK012 order '
+                           '(witness varying fastest)'))
+        evidence = row.get('evidence')
+        deadline = row.get('deadline')
+        witness = row.get('witness')
+        knowledge = row.get('knowledge')
+        if evidence not in REUNION_EVIDENCE:
+            errors.append((name, str(row_id),
+                           f'unknown evidence {evidence!r}; states '
+                           f'are {list(REUNION_EVIDENCE)}'))
+        if deadline not in REUNION_DEADLINES:
+            errors.append((name, str(row_id),
+                           f'unknown deadline {deadline!r}'))
+        if witness not in REUNION_WITNESSES:
+            errors.append((name, str(row_id),
+                           f'unknown witness path {witness!r}'))
+        combo = (evidence, deadline, witness)
+        if combo in seen_combos:
+            errors.append((name, str(row_id),
+                           f'duplicate combination {evidence} x '
+                           f'{deadline} x {witness}'))
+        seen_combos.add(combo)
+        # Leaked knowledge: presence is the only knowledge source in
+        # this matrix. An uninformed subject who somehow knows, or a
+        # present witness who does not, breaks the contract; the
+        # deadline and the record's existence grant nothing.
+        expected_knowledge = {'present': 'witnessed',
+                              'uninformed': 'unknown'}.get(witness)
+        if expected_knowledge is not None \
+                and knowledge != expected_knowledge:
+            errors.append((name, str(row_id),
+                           f'{witness} witness knowledge must be '
+                           f'{expected_knowledge}, not {knowledge!r}; '
+                           f'no report delivery exists in this matrix'))
+        subject = row.get('subject')
+        if not (isinstance(subject, str)
+                and re.fullmatch(r'synthetic-\d{2}', subject)):
+            errors.append((name, str(row_id),
+                           'subject must be a synthetic-NN token; '
+                           'no real campaign facts'))
+        if subject in seen_subjects:
+            errors.append((name, str(row_id),
+                           f'subject {subject!r} repeats across rows'))
+        seen_subjects.add(subject)
+        forbidden = row.get('forbidden')
+        if not (isinstance(forbidden, list) and forbidden
+                and all(isinstance(m, str)
+                        and re.fullmatch(r'[A-Z][A-Z0-9_]+', m)
+                        for m in forbidden)):
+            errors.append((name, str(row_id),
+                           'forbidden must be a nonempty list of '
+                           'private marker strings'))
+        else:
+            if len(set(forbidden)) != len(forbidden):
+                errors.append((name, str(row_id),
+                               'forbidden markers must be distinct'))
+            public = json.dumps(
+                {k: v for k, v in row.items() if k != 'forbidden'})
+            for marker in forbidden:
+                if marker in seen_markers:
+                    errors.append((name, str(row_id),
+                                   f'forbidden marker {marker} '
+                                   f'repeats across rows'))
+                seen_markers.add(marker)
+                if marker in public:
+                    errors.append((name, str(row_id),
+                                   f'forbidden marker {marker} '
+                                   f'leaked into the public row'))
+        pinned = canonical.get(row_id)
+        if pinned is not None and row != pinned:
+            errors.append((name, str(row_id),
+                           'row differs from the approved ID pin '
+                           '(evidence/deadline/witness/knowledge/'
+                           'subject/forbidden)'))
+    expected = {(e, d, w) for e in REUNION_EVIDENCE
+                for d in REUNION_DEADLINES
+                for w in REUNION_WITNESSES}
+    for evidence, deadline, witness in sorted(expected - seen_combos):
+        errors.append((name, f'{evidence}|{deadline}|{witness}',
+                       f'missing cell {evidence} x {deadline} x '
+                       f'{witness}'))
+    for row_id in sorted(set(canonical) - seen_ids):
+        errors.append((name, row_id,
+                       f'omitted approved reunion case {row_id}'))
+    return errors
+
+
+# force.abilities.v1 (A-015): the full Force ability roster pre-fill.
+# 95 rows (E8/D17/C29/
+# B24/A10/S7;
+# Universal 55, Dark 19,
+# Light 21; 5 ichor/Nightsister variants;
+# 92 learnable, 3 not-learnable plot devices) ahead of
+# any ability verb: mechanics.abilities is still permanently empty and the
+# generic force check still costs a flat 10 FP, so wiring is LENGTH
+# (ChatGPT). The Abilities sheet is unreachable (live IDs 404), so this
+# fixture + the schema v2 roster CSV are the record; no row traces to
+# sheet_export.json beyond the five enhanced samples FRC-0001..0005, and
+# FRC-0006 is minted as Mind Trick's formerly dangling counter. Corruption
+# is provenance-based: dark rows carry drift_dark|witnessed tags and no
+# row carries a template corruption stat.
+FORCE_ABILITY_COUNT = 95
+FORCE_ABILITY_ID_ORDER = (
+    'FRC-0007', 'FRC-0008', 'FRC-0009', 'FRC-0010', 'FRC-0011', 'FRC-0012',
+    'FRC-0013', 'FRC-0092', 'FRC-0001', 'FRC-0014', 'FRC-0015', 'FRC-0016',
+    'FRC-0017', 'FRC-0018', 'FRC-0019', 'FRC-0020', 'FRC-0021', 'FRC-0022',
+    'FRC-0023', 'FRC-0024', 'FRC-0025', 'FRC-0026', 'FRC-0075', 'FRC-0076',
+    'FRC-0095', 'FRC-0002', 'FRC-0004', 'FRC-0005', 'FRC-0006', 'FRC-0027',
+    'FRC-0028', 'FRC-0029', 'FRC-0030', 'FRC-0031', 'FRC-0032', 'FRC-0033',
+    'FRC-0034', 'FRC-0035', 'FRC-0036', 'FRC-0037', 'FRC-0038', 'FRC-0040',
+    'FRC-0041', 'FRC-0042', 'FRC-0043', 'FRC-0044', 'FRC-0074', 'FRC-0077',
+    'FRC-0083', 'FRC-0086', 'FRC-0087', 'FRC-0088', 'FRC-0089', 'FRC-0090',
+    'FRC-0003', 'FRC-0039', 'FRC-0045', 'FRC-0046', 'FRC-0047', 'FRC-0048',
+    'FRC-0049', 'FRC-0050', 'FRC-0051', 'FRC-0052', 'FRC-0053', 'FRC-0054',
+    'FRC-0055', 'FRC-0056', 'FRC-0057', 'FRC-0078', 'FRC-0079', 'FRC-0080',
+    'FRC-0081', 'FRC-0082', 'FRC-0084', 'FRC-0085', 'FRC-0091', 'FRC-0093',
+    'FRC-0058', 'FRC-0059', 'FRC-0060', 'FRC-0061', 'FRC-0062', 'FRC-0063',
+    'FRC-0064', 'FRC-0065', 'FRC-0066', 'FRC-0094', 'FRC-0067', 'FRC-0068',
+    'FRC-0069', 'FRC-0070', 'FRC-0071', 'FRC-0072', 'FRC-0073',
+)
+FORCE_ABILITY_TIER_COUNTS = {'E': 8, 'D': 17,
+    'C': 29, 'B': 24, 'A': 10,
+    'S': 7}
+FORCE_ABILITY_ALIGN_MIN = {'Universal': 55,
+    'Dark': 19, 'Light': 21}
+FORCE_ABILITY_DISCIPLINE_MIN = {'alter': 59,
+    'control': 20, 'sense': 16}
+FORCE_ABILITY_COST = {'E': 2, 'D': 4, 'C': 6, 'B': 8, 'A': 12, 'S': 16}
+FORCE_ABILITY_SAMPLES = {
+    'FRC-0001': ('Force Push', 'Universal', 'D', 4),
+    'FRC-0002': ('Mind Trick', 'Universal', 'C', 6),
+    'FRC-0003': ('Force Heal', 'Light', 'B', 8),
+    'FRC-0004': ('Force Choke', 'Dark', 'C', 6),
+    'FRC-0005': ('Force Barrier', 'Universal', 'C', 6),
+    'FRC-0006': ('Force Shield', 'Universal', 'C', 6),
+}
+FORCE_ABILITY_FIELDS = {
+    'id', 'name', 'alignment', 'tier', 'cost', 'effect', 'range',
+    'duration', 'discipline', 'prerequisite', 'learn_source', 'cooldown',
+    'tags', 'description', 'counters', 'scaling', 'learnable'}
+FORCE_ABILITY_TOKEN_RE = r'[a-z][a-z_]*(?::[a-z0-9][a-z0-9_+\-]*)?'
+FORCE_ABILITY_CANON_RE = (
+    r'\b(magic|magick|vader|spell|wizard|sorcerer|knights of the old '
+    r'republic|force unleashed|fallen order|battlefront|infamous|'
+    r'the old republic)\b')
+
+
+def force_abilities_errors(fixture):
+    """A-015 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'force.abilities'
+    errors = _fixture_envelope_errors(
+        fixture, 'force.abilities.v1',
+        'force_abilities_roster.csv (Abilities schema v2 proposal, A-015)',
+        name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != FORCE_ABILITY_COUNT:
+        errors.append((name, 'rows',
+                       f'force abilities must hold '
+                       f'{FORCE_ABILITY_COUNT} rows, got {len(rows)}'))
+    field_types = {'cost': int, 'learnable': bool}
+    for i, row in enumerate(rows):
+        if (not isinstance(row, dict) or set(row) != FORCE_ABILITY_FIELDS
+                or any(type(row[key]) is not field_types.get(key, str)
+                       for key in FORCE_ABILITY_FIELDS)):
+            return errors + [(name, str(i), 'invalid ability fields or types')]
+    locked = {r['id'] for r in rows if not r['learnable']}
+    if locked != {'FRC-0071', 'FRC-0072', 'FRC-0073'} or any(
+            r['tier'] != 'S' for r in rows if r['id'] in locked):
+        errors.append((name, 'locked', 'story-only S abilities changed'))
+    ids = [r.get('id') for r in rows if isinstance(r, dict)]
+    if ids != list(FORCE_ABILITY_ID_ORDER):
+        errors.append((name, 'order',
+                       'row IDs/order drifted from the pinned '
+                       'Tier-sorted (E->S, ID secondary) roster'))
+    id_set = set(ids)
+    seen_names = set()
+    tier_counts, align_counts, disc_counts = {}, {}, {}
+    for row in rows:
+        row_id = row['id']
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'FRC-\d{4}', row_id)):
+            errors.append((name, str(row_id),
+                           'id must be FRC plus four digits'))
+        ability_name = row.get('name')
+        if not (isinstance(ability_name, str) and ability_name.strip()):
+            errors.append((name, str(row_id), 'name must be nonempty'))
+        elif ability_name in seen_names:
+            errors.append((name, str(row_id),
+                           f'duplicate ability name {ability_name!r}'))
+        seen_names.add(ability_name)
+        alignment, tier = row.get('alignment'), row.get('tier')
+        discipline = row.get('discipline')
+        if alignment not in FORCE_ABILITY_ALIGN_MIN:
+            errors.append((name, str(row_id),
+                           f'unknown alignment {alignment!r}'))
+        else:
+            align_counts[alignment] = align_counts.get(alignment, 0) + 1
+        if tier not in FORCE_ABILITY_COST:
+            errors.append((name, str(row_id), f'unknown tier {tier!r}'))
+        else:
+            tier_counts[tier] = tier_counts.get(tier, 0) + 1
+            if row.get('cost') != FORCE_ABILITY_COST[tier]:
+                errors.append((name, str(row_id),
+                               f'cost must follow the ladder '
+                               f'{FORCE_ABILITY_COST} for tier {tier}'))
+        if discipline not in FORCE_ABILITY_DISCIPLINE_MIN:
+            errors.append((name, str(row_id),
+                           f'unknown discipline {discipline!r}'))
+        else:
+            disc_counts[discipline] = disc_counts.get(discipline, 0) + 1
+        if row.get('range') not in ('self', 'touch', 'short', 'medium',
+                                    'long', 'extreme'):
+            errors.append((name, str(row_id),
+                           f"unknown range {row.get('range')!r}"))
+        if row.get('duration') not in ('instant', '1r', 'concentration',
+                                       '1m', '10m', '1h', 'scene'):
+            errors.append((name, str(row_id),
+                           f"unknown duration {row.get('duration')!r}"))
+        if row.get('learn_source') not in (
+                'trainer', 'holocron', 'master', 'tradition_jedi',
+                'tradition_sith', 'tradition_nightsister', 'innate',
+                'story', 'not_learnable'):
+            errors.append((name, str(row_id),
+                           f"unknown learn_source "
+                           f"{row.get('learn_source')!r}"))
+        if row.get('cooldown') not in ('none', '1r', 'scene', '1d'):
+            errors.append((name, str(row_id),
+                           f"unknown cooldown {row.get('cooldown')!r}"))
+        if row.get('scaling') not in ('force_control', 'force_sensitivity',
+                                      'both'):
+            errors.append((name, str(row_id),
+                           f"unknown scaling {row.get('scaling')!r}"))
+        for field in ('prerequisite', 'counters'):
+            ref = row.get(field)
+            if ref != '-' and ref not in id_set:
+                errors.append((name, str(row_id),
+                               f'{field} {ref!r} does not resolve'))
+            if ref == row_id:
+                errors.append((name, str(row_id),
+                               f'{field} must not self-reference'))
+        effect = row.get('effect')
+        if not (isinstance(effect, str) and effect and all(
+                re.fullmatch(FORCE_ABILITY_TOKEN_RE, tok)
+                for tok in effect.split('|'))):
+            errors.append((name, str(row_id),
+                           'effect must be pipe-separated engine tokens '
+                           '(verb or verb:value, lowercase, no spaces)'))
+        tags = row.get('tags')
+        tag_set = set(tags.split('|')) if isinstance(tags, str) else set()
+        if not (isinstance(tags, str) and tags and all(
+                re.fullmatch(r'[a-z][a-z0-9_]*', t)
+                for t in tags.split('|'))
+                and len(tag_set) == len(tags.split('|'))):
+            errors.append((name, str(row_id),
+                           'tags must be distinct lowercase pipe tokens'))
+        if 'force' not in tag_set or discipline not in tag_set:
+            errors.append((name, str(row_id),
+                           'tags must carry force and the discipline'))
+        if alignment == 'Dark' and not {'drift_dark', 'witnessed'} \
+                <= tag_set:
+            errors.append((name, str(row_id),
+                           'dark rows carry drift_dark|witnessed; drift '
+                           'fires on witnessed use, never as a template '
+                           'corruption stat'))
+        if tier in ('A', 'S') and 'master_only' not in tag_set:
+            errors.append((name, str(row_id),
+                           'A/S rows are master_only'))
+        if tier == 'S' and 'story_gated' not in tag_set:
+            errors.append((name, str(row_id), 'S rows are story_gated'))
+        if (row.get('learn_source') == 'not_learnable') != \
+                ('not_learnable' in tag_set):
+            errors.append((name, str(row_id),
+                           'not_learnable source and tag must agree'))
+        if row.get('learnable') is not \
+                (row.get('learn_source') != 'not_learnable'):
+            errors.append((name, str(row_id),
+                           'learnable must mirror learn_source'))
+        if 'ichor' in tag_set and 'nightsister' not in tag_set:
+            errors.append((name, str(row_id),
+                           'ichor rows are Nightsister tradition rows'))
+        description = row.get('description')
+        if not (isinstance(description, str)
+                and 40 <= len(description) <= 320):
+            errors.append((name, str(row_id),
+                           'description must be 1-2 sentences '
+                           '(40-320 chars)'))
+        prose = f"{ability_name} {description}"
+        if re.search(FORCE_ABILITY_CANON_RE, prose, re.I):
+            errors.append((name, str(row_id),
+                           'canon lint: the Force, never magic; no '
+                           'Vader labels; no source titles in game data'))
+        if isinstance(description, str) and '"' in description:
+            errors.append((name, str(row_id),
+                           'no quoted speech in descriptions'))
+        sample = FORCE_ABILITY_SAMPLES.get(row_id)
+        if sample and sample != (ability_name, alignment, tier,
+                                 row.get('cost')):
+            errors.append((name, str(row_id),
+                           'enhanced sample row drifted from its pin'))
+    by_id = {r.get('id'): r for r in rows if isinstance(r, dict)}
+    if by_id.get('FRC-0002', {}).get('counters') != 'FRC-0006':
+        errors.append((name, 'FRC-0002',
+                       "Mind Trick's counter must resolve to FRC-0006 "
+                       '(Force Shield), the minted fill'))
+    if tier_counts != FORCE_ABILITY_TIER_COUNTS:
+        errors.append((name, 'tiers',
+                       f'tier counts {tier_counts} drifted from '
+                       f'{FORCE_ABILITY_TIER_COUNTS}'))
+    for label, counts, minimums in (
+            ('alignment', align_counts, FORCE_ABILITY_ALIGN_MIN),
+            ('discipline', disc_counts, FORCE_ABILITY_DISCIPLINE_MIN)):
+        for key, minimum in minimums.items():
+            if counts.get(key, 0) < minimum:
+                errors.append((name, label,
+                               f'{label} {key} coverage '
+                               f'{counts.get(key, 0)} below {minimum}'))
+    return errors
+def force_vocabulary_errors(fixture, shipped_counts):
+    """A-008 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    shipped_counts maps each FORCE_VOCAB_SHIPPED surface to its
+    {'magick': n, 'sorcerer': n} occurrence counts, measured by the
+    caller so mutations can simulate a new occurrence (excess) and
+    a landed rename (stale record) without touching the tree.
+    """
+    name = 'force.vocabulary'
+    errors = _fixture_envelope_errors(
+        fixture, 'force.vocabulary.v1', 'docs/vocabulary.md', name)
+    if errors:
+        return errors
+    rows = fixture['rows']
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'each row must be an object'))
+            continue
+        row_id = row.get('id')
+        if not isinstance(row_id,str):
+            errors.append((name,'id','expected string ID'))
+            continue
+        if row_id in seen:
+            errors.append((name, str(row_id),
+                           f'duplicate force vocabulary row {row_id}'))
+        seen.add(row_id)
+        approved = FORCE_VOCAB_APPROVED.get(row_id)
+        if approved is None:
+            errors.append((name, str(row_id),
+                           f'unknown force vocabulary row {row_id}'))
+            continue
+        old, new, kind, owner = approved
+        if (row.get('old'), row.get('new'), row.get('kind'),
+                row.get('owner')) != approved:
+            errors.append((name, row_id,
+                           f'{row_id} must pin {old!r} -> {new!r} '
+                           f'({kind}, {owner}), got '
+                           f"{row.get('old')!r} -> {row.get('new')!r} "
+                           f"({row.get('kind')}, {row.get('owner')})"))
+        if not str(row.get('preserved', '')).strip():
+            errors.append((name, row_id,
+                           f'{row_id} must state the preserved ID'))
+        surfaces = str(row.get('surfaces', '')).split('|')
+        if not surfaces or any(s not in FORCE_VOCAB_SHIPPED
+                               for s in surfaces):
+            errors.append((name, row_id,
+                           f'{row_id} surfaces must name shipped '
+                           f'surfaces only, got {surfaces}'))
+    for row_id in sorted(set(FORCE_VOCAB_APPROVED) - seen):
+        errors.append((name, row_id,
+                       f'omitted approved vocabulary row {row_id}'))
+    cases = fixture.get('alias_cases')
+    if not isinstance(cases, list):
+        errors.append((name, 'alias_cases',
+                       'alias_cases must be a list'))
+        cases = []
+    seen_cases = set()
+    resolve = {(_k,old): new for old, new, _k, _o
+               in FORCE_VOCAB_APPROVED.values()}
+    for case in cases:
+        if not isinstance(case, dict):
+            errors.append((name, 'alias_case',
+                           'each alias case must be an object'))
+            continue
+        case_id = case.get('id')
+        if not isinstance(case_id,str):
+            errors.append((name,'id','expected string ID'))
+            continue
+        if case_id in seen_cases:
+            errors.append((name, str(case_id),
+                           f'duplicate alias case {case_id}'))
+        seen_cases.add(case_id)
+        approved = FORCE_VOCAB_ALIASES.get(case_id)
+        if approved is None:
+            errors.append((name, str(case_id),
+                           f'unknown alias case {case_id}'))
+            continue
+        field, given, resolved = approved
+        if (case.get('field'), case.get('input'),
+                case.get('resolved')) != approved:
+            errors.append((name, case_id,
+                           f'{case_id} must pin {field} {given!r} '
+                           f'-> {resolved!r}'))
+        if resolve.get((field,given), given) != resolved:
+            errors.append((name, case_id,
+                           f'{case_id} alias {given!r} does not '
+                           f'resolve to {resolved!r}'))
+    for case_id in sorted(set(FORCE_VOCAB_ALIASES) - seen_cases):
+        errors.append((name, case_id,
+                       f'omitted alias case {case_id}'))
+    for surface, want in FORCE_VOCAB_SHIPPED.items():
+        got = shipped_counts.get(surface)
+        if got != want:
+            errors.append((name, surface,
+                           f'{surface} magick/sorcerer counts are '
+                           f'{got}, recorded {want}: a new occurrence '
+                           f'breaks the Force lock, a drop means the '
+                           f'rename landed and this record is stale'))
+    for surface in sorted(set(shipped_counts)
+                          - set(FORCE_VOCAB_SHIPPED)):
+        errors.append((name, surface,
+                       f'unrecorded shipped surface {surface}'))
     return errors
 
 
@@ -4005,6 +4564,84 @@ def check(root):
             rep.error('transfer.parity', 'campaign_folder.dart',
                       'co-owner lib/core/campaign_folder.dart no longer '
                       'declares campaignRecords; re-review D-008 owners')
+    # --- reunion knowledge fixture (D-010) -----------------------------
+    # test/fixtures/reunion_knowledge.json is the synthetic
+    # reunion.knowledge.v1 matrix (docs/width-targets.md): 3 evidence
+    # states x 2 deadlines x 2 witness paths, 12 cases. Knowledge is
+    # witnessed exactly when the witness was present; the deadline
+    # and the record's existence grant nothing, and this first matrix
+    # has no report deliveries. Custody/travel/time routing against
+    # these goldens is ChatGPT's. Presence-aware.
+    reunion_src = _read(root, 'test/fixtures/reunion_knowledge.json')
+    if not reunion_src:
+        rep.skipped.append('reunion knowledge fixture (absent)')
+    else:
+        reunion, reunion_dupes = _json_no_dupes(reunion_src)
+        if reunion_dupes:
+            rep.error('reunion.knowledge', 'reunion_knowledge',
+                      f'fixture has duplicate keys {reunion_dupes}')
+        for check_name, key, message in reunion_knowledge_errors(
+                reunion):
+            rep.error(check_name, key, message)
+        # Exact regeneration: canonical bytes, regenerated twice,
+        # must match the shipped fixture byte for byte.
+        revision = reunion.get('revision') \
+            if isinstance(reunion, dict) else None
+        canonical = json.dumps(reunion_knowledge_fixture(revision),
+                               indent=2) + '\n'
+        regenerated = json.dumps(reunion_knowledge_fixture(revision),
+                                 indent=2) + '\n'
+        if canonical != regenerated or canonical != reunion_src:
+            rep.error('reunion.knowledge', 'reunion_knowledge.json',
+                      'fixture bytes differ from exact regeneration '
+                      'of reunion.knowledge.v1 for its revision')
+        intel_src = _read(root, 'tools/intel.py')
+        if 'def proof' not in intel_src or 'custody' not in intel_src:
+            rep.error('reunion.knowledge', 'intel.py',
+                      'source tools/intel.py no longer declares '
+                      'proof()/custody; re-review D-010 owners')
+
+    # --- force abilities fixture (A-015) ------------------------------
+    # test/fixtures/force_abilities.v1.json is the force.abilities.v1
+    # roster pre-fill ahead of any ability verb (LENGTH wiring, A-015).
+    # Presence-aware: absent skips, present must validate clean.
+    force_src = _read(root, 'test/fixtures/force_abilities.v1.json')
+    if not force_src:
+        rep.skipped.append('force abilities fixture (absent)')
+    else:
+        for check_name, key, message in force_abilities_errors(
+                json.loads(force_src)):
+            rep.error(check_name, key, message)
+    # --- Force vocabulary fixture (A-008) ------------------------------
+    # test/fixtures/force_vocabulary.json pins the drafted Force/ichor
+    # replacements and the exact magick/sorcerer counts still shipped,
+    # so the terms cannot spread before ChatGPT wires the rename
+    # (Dispatch rebuild + saved-string alias resolution, LENGTH) and
+    # the record goes stale the moment the rename lands.
+    force_src = _read(root, 'test/fixtures/force_vocabulary.json')
+    if not force_src:
+        rep.skipped.append('force vocabulary fixture (absent)')
+    else:
+        force_fixture, force_dupes = _json_no_dupes(force_src)
+        if force_dupes:
+            rep.error('force.vocabulary', 'force_vocabulary',
+                      f'fixture has duplicate keys {force_dupes}')
+        shipped_counts = {
+            surface: {'magick': len(re.findall(
+                          'magick', _read(root, surface), re.I)),
+                      'sorcerer': len(re.findall(
+                          'sorcerer', _read(root, surface), re.I))}
+            for surface in FORCE_VOCAB_SHIPPED}
+        for check_name, key, message in force_vocabulary_errors(
+                force_fixture, shipped_counts):
+            rep.error(check_name, key, message)
+        vocab_doc = _read(root, 'docs/vocabulary.md')
+        for old, new, _kind, _owner in FORCE_VOCAB_APPROVED.values():
+            if old not in vocab_doc or new not in vocab_doc:
+                rep.error('force.vocabulary', old,
+                          f'docs/vocabulary.md must record the '
+                          f'A-008 alias {old!r} -> {new!r}')
+
     # --- portrait observation fixture (D-007) ----------------------------
     # test/fixtures/portrait_observations.json is the synthetic
     # portrait.observation.v1 matrix (docs/width-targets.md): five
@@ -4239,6 +4876,27 @@ def check(root):
                           f"{rel}:{line.strip(chr(39) + chr(34) + ',()')}",
                           f'{rel} contains {token}: {line}')
 
+    path = root / 'assets/public_events.json'
+    if path.exists():
+        try:
+            source = json.loads(path.read_text(encoding="utf-8"))
+            seen = set()
+            if source.get("schema") != "public_event.v1" or not source.get("rows"):
+                rep.error("event_catalogue", "schema", "Missing event catalogue")
+            for row in source["rows"]:
+                key = row["id"]
+                if (not re.fullmatch(r"PE[0-9]{3}", key) or key in seen
+                        or row["site"] not in ("market","transit","alley","freight")
+                        or not all(type(row[k]) is int and 0 < row[k] <= 1440
+                                   for k in ("warning","duration","trace","minutes"))
+                        or row["minutes"] > row["duration"]
+                        or not all(isinstance(row[k],str) and 0 < len(row[k].strip()) <= 320
+                                   for k in ("sign","active","aftermath","option","result"))
+                        or not (row["item"] is None or isinstance(row["item"],str) and row["item"].strip())):
+                    rep.error("event_catalogue", key, "Invalid public event")
+                seen.add(key)
+        except (ValueError, AttributeError, TypeError, KeyError, OSError) as error:
+            rep.error('event_catalogue', 'public_events', str(error))
     return rep
 
 
