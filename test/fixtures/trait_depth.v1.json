@@ -1,0 +1,4361 @@
+{
+  "accord_heat_rules": [
+    {
+      "channel": "heat_gain",
+      "delta": 1,
+      "id": "AH0001",
+      "rule": "heat is the danger price of the bounty and custody loops; no trait lowers heat and raises payout together",
+      "trait_ref": "TR0080"
+    },
+    {
+      "channel": "liaison_access",
+      "delta": -1,
+      "id": "AH0002",
+      "rule": "heat is the danger price of the bounty and custody loops; no trait lowers heat and raises payout together",
+      "trait_ref": "TR0001"
+    },
+    {
+      "channel": "record_scrub_cost",
+      "delta": 1,
+      "id": "AH0003",
+      "rule": "heat is the danger price of the bounty and custody loops; no trait lowers heat and raises payout together",
+      "trait_ref": "TR0053"
+    },
+    {
+      "channel": "surrender_terms",
+      "delta": -1,
+      "id": "AH0004",
+      "rule": "heat is the danger price of the bounty and custody loops; no trait lowers heat and raises payout together",
+      "trait_ref": "TR0034"
+    },
+    {
+      "channel": "prison_reputation",
+      "delta": 1,
+      "id": "AH0005",
+      "rule": "heat is the danger price of the bounty and custody loops; no trait lowers heat and raises payout together",
+      "trait_ref": "TR0075"
+    },
+    {
+      "channel": "hunter_quality",
+      "delta": -1,
+      "id": "AH0006",
+      "rule": "heat is the danger price of the bounty and custody loops; no trait lowers heat and raises payout together",
+      "trait_ref": "TR0007"
+    }
+  ],
+  "attunements": [
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0001",
+      "kind": "canon_set",
+      "label": "Canon owner set attunement",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 8,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0002",
+      "kind": "place",
+      "label": "Temple meditation seat",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 5,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0003",
+      "kind": "place",
+      "label": "Clan forge oath",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 5,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0004",
+      "kind": "place",
+      "label": "Nightsister rite circle",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 5,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0005",
+      "kind": "mentor",
+      "label": "Mentor's teaching",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 5,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0006",
+      "kind": "mentor",
+      "label": "Accord liaison standing",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 4,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0007",
+      "kind": "artifact",
+      "label": "Artifact bond (provenance-gated)",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 8,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0008",
+      "kind": "place",
+      "label": "Ship's heart attunement",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 4,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0009",
+      "kind": "mentor",
+      "label": "Beast bond",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 4,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0010",
+      "kind": "place",
+      "label": "Stage and company",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 4,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0011",
+      "kind": "place",
+      "label": "Guild hall standing",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 4,
+      "swap_rule": "one active attunement; swap only at its source"
+    },
+    {
+      "corruption_rule": "provenance only; attunement never auto-corrupts",
+      "counts_toward_cap": true,
+      "id": "AT0012",
+      "kind": "place",
+      "label": "Gate-site resonance",
+      "paired_cost": "the slot is occupied; a canon set and an artifact bond cannot stack",
+      "percent": 6,
+      "swap_rule": "one active attunement; swap only at its source"
+    }
+  ],
+  "background_depth": [
+    {
+      "bundle_ref": "BG0001",
+      "contact_type": "accord_liaison",
+      "heat_modifier": -1,
+      "will_not": "Will not release evidence without a sealed receipt",
+      "workaround": "A superior's countersignature or a court order"
+    },
+    {
+      "bundle_ref": "BG0002",
+      "contact_type": "relief_coordinator",
+      "heat_modifier": -1,
+      "will_not": "Will not triage by rank, wealth, or allegiance",
+      "workaround": "A direct order recorded against the medic's protest"
+    },
+    {
+      "bundle_ref": "BG0003",
+      "contact_type": "caravan_master",
+      "heat_modifier": 0,
+      "will_not": "Will not lead a party onto unmarked ground at night",
+      "workaround": "A paid local guide or a daylight survey"
+    },
+    {
+      "bundle_ref": "BG0004",
+      "contact_type": "dock_foreman",
+      "heat_modifier": 0,
+      "will_not": "Will not energise a run that has not been isolated",
+      "workaround": "A chief engineer's signed waiver"
+    },
+    {
+      "bundle_ref": "BG0005",
+      "contact_type": "transit_controller",
+      "heat_modifier": 0,
+      "will_not": "Will not dispatch a crew into a lane flagged unsafe",
+      "workaround": "A dispatcher override logged under another name"
+    },
+    {
+      "bundle_ref": "BG0006",
+      "contact_type": "freight_broker",
+      "heat_modifier": 0,
+      "will_not": "Will not move freight with an unreconciled manifest",
+      "workaround": "A bonded broker's guarantee"
+    },
+    {
+      "bundle_ref": "BG0007",
+      "contact_type": "survey_guild",
+      "heat_modifier": 0,
+      "will_not": "Will not certify a survey line walked by someone else",
+      "workaround": "A second surveyor's countersignature"
+    },
+    {
+      "bundle_ref": "BG0008",
+      "contact_type": "shelter_network",
+      "heat_modifier": -1,
+      "will_not": "Will not turn away shelter seekers while cots stand empty",
+      "workaround": "A civil authority closure order"
+    },
+    {
+      "bundle_ref": "BG0009",
+      "contact_type": "listening_post",
+      "heat_modifier": 0,
+      "will_not": "Will not relay an unverified signal as confirmed traffic",
+      "workaround": "A signals officer's authentication"
+    },
+    {
+      "bundle_ref": "BG0010",
+      "contact_type": "protocol_office",
+      "heat_modifier": -1,
+      "will_not": "Will not address a dignitary by a lesser title to score a point",
+      "workaround": "A principal's explicit instruction"
+    },
+    {
+      "bundle_ref": "BG0011",
+      "contact_type": "courier_exchange",
+      "heat_modifier": 1,
+      "will_not": "Will not open a sealed courier packet for any fee",
+      "workaround": "The sender's own seal-breaker present"
+    },
+    {
+      "bundle_ref": "BG0012",
+      "contact_type": "salvage_yard",
+      "heat_modifier": 1,
+      "will_not": "Will not sell salvage with a live transponder still aboard",
+      "workaround": "A salvage court's release"
+    }
+  ],
+  "burden_complications": [
+    {
+      "burden_ref": "TR0009",
+      "choice_routes": "verify|withdraw",
+      "heat_delta": 0,
+      "id": "BC0001",
+      "narrator_ref": "NC0001B",
+      "seed": "A service crawl is the only way past a sealed bulkhead",
+      "trigger_tags": "confined|deadline"
+    },
+    {
+      "burden_ref": "TR0009",
+      "choice_routes": "negotiate|protect",
+      "heat_delta": 1,
+      "id": "BC0002",
+      "narrator_ref": "NC0002B",
+      "seed": "A prison transfer route runs through a low, lightless hold",
+      "trigger_tags": "confined|watched"
+    },
+    {
+      "burden_ref": "TR0010",
+      "choice_routes": "negotiate|verify",
+      "heat_delta": 1,
+      "id": "BC0003",
+      "narrator_ref": "NC0003B",
+      "seed": "A clerk stalls a life-critical permit behind procedure",
+      "trigger_tags": "deadline|crowd"
+    },
+    {
+      "burden_ref": "TR0010",
+      "choice_routes": "withdraw|negotiate",
+      "heat_delta": 1,
+      "id": "BC0004",
+      "narrator_ref": "NC0004B",
+      "seed": "A rival needles the fuse in front of witnesses",
+      "trigger_tags": "crowd|watched"
+    },
+    {
+      "burden_ref": "TR0011",
+      "choice_routes": "withdraw|verify",
+      "heat_delta": 0,
+      "id": "BC0005",
+      "narrator_ref": "NC0005B",
+      "seed": "A quiet approach crosses a deck that carries every step",
+      "trigger_tags": "watched|night"
+    },
+    {
+      "burden_ref": "TR0011",
+      "choice_routes": "protect|verify",
+      "heat_delta": 0,
+      "id": "BC0006",
+      "narrator_ref": "NC0006B",
+      "seed": "A fragile ruin floor must bear the party one at a time",
+      "trigger_tags": "confined|danger"
+    },
+    {
+      "burden_ref": "TR0012",
+      "choice_routes": "repair|verify",
+      "heat_delta": 0,
+      "id": "BC0007",
+      "narrator_ref": "NC0007B",
+      "seed": "A checklist step cannot be confirmed and the clock is running",
+      "trigger_tags": "deadline|fault"
+    },
+    {
+      "burden_ref": "TR0012",
+      "choice_routes": "repair|negotiate",
+      "heat_delta": 0,
+      "id": "BC0008",
+      "narrator_ref": "NC0008B",
+      "seed": "An improvised fix works but skips three safety steps",
+      "trigger_tags": "fault|danger"
+    },
+    {
+      "burden_ref": "TR0047",
+      "choice_routes": "negotiate|withdraw",
+      "heat_delta": 1,
+      "id": "BC0009",
+      "narrator_ref": "NC0009B",
+      "seed": "An insult to a companion lands in a crowded cantina",
+      "trigger_tags": "crowd|partner"
+    },
+    {
+      "burden_ref": "TR0047",
+      "choice_routes": "negotiate|verify",
+      "heat_delta": 1,
+      "id": "BC0010",
+      "narrator_ref": "NC0010B",
+      "seed": "An official questions honour where the record is listening",
+      "trigger_tags": "watched|deadline"
+    },
+    {
+      "burden_ref": "TR0048",
+      "choice_routes": "withdraw|pursue",
+      "heat_delta": 0,
+      "id": "BC0011",
+      "narrator_ref": "NC0011B",
+      "seed": "A night crossing over broken ground with pursuers close",
+      "trigger_tags": "night|danger"
+    },
+    {
+      "burden_ref": "TR0048",
+      "choice_routes": "protect|verify",
+      "heat_delta": 0,
+      "id": "BC0012",
+      "narrator_ref": "NC0012B",
+      "seed": "A delicate cargo must be carried through a swaying hold",
+      "trigger_tags": "confined|partner"
+    },
+    {
+      "burden_ref": "TR0049",
+      "choice_routes": "repair|verify",
+      "heat_delta": 0,
+      "id": "BC0013",
+      "narrator_ref": "NC0013B",
+      "seed": "A repair started early has masked the real fault",
+      "trigger_tags": "fault|deadline"
+    },
+    {
+      "burden_ref": "TR0049",
+      "choice_routes": "negotiate|verify",
+      "heat_delta": 0,
+      "id": "BC0014",
+      "narrator_ref": "NC0014B",
+      "seed": "A negotiation opens before the facts are checked",
+      "trigger_tags": "uncertain|crowd"
+    },
+    {
+      "burden_ref": "TR0050",
+      "choice_routes": "verify|protect",
+      "heat_delta": 0,
+      "id": "BC0015",
+      "narrator_ref": "NC0015B",
+      "seed": "The watched detail is real and the ambush is elsewhere",
+      "trigger_tags": "watched|danger"
+    },
+    {
+      "burden_ref": "TR0050",
+      "choice_routes": "verify|pursue",
+      "heat_delta": 0,
+      "id": "BC0016",
+      "narrator_ref": "NC0016B",
+      "seed": "A crowd scene hides the one face that matters",
+      "trigger_tags": "crowd|uncertain"
+    },
+    {
+      "burden_ref": "TR0051",
+      "choice_routes": "negotiate|withdraw",
+      "heat_delta": 0,
+      "id": "BC0017",
+      "narrator_ref": "NC0017B",
+      "seed": "A patron needs flattery the truth will not support",
+      "trigger_tags": "familiar|crowd"
+    },
+    {
+      "burden_ref": "TR0051",
+      "choice_routes": "protect|negotiate",
+      "heat_delta": 0,
+      "id": "BC0018",
+      "narrator_ref": "NC0018B",
+      "seed": "A frightened witness hears bluntness as accusation",
+      "trigger_tags": "afraid|partner"
+    },
+    {
+      "burden_ref": "TR0052",
+      "choice_routes": "repair|verify",
+      "heat_delta": 0,
+      "id": "BC0019",
+      "narrator_ref": "NC0019B",
+      "seed": "A fine repair must be done in a shaking crawlspace",
+      "trigger_tags": "confined|fault"
+    },
+    {
+      "burden_ref": "TR0052",
+      "choice_routes": "protect|repair",
+      "heat_delta": 0,
+      "id": "BC0020",
+      "narrator_ref": "NC0020B",
+      "seed": "A wounded ally needs steady hands under fire",
+      "trigger_tags": "wounded|danger"
+    },
+    {
+      "burden_ref": "TR0053",
+      "choice_routes": "negotiate|withdraw",
+      "heat_delta": 2,
+      "id": "BC0021",
+      "narrator_ref": "NC0021B",
+      "seed": "A collector calls the debt in a watched market",
+      "trigger_tags": "watched|crowd"
+    },
+    {
+      "burden_ref": "TR0053",
+      "choice_routes": "verify|negotiate",
+      "heat_delta": 1,
+      "id": "BC0022",
+      "narrator_ref": "NC0022B",
+      "seed": "The Accord freezes a payout against an old obligation",
+      "trigger_tags": "watched|deadline"
+    },
+    {
+      "burden_ref": "TR0054",
+      "choice_routes": "pursue|withdraw",
+      "heat_delta": 0,
+      "id": "BC0023",
+      "narrator_ref": "NC0023B",
+      "seed": "A pursuit crosses ground the old injury remembers",
+      "trigger_tags": "danger|retreat"
+    },
+    {
+      "burden_ref": "TR0054",
+      "choice_routes": "protect|withdraw",
+      "heat_delta": 0,
+      "id": "BC0024",
+      "narrator_ref": "NC0024B",
+      "seed": "A carry-out rescue loads the injured side",
+      "trigger_tags": "wounded|partner"
+    }
+  ],
+  "burden_depth": [
+    {
+      "complication_refs": [
+        "BC0001",
+        "BC0002"
+      ],
+      "embrace_route": "confront",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0009",
+      "trigger_weight": 4
+    },
+    {
+      "complication_refs": [
+        "BC0003",
+        "BC0004"
+      ],
+      "embrace_route": "embrace",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0010",
+      "trigger_weight": 3
+    },
+    {
+      "complication_refs": [
+        "BC0005",
+        "BC0006"
+      ],
+      "embrace_route": "pay_down",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0011",
+      "trigger_weight": 2
+    },
+    {
+      "complication_refs": [
+        "BC0007",
+        "BC0008"
+      ],
+      "embrace_route": "embrace",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0012",
+      "trigger_weight": 2
+    },
+    {
+      "complication_refs": [
+        "BC0009",
+        "BC0010"
+      ],
+      "embrace_route": "embrace",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0047",
+      "trigger_weight": 4
+    },
+    {
+      "complication_refs": [
+        "BC0011",
+        "BC0012"
+      ],
+      "embrace_route": "pay_down",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0048",
+      "trigger_weight": 3
+    },
+    {
+      "complication_refs": [
+        "BC0013",
+        "BC0014"
+      ],
+      "embrace_route": "embrace",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0049",
+      "trigger_weight": 3
+    },
+    {
+      "complication_refs": [
+        "BC0015",
+        "BC0016"
+      ],
+      "embrace_route": "confront",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0050",
+      "trigger_weight": 3
+    },
+    {
+      "complication_refs": [
+        "BC0017",
+        "BC0018"
+      ],
+      "embrace_route": "embrace",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0051",
+      "trigger_weight": 3
+    },
+    {
+      "complication_refs": [
+        "BC0019",
+        "BC0020"
+      ],
+      "embrace_route": "pay_down",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0052",
+      "trigger_weight": 2
+    },
+    {
+      "complication_refs": [
+        "BC0021",
+        "BC0022"
+      ],
+      "embrace_route": "pay_down",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0053",
+      "trigger_weight": 5
+    },
+    {
+      "complication_refs": [
+        "BC0023",
+        "BC0024"
+      ],
+      "embrace_route": "confront",
+      "payoff_routes": "pay_down|confront|embrace",
+      "trait_ref": "TR0054",
+      "trigger_weight": 3
+    }
+  ],
+  "cap_proposal": {
+    "burden_headroom_percent": 5,
+    "diminishing_rule": "efficiency past the threshold on one axis counts double toward the cap",
+    "diminishing_threshold_percent": 15,
+    "hard_ceiling_percent": 30,
+    "status": "nathan_call",
+    "subcaps": {
+      "combat": 15,
+      "economy": 10,
+      "force": 10,
+      "social": 15
+    },
+    "total_percent": 25
+  },
+  "card_depth": [
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0001",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Slow to act on an unsealed claim; custody gaps stall the hand",
+      "paired_kind": "cost",
+      "portrait_cue": "Sealed evidence pouch worn where a holster would sit",
+      "reaction_tags": "intel|records|social",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0001",
+      "trigger_tags": "intel|records"
+    },
+    {
+      "axis": "combat",
+      "lockable": false,
+      "narrator_ref": "NC0002",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Cannot leave a wounded stranger unassessed, even under fire",
+      "paired_kind": "cost",
+      "portrait_cue": "Triage tags fanned in a chest pocket, edges soft from use",
+      "reaction_tags": "relief|service|combat",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0002",
+      "trigger_tags": "relief|service"
+    },
+    {
+      "axis": "field",
+      "lockable": false,
+      "narrator_ref": "NC0003",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Open ground feels exposed; camps get a watched perimeter or no sleep",
+      "paired_kind": "cost",
+      "portrait_cue": "Boots resoled for quiet ground, cuffs dark with trail dust",
+      "reaction_tags": "field|tracking",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0003",
+      "trigger_tags": "field|tracking"
+    },
+    {
+      "axis": "craft",
+      "lockable": false,
+      "narrator_ref": "NC0004",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "People problems get treated like wiring diagrams, and it shows",
+      "paired_kind": "cost",
+      "portrait_cue": "Insulated gloves tucked through the belt, fingertips scorched",
+      "reaction_tags": "engineering|field|craft",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0004",
+      "trigger_tags": "engineering|field"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0005",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0047",
+      "paired_cost_or_edge": "A hostile room is felt in the gut before it is understood",
+      "paired_kind": "cost",
+      "portrait_cue": "Head tilted a fraction toward whoever has not spoken yet",
+      "reaction_tags": "social|diplomacy",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0005",
+      "trigger_tags": "social|diplomacy"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0006",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0011",
+      "paired_cost_or_edge": "Stillness reads as absence; allies lose track of this one too",
+      "paired_kind": "cost",
+      "portrait_cue": "Soft-soled boots, nothing on the kit that clicks or rings",
+      "reaction_tags": "field|movement",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0006",
+      "trigger_tags": "field|movement"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0007",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "A witness left unprotected is a debt that will not settle",
+      "paired_kind": "cost",
+      "portrait_cue": "Witness chits and contact cards in a worn inner pocket",
+      "reaction_tags": "intel|service|social",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0007",
+      "trigger_tags": "intel|service"
+    },
+    {
+      "axis": "craft",
+      "lockable": true,
+      "narrator_ref": "NC0008",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0012",
+      "paired_cost_or_edge": "Deadlines invite shortcuts that skip the verification step",
+      "paired_kind": "cost",
+      "portrait_cue": "Tool roll of mismatched parts that somehow all fit something",
+      "reaction_tags": "engineering|repair|craft",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0008",
+      "trigger_tags": "engineering|repair"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0009",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0042",
+      "paired_cost_or_edge": "EDGE: reads confined spaces for exits and air faster than anyone",
+      "paired_kind": "edge",
+      "portrait_cue": "Shoulders rise near low ceilings; eyes count the doors",
+      "reaction_tags": "field|pressure",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0009",
+      "trigger_tags": "field|pressure"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0010",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0039",
+      "paired_cost_or_edge": "EDGE: the first honest sentence in a room full of polite lies",
+      "paired_kind": "edge",
+      "portrait_cue": "Jaw set, sleeves pushed up before the argument starts",
+      "reaction_tags": "social|pressure",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0010",
+      "trigger_tags": "social|pressure"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0011",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0006",
+      "paired_cost_or_edge": "EDGE: hard to move, harder to knock down; carries weight others drop",
+      "paired_kind": "edge",
+      "portrait_cue": "Heavy tread, floorboards announcing every arrival",
+      "reaction_tags": "field|movement",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0011",
+      "trigger_tags": "field|movement"
+    },
+    {
+      "axis": "craft",
+      "lockable": true,
+      "narrator_ref": "NC0012",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0008",
+      "paired_cost_or_edge": "EDGE: nothing gets skipped, so nothing gets left half-safe",
+      "paired_kind": "edge",
+      "portrait_cue": "Checklist slate scarred with tick marks in three colours",
+      "reaction_tags": "engineering|pressure|craft",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0012",
+      "trigger_tags": "engineering|pressure"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0013",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "A claim without a source is treated as weather, not fact",
+      "paired_kind": "cost",
+      "portrait_cue": "Datapad full of cross-references, margins crowded",
+      "reaction_tags": "intel|memory|social",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0013",
+      "trigger_tags": "intel|memory"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0014",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Open sky after long enclosure brings a vertigo pause",
+      "paired_kind": "cost",
+      "portrait_cue": "Calm in crawlspaces, helmet lamp always charged",
+      "reaction_tags": "field|practice",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0014",
+      "trigger_tags": "field|practice"
+    },
+    {
+      "axis": "combat",
+      "lockable": true,
+      "narrator_ref": "NC0015",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0059",
+      "paired_cost_or_edge": "Last out means last out; retreats get argued with",
+      "paired_kind": "cost",
+      "portrait_cue": "Back to the wall by habit, facing the way out",
+      "reaction_tags": "relief|trust|combat",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0015",
+      "trigger_tags": "relief|trust"
+    },
+    {
+      "axis": "craft",
+      "lockable": true,
+      "narrator_ref": "NC0016",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Machines get patience that people sometimes do not",
+      "paired_kind": "cost",
+      "portrait_cue": "Grease worked into the knuckles no washing fully lifts",
+      "reaction_tags": "engineering|practice|craft",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0016",
+      "trigger_tags": "engineering|practice"
+    },
+    {
+      "axis": "craft",
+      "lockable": false,
+      "narrator_ref": "NC0017",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "A fault left unread itches worse than a fault left unfixed",
+      "paired_kind": "cost",
+      "portrait_cue": "Diagnostic stylus worn smooth at the grip",
+      "reaction_tags": "systems|craft",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0017",
+      "trigger_tags": "systems"
+    },
+    {
+      "axis": "craft",
+      "lockable": false,
+      "narrator_ref": "NC0018",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Every plan carries a second plan, and the weight of both",
+      "paired_kind": "cost",
+      "portrait_cue": "Spare parts labelled for failures that have not happened yet",
+      "reaction_tags": "systems|craft",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0018",
+      "trigger_tags": "systems"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0019",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Terms agreed under watch bind even when they should not",
+      "paired_kind": "cost",
+      "portrait_cue": "Handshake offered only after the terms are repeated aloud",
+      "reaction_tags": "diplomacy|social",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0019",
+      "trigger_tags": "diplomacy"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0020",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "A broken machine and a broken deal both demand arbitration",
+      "paired_kind": "cost",
+      "portrait_cue": "Mediator's plain coat, pockets full of other people's parts lists",
+      "reaction_tags": "bridge|social",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0020",
+      "trigger_tags": "bridge"
+    },
+    {
+      "axis": "combat",
+      "lockable": false,
+      "narrator_ref": "NC0021",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Distance kept is warmth withheld; partners feel the measure",
+      "paired_kind": "cost",
+      "portrait_cue": "Stance balanced, weight ready to give ground",
+      "reaction_tags": "duelist|combat",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0021",
+      "trigger_tags": "duelist"
+    },
+    {
+      "axis": "force",
+      "lockable": false,
+      "narrator_ref": "NC0022",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Stillness can look like indifference when feeling is expected",
+      "paired_kind": "cost",
+      "portrait_cue": "Breath slow and even, hands resting open",
+      "reaction_tags": "focus|force",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0022",
+      "trigger_tags": "focus"
+    },
+    {
+      "axis": "field",
+      "lockable": false,
+      "narrator_ref": "NC0023",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Every route has an alternate, including the ones people chose",
+      "paired_kind": "cost",
+      "portrait_cue": "Flight jacket patched at the elbow from tight cockpits",
+      "reaction_tags": "career_flight|field",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0023",
+      "trigger_tags": "career_flight"
+    },
+    {
+      "axis": "combat",
+      "lockable": false,
+      "narrator_ref": "NC0024",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "First through the door is also first into the trap",
+      "paired_kind": "cost",
+      "portrait_cue": "Medkit riding high, straps checked by reflex",
+      "reaction_tags": "career_triage|combat",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0024",
+      "trigger_tags": "career_triage"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0025",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "One source is a story; the second source takes time",
+      "paired_kind": "cost",
+      "portrait_cue": "Two notebooks, kept deliberately apart",
+      "reaction_tags": "career_intel|social",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0025",
+      "trigger_tags": "career_intel"
+    },
+    {
+      "axis": "craft",
+      "lockable": false,
+      "narrator_ref": "NC0026",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Workshop standards travel badly to field repairs",
+      "paired_kind": "cost",
+      "portrait_cue": "Apron pockets sorted by size, every tool outlined",
+      "reaction_tags": "career_engineering|craft",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0026",
+      "trigger_tags": "career_engineering"
+    },
+    {
+      "axis": "combat",
+      "lockable": false,
+      "narrator_ref": "NC0027",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Watching the crowd means missing the person in front",
+      "paired_kind": "cost",
+      "portrait_cue": "Eyes moving in a slow, practised sweep",
+      "reaction_tags": "career_protection|combat",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0027",
+      "trigger_tags": "career_protection"
+    },
+    {
+      "axis": "craft",
+      "lockable": false,
+      "narrator_ref": "NC0028",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Methodical hands are slow hands when seconds matter",
+      "paired_kind": "cost",
+      "portrait_cue": "Fingertips calloused in neat, even rows",
+      "reaction_tags": "career_practice|craft",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0028",
+      "trigger_tags": "career_practice"
+    },
+    {
+      "axis": "economy",
+      "lockable": false,
+      "narrator_ref": "NC0029",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Repeat business means old debts and old favours both return",
+      "paired_kind": "cost",
+      "portrait_cue": "Ledger of names, not numbers, kept close",
+      "reaction_tags": "career_contracts|economy",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0029",
+      "trigger_tags": "career_contracts"
+    },
+    {
+      "axis": "combat",
+      "lockable": false,
+      "narrator_ref": "NC0030",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Responding first means being blamed for the outcome",
+      "paired_kind": "cost",
+      "portrait_cue": "Responder's vest, reflective strip dulled by use",
+      "reaction_tags": "service|public|combat",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0030",
+      "trigger_tags": "service|public"
+    },
+    {
+      "axis": "economy",
+      "lockable": false,
+      "narrator_ref": "NC0031",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "A manifest error stops the day until it is reconciled",
+      "paired_kind": "cost",
+      "portrait_cue": "Manifest slate under one arm like a shield",
+      "reaction_tags": "trade|records|economy",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0031",
+      "trigger_tags": "trade|records"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0032",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "A crowd shepherded is a crowd that expects guidance",
+      "paired_kind": "cost",
+      "portrait_cue": "Bright armband or scarf a crowd can find in panic",
+      "reaction_tags": "relief|crowd|social",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0032",
+      "trigger_tags": "relief|crowd"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0033",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Silence on the channel reads as a threat, not a pause",
+      "paired_kind": "cost",
+      "portrait_cue": "Earpiece worn even off duty, volume low",
+      "reaction_tags": "intel|signals|social",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0033",
+      "trigger_tags": "intel|signals"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0034",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Protocol remembered is protocol owed, even to enemies",
+      "paired_kind": "cost",
+      "portrait_cue": "Cuffs and collar exact, insignia placed by regulation",
+      "reaction_tags": "diplomacy|records|social",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0034",
+      "trigger_tags": "diplomacy|records"
+    },
+    {
+      "axis": "economy",
+      "lockable": false,
+      "narrator_ref": "NC0035",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Nothing looks like scrap; everything looks like stock",
+      "paired_kind": "cost",
+      "portrait_cue": "Salvage hook and magnet wand on the belt",
+      "reaction_tags": "trade|engineering|economy",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0035",
+      "trigger_tags": "trade|engineering"
+    },
+    {
+      "axis": "field",
+      "lockable": false,
+      "narrator_ref": "NC0036",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "A known route is a promise; detours feel like betrayal",
+      "paired_kind": "cost",
+      "portrait_cue": "Route markers memorised, boots broken to one gait",
+      "reaction_tags": "field|movement",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0036",
+      "trigger_tags": "field|movement"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0037",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Shelter routine becomes control when fear runs the house",
+      "paired_kind": "cost",
+      "portrait_cue": "Keys to every supply locker, labelled by hand",
+      "reaction_tags": "relief|service|social",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0037",
+      "trigger_tags": "relief|service"
+    },
+    {
+      "axis": "economy",
+      "lockable": false,
+      "narrator_ref": "NC0038",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Versatility means no trade ever fully claims this one",
+      "paired_kind": "cost",
+      "portrait_cue": "Kit bag of half-tools for a dozen jobs",
+      "reaction_tags": "unaffiliated|trade|economy",
+      "respec_route": "RS05",
+      "source": "background",
+      "trait_ref": "TR0038",
+      "trigger_tags": "unaffiliated|trade"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0039",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0010",
+      "paired_cost_or_edge": "Even temper can read as not caring when anger is owed",
+      "paired_kind": "cost",
+      "portrait_cue": "Unhurried posture, voice level under provocation",
+      "reaction_tags": "social|diplomacy",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0039",
+      "trigger_tags": "social|diplomacy"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0040",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0048",
+      "paired_cost_or_edge": "Light tread, light presence; rooms forget this one was there",
+      "paired_kind": "cost",
+      "portrait_cue": "Barely-there footfalls, weight on the outer edge",
+      "reaction_tags": "field|movement",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0040",
+      "trigger_tags": "field|movement"
+    },
+    {
+      "axis": "craft",
+      "lockable": true,
+      "narrator_ref": "NC0041",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0049",
+      "paired_cost_or_edge": "Measured method loses races that haste would have won",
+      "paired_kind": "cost",
+      "portrait_cue": "Tools laid in order of use before work begins",
+      "reaction_tags": "engineering|repair|craft",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0041",
+      "trigger_tags": "engineering|repair"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0042",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0009",
+      "paired_cost_or_edge": "Enclosed briefings and cells bring a restless edge",
+      "paired_kind": "cost",
+      "portrait_cue": "Most at ease with sky overhead and wind moving",
+      "reaction_tags": "field|pressure",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0042",
+      "trigger_tags": "field|pressure"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0043",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0051",
+      "paired_cost_or_edge": "A soft voice gets talked over in rooms that reward volume",
+      "paired_kind": "cost",
+      "portrait_cue": "Head inclined, voice pitched for one listener",
+      "reaction_tags": "social|relief",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0043",
+      "trigger_tags": "social|relief"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0044",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0050",
+      "paired_cost_or_edge": "Watching everything means resting nowhere",
+      "paired_kind": "cost",
+      "portrait_cue": "Eyes never fully still, even at table",
+      "reaction_tags": "intel|field",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0044",
+      "trigger_tags": "intel|field"
+    },
+    {
+      "axis": "craft",
+      "lockable": true,
+      "narrator_ref": "NC0045",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0052",
+      "paired_cost_or_edge": "Sure hands get handed every delicate, thankless task",
+      "paired_kind": "cost",
+      "portrait_cue": "Steady fingers, nails cut short for fine work",
+      "reaction_tags": "engineering|relief|craft",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0045",
+      "trigger_tags": "engineering|relief"
+    },
+    {
+      "axis": "economy",
+      "lockable": true,
+      "narrator_ref": "NC0046",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0053",
+      "paired_cost_or_edge": "Every price heard becomes a price remembered against someone",
+      "paired_kind": "cost",
+      "portrait_cue": "Coin or credit chit turned idly between fingers",
+      "reaction_tags": "trade|social|economy",
+      "respec_route": "RS01",
+      "source": "aptitude",
+      "trait_ref": "TR0046",
+      "trigger_tags": "trade|social"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0047",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0005",
+      "paired_cost_or_edge": "EDGE: anger arrives honest and early, clearing false calm",
+      "paired_kind": "edge",
+      "portrait_cue": "Colour rising fast, words faster",
+      "reaction_tags": "social|pressure",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0047",
+      "trigger_tags": "social|pressure"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0048",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0040",
+      "paired_cost_or_edge": "EDGE: falls loudly, lands ready; noise draws eyes off quieter allies",
+      "paired_kind": "edge",
+      "portrait_cue": "Scuffed knees and elbows, kit strapped against spills",
+      "reaction_tags": "field|movement",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0048",
+      "trigger_tags": "field|movement"
+    },
+    {
+      "axis": "craft",
+      "lockable": true,
+      "narrator_ref": "NC0049",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0041",
+      "paired_cost_or_edge": "EDGE: first attempt lands while careful hands still plan",
+      "paired_kind": "edge",
+      "portrait_cue": "Sleeves already rolled, tools already moving",
+      "reaction_tags": "engineering|pressure|craft",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0049",
+      "trigger_tags": "engineering|pressure"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0050",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0044",
+      "paired_cost_or_edge": "EDGE: the one detail in focus gets read to the bottom",
+      "paired_kind": "edge",
+      "portrait_cue": "Gaze locked, peripheral world politely ignored",
+      "reaction_tags": "intel|pressure|field",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0050",
+      "trigger_tags": "intel|pressure"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0051",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0043",
+      "paired_cost_or_edge": "EDGE: no one leaves unsure where they stand",
+      "paired_kind": "edge",
+      "portrait_cue": "Arms crossed, chin up, verdict delivered flat",
+      "reaction_tags": "social|pressure",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0051",
+      "trigger_tags": "social|pressure"
+    },
+    {
+      "axis": "craft",
+      "lockable": true,
+      "narrator_ref": "NC0052",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0045",
+      "paired_cost_or_edge": "EDGE: works braced and slow, so checks get done twice",
+      "paired_kind": "edge",
+      "portrait_cue": "Hands clasped tight when idle, knuckles white",
+      "reaction_tags": "engineering|pressure|craft",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0052",
+      "trigger_tags": "engineering|pressure"
+    },
+    {
+      "axis": "economy",
+      "lockable": true,
+      "narrator_ref": "NC0053",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0046",
+      "paired_cost_or_edge": "EDGE: knows every collector's tell and every broker's back door",
+      "paired_kind": "edge",
+      "portrait_cue": "Old debt marker kept visible, not hidden",
+      "reaction_tags": "trade|pressure|economy",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0053",
+      "trigger_tags": "trade|pressure"
+    },
+    {
+      "axis": "combat",
+      "lockable": true,
+      "narrator_ref": "NC0054",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0058",
+      "paired_cost_or_edge": "EDGE: pain is a known country; others panic where this one paces",
+      "paired_kind": "edge",
+      "portrait_cue": "Guarded side, weight shifted off the old hurt",
+      "reaction_tags": "field|pressure|combat",
+      "respec_route": "RS02",
+      "source": "burden",
+      "trait_ref": "TR0054",
+      "trigger_tags": "field|pressure"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0055",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "The second look delays the first answer people wanted",
+      "paired_kind": "cost",
+      "portrait_cue": "Glance returns to the detail everyone passed",
+      "reaction_tags": "intel|memory|social",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0055",
+      "trigger_tags": "intel|memory"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0056",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Calm under scrutiny can look rehearsed to the suspicious",
+      "paired_kind": "cost",
+      "portrait_cue": "Composure like a pressed uniform, worn on purpose",
+      "reaction_tags": "social|practice",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0056",
+      "trigger_tags": "social|practice"
+    },
+    {
+      "axis": "combat",
+      "lockable": true,
+      "narrator_ref": "NC0057",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Shared watch means shared blame when the watch fails",
+      "paired_kind": "cost",
+      "portrait_cue": "Position chosen so a partner's blind side is covered",
+      "reaction_tags": "field|trust|combat",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0057",
+      "trigger_tags": "field|trust"
+    },
+    {
+      "axis": "combat",
+      "lockable": true,
+      "narrator_ref": "NC0058",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0054",
+      "paired_cost_or_edge": "Field dressing first, questions later, even for enemies",
+      "paired_kind": "cost",
+      "portrait_cue": "Dressings in every pocket, seals unbroken",
+      "reaction_tags": "relief|practice|combat",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0058",
+      "trigger_tags": "relief|practice"
+    },
+    {
+      "axis": "field",
+      "lockable": true,
+      "narrator_ref": "NC0059",
+      "opposite_note": "paired opposition; acting against either accrues identity strain (proposal)",
+      "opposite_ref": "TR0015",
+      "paired_cost_or_edge": "Every room gets an exit plan before it gets a greeting",
+      "paired_kind": "cost",
+      "portrait_cue": "Seat chosen facing doors, back never to the crowd",
+      "reaction_tags": "field|memory",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0059",
+      "trigger_tags": "field|memory"
+    },
+    {
+      "axis": "economy",
+      "lockable": true,
+      "narrator_ref": "NC0060",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Unwritten terms feel unfinished, even among friends",
+      "paired_kind": "cost",
+      "portrait_cue": "Stylus and flimsi always within reach",
+      "reaction_tags": "trade|records|economy",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0060",
+      "trigger_tags": "trade|records"
+    },
+    {
+      "axis": "social",
+      "lockable": true,
+      "narrator_ref": "NC0061",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Shorthand saves seconds and loses nuance that mattered",
+      "paired_kind": "cost",
+      "portrait_cue": "Fingers tapping signal rhythms against the thigh",
+      "reaction_tags": "intel|trust|social",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0061",
+      "trigger_tags": "intel|trust"
+    },
+    {
+      "axis": "craft",
+      "lockable": true,
+      "narrator_ref": "NC0062",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Salvage patience misses the quick sale and the quick exit",
+      "paired_kind": "cost",
+      "portrait_cue": "Gloves worn thin at the fingertips from sorting",
+      "reaction_tags": "engineering|practice|craft",
+      "respec_route": "RS03",
+      "source": "learned",
+      "trait_ref": "TR0062",
+      "trigger_tags": "engineering|practice"
+    },
+    {
+      "axis": "craft",
+      "lockable": false,
+      "narrator_ref": "NC0063",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Stewardship means every failing system feels personal",
+      "paired_kind": "cost",
+      "portrait_cue": "Systems slate with a decade of annotations",
+      "reaction_tags": "systems|craft",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0063",
+      "trigger_tags": "systems"
+    },
+    {
+      "axis": "economy",
+      "lockable": false,
+      "narrator_ref": "NC0064",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Patient brokering lets faster money close worse deals",
+      "paired_kind": "cost",
+      "portrait_cue": "Ledger closed, tea poured, no hurry shown",
+      "reaction_tags": "diplomacy|economy",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0064",
+      "trigger_tags": "diplomacy"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0065",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Mediating repairs means owning both sides' grievances",
+      "paired_kind": "cost",
+      "portrait_cue": "Parts list and terms sheet carried together",
+      "reaction_tags": "bridge|social",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0065",
+      "trigger_tags": "bridge"
+    },
+    {
+      "axis": "combat",
+      "lockable": false,
+      "narrator_ref": "NC0066",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Reading openings means seeing exits in every friendship too",
+      "paired_kind": "cost",
+      "portrait_cue": "Weight back, guard loose, eyes on the hips",
+      "reaction_tags": "duelist|combat",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0066",
+      "trigger_tags": "duelist"
+    },
+    {
+      "axis": "force",
+      "lockable": false,
+      "narrator_ref": "NC0067",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "A quiet centre can be mistaken for an empty one",
+      "paired_kind": "cost",
+      "portrait_cue": "Stillness that settles a room by example",
+      "reaction_tags": "focus|force",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0067",
+      "trigger_tags": "focus"
+    },
+    {
+      "axis": "combat",
+      "lockable": false,
+      "narrator_ref": "NC0068",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Steady response becomes the plan everyone waits for",
+      "paired_kind": "cost",
+      "portrait_cue": "Responder's stance, voice carrying without shouting",
+      "reaction_tags": "service|public|combat",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0068",
+      "trigger_tags": "service|public"
+    },
+    {
+      "axis": "field",
+      "lockable": false,
+      "narrator_ref": "NC0069",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Weather wisdom reads as superstition to instrument pilots",
+      "paired_kind": "cost",
+      "portrait_cue": "Eyes on the sky before the forecast loads",
+      "reaction_tags": "career_flight|field",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0069",
+      "trigger_tags": "career_flight"
+    },
+    {
+      "axis": "combat",
+      "lockable": false,
+      "narrator_ref": "NC0070",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Calm triage looks cold to the family of the unsorted",
+      "paired_kind": "cost",
+      "portrait_cue": "Hands steady, voice sorting by need alone",
+      "reaction_tags": "career_triage|combat",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0070",
+      "trigger_tags": "career_triage"
+    },
+    {
+      "axis": "social",
+      "lockable": false,
+      "narrator_ref": "NC0071",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Patterns seen everywhere, including where none exist",
+      "paired_kind": "cost",
+      "portrait_cue": "Channel logs annotated in a private shorthand",
+      "reaction_tags": "career_intel|social",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0071",
+      "trigger_tags": "career_intel"
+    },
+    {
+      "axis": "craft",
+      "lockable": false,
+      "narrator_ref": "NC0072",
+      "opposite_note": "no opposite: identity is carried by bundle, stage, or practice, not opposition",
+      "opposite_ref": "",
+      "paired_cost_or_edge": "Master diagnosis, apprentice patience with people",
+      "paired_kind": "cost",
+      "portrait_cue": "Diagnostic kit older than the ships it services",
+      "reaction_tags": "career_engineering|craft",
+      "respec_route": "RS04",
+      "source": "milestone",
+      "trait_ref": "TR0072",
+      "trigger_tags": "career_engineering"
+    }
+  ],
+  "career_affinities": [
+    {
+      "affinity_refs": [
+        "TR0003",
+        "TR0044"
+      ],
+      "career": "bounty_hunter",
+      "friction_ref": "TR0053",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0022",
+        "TR0067"
+      ],
+      "career": "jedi",
+      "friction_ref": "TR0010",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0073",
+        "TR0066"
+      ],
+      "career": "sith",
+      "friction_ref": "TR0039",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0074",
+        "TR0067"
+      ],
+      "career": "nightsister",
+      "friction_ref": "TR0034",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0022",
+        "TR0055"
+      ],
+      "career": "force_adept",
+      "friction_ref": "TR0050",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0075",
+        "TR0015"
+      ],
+      "career": "mandalorian",
+      "friction_ref": "TR0051",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0027",
+        "TR0057"
+      ],
+      "career": "soldier",
+      "friction_ref": "TR0009",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0036",
+        "TR0038"
+      ],
+      "career": "smuggler",
+      "friction_ref": "TR0001",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0006",
+        "TR0061"
+      ],
+      "career": "spy_assassin",
+      "friction_ref": "TR0011",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0080",
+        "TR0051"
+      ],
+      "career": "crime_enforcer",
+      "friction_ref": "TR0007",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0001",
+        "TR0080"
+      ],
+      "career": "aegis_agent",
+      "friction_ref": "TR0053",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0033",
+        "TR0055"
+      ],
+      "career": "operative",
+      "friction_ref": "TR0047",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0069",
+        "TR0036"
+      ],
+      "career": "pilot",
+      "friction_ref": "TR0054",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0061",
+        "TR0045"
+      ],
+      "career": "slicer",
+      "friction_ref": "TR0012",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0063",
+        "TR0072"
+      ],
+      "career": "engineer",
+      "friction_ref": "TR0049",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0002",
+        "TR0070"
+      ],
+      "career": "medic",
+      "friction_ref": "TR0052",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0046",
+        "TR0064"
+      ],
+      "career": "merchant",
+      "friction_ref": "TR0053",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0034",
+        "TR0064"
+      ],
+      "career": "diplomat",
+      "friction_ref": "TR0051",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0003",
+        "TR0040"
+      ],
+      "career": "scout",
+      "friction_ref": "TR0048",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0013",
+        "TR0035"
+      ],
+      "career": "archaeologist",
+      "friction_ref": "TR0049",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0076",
+        "TR0043"
+      ],
+      "career": "beast_handler",
+      "friction_ref": "TR0010",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0016",
+        "TR0045"
+      ],
+      "career": "droid_specialist",
+      "friction_ref": "TR0051",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0077",
+        "TR0005"
+      ],
+      "career": "entertainer",
+      "friction_ref": "TR0050",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0078",
+        "TR0005"
+      ],
+      "career": "gambler",
+      "friction_ref": "TR0010",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0079",
+        "TR0040"
+      ],
+      "career": "dancer",
+      "friction_ref": "TR0054",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    },
+    {
+      "affinity_refs": [
+        "TR0043",
+        "TR0007"
+      ],
+      "career": "companion",
+      "friction_ref": "TR0051",
+      "rule": "affinity eases entry and standing; friction raises strain, never bars the path"
+    }
+  ],
+  "evolution": [
+    {
+      "evidence_threshold": 3,
+      "id": "EV0001",
+      "line_ref": "TR0005",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0005",
+      "portrait_cue": "Head tilted a fraction toward whoever has not spoken yet",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0002",
+      "line_ref": "TR0005",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0005",
+      "portrait_cue": "Head tilted a fraction toward whoever has not spoken yet",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0003",
+      "line_ref": "TR0005",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0005",
+      "portrait_cue": "Head tilted a fraction toward whoever has not spoken yet",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0004",
+      "line_ref": "TR0006",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0006",
+      "portrait_cue": "Soft-soled boots, nothing on the kit that clicks or rings",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0005",
+      "line_ref": "TR0006",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0006",
+      "portrait_cue": "Soft-soled boots, nothing on the kit that clicks or rings",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0006",
+      "line_ref": "TR0006",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0006",
+      "portrait_cue": "Soft-soled boots, nothing on the kit that clicks or rings",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0007",
+      "line_ref": "TR0008",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0008",
+      "portrait_cue": "Tool roll of mismatched parts that somehow all fit something",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0008",
+      "line_ref": "TR0008",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0008",
+      "portrait_cue": "Tool roll of mismatched parts that somehow all fit something",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0009",
+      "line_ref": "TR0008",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0008",
+      "portrait_cue": "Tool roll of mismatched parts that somehow all fit something",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0010",
+      "line_ref": "TR0009",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0009",
+      "portrait_cue": "Shoulders rise near low ceilings; eyes count the doors",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0011",
+      "line_ref": "TR0009",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0009",
+      "portrait_cue": "Shoulders rise near low ceilings; eyes count the doors",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0012",
+      "line_ref": "TR0009",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0009",
+      "portrait_cue": "Shoulders rise near low ceilings; eyes count the doors",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0013",
+      "line_ref": "TR0010",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0010",
+      "portrait_cue": "Jaw set, sleeves pushed up before the argument starts",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0014",
+      "line_ref": "TR0010",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0010",
+      "portrait_cue": "Jaw set, sleeves pushed up before the argument starts",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0015",
+      "line_ref": "TR0010",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0010",
+      "portrait_cue": "Jaw set, sleeves pushed up before the argument starts",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0016",
+      "line_ref": "TR0036",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0036",
+      "portrait_cue": "Route markers memorised, boots broken to one gait",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0017",
+      "line_ref": "TR0036",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0036",
+      "portrait_cue": "Route markers memorised, boots broken to one gait",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0018",
+      "line_ref": "TR0036",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0036",
+      "portrait_cue": "Route markers memorised, boots broken to one gait",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0019",
+      "line_ref": "TR0044",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0044",
+      "portrait_cue": "Eyes never fully still, even at table",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0020",
+      "line_ref": "TR0044",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0044",
+      "portrait_cue": "Eyes never fully still, even at table",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0021",
+      "line_ref": "TR0044",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0044",
+      "portrait_cue": "Eyes never fully still, even at table",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0022",
+      "line_ref": "TR0046",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0046",
+      "portrait_cue": "Coin or credit chit turned idly between fingers",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0023",
+      "line_ref": "TR0046",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0046",
+      "portrait_cue": "Coin or credit chit turned idly between fingers",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0024",
+      "line_ref": "TR0046",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0046",
+      "portrait_cue": "Coin or credit chit turned idly between fingers",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0025",
+      "line_ref": "TR0053",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0053",
+      "portrait_cue": "Old debt marker kept visible, not hidden",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0026",
+      "line_ref": "TR0053",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0053",
+      "portrait_cue": "Old debt marker kept visible, not hidden",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0027",
+      "line_ref": "TR0053",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0053",
+      "portrait_cue": "Old debt marker kept visible, not hidden",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0028",
+      "line_ref": "TR0067",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0067",
+      "portrait_cue": "Stillness that settles a room by example",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0029",
+      "line_ref": "TR0067",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0067",
+      "portrait_cue": "Stillness that settles a room by example",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0030",
+      "line_ref": "TR0067",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0067",
+      "portrait_cue": "Stillness that settles a room by example",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0031",
+      "line_ref": "TR0073",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0073",
+      "portrait_cue": "identity worn openly",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0032",
+      "line_ref": "TR0073",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0073",
+      "portrait_cue": "identity worn openly",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0033",
+      "line_ref": "TR0073",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0073",
+      "portrait_cue": "identity worn openly",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    },
+    {
+      "evidence_threshold": 3,
+      "id": "EV0034",
+      "line_ref": "TR0075",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0075",
+      "portrait_cue": "identity worn openly",
+      "stage": 1,
+      "stage_cue": "a tell companions learn to read",
+      "stage_label": "seed"
+    },
+    {
+      "evidence_threshold": 8,
+      "id": "EV0035",
+      "line_ref": "TR0075",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0075",
+      "portrait_cue": "identity worn openly",
+      "stage": 2,
+      "stage_cue": "a tell strangers react to",
+      "stage_label": "proven"
+    },
+    {
+      "evidence_threshold": 20,
+      "id": "EV0036",
+      "line_ref": "TR0075",
+      "locks_at_stage": 3,
+      "narrator_ref": "NC0075",
+      "portrait_cue": "identity worn openly",
+      "stage": 3,
+      "stage_cue": "a scar, habit, or bearing that enters the room first",
+      "stage_label": "defining"
+    }
+  ],
+  "flaw_offers": [
+    {
+      "axis": "combat",
+      "boon_action": "protect",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "danger|partner",
+      "evidence_threshold": 3,
+      "id": "FO0001",
+      "label": "First through every door",
+      "narrator_ref": "NC0001F",
+      "penalty_action": "withdraw"
+    },
+    {
+      "axis": "combat",
+      "boon_action": "withdraw",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "familiar|crowd",
+      "evidence_threshold": 3,
+      "id": "FO0002",
+      "label": "Checks the exits twice",
+      "narrator_ref": "NC0002F",
+      "penalty_action": "negotiate"
+    },
+    {
+      "axis": "combat",
+      "boon_action": "protect",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "wounded|partner",
+      "evidence_threshold": 3,
+      "id": "FO0003",
+      "label": "Never leaves a wounded ally",
+      "narrator_ref": "NC0003F",
+      "penalty_action": "pursue"
+    },
+    {
+      "axis": "combat",
+      "boon_action": "pursue",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "retreat|danger",
+      "evidence_threshold": 3,
+      "id": "FO0004",
+      "label": "Chases a fleeing foe too far",
+      "narrator_ref": "NC0004F",
+      "penalty_action": "verify"
+    },
+    {
+      "axis": "social",
+      "boon_action": "verify",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "crowd|watched",
+      "evidence_threshold": 3,
+      "id": "FO0005",
+      "label": "Reads every room before speaking",
+      "narrator_ref": "NC0005F",
+      "penalty_action": "negotiate"
+    },
+    {
+      "axis": "social",
+      "boon_action": "negotiate",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "uncertain|crowd",
+      "evidence_threshold": 3,
+      "id": "FO0006",
+      "label": "Cannot let a lie stand",
+      "narrator_ref": "NC0006F",
+      "penalty_action": "withdraw"
+    },
+    {
+      "axis": "social",
+      "boon_action": "protect",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "watched|partner",
+      "evidence_threshold": 3,
+      "id": "FO0007",
+      "label": "Protects every witness",
+      "narrator_ref": "NC0007F",
+      "penalty_action": "negotiate"
+    },
+    {
+      "axis": "social",
+      "boon_action": "negotiate",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "afraid|familiar",
+      "evidence_threshold": 3,
+      "id": "FO0008",
+      "label": "Softens every hard truth",
+      "narrator_ref": "NC0008F",
+      "penalty_action": "verify"
+    },
+    {
+      "axis": "economy",
+      "boon_action": "verify",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "familiar|uncertain",
+      "evidence_threshold": 3,
+      "id": "FO0009",
+      "label": "Prices everything twice",
+      "narrator_ref": "NC0009F",
+      "penalty_action": "negotiate"
+    },
+    {
+      "axis": "economy",
+      "boon_action": "repair",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "fault|isolated",
+      "evidence_threshold": 3,
+      "id": "FO0010",
+      "label": "Hoards sound salvage",
+      "narrator_ref": "NC0010F",
+      "penalty_action": "withdraw"
+    },
+    {
+      "axis": "economy",
+      "boon_action": "negotiate",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "partner|familiar",
+      "evidence_threshold": 3,
+      "id": "FO0011",
+      "label": "Extends credit to regulars",
+      "narrator_ref": "NC0011F",
+      "penalty_action": "verify"
+    },
+    {
+      "axis": "force",
+      "boon_action": "verify",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "afraid|isolated",
+      "evidence_threshold": 3,
+      "id": "FO0012",
+      "label": "Meditates before hard choices",
+      "narrator_ref": "NC0012F",
+      "penalty_action": "pursue"
+    },
+    {
+      "axis": "force",
+      "boon_action": "protect",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "crowd|afraid",
+      "evidence_threshold": 3,
+      "id": "FO0013",
+      "label": "Feels every strong emotion nearby",
+      "narrator_ref": "NC0013F",
+      "penalty_action": "negotiate"
+    },
+    {
+      "axis": "force",
+      "boon_action": "pursue",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "danger|deadline",
+      "evidence_threshold": 3,
+      "id": "FO0014",
+      "label": "Reaches for the Force under strain",
+      "narrator_ref": "NC0014F",
+      "penalty_action": "verify"
+    },
+    {
+      "axis": "force",
+      "boon_action": "verify",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "uncertain|watched",
+      "evidence_threshold": 3,
+      "id": "FO0015",
+      "label": "Keeps relics at arm's length",
+      "narrator_ref": "NC0015F",
+      "penalty_action": "protect"
+    },
+    {
+      "axis": "heat",
+      "boon_action": "negotiate",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "watched|crowd",
+      "evidence_threshold": 3,
+      "id": "FO0016",
+      "label": "Known face at every checkpoint",
+      "narrator_ref": "NC0016F",
+      "penalty_action": "withdraw"
+    },
+    {
+      "axis": "heat",
+      "boon_action": "repair",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "fault|watched",
+      "evidence_threshold": 3,
+      "id": "FO0017",
+      "label": "Leaves a signature method",
+      "narrator_ref": "NC0017F",
+      "penalty_action": "verify"
+    },
+    {
+      "axis": "heat",
+      "boon_action": "verify",
+      "cooldown_gates": 5,
+      "decline_effect": "none",
+      "evidence_tags": "watched|deadline",
+      "evidence_threshold": 3,
+      "id": "FO0018",
+      "label": "Answers every Accord summons",
+      "narrator_ref": "NC0018F",
+      "penalty_action": "withdraw"
+    }
+  ],
+  "force_modifiers": [
+    {
+      "auto_corrupts": false,
+      "family": "control",
+      "grants_ability": false,
+      "id": "FM0001",
+      "modifier": "steady_under_strain",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0022"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "control",
+      "grants_ability": false,
+      "id": "FM0002",
+      "modifier": "calm_holds",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0067"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "control",
+      "grants_ability": false,
+      "id": "FM0003",
+      "modifier": "passion_channelled",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0073"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "meditation",
+      "grants_ability": false,
+      "id": "FM0004",
+      "modifier": "clan_rite_contact",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0074"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "corruption_risk",
+      "grants_ability": false,
+      "id": "FM0005",
+      "modifier": "fixation_exposure",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0050"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "corruption_risk",
+      "grants_ability": false,
+      "id": "FM0006",
+      "modifier": "anger_exposure",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0010"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "corruption_risk",
+      "grants_ability": false,
+      "id": "FM0007",
+      "modifier": "anger_exposure",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0047"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "corruption_risk",
+      "grants_ability": false,
+      "id": "FM0008",
+      "modifier": "anger_recovery",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0039"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "cost",
+      "grants_ability": false,
+      "id": "FM0009",
+      "modifier": "second_look_discount",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0055"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "cost",
+      "grants_ability": false,
+      "id": "FM0010",
+      "modifier": "source_checked_discount",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0013"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "meditation",
+      "grants_ability": false,
+      "id": "FM0011",
+      "modifier": "contact_quality",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0067"
+    },
+    {
+      "auto_corrupts": false,
+      "family": "meditation",
+      "grants_ability": false,
+      "id": "FM0012",
+      "modifier": "contact_quality",
+      "rule": "traits modify control, cost, exposure, and recovery; abilities and corruption come from elsewhere",
+      "trait_ref": "TR0022"
+    }
+  ],
+  "identity_traits": [
+    {
+      "career": "sith",
+      "chosen_or_earned": true,
+      "edge": "Channels strong feeling into focus under pressure",
+      "id": "TR0073",
+      "label": "Passion disciplined",
+      "narrator_ref": "NC0073",
+      "paired_cost": "Calm detachment is hard to perform; provocation is felt at full strength",
+      "portrait_cue": "Jaw tight, eyes bright; stillness that looks held, not peaceful",
+      "source": "identity",
+      "trigger_tags": "force|passion"
+    },
+    {
+      "career": "nightsister",
+      "chosen_or_earned": true,
+      "edge": "Reads ichor, rite, and clan obligation as one language",
+      "id": "TR0074",
+      "label": "Clan rite keeper",
+      "narrator_ref": "NC0074",
+      "paired_cost": "Off-clan authority and written law sit poorly; rites take time others begrudge",
+      "portrait_cue": "Clan markings and ritual cords worn openly, never as costume",
+      "source": "identity",
+      "trigger_tags": "force|clan"
+    },
+    {
+      "career": "mandalorian",
+      "chosen_or_earned": true,
+      "edge": "Clan, creed, and armour maintained as one promise",
+      "id": "TR0075",
+      "label": "Creed-bound foundling",
+      "narrator_ref": "NC0075",
+      "paired_cost": "Orders that break the creed must be refused, whatever they pay",
+      "portrait_cue": "Armour kept repaired before comfort; clan signet worn plain",
+      "source": "identity",
+      "trigger_tags": "clan|armour"
+    },
+    {
+      "career": "beast_handler",
+      "chosen_or_earned": true,
+      "edge": "Reads animal fear and temper before it turns",
+      "id": "TR0076",
+      "label": "Beast-wise hand",
+      "narrator_ref": "NC0076",
+      "paired_cost": "Cages, pits, and culling orders are hard to walk past",
+      "portrait_cue": "Sleeves scarred by claws, pockets smelling of feed",
+      "source": "identity",
+      "trigger_tags": "field|creatures"
+    },
+    {
+      "career": "entertainer",
+      "chosen_or_earned": true,
+      "edge": "Holds a room's attention and turns it where needed",
+      "id": "TR0077",
+      "label": "Stage presence",
+      "narrator_ref": "NC0077",
+      "paired_cost": "Anonymity is hard; being ignored feels like erasure",
+      "portrait_cue": "Posture built for sightlines, smile timed to the room",
+      "source": "identity",
+      "trigger_tags": "social|stage"
+    },
+    {
+      "career": "gambler",
+      "chosen_or_earned": true,
+      "edge": "Prices risk and reads tells across any table",
+      "id": "TR0078",
+      "label": "Odds reader",
+      "narrator_ref": "NC0078",
+      "paired_cost": "A fair bet left unplaced itches; losses invite one more hand",
+      "portrait_cue": "Chit or coin turning over the knuckles, eyes on hands",
+      "source": "identity",
+      "trigger_tags": "economy|odds"
+    },
+    {
+      "career": "dancer",
+      "chosen_or_earned": true,
+      "edge": "Balance, timing, and body control drilled to instinct",
+      "id": "TR0079",
+      "label": "Dancer's discipline",
+      "narrator_ref": "NC0079",
+      "paired_cost": "Stillness in formal rooms reads as performance; injury threatens identity",
+      "portrait_cue": "Turned-out stance, movement economical and exact",
+      "source": "identity",
+      "trigger_tags": "social|body"
+    },
+    {
+      "career": "criminal_aegis",
+      "chosen_or_earned": true,
+      "edge": "Reads warrants, custody, and liaison procedure from either side",
+      "id": "TR0080",
+      "label": "Known to the Accord",
+      "narrator_ref": "NC0080",
+      "paired_cost": "The record follows; Accord scrutiny arrives faster and stays longer",
+      "portrait_cue": "Old custody band scar or liaison chit kept, not displayed",
+      "source": "identity",
+      "trigger_tags": "law|heat"
+    }
+  ],
+  "milestone_chains": [
+    {
+      "capstone_rule": "capstone unlocks a verb or route, never a percentage",
+      "capstone_verb": "authorise a plant-wide bypass",
+      "id": "MC0001",
+      "path": "systems",
+      "stage_refs": "TR0017|TR0018|TR0063"
+    },
+    {
+      "capstone_rule": "capstone unlocks a verb or route, never a percentage",
+      "capstone_verb": "broker a binding ceasefire table",
+      "id": "MC0002",
+      "path": "diplomacy",
+      "stage_refs": "TR0019|TR0064"
+    },
+    {
+      "capstone_rule": "capstone unlocks a verb or route, never a percentage",
+      "capstone_verb": "settle a dispute by rebuilding what caused it",
+      "id": "MC0003",
+      "path": "bridge",
+      "stage_refs": "TR0020|TR0065"
+    },
+    {
+      "capstone_rule": "capstone unlocks a verb or route, never a percentage",
+      "capstone_verb": "call a measured halt to a duel",
+      "id": "MC0004",
+      "path": "duelist",
+      "stage_refs": "TR0021|TR0066"
+    },
+    {
+      "capstone_rule": "capstone unlocks a verb or route, never a percentage",
+      "capstone_verb": "hold a meditation contact steady for another",
+      "id": "MC0005",
+      "path": "focus",
+      "stage_refs": "TR0022|TR0067"
+    },
+    {
+      "capstone_rule": "capstone unlocks a verb or route, never a percentage",
+      "capstone_verb": "take incident command until relieved",
+      "id": "MC0006",
+      "path": "service",
+      "stage_refs": "TR0030|TR0068"
+    },
+    {
+      "capstone_rule": "capstone unlocks a verb or route, never a percentage",
+      "capstone_verb": "burn a source network to save it",
+      "id": "MC0007",
+      "path": "career_intel",
+      "stage_refs": "TR0025|TR0071"
+    },
+    {
+      "capstone_rule": "capstone unlocks a verb or route, never a percentage",
+      "capstone_verb": "certify a ship safe against an owner's wishes",
+      "id": "MC0008",
+      "path": "career_engineering",
+      "stage_refs": "TR0026|TR0072"
+    }
+  ],
+  "narrator_cards": [
+    {
+      "id": "NC0001",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Officials relax; smugglers go quiet around the pouch",
+      "show": "Checks seals and custody marks before touching anything disputed",
+      "subject_ref": "TR0001"
+    },
+    {
+      "id": "NC0002",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "The wounded reach for this one first; officers chafe at the order",
+      "show": "Sorts the hurt by need before rank, species, or side",
+      "subject_ref": "TR0002"
+    },
+    {
+      "id": "NC0003",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Guides defer on routes; city folk underestimate the silence",
+      "show": "Reads bent grass and disturbed dust before looking at faces",
+      "subject_ref": "TR0003"
+    },
+    {
+      "id": "NC0004",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Technicians nod; negotiators feel talked past",
+      "show": "Isolates the fault before touching the live run",
+      "subject_ref": "TR0004"
+    },
+    {
+      "id": "NC0005",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Hosts perform for this one; liars avoid the glance",
+      "show": "Tracks who defers to whom before any terms are named",
+      "subject_ref": "TR0005"
+    },
+    {
+      "id": "NC0006",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Sentries startle, then overcorrect with suspicion",
+      "show": "Arrives inside a room without the room noticing the door",
+      "subject_ref": "TR0006"
+    },
+    {
+      "id": "NC0007",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Witnesses talk; interrogators note the obstruction",
+      "show": "Puts a body between a witness and whoever is asking",
+      "subject_ref": "TR0007"
+    },
+    {
+      "id": "NC0008",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Crews cheer the save and quietly recheck the work",
+      "show": "Builds the fix from what is at hand, not what the manual wants",
+      "subject_ref": "TR0008"
+    },
+    {
+      "id": "NC0009",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Companions learn to leave the door side open",
+      "show": "Breathing shortens where the walls close in",
+      "subject_ref": "TR0009"
+    },
+    {
+      "id": "NC0010",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Clerks hurry; bullies test the fuse on purpose",
+      "show": "Patience ends audibly and early under deadline pressure",
+      "subject_ref": "TR0010"
+    },
+    {
+      "id": "NC0011",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Stealth-minded partners wince; porters respect the load",
+      "show": "Footfalls carry through decks and quiet corridors",
+      "subject_ref": "TR0011"
+    },
+    {
+      "id": "NC0012",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Auditors approve; improvisers grind their teeth",
+      "show": "Stops mid-task to confirm the step everyone else assumed",
+      "subject_ref": "TR0012"
+    },
+    {
+      "id": "NC0013",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Honest brokers bring receipts; rumour-mongers drift away",
+      "show": "Asks who saw it, then who told them",
+      "subject_ref": "TR0013"
+    },
+    {
+      "id": "NC0014",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Miners and engineers ask for this one by name",
+      "show": "Works steady where the ceiling presses close",
+      "subject_ref": "TR0014"
+    },
+    {
+      "id": "NC0015",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "The rescued remember; commanders budget the delay",
+      "show": "Counts heads through the door before following",
+      "subject_ref": "TR0015"
+    },
+    {
+      "id": "NC0016",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Droids get treated as crew, and crews notice",
+      "show": "Fixes by ear and fingertip before opening the casing",
+      "subject_ref": "TR0016"
+    },
+    {
+      "id": "NC0017",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Engineers bring the strange noises here first",
+      "show": "Names the failing system from its sound alone",
+      "subject_ref": "TR0017"
+    },
+    {
+      "id": "NC0018",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Crews feel covered; quartermasters count the extra mass",
+      "show": "Stages the bypass before the primary route fails",
+      "subject_ref": "TR0018"
+    },
+    {
+      "id": "NC0019",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Counterparties bring their real terms sooner",
+      "show": "Builds trust by stating limits before promises",
+      "subject_ref": "TR0019"
+    },
+    {
+      "id": "NC0020",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Both sides leave believing they were heard",
+      "show": "Settles the dispute by fixing the thing under it",
+      "subject_ref": "TR0020"
+    },
+    {
+      "id": "NC0021",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Duelists respect it; friends find it cold",
+      "show": "Chooses the range before the first exchange",
+      "subject_ref": "TR0021"
+    },
+    {
+      "id": "NC0022",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Force-sensitives notice; the frantic feel judged",
+      "show": "Settles before acting, even when the room cannot",
+      "subject_ref": "TR0022"
+    },
+    {
+      "id": "NC0023",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Pilots swap charts; passengers grip the straps",
+      "show": "Finds the second approach before committing to the first",
+      "subject_ref": "TR0023"
+    },
+    {
+      "id": "NC0024",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Medics follow this lead; officers worry aloud",
+      "show": "Enters the hurt room ahead of the argument about it",
+      "subject_ref": "TR0024"
+    },
+    {
+      "id": "NC0025",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Informants learn that invention gets caught",
+      "show": "Corroborates before repeating, even under pressure",
+      "subject_ref": "TR0025"
+    },
+    {
+      "id": "NC0026",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Apprentices watch the hands, not the mouth",
+      "show": "Hears a bearing going before the gauge admits it",
+      "subject_ref": "TR0026"
+    },
+    {
+      "id": "NC0027",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Crowds part without knowing why",
+      "show": "Holds the lane so others can move through it",
+      "subject_ref": "TR0027"
+    },
+    {
+      "id": "NC0028",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Inspectors trust the sign-off completely",
+      "show": "Verifies in sequence while others reach for conclusions",
+      "subject_ref": "TR0028"
+    },
+    {
+      "id": "NC0029",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Customers ask by name; rivals study the loyalty",
+      "show": "Remembers what every regular actually needs",
+      "subject_ref": "TR0029"
+    },
+    {
+      "id": "NC0030",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Bystanders point this one out to officials",
+      "show": "Moves toward the alarm while others locate it",
+      "subject_ref": "TR0030"
+    },
+    {
+      "id": "NC0031",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Customs officers sigh and wave the line through",
+      "show": "Recalls cargo, mass, and berth without opening the slate",
+      "subject_ref": "TR0031"
+    },
+    {
+      "id": "NC0032",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Strangers follow the signal in an evacuation",
+      "show": "Moves crowds with voice placement, not volume",
+      "subject_ref": "TR0032"
+    },
+    {
+      "id": "NC0033",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Operators trust the relay; eavesdroppers change channels",
+      "show": "Catches the signal inside the static first",
+      "subject_ref": "TR0033"
+    },
+    {
+      "id": "NC0034",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Diplomats relax; rebels hear the Empire in it",
+      "show": "Greets by correct title before any business is named",
+      "subject_ref": "TR0034"
+    },
+    {
+      "id": "NC0035",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Scrappers haggle harder; buyers trust the grade",
+      "show": "Prices a wreck by its sound parts, not its silhouette",
+      "subject_ref": "TR0035"
+    },
+    {
+      "id": "NC0036",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Caravans hire the memory; smugglers avoid the patrols it knows",
+      "show": "Knows where the path floods, freezes, and lies",
+      "subject_ref": "TR0036"
+    },
+    {
+      "id": "NC0037",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Refugees settle; inspectors find nothing to fault",
+      "show": "Runs intake, cots, and stores like a quiet machine",
+      "subject_ref": "TR0037"
+    },
+    {
+      "id": "NC0038",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Fixers keep the comm code; guilds keep their distance",
+      "show": "Takes the odd job and finishes it oddly well",
+      "subject_ref": "TR0038"
+    },
+    {
+      "id": "NC0039",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Hotheads escalate against the calm, then feel foolish",
+      "show": "Lets the insult land and answers the point under it",
+      "subject_ref": "TR0039"
+    },
+    {
+      "id": "NC0040",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Trackers lose the trail and respect the loss",
+      "show": "Crosses watched ground without drawing the eye",
+      "subject_ref": "TR0040"
+    },
+    {
+      "id": "NC0041",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Masters approve; emergencies do not wait",
+      "show": "Sequences the repair so nothing is opened twice",
+      "subject_ref": "TR0041"
+    },
+    {
+      "id": "NC0042",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Prisoners and miners both breathe easier nearby",
+      "show": "Settles others by finding the open side of a tight place",
+      "subject_ref": "TR0042"
+    },
+    {
+      "id": "NC0043",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "The afraid confide; the loud underestimate",
+      "show": "Lowers the temperature of a frightened room",
+      "subject_ref": "TR0043"
+    },
+    {
+      "id": "NC0044",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Ambushers pick another road; partners feel guarded",
+      "show": "Spots the watcher, the exit, and the lie in one sweep",
+      "subject_ref": "TR0044"
+    },
+    {
+      "id": "NC0045",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Surgeons and slicers both ask for the assist",
+      "show": "Threads, solders, and sutures without a tremor",
+      "subject_ref": "TR0045"
+    },
+    {
+      "id": "NC0046",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Merchants open with their honest number, mostly",
+      "show": "Knows what a thing fetched three ports ago",
+      "subject_ref": "TR0046"
+    },
+    {
+      "id": "NC0047",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Diplomats wince; soldiers trust the honesty",
+      "show": "Says the heated thing the room was circling",
+      "subject_ref": "TR0047"
+    },
+    {
+      "id": "NC0048",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Companions learn to walk on the downhill side",
+      "show": "Trips where the ground looked honest",
+      "subject_ref": "TR0048"
+    },
+    {
+      "id": "NC0049",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Crews ride the momentum and brace for the rework",
+      "show": "Starts the fix before the diagnosis finishes",
+      "subject_ref": "TR0049"
+    },
+    {
+      "id": "NC0050",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Partners cover the flanks this one forgets",
+      "show": "Fixates on the thread and follows it past distractions",
+      "subject_ref": "TR0050"
+    },
+    {
+      "id": "NC0051",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Thin skins bristle; honest crews relax",
+      "show": "Names the flaw in the plan and the person, in that order",
+      "subject_ref": "TR0051"
+    },
+    {
+      "id": "NC0052",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Patients watch the hands and decide about trust",
+      "show": "Tremor shows exactly when precision is demanded",
+      "subject_ref": "TR0052"
+    },
+    {
+      "id": "NC0053",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Collectors circle; debtors share warnings freely",
+      "show": "Feels a watched room and prices the exit",
+      "subject_ref": "TR0053"
+    },
+    {
+      "id": "NC0054",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Veterans recognise it; medics ask the history",
+      "show": "Moves like someone who has priced every step",
+      "subject_ref": "TR0054"
+    },
+    {
+      "id": "NC0055",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Liars hate the pause; auditors love it",
+      "show": "Re-examines the claim after the room has moved on",
+      "subject_ref": "TR0055"
+    },
+    {
+      "id": "NC0056",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Interrogators get nothing to grip",
+      "show": "Answers watched questions without heat or hurry",
+      "subject_ref": "TR0056"
+    },
+    {
+      "id": "NC0057",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Partners sleep better on this rotation",
+      "show": "Watches the partner's sector as faithfully as the own",
+      "subject_ref": "TR0057"
+    },
+    {
+      "id": "NC0058",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "The treated remember the hands; officers note the mercy",
+      "show": "Stabilises the wounded where they fell",
+      "subject_ref": "TR0058"
+    },
+    {
+      "id": "NC0059",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Hosts feel assessed; fugitives feel understood",
+      "show": "Maps the way out on entry, every time",
+      "subject_ref": "TR0059"
+    },
+    {
+      "id": "NC0060",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Merchants respect it; smugglers find it quaint",
+      "show": "Puts the agreement in writing before hands shake",
+      "subject_ref": "TR0060"
+    },
+    {
+      "id": "NC0061",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Operators decode instantly; civilians feel excluded",
+      "show": "Compresses a report to its load-bearing facts",
+      "subject_ref": "TR0061"
+    },
+    {
+      "id": "NC0062",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Scrappers defer; impatient buyers overpay elsewhere",
+      "show": "Waits out a wreck until the good parts reveal themselves",
+      "subject_ref": "TR0062"
+    },
+    {
+      "id": "NC0063",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Captains hand over the keys without a speech",
+      "show": "Keeps the whole plant alive, not just the loud fault",
+      "subject_ref": "TR0063"
+    },
+    {
+      "id": "NC0064",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Counterparties bid against themselves",
+      "show": "Lets silence do the negotiating first",
+      "subject_ref": "TR0064"
+    },
+    {
+      "id": "NC0065",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Crews and clients both leave owing a favour",
+      "show": "Trades a fixed machine for a settled argument",
+      "subject_ref": "TR0065"
+    },
+    {
+      "id": "NC0066",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Fighters give room; duelists ask for a bout",
+      "show": "Finds the gap in a stance before it is used",
+      "subject_ref": "TR0066"
+    },
+    {
+      "id": "NC0067",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "The Force-sensitive feel the steadiness; the grieving lean on it",
+      "show": "Holds calm where fear is contagious",
+      "subject_ref": "TR0067"
+    },
+    {
+      "id": "NC0068",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Officials defer in the first minutes of a crisis",
+      "show": "Directs the lane, the cots, and the crowd in one breath",
+      "subject_ref": "TR0068"
+    },
+    {
+      "id": "NC0069",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Old pilots nod; dispatchers learn to ask",
+      "show": "Calls the window the instruments confirm later",
+      "subject_ref": "TR0069"
+    },
+    {
+      "id": "NC0070",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Medics follow; relatives remember the order",
+      "show": "Decides who is treated first and does not flinch",
+      "subject_ref": "TR0070"
+    },
+    {
+      "id": "NC0071",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Intelligence handlers protect this source",
+      "show": "Hears the pattern inside routine traffic",
+      "subject_ref": "TR0071"
+    },
+    {
+      "id": "NC0072",
+      "never": "Never give this character spoken lines, invented numbers, or a label the evidence has not earned",
+      "react": "Engineers bring the impossible cases and wait",
+      "show": "Names the fault from vibration through the deck",
+      "subject_ref": "TR0072"
+    },
+    {
+      "id": "NC0073",
+      "never": "Never infer this identity from species, outfit, or faction alone; it is chosen or earned, and never spoken for the character",
+      "react": "Jedi watch carefully; the fearful assume the worst",
+      "show": "Feeds feeling into purpose instead of denying it",
+      "subject_ref": "TR0073"
+    },
+    {
+      "id": "NC0074",
+      "never": "Never infer this identity from species, outfit, or faction alone; it is chosen or earned, and never spoken for the character",
+      "react": "Outsiders whisper; clan sisters close ranks",
+      "show": "Treats the Force as kinship and debt, not technique",
+      "subject_ref": "TR0074"
+    },
+    {
+      "id": "NC0075",
+      "never": "Never infer this identity from species, outfit, or faction alone; it is chosen or earned, and never spoken for the character",
+      "react": "Mandalorians judge the keeping; employers price the refusal",
+      "show": "Keeps the creed where it costs, not only where it pays",
+      "subject_ref": "TR0075"
+    },
+    {
+      "id": "NC0076",
+      "never": "Never infer this identity from species, outfit, or faction alone; it is chosen or earned, and never spoken for the character",
+      "react": "Handlers defer; pit bosses watch the softness for leverage",
+      "show": "Approaches creatures side-on, patient, unhurried",
+      "subject_ref": "TR0076"
+    },
+    {
+      "id": "NC0077",
+      "never": "Never infer this identity from species, outfit, or faction alone; it is chosen or earned, and never spoken for the character",
+      "react": "Audiences lean in; officials note the influence",
+      "show": "Finds the light and the laugh in any crowd",
+      "subject_ref": "TR0077"
+    },
+    {
+      "id": "NC0078",
+      "never": "Never infer this identity from species, outfit, or faction alone; it is chosen or earned, and never spoken for the character",
+      "react": "Dealers watch back; losers blame the read",
+      "show": "Watches the bettor, not the cards",
+      "subject_ref": "TR0078"
+    },
+    {
+      "id": "NC0079",
+      "never": "Never infer this identity from species, outfit, or faction alone; it is chosen or earned, and never spoken for the character",
+      "react": "Patrons stare; fellow performers measure the training",
+      "show": "Crosses a crowded floor without touching anyone",
+      "subject_ref": "TR0079"
+    },
+    {
+      "id": "NC0080",
+      "never": "Never infer this identity from species, outfit, or faction alone; it is chosen or earned, and never spoken for the character",
+      "react": "Accord officers check the file; underworld contacts price the risk",
+      "show": "Knows which door a warrant comes through, and when",
+      "subject_ref": "TR0080"
+    },
+    {
+      "id": "NC0001B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0001"
+    },
+    {
+      "id": "NC0002B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0002"
+    },
+    {
+      "id": "NC0003B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0003"
+    },
+    {
+      "id": "NC0004B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0004"
+    },
+    {
+      "id": "NC0005B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0005"
+    },
+    {
+      "id": "NC0006B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0006"
+    },
+    {
+      "id": "NC0007B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0007"
+    },
+    {
+      "id": "NC0008B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0008"
+    },
+    {
+      "id": "NC0009B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0009"
+    },
+    {
+      "id": "NC0010B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0010"
+    },
+    {
+      "id": "NC0011B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0011"
+    },
+    {
+      "id": "NC0012B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0012"
+    },
+    {
+      "id": "NC0013B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0013"
+    },
+    {
+      "id": "NC0014B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0014"
+    },
+    {
+      "id": "NC0015B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0015"
+    },
+    {
+      "id": "NC0016B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0016"
+    },
+    {
+      "id": "NC0017B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0017"
+    },
+    {
+      "id": "NC0018B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0018"
+    },
+    {
+      "id": "NC0019B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0019"
+    },
+    {
+      "id": "NC0020B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0020"
+    },
+    {
+      "id": "NC0021B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0021"
+    },
+    {
+      "id": "NC0022B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0022"
+    },
+    {
+      "id": "NC0023B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0023"
+    },
+    {
+      "id": "NC0024B",
+      "never": "Never force the failure, speak for the character, or invent the cost; the engine prices every route",
+      "react": "Witnesses react to the choice made, not to the burden itself",
+      "show": "The burden surfaces as a concrete problem with a price, not a mood",
+      "subject_ref": "BC0024"
+    },
+    {
+      "id": "NC0001F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0001"
+    },
+    {
+      "id": "NC0002F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0002"
+    },
+    {
+      "id": "NC0003F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0003"
+    },
+    {
+      "id": "NC0004F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0004"
+    },
+    {
+      "id": "NC0005F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0005"
+    },
+    {
+      "id": "NC0006F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0006"
+    },
+    {
+      "id": "NC0007F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0007"
+    },
+    {
+      "id": "NC0008F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0008"
+    },
+    {
+      "id": "NC0009F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0009"
+    },
+    {
+      "id": "NC0010F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0010"
+    },
+    {
+      "id": "NC0011F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0011"
+    },
+    {
+      "id": "NC0012F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0012"
+    },
+    {
+      "id": "NC0013F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0013"
+    },
+    {
+      "id": "NC0014F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0014"
+    },
+    {
+      "id": "NC0015F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0015"
+    },
+    {
+      "id": "NC0016F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0016"
+    },
+    {
+      "id": "NC0017F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0017"
+    },
+    {
+      "id": "NC0018F",
+      "never": "Never force acceptance, speak for the character, or invent the price; declining costs nothing",
+      "react": "Companions recognise the habit before it is named",
+      "show": "A habit the evidence has already proven is named as a choice",
+      "subject_ref": "FO0018"
+    }
+  ],
+  "npc_reactions": [
+    {
+      "access_effect": "opens_records",
+      "archetype": "law_accord",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": -1,
+      "id": "NR0001",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "records|law"
+    },
+    {
+      "access_effect": "extra_scrutiny",
+      "archetype": "law_accord",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 1,
+      "id": "NR0002",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "heat|law"
+    },
+    {
+      "access_effect": "collectors_circle",
+      "archetype": "law_accord",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0003",
+      "price_delta": 1,
+      "stance_delta": -1,
+      "trait_tags": "debt|economy"
+    },
+    {
+      "access_effect": "crowd_gathers",
+      "archetype": "law_accord",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0004",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "stage|social"
+    },
+    {
+      "access_effect": "watched_closely",
+      "archetype": "law_accord",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0005",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "force|passion"
+    },
+    {
+      "access_effect": "rite_respected",
+      "archetype": "law_accord",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0006",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "force|clan"
+    },
+    {
+      "access_effect": "collectors_circle",
+      "archetype": "underworld",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0007",
+      "price_delta": 1,
+      "stance_delta": -1,
+      "trait_tags": "debt|economy"
+    },
+    {
+      "access_effect": "crowd_gathers",
+      "archetype": "underworld",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0008",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "stage|social"
+    },
+    {
+      "access_effect": "watched_closely",
+      "archetype": "underworld",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0009",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "force|passion"
+    },
+    {
+      "access_effect": "rite_respected",
+      "archetype": "underworld",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0010",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "force|clan"
+    },
+    {
+      "access_effect": "trusted_first",
+      "archetype": "underworld",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0011",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "relief|service"
+    },
+    {
+      "access_effect": "room_cools",
+      "archetype": "underworld",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0012",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "pressure|social"
+    },
+    {
+      "access_effect": "watched_closely",
+      "archetype": "force_tradition",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0013",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "force|passion"
+    },
+    {
+      "access_effect": "rite_respected",
+      "archetype": "force_tradition",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0014",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "force|clan"
+    },
+    {
+      "access_effect": "trusted_first",
+      "archetype": "force_tradition",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0015",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "relief|service"
+    },
+    {
+      "access_effect": "room_cools",
+      "archetype": "force_tradition",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0016",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "pressure|social"
+    },
+    {
+      "access_effect": "creed_acknowledged",
+      "archetype": "force_tradition",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0017",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "clan|armour"
+    },
+    {
+      "access_effect": "route_deferred",
+      "archetype": "force_tradition",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0018",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "field|tracking"
+    },
+    {
+      "access_effect": "trusted_first",
+      "archetype": "civilian",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0019",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "relief|service"
+    },
+    {
+      "access_effect": "room_cools",
+      "archetype": "civilian",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0020",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "pressure|social"
+    },
+    {
+      "access_effect": "creed_acknowledged",
+      "archetype": "civilian",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0021",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "clan|armour"
+    },
+    {
+      "access_effect": "route_deferred",
+      "archetype": "civilian",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0022",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "field|tracking"
+    },
+    {
+      "access_effect": "handed_the_tools",
+      "archetype": "civilian",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0023",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "engineering|repair"
+    },
+    {
+      "access_effect": "terms_checked",
+      "archetype": "civilian",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0024",
+      "price_delta": 0,
+      "stance_delta": 0,
+      "trait_tags": "trade|records"
+    },
+    {
+      "access_effect": "creed_acknowledged",
+      "archetype": "faction_military",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0025",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "clan|armour"
+    },
+    {
+      "access_effect": "route_deferred",
+      "archetype": "faction_military",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0026",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "field|tracking"
+    },
+    {
+      "access_effect": "handed_the_tools",
+      "archetype": "faction_military",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0027",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "engineering|repair"
+    },
+    {
+      "access_effect": "terms_checked",
+      "archetype": "faction_military",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0028",
+      "price_delta": 0,
+      "stance_delta": 0,
+      "trait_tags": "trade|records"
+    },
+    {
+      "access_effect": "opens_records",
+      "archetype": "faction_military",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": -1,
+      "id": "NR0029",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "records|law"
+    },
+    {
+      "access_effect": "extra_scrutiny",
+      "archetype": "faction_military",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 1,
+      "id": "NR0030",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "heat|law"
+    },
+    {
+      "access_effect": "handed_the_tools",
+      "archetype": "droid",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0031",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "engineering|repair"
+    },
+    {
+      "access_effect": "terms_checked",
+      "archetype": "droid",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0032",
+      "price_delta": 0,
+      "stance_delta": 0,
+      "trait_tags": "trade|records"
+    },
+    {
+      "access_effect": "opens_records",
+      "archetype": "droid",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": -1,
+      "id": "NR0033",
+      "price_delta": 0,
+      "stance_delta": 1,
+      "trait_tags": "records|law"
+    },
+    {
+      "access_effect": "extra_scrutiny",
+      "archetype": "droid",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 1,
+      "id": "NR0034",
+      "price_delta": 0,
+      "stance_delta": -1,
+      "trait_tags": "heat|law"
+    },
+    {
+      "access_effect": "collectors_circle",
+      "archetype": "droid",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0035",
+      "price_delta": 1,
+      "stance_delta": -1,
+      "trait_tags": "debt|economy"
+    },
+    {
+      "access_effect": "crowd_gathers",
+      "archetype": "droid",
+      "cue": "Reaction follows the visible trait and the witness, never private history",
+      "heat_delta": 0,
+      "id": "NR0036",
+      "price_delta": -1,
+      "stance_delta": 1,
+      "trait_tags": "stage|social"
+    }
+  ],
+  "respec_routes": [
+    {
+      "can_change": "aptitude|learned",
+      "cooldown_gates": 3,
+      "corruption_delta": 0,
+      "cost_band": "credits|time",
+      "heat_delta": 0,
+      "id": "RS01",
+      "label": "Meditation retreat",
+      "locked_multiplier": 3,
+      "rule": "one trait at a time; locked traits cost triple; background and identity change only by story event"
+    },
+    {
+      "can_change": "burden|learned",
+      "cooldown_gates": 3,
+      "corruption_delta": 0,
+      "cost_band": "credits|time",
+      "heat_delta": 0,
+      "id": "RS02",
+      "label": "Therapy droid clinic",
+      "locked_multiplier": 3,
+      "rule": "one trait at a time; locked traits cost triple; background and identity change only by story event"
+    },
+    {
+      "can_change": "learned|milestone",
+      "cooldown_gates": 3,
+      "corruption_delta": 0,
+      "cost_band": "time|standing",
+      "heat_delta": 0,
+      "id": "RS03",
+      "label": "Mentor retraining",
+      "locked_multiplier": 3,
+      "rule": "one trait at a time; locked traits cost triple; background and identity change only by story event"
+    },
+    {
+      "can_change": "milestone",
+      "cooldown_gates": 3,
+      "corruption_delta": 0,
+      "cost_band": "credits|standing",
+      "heat_delta": 0,
+      "id": "RS04",
+      "label": "Career re-licensing board",
+      "locked_multiplier": 3,
+      "rule": "one trait at a time; locked traits cost triple; background and identity change only by story event"
+    },
+    {
+      "can_change": "background|identity",
+      "cooldown_gates": 3,
+      "corruption_delta": 0,
+      "cost_band": "story_only",
+      "heat_delta": 0,
+      "id": "RS05",
+      "label": "Story-event reinvention",
+      "locked_multiplier": 3,
+      "rule": "one trait at a time; locked traits cost triple; background and identity change only by story event"
+    },
+    {
+      "can_change": "burden|identity",
+      "cooldown_gates": 3,
+      "corruption_delta": 0,
+      "cost_band": "credits|heat",
+      "heat_delta": 1,
+      "id": "RS06",
+      "label": "Accord record-scrub",
+      "locked_multiplier": 3,
+      "rule": "one trait at a time; locked traits cost triple; background and identity change only by story event"
+    },
+    {
+      "can_change": "identity|burden",
+      "cooldown_gates": 3,
+      "corruption_delta": 0,
+      "cost_band": "standing|time",
+      "heat_delta": 0,
+      "id": "RS07",
+      "label": "Clan or tradition rite",
+      "locked_multiplier": 3,
+      "rule": "one trait at a time; locked traits cost triple; background and identity change only by story event"
+    },
+    {
+      "can_change": "burden",
+      "cooldown_gates": 3,
+      "corruption_delta": 0,
+      "cost_band": "credits|obligation",
+      "heat_delta": 1,
+      "id": "RS08",
+      "label": "Hutt debt-broker settlement",
+      "locked_multiplier": 3,
+      "rule": "one trait at a time; locked traits cost triple; background and identity change only by story event"
+    }
+  ],
+  "revision": "pilot_b1",
+  "schema": "trait.depth.v1",
+  "source": "docs/traits-depth.md",
+  "synergy_rules": [
+    {
+      "action": "pursue",
+      "counts_toward_cap": true,
+      "id": "SY0001",
+      "kind": "synergy",
+      "left_ref": "TR0044",
+      "percent_delta": 5,
+      "right_ref": "TR0003",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "negotiate",
+      "counts_toward_cap": true,
+      "id": "SY0002",
+      "kind": "synergy",
+      "left_ref": "TR0046",
+      "percent_delta": 5,
+      "right_ref": "TR0064",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "repair",
+      "counts_toward_cap": true,
+      "id": "SY0003",
+      "kind": "synergy",
+      "left_ref": "TR0045",
+      "percent_delta": 5,
+      "right_ref": "TR0072",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "protect",
+      "counts_toward_cap": true,
+      "id": "SY0004",
+      "kind": "synergy",
+      "left_ref": "TR0002",
+      "percent_delta": 5,
+      "right_ref": "TR0070",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "verify",
+      "counts_toward_cap": true,
+      "id": "SY0005",
+      "kind": "synergy",
+      "left_ref": "TR0067",
+      "percent_delta": 4,
+      "right_ref": "TR0073",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "protect",
+      "counts_toward_cap": true,
+      "id": "SY0006",
+      "kind": "synergy",
+      "left_ref": "TR0075",
+      "percent_delta": 4,
+      "right_ref": "TR0015",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "negotiate",
+      "counts_toward_cap": true,
+      "id": "SY0007",
+      "kind": "synergy",
+      "left_ref": "TR0077",
+      "percent_delta": 4,
+      "right_ref": "TR0005",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "verify",
+      "counts_toward_cap": true,
+      "id": "SY0008",
+      "kind": "synergy",
+      "left_ref": "TR0078",
+      "percent_delta": 4,
+      "right_ref": "TR0046",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "protect",
+      "counts_toward_cap": true,
+      "id": "SY0009",
+      "kind": "synergy",
+      "left_ref": "TR0076",
+      "percent_delta": 4,
+      "right_ref": "TR0043",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "verify",
+      "counts_toward_cap": true,
+      "id": "SY0010",
+      "kind": "synergy",
+      "left_ref": "TR0080",
+      "percent_delta": 4,
+      "right_ref": "TR0001",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "withdraw",
+      "counts_toward_cap": true,
+      "id": "SY0011",
+      "kind": "synergy",
+      "left_ref": "TR0036",
+      "percent_delta": 4,
+      "right_ref": "TR0069",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "verify",
+      "counts_toward_cap": true,
+      "id": "SY0012",
+      "kind": "synergy",
+      "left_ref": "TR0061",
+      "percent_delta": 4,
+      "right_ref": "TR0071",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "negotiate",
+      "counts_toward_cap": true,
+      "id": "SY0013",
+      "kind": "anti",
+      "left_ref": "TR0053",
+      "percent_delta": -4,
+      "right_ref": "TR0046",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "negotiate",
+      "counts_toward_cap": true,
+      "id": "SY0014",
+      "kind": "anti",
+      "left_ref": "TR0010",
+      "percent_delta": -4,
+      "right_ref": "TR0034",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "protect",
+      "counts_toward_cap": true,
+      "id": "SY0015",
+      "kind": "anti",
+      "left_ref": "TR0009",
+      "percent_delta": -3,
+      "right_ref": "TR0075",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "protect",
+      "counts_toward_cap": true,
+      "id": "SY0016",
+      "kind": "anti",
+      "left_ref": "TR0050",
+      "percent_delta": -3,
+      "right_ref": "TR0027",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "repair",
+      "counts_toward_cap": true,
+      "id": "SY0017",
+      "kind": "anti",
+      "left_ref": "TR0049",
+      "percent_delta": -3,
+      "right_ref": "TR0063",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "repair",
+      "counts_toward_cap": true,
+      "id": "SY0018",
+      "kind": "anti",
+      "left_ref": "TR0052",
+      "percent_delta": -3,
+      "right_ref": "TR0045",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "withdraw",
+      "counts_toward_cap": true,
+      "id": "SY0019",
+      "kind": "anti",
+      "left_ref": "TR0011",
+      "percent_delta": -3,
+      "right_ref": "TR0006",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "negotiate",
+      "counts_toward_cap": true,
+      "id": "SY0020",
+      "kind": "anti",
+      "left_ref": "TR0051",
+      "percent_delta": -3,
+      "right_ref": "TR0043",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "withdraw",
+      "counts_toward_cap": true,
+      "id": "SY0021",
+      "kind": "anti",
+      "left_ref": "TR0054",
+      "percent_delta": -3,
+      "right_ref": "TR0079",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "withdraw",
+      "counts_toward_cap": true,
+      "id": "SY0022",
+      "kind": "anti",
+      "left_ref": "TR0080",
+      "percent_delta": -3,
+      "right_ref": "TR0036",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "verify",
+      "counts_toward_cap": true,
+      "id": "SY0023",
+      "kind": "anti",
+      "left_ref": "TR0073",
+      "percent_delta": -3,
+      "right_ref": "TR0039",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    },
+    {
+      "action": "repair",
+      "counts_toward_cap": true,
+      "id": "SY0024",
+      "kind": "anti",
+      "left_ref": "TR0012",
+      "percent_delta": -3,
+      "right_ref": "TR0008",
+      "rule": "anti-synergy adds strain or reduces efficiency; it never silently nullifies a trait"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ Keep selected roles and replace subject-specific details from the new brief. Pre
 Record each result under a new revision with an explicit account of every contribution.
 
 - SGR ASSET SKILL 1
-- portable-host-1203@e1b6bafe1b17836736c546c8e34beab39332e4c44251f1d64caaefcbf5ae494e
+- portable-host-1203@403cd500042a2cad05849846d99147ec6e2a83d608812b102dd2f983f3110912
 - Output SHA-256 8998eb190dc3294b3dc0687a8b172ea4767e147fa568cee7e77be7c066a3d885
 - Tool Dart 3.14.4 and Python 3
 - Source status source

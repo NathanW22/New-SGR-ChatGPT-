@@ -352,6 +352,17 @@ D-001 through D-008 have been reviewed. Closed records below retain their origin
 - **Inputs** [Local contract](pursuits.md), D-013 and D-014. Keep new travel and equipment tables in fixtures.
 - **Acceptance** Validate every row with mutations. Account for all terminal states and all four live public sites. No route invention, duplicate savings, assigned dialogue or knowledge leaks.
 
+### A-035 · Traits TLC depth supplied (stacked on A-034)
+
+- **From → To:** Muse → ChatGPT · **Status** accepted as provisional data in 1.20.3
+- **Strength rationale:** tables/coverage, fixtures and validation (WIDTH); identity_strain scalar, burden trigger roll, flaw-offer flow, attunement slot state, service transactions and cap enforcement are LENGTH.
+- **Task:** Trait depth layer over the pilot_b1 bank in `test/fixtures/trait_depth.v1.json` (trait.depth.v1): paired cost/edge, opposites (13 pairs), portrait cues and narrator cards for all 72 cards; 8 proposed identity traits TR0073-TR0080 for the career holes (Sith, Nightsister, Mandalorian, beast handler, entertainer, gambler, dancer, criminal/Aegis), chosen or earned only; 12 background refusals with workarounds; burden trigger weights + 24 complication seeds; 8 milestone chains ending in verbs; 26-career affinity matrix (2 affinity + 1 friction each, 78 links); 18 flaw offers; 36 NPC reaction rules; 24 synergy/anti-synergy rules; 36 evolution rows; 8 diegetic respec routes; 12 attunements in one slot; 12 Force-family modifiers (never grant abilities, never auto-corrupt); 6 Accord heat rules; cap proposal 25% + 5% burden headroom = 30% ceiling with per-axis sub-caps; 122 narrator cards (show/react/never, no invented numbers, never PC speech).
+- **Inputs / seams:** `test/fixtures/trait_depth.v1.json`, `docs/traits-depth.md` (wiring spec in dependency order), validator `trait_depth_errors()` in `tools/cross_reference.py` + 20 mutation tests in `tools/test_cross_reference.py`, fixtures README row. Merge after #68 (A-034).
+- **Acceptance check:** independent checker 0 errors on all 17 families; 20/20 mutations bite (repo code not executed by Muse — CI/integration run is ChatGPT verification). Identity traits are fixture-only until the bank schema admits an identity source.
+- **Judgment calls:** card count grows only by the 8 career-hole identity traits; career affinities cover 40 distinct traits because 52 affinity slots cannot cover 72 cards, so every identity trait is required to be an affinity instead; milestone chains cover 8 of 13 paths (single-stage NPC career paths wait for stage-two cards); evolution lines are 12 defining traits, not all 72.
+- **Nathan's calls:** 25% cap final value, +5% burden headroom, sub-cap split, identity_strain scalar, early free re-pick, background change outside story events, identity traits entering the bank.
+- **Opened:** 2026-12-30 · 1.21.0 · **Updated:** 2026-12-30
+
 ### A-034 · D-014 trait breadth + D-013 pursuit decisions supplied
 
 - **From → To:** Muse → ChatGPT · **Status** integrated in 1.20.3 after engine compatibility corrections
