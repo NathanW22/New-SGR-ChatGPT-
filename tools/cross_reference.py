@@ -827,6 +827,238 @@ def reunion_knowledge_errors(fixture):
     return errors
 
 
+# force.abilities.v1 (A-015): the full Force ability roster pre-fill.
+# 95 rows (E8/D17/C29/
+# B24/A10/S7;
+# Universal 55, Dark 19,
+# Light 21; 5 ichor/Nightsister variants;
+# 92 learnable, 3 not-learnable plot devices) ahead of
+# any ability verb: mechanics.abilities is still permanently empty and the
+# generic force check still costs a flat 10 FP, so wiring is LENGTH
+# (ChatGPT). The Abilities sheet is unreachable (live IDs 404), so this
+# fixture + the schema v2 roster CSV are the record; no row traces to
+# sheet_export.json beyond the five enhanced samples FRC-0001..0005, and
+# FRC-0006 is minted as Mind Trick's formerly dangling counter. Corruption
+# is provenance-based: dark rows carry drift_dark|witnessed tags and no
+# row carries a template corruption stat.
+FORCE_ABILITY_COUNT = 95
+FORCE_ABILITY_ID_ORDER = (
+    'FRC-0007', 'FRC-0008', 'FRC-0009', 'FRC-0010', 'FRC-0011', 'FRC-0012',
+    'FRC-0013', 'FRC-0092', 'FRC-0001', 'FRC-0014', 'FRC-0015', 'FRC-0016',
+    'FRC-0017', 'FRC-0018', 'FRC-0019', 'FRC-0020', 'FRC-0021', 'FRC-0022',
+    'FRC-0023', 'FRC-0024', 'FRC-0025', 'FRC-0026', 'FRC-0075', 'FRC-0076',
+    'FRC-0095', 'FRC-0002', 'FRC-0004', 'FRC-0005', 'FRC-0006', 'FRC-0027',
+    'FRC-0028', 'FRC-0029', 'FRC-0030', 'FRC-0031', 'FRC-0032', 'FRC-0033',
+    'FRC-0034', 'FRC-0035', 'FRC-0036', 'FRC-0037', 'FRC-0038', 'FRC-0040',
+    'FRC-0041', 'FRC-0042', 'FRC-0043', 'FRC-0044', 'FRC-0074', 'FRC-0077',
+    'FRC-0083', 'FRC-0086', 'FRC-0087', 'FRC-0088', 'FRC-0089', 'FRC-0090',
+    'FRC-0003', 'FRC-0039', 'FRC-0045', 'FRC-0046', 'FRC-0047', 'FRC-0048',
+    'FRC-0049', 'FRC-0050', 'FRC-0051', 'FRC-0052', 'FRC-0053', 'FRC-0054',
+    'FRC-0055', 'FRC-0056', 'FRC-0057', 'FRC-0078', 'FRC-0079', 'FRC-0080',
+    'FRC-0081', 'FRC-0082', 'FRC-0084', 'FRC-0085', 'FRC-0091', 'FRC-0093',
+    'FRC-0058', 'FRC-0059', 'FRC-0060', 'FRC-0061', 'FRC-0062', 'FRC-0063',
+    'FRC-0064', 'FRC-0065', 'FRC-0066', 'FRC-0094', 'FRC-0067', 'FRC-0068',
+    'FRC-0069', 'FRC-0070', 'FRC-0071', 'FRC-0072', 'FRC-0073',
+)
+FORCE_ABILITY_TIER_COUNTS = {'E': 8, 'D': 17,
+    'C': 29, 'B': 24, 'A': 10,
+    'S': 7}
+FORCE_ABILITY_ALIGN_MIN = {'Universal': 55,
+    'Dark': 19, 'Light': 21}
+FORCE_ABILITY_DISCIPLINE_MIN = {'alter': 59,
+    'control': 20, 'sense': 16}
+FORCE_ABILITY_COST = {'E': 2, 'D': 4, 'C': 6, 'B': 8, 'A': 12, 'S': 16}
+FORCE_ABILITY_SAMPLES = {
+    'FRC-0001': ('Force Push', 'Universal', 'D', 4),
+    'FRC-0002': ('Mind Trick', 'Universal', 'C', 6),
+    'FRC-0003': ('Force Heal', 'Light', 'B', 8),
+    'FRC-0004': ('Force Choke', 'Dark', 'C', 6),
+    'FRC-0005': ('Force Barrier', 'Universal', 'C', 6),
+    'FRC-0006': ('Force Shield', 'Universal', 'C', 6),
+}
+FORCE_ABILITY_FIELDS = {
+    'id', 'name', 'alignment', 'tier', 'cost', 'effect', 'range',
+    'duration', 'discipline', 'prerequisite', 'learn_source', 'cooldown',
+    'tags', 'description', 'counters', 'scaling', 'learnable'}
+FORCE_ABILITY_TOKEN_RE = r'[a-z][a-z_]*(?::[a-z0-9][a-z0-9_+\-]*)?'
+FORCE_ABILITY_CANON_RE = (
+    r'\b(magic|magick|vader|spell|wizard|sorcerer|knights of the old '
+    r'republic|force unleashed|fallen order|battlefront|infamous|'
+    r'the old republic)\b')
+
+
+def force_abilities_errors(fixture):
+    """A-015 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'force.abilities'
+    errors = _fixture_envelope_errors(
+        fixture, 'force.abilities.v1',
+        'force_abilities_roster.csv (Abilities schema v2 proposal, A-015)',
+        name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if len(rows) != FORCE_ABILITY_COUNT:
+        errors.append((name, 'rows',
+                       f'force abilities must hold '
+                       f'{FORCE_ABILITY_COUNT} rows, got {len(rows)}'))
+    field_types = {'cost': int, 'learnable': bool}
+    for i, row in enumerate(rows):
+        if (not isinstance(row, dict) or set(row) != FORCE_ABILITY_FIELDS
+                or any(type(row[key]) is not field_types.get(key, str)
+                       for key in FORCE_ABILITY_FIELDS)):
+            return errors + [(name, str(i), 'invalid ability fields or types')]
+    locked = {r['id'] for r in rows if not r['learnable']}
+    if locked != {'FRC-0071', 'FRC-0072', 'FRC-0073'} or any(
+            r['tier'] != 'S' for r in rows if r['id'] in locked):
+        errors.append((name, 'locked', 'story-only S abilities changed'))
+    ids = [r.get('id') for r in rows if isinstance(r, dict)]
+    if ids != list(FORCE_ABILITY_ID_ORDER):
+        errors.append((name, 'order',
+                       'row IDs/order drifted from the pinned '
+                       'Tier-sorted (E->S, ID secondary) roster'))
+    id_set = set(ids)
+    seen_names = set()
+    tier_counts, align_counts, disc_counts = {}, {}, {}
+    for row in rows:
+        row_id = row['id']
+        if not (isinstance(row_id, str)
+                and re.fullmatch(r'FRC-\d{4}', row_id)):
+            errors.append((name, str(row_id),
+                           'id must be FRC plus four digits'))
+        ability_name = row.get('name')
+        if not (isinstance(ability_name, str) and ability_name.strip()):
+            errors.append((name, str(row_id), 'name must be nonempty'))
+        elif ability_name in seen_names:
+            errors.append((name, str(row_id),
+                           f'duplicate ability name {ability_name!r}'))
+        seen_names.add(ability_name)
+        alignment, tier = row.get('alignment'), row.get('tier')
+        discipline = row.get('discipline')
+        if alignment not in FORCE_ABILITY_ALIGN_MIN:
+            errors.append((name, str(row_id),
+                           f'unknown alignment {alignment!r}'))
+        else:
+            align_counts[alignment] = align_counts.get(alignment, 0) + 1
+        if tier not in FORCE_ABILITY_COST:
+            errors.append((name, str(row_id), f'unknown tier {tier!r}'))
+        else:
+            tier_counts[tier] = tier_counts.get(tier, 0) + 1
+            if row.get('cost') != FORCE_ABILITY_COST[tier]:
+                errors.append((name, str(row_id),
+                               f'cost must follow the ladder '
+                               f'{FORCE_ABILITY_COST} for tier {tier}'))
+        if discipline not in FORCE_ABILITY_DISCIPLINE_MIN:
+            errors.append((name, str(row_id),
+                           f'unknown discipline {discipline!r}'))
+        else:
+            disc_counts[discipline] = disc_counts.get(discipline, 0) + 1
+        if row.get('range') not in ('self', 'touch', 'short', 'medium',
+                                    'long', 'extreme'):
+            errors.append((name, str(row_id),
+                           f"unknown range {row.get('range')!r}"))
+        if row.get('duration') not in ('instant', '1r', 'concentration',
+                                       '1m', '10m', '1h', 'scene'):
+            errors.append((name, str(row_id),
+                           f"unknown duration {row.get('duration')!r}"))
+        if row.get('learn_source') not in (
+                'trainer', 'holocron', 'master', 'tradition_jedi',
+                'tradition_sith', 'tradition_nightsister', 'innate',
+                'story', 'not_learnable'):
+            errors.append((name, str(row_id),
+                           f"unknown learn_source "
+                           f"{row.get('learn_source')!r}"))
+        if row.get('cooldown') not in ('none', '1r', 'scene', '1d'):
+            errors.append((name, str(row_id),
+                           f"unknown cooldown {row.get('cooldown')!r}"))
+        if row.get('scaling') not in ('force_control', 'force_sensitivity',
+                                      'both'):
+            errors.append((name, str(row_id),
+                           f"unknown scaling {row.get('scaling')!r}"))
+        for field in ('prerequisite', 'counters'):
+            ref = row.get(field)
+            if ref != '-' and ref not in id_set:
+                errors.append((name, str(row_id),
+                               f'{field} {ref!r} does not resolve'))
+            if ref == row_id:
+                errors.append((name, str(row_id),
+                               f'{field} must not self-reference'))
+        effect = row.get('effect')
+        if not (isinstance(effect, str) and effect and all(
+                re.fullmatch(FORCE_ABILITY_TOKEN_RE, tok)
+                for tok in effect.split('|'))):
+            errors.append((name, str(row_id),
+                           'effect must be pipe-separated engine tokens '
+                           '(verb or verb:value, lowercase, no spaces)'))
+        tags = row.get('tags')
+        tag_set = set(tags.split('|')) if isinstance(tags, str) else set()
+        if not (isinstance(tags, str) and tags and all(
+                re.fullmatch(r'[a-z][a-z0-9_]*', t)
+                for t in tags.split('|'))
+                and len(tag_set) == len(tags.split('|'))):
+            errors.append((name, str(row_id),
+                           'tags must be distinct lowercase pipe tokens'))
+        if 'force' not in tag_set or discipline not in tag_set:
+            errors.append((name, str(row_id),
+                           'tags must carry force and the discipline'))
+        if alignment == 'Dark' and not {'drift_dark', 'witnessed'} \
+                <= tag_set:
+            errors.append((name, str(row_id),
+                           'dark rows carry drift_dark|witnessed; drift '
+                           'fires on witnessed use, never as a template '
+                           'corruption stat'))
+        if tier in ('A', 'S') and 'master_only' not in tag_set:
+            errors.append((name, str(row_id),
+                           'A/S rows are master_only'))
+        if tier == 'S' and 'story_gated' not in tag_set:
+            errors.append((name, str(row_id), 'S rows are story_gated'))
+        if (row.get('learn_source') == 'not_learnable') != \
+                ('not_learnable' in tag_set):
+            errors.append((name, str(row_id),
+                           'not_learnable source and tag must agree'))
+        if row.get('learnable') is not \
+                (row.get('learn_source') != 'not_learnable'):
+            errors.append((name, str(row_id),
+                           'learnable must mirror learn_source'))
+        if 'ichor' in tag_set and 'nightsister' not in tag_set:
+            errors.append((name, str(row_id),
+                           'ichor rows are Nightsister tradition rows'))
+        description = row.get('description')
+        if not (isinstance(description, str)
+                and 40 <= len(description) <= 320):
+            errors.append((name, str(row_id),
+                           'description must be 1-2 sentences '
+                           '(40-320 chars)'))
+        prose = f"{ability_name} {description}"
+        if re.search(FORCE_ABILITY_CANON_RE, prose, re.I):
+            errors.append((name, str(row_id),
+                           'canon lint: the Force, never magic; no '
+                           'Vader labels; no source titles in game data'))
+        if isinstance(description, str) and '"' in description:
+            errors.append((name, str(row_id),
+                           'no quoted speech in descriptions'))
+        sample = FORCE_ABILITY_SAMPLES.get(row_id)
+        if sample and sample != (ability_name, alignment, tier,
+                                 row.get('cost')):
+            errors.append((name, str(row_id),
+                           'enhanced sample row drifted from its pin'))
+    by_id = {r.get('id'): r for r in rows if isinstance(r, dict)}
+    if by_id.get('FRC-0002', {}).get('counters') != 'FRC-0006':
+        errors.append((name, 'FRC-0002',
+                       "Mind Trick's counter must resolve to FRC-0006 "
+                       '(Force Shield), the minted fill'))
+    if tier_counts != FORCE_ABILITY_TIER_COUNTS:
+        errors.append((name, 'tiers',
+                       f'tier counts {tier_counts} drifted from '
+                       f'{FORCE_ABILITY_TIER_COUNTS}'))
+    for label, counts, minimums in (
+            ('alignment', align_counts, FORCE_ABILITY_ALIGN_MIN),
+            ('discipline', disc_counts, FORCE_ABILITY_DISCIPLINE_MIN)):
+        for key, minimum in minimums.items():
+            if counts.get(key, 0) < minimum:
+                errors.append((name, label,
+                               f'{label} {key} coverage '
+                               f'{counts.get(key, 0)} below {minimum}'))
+    return errors
 def force_vocabulary_errors(fixture, shipped_counts):
     """A-008 checks; returns [(check, key, message)]. Pure: no I/O.
 
@@ -4368,6 +4600,18 @@ def check(root):
             rep.error('reunion.knowledge', 'intel.py',
                       'source tools/intel.py no longer declares '
                       'proof()/custody; re-review D-010 owners')
+
+    # --- force abilities fixture (A-015) ------------------------------
+    # test/fixtures/force_abilities.v1.json is the force.abilities.v1
+    # roster pre-fill ahead of any ability verb (LENGTH wiring, A-015).
+    # Presence-aware: absent skips, present must validate clean.
+    force_src = _read(root, 'test/fixtures/force_abilities.v1.json')
+    if not force_src:
+        rep.skipped.append('force abilities fixture (absent)')
+    else:
+        for check_name, key, message in force_abilities_errors(
+                json.loads(force_src)):
+            rep.error(check_name, key, message)
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor
     # replacements and the exact magick/sorcerer counts still shipped,

@@ -7,6 +7,7 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
                              FORCE_VOCAB_SHIPPED,
+                             force_abilities_errors,
                              force_vocabulary_errors,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
@@ -195,6 +196,65 @@ class PrefillFixtureTests(unittest.TestCase):
                       self._checks(reunion_knowledge_errors(mutated)))
 
 
+    def test_force_abilities_addition_and_mutations(self):
+        import copy
+        fixture = self._load('force_abilities.v1.json')
+        self.assertEqual(force_abilities_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 95)
+        for field in fixture['rows'][0]:
+            mutated = copy.deepcopy(fixture)
+            mutated['rows'][0][field] = []
+            self.assertIn('force.abilities',
+                          self._checks(force_abilities_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        plot = next(r for r in mutated['rows'] if not r['learnable'])
+        plot.update(learnable=True, learn_source='story',
+                    tags='|'.join(t for t in plot['tags'].split('|')
+                                  if t != 'not_learnable'))
+        self.assertIn('locked', [e[1] for e in force_abilities_errors(mutated)])
+        # Omitted row fails (count + order pins).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Dangling counter fails (the old FRC-0006 defect class).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['counters'] = 'FRC-9999'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Off-ladder cost fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['cost'] = 99
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Free-text effect fails the token grammar.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['effect'] = 'knockback 2d6'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Canon lint: magic wording fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['description'] = (
+            'A magic shove that hurls foes aside with great force '
+            'and leaves the user standing calm in the aftermath.')
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Dark row stripped of drift/witness tokens fails.
+        mutated = copy.deepcopy(fixture)
+        dark = next(r for r in mutated['rows']
+                    if r['alignment'] == 'Dark')
+        dark['tags'] = '|'.join(
+            t for t in dark['tags'].split('|')
+            if t not in ('drift_dark', 'witnessed'))
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
+        # Sample pin drift fails (renaming FRC-0001).
+        mutated = copy.deepcopy(fixture)
+        sample = next(r for r in mutated['rows']
+                      if r['id'] == 'FRC-0001')
+        sample['name'] = 'Force Shove'
+        self.assertIn('force.abilities',
+                      self._checks(force_abilities_errors(mutated)))
     def test_force_vocabulary_addition_and_mutations(self):
         import copy
         fixture = self._load('force_vocabulary.json')
