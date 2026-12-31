@@ -2915,6 +2915,172 @@ def staged_gate_source(root, rel):
         line[1:] for line in part.splitlines() if line.startswith('+') and not line.startswith('+++')) + '\n'
 
 
+CAREER_CIVILIAN_IDS = ('pilot', 'slicer', 'engineer_crafter', 'medic',
+                       'merchant_trader', 'diplomat', 'scout_ranger',
+                       'archaeologist', 'beast_handler', 'droid_specialist')
+CAREER_CANONICAL_IDS = CAREER_CIVILIAN_IDS + (
+    'bounty_hunter', 'soldier_mercenary', 'duelist',
+    'assassin_infiltrator', 'jedi', 'sith', 'nightsister', 'force_adept')
+CAREER_SOURCE_TITLES = ('edge of the empire', 'age of rebellion',
+                        'force and destiny', 'fantasy flight')
+
+
+def _career_prose_errors(name, key, value):
+    errors = []
+    text = json.dumps(value).lower()
+    if 'magic' in text:
+        errors.append((name, key, 'canon lint: the Force, never magic'))
+    for title in CAREER_SOURCE_TITLES:
+        if title in text:
+            errors.append((name, key,
+                           f'canon lint: source title {title!r} in data'))
+    return errors
+
+
+def careers_civilian_errors(fixture):
+    """A-032 checks; returns [(check, key, message)]. Pure: no I/O."""
+    name = 'careers.civilian'
+    errors = _fixture_envelope_errors(
+        fixture, 'careers.civilian.v1',
+        'docs/careers-civilian.md (A-032); audit of main 1.20.0', name)
+    rows = fixture.get('rows') if isinstance(fixture, dict) else None
+    if not isinstance(rows, list):
+        return errors
+    if [r.get('id') for r in rows if isinstance(r, dict)] != \
+            list(CAREER_CIVILIAN_IDS):
+        errors.append((name, 'rows',
+                       'civilian roster must be the 10 audited paths '
+                       'in canonical order'))
+    flagged = fixture.get('flagged_additions') or []
+    if not any(f.get('id') == 'entertainer_gambler'
+               and f.get('status') == 'not_built_no_repo_evidence'
+               for f in flagged if isinstance(f, dict)):
+        errors.append((name, 'flagged_additions',
+                       'entertainer_gambler must stay flagged, not built'))
+    job_ids = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            errors.append((name, 'row', 'path row must be an object'))
+            continue
+        pid = row.get('id')
+        errors += _career_prose_errors(name, str(pid), row)
+        for field in ('fantasy', 'entry', 'reputation_faction',
+                      'endgame_mastery', 'evidence_basis'):
+            if not (isinstance(row.get(field), str)
+                    and len(row[field]) >= 40):
+                errors.append((name, str(pid),
+                               f'{field} must be substantive prose'))
+        if len(row.get('core_verbs') or []) != 6:
+            errors.append((name, str(pid), 'exactly 6 core verbs'))
+        ranks = row.get('ranks') or []
+        if len(ranks) != 5 or [r.get('tier_band') for r in ranks] != \
+                list('EDCBA'):
+            errors.append((name, str(pid),
+                           '5 ranks, tier bands E D C B A in order'))
+        for rank in ranks:
+            gear = rank.get('gear_ids') or []
+            if len(gear) != 2 or len(set(gear)) != 2 or not all(
+                    re.fullmatch(r'[A-Z]{3}-\d{4}', g or '')
+                    for g in gear):
+                errors.append((name, str(pid),
+                               'each rank anchors 2 distinct table IDs'))
+            if any(g.startswith(('ART-', 'FRC-')) for g in gear):
+                errors.append((name, str(pid),
+                               'artifacts/abilities are not gear anchors'))
+        econ = row.get('economy') or {}
+        band = econ.get('margin_pct_band') or []
+        if len(band) != 2 or not (0 <= band[0] <= band[1] <= 90):
+            errors.append((name, str(pid), 'margin band must be ordered'))
+        if 'engine computes' not in (econ.get('engine_rule') or ''):
+            errors.append((name, str(pid),
+                           'economy must be engine-calculated'))
+        jobs = row.get('jobs') or []
+        if len(jobs) != 12:
+            errors.append((name, str(pid), 'exactly 12 content jobs'))
+        for job in jobs:
+            if job.get('id') in job_ids:
+                errors.append((name, str(job.get('id')), 'duplicate job id'))
+            job_ids.add(job.get('id'))
+            if not all(job.get(k) for k in
+                       ('title', 'hook', 'client', 'risk', 'pay_band')):
+                errors.append((name, str(job.get('id')),
+                               'job needs title/hook/client/risk/pay_band'))
+        if len(row.get('narrator_cards') or []) != 4:
+            errors.append((name, str(pid), 'exactly 4 narrator cards'))
+        steps = row.get('ambition_steps') or []
+        if len(steps) != 6 or [s.get('step') for s in steps] != \
+                [1, 2, 3, 4, 5, 6]:
+            errors.append((name, str(pid), 'exactly 6 ambition steps'))
+        if len(row.get('rivals_peers') or []) != 3:
+            errors.append((name, str(pid), 'exactly 3 rivals/peers'))
+    if len(job_ids) != 120:
+        errors.append((name, 'jobs', f'120 jobs total, got {len(job_ids)}'))
+    return errors
+
+
+def careers_combos_errors(fixture):
+    """A-032 combo matrix checks. Pure: no I/O."""
+    name = 'careers.combos'
+    errors = _fixture_envelope_errors(
+        fixture, 'careers.combos.v1',
+        'docs/careers-civilian.md combo section (A-032)', name)
+    if not isinstance(fixture, dict):
+        return errors
+    errors += _career_prose_errors(name, 'fixture', fixture)
+    canon = [c.get('id') for c in fixture.get('canonical_paths') or []
+             if isinstance(c, dict)]
+    if canon != list(CAREER_CANONICAL_IDS):
+        errors.append((name, 'canonical_paths',
+                       'canonical list must be the 18 audited path IDs'))
+    rows = fixture.get('rows') or []
+    expected = {(a, b) for i, a in enumerate(CAREER_CANONICAL_IDS)
+                for b in CAREER_CANONICAL_IDS[i + 1:]}
+    seen = set()
+    signature = 0
+    for row in rows:
+        pair = tuple(row.get('pair') or ())
+        if pair not in expected or pair in seen:
+            errors.append((name, str(pair),
+                           'pair must be a unique canonical unordered pair'))
+        seen.add(pair)
+        if row.get('tier') == 'signature':
+            signature += 1
+            if not all(row.get(k) for k in
+                       ('hybrid', 'unlock', 'content_hook', 'dilution')):
+                errors.append((name, str(pair),
+                               'signature pair needs hybrid/unlock/hook/'
+                               'dilution'))
+        elif row.get('tier') == 'generic':
+            if row.get('hybrid') is not None or \
+                    'cap' not in (row.get('dilution') or ''):
+                errors.append((name, str(pair),
+                               'generic pair: no hybrid, dilution cap '
+                               'required'))
+        else:
+            errors.append((name, str(pair), 'tier signature|generic only'))
+    if seen != expected:
+        errors.append((name, 'rows',
+                       f'matrix must cover all {len(expected)} pairs, '
+                       f'got {len(seen)}'))
+    counts = fixture.get('pair_counts') or {}
+    if counts != {'paths': 18, 'pairs_total': 153,
+                  'signature': signature, 'generic': 153 - signature}:
+        errors.append((name, 'pair_counts',
+                       'pair_counts must recompute from the matrix'))
+    if signature < 40:
+        errors.append((name, 'signature',
+                       'at least 40 signature synergies required'))
+    rules = fixture.get('rules') or {}
+    if 'never grant Force sensitivity' not in \
+            (rules.get('force_rule') or ''):
+        errors.append((name, 'rules',
+                       'combos never grant Force sensitivity'))
+    if 'owner-bound' not in (rules.get('canon_rule') or ''):
+        errors.append((name, 'rules',
+                       'named canon gear stays owner-bound in combos'))
+    return errors
+
+
 def gate_site_errors(sites_src, civic_src, commerce_src, inhabitants_src,
                      seed_loc_ids, catalog, doctrine):
     """Gate site / civic / commerce sibling rows (A-020).
@@ -7197,6 +7363,22 @@ def check(root):
                 old_republic_gate_loot_errors(json.loads(or_src), surfaces):
             rep.error(check_name, key, message)
 
+    # --- careers civilian + combos fixtures (A-032) -------------------
+    # Provisional TLC data ahead of any career verb (LENGTH wiring).
+    # Presence-aware: absent skips, present must validate clean.
+    # Combos merge last: canonical IDs reconcile with bounty/A/B groups.
+    for fixture_name, fixture_fn, fixture_label in (
+            ('careers_civilian.v1.json', careers_civilian_errors,
+             'careers civilian fixture (absent)'),
+            ('careers_combos.v1.json', careers_combos_errors,
+             'careers combos fixture (absent)')):
+        fixture_src = _read(root, f'test/fixtures/{fixture_name}')
+        if not fixture_src:
+            rep.skipped.append(fixture_label)
+        else:
+            for check_name, key, message in fixture_fn(
+                    json.loads(fixture_src)):
+                rep.error(check_name, key, message)
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor
     # replacements and the exact magick/sorcerer counts still shipped,

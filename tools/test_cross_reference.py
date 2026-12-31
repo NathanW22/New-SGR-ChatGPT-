@@ -24,7 +24,9 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
                              public_event_errors,
-                             transfer_parity_errors)
+                             transfer_parity_errors,
+                             careers_civilian_errors,
+                             careers_combos_errors)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -944,6 +946,44 @@ class PrefillFixtureTests(unittest.TestCase):
                           f'{field}: {old}')
 
 
+
+    def test_careers_civilian_combos_addition_and_mutations(self):
+        import copy
+        civ = json.loads((ROOT / 'test/fixtures/careers_civilian.v1.json')
+                         .read_bytes())
+        com = json.loads((ROOT / 'test/fixtures/careers_combos.v1.json')
+                         .read_bytes())
+        self.assertEqual(careers_civilian_errors(civ), [])
+        self.assertEqual(careers_combos_errors(com), [])
+        self.assertEqual(sum(len(r['jobs']) for r in civ['rows']), 120)
+        self.assertEqual(com['pair_counts'],
+                         {'paths': 18, 'pairs_total': 153,
+                          'signature': 44, 'generic': 109})
+        mutations = [
+            (civ, careers_civilian_errors,
+             lambda m: m['rows'].pop()),
+            (civ, careers_civilian_errors,
+             lambda m: m['rows'][0]['jobs'].pop()),
+            (civ, careers_civilian_errors,
+             lambda m: m['rows'][0]['ranks'][0].update(
+                 gear_ids=['ART-0001', 'CLO-6036'])),
+            (civ, careers_civilian_errors,
+             lambda m: m['flagged_additions'].clear()),
+            (com, careers_combos_errors,
+             lambda m: m['rows'].pop()),
+            (com, careers_combos_errors,
+             lambda m: m['rows'][0].update(pair=['pilot', 'pilot'])),
+            (com, careers_combos_errors,
+             lambda m: m.update(pair_counts={
+                 'paths': 18, 'pairs_total': 153,
+                 'signature': 1, 'generic': 152})),
+            (com, careers_combos_errors,
+             lambda m: m['rules'].update(force_rule='grants it')),
+        ]
+        for fixture, fn, mutate in mutations:
+            broken = copy.deepcopy(fixture)
+            mutate(broken)
+            self.assertTrue(fn(broken), 'mutation must bite')
 
 class IntelCoverageTests(unittest.TestCase):
     """A-021: 33 cases / 26 zones pass; each mutation must bite."""

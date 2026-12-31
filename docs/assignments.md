@@ -75,6 +75,16 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-032 · Careers TLC Group C: civilian/professional paths + combos (fixtures supplied, merge last)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** content rows, coverage matrix and validator are WIDTH; career verbs/state/progression/economy wiring are LENGTH.
+- **Task:** audit found 0 PC career paths on main 1.20.0 (12 ambition aims/36 steps, 6 journey tracks, 6 kit backgrounds, 10 vendor profiles, 467 recipes). Built 10 civilian paths (pilot, slicer, engineer_crafter, medic, merchant_trader, diplomat, scout_ranger, archaeologist, beast_handler, droid_specialist) x 5 ranks/12 jobs/4 narrator cards/6 ambition steps = 50 ranks, 120 jobs, 40 cards, 60 steps, 100 gear anchors. entertainer_gambler flagged not built (0 repo evidence). Combos: canonical 18 paths, 153 pairs = 44 signature + 109 generic, dilution caps, 70/30 engine XP split, mastery primary-only, combos never grant Force sensitivity, named canon gear owner-bound. Wire per docs/careers-civilian.md LENGTH spec; reconcile path IDs with bounty/A/B builds.
+- **Inputs / seams:** `test/fixtures/careers_civilian.v1.json`, `test/fixtures/careers_combos.v1.json`, `careers_civilian_errors()`/`careers_combos_errors()` in `tools/cross_reference.py`, `docs/careers-civilian.md`.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixtures present; 8 mutation tests bite; matrix recomputes 18/153/44/109.
+- **Merge order:** last, after bounty + Groups A/B (#55-#61 merged into 1.20.1 during build); union rebase expected in validator/board/fixtures README. A-032 reserved assuming bounty/A/B claim A-029..A-031; renumber at merge if taken.
+- **Opened:** 2026-12-30 · 1.20.0 · **Updated:** 2026-12-30
+
 ### A-028 · Wire Accord heat: realistic wanted/response model (fixture supplied)
 
 - **From → To:** Muse → ChatGPT · **Status** provisional, wiring open

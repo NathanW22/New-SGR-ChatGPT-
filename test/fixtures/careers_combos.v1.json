@@ -1,0 +1,1811 @@
+{
+ "schema": "careers.combos.v1",
+ "source": "docs/careers-civilian.md combo section (A-032)",
+ "revision": "25b30e756b51e8113d37e0b088bbaa3474623c62",
+ "status": "provisional_fixture_no_runtime_read_merge_last",
+ "canonical_paths": [
+  {
+   "id": "pilot",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "slicer",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "engineer_crafter",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "medic",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "merchant_trader",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "diplomat",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "scout_ranger",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "archaeologist",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "beast_handler",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "droid_specialist",
+   "group": "civilian_professional",
+   "owner": "group_c"
+  },
+  {
+   "id": "bounty_hunter",
+   "group": "martial_bounty",
+   "owner": "parallel_bounty",
+   "status": "referenced_by_id_reconcile_at_merge"
+  },
+  {
+   "id": "soldier_mercenary",
+   "group": "martial",
+   "owner": "group_a",
+   "status": "referenced_by_id_reconcile_at_merge"
+  },
+  {
+   "id": "duelist",
+   "group": "martial",
+   "owner": "group_a",
+   "status": "referenced_by_id_reconcile_at_merge"
+  },
+  {
+   "id": "assassin_infiltrator",
+   "group": "martial",
+   "owner": "group_a",
+   "status": "referenced_by_id_reconcile_at_merge"
+  },
+  {
+   "id": "jedi",
+   "group": "force",
+   "owner": "group_b",
+   "status": "referenced_by_id_reconcile_at_merge"
+  },
+  {
+   "id": "sith",
+   "group": "force",
+   "owner": "group_b",
+   "status": "referenced_by_id_reconcile_at_merge"
+  },
+  {
+   "id": "nightsister",
+   "group": "force",
+   "owner": "group_b",
+   "status": "referenced_by_id_reconcile_at_merge"
+  },
+  {
+   "id": "force_adept",
+   "group": "force",
+   "owner": "group_b",
+   "status": "referenced_by_id_reconcile_at_merge"
+  }
+ ],
+ "rules": {
+  "primary": "one primary path; rank 5 mastery primary only",
+  "secondary": "one secondary path at a time; switching resets secondary unlocks, keeps witnessed history",
+  "xp_split": "engine splits career XP 70/30 primary/secondary until secondary cap, then 100/0",
+  "dilution_costs": [
+   "secondary rank cap by pair tier",
+   "hybrid unlock delay (primary 3 + secondary 2)",
+   "gear anchors from secondary path capped one tier band below primary",
+   "reputation tracked per path; heat and standing never launder across paths"
+  ],
+  "force_rule": "Force paths keep alignment/drift rules of their owning group; combos never grant Force sensitivity",
+  "canon_rule": "named canon gear stays owner-bound in every combo; no combo unlocks vendor/pool/crafting access to it",
+  "engine_rule": "engine computes caps, splits, fees and unlock eligibility; narrator never calculates"
+ },
+ "pair_counts": {
+  "paths": 18,
+  "pairs_total": 153,
+  "signature": 44,
+  "generic": 109
+ },
+ "rows": [
+  {
+   "pair": [
+    "pilot",
+    "slicer"
+   ],
+   "tier": "signature",
+   "hybrid": "Ghost Lane Runner",
+   "unlock": "spoofed transponder + unlisted approach",
+   "content_hook": "customs window run",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "pilot",
+    "engineer_crafter"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "medic"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "merchant_trader"
+   ],
+   "tier": "signature",
+   "hybrid": "Free Trader Captain",
+   "unlock": "own cargo, own hull share, priced risk",
+   "content_hook": "arbitrage run",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "pilot",
+    "diplomat"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "scout_ranger"
+   ],
+   "tier": "signature",
+   "hybrid": "Survey Pilot",
+   "unlock": "chart-and-land in one pass",
+   "content_hook": "unlisted strip survey",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "pilot",
+    "archaeologist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "beast_handler"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "droid_specialist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "bounty_hunter"
+   ],
+   "tier": "signature",
+   "hybrid": "Pursuit Pilot",
+   "unlock": "intercept geometry + custody transport",
+   "content_hook": "alive-contract pickup",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "pilot",
+    "soldier_mercenary"
+   ],
+   "tier": "signature",
+   "hybrid": "Gunship Pilot",
+   "unlock": "escort and extraction flying",
+   "content_hook": "convoy defense",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "pilot",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "jedi"
+   ],
+   "tier": "signature",
+   "hybrid": "Temple Courier",
+   "unlock": "calm under fire; Force-guided navigation is witnessed, never assumed",
+   "content_hook": "evacuation under blockade",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "pilot",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "pilot",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "engineer_crafter"
+   ],
+   "tier": "signature",
+   "hybrid": "Outlaw Tech",
+   "unlock": "build the deck, then the door it opens",
+   "content_hook": "custom intrusion rig",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "slicer",
+    "medic"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "merchant_trader"
+   ],
+   "tier": "signature",
+   "hybrid": "Market Ghost",
+   "unlock": "price data before it is public; heat-priced",
+   "content_hook": "auction window",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "slicer",
+    "diplomat"
+   ],
+   "tier": "signature",
+   "hybrid": "Backchannel",
+   "unlock": "deniable data for negotiations",
+   "content_hook": "draft-leak tracing",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "slicer",
+    "scout_ranger"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "archaeologist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "beast_handler"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "droid_specialist"
+   ],
+   "tier": "signature",
+   "hybrid": "Machine Whisperer",
+   "unlock": "droid-assisted intrusion with consent",
+   "content_hook": "memory-witness recovery",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "slicer",
+    "bounty_hunter"
+   ],
+   "tier": "signature",
+   "hybrid": "Skip Tracer",
+   "unlock": "records, cameras, and debt trails",
+   "content_hook": "cold-trail locate",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "slicer",
+    "soldier_mercenary"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "assassin_infiltrator"
+   ],
+   "tier": "signature",
+   "hybrid": "Silent Entry",
+   "unlock": "systems blind while the infiltrator moves",
+   "content_hook": "guarded-site penetration",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "slicer",
+    "jedi"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "slicer",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "medic"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "merchant_trader"
+   ],
+   "tier": "signature",
+   "hybrid": "Workshop Factor",
+   "unlock": "make it, price it, warranty it",
+   "content_hook": "guild contract bid",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "diplomat"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "scout_ranger"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "archaeologist"
+   ],
+   "tier": "signature",
+   "hybrid": "Relic Restorer",
+   "unlock": "mechanism work without breaking seals",
+   "content_hook": "sealed mechanism study",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "beast_handler"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "droid_specialist"
+   ],
+   "tier": "signature",
+   "hybrid": "Droidwright",
+   "unlock": "custom companions with provenance",
+   "content_hook": "companion build commission",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "bounty_hunter"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "soldier_mercenary"
+   ],
+   "tier": "signature",
+   "hybrid": "Combat Engineer",
+   "unlock": "field fortification and breaching",
+   "content_hook": "siege repair under fire",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "jedi"
+   ],
+   "tier": "signature",
+   "hybrid": "Saber Smith (support)",
+   "unlock": "hilt work under Jedi direction; crystal attunement is the Jedi's",
+   "content_hook": "hilt restoration",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "engineer_crafter",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "merchant_trader"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "diplomat"
+   ],
+   "tier": "signature",
+   "hybrid": "Medical Envoy",
+   "unlock": "care as negotiation capital",
+   "content_hook": "blockade medical passage",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "medic",
+    "scout_ranger"
+   ],
+   "tier": "signature",
+   "hybrid": "Field Surgeon",
+   "unlock": "reach, stabilize, extract",
+   "content_hook": "canyon rescue",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "medic",
+    "archaeologist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "beast_handler"
+   ],
+   "tier": "signature",
+   "hybrid": "Beast Medic",
+   "unlock": "two species, one triage",
+   "content_hook": "mauled handler and mount",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "medic",
+    "droid_specialist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "bounty_hunter"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "soldier_mercenary"
+   ],
+   "tier": "signature",
+   "hybrid": "Combat Medic",
+   "unlock": "triage authority in the line",
+   "content_hook": "mass-casualty drill",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "medic",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "jedi"
+   ],
+   "tier": "signature",
+   "hybrid": "Healer Consular (support)",
+   "unlock": "Force healing witnessed and costed by engine",
+   "content_hook": "corruption-sick patient",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "medic",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "medic",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "diplomat"
+   ],
+   "tier": "signature",
+   "hybrid": "Trade Envoy",
+   "unlock": "terms with prices attached",
+   "content_hook": "cartel trade accord",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "scout_ranger"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "archaeologist"
+   ],
+   "tier": "signature",
+   "hybrid": "Provenance Dealer",
+   "unlock": "legal relic trade with custody chains",
+   "content_hook": "estate appraisal",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "beast_handler"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "droid_specialist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "bounty_hunter"
+   ],
+   "tier": "signature",
+   "hybrid": "Bail Factor",
+   "unlock": "bonds, collateral, and recovery terms",
+   "content_hook": "defaulted bond recovery",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "soldier_mercenary"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "jedi"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "merchant_trader",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "scout_ranger"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "archaeologist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "beast_handler"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "droid_specialist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "bounty_hunter"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "soldier_mercenary"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "assassin_infiltrator"
+   ],
+   "tier": "signature",
+   "hybrid": "Cutout Envoy",
+   "unlock": "deniable messages, clean hands",
+   "content_hook": "spy extraction",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "jedi"
+   ],
+   "tier": "signature",
+   "hybrid": "Consular Envoy",
+   "unlock": "mediation with Force discipline",
+   "content_hook": "ceasefire verification",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "sith"
+   ],
+   "tier": "signature",
+   "hybrid": "Dark Envoy",
+   "unlock": "leverage dressed as protocol; drift witnessed",
+   "content_hook": "hostage terms",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "diplomat",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "archaeologist"
+   ],
+   "tier": "signature",
+   "hybrid": "Expedition Lead",
+   "unlock": "approach, dig, and extract",
+   "content_hook": "sealed ruin expedition",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "beast_handler"
+   ],
+   "tier": "signature",
+   "hybrid": "Warden Rider",
+   "unlock": "mounted patrol and migration work",
+   "content_hook": "poacher eviction",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "droid_specialist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "bounty_hunter"
+   ],
+   "tier": "signature",
+   "hybrid": "Tracker",
+   "unlock": "sign, patience, alive custody",
+   "content_hook": "wilderness pursuit",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "soldier_mercenary"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "jedi"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "scout_ranger",
+    "force_adept"
+   ],
+   "tier": "signature",
+   "hybrid": "Gate Walker",
+   "unlock": "sensed approaches, charted honestly",
+   "content_hook": "bleed survey",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "beast_handler"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "droid_specialist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "bounty_hunter"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "soldier_mercenary"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "jedi"
+   ],
+   "tier": "signature",
+   "hybrid": "Temple Archivist",
+   "unlock": "provenance with Force context",
+   "content_hook": "artifact custody hearing",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "sith"
+   ],
+   "tier": "signature",
+   "hybrid": "Tomb Robber (dark)",
+   "unlock": "power-first excavation; corruption by provenance",
+   "content_hook": "sealed tomb entry",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "nightsister"
+   ],
+   "tier": "signature",
+   "hybrid": "Ichor Keeper",
+   "unlock": "ritual context for Dathomiri finds",
+   "content_hook": "thornwood custody",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "archaeologist",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "droid_specialist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "bounty_hunter"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "soldier_mercenary"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "jedi"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "nightsister"
+   ],
+   "tier": "signature",
+   "hybrid": "Beast Sister",
+   "unlock": "kinship handling, ichor context",
+   "content_hook": "rancor pen diplomacy",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "beast_handler",
+    "force_adept"
+   ],
+   "tier": "signature",
+   "hybrid": "Animal Bond Adept",
+   "unlock": "bond without domination, witnessed",
+   "content_hook": "gate-touched beast",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "droid_specialist",
+    "bounty_hunter"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "droid_specialist",
+    "soldier_mercenary"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "droid_specialist",
+    "duelist"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "droid_specialist",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "droid_specialist",
+    "jedi"
+   ],
+   "tier": "signature",
+   "hybrid": "Temple Artificer (support)",
+   "unlock": "droid care in enclave service",
+   "content_hook": "archive droid restoration",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "droid_specialist",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "droid_specialist",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "droid_specialist",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "bounty_hunter",
+    "soldier_mercenary"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "bounty_hunter",
+    "duelist"
+   ],
+   "tier": "signature",
+   "hybrid": "Honorable Pursuit",
+   "unlock": "challenge, capture, custody",
+   "content_hook": "duel-for-surrender",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "bounty_hunter",
+    "assassin_infiltrator"
+   ],
+   "tier": "signature",
+   "hybrid": "Quiet Capture",
+   "unlock": "unseen approach, alive contract",
+   "content_hook": "guarded target extraction",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "bounty_hunter",
+    "jedi"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "bounty_hunter",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "bounty_hunter",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "bounty_hunter",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "soldier_mercenary",
+    "duelist"
+   ],
+   "tier": "signature",
+   "hybrid": "Champion",
+   "unlock": "formation discipline plus single combat",
+   "content_hook": "honor duel for a unit",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "soldier_mercenary",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "soldier_mercenary",
+    "jedi"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "soldier_mercenary",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "soldier_mercenary",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "soldier_mercenary",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "duelist",
+    "assassin_infiltrator"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "duelist",
+    "jedi"
+   ],
+   "tier": "signature",
+   "hybrid": "Blade Consular",
+   "unlock": "duel discipline under Jedi restraint",
+   "content_hook": "saber trial",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "duelist",
+    "sith"
+   ],
+   "tier": "signature",
+   "hybrid": "Dark Duelist",
+   "unlock": "dominance through the blade; drift witnessed",
+   "content_hook": "challenge for rank",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "duelist",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "duelist",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "assassin_infiltrator",
+    "jedi"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "assassin_infiltrator",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "assassin_infiltrator",
+    "nightsister"
+   ],
+   "tier": "signature",
+   "hybrid": "Ichor Assassin",
+   "unlock": "ritual stealth; provenance-priced",
+   "content_hook": "clan contract",
+   "dilution": "secondary rank cap 3 until primary rank 4; hybrid unlock at primary 3 + secondary 2"
+  },
+  {
+   "pair": [
+    "assassin_infiltrator",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "jedi",
+    "sith"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "jedi",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "jedi",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "sith",
+    "nightsister"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "sith",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  },
+  {
+   "pair": [
+    "nightsister",
+    "force_adept"
+   ],
+   "tier": "generic",
+   "hybrid": null,
+   "unlock": "shared verbs only; no hybrid unlock",
+   "content_hook": "cross-path job referral",
+   "dilution": "secondary rank cap 2 until primary rank 4, then cap 3; mastery (rank 5) primary only"
+  }
+ ]
+}
