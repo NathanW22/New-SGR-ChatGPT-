@@ -1,0 +1,460 @@
+diff --git a/lib/core/civic.dart b/lib/core/civic.dart
+--- a/lib/core/civic.dart
++++ b/lib/core/civic.dart
+@@ -252,6 +252,16 @@ const civic = <int, Polity>{
+       'Scrappers’ school',
+       'Two crews have stamped ownership on a wreck still transmitting a distress call.',
+       'hull scavenger'),
++  23: Polity(
++      'Docking wardens and fixer councils',
++      'Berth claims bench',
++      'CRIM VAGA',
++      'HUNT AEGI',
++      'Mos Eisley Berth Exchange',
++      'Convoy yard gate',
++      'Dockside trade school',
++      'A sealed packet changed hands three times before noon. Every courier swears the route was clean.',
++      'berth broker'),
+   24: Polity(
+       'Independent beacon enclaves',
+       'Convoy quorum',
+@@ -272,6 +282,16 @@ const civic = <int, Polity>{
+       'Mobile surgical school',
+       'A ceasefire lasts only as long as the last medical transport needs.',
+       'field medic'),
++  26: Polity(
++      'Accord prison administration',
++      'Classification review board',
++      'AEGI REDR',
++      'BLAC HUTT',
++      'Commissary Exchange',
++      'Transfer dock checkpoint',
++      'Custody records school',
++      'The yard count came up one over at dawn. Classification wants the recount sealed before visitation.',
++      'commissary clerk'),
+   29: Polity(
+       'Corporate Sector Authority',
+       'Charter appeals board',
+@@ -292,6 +312,16 @@ const civic = <int, Polity>{
+       'Raxus Political Academy',
+       'The delegates want the gate records read aloud before the vote.',
+       'assembly courier'),
++  31: Polity(
++      'Till keepers under a condemned charter',
++      'Annex debt bench',
++      'FORB VAGA',
++      'CRIM AEGI',
++      'Annex Parts Exchange',
++      'Fuel annex door',
++      'Annex mechanic apprenticeship',
++      'Civic maps say condemned. The annex still pays its fuel bill, in cash, a day early.',
++      'annex mechanic'),
+   34: Polity(
+       'Corellian port republic',
+       'Coronet Port Assembly',
+diff --git a/lib/core/network.dart b/lib/core/network.dart
+--- a/lib/core/network.dart
++++ b/lib/core/network.dart
+@@ -28,10 +28,13 @@ const commerce = <int, (String, int)>{
+   20: ('structural timber', 15),
+   21: ('optical lenses', 4),
+   22: ('reclaimed metal', 2),
++  23: ('docking seals', 34),
+   24: ('navigation data', 12),
+   25: ('salvaged components', 6),
++  26: ('inhibitor collars', 9),
+   29: ('credit processors', 1),
+   30: ('industrial plans', 29),
++  31: ('fuel additives', 7),
+   34: ('hyperdrive mounts', 3),
+ };
+ 
+diff --git a/lib/core/sites.dart b/lib/core/sites.dart
+--- a/lib/core/sites.dart
++++ b/lib/core/sites.dart
+@@ -265,6 +265,17 @@ final sites = <String, Site>{
+       'The Scrap Monarch',
+       'salvage wire',
+       'Dead engine core'),
++  loc(23): Site(
++      'Mos Eisley',
++      'Port that sells discretion',
++      'CRIM VAGA SHBR SHCO',
++      'Cantina smoke hangs sweet and stale. A docking clamp sighs somewhere below the domes.',
++      'Docking bay apron/Cantina back room/Fixer row/Free clinic door/Convoy yard/Well-worn doorway',
++      'criminal void shades/sand-warped scavengers/heat-haze stalkers/black-market experiments',
++      'Docking clamp slip|The clamp lights count down twice|Clear the painted arc/Cantina crossfire|Every glass stops at the same note|Drop below the booth line/Convoy dust wall|Yard bells ring with no wind behind them|Step into the clinic doorway',
++      'The Last Fixer',
++      'bay-door sealant',
++      'Discretion chit'),
+   loc(24): Site(
+       'Unknown Regions',
+       'Nothing that stares back',
+@@ -287,6 +298,17 @@ final sites = <String, Site>{
+       'The Last Order',
+       'pitted armor plate',
+       'Silent command chip'),
++  loc(26): Site(
++      'Kaelor Prison',
++      'Prison that counts twice',
++      'AEGI BLAC HUTT',
++      'Recycled air tastes of iron and laundry steam. Every lock clicks twice.',
++      'Intake gallery/Classification block/Caged yard/Non-contact visitation/Quiet Tier corridor/Sealed Row',
++      'escaped void prisoners/corrupted Aegis guards/criminal void shades/urban shadows',
++      'Count discrepancy|The yard count comes up one over|Stand on your painted mark/Suppression hum|The collar lights dim in sequence|Ground both palms on the rail/Visitation frost|The booth glass fogs from the far side|Break sight and face the camera',
++      'The Second Count',
++      'Quiet Tier insulation',
++      'Unsigned release'),
+ // Extensions reuse listed droid families where 06 supplies no separate palette.
+   loc(29): Site(
+       'Etti IV',
+@@ -310,6 +332,17 @@ final sites = <String, Site>{
+       'The Casting Vote',
+       'delegate transponder',
+       'Quorum mask'),
++  loc(31): Site(
++      'The Sooted Till',
++      'Annex that stays too warm',
++      'FORB VAGA',
++      'Solvent and sweet rot thicken the heat. Every surface is warm to the touch.',
++      'Shuttered till/Fuel annex/Parts cage/Annex stair/Hollow floor/Back warm room',
++      'criminal void shades/black-market experiments/urban shadows/wreckage-possessed machines',
++      'Fuel vapour bloom|The sweet smell sharpens at knee height|Kill the pilot lights and vent the annex/Hollow floor give|Dust falls upward through the boards|Cross on the joist lines/Heat soak|The till drawer ticks as it cools|Step out of the warm room',
++      'The Due Collector',
++      'sooted till brass',
++      'Unsigned till receipt'),
+   loc(34): Site(
+       'Corellia',
+       'The yard that launches empty ships',
+diff --git a/test/fixtures/materials_loc_join.json b/test/fixtures/materials_loc_join.json
+--- a/test/fixtures/materials_loc_join.json
++++ b/test/fixtures/materials_loc_join.json
+@@ -21,12 +21,12 @@
+     "SGR_Crafting": 399
+    }
+   },
+-  "note": "Name-only mapping, no economy wiring. FoundAt tokens map to LOC IDs only where the sheet names that place; generic source kinds and places with no LOC ID are listed, never invented. Site materials are the 27 gate-site strings; candidate sheet IDs are lexical matches only."
++  "note": "Name-only mapping, no economy wiring. FoundAt tokens map to LOC IDs only where the sheet names that place; generic source kinds and places with no LOC ID are listed, never invented. Site materials are the 30 gate-site strings; candidate sheet IDs are lexical matches only."
+  },
+  "counts": {
+   "materials": 21,
+   "materials_with_loc": 5,
+-  "site_materials": 27,
++  "site_materials": 30,
+   "unmapped_places": [
+    "jedha",
+    "thyferra",
+@@ -582,6 +582,11 @@
+    "site_material": "salvage wire",
+    "candidate_sheet_material_id": null
+   },
++  {
++   "loc_id": "LOC023",
++   "site_material": "bay-door sealant",
++   "candidate_sheet_material_id": null
++  },
+   {
+    "loc_id": "LOC024",
+    "site_material": "rift glass",
+@@ -592,6 +597,11 @@
+    "site_material": "pitted armor plate",
+    "candidate_sheet_material_id": null
+   },
++  {
++   "loc_id": "LOC026",
++   "site_material": "Quiet Tier insulation",
++   "candidate_sheet_material_id": null
++  },
+   {
+    "loc_id": "LOC029",
+    "site_material": "charter circuit",
+@@ -602,6 +612,11 @@
+    "site_material": "delegate transponder",
+    "candidate_sheet_material_id": null
+   },
++  {
++   "loc_id": "LOC031",
++   "site_material": "sooted till brass",
++   "candidate_sheet_material_id": null
++  },
+   {
+    "loc_id": "LOC034",
+    "site_material": "keel memory wire",
+diff --git a/test/fixtures/relic_traits.json b/test/fixtures/relic_traits.json
+--- a/test/fixtures/relic_traits.json
++++ b/test/fixtures/relic_traits.json
+@@ -24,7 +24,7 @@
+   "note": "Trait/protection flavour only. Alignment label and corruption fields are excluded pending Nathan's provenance call: corruption is assigned by provenance (source, previous owner, intent), never as a template stat. No gate wiring. The 5 sheet artifact samples are traceability only and are not merged into site rows; one sample effect cell is a sheet defect and is not carried over."
+  },
+  "counts": {
+-  "sites": 27
++  "sites": 30
+  },
+  "sheet_artifact_samples": [
+   {
+@@ -274,6 +274,16 @@
+    "handling": "scavengers price it by the tick, not the weight",
+    "flavour_source": "authored 2026-12-30"
+   },
++  {
++   "loc_id": "LOC023",
++   "site_name": "Mos Eisley",
++   "relic_name": "Discretion chit",
++   "site_material": "bay-door sealant",
++   "trait": "blurs the holder in docking-bay recordings for a few breaths",
++   "protection_flavour": "kept in a breast pocket it steadies the pulse through cantina noise",
++   "handling": "never show it twice at the same bay; the second showing is remembered",
++   "flavour_source": "authored 2026-12-30"
++  },
+   {
+    "loc_id": "LOC024",
+    "site_name": "Unknown Regions",
+@@ -294,6 +304,16 @@
+    "handling": "whose order it carries is a provenance question",
+    "flavour_source": "authored 2026-12-30"
+   },
++  {
++   "loc_id": "LOC026",
++   "site_name": "Kaelor Prison",
++   "relic_name": "Unsigned release",
++   "site_material": "Quiet Tier insulation",
++   "trait": "quiets inhibitor-collar alarms within arm’s reach",
++   "protection_flavour": "folded against the wrist it keeps a steady pulse through count and lockdown",
++   "handling": "the signature line stays blank; signing it is a custody decision, not a trick",
++   "flavour_source": "authored 2026-12-30"
++  },
+   {
+    "loc_id": "LOC029",
+    "site_name": "Etti IV",
+@@ -314,6 +334,16 @@
+    "handling": "speaking through it puts words on the record",
+    "flavour_source": "authored 2026-12-30"
+   },
++  {
++   "loc_id": "LOC031",
++   "site_name": "The Sooted Till",
++   "relic_name": "Unsigned till receipt",
++   "site_material": "sooted till brass",
++   "trait": "warms when a debt nearby comes due",
++   "protection_flavour": "carried flat it keeps the holder’s hands steady in solvent heat",
++   "handling": "never tear it; the annex keeps the other half",
++   "flavour_source": "authored 2026-12-30"
++  },
+   {
+    "loc_id": "LOC034",
+    "site_name": "Corellia",
+diff --git a/tools/cross_reference.py b/tools/cross_reference.py
+--- a/tools/cross_reference.py
++++ b/tools/cross_reference.py
+@@ -1165,6 +1165,119 @@ def force_vocabulary_errors(fixture, shipped_counts):
+     return errors
+ 
+ 
++def gate_site_errors(sites_src, civic_src, commerce_src, inhabitants_src,
++                     seed_loc_ids, catalog, doctrine):
++    """Gate site / civic / commerce sibling rows (A-020).
++
++    Every public seed location carries one row in each of the three
++    tables; the hidden narrator-only sites carry none. A site row is
++    10 strings (name, theme, locals, air, rooms, foes, hazards, boss,
++    material, relic) with 6 rooms, listed foe families only (Gate
++    generation dereferences familyBodies), and 2-3 hazards in
++    name|tell|counter shape. Civic partners/rivals must join the
++    doctrine table or ties() crashes; commerce goods are unique and
++    no polity supplies itself.
++    """
++    errors = []
++    if not all((sites_src, civic_src, commerce_src, inhabitants_src)):
++        return errors  # presence-aware: absent table, absent check
++
++    def err(key, message):
++        errors.append(('gate_sites', key, message))
++
++    sites = {}
++    for m in re.finditer(r'loc\((\d+)\): Site\((.*?)\)\s*[,}]',
++                         sites_src, re.S):
++        lid = f'LOC{int(m.group(1)):03d}'
++        if lid in sites:
++            err(lid, f'{lid} has two gate site rows')
++        sites[lid] = re.findall(r"'([^']*)'", m.group(2))
++    civic = {}
++    for m in re.finditer(r'^  (\d+): Polity\((.*?)\)\s*[,}]',
++                         civic_src, re.M | re.S):
++        lid = f'LOC{int(m.group(1)):03d}'
++        if lid in civic:
++            err(lid, f'{lid} has two civic rows')
++        civic[lid] = re.findall(r"'([^']*)'", m.group(2))
++    commerce = {f'LOC{int(n):03d}': (goods, int(supplier))
++                for n, goods, supplier in re.findall(
++                    r"^  (\d+): \('([^']+)', (\d+)\),",
++                    commerce_src, re.M)}
++    public = {lid for lid in seed_loc_ids if lid not in HIDDEN_SITES}
++    for label, keys in (('site', set(sites)), ('civic', set(civic)),
++                        ('commerce', set(commerce))):
++        if keys != public:
++            err(label, f'{label} keys {sorted(keys)} != public seed '
++                       f'locations {sorted(public)} (hidden '
++                       f'{sorted(HIDDEN_SITES)} stay site-less)')
++    families = set(re.findall(r"^  '([^']+)': Body\.",
++                              inhabitants_src, re.M))
++    seen = {'boss': {}, 'material': {}, 'relic': {}}
++    for lid, args in sorted(sites.items()):
++        if len(args) != 10 or any(not a.strip() for a in args):
++            err(lid, f'{lid} site row is not 10 non-empty strings')
++            continue
++        (name, theme, locals_, air, rooms, foes, hazards,
++         boss, material, relic) = args
++        for code in locals_.split():
++            if code not in catalog:
++                err(lid, f'{lid} local {code} is not a catalog faction')
++        room_list = rooms.split('/')
++        if len(room_list) != 6 or len(set(room_list)) != 6:
++            err(lid, f'{lid} has {len(room_list)} rooms, want 6 unique')
++        foe_list = foes.split('/')
++        if not 2 <= len(foe_list) <= 6:
++            err(lid, f'{lid} has {len(foe_list)} foe families, want 2-6')
++        for foe in foe_list:
++            if foe not in families:
++                err(lid, f'{lid} foe {foe!r} has no familyBodies row '
++                         f'(Gate generation would crash)')
++        hazard_list = hazards.split('/')
++        if not 2 <= len(hazard_list) <= 3:
++            err(lid, f'{lid} has {len(hazard_list)} hazards, want 2-3')
++        hazard_names = []
++        for hazard in hazard_list:
++            parts = hazard.split('|')
++            if len(parts) != 3 or any(not p.strip() for p in parts):
++                err(lid, f'{lid} hazard {hazard!r} is not '
++                         f'name|tell|counter')
++            else:
++                hazard_names.append(parts[0])
++        if len(set(hazard_names)) != len(hazard_names):
++            err(lid, f'{lid} hazard names repeat')
++        for field, value in (('boss', boss), ('material', material),
++                             ('relic', relic)):
++            if value in seen[field]:
++                err(lid, f'{lid} {field} {value!r} repeats '
++                         f'{seen[field][value]}')
++            seen[field].setdefault(value, lid)
++        if re.search(r'(?i)\bmagic\b|\bvader\b',
++                     ' '.join(args)):
++            err(lid, f'{lid} site row breaks canon locks')
++    for lid, args in sorted(civic.items()):
++        if len(args) != 9 or any(not a.strip() for a in args):
++            err(lid, f'{lid} civic row is not 9 non-empty strings')
++            continue
++        partners, rivals = args[2].split(), args[3].split()
++        for code in partners + rivals:
++            if code not in doctrine:
++                err(lid, f'{lid} civic tie {code} has no doctrine row')
++        if set(partners) & set(rivals):
++            err(lid, f'{lid} civic partners and rivals overlap')
++    goods_seen = {}
++    for lid, (goods, supplier) in sorted(commerce.items()):
++        supplier_id = f'LOC{supplier:03d}'
++        if supplier_id not in commerce:
++            err(lid, f'{lid} supplier {supplier_id} has no commerce row')
++        if supplier_id == lid:
++            err(lid, f'{lid} supplies itself')
++        if goods in goods_seen:
++            err(lid, f'commerce good {goods!r} repeats '
++                     f'{goods_seen[goods]}')
++        goods_seen.setdefault(goods, lid)
++    return errors
++
++
+ def check(root):
+     root = Path(root)
+     rep = Report()
+@@ -1302,6 +1415,13 @@ def check(root):
+                     rep.error('civic.ties', code,
+                               f'civic partner/rival {code} has no doctrine '
+                               f'row (civic ties() would crash)')
++    # Gate site / civic / commerce sibling rows (A-020): every public
++    # location hosts Gate, civic and market scenes; hidden sites none.
++    for check_name, key, message in gate_site_errors(
++            sites_src, civic_src, _read(root, 'lib/core/network.dart'),
++            _read(root, 'lib/core/inhabitants.dart'),
++            loc_ids, catalog, doctrine):
++        rep.error(check_name, key, message)
+ 
+     # --- faction coverage ----------------------------------------------
+     present = {npc['faction_id'] for npc in npcs}
+diff --git a/tools/test_cross_reference.py b/tools/test_cross_reference.py
+--- a/tools/test_cross_reference.py
++++ b/tools/test_cross_reference.py
+@@ -1,4 +1,5 @@
+ import json
++import re
+ import unittest
+ from pathlib import Path
+ 
+@@ -9,6 +10,7 @@
+                              FORCE_VOCAB_SHIPPED,
+                              force_abilities_errors,
+                              force_vocabulary_errors,
++                             gate_site_errors,
+                              reunion_knowledge_errors,
+                              reunion_knowledge_fixture,
+                              transfer_parity_errors)
+@@ -289,6 +291,60 @@ def test_force_vocabulary_addition_and_mutations(self):
+         self.assertIn('force.vocabulary', self._checks(
+             force_vocabulary_errors(fixture, shrunk)))
+ 
++    def test_gate_sites_addition_and_mutations(self):
++        # A-020: LOC023/026/031 sibling rows; every public location
++        # hosts Gate/civic/market scenes, hidden sites stay site-less.
++        def read(rel):
++            return (ROOT / rel).read_text(encoding='utf-8')
++        seed = json.loads(read('assets/seed.json'))
++        loc_ids = [r['location_id'] for r in seed['locations']]
++        catalog = set(re.findall(r'^  "([A-Z]{4})":',
++                           read('lib/core/npc_catalog.dart'), re.M))
++        doctrine = set(re.findall(r"^  '([A-Z]{4})':",
++                           read('lib/core/factions.dart'), re.M))
++        base = dict(
++            sites_src=read('lib/core/sites.dart'),
++            civic_src=read('lib/core/civic.dart'),
++            commerce_src=read('lib/core/network.dart'),
++            inhabitants_src=read('lib/core/inhabitants.dart'),
++            seed_loc_ids=loc_ids, catalog=catalog, doctrine=doctrine)
++        self.assertEqual(gate_site_errors(**base), [])
++        for lid in ('LOC023', 'LOC026', 'LOC031'):
++            self.assertIn(f'loc({int(lid[3:])}): Site(', base['sites_src'])
++        mutations = [
++            # Dropped Mos Eisley site row.
++            ('sites_src', "loc(23): Site(", "loc(23): SiteX("),
++            # Hidden Low Choir gains a public site.
++            ('sites_src', "loc(34): Site(", "loc(32): Site("),
++            # Five rooms at the prison.
++            ('sites_src', 'Quiet Tier corridor/Sealed Row',
++             'Quiet Tier corridor'),
++            # Unlisted foe family would crash Gate generation.
++            ('sites_src', 'escaped void prisoners/corrupted Aegis guards',
++             'invented prison horrors/corrupted Aegis guards'),
++            # Hazard loses its counter.
++            ('sites_src', 'Stand on your painted mark',
++             'Stand on your painted mark|extra'),
++            # Boss repeats across sites.
++            ('sites_src', "'The Due Collector'", "'The Last Fixer'"),
++            # Civic partner with no doctrine row.
++            ('civic_src', "'FORB VAGA',\n      'CRIM AEGI'",
++             "'FORB XXXX',\n      'CRIM AEGI'"),
++            # Commerce polity supplies itself.
++            ('commerce_src', "26: ('inhibitor collars', 9)",
++             "26: ('inhibitor collars', 26)"),
++            # Commerce good repeats.
++            ('commerce_src', "31: ('fuel additives', 7)",
++             "31: ('docking seals', 7)"),
++        ]
++        for field, old, new in mutations:
++            mutated = dict(base)
++            self.assertIn(old, mutated[field], field)
++            mutated[field] = mutated[field].replace(old, new, 1)
++            self.assertIn('gate_sites',
++                          self._checks(gate_site_errors(**mutated)),
++                          f'{field}: {old}')
++
+ 
+ if __name__ == '__main__':
+     unittest.main()

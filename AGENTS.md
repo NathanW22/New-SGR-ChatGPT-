@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.20.0 handoff
+
+Read [Who believes what](docs/impressions.md) before recording eyewitness identification or playing a return. Check the private spotlight for each relevant listener. Reuse the same case across real witnesses. Forwarded accounts keep their origin. Respect masked identities, failed delivery and corrections. A reaction does not grant knowledge, combat or pursuit. Use the save and six suggestions plus the write-in as before.
+
 ## 1.19.0 handoff
 
 Read [Coming back](docs/encounters.md) before handling a returning NPC, public incident or appointment. Record the confirmed cast and direct exchanges. Use private spotlight differences only to inform plausible behavior. Choose occasional public settings from established scene facts. Do not force a player to start an incident through a menu. An elapsed appointment alone leaves the mission outcome unresolved.

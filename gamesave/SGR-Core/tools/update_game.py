@@ -15,7 +15,7 @@ import tempfile
 import uuid
 import zipfile
 
-VERSION = "1.19.0"
+VERSION = "1.20.0"
 MANIFEST = "sgr-update.json"
 CORE = "SGR-Core"
 RESUME = "SGR-RESUME.json"

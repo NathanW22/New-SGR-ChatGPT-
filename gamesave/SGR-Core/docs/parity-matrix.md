@@ -1,6 +1,6 @@
 # Parity host matrix — 1.17 fixture (Batch 3)
 
-> Stamp: last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30.
+> Stamp: last reviewed against main 1.20.0+38 (3614f47), 2026-12-30.
 
 ROADMAP 1.17 PARITY: same decisions and mechanical outcomes on both
 hosts. Machine-readable matrix: `test/fixtures/parity_matrix.json`
@@ -56,3 +56,6 @@ contact pools, catalog paths, duties) touch Dispatch closure files
 the Dispatch fingerprint must be refreshed by the game side at merge —
 that rebuild is also the moment to decide how much of the closure gap
 1.17 closes.
+
+## 1.20.0
+The campaign host resolves testimony and transport. Linked play reads the recorded stance and basis in the private actor brief. Unattributed masked reports and raw account rows stay out of this projection. Read-only inspection and the isolated porter exercise spend no campaign time.

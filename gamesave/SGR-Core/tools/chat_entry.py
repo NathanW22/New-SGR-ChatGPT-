@@ -105,6 +105,13 @@ def main():
         from capabilities import describe
         require(len(args)<=1,'Use capabilities [system]')
         data=describe(*args)
+    elif cmd=='impressions':
+        from impressions import demo, view
+        if args==['demo']:
+            data=demo()
+        else:
+            require(len(args)==2 and args[0]=='--host','Use impressions demo or impressions --host ID')
+            data=dict(checkpoint=snap['sha256'],hostOnly=view(snap['records']['social'],args[1]))
     elif cmd=='betrayal':
         from consequences import draft
         require(len(args)>=3,'Use betrayal INTENT.json TARGET "established act" [ACTUAL_WITNESSES...]')
@@ -209,7 +216,7 @@ def main():
             call=['dart',str(TOOLS/(cmd+'.dart'))]
         raise SystemExit(subprocess.run([*call,*args]).returncode)
     else:
-        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
+        raise SystemExit('Use verify, doctor, recover NEW.zip, resume, capabilities, ambitions, portrait, events, region, brief, spotlight, story, impressions, betrayal, effects, intel, investigate, actors, choices, choose, ship, preview, commit, views [NAME], transfer NEW.zip [SOURCE_FOLDER], restore SNAPSHOT.zip NEW_FOLDER, pack, generate, story_forge, contacts, contact_web, contact_network, relay or campaign_check')
     print(json.dumps(data,indent=2,ensure_ascii=False))
 
 

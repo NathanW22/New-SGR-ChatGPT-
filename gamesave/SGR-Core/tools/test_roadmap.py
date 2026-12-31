@@ -22,11 +22,11 @@ class PlanningTests(unittest.TestCase):
     def test_ready_and_pending(self):
         from roadmap import report
         work=check()
-        self.assertEqual([w['id'] for w in report(work,ready=True)['work']],['SGR-IMPRESSIONS'])
-        work['SGR-IMPRESSIONS']['state']='blocked'
+        self.assertEqual([w['id'] for w in report(work,ready=True)['work']],['SGR-PURSUITS'])
+        work['SGR-PURSUITS']['state']='blocked'
         self.assertEqual(report(work,ready=True)['work'],[])
-        work['SGR-IMPRESSIONS']['state']='planned'
-        self.assertEqual([w['id'] for w in report(work,ready=True)['work']],['SGR-IMPRESSIONS'])
+        work['SGR-PURSUITS']['state']='planned'
+        self.assertEqual([w['id'] for w in report(work,ready=True)['work']],['SGR-PURSUITS'])
         with self.assertRaises(ValueError):
             report(work,task='SGR-MISSING')
 

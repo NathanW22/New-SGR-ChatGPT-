@@ -21,6 +21,18 @@ PLACES = {
     'Geonosis': ('Geonosis', 'LOC016'),
     'Jakku': ('Jakku', 'LOC022'),
     'Etti IV': ('Etti IV', 'LOC029'),
+    'Tatooine': ('Tatooine', 'LOC002'),
+    'Mos Eisley': ('Mos Eisley', 'LOC023'),
+    'Mustafar': ('Mustafar', 'LOC003'),
+    'Ilum': ('Ilum', 'LOC004'),
+    'Dathomir': ('Dathomir', 'LOC005'),
+    'Felucia': ('Felucia', 'LOC008'),
+    'Centerpoint Station': ('Centerpoint Station', 'LOC013'),
+    'Yavin 4': ('Yavin 4', 'LOC017'),
+    'Hoth': ('Hoth', 'LOC018'),
+    'Endor': ('Endor', 'LOC019'),
+    'Outer Rim Fronts': ('Outer Rim Fronts', 'LOC025'),
+    'Ahch-To': ('Ahch-To', 'LOC011'),
 }
 OWNER = 'investigate'
 FIELD = 'investigations'

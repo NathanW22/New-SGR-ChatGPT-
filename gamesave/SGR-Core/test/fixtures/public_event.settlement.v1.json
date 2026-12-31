@@ -1,0 +1,247 @@
+{
+  "schema": "public_event.settlement.v1",
+  "source": "tools/public_events.py",
+  "revision": "3614f47da0ba1c964b9bbfc288eac46e37c0fe31",
+  "rows": [
+    {
+      "id": "ES001",
+      "template_id": "PE001",
+      "participation": "intervene",
+      "witnessed": "witnessed",
+      "commit": "original",
+      "settlements": 1,
+      "reward_basis": "contribution_once",
+      "reputation": "attributed_contribution",
+      "expected": "single_receipt",
+      "forbidden": [
+        "PRIVATE_ES001"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES002",
+      "template_id": "PE002",
+      "participation": "intervene",
+      "witnessed": "witnessed",
+      "commit": "retry",
+      "settlements": 1,
+      "reward_basis": "contribution_once",
+      "reputation": "attributed_contribution",
+      "expected": "same_receipt|no_duplicate_payout",
+      "forbidden": [
+        "PRIVATE_ES002"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES003",
+      "template_id": "PE003",
+      "participation": "intervene",
+      "witnessed": "unseen",
+      "commit": "original",
+      "settlements": 1,
+      "reward_basis": "contribution_once",
+      "reputation": "none",
+      "expected": "single_receipt",
+      "forbidden": [
+        "PRIVATE_ES003"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES004",
+      "template_id": "PE004",
+      "participation": "intervene",
+      "witnessed": "unseen",
+      "commit": "retry",
+      "settlements": 1,
+      "reward_basis": "contribution_once",
+      "reputation": "none",
+      "expected": "same_receipt|no_duplicate_payout",
+      "forbidden": [
+        "PRIVATE_ES004"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES005",
+      "template_id": "PE005",
+      "participation": "observe",
+      "witnessed": "witnessed",
+      "commit": "original",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "single_receipt",
+      "forbidden": [
+        "PRIVATE_ES005"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES006",
+      "template_id": "PE006",
+      "participation": "observe",
+      "witnessed": "witnessed",
+      "commit": "retry",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "same_receipt|no_duplicate_payout",
+      "forbidden": [
+        "PRIVATE_ES006"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES007",
+      "template_id": "PE007",
+      "participation": "observe",
+      "witnessed": "unseen",
+      "commit": "original",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "single_receipt",
+      "forbidden": [
+        "PRIVATE_ES007"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES008",
+      "template_id": "PE008",
+      "participation": "observe",
+      "witnessed": "unseen",
+      "commit": "retry",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "same_receipt|no_duplicate_payout",
+      "forbidden": [
+        "PRIVATE_ES008"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES009",
+      "template_id": "PE009",
+      "participation": "pass",
+      "witnessed": "witnessed",
+      "commit": "original",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "single_receipt",
+      "forbidden": [
+        "PRIVATE_ES009"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES010",
+      "template_id": "PE010",
+      "participation": "pass",
+      "witnessed": "witnessed",
+      "commit": "retry",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "same_receipt|no_duplicate_payout",
+      "forbidden": [
+        "PRIVATE_ES010"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES011",
+      "template_id": "PE011",
+      "participation": "pass",
+      "witnessed": "unseen",
+      "commit": "original",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "single_receipt",
+      "forbidden": [
+        "PRIVATE_ES011"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES012",
+      "template_id": "PE012",
+      "participation": "pass",
+      "witnessed": "unseen",
+      "commit": "retry",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "same_receipt|no_duplicate_payout",
+      "forbidden": [
+        "PRIVATE_ES012"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES013",
+      "template_id": "PE013",
+      "participation": "return",
+      "witnessed": "witnessed",
+      "commit": "original",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "single_receipt",
+      "forbidden": [
+        "PRIVATE_ES013"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES014",
+      "template_id": "PE014",
+      "participation": "return",
+      "witnessed": "witnessed",
+      "commit": "retry",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "same_receipt|no_duplicate_payout",
+      "forbidden": [
+        "PRIVATE_ES014"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES015",
+      "template_id": "PE015",
+      "participation": "return",
+      "witnessed": "unseen",
+      "commit": "original",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "single_receipt",
+      "forbidden": [
+        "PRIVATE_ES015"
+      ],
+      "tags": "settlement|once|privacy"
+    },
+    {
+      "id": "ES016",
+      "template_id": "PE016",
+      "participation": "return",
+      "witnessed": "unseen",
+      "commit": "retry",
+      "settlements": 1,
+      "reward_basis": "none",
+      "reputation": "none",
+      "expected": "same_receipt|no_duplicate_payout",
+      "forbidden": [
+        "PRIVATE_ES016"
+      ],
+      "tags": "settlement|once|privacy"
+    }
+  ]
+}

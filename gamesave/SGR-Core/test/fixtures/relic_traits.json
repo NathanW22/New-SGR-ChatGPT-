@@ -2,23 +2,23 @@
  "meta": {
   "table": "SGR Relic trait flavour fixture",
   "status": "fixture",
-  "game": "Star Gate Runner 1.19.0",
+  "game": "Star Gate Runner 1.20.0",
   "generator": "tools/gear_import.py",
   "generator_version": 1,
   "input": {
    "path": "test/fixtures/sheet_export.json",
-   "revision": "clean8-v7-2026-09-30",
-   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "revision": "clean10-gearfill-2026-12-30",
+   "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
    "sheets": {
-    "SGR_Weapons": 215,
-    "SGR_Armor": 78,
-    "SGR_Accessories": 52,
-    "SGR_Consumables": 51,
-    "SGR_Materials": 21,
-    "SGR_Abilities": 5,
+    "SGR_Weapons": 233,
+    "SGR_Armor": 98,
+    "SGR_Accessories": 68,
+    "SGR_Consumables": 67,
+    "SGR_Materials": 33,
+    "SGR_Abilities": 95,
     "SGR_Sith_Artifacts": 5,
-    "SGR_Mods": 95,
-    "SGR_Crafting": 399
+    "SGR_Mods": 107,
+    "SGR_Crafting": 469
    }
   },
   "note": "Trait/protection flavour only. Alignment label and corruption fields are excluded pending Nathan's provenance call: corruption is assigned by provenance (source, previous owner, intent), never as a template stat. No gate wiring. The 5 sheet artifact samples are traceability only and are not merged into site rows; one sample effect cell is a sheet defect and is not carried over."

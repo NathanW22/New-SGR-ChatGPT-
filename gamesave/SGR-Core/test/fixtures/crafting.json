@@ -2,38 +2,38 @@
  "meta": {
   "table": "SGR Crafting conversion fixture",
   "status": "fixture",
-  "game": "Star Gate Runner 1.19.0",
+  "game": "Star Gate Runner 1.20.0",
   "generator": "tools/gear_import.py",
   "generator_version": 1,
   "input": {
    "path": "test/fixtures/sheet_export.json",
-   "revision": "clean8-v7-2026-09-30",
-   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "revision": "clean10-gearfill-2026-12-30",
+   "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
    "sheets": {
-    "SGR_Weapons": 215,
-    "SGR_Armor": 78,
-    "SGR_Accessories": 52,
-    "SGR_Consumables": 51,
-    "SGR_Materials": 21,
-    "SGR_Abilities": 5,
+    "SGR_Weapons": 233,
+    "SGR_Armor": 98,
+    "SGR_Accessories": 68,
+    "SGR_Consumables": 67,
+    "SGR_Materials": 33,
+    "SGR_Abilities": 95,
     "SGR_Sith_Artifacts": 5,
-    "SGR_Mods": 95,
-    "SGR_Crafting": 399
+    "SGR_Mods": 107,
+    "SGR_Crafting": 469
    }
   },
   "note": "Provisional: no craft op or station system exists. Gear subset = Weapon/Armor/Accessory recipes; Consumable and Mod recipes are carried for completeness, but mod conversion itself is excluded (instance identity). Every recipe starts at BaseTier E; result tier is the lowest material tier consumed."
  },
  "counts": {
-  "recipes": 399,
-  "gear_subset": 288,
+  "recipes": 469,
+  "gear_subset": 334,
   "by_kind": {
-   "Accessory": 28,
-   "Armor": 75,
-   "Consumable": 51,
+   "Accessory": 44,
+   "Armor": 87,
+   "Consumable": 67,
    "Lightsaber": 3,
-   "Melee Weapon": 72,
-   "Mod": 60,
-   "Ranged Weapon": 110
+   "Melee Weapon": 85,
+   "Mod": 68,
+   "Ranged Weapon": 115
   }
  },
  "recipes": [
@@ -9076,6 +9076,1482 @@
    ],
    "sheet_materials": "MAT-2002:1|MAT-1003:1",
    "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0400",
+   "item_id": "ARM-5079",
+   "item_name": "Hutt Cartel Enforcer Cuirass",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1008",
+     "qty": 2
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1008:2|MAT-1003:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0401",
+   "item_id": "ARM-5080",
+   "item_name": "Hutt Shell-Plate Pauldrons",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:1|MAT-1003:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0402",
+   "item_id": "ARM-5081",
+   "item_name": "Mandalorian Clan Greaves",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 2
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:2|MAT-4001:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0403",
+   "item_id": "ARM-5082",
+   "item_name": "Mandalorian Jetpack Harness",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1008",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1008:1|MAT-4001:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0404",
+   "item_id": "ARM-5083",
+   "item_name": "Imperial Death Trooper Chest Plate",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1008",
+     "qty": 2
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1008:2|MAT-1003:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0405",
+   "item_id": "ARM-5084",
+   "item_name": "Imperial Purge Trooper Gauntlets",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4006:1|MAT-4001:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0406",
+   "item_id": "ARM-5085",
+   "item_name": "Rebel Pathfinder Boots",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-6002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-6002:1|MAT-1003:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0407",
+   "item_id": "ARM-5086",
+   "item_name": "Rebel SpecForce Chest Rig",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-6002",
+     "qty": 2
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-6002:2|MAT-1003:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0408",
+   "item_id": "ARM-5087",
+   "item_name": "Jedi Temple Guard Vambraces",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:1|MAT-1003:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0409",
+   "item_id": "ARM-5088",
+   "item_name": "Sith Inquisitor Pauldrons",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1008",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1008:1|MAT-1003:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0410",
+   "item_id": "ARM-5089",
+   "item_name": "Tusken Chieftain War Wraps",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-1003:2",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0411",
+   "item_id": "ARM-5090",
+   "item_name": "Nightsister War-Sister Greaves",
+   "item_kind": "Armor",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2007",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2007:1|MAT-1003:1",
+   "station": "Armorsmith",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0412",
+   "item_id": "CLO-6053",
+   "item_name": "Hutt Cartel Coin Belt",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0413",
+   "item_id": "CLO-6054",
+   "item_name": "Mandalorian Utility Sash",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0414",
+   "item_id": "CLO-6055",
+   "item_name": "Imperial Cadet Cap",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0415",
+   "item_id": "CLO-6056",
+   "item_name": "Rebel Courier Satchel",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0416",
+   "item_id": "CLO-6057",
+   "item_name": "Tusken Sand Veil",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0417",
+   "item_id": "CLO-6058",
+   "item_name": "Nightsister Bone Charm Belt",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0418",
+   "item_id": "CLO-6059",
+   "item_name": "Jedi Archivist Robe",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0419",
+   "item_id": "CLO-6060",
+   "item_name": "Sith Acolyte Mantle",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0420",
+   "item_id": "CLO-6061",
+   "item_name": "Hutt Cartel Silk Robe",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0421",
+   "item_id": "CLO-6062",
+   "item_name": "Mandalorian Clan Cloak",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0422",
+   "item_id": "CLO-6063",
+   "item_name": "Imperial Intelligence Coat",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0423",
+   "item_id": "CLO-6064",
+   "item_name": "Rebel Cell Leader Jacket",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-1003:2",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0424",
+   "item_id": "CLO-6065",
+   "item_name": "Jedi Knight Field Cloak",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-6002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-6002:1|MAT-1003:1",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0425",
+   "item_id": "CLO-6066",
+   "item_name": "Sith Lord Ceremonial Robe",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-6002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-6002:1|MAT-1003:1",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0426",
+   "item_id": "CLO-6067",
+   "item_name": "Kajidic Factor Regalia",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-6002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-6002:1|MAT-1003:1",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0427",
+   "item_id": "CLO-6068",
+   "item_name": "Nightsister War-Sister Vestments",
+   "item_kind": "Accessory",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-6002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-1003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-6002:1|MAT-1003:1",
+   "station": "Outfitter",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0428",
+   "item_id": "WPN-2062",
+   "item_name": "Cartel Vibro-Hatchet",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1002:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0429",
+   "item_id": "WPN-2063",
+   "item_name": "Mandalorian Clan Knife",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1002:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0430",
+   "item_id": "WPN-2064",
+   "item_name": "Imperial Riot Truncheon",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1002:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0431",
+   "item_id": "WPN-2065",
+   "item_name": "Rebel Guerrilla Machete",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1002:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0432",
+   "item_id": "WPN-2066",
+   "item_name": "Tusken Gaffi War Spear",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1002:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0433",
+   "item_id": "WPN-2067",
+   "item_name": "Nightsister Ichor Dagger",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1002:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0434",
+   "item_id": "WPN-2068",
+   "item_name": "Jedi Padawan Training Staff",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-1002",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-1002:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0435",
+   "item_id": "WPN-3123",
+   "item_name": "Hutt Cartel Scatter Pistol",
+   "item_kind": "Ranged Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-3003",
+     "qty": 1
+    },
+    {
+     "id": "MAT-3002",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-3003:1|MAT-3002:1",
+   "station": "Weapons Bench",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0436",
+   "item_id": "WPN-3124",
+   "item_name": "Sith Trooper Sidearm",
+   "item_kind": "Ranged Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4001",
+     "qty": 2
+    },
+    {
+     "id": "MAT-3002",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4001:2|MAT-3002:1",
+   "station": "Weapons Bench",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0437",
+   "item_id": "WPN-3125",
+   "item_name": "Imperial Army Carbine",
+   "item_kind": "Ranged Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4001",
+     "qty": 2
+    },
+    {
+     "id": "MAT-3002",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4001:2|MAT-3002:1",
+   "station": "Weapons Bench",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0438",
+   "item_id": "WPN-3126",
+   "item_name": "Rebel Militia Rifle",
+   "item_kind": "Ranged Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4001",
+     "qty": 2
+    },
+    {
+     "id": "MAT-3002",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4001:2|MAT-3002:1",
+   "station": "Weapons Bench",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0439",
+   "item_id": "WPN-3127",
+   "item_name": "Mandalorian Wrist Dart Launcher",
+   "item_kind": "Ranged Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4001",
+     "qty": 2
+    },
+    {
+     "id": "MAT-3002",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4001:2|MAT-3002:1",
+   "station": "Weapons Bench",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0440",
+   "item_id": "WPN-2069",
+   "item_name": "Mandalorian Beskar War Axe",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0441",
+   "item_id": "WPN-2070",
+   "item_name": "Sith Dueling Warblade",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0442",
+   "item_id": "WPN-2071",
+   "item_name": "Jedi Battlemaster Staff",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0443",
+   "item_id": "WPN-2072",
+   "item_name": "Hutt Cartel Executioner Vibro-Axe",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0444",
+   "item_id": "WPN-2073",
+   "item_name": "Nightsister Ichor War Spear",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0445",
+   "item_id": "WPN-2074",
+   "item_name": "Tusken Warlord Gaderffii",
+   "item_kind": "Melee Weapon",
+   "gear_subset": true,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2006:1|MAT-4001:1",
+   "station": "Forge",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0446",
+   "item_id": "CSM-9101",
+   "item_name": "Imperial Issue Stim",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0447",
+   "item_id": "CSM-9102",
+   "item_name": "Imperial Officer Caf",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-5003:2",
+   "station": "Galley",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0448",
+   "item_id": "CSM-9103",
+   "item_name": "Tusken Water Skin",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-5003:2",
+   "station": "Galley",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0449",
+   "item_id": "CSM-9104",
+   "item_name": "Tusken Black Melon Draught",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0450",
+   "item_id": "CSM-9105",
+   "item_name": "Jedi Temple Meditation Tea",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2007",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2007:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0451",
+   "item_id": "CSM-9106",
+   "item_name": "Sith Alchemy Draught",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0452",
+   "item_id": "CSM-9107",
+   "item_name": "Mandalorian Field Ration",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-5003:2",
+   "station": "Galley",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0453",
+   "item_id": "CSM-9108",
+   "item_name": "Rebel Field Medpac",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0454",
+   "item_id": "CSM-9109",
+   "item_name": "Cartel Enforcer Adrenal",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0455",
+   "item_id": "CSM-9110",
+   "item_name": "Jedi Field Bacta Wrap",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0456",
+   "item_id": "CSM-9111",
+   "item_name": "Sith War Stim",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0457",
+   "item_id": "CSM-9112",
+   "item_name": "Mandalorian Combat Stim",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0458",
+   "item_id": "CSM-9113",
+   "item_name": "Hutt Cartel Spice Cake",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5003",
+     "qty": 2
+    }
+   ],
+   "sheet_materials": "MAT-5003:2",
+   "station": "Galley",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0459",
+   "item_id": "CSM-9114",
+   "item_name": "Nightsister Ichor Draught",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-2007",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-2007:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0460",
+   "item_id": "CSM-9115",
+   "item_name": "Rebel Guerrilla Adrenal",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-4005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-4005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0461",
+   "item_id": "CSM-9116",
+   "item_name": "Nightsister Healing Poultice",
+   "item_kind": "Consumable",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5005",
+     "qty": 1
+    },
+    {
+     "id": "MAT-5003",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5005:1|MAT-5003:1",
+   "station": "Med Lab",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0462",
+   "item_id": "WVM-0061",
+   "item_name": "Cartel Grip Tape",
+   "item_kind": "Mod",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-4001:1",
+   "station": "Workshop",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0463",
+   "item_id": "WVM-0062",
+   "item_name": "Clan Knife Wrap",
+   "item_kind": "Mod",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-4001:1",
+   "station": "Workshop",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0464",
+   "item_id": "WVM-0063",
+   "item_name": "Riot Truncheon Cell",
+   "item_kind": "Mod",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-4001:1",
+   "station": "Workshop",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0465",
+   "item_id": "WVM-0064",
+   "item_name": "Guerrilla Machete Wrap",
+   "item_kind": "Mod",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-4001:1",
+   "station": "Workshop",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0466",
+   "item_id": "WVM-0065",
+   "item_name": "Tusken Spear Binding",
+   "item_kind": "Mod",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-4001:1",
+   "station": "Workshop",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0467",
+   "item_id": "WVM-0066",
+   "item_name": "Ichor Dagger Wrap",
+   "item_kind": "Mod",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-4001:1",
+   "station": "Workshop",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0468",
+   "item_id": "WVM-0067",
+   "item_name": "Padawan Staff Grip",
+   "item_kind": "Mod",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-4001:1",
+   "station": "Workshop",
+   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
+   "notes": ""
+  },
+  {
+   "recipe_id": "RCP-0469",
+   "item_id": "WVM-0068",
+   "item_name": "Dart Launcher Charge Cell",
+   "item_kind": "Mod",
+   "gear_subset": false,
+   "base_tier": "E",
+   "materials": [
+    {
+     "id": "MAT-5006",
+     "qty": 1
+    },
+    {
+     "id": "MAT-4001",
+     "qty": 1
+    }
+   ],
+   "sheet_materials": "MAT-5006:1|MAT-4001:1",
+   "station": "Workshop",
    "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
    "notes": ""
   }

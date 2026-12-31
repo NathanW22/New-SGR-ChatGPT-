@@ -65,14 +65,19 @@ def _spread(state, people, root, sender, memory, when, depth, action, turn):
     for peer in sorted(set(_links(people[sender]))):
         key=_key('news',root,peer)
         if (peer in origin['witnesses'] or peer not in state['actors'] or key in reports
-                or peer==sender or peer==origin['offender']):
+                or peer==sender or peer==origin.get('offender')):
             continue
+        if origin['kind']=='retract':
+            original=reports.get(_key('news',origin['origin'],peer),{})
+            if original.get('status') not in ('queued','delivered'):
+                continue
         route=_route(state,people,sender,peer)
         if not route:
             continue
         add(state,key,'report',action,turn,memory=memory,sender=sender,recipient=peer)
         reports[key]=dict(sender=sender,recipient=peer,route=route,status='queued',
-                          code='BETRAYAL',text=origin['text'],root=root,
+                          code=state['events'][memory]['code'] if 'offender' not in origin else 'BETRAYAL',
+                          text=origin['text'],root=root,
                           due=when+DELAY,depth=depth+1,automatic=True)
 
 
@@ -110,10 +115,23 @@ def tick(state, people, now, action, turn):
             sender,peer,root=msg['sender'],msg['recipient'],msg['root']
             ref=_key('arrival',root,peer)
             ok=_route(state,people,sender,peer)==msg['route']
+            origin = state['events'][root]
+            if origin['kind'] == 'retract':
+                previous = state['reports'].get(_key('news', origin['origin'], peer), {})
+                ok = ok and previous.get('status') == 'delivered'
             status='delivered' if ok else 'failed'
             msg.update(status=status,receipt=ref,acknowledged=False)
             add(state,ref,'receipt',action,turn,report=key,status=status,minute=due)
             if not ok:
+                continue
+            if 'offender' not in state['events'][root]:
+                code='HEARD_'+state['events'][root]['code']
+                state['events'][ref].update(witnesses=[peer],sender=sender,root=root,
+                                            code=code,text=msg['text'])
+                remember(state,peer,code,ref,react=False)
+                state['events'][ref]['credible'] = state['actors'][peer]['reliability'].get(sender,0)>=0
+                if state['events'][ref]['credible']:
+                    _spread(state,people,root,peer,ref,due,msg['depth'],action,turn)
                 continue
             state['events'][ref].update(witnesses=[peer],sender=sender,root=root,
                                         code='HEARD_BETRAYAL',text=msg['text'])
@@ -164,7 +182,7 @@ def validate_routes(state):
                 and source.get('root',events[key]['memory'])==root
                 and m['due']==source['minute']+DELAY==origin['minute']+DELAY*m['depth']
                 and result in ('queued','failed','delivered')
-                and (_key('impact',root,who) in events)==(result=='delivered'),
+                and (_key('impact',root,who) in events)==(result=='delivered' and 'offender' in origin),
                 'Invalid reputation route')
         if result!='queued':
             receipt=events[m['receipt']]
@@ -235,4 +253,7 @@ def project(save, snapshot, intent, actor=None):
                            e['turn']==turn and e['shared']])
     if actor is not None:
         result['actorPerspective']=cues(state,actor)
+        from impressions import view
+        if view(state,actor):
+            result['impression']=view(state,actor)
     return result

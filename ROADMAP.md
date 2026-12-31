@@ -1,6 +1,6 @@
 # SGR roadmap
 
-**Baseline 1.19.0** · **Next milestone 1.20.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
+**Baseline 1.20.0** · **Next milestone 1.21.0** · **Release goal 2.0.0** · [Merge procedure](docs/merge-policy.md) · [Generation catalog](docs/SKILLS.md) · [Open pull requests](https://github.com/NathanW22/New-SGR-ChatGPT-/pulls)
 
 Read this file from the latest main branch before planning a change. A downloaded game includes the version of the plan that shipped with it. This plan describes game development. It never authorizes new campaign events.
 
@@ -34,7 +34,7 @@ Run `python3 -B tools/roadmap.py --ready` to find planned work with shipped depe
 | **1.17.0** | [Shared campaign views and verified transfers](docs/parity-matrix.md) · linked Play and portable folders |
 | **1.18.0** | [Campaign diagnostics, recovery and long simulations](docs/recovery.md) |
 | **1.19.0** | [Encounter history, elapsed time, local incident pilot and compact distribution](docs/encounters.md) |
-| **1.20.0** | Evidence, reputation, mistaken identities, delivered reports and corrections |
+| **1.20.0** | [Reputation, mistaken identities, delivered reports and corrections](docs/impressions.md) |
 | **1.21.0** | Independent pursuits, opportunities and public events with route exposure |
 | **1.22.0** | Reunions, bounded narrator context and shared mechanical resolution |
 | **2.0.0** | **The Living Galaxy** · release the integrated director after end-to-end compatibility checks |
@@ -70,7 +70,7 @@ The IDs below are stable across versions. This table drives the read-only planni
 | SGR-PARITY | 1.17.0 | shipped | SGR-RESOLVE, SGR-PORTRAITS | Native gameplay and cross-host transfer | docs/consequences.md, tools/consequences.py, tools/test_consequences.py, docs/story-direction.md, lib/core/story_focus.dart, test/story_focus_test.dart,docs/context-diet.md, test/fixtures/context_diet.json, docs/polish-pack.md, test/fixtures/polish_pack.json, docs/state-engine.md, tools/prose_lint.py, test/fixtures/state_engine.json, docs/engine-inputs.md, test/fixtures/engine_inputs.json, docs/narrator-flags.md, tools/narrator_flags.py, tools/test_narrator_flags.py, test/fixtures/narrator_flags.json, lib/core/sandbox_context.dart, test/sandbox_context_test.dart, lib/play.dart, lib/core/campaign_play.dart, tools/portable.py, tools/chat_entry.py, tools/backfill.py, tools/test_handoff.py, test/campaign_folder_test.dart, tools/campaign_handoff.py, tools/test_parity.py, test/fixtures/linked_turn.dart, test/fixtures/transfer_parity.json, docs/parity-matrix.md |
 | SGR-REBUILD | 1.18.0 | shipped | SGR-PARITY | Simulation, migration and compatibility trials | tools/soak.dart, tools/recovery.py, tools/continuity_trial.py, tools/test_recovery.py, test/rebuild_test.dart, docs/recovery.md, tools/update_game.py, tools/backfill.py, tools/test_update.py, tools/check_integration.py |
 | SGR-ENCOUNTERS | 1.19.0 | shipped | SGR-REBUILD | Record confirmed encounters and local incidents | tools/encounters.py, tools/public_events.py, tools/world_sim.py, tools/campaign_save.py, tools/workshop_archive.py, assets/public_events.json, tools/update_game.py |
-| SGR-IMPRESSIONS | 1.20.0 | planned | SGR-ENCOUNTERS | Track how each person learned a claim | tools/social.py, tools/intel.py, tools/consequences.py, tools/encounters.py |
+| SGR-IMPRESSIONS | 1.20.0 | shipped | SGR-ENCOUNTERS | Track how each person learned a claim | tools/impressions.py, docs/impressions.md, tools/test_impressions.py, tools/social.py, tools/intel.py, tools/consequences.py, tools/encounters.py |
 | SGR-PURSUITS | 1.21.0 | planned | SGR-IMPRESSIONS | Independent journeys and public encounters | tools/flight.py, tools/world_sim.py, tools/ambitions.py, tools/public_events.py, tools/journeys.py, tools/regions.py |
 | SGR-REUNIONS | 1.22.0 | planned | SGR-PURSUITS | Reunions and shared resolution | tools/spotlight.py, lib/core/spotlight.dart, lib/core/action_director.dart, lib/core/campaign_play.dart, tools/decision.py |
 | SGR-GALAXY | 2.0.0 | planned | SGR-REUNIONS | The Living Galaxy release | lib/core/campaign_play.dart, tools/campaign_save.py, tools/portable.py, tools/check_integration.py |

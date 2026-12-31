@@ -1,6 +1,6 @@
 # Authoring SGR data
 
-> Stamp: last reviewed against main 1.19.0+37 (e3fa50a), 2026-12-30.
+> Stamp: last reviewed against main 1.20.0+38 (3614f47), 2026-12-30.
 
 Skeleton for contributors adding rows to SGR's data tables. It records the
 tables Meta (Muse) added or filled, their shapes, and the rules that keep
@@ -48,7 +48,7 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 
 | Table | Home | Shape | Rows today |
 | --- | --- | --- | --- |
-| Gear registry | `assets/gear_registry.json` | name → row (below) | 342 |
+| Gear registry | `assets/gear_registry.json` | name → row (below) | 396 |
 | Gate loot pools | `assets/gate_loot_pools.json` | rank → role → weighted names | 35 pools |
 | Seed roster + locations | `assets/seed.json` | `npcs[]`, `locations[]` | 211 / 34 |
 | Faction signature catalog | `tools/faction_gear.py` | faction → 5 desk items | 24 × 5 |
@@ -60,9 +60,18 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 | Progression beats | `tools/progression.py` `BEATS` | stat → beat text | 12 |
 | Flight incidents | `tools/flight.py` `INCIDENTS` | name → prose, draw edges | 12 |
 | Pressure fixtures | `test/fixtures/pressure_cases.json` | case → snapshot + expect | 8 |
-| Intel cases | `assets/intel_cases.json` | theme → case row, stage → officer | 21 cases / 8 officers |
+| Artifact roster (fixture) | `test/fixtures/artifact_provenance.v1.json` + SGR_Sith_Artifacts sheet | provenance rows | 75 |
+| Intel cases | `assets/intel_cases.json` + `tools/intel.py` `PLACES` | theme → case row, stage → officer; zone → place aliases | 33 cases (27 zoned / 6 any) / 26 zones / 8 officers |
 | Region lanes | `tools/regions.py` | lane → tool, goods, warning, resolution | 6 lanes × 3 goods |
 | Journey projects | `tools/journeys.py` | role keywords → project, title | 6 tracks |
+| Gate sites | `lib/core/sites.dart` `sites` | LOC → theme, territory, rooms, foes, hazards, boss, material, relic | 27 of 34 locations |
+| Civic polities | `lib/core/civic.dart` `civic` | LOC number → government, chamber, partners, rivals, market, post, college, issue, trade | 27 of 34 locations |
+| Commerce network | `lib/core/network.dart` `commerce` | LOC number → (good, supplier LOC number); keys must equal site/civic keys | 27 rows |
+| Faction doctrine | `lib/core/factions.dart` `factions` | faction code → `Doctrine` (name, motive, profit, prestige, order, …) | 24 factions |
+| Public events | `assets/public_events.json` | `public_event.v1` rows: site, warning, duration, trace, sign, active, aftermath, option, minutes, item, result | 4 of 32 target (D-012) |
+| Career exercises | `assets/career_exercises.json` | `career.exercises.v1` rows: id, aim, 3 steps, tags | 12 rows |
+| Ambitions | `tools/ambitions.py` `PATHS` | aim → practice steps (live owner of career aims) | 12 aims |
+| Contact circles | `lib/core/contact_web.dart` `ContactWeb.pools` | circle → occupation classes | 7 circles × 8 classes |
 | Vocabulary + secrecy | `docs/vocabulary.md` | tier ladders, prefixes, location types, secrecy surfaces | 28 prefixes, 10 types |
 
 Counts are a snapshot at the stamp above, for orientation; the
@@ -88,7 +97,7 @@ Row fields: `id` (sheet ID, traceability), `slot`, `effect`, `bonus`
 S12, with named items +3. Effects are one of `saber`, `blaster`,
 `armor`, `aim`, `duel`, `force`, `social`, `engineering`. A refresh
 regenerates the whole file from the sheets and records the generator
-and input versions in `meta`; never hand-edit single rows.
+and input versions in `meta`; never hand-edit single rows. The clean10 pin holds 95 ability rows. Its five historical artifact samples remain separate from the 75-row provenance fixture. Use the verified stamp with each import. No artifact grants are active.
 
 ### Gate loot pools (`assets/gate_loot_pools.json`)
 
@@ -199,15 +208,19 @@ Shipped tables, checked by the validator and pinned by
 `test/fixtures/shipped_tables.json` (update table and fixture
 together). Intel case rows carry `entry`, `hook`, `record`,
 `subject`, `title`, `trace`, `witness`, `zone`; `zone` is `any` or
-a `PLACES` key in `tools/intel.py` (14 zones: Corellia and Kaelor
-plus the Batch 2 location cases), and officers
+a `PLACES` key in `tools/intel.py` (26 zones: the Batch 2
+location cases plus A-021's twelve public-location zones;
+hidden/member-only sites are never intel zones), and officers
 are Aegis Accord seed IDs except the three recorded
 `assigned hunter` stages (the hunter is assigned per case).
 Region lane goods must resolve in a gear table; stages run
 warning → shortage → critical → restored. Journey keyword tracks
 match role text by lowercase substring, keywords are unique across
 tracks, and the empty-keyword fallback stays last. Batch 1 guards
-the joins; Batch 2 filled the tables (intel 21, lanes 6).
+the joins; Batch 2 filled the tables (intel 21, lanes 6) and
+A-021 widened intel to 33 cases / 26 zones, leaving Lehon
+(LOC012), the Unknown Regions (LOC024), the Sooted Till
+(LOC031) and the four hidden sites drawing only `any` cases.
 
 ## ID rules
 
@@ -294,3 +307,6 @@ the interface in the PR before authoring dependent data.
 - [ ] Provisional data in fixtures, not wired into shipped tables.
 - [ ] `tools/cross_reference.py` clean, waivers unchanged or shrunk.
 - [ ] Python and Flutter suites run; results recorded in the PR.
+
+## Witness accounts
+[Account inputs](impressions.md) use a stable social ID per original witness and a shared case ID. Never assign a second witness ID to an echo. Derived reactions belong only to the engine.

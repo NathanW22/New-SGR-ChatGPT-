@@ -10,6 +10,26 @@
       "witness": "gestation technician",
       "zone": "Kamino"
     },
+    "beacon_log": {
+      "entry": "the early answer",
+      "hook": "On Hoth a rescue beacon was answered eleven minutes before it was switched on. The reply uses a trench crew call sign retired last winter.",
+      "record": "beacon broadcast slate",
+      "subject": "beacon keeper",
+      "title": "Answered before calling",
+      "trace": "beacon charge counter",
+      "witness": "trench runner",
+      "zone": "Hoth"
+    },
+    "bridge_toll": {
+      "entry": "the doubled toll",
+      "hook": "On Endor a rope-bridge toll was collected twice in trade beads, once at each end of the same crossing. The second collector left no footprints in the fern.",
+      "record": "toll bead string",
+      "subject": "bridge toll keeper",
+      "title": "A toll at both ends",
+      "trace": "bridge sway counter",
+      "witness": "trail guide",
+      "zone": "Endor"
+    },
     "canopy": {
       "entry": "the sap-cask toll",
       "hook": "On Kashyyyk a canopy toll was paid in marked sap casks that the platform ledger records as honour debt, not cargo. The casks are heavier than sap explains.",
@@ -50,6 +70,16 @@
       "witness": "shelter steward",
       "zone": "any"
     },
+    "docking_manifest": {
+      "entry": "the departed berth",
+      "hook": "In Mos Eisley a docking bay manifest shows one freighter departed at dawn and still berthed at noon, drawing power under a second name.",
+      "record": "bay manifest slate",
+      "subject": "berth registrar",
+      "title": "The ship that left twice",
+      "trace": "bay power counter",
+      "witness": "fuel hose tender",
+      "zone": "Mos Eisley"
+    },
     "foundry_count": {
       "entry": "the pre-counted legion",
       "hook": "On Geonosis a foundry shift counted a full droid legion before the activation racks were powered. The extra battalion exists on every ledger and nowhere on the floor.",
@@ -80,6 +110,26 @@
       "witness": "cave guide",
       "zone": "Alderaan"
     },
+    "gravity_manifest": {
+      "entry": "the shifting mass",
+      "hook": "Aboard Centerpoint Station a cargo pod gains forty kilos between decks and loses them again at the customs lift. The seals have never been cut.",
+      "record": "deck mass manifest",
+      "subject": "cargo weighmaster",
+      "title": "Cargo that weighs twice",
+      "trace": "lift load counter",
+      "witness": "deck inspector",
+      "zone": "Centerpoint Station"
+    },
+    "ichor_ledger": {
+      "entry": "the clan tithe",
+      "hook": "On Dathomir a clan tithe of bottled ichor was recorded as delivered before the hunting party that gathered it came home. The bottles are still warm.",
+      "record": "tithe tally bone",
+      "subject": "tithe keeper",
+      "title": "A tithe before the hunt",
+      "trace": "storehouse door counter",
+      "witness": "rancor pen tender",
+      "zone": "Dathomir"
+    },
     "intake": {
       "entry": "the second intake",
       "hook": "On Kaelor one bunk receives two meals. The second tray comes back empty even on days the cell is sealed.",
@@ -89,6 +139,16 @@
       "trace": "meal hatch counter",
       "witness": "galley orderly",
       "zone": "Kaelor"
+    },
+    "kyber_tally": {
+      "entry": "the singing count",
+      "hook": "On Ilum a kyber tally counts one more crystal than the cut produced, and the extra stone is the only one that answers the rite with a clear note.",
+      "record": "crystal tally slate",
+      "subject": "cut registrar",
+      "title": "One crystal too many",
+      "trace": "resonance log",
+      "witness": "pilgrim guide",
+      "zone": "Ilum"
     },
     "lease": {
       "entry": "the reserve lease",
@@ -180,6 +240,16 @@
       "witness": "annex usher",
       "zone": "Coruscant"
     },
+    "slag_tithe": {
+      "entry": "the cool tithe",
+      "hook": "On Mustafar a mining tithe was weighed, sealed and receipted while the ore was still molten. The receipt bears a concession stamp from a pit that flooded years ago.",
+      "record": "tithe weigh slate",
+      "subject": "concession weighmaster",
+      "title": "Ore weighed while burning",
+      "trace": "scale heat counter",
+      "witness": "smelter runner",
+      "zone": "Mustafar"
+    },
     "spire": {
       "entry": "the unlisted stop",
       "hook": "On Nar Shaddaa a service lift keeps stopping at a floor the tower does not admit to having. Someone is paying the toll in unmarked chits.",
@@ -190,6 +260,46 @@
       "witness": "lift tender",
       "zone": "Nar Shaddaa"
     },
+    "spore_survey": {
+      "entry": "the moved markers",
+      "hook": "On Felucia a survey line was re-marked overnight in fresh pigment, shifting a claim boundary by one gorge. Every instrument insists the markers never moved.",
+      "record": "survey claim slate",
+      "subject": "survey registrar",
+      "title": "The boundary that walked",
+      "trace": "marker beacon counter",
+      "witness": "mask tender",
+      "zone": "Felucia"
+    },
+    "stretcher_roll": {
+      "entry": "the extra stretcher",
+      "hook": "At an Outer Rim Fronts aid station the evacuation roll lists one more stretcher than the shuttle carried. The empty straps were buckled by someone careful.",
+      "record": "evacuation roll slate",
+      "subject": "triage registrar",
+      "title": "A stretcher with no patient",
+      "trace": "shuttle ramp counter",
+      "witness": "stretcher bearer",
+      "zone": "Outer Rim Fronts"
+    },
+    "temple_rubbing": {
+      "entry": "the early rubbing",
+      "hook": "On Yavin 4 a temple rubbing was archived, dated and initialled a day before the archivist cut the paper. The glyphs match a wall no one has reached yet.",
+      "record": "archive accession slate",
+      "subject": "temple archivist",
+      "title": "Copied before it was found",
+      "trace": "archive lift counter",
+      "witness": "canopy porter",
+      "zone": "Yavin 4"
+    },
+    "tide_chart": {
+      "entry": "the dry landing",
+      "hook": "On Ahch-To a supply boat is logged as landed at low tide on steps the sea had already covered. The caretakers found its crates dry and stacked by size.",
+      "record": "landing log slate",
+      "subject": "supply boat captain",
+      "title": "Landed under the tide",
+      "trace": "stair tide gauge",
+      "witness": "caretaker tender",
+      "zone": "Ahch-To"
+    },
     "tribute": {
       "entry": "the candlelight count",
       "hook": "At the Hutt court the tribute count happens twice: once for the ledger, once by candlelight for someone off the books. The second count is always smaller.",
@@ -199,6 +309,16 @@
       "trace": "vault door counter",
       "witness": "tribute scribe",
       "zone": "Nal Hutta"
+    },
+    "vaporator_lien": {
+      "entry": "the double water lien",
+      "hook": "On Tatooine one vaporator farm's water lien was sold to two buyers in the same week. Both receipts carry the moisture guild stamp, and only one well is real.",
+      "record": "water lien slate",
+      "subject": "lien broker",
+      "title": "Water sold to two farms",
+      "trace": "condenser cycle counter",
+      "witness": "farm mechanic",
+      "zone": "Tatooine"
     },
     "warrant": {
       "entry": "the custody authorization",
@@ -221,5 +341,5 @@
     "tracked": "assigned hunter",
     "warranted": "AEGI012"
   },
-  "recipe": "investigation-bank-1161"
+  "recipe": "investigation-bank-1200"
 }
