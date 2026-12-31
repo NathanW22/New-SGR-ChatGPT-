@@ -27,6 +27,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              pursuit_decisions_errors,
                              trait_evidence_errors,
                              pursuit_decisions_errors,
+                             trait_depth_errors,
                              impression_sources_fixture,
                              intel_coverage_errors,
                              reunion_knowledge_errors,
@@ -1458,6 +1459,58 @@ class TraitEvidencePursuitTests(unittest.TestCase):
             mutate(fixture)
             self.assertTrue(pursuit_decisions_errors(fixture))
 
+
+class TraitDepthTests(unittest.TestCase):
+    """A-035 trait depth fixture (trait.depth.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'trait_depth.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        self.assertEqual(trait_depth_errors(self._load()), [])
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m['card_depth'].pop(),
+            lambda m: m['card_depth'][0].update(paired_cost_or_edge=''),
+            lambda m: [r.update(paired_kind='cost')
+                       for r in m['card_depth']
+                       if r['source'] == 'burden'],
+            lambda m: m['card_depth'][4].update(opposite_ref='TR0010'),
+            lambda m: m['identity_traits'][0].update(
+                chosen_or_earned=False),
+            lambda m: m['career_affinities'][0].update(
+                affinity_refs=['TR0003', 'TR0003']),
+            lambda m: m['flaw_offers'][0].update(
+                decline_effect='strain'),
+            lambda m: m['burden_depth'][0].update(
+                complication_refs=['BC9999', 'BC0002']),
+            lambda m: m['synergy_rules'][0].update(left_ref='TR9999'),
+            lambda m: m['synergy_rules'][0].update(percent_delta=9),
+            lambda m: m['evolution'][2].update(evidence_threshold=1),
+            lambda m: m['attunements'][0].update(
+                counts_toward_cap=False),
+            lambda m: m['force_modifiers'][0].update(
+                grants_ability=True),
+            lambda m: m['cap_proposal'].update(
+                hard_ceiling_percent=35),
+            lambda m: m['narrator_cards'][0].update(
+                show='Counts 3 seals aloud'),
+            lambda m: m['narrator_cards'][0].update(
+                react='Magic fills the room'),
+            lambda m: m['respec_routes'][0].update(corruption_delta=1),
+            lambda m: m['npc_reactions'][0].update(
+                archetype='law_accord2'),
+            lambda m: m['accord_heat_rules'][0].update(delta=3),
+            lambda m: m['background_depth'][0].update(will_not=''),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            self.assertTrue(trait_depth_errors(fixture))
 
 
 if __name__ == '__main__':

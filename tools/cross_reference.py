@@ -7653,6 +7653,7 @@ def check(root):
 
     for _stem, _validate in (
             ('trait_evidence.v1', trait_evidence_errors),
+            ('trait_depth.v1', trait_depth_errors),
             ('pursuit_decisions', pursuit_decisions_errors)):
         _raw = _read(root, f'test/fixtures/{_stem}.json')
         if not _raw:
@@ -7689,6 +7690,366 @@ def check(root):
             rep.error('career.fixture', stem, f'Invalid structure {exc}')
 
     return rep
+
+
+# --- trait depth (A-035) --------------------------------------------
+# test/fixtures/trait_depth.v1.json (trait.depth.v1): paired cost/edge,
+# opposites, refusals, burden triggers/complications, flaw offers,
+# NPC reactions, synergy/anti-synergy, evolution, respec routes,
+# attunements, Force modifiers, Accord heat rules, cap proposal and
+# narrator cards over the pilot_b bank (72 cards) plus 8 proposed
+# identity traits for the career holes. Presence-aware; every scalar
+# and transaction here is ChatGPT LENGTH (docs/traits-depth.md).
+
+TRAIT_DEPTH_COUNTS = {
+    'identity_traits': 8, 'card_depth': 72, 'background_depth': 12,
+    'burden_depth': 12, 'milestone_chains': 8, 'career_affinities': 26,
+    'flaw_offers': 18, 'burden_complications': 24, 'npc_reactions': 36,
+    'synergy_rules': 24, 'evolution': 36, 'respec_routes': 8,
+    'attunements': 12, 'force_modifiers': 12, 'accord_heat_rules': 6,
+    'narrator_cards': 122,
+}
+TRAIT_DEPTH_CAREERS = {
+    'bounty_hunter', 'jedi', 'sith', 'nightsister', 'force_adept',
+    'mandalorian', 'soldier', 'smuggler', 'spy_assassin',
+    'crime_enforcer', 'aegis_agent', 'operative', 'pilot', 'slicer',
+    'engineer', 'medic', 'merchant', 'diplomat', 'scout',
+    'archaeologist', 'beast_handler', 'droid_specialist', 'entertainer',
+    'gambler', 'dancer', 'companion',
+}
+TRAIT_DEPTH_AXES = {'combat', 'social', 'economy', 'force', 'field',
+                    'craft'}
+TRAIT_DEPTH_ACTIONS = {'verify', 'protect', 'withdraw', 'pursue',
+                       'repair', 'negotiate'}
+TRAIT_DEPTH_BANNED = ('vader', 'magic', 'concord', 'player')
+
+
+def _td_text(errors, key, value, minimum=8):
+    if not isinstance(value, str) or len(value.strip()) < minimum:
+        errors.append(('traits.depth', key, 'text missing or too thin'))
+        return ''
+    low = value.lower()
+    for word in TRAIT_DEPTH_BANNED:
+        if word in low:
+            errors.append(('traits.depth', key,
+                           f'banned word {word} in trait depth text'))
+    return value
+
+
+def trait_depth_errors(fixture):
+    errors = []
+    if not isinstance(fixture, dict):
+        return [('traits.depth', 'fixture', 'fixture must be an object')]
+    expected = {'schema', 'source', 'revision', 'cap_proposal'} | set(
+        TRAIT_DEPTH_COUNTS)
+    if set(fixture) != expected:
+        errors.append(('traits.depth', 'envelope',
+                       f'envelope keys {sorted(fixture)} != '
+                       f'{sorted(expected)}'))
+    if fixture.get('schema') != 'trait.depth.v1':
+        errors.append(('traits.depth', 'schema', 'schema must be '
+                       'trait.depth.v1'))
+    if fixture.get('source') != 'docs/traits-depth.md':
+        errors.append(('traits.depth', 'source', 'source must be '
+                       'docs/traits-depth.md'))
+    if fixture.get('revision') != 'pilot_b':
+        errors.append(('traits.depth', 'revision', 'revision must pin '
+                       'the pilot_b bank'))
+    for table, count in TRAIT_DEPTH_COUNTS.items():
+        rows = fixture.get(table)
+        if not isinstance(rows, list) or len(rows) != count:
+            errors.append(('traits.depth', table,
+                           f'{table} must hold exactly {count} rows'))
+    if errors:
+        return errors
+
+    def ids(table, field='id'):
+        values = [row.get(field) for row in fixture[table]
+                  if isinstance(row, dict)]
+        if len(values) != len(set(values)):
+            errors.append(('traits.depth', table,
+                           f'duplicate {field} in {table}'))
+        return set(values)
+
+    bank_refs = {f'TR{n:04d}' for n in range(1, 73)}
+    identity = fixture['identity_traits']
+    identity_refs = ids('identity_traits')
+    if identity_refs != {f'TR{n:04d}' for n in range(73, 81)}:
+        errors.append(('traits.depth', 'identity_traits',
+                       'identity traits must be TR0073-TR0080'))
+    hole_careers = {'sith', 'nightsister', 'mandalorian',
+                    'beast_handler', 'entertainer', 'gambler', 'dancer',
+                    'criminal_aegis'}
+    if {row.get('career') for row in identity} != hole_careers:
+        errors.append(('traits.depth', 'identity_traits',
+                       'identity traits must cover the 8 career holes'))
+    for row in identity:
+        if row.get('source') != 'identity' or \
+                row.get('chosen_or_earned') is not True:
+            errors.append(('traits.depth', row.get('id'),
+                           'identity is chosen or earned, never '
+                           'inferred'))
+        for field in ('label', 'edge', 'paired_cost', 'portrait_cue'):
+            _td_text(errors, f"{row.get('id')}.{field}", row.get(field))
+    known_refs = bank_refs | identity_refs
+    narrator_refs = ids('narrator_cards')
+    respec_refs = ids('respec_routes')
+
+    # Card depth: every bank card, paired cost or burden edge, symmetric
+    # opposites, portrait cue and narrator card. No benefit-only cards.
+    depth = {row.get('trait_ref'): row for row in fixture['card_depth']}
+    if set(depth) != bank_refs:
+        errors.append(('traits.depth', 'card_depth',
+                       'card_depth must cover TR0001-TR0072 exactly'))
+    for ref, row in depth.items():
+        kind = 'edge' if row.get('source') == 'burden' else 'cost'
+        if row.get('paired_kind') != kind:
+            errors.append(('traits.depth', ref,
+                           f'{ref} paired_kind must be {kind}'))
+        _td_text(errors, ref + '.paired', row.get('paired_cost_or_edge'))
+        _td_text(errors, ref + '.portrait', row.get('portrait_cue'))
+        _td_text(errors, ref + '.opposite_note',
+                 row.get('opposite_note'))
+        if row.get('axis') not in TRAIT_DEPTH_AXES:
+            errors.append(('traits.depth', ref, 'unknown axis'))
+        if row.get('respec_route') not in respec_refs:
+            errors.append(('traits.depth', ref,
+                           'respec route does not resolve'))
+        if row.get('narrator_ref') not in narrator_refs:
+            errors.append(('traits.depth', ref,
+                           'narrator card does not resolve'))
+        opp = row.get('opposite_ref')
+        if opp:
+            if opp not in depth or depth[opp].get('opposite_ref') != ref:
+                errors.append(('traits.depth', ref,
+                               'opposite pair must be symmetric'))
+    burdens = {r for r, row in depth.items()
+               if row.get('source') == 'burden'}
+    if len(burdens) != 12:
+        errors.append(('traits.depth', 'card_depth',
+                       'exactly 12 burden cards carry paired edges'))
+
+    # Backgrounds: refusal with a workaround, never a hard lock.
+    if ids('background_depth', 'bundle_ref') != \
+            {f'BG{n:04d}' for n in range(1, 13)}:
+        errors.append(('traits.depth', 'background_depth',
+                       'background_depth must cover BG0001-BG0012'))
+    for row in fixture['background_depth']:
+        _td_text(errors, row['bundle_ref'] + '.will_not',
+                 row.get('will_not'))
+        _td_text(errors, row['bundle_ref'] + '.workaround',
+                 row.get('workaround'))
+        if row.get('heat_modifier') not in (-1, 0, 1):
+            errors.append(('traits.depth', row['bundle_ref'],
+                           'heat modifier must be -1, 0 or 1'))
+
+    # Burdens: trigger weight, payoff routes, two complications each.
+    complications = fixture['burden_complications']
+    comp_refs = ids('burden_complications')
+    if {row.get('trait_ref') for row in fixture['burden_depth']} != \
+            burdens:
+        errors.append(('traits.depth', 'burden_depth',
+                       'burden_depth must cover the 12 burdens'))
+    for row in fixture['burden_depth']:
+        if row.get('trigger_weight') not in (1, 2, 3, 4, 5):
+            errors.append(('traits.depth', row['trait_ref'],
+                           'trigger weight must be 1-5'))
+        if row.get('payoff_routes') != 'pay_down|confront|embrace':
+            errors.append(('traits.depth', row['trait_ref'],
+                           'every burden needs all payoff routes'))
+        refs = row.get('complication_refs') or []
+        if len(refs) != 2 or not set(refs) <= comp_refs:
+            errors.append(('traits.depth', row['trait_ref'],
+                           'every burden needs two complications'))
+    for row in complications:
+        if row.get('burden_ref') not in burdens:
+            errors.append(('traits.depth', row.get('id'),
+                           'complication burden does not resolve'))
+        routes = set((row.get('choice_routes') or '').split('|'))
+        if not routes or not routes <= TRAIT_DEPTH_ACTIONS:
+            errors.append(('traits.depth', row.get('id'),
+                           'choice routes must be bank actions'))
+        if row.get('narrator_ref') not in narrator_refs:
+            errors.append(('traits.depth', row.get('id'),
+                           'complication narrator card missing'))
+
+    # Milestone chains end in a verb, not a percentage.
+    for row in fixture['milestone_chains']:
+        stages = (row.get('stage_refs') or '').split('|')
+        if len(stages) < 2 or not set(stages) <= bank_refs:
+            errors.append(('traits.depth', row.get('id'),
+                           'chain stages must resolve to bank cards'))
+        _td_text(errors, row.get('id') + '.capstone',
+                 row.get('capstone_verb'))
+
+    # Careers: 26 paths, two affinities and one friction each; identity
+    # traits are affinities for the holes they fill.
+    careers = fixture['career_affinities']
+    if {row.get('career') for row in careers} != TRAIT_DEPTH_CAREERS:
+        errors.append(('traits.depth', 'career_affinities',
+                       'career matrix must cover all 26 paths'))
+    affinity_use = set()
+    for row in careers:
+        aff = row.get('affinity_refs') or []
+        if len(aff) != 2 or len(set(aff)) != 2 or \
+                not set(aff) <= known_refs:
+            errors.append(('traits.depth', row.get('career'),
+                           'each career needs two distinct affinities'))
+        affinity_use |= set(aff)
+        if row.get('friction_ref') not in known_refs or \
+                row.get('friction_ref') in aff:
+            errors.append(('traits.depth', row.get('career'),
+                           'friction trait must resolve and differ'))
+    if not identity_refs <= affinity_use:
+        errors.append(('traits.depth', 'career_affinities',
+                       'every identity trait must be a career affinity'))
+
+    # Flaw offers: habit-triggered, decline is free, axes covered.
+    ids('flaw_offers')
+    flaw_axes = {}
+    for row in fixture['flaw_offers']:
+        flaw_axes[row.get('axis')] = flaw_axes.get(row.get('axis'), 0) + 1
+        if row.get('evidence_threshold') != 3 or \
+                row.get('decline_effect') != 'none' or \
+                row.get('cooldown_gates') != 5:
+            errors.append(('traits.depth', row.get('id'),
+                           'flaw offer needs threshold, free decline '
+                           'and cooldown'))
+        if row.get('boon_action') not in TRAIT_DEPTH_ACTIONS or \
+                row.get('penalty_action') not in TRAIT_DEPTH_ACTIONS or \
+                row.get('boon_action') == row.get('penalty_action'):
+            errors.append(('traits.depth', row.get('id'),
+                           'flaw boon and penalty must differ'))
+    for axis in ('combat', 'social', 'economy', 'force', 'heat'):
+        if flaw_axes.get(axis, 0) < 3:
+            errors.append(('traits.depth', 'flaw_offers',
+                           f'flaw offers need 3+ on the {axis} axis'))
+
+    # NPC reactions: six archetypes, six rules each, bounded deltas.
+    ids('npc_reactions')
+    archetypes = {}
+    for row in fixture['npc_reactions']:
+        archetypes[row.get('archetype')] = \
+            archetypes.get(row.get('archetype'), 0) + 1
+        for field in ('stance_delta', 'price_delta', 'heat_delta'):
+            if row.get(field) not in (-2, -1, 0, 1, 2):
+                errors.append(('traits.depth', row.get('id'),
+                               f'{field} out of bounds'))
+    if set(archetypes.values()) != {6} or len(archetypes) != 6:
+        errors.append(('traits.depth', 'npc_reactions',
+                       'six archetypes with six rules each'))
+
+    # Synergy and anti-synergy: 12 each, capped, refs resolve.
+    ids('synergy_rules')
+    kinds = {}
+    for row in fixture['synergy_rules']:
+        kinds[row.get('kind')] = kinds.get(row.get('kind'), 0) + 1
+        if row.get('left_ref') not in known_refs or \
+                row.get('right_ref') not in known_refs:
+            errors.append(('traits.depth', row.get('id'),
+                           'synergy refs must resolve'))
+        pct = row.get('percent_delta')
+        if row.get('kind') == 'synergy' and not (1 <= pct <= 5):
+            errors.append(('traits.depth', row.get('id'),
+                           'synergy percent must be 1-5'))
+        if row.get('kind') == 'anti' and not (-5 <= pct <= -1):
+            errors.append(('traits.depth', row.get('id'),
+                           'anti-synergy percent must be -5..-1'))
+        if row.get('counts_toward_cap') is not True:
+            errors.append(('traits.depth', row.get('id'),
+                           'synergy counts toward the cap'))
+    if kinds != {'synergy': 12, 'anti': 12}:
+        errors.append(('traits.depth', 'synergy_rules',
+                       'need 12 synergy and 12 anti-synergy rules'))
+
+    # Evolution: twelve lines, three stages, rising thresholds.
+    ids('evolution')
+    lines = {}
+    for row in fixture['evolution']:
+        lines.setdefault(row.get('line_ref'), []).append(row)
+    if len(lines) != 12:
+        errors.append(('traits.depth', 'evolution',
+                       'evolution needs twelve lines'))
+    for ref, rows in lines.items():
+        rows.sort(key=lambda r: r.get('stage') or 0)
+        if [r.get('stage') for r in rows] != [1, 2, 3] or \
+                not (rows[0]['evidence_threshold'] <
+                     rows[1]['evidence_threshold'] <
+                     rows[2]['evidence_threshold']):
+            errors.append(('traits.depth', ref,
+                           'evolution stages must rise 1-2-3'))
+        if ref not in known_refs:
+            errors.append(('traits.depth', ref,
+                           'evolution line does not resolve'))
+
+    # Respec: diegetic routes, locked traits cost triple, no corruption.
+    for row in fixture['respec_routes']:
+        if row.get('locked_multiplier') != 3 or \
+                row.get('corruption_delta') != 0:
+            errors.append(('traits.depth', row.get('id'),
+                           'locked multiplier 3, corruption untouched'))
+
+    # Attunements: one slot, counted in the cap, provenance only.
+    ids('attunements')
+    for row in fixture['attunements']:
+        if not (1 <= row.get('percent', 0) <= 8) or \
+                row.get('counts_toward_cap') is not True:
+            errors.append(('traits.depth', row.get('id'),
+                           'attunement percent 1-8 inside the cap'))
+
+    # Force modifiers never grant abilities or auto-corrupt.
+    ids('force_modifiers')
+    for row in fixture['force_modifiers']:
+        if row.get('grants_ability') is not False or \
+                row.get('auto_corrupts') is not False or \
+                row.get('trait_ref') not in known_refs:
+            errors.append(('traits.depth', row.get('id'),
+                           'traits never grant abilities or '
+                           'auto-corrupt'))
+
+    # Accord heat: bounded, and never heat-down plus payout-up.
+    ids('accord_heat_rules')
+    for row in fixture['accord_heat_rules']:
+        if row.get('trait_ref') not in known_refs or \
+                row.get('delta') not in (-1, 1):
+            errors.append(('traits.depth', row.get('id'),
+                           'heat rule ref or delta invalid'))
+
+    # Cap proposal arithmetic is Nathan's call, but it must add up.
+    cap = fixture['cap_proposal']
+    if cap.get('total_percent') != 25 or \
+            cap.get('burden_headroom_percent') != 5 or \
+            cap.get('hard_ceiling_percent') != \
+            cap.get('total_percent', 0) + \
+            cap.get('burden_headroom_percent', 0):
+        errors.append(('traits.depth', 'cap_proposal',
+                       'cap must be 25 + 5 burden headroom = 30'))
+    if cap.get('subcaps') != {'combat': 15, 'social': 15,
+                              'economy': 10, 'force': 10}:
+        errors.append(('traits.depth', 'cap_proposal',
+                       'sub-caps drifted from the proposal'))
+    if cap.get('status') != 'nathan_call':
+        errors.append(('traits.depth', 'cap_proposal',
+                       'cap values stay flagged as Nathan calls'))
+
+    # Narrator cards: show/react/never, no invented numbers.
+    subjects = {row.get('subject_ref')
+                for row in fixture['narrator_cards']}
+    needed = known_refs | {r['id'] for r in complications} | \
+        {r['id'] for r in fixture['flaw_offers']}
+    if subjects != needed:
+        errors.append(('traits.depth', 'narrator_cards',
+                       'narrator cards must cover traits, identity '
+                       'traits, complications and flaw offers'))
+    for row in fixture['narrator_cards']:
+        for field in ('show', 'react', 'never'):
+            text = _td_text(errors, f"{row.get('id')}.{field}",
+                            row.get(field))
+            if any(ch.isdigit() for ch in text):
+                errors.append(('traits.depth', row.get('id'),
+                               'narrator card carries a number the '
+                               'engine did not supply'))
+    return errors
 
 
 # --- trait evidence + pursuit decisions (D-014/D-013) --------------
