@@ -1,0 +1,34 @@
+{
+  "id": "sgr.oil.v1",
+  "original": {
+    "script": "tools/preview/original-triptych.js",
+    "tool": "image_gen__imagegen",
+    "args": {
+      "prompt": "Create a spectacular polished cinematic dark sci-fi fantasy game character portrait TRIPTYCH, wide horizontal 3:2 canvas, edge to edge three vertical panels of exactly equal width, no margins, no divider lines or labels. No text. Each is a separate mid-thigh-up portrait with her entire head in frame, in a different location. Three entirely original, strikingly beautiful mature adult women, each visibly 30-40, distinct faces, glamorous, confident and magnetic with elegant sensuality. Detailed digital oil painting for a prestige RPG with sharp facial focus, moody chiaroscuro, believable skin texture, bold art-directed silhouettes, luminous rim light, designer costume, fully clothed in opaque tailored fabric.\nLEFT: A Dathomiri coven ritualist in a misty crimson forest with eerie jade fireflies. Porcelain ash-grey complexion, precise charcoal geometric markings curving along high cheekbones, golden eyes, long black hair tightly braided into a high crown, sculpted hourglass silhouette. A knowing sideways smile, chin lowered, holds our gaze. Deep oxblood asymmetrical off-shoulder draped silk robes, fitted black corseted waist over wrapped opaque crimson bodice, polished crescent-shaped silver clasp. Her raised hand twirls an ethereal strand of green flame.\nCENTER: A charismatic human interstellar cardsharp and information broker with rich dark brown skin, full elegant figure, long voluminous copper curls, softly arched brows, warm hazel eyes and mischievous grin. In a neon cantina, cool blue violet evening bokeh. Sharp, fitted midnight teal formal velvet trouser suit with gold piping, plunging lapels over an opaque fitted satin top. She rolls a single golden gaming token across her knuckles.\nRIGHT: A lean athletic and powerful adult coven huntress with angular features, silver short swept-back hair, pale lavender skin and thin black graphic forehead markings. Steely grey eyes, watchful aloof expression, head turned over her shoulder to look at viewer. Rich carmine hood laid down, fitted weathered wine-red layered leather hunting tunic with black segmented armor, narrow cross straps and strapped bracers, practical hunting bow over her back. Misty dark evergreen alien marsh at moonrise with vivid red crescent moon behind her. Clearly different faces, colors, poses and costumes across the three highly finished portraits. No modern elements, no likeness of celebrities or existing characters.",
+      "transparent_background": false
+    },
+    "image": "assets/concept/portrait-direction.png",
+    "sha256": "db28bb93ffd2c1b76864fc422330208e75fe2ceb0965385afc67801d8a90cbb1",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "seed": null,
+    "model_version": null
+  },
+  "single": {
+    "composition": "Create ONE vertical 2:3 cinematic dark sci-fi fantasy game portrait. Single uninterrupted canvas, entire head and hair within the frame, space above the crown, down to mid-thigh. No panels, no borders, no graphic elements, no labels, no text.",
+    "finish": "Detailed digital oil painting for a prestige RPG with sharp facial focus, moody chiaroscuro, believable skin texture, bold art-directed silhouettes, luminous rim light, designer costume, fully clothed in opaque tailored fabric.",
+    "light": "A shaped three-quarter key catches the eyes and cheek planes. Deep colored shadows, narrow complementary rim light separating hair and shoulders, atmospheric depth and small out-of-focus lights. Keep the face sharper than the setting. Preserve natural skin tones under colored light. Render different textile, leather and metal surfaces with distinct highlights.",
+    "identity": "Use the triptych for painting technique, lighting and finish only. Do not copy its faces, markings, clothing, props, poses or locations. Follow the observed description below. Preserve age, proportions, species anatomy and the exact outfit. Conceal any features hidden by armor or disguise. No extra weapons, injuries, powers, or story events. No modern elements or celebrity likeness.",
+    "continuity": "The second image is this same subject in a prior approved portrait. Preserve their facial proportions and distinctive features. Apply the current observed changes below, replacing outdated clothing or physical details.",
+    "adult": "Magnetic screen presence. Convey the given personality with gaze, posture and gesture. Where the description calls for allure, use confident eye contact, elegant tailoring and soft highlights on the fabric.",
+    "neutral": "Use neutral expression, modest clothing and age-appropriate framing. Avoid any glamour styling.",
+    "settings": {
+      "neutral": "Quiet atmospheric background with shallow focus, twilight blue and soft warm highlights.",
+      "ritual": "Use a subtle crimson haze, jade pinpoints in the distance and a cool crescent of rim light.",
+      "city": "Deep teal shadows with defocused blue-violet city lights and warm metallic glints.",
+      "hunt": "Cool moonlit mist with an oxblood edge light and indistinct dark forest forms."
+    }
+  }
+}

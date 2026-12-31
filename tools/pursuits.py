@@ -4,6 +4,7 @@ from encounters import cast
 from journeys import eligible
 from world_sim import minute, schedule
 from social_life import limits
+from transit import DUTIES, Travel, intervals
 
 MOTIVES = {'VERIFY_CLAIMS':'verify', 'PROTECT_PC':'protect', 'PROTECT_FAMILY':'protect',
            'OPPOSE_PC':'oppose', 'DEMAND_ASSURANCE':'verify', 'INVESTIGATE':'verify'}
@@ -12,7 +13,7 @@ OPEN = {'waiting', 'searching', 'window'}
 CLOSED = {'missed', 'met', 'abandoned', 'expired'}
 HORIZON = 1440
 WINDOW = 30
-DUTIES = {'patrol','investigation','free','off duty'}
+
 SEARCH = 20
 
 
@@ -50,12 +51,15 @@ def stamp(row, state, when, action, reason):
     row.update(state=state, changed=when, action=action, reason=reason)
 
 
-def advance(r, old, action, occupied):
+def advance(r, old, action, occupied, transit=None):
     """Resolve once, after social delivery. Never simulate a new lead backwards."""
     w, s = r['world_sim'], r['social']
     book = w.get('pursuits', {})
     beliefs = s.get('impressions', {})
+    travel=Travel(r,old,action,occupied,transit) if transit or 'transit' in w else None
     if not beliefs and not book:
+        if travel:
+            travel.finish()
         return
     now = w['cursor']
     start = minute(old['clock_state']) if old['clock_state'].get('local_time') else now
@@ -87,6 +91,12 @@ def advance(r, old, action, occupied):
                 stamp(row,'abandoned',now,action,'lead withdrawn or no longer actionable')
                 continue
             if now >= row['expires']:
+                # Resolve the part of the journey that fits before the deadline.
+                # A skipped day cannot strand someone who would have reached a stop.
+                if (travel and who not in travel.personal and row['state']!='window'
+                        and proof==row['proof'] and motive==row['motive']):
+                    travel.move(who,row['place'],row['id'],row['expires'])
+                    travel.used.discard(who)
                 stamp(row,'expired',row['expires'],action,'lead expired')
         if not relevant or not motive or decision(motive,kind,True)=='abandon':
             continue
@@ -122,8 +132,13 @@ def advance(r, old, action, occupied):
         if who in current:
             stamp(row,'met',now,action,'confirmed scene entry')
             continue
-        if who in occupied or not safe(before.get(who)) or not all(
-                located(person,row['place']) for person in (n,before.get(who))):
+        arrived=None
+        if who not in occupied and safe(before.get(who)) and not (travel and who in travel.personal):
+            if all(located(person,row['place']) for person in (n,before[who])):
+                arrived=start
+            elif travel and row['state']!='window':
+                arrived=travel.move(who,row['place'],row['id'],row['expires'])
+        if arrived is None:
             if row['state']=='window':
                 stamp(row,'missed',now,action,'unavailable at the lead')
             elif row['state']!='waiting' or row['reason']!='no local access':
@@ -135,33 +150,20 @@ def advance(r, old, action, occupied):
             continue
         if now==start:
             continue
-        # Intersect old and new duty windows. Scan intervals, never minutes.
-        intervals=[]
-        for person in (before[who],n):
-            periods=[]
-            for day in range(start//1440, now//1440+1):
-                for a,b,task in schedule(person):
-                    if task.casefold() in DUTIES:
-                        periods.append((day*1440+a,day*1440+b))
-            intervals.append(periods)
-        for a,b in intervals[0]:
-            for c,d in intervals[1]:
-                left,right=max(start,a,c),min(now,b,d)
-                if left >= right:
-                    continue
-                used = min(right-left, row['cost']-row['spent'])
-                row['spent'] += used
-                if row['spent'] < row['cost']:
-                    stamp(row,'searching',right,action,'checking the last shared place')
-                    continue
-                at = left + used
-                row['until'] = min(at+WINDOW,b,d,row['expires'])
-                stamp(row,'window',at,action,decision(motive,kind,True))
-                if now >= row['until']:
-                    stamp(row,'missed',row['until'],action,'window passed')
-                break
-            if row['state'] in ('window','missed'):
-                break
+        for left,right,boundary in intervals(before[who],n,arrived,now):
+            used = min(right-left, row['cost']-row['spent'])
+            row['spent'] += used
+            if row['spent'] < row['cost']:
+                stamp(row,'searching',right,action,'checking the last shared place')
+                continue
+            at = left + used
+            row['until'] = min(at+WINDOW,boundary,row['expires'])
+            stamp(row,'window',at,action,decision(motive,kind,True))
+            if now >= row['until']:
+                stamp(row,'missed',row['until'],action,'window passed')
+            break
+    if travel:
+        travel.finish()
     if book:
         w['pursuits'] = book
 
@@ -216,7 +218,13 @@ def hook(r, who):
         return
     if row['state']=='met' and who in cast(r):
         if r['world_sim']['encounters'][who]['entry']['action']==row['action']:
-            return dict(status='met', approach=decision(row['motive'],row['proof']['basis'],True))
+            cue=dict(status='met', approach=decision(row['motive'],row['proof']['basis'],True))
+            if 'transit' in r['world_sim']:
+                legs=[e['leg'] for e in r['world_sim']['events'] if e['kind']=='arrival'
+                      and e['npc']==who and e['leg']['purpose']==row['id']]
+                if legs:
+                    cue['journey']='delayed en route' if any(x['delay'] for x in legs) else 'travelled to check the lead'
+            return cue
     if row['state']=='window' and row['place']==r['context_pack']['loc']:
         from public_events import blocked
         if not blocked(r):

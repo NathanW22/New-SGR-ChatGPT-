@@ -65,9 +65,13 @@ def package(save, target, *, expected_checkpoint=None):
         receipt=isolated/'SGR-RESUME.json'
         receipt.write_bytes(encode(stamp))
         payload['gamesave/SGR-RESUME.json']=receipt
-        payload['START-HERE.md']=core/'docs/start-here.md'
+        guide=(core/'docs/start-here.md').read_text(encoding='utf-8')
+        guide=guide.replace('{SGR_VERSION}',VERSION)
+        start=work/'START-HERE.md'
+        start.write_text(guide,encoding='utf-8')
+        payload['START-HERE.md']=start
         payload['ROADMAP.md']=core/'ROADMAP.md'
-        payload['AGENTS.md']=core/'docs/start-here.md'
+        payload['AGENTS.md']=start
         payload['SGR.py']=core/'tools/chat_entry.py'
         for name in ('Deepseek Version.md','SGR-1.5.3-DeepSeek-Audit.md'):
             source=save.parent/'reference'/name

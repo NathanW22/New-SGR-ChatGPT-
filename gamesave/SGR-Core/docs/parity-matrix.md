@@ -1,6 +1,6 @@
 # Parity host matrix — 1.17 fixture (Batch 3)
 
-> Stamp: last reviewed against main 1.20.4+42 (e23c962), 2026-12-30.
+> Stamp: last reviewed against main 1.21.0+43 (4b9f5c1), 2026-12-31.
 
 ROADMAP 1.17 PARITY: same decisions and mechanical outcomes on both
 hosts. Machine-readable matrix: `test/fixtures/parity_matrix.json`

@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-016 for travel preconditions, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-017 for reunion evidence, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -598,7 +598,14 @@ kind=request with its own board note.
 
 ### D-016 · Transit eligibility
 
-- **From → To** ChatGPT → Muse · **Status** open for 1.21.0
+- **From → To** ChatGPT → Muse · **Status** engine matrix verified in 1.21.0, external fixture optional
 - **Strength** Exhaustive coverage across intersecting conditions.
 - **Task** Supply 24 scenarios, a validator and one mutation per row using [pursuit.transit.v1](width-targets.md). Keep them in fixtures. ChatGPT owns path costs, interruptions and movement.
 - **Acceptance** Exactly one case per combination. A correction cancels the lead even when access opens. No scenario provides dialogue or forces entry.
+
+### D-017 · What can a return reveal?
+
+- **From → To** ChatGPT → Muse · **Status** open for 1.22.0
+- **Strength** Coverage and variations in how one event reads to different people.
+- **Task** Supply the 24 [reunion evidence](width-targets.md) fixture rows and one negative test for each. Deliver a diff and gap report. ChatGPT owns receipt matching, cue selection and host parity.
+- **Acceptance** No hidden trip, second disclosure, unknown identity or player dialogue in public output. All rows validate with zero waivers.

@@ -1,0 +1,274 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/ninth-berth.html",
+      "sha256": "e1812681542a89b3c109f07deeb7d15db057862b4894a345e8a33991ec1c796f",
+      "size": 7271
+    },
+    {
+      "path": "inputs/001/progression.py",
+      "sha256": "44d22b0f66bed954140fd46644eb70b46e75643fe87945fe89d59d9ee6efe99f",
+      "size": 26248
+    },
+    {
+      "path": "inputs/002/campaign_save.py",
+      "sha256": "e4321e999e310adca0240aeac1df306fd585c04a7d2ab157dd67c9580490c117",
+      "size": 14745
+    },
+    {
+      "path": "inputs/003/world_sim.py",
+      "sha256": "af99cdad94a5c5be362319308409be9bd86a64b1aae8ca28afbe454c22277147",
+      "size": 9988
+    },
+    {
+      "path": "inputs/004/demo_campaign.py",
+      "sha256": "8b316cbbd83bf598027b5114c6788476001f70672e2fd294100ad3b64ba0f254",
+      "size": 3333
+    },
+    {
+      "path": "inputs/005/appearance.py",
+      "sha256": "6303697440267cd7e2b0a5fed2a4532aed57b1dc3ef3fae89fcda239db2cfd6a",
+      "size": 12196
+    },
+    {
+      "path": "inputs/006/ui_edit.py",
+      "sha256": "b8cc6564c97ae892bb7ccf2891fdd376e9a50f6ee7c6196012cc853f39872c18",
+      "size": 3893
+    },
+    {
+      "path": "inputs/007/social.py",
+      "sha256": "d65436758dfe404fe4c1ae2fce783064c2433843163236932813ba5e31e604a8",
+      "size": 20964
+    },
+    {
+      "path": "inputs/008/flight.py",
+      "sha256": "78ac52f9cfe516d82439a70f1a1f567c6d7b4f8a5def9ddb1437ae2789d53f32",
+      "size": 16669
+    },
+    {
+      "path": "inputs/009/gear_registry.json",
+      "sha256": "835df95559caa586d722186a55263744760a214e5cae9ae11bc9d0784840d933",
+      "size": 204285
+    },
+    {
+      "path": "inputs/010/faction_gear.py",
+      "sha256": "c2f0587e998fb6b0c322e37037fd0dbc4b75830faf9d73dc595e31077c5ec1aa",
+      "size": 8558
+    },
+    {
+      "path": "inputs/011/factions.py",
+      "sha256": "2c6477ed63e3069f1534d387efa949e8a50a22cd35396592f692eb9072c39420",
+      "size": 14860
+    },
+    {
+      "path": "inputs/012/faction_names.json",
+      "sha256": "b41e00cab8e160f63fbc59eb8b11a51993f36cdd999063e87eb35d3669467214",
+      "size": 709
+    },
+    {
+      "path": "inputs/013/portrait_brief.py",
+      "sha256": "c98c72d85ef79ef0522797409ebe7fa750291f471618cc1960e24c9080bb7f12",
+      "size": 4490
+    },
+    {
+      "path": "inputs/014/asset_bridge.py",
+      "sha256": "b3235f4adeecf52df5dfa9e080266afa4dc57a46c0948aad94491291a0ae17b2",
+      "size": 4362
+    },
+    {
+      "path": "inputs/015/asset_skills.py",
+      "sha256": "9dbacf7d5f99c70d79ef4acd9a5f1107ce15d67c0c6dafcf12191f122502ac86",
+      "size": 12091
+    },
+    {
+      "path": "inputs/016/social_life.py",
+      "sha256": "78abf16dbaeb277779c30b53fe47e56ccdf42fcc0f407119e6610eba9763ad31",
+      "size": 10485
+    },
+    {
+      "path": "inputs/017/consequences.py",
+      "sha256": "7708e977a9d7d24ec35688cb45c91c4f925d1030e1bc6480a4d25979785b8016",
+      "size": 13019
+    },
+    {
+      "path": "inputs/018/regions.py",
+      "sha256": "7a497c4b9062da50f55cbbc8f032cfe5e3c98b60186d287076c4b7c19e167e5a",
+      "size": 14032
+    },
+    {
+      "path": "inputs/019/journeys.py",
+      "sha256": "5fec1a83e05ae7432e667f7a8a1c1df182d45447ded34deeb520160aa7834f96",
+      "size": 8613
+    },
+    {
+      "path": "inputs/020/spotlight.py",
+      "sha256": "1faf72f4b254706ce69adea52c91f8e620ddbfe8d62443d26e0485fe788c8eae",
+      "size": 5732
+    },
+    {
+      "path": "inputs/021/corellia.py",
+      "sha256": "99e655da8a8c82c8e28d1b845ab5af1b5dbfbe8133bc575284113145478f0332",
+      "size": 5172
+    },
+    {
+      "path": "inputs/022/intel.py",
+      "sha256": "a82e23e6f39c856b940dff7cc48a1b38fdb9fa3f090ad486099e04b89d8a9dc4",
+      "size": 17271
+    },
+    {
+      "path": "inputs/023/intel_cases.json",
+      "sha256": "7b5dd407d57e9c08b1a8c23db3adad4387c271fc6122c42bc27452adfd98d0ac",
+      "size": 14712
+    },
+    {
+      "path": "inputs/024/recovery.py",
+      "sha256": "185211c4017421b91fa743c0ebc646fedc4bdd925fa7ce0dd9e4ed4bcef7b667",
+      "size": 2476
+    },
+    {
+      "path": "inputs/025/campaign_handoff.py",
+      "sha256": "df37feaa82501f9086906fbd971546576e6ec74eca4518a4e2d44b31c1444960",
+      "size": 8809
+    },
+    {
+      "path": "inputs/026/encounters.py",
+      "sha256": "3298efde0e627feabc22d2d8011dc4729f68fbd68687f0aad8f65e66b55b71c3",
+      "size": 4867
+    },
+    {
+      "path": "inputs/027/public_events.py",
+      "sha256": "aa69bec58983be815e359ceb1104e01804bfc4c6a3c97a55153618536ea4c1bb",
+      "size": 11792
+    },
+    {
+      "path": "inputs/028/public_events.json",
+      "sha256": "57fb82fc7883928bc3e1423fd505b33510565825d89694a11c19c0f3f891e2a1",
+      "size": 23197
+    },
+    {
+      "path": "inputs/029/workshop_archive.py",
+      "sha256": "ed09ea117ce64d1ee3b99a1d0093b16bcc1d74695fb3f38790883559d9cfa298",
+      "size": 3394
+    },
+    {
+      "path": "inputs/030/ambitions.py",
+      "sha256": "e7fed5b008cc7b135d310bf5cc79b260030d4b970c259890878ee48f9226dc7e",
+      "size": 17251
+    },
+    {
+      "path": "inputs/031/career_exercises.json",
+      "sha256": "57f8a1e7a0dd3dab7822eb5b928e9ce07aa18367bb9c5c1a5875d3f85c0310ea",
+      "size": 3003
+    },
+    {
+      "path": "inputs/032/impressions.py",
+      "sha256": "b4e76bcca5ed5d4f260ebeb71ec24eac6f7e6c365ba8e6b6d1b9aa37fbae16bd",
+      "size": 12935
+    },
+    {
+      "path": "inputs/033/pursuits.py",
+      "sha256": "71a1a2076fb108974303cc038f00bb4ee5b6b28c0f79f1c994dcedc662ea1c15",
+      "size": 13313
+    },
+    {
+      "path": "inputs/034/transit.py",
+      "sha256": "e530ee117307e6070781b8fc0519b4629d764c75cee63c2d2fd1fe49ea9e72a6",
+      "size": 13884
+    },
+    {
+      "path": "inputs/035/trait_lab.py",
+      "sha256": "daecb6b42dc6a32da74a4174c4c9b7971e1cc7179ffc20bb206f7b7eac292c9d",
+      "size": 26454
+    },
+    {
+      "path": "inputs/036/trait_bank.v1.json",
+      "sha256": "8a8bae07685f078a4fa8210e6281cf69fe17c81169cd191b341ef9a58096c77e",
+      "size": 64607
+    },
+    {
+      "path": "inputs/037/trigger_automation.py",
+      "sha256": "62099eb21b0718fdc3e316214efb4e4042ecec8d87b26bf8bdd987345c851a71",
+      "size": 16829
+    }
+  ],
+  "output": {
+    "path": "output/SGR-Ninth-Berth.html",
+    "sha256": "eb63224f5e5e0587ca6dd094f811e3edfedbbc1f446e906c3f01199afa4cfe94",
+    "size": 17416
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/ninth_berth.py",
+    "sha256": "3ab0d153a1bd591d41ace78761b82fd396f49b3062b2a88589b336ff62c5c506",
+    "size": 5620
+  },
+  "spec": {
+    "kind": "interface",
+    "method": "Run python3 tools/ninth_berth.py. Each route signs a public contract, commits it and previews six follow-ups in isolation.",
+    "name": "ninth-berth-1210",
+    "provenance": "source",
+    "roles": {
+      "layout": "Compact offline decision deck.",
+      "mechanics": "Faction ledger settlement and desk transactions.",
+      "story": "Six rival berth claims and their consequences."
+    },
+    "settings": {
+      "paths": [
+        "tools/preview/ninth-berth.html",
+        "tools/progression.py",
+        "tools/campaign_save.py",
+        "tools/world_sim.py",
+        "tools/demo_campaign.py",
+        "tools/appearance.py",
+        "tools/ui_edit.py",
+        "tools/social.py",
+        "tools/flight.py",
+        "assets/gear_registry.json",
+        "tools/faction_gear.py",
+        "tools/factions.py",
+        "tools/faction_names.json",
+        "tools/portrait_brief.py",
+        "tools/asset_bridge.py",
+        "tools/asset_skills.py",
+        "tools/social_life.py",
+        "tools/consequences.py",
+        "tools/regions.py",
+        "tools/journeys.py",
+        "tools/spotlight.py",
+        "tools/corellia.py",
+        "tools/intel.py",
+        "assets/intel_cases.json",
+        "tools/recovery.py",
+        "tools/campaign_handoff.py",
+        "tools/encounters.py",
+        "tools/public_events.py",
+        "assets/public_events.json",
+        "tools/workshop_archive.py",
+        "tools/ambitions.py",
+        "assets/career_exercises.json",
+        "tools/impressions.py",
+        "tools/pursuits.py",
+        "tools/transit.py",
+        "tools/trait_lab.py",
+        "test/fixtures/trait_bank.v1.json",
+        "tools/trigger_automation.py"
+      ],
+      "release": "1.21.0",
+      "source": "tools/ninth_berth.py",
+      "target": "docs/SGR-Ninth-Berth.html"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": [
+      {
+        "how": "Reuse six choices and the custom narrator handoff.",
+        "role": "layout",
+        "skill": "field-trial-1210@f1761d70f8507c7bb7c58d67b7c7c4d9af512b7cb9bf405cc1706b45d18dc9ea"
+      },
+      {
+        "how": "Resolve both signatories by NPC compiler ID.",
+        "role": "data",
+        "skill": "faction-list-1210@684a49a7f2dd153bf9d42f12214030a64e7cb5e7a2179388939e613f8cd0b43c"
+      }
+    ]
+  }
+}

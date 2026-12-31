@@ -1,0 +1,115 @@
+{
+  "revision": "0db64f72441dd98341356b112bf75598ca02a8a9",
+  "rows": [
+    {
+      "engineering": 0,
+      "expectedMinutes": 4,
+      "id": "IT001",
+      "interventions": 0,
+      "remaining": 4,
+      "social": 0,
+      "template": "PE001"
+    },
+    {
+      "engineering": 8,
+      "expectedMinutes": 3,
+      "id": "IT002",
+      "interventions": 0,
+      "remaining": 3,
+      "social": 3,
+      "template": "PE001"
+    },
+    {
+      "engineering": 8,
+      "expectedMinutes": null,
+      "id": "IT003",
+      "interventions": 0,
+      "remaining": 3,
+      "social": 0,
+      "template": "PE001"
+    },
+    {
+      "engineering": 3,
+      "expectedMinutes": 3,
+      "id": "IT004",
+      "interventions": 0,
+      "remaining": 3,
+      "social": 0,
+      "template": "PE002"
+    },
+    {
+      "engineering": 15,
+      "expectedMinutes": 3,
+      "id": "IT005",
+      "interventions": 7,
+      "remaining": 3,
+      "social": 6,
+      "template": "PE002"
+    },
+    {
+      "engineering": 0,
+      "expectedMinutes": null,
+      "id": "IT006",
+      "interventions": 0,
+      "remaining": 2,
+      "social": 0,
+      "template": "PE002"
+    },
+    {
+      "engineering": 0,
+      "expectedMinutes": 2,
+      "id": "IT007",
+      "interventions": 3,
+      "remaining": 2,
+      "social": 3,
+      "template": "PE003"
+    },
+    {
+      "engineering": 0,
+      "expectedMinutes": 2,
+      "id": "IT008",
+      "interventions": 7,
+      "remaining": 2,
+      "social": 8,
+      "template": "PE003"
+    },
+    {
+      "engineering": 0,
+      "expectedMinutes": null,
+      "id": "IT009",
+      "interventions": 0,
+      "remaining": 1,
+      "social": 0,
+      "template": "PE003"
+    },
+    {
+      "engineering": 0,
+      "expectedMinutes": 1,
+      "id": "IT010",
+      "interventions": 3,
+      "remaining": 1,
+      "social": 0,
+      "template": "PE004"
+    },
+    {
+      "engineering": 0,
+      "expectedMinutes": 1,
+      "id": "IT011",
+      "interventions": 7,
+      "remaining": 1,
+      "social": 8,
+      "template": "PE004"
+    },
+    {
+      "engineering": 0,
+      "expectedMinutes": null,
+      "id": "IT012",
+      "interventions": 0,
+      "remaining": 0,
+      "social": 0,
+      "template": "PE004"
+    }
+  ],
+  "schema": "intervention.time.v1",
+  "source": "tools/public_events.py"
+}

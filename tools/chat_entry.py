@@ -43,6 +43,10 @@ def main():
     from ui_edit import load as layout
     from flight import inspect
     from portable import package
+    if cmd=='transit' and args==['demo']:
+        from transit_demo import demo
+        print(json.dumps(demo(),indent=2))
+        return
     if cmd=='pursuits' and args==['demo']:
         from pursuits import demo
         print(json.dumps(demo(),indent=2))

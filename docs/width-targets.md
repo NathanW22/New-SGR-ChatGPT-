@@ -1,6 +1,6 @@
 # Content contracts through 2.0.0
 
-> Stamp: last reviewed against main 1.20.4+42 (e23c962), 2026-12-30.
+> Stamp: last reviewed against main 1.21.0+43 (4b9f5c1), 2026-12-31.
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
@@ -14,7 +14,7 @@ D-013 · 1.21.0 · 18/18 engine combinations · 18/18 independent fixtures · `t
 
 ## pursuit.transit.v1
 
-D-016 · 1.21.0 · 0/24 proposed cases. Use test/fixtures/pursuit_transit.v1.json and tools/pursuits.py. Stable PT001–PT024. Cross three motives with open or blocked access, continuous or interrupted duty and active or corrected evidence. Fields id, motive, access, duty, evidence, expected. Use verify, protect, oppose and a single expected result of eligible, wait or abandon. A correction takes precedence, then access and duty. Eligibility never means arrival.
+D-016 · 1.21.0 · 24/24 engine combinations in tools/test_transit.py, external fixture optional. Use test/fixtures/pursuit_transit.v1.json and tools/pursuits.py. Stable PT001–PT024. Cross three motives with open or blocked access, continuous or interrupted duty and active or corrected evidence. Fields id, motive, access, duty, evidence, expected. Use verify, protect, oppose and a single expected result of eligible, wait or abandon. A correction takes precedence, then access and duty. Eligibility never means arrival.
 
 ## impression.sources.v1
 
@@ -91,3 +91,7 @@ Muse reports valid rows over target, missing keys, mutation names and token impa
 ## Trait framework · 1.20.2
 
 [D-014 trait coverage](../skills/traits-121.md) · 72/72 cards, 12/12 backgrounds, 48/48 efficiencies and 36/36 evidence scenarios.
+
+## reunion.evidence.v1
+
+D-017 · 1.22.0 · 0/24 proposed cases. Use test/fixtures/reunion_evidence.v1.json and tools/spotlight.py. RE001–RE024. Cross journey (on_time, delayed, cancelled), presence (possible, confirmed), knowledge (private, disclosed) and prior_use (new, repeated). Fields id, journey, presence, knowledge, prior_use, allow_hint. Use a Boolean for allow_hint. A new, confirmed return from a completed trip permits one private hint. Only independent disclosure can make any detail public. A cancelled trip provides no arrival cue. Keep prose, names and route IDs out of the fixture.

@@ -1,0 +1,57 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/sheet_export.json",
+      "sha256": "44bea9892b0e7a3dac8e135407771250b6c408d4cad316ab911b1e92785a9bd2",
+      "size": 302917
+    },
+    {
+      "path": "inputs/001/sheet_export.stamp.json",
+      "sha256": "27aad165c335209eb44855df1632cfed7d9212803c5275f081253abd0e29f248",
+      "size": 726
+    },
+    {
+      "path": "inputs/002/gear_browser.json",
+      "sha256": "44b70db3ca6521ba4e83860baee93a06e90961cd17d7281d6e9d722214757573",
+      "size": 621
+    },
+    {
+      "path": "inputs/003/canon_ownership.v1.json",
+      "sha256": "7531be86df6fe0bb669368c65f177792c32f4fd0e0d72aa5043ebc2a662f9164",
+      "size": 193680
+    }
+  ],
+  "output": {
+    "path": "output/gear_browser.v1.json",
+    "sha256": "8413ccba4565af459ea10f69679ea6b8a4f98ce83c54011ad737eec2b98b3e06",
+    "size": 654546
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/gear_browser_export.py",
+    "sha256": "15bf1f1c8758a4823e30389caae3910b2a9372abf47cc2c8e9759d2a0b29385b",
+    "size": 14607
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Regenerate with python3 -B tools/gear_browser_export.py then use --check. Search and roll through SGR.py gear.",
+    "name": "gear-browser-1210",
+    "provenance": "source",
+    "roles": {
+      "data": "Pin-verified browser dataset. Only eligible items enter seeded previews."
+    },
+    "settings": {
+      "paths": [
+        "test/fixtures/sheet_export.json",
+        "test/fixtures/sheet_export.stamp.json",
+        "examples/gear_browser.json",
+        "test/fixtures/canon_ownership.v1.json"
+      ],
+      "release": "1.21.0",
+      "source": "tools/gear_browser_export.py",
+      "target": "test/fixtures/gear_browser.v1.json"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

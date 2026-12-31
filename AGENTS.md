@@ -6,6 +6,10 @@ Before choosing a milestone read the [protocol](docs/length-width-protocol.md), 
 
 For confirmed betrayals use [automatic consequences](docs/consequences.md) before writing. Record only the established act, target and real witnesses. Use engine projections for each speaker. Never infer a receipt, calculate a reputation change or enumerate the rumor web manually.
 
+## 1.21.0 · A way back
+
+Use [independent journeys](docs/transit.md) to register established routes and personal commitments. NPCs with a motive and a lead can travel to the last place they met the player. Keep private travel and uncertainty intact. A possible meeting requires separate cast confirmation. Try `python3 -B SGR.py transit demo` in a portable game for four disposable histories.
+
 ## 1.20.4 · What happens on the street
 
 [Public incidents](skills/public-rotation.md) rotate through 32 scenes across freight, market, transit and alley settings. On a committed turn at an established public site, use `world_updates.incidents` with one entry such as `{"site":"market","rotation":true}`. Reveal only the current local cue and let the player pass by. Use `python3 -B SGR.py events` to inspect available responses. Never schedule through a menu or infer a faction victory, pursuit, reward or attack from the template.
