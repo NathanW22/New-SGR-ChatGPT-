@@ -8,7 +8,7 @@
 
 [Who believes what](docs/impressions.md) tracks how reports travel, how mistaken identities affect a reunion and when corrections arrive. Run `python3 -B SGR.py impressions demo` from the extracted game for a Day 4 to Day 190 return that leaves the campaign untouched.
 
-The investigation bank includes 33 cases across 26 zones. The proposed Gate additions and expanded public-event catalog remain development fixtures.
+The equipment registry now has 396 entries across 35 loot pools with 1,429 weighted entries. The 75 proposed artifacts remain outside inventory. The investigation bank includes 33 cases across 26 zones. The proposed Gate additions and expanded public-event catalog remain development fixtures.
 
 ## New in 1.19.0
 

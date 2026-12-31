@@ -7,24 +7,24 @@
   "generator_version": 1,
   "input": {
    "path": "test/fixtures/sheet_export.json",
-   "revision": "clean8-v7-2026-09-30",
-   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "revision": "clean10-gearfill-2026-12-30",
+   "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
    "sheets": {
-    "SGR_Weapons": 215,
-    "SGR_Armor": 78,
-    "SGR_Accessories": 52,
-    "SGR_Consumables": 51,
-    "SGR_Materials": 21,
-    "SGR_Abilities": 5,
+    "SGR_Weapons": 233,
+    "SGR_Armor": 98,
+    "SGR_Accessories": 68,
+    "SGR_Consumables": 67,
+    "SGR_Materials": 33,
+    "SGR_Abilities": 95,
     "SGR_Sith_Artifacts": 5,
-    "SGR_Mods": 95,
-    "SGR_Crafting": 399
+    "SGR_Mods": 107,
+    "SGR_Crafting": 469
    }
   },
   "note": "Name-only mapping, no economy wiring. FoundAt tokens map to LOC IDs only where the sheet names that place; generic source kinds and places with no LOC ID are listed, never invented. Site materials are the 27 gate-site strings; candidate sheet IDs are lexical matches only."
  },
  "counts": {
-  "materials": 21,
+  "materials": 33,
   "materials_with_loc": 5,
   "site_materials": 27,
   "unmapped_places": [
@@ -235,6 +235,46 @@
    "unmapped_places": []
   },
   {
+   "id": "MAT-3004",
+   "name": "Blaster Gas Canister",
+   "tier": "D",
+   "base_form": "blaster gas",
+   "refined_form": "sealed gas canister",
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "crafting"
+   ],
+   "description": "Pressurized blaster gas for weapon cells.",
+   "sheet_found_at": "trade|urban",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "urban"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-5006",
+   "name": "Desert Glass",
+   "tier": "D",
+   "base_form": "desert glass shard",
+   "refined_form": "polished desert glass",
+   "weight": "Light",
+   "tags": [
+    "glass",
+    "crafting"
+   ],
+   "description": "Fulgurite glass gathered after Dune Sea storms.",
+   "sheet_found_at": "salvage|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "salvage",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
    "id": "MAT-2002",
    "name": "Shadow Cloth",
    "tier": "C",
@@ -339,6 +379,66 @@
    "unmapped_places": []
   },
   {
+   "id": "MAT-1009",
+   "name": "Bronzium Ore",
+   "tier": "C",
+   "base_form": "bronzium ore",
+   "refined_form": "bronzium ingot",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Bronze-toned alloy ore for fittings and plate trim.",
+   "sheet_found_at": "mines|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2007",
+   "name": "Ichor Resin",
+   "tier": "C",
+   "base_form": "ichor resin",
+   "refined_form": "ichor extract",
+   "weight": "Light",
+   "tags": [
+    "organic",
+    "crafting"
+   ],
+   "description": "Resin tapped and bound by Nightsister clan craft.",
+   "sheet_found_at": "labs|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "labs",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-4006",
+   "name": "Droid Servo Assembly",
+   "tier": "C",
+   "base_form": "servo assembly",
+   "refined_form": "calibrated servo assembly",
+   "weight": "Light",
+   "tags": [
+    "mechanical",
+    "crafting"
+   ],
+   "description": "Servo set for droid limbs and powered armor joints.",
+   "sheet_found_at": "workshops|salvage",
+   "loc_ids": [],
+   "generic_sources": [
+    "workshops",
+    "salvage"
+   ],
+   "unmapped_places": []
+  },
+  {
    "id": "MAT-1007",
    "name": "Mandalorian Steel",
    "tier": "B",
@@ -379,6 +479,127 @@
    "unmapped_places": [
     "verpine"
    ]
+  },
+  {
+   "id": "MAT-1008",
+   "name": "Duraplast Plate",
+   "tier": "B",
+   "base_form": "duraplast sheet",
+   "refined_form": "duraplast plate",
+   "weight": "Standard",
+   "tags": [
+    "polymer",
+    "crafting"
+   ],
+   "description": "Starship-grade duraplast, tougher than plastoid.",
+   "sheet_found_at": "shipyards|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "shipyards",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2006",
+   "name": "Songsteel Ore",
+   "tier": "B",
+   "base_form": "songsteel ore",
+   "refined_form": "songsteel ingot",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Rare ore that rings under a blade and resists energy.",
+   "sheet_found_at": "mines|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-3003",
+   "name": "Tibanna Gas",
+   "tier": "B",
+   "base_form": "tibanna gas",
+   "refined_form": "tibanna canister",
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "crafting"
+   ],
+   "description": "High-grade tibanna for heavy blaster cells.",
+   "sheet_found_at": "trade|shipyards",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "shipyards"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-4005",
+   "name": "Kajidic Spice Resin",
+   "tier": "B",
+   "base_form": "spice resin",
+   "refined_form": "refined spice resin",
+   "weight": "Light",
+   "tags": [
+    "spice",
+    "crafting"
+   ],
+   "description": "Cartel-refined spice resin for banquet and adrenal craft.",
+   "sheet_found_at": "trade|urban",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "urban"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-5005",
+   "name": "Kolto Culture",
+   "tier": "B",
+   "base_form": "kolto culture",
+   "refined_form": "kolto gel",
+   "weight": "Light",
+   "tags": [
+    "medical",
+    "organic",
+    "crafting"
+   ],
+   "description": "Healing kolto culture, bacta rival.",
+   "sheet_found_at": "labs|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "labs",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-6002",
+   "name": "Armorweave Fiber",
+   "tier": "B",
+   "base_form": "armorweave fiber",
+   "refined_form": "armorweave cloth",
+   "weight": "Light",
+   "tags": [
+    "fiber",
+    "crafting"
+   ],
+   "description": "Woven fiber that stops a blade like plate.",
+   "sheet_found_at": "trade|workshops",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "workshops"
+   ],
+   "unmapped_places": []
   },
   {
    "id": "MAT-2004",
@@ -446,6 +667,27 @@
    "unmapped_places": [
     "jedha"
    ]
+  },
+  {
+   "id": "MAT-2008",
+   "name": "Neuranium Ore",
+   "tier": "A",
+   "base_form": "neuranium ore",
+   "refined_form": "neuranium ingot",
+   "weight": "Heavy",
+   "tags": [
+    "metal",
+    "rare",
+    "crafting"
+   ],
+   "description": "Extremely dense ore for vault plate and warheads.",
+   "sheet_found_at": "mines|asteroids",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "asteroids"
+   ],
+   "unmapped_places": []
   },
   {
    "id": "MAT-2003",

@@ -48,7 +48,7 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 
 | Table | Home | Shape | Rows today |
 | --- | --- | --- | --- |
-| Gear registry | `assets/gear_registry.json` | name → row (below) | 342 |
+| Gear registry | `assets/gear_registry.json` | name → row (below) | 396 |
 | Gate loot pools | `assets/gate_loot_pools.json` | rank → role → weighted names | 35 pools |
 | Seed roster + locations | `assets/seed.json` | `npcs[]`, `locations[]` | 211 / 34 |
 | Faction signature catalog | `tools/faction_gear.py` | faction → 5 desk items | 24 × 5 |
@@ -60,6 +60,7 @@ Read first: [ROADMAP.md](../ROADMAP.md),
 | Progression beats | `tools/progression.py` `BEATS` | stat → beat text | 12 |
 | Flight incidents | `tools/flight.py` `INCIDENTS` | name → prose, draw edges | 12 |
 | Pressure fixtures | `test/fixtures/pressure_cases.json` | case → snapshot + expect | 8 |
+| Artifact roster (fixture) | `test/fixtures/artifact_provenance.v1.json` + SGR_Sith_Artifacts sheet | provenance rows | 75 |
 | Intel cases | `assets/intel_cases.json` + `tools/intel.py` `PLACES` | theme → case row, stage → officer; zone → place aliases | 33 cases (27 zoned / 6 any) / 26 zones / 8 officers |
 | Region lanes | `tools/regions.py` | lane → tool, goods, warning, resolution | 6 lanes × 3 goods |
 | Journey projects | `tools/journeys.py` | role keywords → project, title | 6 tracks |
@@ -96,12 +97,7 @@ Row fields: `id` (sheet ID, traceability), `slot`, `effect`, `bonus`
 S12, with named items +3. Effects are one of `saber`, `blaster`,
 `armor`, `aim`, `duel`, `force`, `social`, `engineering`. A refresh
 regenerates the whole file from the sheets and records the generator
-and input versions in `meta`; never hand-edit single rows. The pinned sheet export predates the
-95-row Force abilities roster: `SGR_Abilities: 5` in the registry
-`meta.input.sheets` and `sheet_export.stamp.json` counts the pinned
-clean8 input, not the canonical sheet (95; see
-`test/fixtures/force_abilities.v1.json`). The pin moves only with a
-new input revision, never by editing the count.
+and input versions in `meta`; never hand-edit single rows. The clean10 pin holds 95 ability rows. Its five historical artifact samples remain separate from the 75-row provenance fixture. Use the verified stamp with each import. No artifact grants are active.
 
 ### Gate loot pools (`assets/gate_loot_pools.json`)
 

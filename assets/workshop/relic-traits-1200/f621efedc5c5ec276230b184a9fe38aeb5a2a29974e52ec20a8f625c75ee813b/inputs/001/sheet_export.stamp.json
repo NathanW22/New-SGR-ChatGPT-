@@ -1,0 +1,17 @@
+{
+ "revision": "clean10-gearfill-2026-12-30",
+ "source": "canonical SGR sheets export (clean10, Batch 1 gear fill 2026-12-30, Nathan-approved); sheets stay canonical, this is a pinned input revision. Abilities schema v2 95 rows synced; Sith Artifacts retained at the 5-sample pin pending the parallel provenance-schema batch (live sheet changed during this batch).",
+ "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
+ "sheets": {
+  "SGR_Weapons": 233,
+  "SGR_Armor": 98,
+  "SGR_Accessories": 68,
+  "SGR_Consumables": 67,
+  "SGR_Materials": 33,
+  "SGR_Abilities": 95,
+  "SGR_Sith_Artifacts": 5,
+  "SGR_Mods": 107,
+  "SGR_Crafting": 469
+ },
+ "note": "For a new table version, create a new input revision and update this pin deliberately (skills/README.md)."
+}

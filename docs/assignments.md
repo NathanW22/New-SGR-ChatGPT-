@@ -75,6 +75,26 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-023 · Wire artifacts: provenance schema v2 roster supplied (75)
+
+- **From → To:** Muse → ChatGPT · **Status** provisional, wiring open
+- **Strength rationale:** new verb/state axis = LENGTH; schema, roster, fixture, validator supplied as WIDTH so wiring is mechanical.
+- **Task:** provenance schema v2 (19 cols): origin_source + custody_chain (>=3 distinct holders, ends current_*) + maker_intent required before any corruption effect (A-007); corruption_rule is none | drift_if_<condition>, never flat CRP, aff_CRP forbidden. Roster 75 (E10/D14/C19/B16/A9/S7; sith 15, jedi 10, nightsister 9, mandalorian 8, hutt 6, imperial 6, rebel 5, tusken/independent/republic/unknown 4 each); 43 none / 32 conditional, incl. benign sith ART-0011/ART-0043 and 19 non-Sith conditional rows. Samples ART-0001..0005 extended in place with provenance names; flat Sith <form> naming validator-forbidden. Named canon S loot_only: ART-0071 Mask of Revan, ART-0072 Amulet of Marka Ragnos, ART-0073 Holocron of Darth Bane. Custody class on the Aegis Accord scale (Cresh 7/Besh 16/Aurek 16/Aurek-Sealed 6, 30 unclassed); Kaelor rows ART-0034/0040/0062. Wire: (1) acquisition/attunement verb; (2) engine evaluation of corruption conditions against witnessed choice, magnitude engine-side; (3) Accord custody checks on transfer of classed artifacts; (4) narrator artifact cards.
+- **Inputs / seams:** `test/fixtures/artifact_provenance.v1.json` (artifact.provenance.v1), validator `artifact_provenance_errors()` in `tools/cross_reference.py`, `docs/artifacts-provenance.md`, canonical sheet SGR_Sith_Artifacts schema v2 (+ Schema tab) with CSV re-exported.
+- **Acceptance check:** validator 0 errors / 0 waivers with fixture present; mutation tests bite (omitted row, flat CRP, aff_CRP tag, broken/repeated custody chain, stripped witnessed, drift tag on benign row, flat Sith naming, dangling learn_ref, sample rename, sith-automatic-corruption); drift 0/0 (no closure source touched).
+- **Opened:** 2026-12-30 · 1.19.0 · **Updated:** 2026-12-30
+
+### A-022 · Batch 1 gear fill synced; armor cap measurement updated (Nathan-approved)
+
+- **From → To:** Muse → ChatGPT · **Status** integrated, tuning unchanged
+- **Strength rationale:** sheet rows, pinned registry/pools regeneration and validator counts are WIDTH; armor cap, pool draw versioning and any Dispatch rebuild are LENGTH/Nathan.
+- **Gap (measured):** armor S0/A3, accessories mid-tier 12, weapons D9 and melee A1, materials B2, mods E0, consumables 0 faction identity, Hutt near-absent.
+- **Action taken:** Nathan approved 2026-12-30. Sheets live + CSV re-export + uniformity audit 0 violations: Weapons 215 → 233 (D +12, melee A +6), Armor 78 → 98 (A +12 rare pooled/craftable, S +8 legendary, one per faction incl. Hutt, hand-placed, excluded from pools and crafting), Accessories 52 → 68 (D +6/C +6/B +4), Consumables 51 → 67 (16 faction variants, two per faction), Materials 21 → 33 (B +6/C +3/D +2/A +1), Mods 95 → 107 (E +12: WVM 8/ENM 3/ENC 1), Crafting 399 → 469 (+70 recipes, BaseTier E, weakest-link tier rule; exclusions: 8 S legendary armor, 3 ENM + 1 ENC, matching existing enhancement/currency practice). Clean10 pinned export (Abilities schema v2 95 synced; Sith Artifacts retained at the 5-sample pin — the live artifacts sheet changed to a provenance schema during this batch under parallel work, that batch owns its pin update and relic fixture). Registry 342 → 396 from 399 source rows (dropped duplicates WPN-2001/3001/3002 unchanged); pools 1,230 → 1,429, named excluded, every unnamed item pooled. `mmo` tag stripped from WPN-3095/WPN-3096 at this approved sync (A-013).
+- **Armor stack (A-009, flagged, no cap applied):** armor-effect best bonus per slot recomputes feet 9 / chest 15 / head 15 / utility 15 / off 15 / legs 15 / back 15 = 99, up from 51. `armor_ceiling` fixture measurement updated so the validator recomputes clean; cap options unchanged for Nathan.
+- **Acceptance check:** validator 0 errors / 0 waivers; `gear_import.py --check` 0 drift; drift 0/0. Repo code was not executed by Muse; mirror regeneration byte-checked twice, CI/integration run is ChatGPT's verification step.
+- **Merge order:** after #48 → #51 → #49 → #50 (shared board/validator files, union rebases expected; materials site list stays 27 until #49 lands, then 30).
+- **Opened:** 2026-12-30 · 1.19.0 · **Updated:** 2026-12-30
+
 ### A-018 · Integrate D-011 impression sources into the observer model (fixture supplied)
 
 - **From → To:** Muse → ChatGPT · **Status** accepted as a test contract

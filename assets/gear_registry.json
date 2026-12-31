@@ -7,18 +7,18 @@
   "generator_version": 1,
   "input": {
    "path": "test/fixtures/sheet_export.json",
-   "revision": "clean8-v7-2026-09-30",
-   "sha256": "e0f7399d1b6b0fce1801c6f67eda865b5e0e28571442bbe0c040749b60236df9",
+   "revision": "clean10-gearfill-2026-12-30",
+   "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
    "sheets": {
-    "SGR_Weapons": 215,
-    "SGR_Armor": 78,
-    "SGR_Accessories": 52,
-    "SGR_Consumables": 51,
-    "SGR_Materials": 21,
-    "SGR_Abilities": 5,
+    "SGR_Weapons": 233,
+    "SGR_Armor": 98,
+    "SGR_Accessories": 68,
+    "SGR_Consumables": 67,
+    "SGR_Materials": 33,
+    "SGR_Abilities": 95,
     "SGR_Sith_Artifacts": 5,
-    "SGR_Mods": 95,
-    "SGR_Crafting": 399
+    "SGR_Mods": 107,
+    "SGR_Crafting": 469
    }
   },
   "shape": "name -> {slot, effect, bonus, ...}; slot/effect/bonus are the engine fields (tools/progression.py GEAR), the rest is traceability + narrator context",
@@ -31,8 +31,8 @@
    "S": 12
   },
   "named_bonus_bump": 3,
-  "source_items": 345,
-  "entries": 342,
+  "source_items": 399,
+  "entries": 396,
   "dropped_duplicates": [
    {
     "id": "WPN-2001",
@@ -1538,6 +1538,31 @@
    "description": "Plain durable tunic",
    "armor_value": 0
   },
+  "Cartel Vibro-Hatchet": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 3,
+   "id": "WPN-2062",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "hutt",
+    "cartel",
+    "common",
+    "aff_STR"
+   ],
+   "buff": "intimidate+1|armor_pierce+1",
+   "lore": "Kajidic debt-collectors carry the hatchet where a blaster would draw questions",
+   "description": "Short vibro-hatchet with a cartel-etched haft",
+   "weapon_class": "Vibro Weapon",
+   "damage": "2d6",
+   "off_eligible": true,
+   "two_handed": false
+  },
   "Clone Chest Plate Phase II": {
    "slot": "chest",
    "effect": "armor",
@@ -1691,6 +1716,97 @@
    "off_eligible": true,
    "two_handed": false
   },
+  "Hutt Cartel Coin Belt": {
+   "slot": "utility",
+   "effect": "social",
+   "bonus": 3,
+   "id": "CLO-6053",
+   "sheet": "SGR_Accessories",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "hutt",
+    "cartel",
+    "common"
+   ],
+   "buff": "streetwise+1|carry+1",
+   "lore": "Coin belts mark a factor runner on sight",
+   "description": "Belt sewn with cartel coin pouches",
+   "armor_value": 0
+  },
+  "Hutt Cartel Scatter Pistol": {
+   "slot": "main",
+   "effect": "blaster",
+   "bonus": 3,
+   "id": "WPN-3123",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "ranged",
+   "tags": [
+    "hutt",
+    "cartel",
+    "common",
+    "aff_AGI"
+   ],
+   "buff": "intimidate+1|blast+1",
+   "lore": "Enforcer sidearm built to end arguments at doorway range",
+   "description": "Wide-bore scatter pistol, cartel proof marks",
+   "weapon_class": "Blaster Pistol",
+   "damage": "2d6",
+   "off_eligible": true,
+   "two_handed": false
+  },
+  "Imperial Army Carbine": {
+   "slot": "main",
+   "effect": "blaster",
+   "bonus": 3,
+   "id": "WPN-3125",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "ranged",
+   "tags": [
+    "imperial",
+    "common",
+    "aff_AGI"
+   ],
+   "buff": "accuracy+1|reliable",
+   "lore": "Army trooper carbine, cheaper than stormtrooper issue",
+   "description": "Short Imperial carbine with folding stock",
+   "weapon_class": "Blaster Rifle",
+   "damage": "2d6",
+   "off_eligible": false,
+   "two_handed": true
+  },
+  "Imperial Cadet Cap": {
+   "slot": "head",
+   "effect": "social",
+   "bonus": 3,
+   "id": "CLO-6055",
+   "sheet": "SGR_Accessories",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "military",
+    "imperial",
+    "common"
+   ],
+   "buff": "discipline+1|military",
+   "lore": "Academy cadets wear the cap squared or not at all",
+   "description": "Imperial cadet cap, squared brim",
+   "armor_value": 0
+  },
   "Imperial Officer Cap": {
    "slot": "head",
    "effect": "armor",
@@ -1712,6 +1828,30 @@
    "lore": "Navy officer cover",
    "description": "Canon-safe",
    "armor_value": 1
+  },
+  "Imperial Riot Truncheon": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 3,
+   "id": "WPN-2064",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "imperial",
+    "common",
+    "aff_STR"
+   ],
+   "buff": "stun+2|nonlethal",
+   "lore": "Imperial Army crowd-control issue on occupied worlds",
+   "description": "Electro-truncheon with a charge dial",
+   "weapon_class": "Blunt",
+   "damage": "1d10",
+   "off_eligible": true,
+   "two_handed": false
   },
   "Jawa Bandolier": {
    "slot": "chest",
@@ -1755,6 +1895,55 @@
    "description": "Hooded brown robe, bandolier straps",
    "armor_value": 1
   },
+  "Jedi Padawan Training Staff": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 3,
+   "id": "WPN-2068",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "jedi",
+    "training",
+    "common",
+    "aff_FRC"
+   ],
+   "buff": "guard+1|focus+1",
+   "lore": "Temple instructors drill footwork with weighted staves",
+   "description": "Weighted training staff, Temple issue",
+   "weapon_class": "Polearm",
+   "damage": "2d6",
+   "off_eligible": false,
+   "two_handed": true
+  },
+  "Mandalorian Clan Knife": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 3,
+   "id": "WPN-2063",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "mandalorian",
+    "common",
+    "aff_AGI"
+   ],
+   "buff": "honor_synergy|concealed+1",
+   "lore": "Clan-marked utility knife, issued before first armor",
+   "description": "Clan-marked fighting knife, plain and balanced",
+   "weapon_class": "Blade",
+   "damage": "1d10",
+   "off_eligible": true,
+   "two_handed": false
+  },
   "Mandalorian Pauldrons": {
    "slot": "chest",
    "effect": "armor",
@@ -1776,6 +1965,50 @@
    "description": "Beskar pauldrons, clan-marked",
    "armor_value": 3
   },
+  "Mandalorian Utility Sash": {
+   "slot": "utility",
+   "effect": "armor",
+   "bonus": 3,
+   "id": "CLO-6054",
+   "sheet": "SGR_Accessories",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "mandalorian",
+    "common"
+   ],
+   "buff": "ammo+1|carry+1",
+   "lore": "Clan sash carries cells, cord and a clan token",
+   "description": "Utility sash with cell loops",
+   "armor_value": 1
+  },
+  "Mandalorian Wrist Dart Launcher": {
+   "slot": "main",
+   "effect": "blaster",
+   "bonus": 3,
+   "id": "WPN-3127",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "ranged",
+   "tags": [
+    "mandalorian",
+    "common",
+    "aff_AGI"
+   ],
+   "buff": "venom+1|concealed+1",
+   "lore": "Vambrace dart rig favored for quiet clan work",
+   "description": "Wrist-mounted dart launcher, clan fitted",
+   "weapon_class": "Exotic",
+   "damage": "1d10",
+   "off_eligible": true,
+   "two_handed": false
+  },
   "Moisture Farmer Poncho": {
    "slot": "chest",
    "effect": "engineering",
@@ -1796,6 +2029,50 @@
    "lore": "Lars homestead issue",
    "description": "Dust-bleached poncho, vaporator patch",
    "armor_value": 1
+  },
+  "Nightsister Bone Charm Belt": {
+   "slot": "utility",
+   "effect": "force",
+   "bonus": 3,
+   "id": "CLO-6058",
+   "sheet": "SGR_Accessories",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "nightsister",
+    "common"
+   ],
+   "buff": "ichor_synergy|stealth+1",
+   "lore": "Bone charms click softly; sisters learn to still them",
+   "description": "Belt strung with carved bone charms",
+   "armor_value": 0
+  },
+  "Nightsister Ichor Dagger": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 3,
+   "id": "WPN-2067",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "nightsister",
+    "common",
+    "aff_FRC"
+   ],
+   "buff": "ichor_synergy|venom+1",
+   "lore": "Clan sisters anoint the edge in ichor before a hunt",
+   "description": "Bone-handled dagger with an ichor-dark edge",
+   "weapon_class": "Blade",
+   "damage": "1d10",
+   "off_eligible": true,
+   "two_handed": false
   },
   "Pilot Jumpsuit": {
    "slot": "chest",
@@ -1862,6 +2139,74 @@
    "off_eligible": true,
    "two_handed": false
   },
+  "Rebel Courier Satchel": {
+   "slot": "back",
+   "effect": "engineering",
+   "bonus": 3,
+   "id": "CLO-6056",
+   "sheet": "SGR_Accessories",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "rebel",
+    "common"
+   ],
+   "buff": "smuggle+1|carry+1",
+   "lore": "Courier satchels hide a false bottom under the lining",
+   "description": "Worn courier satchel, false bottom",
+   "armor_value": 0
+  },
+  "Rebel Guerrilla Machete": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 3,
+   "id": "WPN-2065",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "rebel",
+    "common",
+    "aff_AGI"
+   ],
+   "buff": "jungle_synergy|cutting+1",
+   "lore": "Alliance pathfinders cut trail and wire with the same blade",
+   "description": "Heavy machete with a canvas-wrapped grip",
+   "weapon_class": "Blade",
+   "damage": "2d6",
+   "off_eligible": true,
+   "two_handed": false
+  },
+  "Rebel Militia Rifle": {
+   "slot": "main",
+   "effect": "blaster",
+   "bonus": 3,
+   "id": "WPN-3126",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "ranged",
+   "tags": [
+    "rebel",
+    "common",
+    "aff_AGI"
+   ],
+   "buff": "scavenger_synergy|reliable",
+   "lore": "Militia cells rebuild these from three dead rifles",
+   "description": "Patched militia rifle, Alliance stencil worn thin",
+   "weapon_class": "Blaster Rifle",
+   "damage": "2d6",
+   "off_eligible": false,
+   "two_handed": true
+  },
   "Rebel Trooper Helmet": {
    "slot": "head",
    "effect": "armor",
@@ -1925,6 +2270,30 @@
    "lore": "Scout and skirmisher spear",
    "description": "One-handed vibro spear",
    "weapon_class": "Polearm",
+   "damage": "2d6",
+   "off_eligible": true,
+   "two_handed": false
+  },
+  "Sith Trooper Sidearm": {
+   "slot": "main",
+   "effect": "blaster",
+   "bonus": 3,
+   "id": "WPN-3124",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "ranged",
+   "tags": [
+    "sith",
+    "common",
+    "aff_AGI"
+   ],
+   "buff": "dark_synergy|accuracy+1",
+   "lore": "Standard sidearm of Sith trooper garrisons",
+   "description": "Angular service pistol in Sith garrison finish",
+   "weapon_class": "Blaster Pistol",
    "damage": "2d6",
    "off_eligible": true,
    "two_handed": false
@@ -2037,6 +2406,30 @@
    "description": "Canon-safe",
    "armor_value": 1
   },
+  "Tusken Gaffi War Spear": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 3,
+   "id": "WPN-2066",
+   "sheet": "SGR_Weapons",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "tusken",
+    "common",
+    "aff_STR"
+   ],
+   "buff": "desert_synergy|reach+1",
+   "lore": "A gaderffii head remounted on a longer haft for mounted raids",
+   "description": "Long-hafted gaffi spear, sand-polished",
+   "weapon_class": "Polearm",
+   "damage": "2d6",
+   "off_eligible": true,
+   "two_handed": false
+  },
   "Tusken Robe": {
    "slot": "chest",
    "effect": "armor",
@@ -2056,6 +2449,27 @@
    "buff": "desert_synergy|stealth+1",
    "lore": "Dune Sea raider",
    "description": "Sand-worn wrappings, gaderffi-clan weave",
+   "armor_value": 1
+  },
+  "Tusken Sand Veil": {
+   "slot": "head",
+   "effect": "armor",
+   "bonus": 3,
+   "id": "CLO-6057",
+   "sheet": "SGR_Accessories",
+   "tier": "D",
+   "rarity": "common",
+   "grade": "Serviceable",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "tusken",
+    "desert",
+    "common"
+   ],
+   "buff": "desert_synergy|stealth+1",
+   "lore": "Sand veils keep the Dune Sea out of the eyes",
+   "description": "Layered sand veil and eye slit",
    "armor_value": 1
   },
   "Vibro-Cleaver": {
@@ -2694,6 +3108,47 @@
    "description": "Canon-safe",
    "armor_value": 3
   },
+  "Hutt Cartel Silk Robe": {
+   "slot": "chest",
+   "effect": "social",
+   "bonus": 4,
+   "id": "CLO-6061",
+   "sheet": "SGR_Accessories",
+   "tier": "C",
+   "rarity": "uncommon",
+   "grade": "Reinforced",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "hutt",
+    "cartel",
+    "uncommon"
+   ],
+   "buff": "diplomacy+2|prestige+1",
+   "lore": "Factor silk is woven heavy enough to read as wealth",
+   "description": "Heavy cartel silk robe",
+   "armor_value": 0
+  },
+  "Imperial Intelligence Coat": {
+   "slot": "chest",
+   "effect": "social",
+   "bonus": 4,
+   "id": "CLO-6063",
+   "sheet": "SGR_Accessories",
+   "tier": "C",
+   "rarity": "uncommon",
+   "grade": "Reinforced",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "imperial",
+    "uncommon"
+   ],
+   "buff": "anonymity|perception+1",
+   "lore": "Intelligence coats are cut to be forgotten",
+   "description": "Unmarked intelligence coat, deep pockets",
+   "armor_value": 1
+  },
   "Imperial Officer Uniform": {
    "slot": "chest",
    "effect": "social",
@@ -2791,6 +3246,26 @@
    "off_eligible": true,
    "two_handed": false
   },
+  "Jedi Archivist Robe": {
+   "slot": "chest",
+   "effect": "force",
+   "bonus": 4,
+   "id": "CLO-6059",
+   "sheet": "SGR_Accessories",
+   "tier": "C",
+   "rarity": "uncommon",
+   "grade": "Reinforced",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "jedi",
+    "uncommon"
+   ],
+   "buff": "focus+1|wisdom_aura",
+   "lore": "Archivists wear the robe in the Temple stacks",
+   "description": "Plain archivist robe, ink-dark cuffs",
+   "armor_value": 1
+  },
   "Light Blaster Pistol (Generic)": {
    "slot": "main",
    "effect": "blaster",
@@ -2834,6 +3309,26 @@
    "lore": "Neo-Crusader standard",
    "description": "Neo-Crusader standard chest plate, clan-marked.",
    "armor_value": 4
+  },
+  "Mandalorian Clan Cloak": {
+   "slot": "back",
+   "effect": "social",
+   "bonus": 4,
+   "id": "CLO-6062",
+   "sheet": "SGR_Accessories",
+   "tier": "C",
+   "rarity": "uncommon",
+   "grade": "Reinforced",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "mandalorian",
+    "uncommon"
+   ],
+   "buff": "honor_synergy|stealth+1",
+   "lore": "Clan cloaks carry the sigil where a jetpack would sit",
+   "description": "Sigil-marked clan cloak",
+   "armor_value": 1
   },
   "Mandalorian Helmet (Durasteel)": {
    "slot": "head",
@@ -2927,6 +3422,26 @@
    "damage": "3d6",
    "off_eligible": true,
    "two_handed": false
+  },
+  "Rebel Cell Leader Jacket": {
+   "slot": "chest",
+   "effect": "social",
+   "bonus": 4,
+   "id": "CLO-6064",
+   "sheet": "SGR_Accessories",
+   "tier": "C",
+   "rarity": "uncommon",
+   "grade": "Reinforced",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "rebel",
+    "uncommon"
+   ],
+   "buff": "morale+1|stealth+1",
+   "lore": "Cell leaders wear no rank; the jacket is the rank",
+   "description": "Patched cell leader jacket",
+   "armor_value": 1
   },
   "Rebel Fatigues (Endor)": {
    "slot": "chest",
@@ -3225,6 +3740,26 @@
    "lore": "Scarif shoretrooper",
    "description": "Canon-safe",
    "armor_value": 3
+  },
+  "Sith Acolyte Mantle": {
+   "slot": "back",
+   "effect": "force",
+   "bonus": 4,
+   "id": "CLO-6060",
+   "sheet": "SGR_Accessories",
+   "tier": "C",
+   "rarity": "uncommon",
+   "grade": "Reinforced",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "sith",
+    "uncommon"
+   ],
+   "buff": "dark_synergy|intimidate+1",
+   "lore": "Acolyte mantles mark rank in the academy halls",
+   "description": "High-collared acolyte mantle",
+   "armor_value": 1
   },
   "Sith Blaster Pistol": {
    "slot": "main",
@@ -4481,7 +5016,6 @@
    "category": "ranged",
    "tags": [
     "military",
-    "mmo",
     "common",
     "aff_AGI"
    ],
@@ -4902,6 +5436,26 @@
    "off_eligible": true,
    "two_handed": false
   },
+  "Jedi Knight Field Cloak": {
+   "slot": "back",
+   "effect": "force",
+   "bonus": 6,
+   "id": "CLO-6065",
+   "sheet": "SGR_Accessories",
+   "tier": "B",
+   "rarity": "rare",
+   "grade": "Precision",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "jedi",
+    "rare"
+   ],
+   "buff": "stealth+2|focus+1",
+   "lore": "Knight field cloaks shed rain and notice alike",
+   "description": "Weatherproof knight field cloak",
+   "armor_value": 1
+  },
   "K-16 Bryar Pistol": {
    "slot": "main",
    "effect": "blaster",
@@ -4925,6 +5479,27 @@
    "damage": "3d8",
    "off_eligible": true,
    "two_handed": false
+  },
+  "Kajidic Factor Regalia": {
+   "slot": "chest",
+   "effect": "social",
+   "bonus": 6,
+   "id": "CLO-6067",
+   "sheet": "SGR_Accessories",
+   "tier": "B",
+   "rarity": "rare",
+   "grade": "Precision",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "hutt",
+    "cartel",
+    "rare"
+   ],
+   "buff": "diplomacy+3|intimidate+1",
+   "lore": "Factor regalia prices the wearer before a word is traded",
+   "description": "Tribute-thread factor regalia",
+   "armor_value": 1
   },
   "Katarn-Class Commando Chest": {
    "slot": "chest",
@@ -5247,6 +5822,26 @@
    "description": "Dark red robe, Dathomir talismans",
    "armor_value": 1
   },
+  "Nightsister War-Sister Vestments": {
+   "slot": "chest",
+   "effect": "force",
+   "bonus": 6,
+   "id": "CLO-6068",
+   "sheet": "SGR_Accessories",
+   "tier": "B",
+   "rarity": "rare",
+   "grade": "Precision",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "nightsister",
+    "rare"
+   ],
+   "buff": "ichor_synergy|stealth+2",
+   "lore": "War-sister vestments are rite-marked for each campaign",
+   "description": "Rite-marked war-sister vestments",
+   "armor_value": 2
+  },
   "Relby-v10 Mortar Gun": {
    "slot": "main",
    "effect": "blaster",
@@ -5417,6 +6012,26 @@
    "damage": "3d8",
    "off_eligible": false,
    "two_handed": true
+  },
+  "Sith Lord Ceremonial Robe": {
+   "slot": "chest",
+   "effect": "force",
+   "bonus": 6,
+   "id": "CLO-6066",
+   "sheet": "SGR_Accessories",
+   "tier": "B",
+   "rarity": "rare",
+   "grade": "Precision",
+   "named": false,
+   "category": "clothing",
+   "tags": [
+    "sith",
+    "rare"
+   ],
+   "buff": "dark_synergy|fear_aura",
+   "lore": "Ceremonial robes are cut for the office, claimed by the holder",
+   "description": "Black ceremonial robe, armored lining",
+   "armor_value": 2
   },
   "Sith Officer Armor": {
    "slot": "chest",
@@ -6242,6 +6857,117 @@
    "off_eligible": true,
    "two_handed": false
   },
+  "Hutt Cartel Enforcer Cuirass": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5079",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "hutt",
+    "cartel",
+    "enforcer",
+    "rare"
+   ],
+   "buff": "intimidate+2|tough+2",
+   "lore": "Kajidic enforcers wear the cuirass as a debt notice",
+   "description": "Heavy cuirass with cartel sigil plate",
+   "armor_value": 6
+  },
+  "Hutt Cartel Executioner Vibro-Axe": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 9,
+   "id": "WPN-2072",
+   "sheet": "SGR_Weapons",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "hutt",
+    "cartel",
+    "rare",
+    "aff_STR"
+   ],
+   "buff": "intimidate+2|armor_pierce+2",
+   "lore": "Kajidic executioners carry the axe where sentences are public",
+   "description": "Oversized vibro-axe with tribute-gold inlay",
+   "weapon_class": "Heavy Melee",
+   "damage": "3d6",
+   "off_eligible": false,
+   "two_handed": true
+  },
+  "Hutt Shell-Plate Pauldrons": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5080",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "hutt",
+    "cartel",
+    "rare"
+   ],
+   "buff": "tough+2|carry+1",
+   "lore": "Layered shell plate from Nal Hutta tribute armorers",
+   "description": "Overlapping shell-plate pauldrons",
+   "armor_value": 4
+  },
+  "Imperial Death Trooper Chest Plate": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5083",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "military",
+    "imperial",
+    "elite",
+    "rare"
+   ],
+   "buff": "visor+2|stealth+1",
+   "lore": "Black-armored special operations issue, sealed and silent",
+   "description": "Matte black death trooper chest plate",
+   "armor_value": 6
+  },
+  "Imperial Purge Trooper Gauntlets": {
+   "slot": "utility",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5084",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "military",
+    "imperial",
+    "rare"
+   ],
+   "buff": "brawl+2|energy_resist",
+   "lore": "Purge troopers close with Jedi; the gauntlets are built for it",
+   "description": "Electro-knuckled purge trooper gauntlets",
+   "armor_value": 4
+  },
   "Ion Cannon (Man-Portable)": {
    "slot": "main",
    "effect": "blaster",
@@ -6266,6 +6992,51 @@
    "damage": "5d6",
    "off_eligible": false,
    "two_handed": true
+  },
+  "Jedi Battlemaster Staff": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 9,
+   "id": "WPN-2071",
+   "sheet": "SGR_Weapons",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "jedi",
+    "rare",
+    "aff_FRC"
+   ],
+   "buff": "guard+2|focus+2",
+   "lore": "Battlemasters drill Temple guards with cortosis-capped staves",
+   "description": "Cortosis-capped battlemaster staff",
+   "weapon_class": "Polearm",
+   "damage": "3d6",
+   "off_eligible": false,
+   "two_handed": true
+  },
+  "Jedi Temple Guard Vambraces": {
+   "slot": "utility",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5087",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "jedi",
+    "guard",
+    "rare"
+   ],
+   "buff": "saber_resist|guard+2",
+   "lore": "Temple Guard vambraces turn a blade without drawing one",
+   "description": "Cortosis-woven guard vambraces",
+   "armor_value": 4
   },
   "Light Repeating Blaster": {
    "slot": "main",
@@ -6292,6 +7063,30 @@
    "off_eligible": false,
    "two_handed": true
   },
+  "Mandalorian Beskar War Axe": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 9,
+   "id": "WPN-2069",
+   "sheet": "SGR_Weapons",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "mandalorian",
+    "rare",
+    "aff_STR"
+   ],
+   "buff": "saber_resist|brutal+2",
+   "lore": "Forge-master axes carry the clan mark struck into the beskar",
+   "description": "Beskar-headed war axe, clan mark in the cheek",
+   "weapon_class": "Heavy Melee",
+   "damage": "3d6",
+   "off_eligible": false,
+   "two_handed": true
+  },
   "Mandalorian Chest Plate (Beskar)": {
    "slot": "chest",
    "effect": "armor",
@@ -6312,6 +7107,27 @@
    "lore": "Withstood direct blaster fire",
    "description": "Canon-safe",
    "armor_value": 7
+  },
+  "Mandalorian Clan Greaves": {
+   "slot": "legs",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5081",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "beskar",
+    "mandalorian",
+    "rare"
+   ],
+   "buff": "saber_resist|tough+2",
+   "lore": "Clan greaves are re-fitted for each wearer, never sold",
+   "description": "Beskar clan greaves, re-fitted straps",
+   "armor_value": 5
   },
   "Mandalorian Disruptor": {
    "slot": "main",
@@ -6359,6 +7175,26 @@
    "description": "Canon-safe",
    "armor_value": 5
   },
+  "Mandalorian Jetpack Harness": {
+   "slot": "back",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5082",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "mandalorian",
+    "rare"
+   ],
+   "buff": "mobility+2|carry+1",
+   "lore": "Harness frame rated for jetpack thrust and clan kit",
+   "description": "Reinforced jetpack harness frame",
+   "armor_value": 3
+  },
   "Naboo Royal Gown": {
    "slot": "chest",
    "effect": "social",
@@ -6379,6 +7215,50 @@
    "lore": "Theed royal regalia",
    "description": "Ornate Naboo gown, embroidered hem",
    "armor_value": 1
+  },
+  "Nightsister Ichor War Spear": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 9,
+   "id": "WPN-2073",
+   "sheet": "SGR_Weapons",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "nightsister",
+    "rare",
+    "aff_FRC"
+   ],
+   "buff": "ichor_synergy|venom+2",
+   "lore": "War-sisters bind ichor resin into the spearhead binding",
+   "description": "Ichor-bound war spear, resin-dark head",
+   "weapon_class": "Polearm",
+   "damage": "3d6",
+   "off_eligible": false,
+   "two_handed": true
+  },
+  "Nightsister War-Sister Greaves": {
+   "slot": "legs",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5090",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "nightsister",
+    "rare"
+   ],
+   "buff": "ichor_synergy|stealth+1",
+   "lore": "War-sister greaves are bound with ichor resin cord",
+   "description": "Bone-plated greaves, resin-bound",
+   "armor_value": 4
   },
   "RT-97C Heavy Blaster Rifle": {
    "slot": "main",
@@ -6405,6 +7285,90 @@
    "damage": "4d6",
    "off_eligible": false,
    "two_handed": true
+  },
+  "Rebel Pathfinder Boots": {
+   "slot": "feet",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5085",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "rebel",
+    "rare"
+   ],
+   "buff": "stealth+2|speed+1",
+   "lore": "Endor pathfinders swear by the soft-soled issue",
+   "description": "Soft-soled pathfinder boots, mud-dark",
+   "armor_value": 3
+  },
+  "Rebel SpecForce Chest Rig": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5086",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "rebel",
+    "rare"
+   ],
+   "buff": "pockets+2|stealth+1",
+   "lore": "SpecForce rigs carry a mission in the pouches alone",
+   "description": "Armorweave chest rig, pouch-lined",
+   "armor_value": 5
+  },
+  "Sith Dueling Warblade": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 9,
+   "id": "WPN-2070",
+   "sheet": "SGR_Weapons",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "sith",
+    "rare",
+    "aff_STR"
+   ],
+   "buff": "dark_synergy|dueling+2",
+   "lore": "Warblade pattern carried by Sith duelists who refuse a saber",
+   "description": "Long dueling warblade, blackened fuller",
+   "weapon_class": "Blade",
+   "damage": "3d6",
+   "off_eligible": true,
+   "two_handed": false
+  },
+  "Sith Inquisitor Pauldrons": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5088",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "sith",
+    "rare"
+   ],
+   "buff": "dark_synergy|intimidate+2",
+   "lore": "Inquisitor pauldrons announce the office before the wearer speaks",
+   "description": "Flanged inquisitor pauldrons",
+   "armor_value": 4
   },
   "T-21 Light Repeating Blaster": {
    "slot": "main",
@@ -6456,6 +7420,50 @@
    "damage": "4d6",
    "off_eligible": false,
    "two_handed": true
+  },
+  "Tusken Chieftain War Wraps": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 9,
+   "id": "ARM-5089",
+   "sheet": "SGR_Armor",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "armor",
+   "tags": [
+    "tusken",
+    "rare"
+   ],
+   "buff": "desert_synergy|tough+2",
+   "lore": "A chieftain wraps are layered with bantha hide and clan cloth",
+   "description": "Layered hide and cloth war wraps",
+   "armor_value": 4
+  },
+  "Tusken Warlord Gaderffii": {
+   "slot": "main",
+   "effect": "duel",
+   "bonus": 9,
+   "id": "WPN-2074",
+   "sheet": "SGR_Weapons",
+   "tier": "A",
+   "rarity": "rare",
+   "grade": "Masterwork",
+   "named": false,
+   "category": "melee",
+   "tags": [
+    "tusken",
+    "rare",
+    "aff_STR"
+   ],
+   "buff": "desert_synergy|brutal+2",
+   "lore": "A warlord gaderffii is inherited, never bought",
+   "description": "Heavy gaderffii, grip worn to one hand",
+   "weapon_class": "Polearm",
+   "damage": "3d6",
+   "off_eligible": true,
+   "two_handed": false
   },
   "Verpine Shatter Gun": {
    "slot": "main",
@@ -7190,6 +8198,47 @@
    "off_eligible": false,
    "two_handed": true
   },
+  "Imperial Sovereign Protector Greaves": {
+   "slot": "legs",
+   "effect": "armor",
+   "bonus": 15,
+   "id": "ARM-5095",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "armor",
+   "tags": [
+    "military",
+    "imperial",
+    "legendary"
+   ],
+   "buff": "guard+3|authority_aura",
+   "lore": "Sovereign protector issue, crimson over durasteel",
+   "description": "Crimson-lacquered protector greaves",
+   "armor_value": 5
+  },
+  "Jedi Battlemaster Vambraces": {
+   "slot": "utility",
+   "effect": "armor",
+   "bonus": 15,
+   "id": "ARM-5093",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "armor",
+   "tags": [
+    "jedi",
+    "legendary"
+   ],
+   "buff": "saber_resist|guard+3",
+   "lore": "Battlemaster vambraces are earned in the Temple dueling circle",
+   "description": "Masterwork cortosis vambraces",
+   "armor_value": 5
+  },
   "Jedi Robe (Anakin)": {
    "slot": "chest",
    "effect": "force",
@@ -7253,6 +8302,27 @@
    "lore": "Qui-Gon's Naboo robe",
    "description": "Long Jedi robe, poncho weave",
    "armor_value": 1
+  },
+  "Kajidic Vault Shield": {
+   "slot": "off",
+   "effect": "armor",
+   "bonus": 15,
+   "id": "ARM-5091",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "shield",
+   "tags": [
+    "hutt",
+    "cartel",
+    "legendary"
+   ],
+   "buff": "energy_block+3|vault_seal",
+   "lore": "Vault shields guard kajidic tribute rooms; each is keyed to a factor",
+   "description": "Tribute-vault shield generator, factor-keyed",
+   "armor_value": 5
   },
   "Kanan Jarrus Hilt": {
    "slot": "main",
@@ -7463,7 +8533,6 @@
    "category": "ranged",
    "tags": [
     "military",
-    "mmo",
     "sniper",
     "rare",
     "aff_AGI"
@@ -7550,6 +8619,27 @@
    "off_eligible": true,
    "two_handed": false
   },
+  "Mandalorian Clan Relic Pauldrons": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 15,
+   "id": "ARM-5092",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "armor",
+   "tags": [
+    "beskar",
+    "mandalorian",
+    "legendary"
+   ],
+   "buff": "saber_resist|honor_synergy",
+   "lore": "Relic pauldrons pass clan to clan with the names struck inside",
+   "description": "Ancestral beskar pauldrons, names inside",
+   "armor_value": 5
+  },
   "Mandalorian Heavy Repeater": {
    "slot": "main",
    "effect": "blaster",
@@ -7626,6 +8716,26 @@
    "damage": "4d8",
    "off_eligible": false,
    "two_handed": true
+  },
+  "Nightsister Elder War Mantle": {
+   "slot": "back",
+   "effect": "armor",
+   "bonus": 15,
+   "id": "ARM-5098",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "armor",
+   "tags": [
+    "nightsister",
+    "legendary"
+   ],
+   "buff": "ichor_synergy|fear_aura",
+   "lore": "Elder mantles carry the clan rite marks of every wearer",
+   "description": "Rite-marked elder war mantle",
+   "armor_value": 4
   },
   "Obi-Wan Kenobi Hilt": {
    "slot": "main",
@@ -7728,6 +8838,26 @@
    "damage": "3d8",
    "off_eligible": true,
    "two_handed": false
+  },
+  "Rebel Alliance Hero Plate": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 15,
+   "id": "ARM-5096",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "armor",
+   "tags": [
+    "rebel",
+    "legendary"
+   ],
+   "buff": "morale+2|tough+3",
+   "lore": "Hero plate is awarded, never issued; the Alliance keeps the roll",
+   "description": "Armorweave hero plate, citation etched inside",
+   "armor_value": 6
   },
   "Revan Hilt": {
    "slot": "main",
@@ -7938,6 +9068,26 @@
    "description": "Heavy black Sith robe",
    "armor_value": 1
   },
+  "Sith Warlord War Mask": {
+   "slot": "head",
+   "effect": "armor",
+   "bonus": 15,
+   "id": "ARM-5094",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "armor",
+   "tags": [
+    "sith",
+    "legendary"
+   ],
+   "buff": "dark_synergy|fear_aura",
+   "lore": "Warlord masks are cast for the office, then claimed by whoever holds it",
+   "description": "Cast durasteel warlord mask",
+   "armor_value": 5
+  },
   "Smuggler Vest (Han)": {
    "slot": "chest",
    "effect": "engineering",
@@ -7985,6 +9135,26 @@
    "damage": "3d8",
    "off_eligible": true,
    "two_handed": false
+  },
+  "Tusken Warlord Bone Plate": {
+   "slot": "chest",
+   "effect": "armor",
+   "bonus": 15,
+   "id": "ARM-5097",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "rarity": "legendary",
+   "grade": "Singular",
+   "named": true,
+   "category": "armor",
+   "tags": [
+    "tusken",
+    "legendary"
+   ],
+   "buff": "desert_synergy|intimidate+3",
+   "lore": "Warlord bone plate is cut from a krayt rib and clan-carved",
+   "description": "Krayt-rib bone plate, clan carvings",
+   "armor_value": 6
   },
   "Valken-38x Sniper Rifle": {
    "slot": "main",

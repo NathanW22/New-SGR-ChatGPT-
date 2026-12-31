@@ -9,7 +9,7 @@ void main() {
 
   test('Bundled tables resolve weighted boundaries across all roles', () async {
     await GearTables.load(rootBundle.loadString);
-    expect(GearTables.registry, hasLength(342));
+    expect(GearTables.registry, hasLength(396));
     expect(GearTables.pools, hasLength(7));
     for (final rank in GearTables.pools.keys) {
       final roles = GearTables.pools[rank] as Map;

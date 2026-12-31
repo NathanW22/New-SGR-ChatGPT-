@@ -884,17 +884,17 @@
  ],
  "armor_ceiling": {
   "measured_best_per_slot": {
-   "feet": 6,
-   "chest": 12,
-   "head": 6,
-   "utility": 6,
-   "off": 12,
-   "legs": 6,
-   "back": 3
+   "feet": 9,
+   "chest": 15,
+   "head": 15,
+   "utility": 15,
+   "off": 15,
+   "legs": 15,
+   "back": 15
   },
-  "measured_stack_sum": 51,
+  "measured_stack_sum": 99,
   "attack_cap_reference": 100,
-  "note": "Recomputed from gear_registry.json armor-effect best per slot (scan said 61 incl. other sources; registry-only stack is 51). Cap is a Nathan/ChatGPT tuning decision; fixture records the measurement and options.",
+  "note": "Recomputed from gear_registry.json armor-effect best per slot. Batch 1 gear fill (2026-12-30, A-022) raised the measured stack 51 -> 99 (A/S armor in every slot; S legendary bonus 15). Cap is a Nathan/ChatGPT tuning decision (A-009); fixture records the measurement and options, no cap applied.",
   "options": [
    {
     "cap": 30,
@@ -910,12 +910,12 @@
    }
   ],
   "starved_slots": {
-   "feet": 2,
-   "legs": 3,
-   "back": 3,
-   "off": 6,
-   "utility": 7,
-   "main": 212
+   "feet": 3,
+   "legs": 6,
+   "back": 9,
+   "off": 7,
+   "utility": 13,
+   "main": 230
   }
  },
  "flight_incident_responses": [

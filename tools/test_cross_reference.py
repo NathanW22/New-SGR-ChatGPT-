@@ -8,6 +8,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
                              FORCE_VOCAB_SHIPPED,
+                             artifact_provenance_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -553,6 +554,84 @@ class PrefillFixtureTests(unittest.TestCase):
         self.assertIn('force.vocabulary', self._checks(
             force_vocabulary_errors(fixture, shrunk)))
 
+
+    def test_artifact_provenance_addition_and_mutations(self):
+        import copy
+        fixture = self._load('artifact_provenance.v1.json')
+        self.assertEqual(artifact_provenance_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 75)
+        for field in fixture['rows'][0]:
+            mutated = copy.deepcopy(fixture)
+            mutated['rows'][0][field] = []
+            self.assertIn('artifact.provenance',
+                          self._checks(artifact_provenance_errors(mutated)))
+        # Omitted row fails (count + order pins).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # Flat CRP corruption value fails (template stat ban).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['corruption_rule'] = 'crp:3'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # aff_CRP static tag fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['tags'] += '|aff_CRP'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # Broken custody chain fails (provenance completeness).
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['custody_chain'] = 'maker>current_bearer'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['custody_chain'] = (
+            'maker>holder>holder>current_bearer')
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # Conditional drift stripped of witnessed tag fails.
+        mutated = copy.deepcopy(fixture)
+        cond = next(r for r in mutated['rows']
+                    if r['corruption_rule'] != 'none')
+        cond['tags'] = '|'.join(
+            t for t in cond['tags'].split('|') if t != 'witnessed')
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # Benign row given a drift tag fails (template corruption).
+        mutated = copy.deepcopy(fixture)
+        benign = next(r for r in mutated['rows']
+                      if r['corruption_rule'] == 'none')
+        benign['tags'] += '|drift_dark'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # Flat Sith <form> naming fails.
+        mutated = copy.deepcopy(fixture)
+        sith = next(r for r in mutated['rows']
+                    if r['provenance_type'] == 'sith')
+        sith['name'] = 'Sith Mask'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # Dangling learn reference fails.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['learn_ref'] = 'FRC-9999'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # Sample pin drift fails (renaming ART-0002 back).
+        mutated = copy.deepcopy(fixture)
+        sample = next(r for r in mutated['rows'] if r['id'] == 'ART-0002')
+        sample['name'] = 'Mask of the Overseer'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
+        # Making every sith row conditional fails the provenance proof.
+        mutated = copy.deepcopy(fixture)
+        for row in mutated['rows']:
+            if (row['provenance_type'] == 'sith'
+                    and row['corruption_rule'] == 'none'):
+                row['corruption_rule'] = 'drift_if_wielded_in_anger'
+                row['tags'] += '|drift_dark|witnessed'
+        self.assertIn('artifact.provenance',
+                      self._checks(artifact_provenance_errors(mutated)))
 
     def test_gate_sites_addition_and_mutations(self):
         # A-020: LOC023/026/031 sibling rows; every public location
