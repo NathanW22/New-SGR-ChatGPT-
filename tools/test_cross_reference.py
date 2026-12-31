@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from cross_reference import (NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSI
                              FORCE_VOCAB_SHIPPED,
                              force_abilities_errors,
                              force_vocabulary_errors,
+                             gate_site_errors,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
                              transfer_parity_errors)
@@ -288,6 +290,60 @@ class PrefillFixtureTests(unittest.TestCase):
         shrunk['lib/core/npc_catalog.dart']['sorcerer'] -= 1
         self.assertIn('force.vocabulary', self._checks(
             force_vocabulary_errors(fixture, shrunk)))
+
+    def test_gate_sites_addition_and_mutations(self):
+        # A-020: LOC023/026/031 sibling rows; every public location
+        # hosts Gate/civic/market scenes, hidden sites stay site-less.
+        def read(rel):
+            return (ROOT / rel).read_text(encoding='utf-8')
+        seed = json.loads(read('assets/seed.json'))
+        loc_ids = [r['location_id'] for r in seed['locations']]
+        catalog = set(re.findall(r'^  "([A-Z]{4})":',
+                           read('lib/core/npc_catalog.dart'), re.M))
+        doctrine = set(re.findall(r"^  '([A-Z]{4})':",
+                           read('lib/core/factions.dart'), re.M))
+        base = dict(
+            sites_src=read('lib/core/sites.dart'),
+            civic_src=read('lib/core/civic.dart'),
+            commerce_src=read('lib/core/network.dart'),
+            inhabitants_src=read('lib/core/inhabitants.dart'),
+            seed_loc_ids=loc_ids, catalog=catalog, doctrine=doctrine)
+        self.assertEqual(gate_site_errors(**base), [])
+        for lid in ('LOC023', 'LOC026', 'LOC031'):
+            self.assertIn(f'loc({int(lid[3:])}): Site(', base['sites_src'])
+        mutations = [
+            # Dropped Mos Eisley site row.
+            ('sites_src', "loc(23): Site(", "loc(23): SiteX("),
+            # Hidden Low Choir gains a public site.
+            ('sites_src', "loc(34): Site(", "loc(32): Site("),
+            # Five rooms at the prison.
+            ('sites_src', 'Quiet Tier corridor/Sealed Row',
+             'Quiet Tier corridor'),
+            # Unlisted foe family would crash Gate generation.
+            ('sites_src', 'escaped void prisoners/corrupted Aegis guards',
+             'invented prison horrors/corrupted Aegis guards'),
+            # Hazard loses its counter.
+            ('sites_src', 'Stand on your painted mark',
+             'Stand on your painted mark|extra'),
+            # Boss repeats across sites.
+            ('sites_src', "'The Due Collector'", "'The Last Fixer'"),
+            # Civic partner with no doctrine row.
+            ('civic_src', "'FORB VAGA',\n      'CRIM AEGI'",
+             "'FORB XXXX',\n      'CRIM AEGI'"),
+            # Commerce polity supplies itself.
+            ('commerce_src', "26: ('inhibitor collars', 9)",
+             "26: ('inhibitor collars', 26)"),
+            # Commerce good repeats.
+            ('commerce_src', "31: ('fuel additives', 7)",
+             "31: ('docking seals', 7)"),
+        ]
+        for field, old, new in mutations:
+            mutated = dict(base)
+            self.assertIn(old, mutated[field], field)
+            mutated[field] = mutated[field].replace(old, new, 1)
+            self.assertIn('gate_sites',
+                          self._checks(gate_site_errors(**mutated)),
+                          f'{field}: {old}')
 
 
 if __name__ == '__main__':

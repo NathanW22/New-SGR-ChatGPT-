@@ -28,10 +28,13 @@ const commerce = <int, (String, int)>{
   20: ('structural timber', 15),
   21: ('optical lenses', 4),
   22: ('reclaimed metal', 2),
+  23: ('docking seals', 34),
   24: ('navigation data', 12),
   25: ('salvaged components', 6),
+  26: ('inhibitor collars', 9),
   29: ('credit processors', 1),
   30: ('industrial plans', 29),
+  31: ('fuel additives', 7),
   34: ('hyperdrive mounts', 3),
 };
 

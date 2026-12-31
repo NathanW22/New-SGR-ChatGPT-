@@ -1165,6 +1165,119 @@ def force_vocabulary_errors(fixture, shipped_counts):
     return errors
 
 
+def gate_site_errors(sites_src, civic_src, commerce_src, inhabitants_src,
+                     seed_loc_ids, catalog, doctrine):
+    """Gate site / civic / commerce sibling rows (A-020).
+
+    Every public seed location carries one row in each of the three
+    tables; the hidden narrator-only sites carry none. A site row is
+    10 strings (name, theme, locals, air, rooms, foes, hazards, boss,
+    material, relic) with 6 rooms, listed foe families only (Gate
+    generation dereferences familyBodies), and 2-3 hazards in
+    name|tell|counter shape. Civic partners/rivals must join the
+    doctrine table or ties() crashes; commerce goods are unique and
+    no polity supplies itself.
+    """
+    errors = []
+    if not all((sites_src, civic_src, commerce_src, inhabitants_src)):
+        return errors  # presence-aware: absent table, absent check
+
+    def err(key, message):
+        errors.append(('gate_sites', key, message))
+
+    sites = {}
+    for m in re.finditer(r'loc\((\d+)\): Site\((.*?)\)\s*[,}]',
+                         sites_src, re.S):
+        lid = f'LOC{int(m.group(1)):03d}'
+        if lid in sites:
+            err(lid, f'{lid} has two gate site rows')
+        sites[lid] = re.findall(r"'([^']*)'", m.group(2))
+    civic = {}
+    for m in re.finditer(r'^  (\d+): Polity\((.*?)\)\s*[,}]',
+                         civic_src, re.M | re.S):
+        lid = f'LOC{int(m.group(1)):03d}'
+        if lid in civic:
+            err(lid, f'{lid} has two civic rows')
+        civic[lid] = re.findall(r"'([^']*)'", m.group(2))
+    commerce = {f'LOC{int(n):03d}': (goods, int(supplier))
+                for n, goods, supplier in re.findall(
+                    r"^  (\d+): \('([^']+)', (\d+)\),",
+                    commerce_src, re.M)}
+    public = {lid for lid in seed_loc_ids if lid not in HIDDEN_SITES}
+    for label, keys in (('site', set(sites)), ('civic', set(civic)),
+                        ('commerce', set(commerce))):
+        if keys != public:
+            err(label, f'{label} keys {sorted(keys)} != public seed '
+                       f'locations {sorted(public)} (hidden '
+                       f'{sorted(HIDDEN_SITES)} stay site-less)')
+    families = set(re.findall(r"^  '([^']+)': Body\.",
+                              inhabitants_src, re.M))
+    seen = {'boss': {}, 'material': {}, 'relic': {}}
+    for lid, args in sorted(sites.items()):
+        if len(args) != 10 or any(not a.strip() for a in args):
+            err(lid, f'{lid} site row is not 10 non-empty strings')
+            continue
+        (name, theme, locals_, air, rooms, foes, hazards,
+         boss, material, relic) = args
+        for code in locals_.split():
+            if code not in catalog:
+                err(lid, f'{lid} local {code} is not a catalog faction')
+        room_list = rooms.split('/')
+        if len(room_list) != 6 or len(set(room_list)) != 6:
+            err(lid, f'{lid} has {len(room_list)} rooms, want 6 unique')
+        foe_list = foes.split('/')
+        if not 2 <= len(foe_list) <= 6:
+            err(lid, f'{lid} has {len(foe_list)} foe families, want 2-6')
+        for foe in foe_list:
+            if foe not in families:
+                err(lid, f'{lid} foe {foe!r} has no familyBodies row '
+                         f'(Gate generation would crash)')
+        hazard_list = hazards.split('/')
+        if not 2 <= len(hazard_list) <= 3:
+            err(lid, f'{lid} has {len(hazard_list)} hazards, want 2-3')
+        hazard_names = []
+        for hazard in hazard_list:
+            parts = hazard.split('|')
+            if len(parts) != 3 or any(not p.strip() for p in parts):
+                err(lid, f'{lid} hazard {hazard!r} is not '
+                         f'name|tell|counter')
+            else:
+                hazard_names.append(parts[0])
+        if len(set(hazard_names)) != len(hazard_names):
+            err(lid, f'{lid} hazard names repeat')
+        for field, value in (('boss', boss), ('material', material),
+                             ('relic', relic)):
+            if value in seen[field]:
+                err(lid, f'{lid} {field} {value!r} repeats '
+                         f'{seen[field][value]}')
+            seen[field].setdefault(value, lid)
+        if re.search(r'(?i)\bmagic\b|\bvader\b',
+                     ' '.join(args)):
+            err(lid, f'{lid} site row breaks canon locks')
+    for lid, args in sorted(civic.items()):
+        if len(args) != 9 or any(not a.strip() for a in args):
+            err(lid, f'{lid} civic row is not 9 non-empty strings')
+            continue
+        partners, rivals = args[2].split(), args[3].split()
+        for code in partners + rivals:
+            if code not in doctrine:
+                err(lid, f'{lid} civic tie {code} has no doctrine row')
+        if set(partners) & set(rivals):
+            err(lid, f'{lid} civic partners and rivals overlap')
+    goods_seen = {}
+    for lid, (goods, supplier) in sorted(commerce.items()):
+        supplier_id = f'LOC{supplier:03d}'
+        if supplier_id not in commerce:
+            err(lid, f'{lid} supplier {supplier_id} has no commerce row')
+        if supplier_id == lid:
+            err(lid, f'{lid} supplies itself')
+        if goods in goods_seen:
+            err(lid, f'commerce good {goods!r} repeats '
+                     f'{goods_seen[goods]}')
+        goods_seen.setdefault(goods, lid)
+    return errors
+
+
 def check(root):
     root = Path(root)
     rep = Report()
@@ -1302,6 +1415,13 @@ def check(root):
                     rep.error('civic.ties', code,
                               f'civic partner/rival {code} has no doctrine '
                               f'row (civic ties() would crash)')
+    # Gate site / civic / commerce sibling rows (A-020): every public
+    # location hosts Gate, civic and market scenes; hidden sites none.
+    for check_name, key, message in gate_site_errors(
+            sites_src, civic_src, _read(root, 'lib/core/network.dart'),
+            _read(root, 'lib/core/inhabitants.dart'),
+            loc_ids, catalog, doctrine):
+        rep.error(check_name, key, message)
 
     # --- faction coverage ----------------------------------------------
     present = {npc['faction_id'] for npc in npcs}

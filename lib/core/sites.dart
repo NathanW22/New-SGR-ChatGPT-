@@ -265,6 +265,17 @@ final sites = <String, Site>{
       'The Scrap Monarch',
       'salvage wire',
       'Dead engine core'),
+  loc(23): Site(
+      'Mos Eisley',
+      'Port that sells discretion',
+      'CRIM VAGA SHBR SHCO',
+      'Cantina smoke hangs sweet and stale. A docking clamp sighs somewhere below the domes.',
+      'Docking bay apron/Cantina back room/Fixer row/Free clinic door/Convoy yard/Well-worn doorway',
+      'criminal void shades/sand-warped scavengers/heat-haze stalkers/black-market experiments',
+      'Docking clamp slip|The clamp lights count down twice|Clear the painted arc/Cantina crossfire|Every glass stops at the same note|Drop below the booth line/Convoy dust wall|Yard bells ring with no wind behind them|Step into the clinic doorway',
+      'The Last Fixer',
+      'bay-door sealant',
+      'Discretion chit'),
   loc(24): Site(
       'Unknown Regions',
       'Nothing that stares back',
@@ -287,6 +298,17 @@ final sites = <String, Site>{
       'The Last Order',
       'pitted armor plate',
       'Silent command chip'),
+  loc(26): Site(
+      'Kaelor Prison',
+      'Prison that counts twice',
+      'AEGI BLAC HUTT',
+      'Recycled air tastes of iron and laundry steam. Every lock clicks twice.',
+      'Intake gallery/Classification block/Caged yard/Non-contact visitation/Quiet Tier corridor/Sealed Row',
+      'escaped void prisoners/corrupted Aegis guards/criminal void shades/urban shadows',
+      'Count discrepancy|The yard count comes up one over|Stand on your painted mark/Suppression hum|The collar lights dim in sequence|Ground both palms on the rail/Visitation frost|The booth glass fogs from the far side|Break sight and face the camera',
+      'The Second Count',
+      'Quiet Tier insulation',
+      'Unsigned release'),
 // Extensions reuse listed droid families where 06 supplies no separate palette.
   loc(29): Site(
       'Etti IV',
@@ -310,6 +332,17 @@ final sites = <String, Site>{
       'The Casting Vote',
       'delegate transponder',
       'Quorum mask'),
+  loc(31): Site(
+      'The Sooted Till',
+      'Annex that stays too warm',
+      'FORB VAGA',
+      'Solvent and sweet rot thicken the heat. Every surface is warm to the touch.',
+      'Shuttered till/Fuel annex/Parts cage/Annex stair/Hollow floor/Back warm room',
+      'criminal void shades/black-market experiments/urban shadows/wreckage-possessed machines',
+      'Fuel vapour bloom|The sweet smell sharpens at knee height|Kill the pilot lights and vent the annex/Hollow floor give|Dust falls upward through the boards|Cross on the joist lines/Heat soak|The till drawer ticks as it cools|Step out of the warm room',
+      'The Due Collector',
+      'sooted till brass',
+      'Unsigned till receipt'),
   loc(34): Site(
       'Corellia',
       'The yard that launches empty ships',

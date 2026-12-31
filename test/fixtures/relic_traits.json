@@ -24,7 +24,7 @@
   "note": "Trait/protection flavour only. Alignment label and corruption fields are excluded pending Nathan's provenance call: corruption is assigned by provenance (source, previous owner, intent), never as a template stat. No gate wiring. The 5 sheet artifact samples are traceability only and are not merged into site rows; one sample effect cell is a sheet defect and is not carried over."
  },
  "counts": {
-  "sites": 27
+  "sites": 30
  },
  "sheet_artifact_samples": [
   {
@@ -275,6 +275,16 @@
    "flavour_source": "authored 2026-12-30"
   },
   {
+   "loc_id": "LOC023",
+   "site_name": "Mos Eisley",
+   "relic_name": "Discretion chit",
+   "site_material": "bay-door sealant",
+   "trait": "blurs the holder in docking-bay recordings for a few breaths",
+   "protection_flavour": "kept in a breast pocket it steadies the pulse through cantina noise",
+   "handling": "never show it twice at the same bay; the second showing is remembered",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
    "loc_id": "LOC024",
    "site_name": "Unknown Regions",
    "relic_name": "Absent star chart",
@@ -295,6 +305,16 @@
    "flavour_source": "authored 2026-12-30"
   },
   {
+   "loc_id": "LOC026",
+   "site_name": "Kaelor Prison",
+   "relic_name": "Unsigned release",
+   "site_material": "Quiet Tier insulation",
+   "trait": "quiets inhibitor-collar alarms within arm’s reach",
+   "protection_flavour": "folded against the wrist it keeps a steady pulse through count and lockdown",
+   "handling": "the signature line stays blank; signing it is a custody decision, not a trick",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
    "loc_id": "LOC029",
    "site_name": "Etti IV",
    "relic_name": "Bearer seal",
@@ -312,6 +332,16 @@
    "trait": "mask voice carries evenly to every seat in a chamber",
    "protection_flavour": "a delegate mask that filters foundry-yard ash",
    "handling": "speaking through it puts words on the record",
+   "flavour_source": "authored 2026-12-30"
+  },
+  {
+   "loc_id": "LOC031",
+   "site_name": "The Sooted Till",
+   "relic_name": "Unsigned till receipt",
+   "site_material": "sooted till brass",
+   "trait": "warms when a debt nearby comes due",
+   "protection_flavour": "carried flat it keeps the holder’s hands steady in solvent heat",
+   "handling": "never tear it; the annex keeps the other half",
    "flavour_source": "authored 2026-12-30"
   },
   {
