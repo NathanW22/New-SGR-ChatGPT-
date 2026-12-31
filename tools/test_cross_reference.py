@@ -9,6 +9,7 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              career_exercise_errors,
                              FORCE_VOCAB_SHIPPED,
                              artifact_provenance_errors,
+                             old_republic_gate_loot_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -632,6 +633,39 @@ class PrefillFixtureTests(unittest.TestCase):
                 row['tags'] += '|drift_dark|witnessed'
         self.assertIn('artifact.provenance',
                       self._checks(artifact_provenance_errors(mutated)))
+
+
+    def test_old_republic_gate_loot_and_mutations(self):
+        # A-027: 44 OR canon items, priceless, A/S/EX unique gate loot.
+        import copy
+        fixture = self._load('old_republic_gate_loot.v1.json')
+        self.assertEqual(old_republic_gate_loot_errors(fixture), [])
+        self.assertEqual(len(fixture['items']), 44)
+        mutations = [
+            lambda f: f['items'][0].update(tier='A'),
+            lambda f: f['items'][0].update(price_band='luxury'),
+            lambda f: f['items'][0].update(vendor_price=50000),
+            lambda f: f['items'][0].update(unique_quantity=2),
+            lambda f: f['items'][0]['gate_loot'].update(
+                ranks=['B', 'A', 'S']),
+            lambda f: f['items'][0]['gate_loot'].update(
+                base_weight={'A': 3, 'S': 2, 'EX': 1}),
+            lambda f: f['items'][0]['gate_loot'].update(
+                unique_draw=False),
+            lambda f: f['items'][0].update(
+                forbidden_paths=['vendor_stock']),
+            lambda f: f['items'][0]['black_market'].update(heat=2),
+            lambda f: f.update(items=f['items'][:-1]),
+        ]
+        for mutate in mutations:
+            mutated = copy.deepcopy(fixture)
+            mutate(mutated)
+            self.assertIn('old_republic.gate_loot', self._checks(
+                old_republic_gate_loot_errors(mutated)))
+        # OR item leaking into a forbidden surface fails.
+        leak = {'vendor_stock': fixture['items'][0]['item_id']}
+        self.assertIn('old_republic.gate_loot', self._checks(
+            old_republic_gate_loot_errors(fixture, leak)))
 
     def test_gate_sites_addition_and_mutations(self):
         # A-020: LOC023/026/031 sibling rows; every public location

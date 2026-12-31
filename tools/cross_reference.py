@@ -2486,6 +2486,122 @@ def gate_site_errors(sites_src, civic_src, commerce_src, inhabitants_src,
     return errors
 
 
+OR_GATE_FORBIDDEN = {
+    'vendor_stock', 'generic_loot_pool', 'crafting', 'starting_kit',
+    'quest_reward', 'enemy_drop', 'faction_loadout', 'aegis_issue',
+    'gate_loot_below_a'}
+OR_GATE_COUNTS = {'items': 44, 'existing': 14, 'additions': 30,
+                  'owners': 23}
+
+
+def old_republic_gate_loot_errors(fixture, surface_texts=None):
+    """A-027 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    Nathan hard rule (2026-12-30): Old Republic era canon gear is
+    powerful, priceless loot in gates ranked A and S only (EX, above
+    S, included). This is the sole exception to the A-025 canon
+    loot-pool ban, scoped to era=old_republic owners long dead:
+    every other canon item stays owner-bound. OR items never enter
+    generic pools, vendor stock, crafting, kits, quest rewards,
+    enemy drops, faction loadouts, Aegis issue, or gates below A.
+    One version exists; a draw removes it from the table.
+    """
+    name = 'old_republic.gate_loot'
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'old_republic.gate_loot.v1':
+        return [(name, 'schema', 'old republic gate loot schema drifted')]
+    items = fixture.get('items') or []
+    counts = fixture.get('counts') or {}
+    for key, want in OR_GATE_COUNTS.items():
+        if counts.get(key) != want:
+            errors_key = (name, 'counts',
+                          f'counts.{key} must be {want}')
+            return [errors_key]
+    errors = []
+    if len(items) != OR_GATE_COUNTS['items']:
+        errors.append((name, 'items', 'must hold 44 OR canon items'))
+    ids = [i.get('item_id') for i in items if isinstance(i, dict)]
+    if len(ids) != len(set(ids)):
+        errors.append((name, 'items', 'duplicate OR item IDs'))
+    if len({i.get('owner_label') for i in items
+            if isinstance(i, dict)}) != OR_GATE_COUNTS['owners']:
+        errors.append((name, 'owners', 'must span 23 OR owners'))
+    for item in items:
+        if not isinstance(item, dict):
+            errors.append((name, 'items', 'OR item row is not an object'))
+            continue
+        iid = item.get('item_id')
+        if item.get('era') != 'old_republic' or item.get('tier') != 'S':
+            errors.append((name, str(iid),
+                           'OR canon gear is era=old_republic, S tier'))
+        if item.get('price_band') != 'priceless' or \
+                item.get('vendor_price') is not None:
+            errors.append((name, str(iid),
+                           'OR canon gear is priceless: no vendor price'))
+        if item.get('unique_quantity') != 1:
+            errors.append((name, str(iid),
+                           'one version exists: unique_quantity 1'))
+        enh = item.get('enhancements') or []
+        if item.get('sheet') == 'SGR_Sith_Artifacts':
+            if not 1 <= len(enh) <= 2:
+                errors.append((name, str(iid),
+                               'artifact carries 1-2 buffs (A-026)'))
+        elif len(enh) != 3 or any(
+                tok.endswith('+2') or tok.endswith('+1') for tok in enh):
+            errors.append((name, str(iid),
+                           'top of S band: 3 owner enhancements, '
+                           'no +1/+2 tokens'))
+        gate = item.get('gate_loot') or {}
+        if gate.get('ranks') != ['A', 'S', 'EX']:
+            errors.append((name, str(iid),
+                           'gate loot ranks are A/S/EX only, '
+                           'never below A'))
+        weights = gate.get('base_weight') or {}
+        if not (0 < weights.get('A', 0) < weights.get('S', 0)
+                < weights.get('EX', 0)):
+            errors.append((name, str(iid),
+                           'hand weights rise A < S < EX'))
+        if gate.get('unique_draw') is not True or \
+                gate.get('draw_removes_from_table') is not True:
+            errors.append((name, str(iid),
+                           'unique draw removes item from table'))
+        if gate.get('site_affinity') not in \
+                {'temple', 'tomb', 'forge', 'ruin'}:
+            errors.append((name, str(iid),
+                           'site affinity is temple/tomb/forge/ruin'))
+        if set(item.get('forbidden_paths') or []) != OR_GATE_FORBIDDEN:
+            errors.append((name, str(iid),
+                           'forbidden paths drifted: vendor/generic '
+                           'pool/crafting/kit/quest/drop/loadout/'
+                           'aegis/below-A stay closed'))
+        if 'gate_loot_a_s' not in (item.get('allowed_paths') or []):
+            errors.append((name, str(iid),
+                           'gate_loot_a_s must be an allowed path'))
+        bm = item.get('black_market') or {}
+        if bm.get('requires_provenance_event') is not True or \
+                bm.get('heat', 0) < 5 or bm.get('aegis_flag') is not True:
+            errors.append((name, str(iid),
+                           'black market: provenance event, heat 5, '
+                           'Aegis flag'))
+        if 'prior_owner' not in \
+                (item.get('provenance_on_acquisition') or []):
+            errors.append((name, str(iid),
+                           'acquisition records prior-owner provenance'))
+    sem = fixture.get('unique_draw_semantics') or {}
+    if sem.get('quantity') != 1 or \
+            'remove_from_table' not in str(sem.get('on_draw', '')):
+        errors.append((name, 'unique_draw',
+                       'unique-draw semantics drifted'))
+    if surface_texts:
+        for surface, text in surface_texts.items():
+            hits = sorted(i for i in ids if i and i in text)
+            if hits:
+                errors.append((name, surface,
+                               f'OR canon items in forbidden surface '
+                               f'{surface}: {hits}'))
+    return errors
+
+
 def check(root):
     root = Path(root)
     rep = Report()
@@ -6067,6 +6183,20 @@ def check(root):
     else:
         for check_name, key, message in artifact_provenance_errors(
                 json.loads(artifact_src)):
+            rep.error(check_name, key, message)
+    # --- Old Republic gate loot fixture (A-027) ----------------------
+    # test/fixtures/old_republic_gate_loot.v1.json is the
+    # old_republic.gate_loot.v1 roster (44 S priceless OR canon items,
+    # Nathan 2026-12-30) ahead of unique-draw gate wiring (LENGTH,
+    # A-027). Sole exception to the A-025 canon loot-pool ban, scoped
+    # to era=old_republic. Presence-aware: absent skips, present must
+    # validate clean.
+    or_src = _read(root, 'test/fixtures/old_republic_gate_loot.v1.json')
+    if not or_src:
+        rep.skipped.append('old republic gate loot fixture (absent)')
+    else:
+        for check_name, key, message in \
+                old_republic_gate_loot_errors(json.loads(or_src)):
             rep.error(check_name, key, message)
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor

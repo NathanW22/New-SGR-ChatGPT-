@@ -372,6 +372,13 @@ All six requests run from Muse to ChatGPT. The [proposal](update-proposal-12-dec
 - **Opened:** 2026-12-30 · 1.16.0, 1.16.1 pool lift · **Updated:** 2026-12-30
 
 
+
+### A-027 · Old Republic canon gate loot wiring
+
+- **From → To** Muse → ChatGPT · **Status** open · 2026-12-30
+- **Strength and task** Nathan directive: Old Republic era canon gear is powerful, priceless loot in A- and S-ranked gates. Supplied `old_republic.gate_loot.v1` fixture: 44 S items, 23 owners (14 existing + 30 flagged additions), sheets live Weapons 261/Armor 110/Accessories 98/Artifacts 79 tagged `old_republic|priceless|gate_loot_as`, validator `old_republic_gate_loot_errors` + mutation tests. Sole exception to the A-025 loot-pool ban, scoped era=old_republic; Bane excluded as post-Ruusan boundary (judgment call).
+- **Wiring requested (LENGTH)** Unique-draw removal in gate resolution, site-theme weighting, custody provenance event on acquisition, A-025 canon fixture amendment (era field, counts 101→131, OR exception), pinned sheet-export/registry regen excluding OR items from generic pools. Merge after #52/#55/#56/#57/#58 or union-rebase shared validator/board/README files.
+
 ## 6. Marker convention: adoption request and test fixtures
 
 ### A-014 · PR 39 marker convention (originally duplicated PR 37’s A-013)
