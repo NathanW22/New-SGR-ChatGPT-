@@ -29,6 +29,7 @@ class SheetRepair {
     'age': ['age', 'dossier.Identity.age'],
     'homeland': ['homeland', 'dossier.Identity.homeland'],
     'class': ['class', 'dossier.Progression.class'],
+    for (final key in buildKeys) key: ['dossier.Progression.$key'],
     'faction': ['faction', 'faction_id'],
     'wing': ['wing', 'dossier.Faction.division'],
     'stage': ['stage', 'dossier.Faction.stage'],

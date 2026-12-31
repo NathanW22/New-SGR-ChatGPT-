@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSION_REVIEW, CAREER_EXISTING_PATHS, CAREER_GENERAL,
+from cross_reference import (creation_defaults_errors, gate_site_errors, staged_gate_source, NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, POOL_EXCLUSION_REVIEW, CAREER_EXISTING_PATHS, CAREER_GENERAL,
                              CAREER_INCOME, PLACE_KINDS, PLACE_LABELS,
                              SPECIES_REVIEW, WAIVERS, check,
                              career_exercise_errors,
@@ -23,6 +23,9 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              trait_evidence_errors, pursuit_decisions_errors,
                              trait_depth_errors,
                              table_manifest_errors,
+                             class_tlc_stealth_support_errors,
+                             class_unique_tlc_errors,
+                             classes_frontline_errors,
                              force_abilities_errors,
                              force_vocabulary_errors,
                              impression_sources_errors,
@@ -30,6 +33,8 @@ from cross_reference import (gate_site_errors, staged_gate_source, NAMED_TIER_CL
                              intel_coverage_errors,
                              reunion_knowledge_errors,
                              reunion_knowledge_fixture,
+                             reunion_evidence_errors,
+                             reunion_evidence_fixture,
                              public_event_errors,
                              local_leads_errors,
                              intervention_time_errors,
@@ -218,6 +223,66 @@ class PrefillFixtureTests(unittest.TestCase):
                       self._checks(reunion_knowledge_errors(mutated)))
 
 
+
+    def test_reunion_evidence_addition_and_mutations(self):
+        import copy
+        fixture = self._load('reunion_evidence.v1.json')
+        self.assertEqual(reunion_evidence_errors(fixture), [])
+        self.assertEqual(len(fixture['rows']), 24)
+        combos = {(r['journey'], r['presence'], r['knowledge'],
+                   r['prior_use']) for r in fixture['rows']}
+        self.assertEqual(len(combos), 24)
+        # Exactly four rows permit the one private hint: new,
+        # confirmed returns from completed trips, either knowledge.
+        self.assertEqual(
+            [r['id'] for r in fixture['rows'] if r['allow_hint']],
+            ['RE005', 'RE007', 'RE013', 'RE015'])
+        shipped = (ROOT / 'test/fixtures/reunion_evidence.v1.json') \
+            .read_text(encoding='utf-8')
+        for _ in range(2):
+            regenerated = json.dumps(
+                reunion_evidence_fixture(fixture['revision']),
+                indent=2) + '\n'
+            self.assertEqual(regenerated, shipped)
+        # One negative test per row (D-017): flipping allow_hint
+        # on any single row must fail validation.
+        for index in range(24):
+            mutated = copy.deepcopy(fixture)
+            mutated['rows'][index]['allow_hint'] = \
+                not mutated['rows'][index]['allow_hint']
+            self.assertIn(
+                'reunion.evidence',
+                self._checks(reunion_evidence_errors(mutated)),
+                f"row {index + 1} hint flip must fail")
+        # Missing cell, duplicate combo, prose field, bad enum,
+        # non-Boolean hint and malformed scalars fail.
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'] = mutated['rows'][:-1]
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][1]['prior_use'] = 'new'
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['note'] = 'prose'
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['journey'] = 'rerouted'
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        mutated = copy.deepcopy(fixture)
+        mutated['rows'][0]['allow_hint'] = 'yes'
+        self.assertIn('reunion.evidence',
+                      self._checks(reunion_evidence_errors(mutated)))
+        for key in ('id', 'journey', 'presence', 'knowledge',
+                    'prior_use'):
+            malformed = copy.deepcopy(fixture)
+            malformed['rows'][0][key] = []
+            self.assertTrue(any(
+                'must be strings' in msg
+                for _, _, msg in reunion_evidence_errors(malformed)))
 
     def test_impression_sources_addition_and_mutations(self):
         import copy
@@ -1599,6 +1664,79 @@ class LocalLeadInterventionTests(unittest.TestCase):
                     row['id']=saved
 
 
+
+class ClassUniqueTlcTests(unittest.TestCase):
+    """A-043 class TLC, unique group (class.unique.tlc.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'class_unique_tlc.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean_and_counts(self):
+        fixture = self._load()
+        self.assertEqual(class_unique_tlc_errors(fixture), [])
+        self.assertEqual(fixture['counts'], {
+            'classes': 3, 'ranks': 18, 'specializations': 12,
+            'seed_jobs': 36, 'narrator_cards': 24, 'ambition_steps': 18,
+            'path_combos': 33, 'trait_affinities': 24, 'rival_hooks': 18,
+            'danger_states': 18, 'gear_tier_rows': 18,
+            'frc_synergy_rows': 27})
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m.update(schema='class.unique.tlc.v0'),
+            lambda m: m['invariants'].update(automatic_corruption=True),
+            lambda m: m['classes'][0].update(name='Wartime Daughter'),
+            lambda m: m['classes'][2].update(
+                description_status='nathan_verbatim'),
+            lambda m: m['classes'][0]['consent_agency'].update(
+                romance_label=True),
+            lambda m: m['classes'][0]['consent_agency'].update(
+                refusal_final=False),
+            lambda m: m['classes'][0]['entry'].update(unlock='default'),
+            lambda m: m['classes'][1]['ranks'][3].update(standing_min=49),
+            lambda m: m['classes'][1]['specializations'].pop(),
+            lambda m: m['classes'][0]['frc_synergies'][0].update(
+                learned=True),
+            lambda m: m['classes'][1]['frc_synergies'][0].update(
+                ability_id='FRC-0071', alignment='Dark'),
+            lambda m: [r.update(alignment='Universal')
+                       for r in m['classes'][1]['frc_synergies']
+                       if r['alignment'] == 'Dark'],
+            lambda m: m['classes'][2]['gear_progression'][5].update(
+                item_refs=[{'item_id': 'WPN-1004', 'tier': 'S'}]),
+            lambda m: m['classes'][2]['gear_progression'][0][
+                'item_refs'][0].update(tier='D'),
+            lambda m: m['classes'][0]['seed_jobs'][0].update(
+                base_credits=99999),
+            lambda m: m['classes'][0]['seed_jobs'][0].update(
+                location_id='LOC032'),
+            lambda m: m['classes'][1]['seed_jobs'][0].update(
+                consent_guard='fees_buy_consent'),
+            lambda m: m['classes'][1]['narrator_cards'][0].update(
+                never=['no_hidden_modifiers']),
+            lambda m: m['classes'][2]['ambition_steps'][0].update(
+                exercise='Earn credits for the drill'),
+            lambda m: m['classes'][2]['path_combos'][0].update(
+                signature_perk_ref='PRK-SIG-CLS-15-PTH-02'),
+            lambda m: m['classes'][0]['trait_affinities'][0].update(
+                trait_id='TR999'),
+            lambda m: m['classes'][1]['corruption_attunement'].update(
+                automatic_corruption=True),
+            lambda m: m['classes'][2]['corruption_attunement'].update(
+                provenance_only=False),
+            lambda m: m['counts'].update(seed_jobs=35),
+            lambda m: m['classes'][1]['identity'].update(
+                fantasy='A magic walker between orders'),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            self.assertTrue(class_unique_tlc_errors(fixture))
+
+
 class TableManifestTests(unittest.TestCase):
     """A-038 table manifest (table.manifest.v1)."""
 
@@ -1642,6 +1780,145 @@ class TableManifestTests(unittest.TestCase):
             self.assertTrue(table_manifest_errors(fixture, existing))
         fixture = self._load()
         self.assertTrue(table_manifest_errors(fixture, set()))
+
+
+
+class CreationDefaultsTests(unittest.TestCase):
+    """A-039 creation defaults (creation.defaults.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'creation_defaults.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        self.assertEqual(creation_defaults_errors(self._load()), [])
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m.update(schema='creation.defaults.v0'),
+            lambda m: m['paths'][0]['hidden_modifiers'].update(STR=3),
+            lambda m: m['paths'][10]['hidden_modifiers'].update(EMP=0),
+            lambda m: m['paths'][0].update(modifiers_visible=True),
+            lambda m: m['paths'][0].update(flavour='STR+2 forever'),
+            lambda m: m['classes'][0].update(group='stealth'),
+            lambda m: m['classes'][0].update(name='Renamed'),
+            lambda m: m['classes'][0]['career_mapping'].append('nope'),
+            lambda m: m['perks'].pop(),
+            lambda m: m['perks'][0].update(name=m['perks'][1]['name']),
+            lambda m: [x.update(path_id='PTH-02') for x in m['perks']
+                       if x['id'] == 'PRK-SIG-CLS-01-PTH-01'],
+            lambda m: m['perks'][0].update(flavour='Gain 5 power'),
+            lambda m: m['perks'][0].update(hidden_modifiers={}),
+            lambda m: m['perks'][0].update(hidden_modifiers={'STR': 9}),
+            lambda m: m['perks'][0].update(hidden_risk='doom'),
+            lambda m: m['choice_rules'].update(choose=3),
+            lambda m: m['classes'][0].update(perk_pool=[]),
+            lambda m: m.update(class_display_order=list(
+                reversed(m['class_display_order']))),
+            lambda m: m['classes'][-1].update(name='Renamed'),
+            lambda m: m['classes'][12].update(description='Drifted.'),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            self.assertTrue(creation_defaults_errors(fixture))
+
+
+
+class ClassTlcStealthSupportTests(unittest.TestCase):
+    """A-042 class TLC stealth + support (class.tlc.stealth_support.v1)."""
+
+    def _load(self):
+        path = (Path(__file__).resolve().parents[1]
+                / 'test' / 'fixtures' / 'class_tlc_stealth_support.v1.json')
+        return json.loads(path.read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        self.assertEqual(
+            class_tlc_stealth_support_errors(self._load()), [])
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda m: m.update(schema='class.tlc.stealth_support.v0'),
+            lambda m: m['classes'][0].update(name='Veiled Operative'),
+            lambda m: m['classes'][0].update(description='Silent.'),
+            lambda m: (m['classes'][1]['ranks'].pop(),
+                       m['classes'][1]['ranks'].pop()),
+            lambda m: m['classes'][2]['seed_jobs'].pop(),
+            lambda m: m['classes'][2]['seed_jobs'][0].update(
+                id=m['classes'][0]['seed_jobs'][0]['id']),
+            lambda m: m['classes'][3]['path_combos'].pop(),
+            lambda m: m['classes'][3]['path_combos'][0].update(path='Social'),
+            lambda m: m['classes'][4]['force_synergies'][0].update(
+                ability_id='FRC-0009'),
+            lambda m: m['classes'][4]['gear_progression'].pop(),
+            lambda m: m['classes'][5].update(mastery='Mastery +5 INT'),
+            lambda m: m['classes'][5]['narrator_cards'].pop(),
+            lambda m: m['classes'][0]['trait_affinities'].pop(),
+            lambda m: m.update(counts={}),
+            lambda m: m['classes'][1].update(identity='magic scout'),
+            lambda m: m['classes'][2]['rivals'].pop(),
+            lambda m: m['classes'][3]['core_loop']['verbs'].pop(),
+            lambda m: m['classes'][4]['specializations'].pop(),
+            lambda m: m['classes'][5]['ambition_steps'].pop(),
+            lambda m: m['classes'][0]['entry']['routes'].pop(),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._load())
+            mutate(fixture)
+            self.assertTrue(class_tlc_stealth_support_errors(fixture))
+
+
+class ClassesFrontlineTests(unittest.TestCase):
+    """A-044: frontline class TLC + bounty gap-fill; mutations bite."""
+
+    def _fixture(self):
+        return json.loads((ROOT / 'test/fixtures/classes_frontline.v1.json')
+                          .read_text(encoding='utf-8'))
+
+    def test_fixture_clean(self):
+        fixture = self._fixture()
+        self.assertEqual(classes_frontline_errors(fixture), [])
+        self.assertEqual(fixture['counts']['seed_jobs'], 60)
+        self.assertEqual(fixture['counts']['ranks'], 30)
+        self.assertEqual(fixture['counts']['path_combos'], 66)
+
+    def test_mutations_bite(self):
+        import copy
+        mutations = [
+            lambda f: f['classes'][0].update(name='Warpath Marauder'),
+            lambda f: f['classes'][0].update(ranks=f['classes'][0]['ranks'][:4]),
+            lambda f: f['classes'][1]['specializations'].pop(),
+            lambda f: f['classes'][2]['jobs'].pop(),
+            lambda f: [j.update(tier='E') for j in f['classes'][2]['jobs']],
+            lambda f: f['classes'][3]['jobs'][0].update(location_id='LOC028'),
+            lambda f: f['classes'][4]['narrator_cards'].pop(),
+            lambda f: f['classes'][0]['path_combos'].pop(),
+            lambda f: f['classes'][0]['path_combos'].reverse(),
+            lambda f: f['classes'][1]['trait_affinities'].pop(),
+            lambda f: f['classes'][3]['gear_progression'][5].update(
+                item_refs=[{'item_id': 'WPN-1004', 'tier': 'S'}]),
+            lambda f: f['classes'][0]['gear_progression'][0]['item_refs'][0].update(tier='A'),
+            lambda f: f['classes'][0]['identity'].update(fantasy='Hits for 9 damage'),
+            lambda f: f['classes'][0]['identity'].update(promise='Pure STR fantasy'),
+            lambda f: f['classes'][4]['identity'].update(fantasy='Dark magic rises'),
+            lambda f: f['classes'][2]['ambition_steps'][0].update(
+                exercise='Drill for credits'),
+            lambda f: f['classes'][1]['jobs'][0].update(
+                id=f['classes'][0]['jobs'][0]['id']),
+            lambda f: f['counts'].update(seed_jobs=59),
+            lambda f: f['bounty_hunter_gap_fill'].update(path_combos=[]),
+            lambda f: f['classes'][3]['frc_synergies'][0].update(
+                ability_id='XXX-1'),
+        ]
+        for mutate in mutations:
+            fixture = copy.deepcopy(self._fixture())
+            mutate(fixture)
+            self.assertTrue(classes_frontline_errors(fixture))
+
 
 
 if __name__ == '__main__':

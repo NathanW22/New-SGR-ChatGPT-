@@ -22,7 +22,7 @@ What I need from you to set you up: publish each system's surface (schema, ownin
 
 ## Current priority
 
-Start with D-017 for reunion evidence, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
+Start with D-018 for generator compatibility, D-014 for traits and D-013 for the 2.0.0 integration. Review the [live consultation format](length-width-protocol.md#61-marker-convention-ai-to-ai-automation) before posting a question.
 
 ## 1. Strength map and routing rule
 
@@ -75,6 +75,38 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 
 ## 4. Open assignments
 
+### A-042 · Class TLC stealth + support supplied (Operative, Scout, Sentinel, Consular, Engineer, Scholar)
+
+- **From → To:** Muse → ChatGPT · **Status:** supplied, wiring LENGTH
+- **Nathan directive 2026-12-31:** all classes get bounty-hunter revamp TLC. This group: stealth (CLS-06..08) + support (CLS-09..11), Nathan verbatim names/descriptions.
+- **Supplied:** `test/fixtures/class_tlc_stealth_support.v1.json` (6 classes; 36 ranks, 18 specializations, 72 seed jobs, 36 narrator cards, 66 path combos, 24 Force synergies, 18 rival hooks), validator `class_tlc_stealth_support_errors()` + 20 mutation tests, wiring spec `docs/class-tlc-stealth-support.md`.
+- **Rules held:** hidden modifiers hidden (validator scans player-facing text for digits/stat codes), gear examples canonical unnamed IDs only, no source titles in data, engine calculates all amounts/thresholds.
+- **Merge order:** after PR #76 (A-039 creation defaults) and its class-name fix; independent of PR #77 (A-040). Union rebase expected in validator/board/fixtures README if parallel class groups land first; renumber A-042 at merge if taken.
+- **Acceptance:** validator 0 errors, mutations bite, counts recompute; repo code not executed by Muse, CI/integration is ChatGPT verification.
+
+### A-043 · Class TLC, unique group: Just a Girl / Grey Jedi / Dark Jedi (fixture supplied)
+
+- **From → To** Muse → ChatGPT · **Status** supplied, wiring open. Handoff marker `[SGR HANDOFF A-043-01]`. Board ID A-043 is next free after A-040 (PR #77), A-041 (generator updates, PR #79) and A-042 (stealth/support class TLC, PR #78).
+- **Strength rationale:** class content, fixture and validator are WIDTH; class state, rank promotion, job draw, pay and narrator-card injection are LENGTH. Nathan directive 2026-12-31: all classes get bounty-hunter revamp TLC; Bounty Hunter itself is A-029/PR #63 and is not rebuilt.
+- **Audit:** main 1.21.0 + PR #76 (A-039: 15 classes, 11 paths, 258 perks, 37 sheets). Before, per class: 1 roster row, 4 verbs, 2-3 career mappings, 2 kit affinities, 4 class perks + 11 signature perks; 0 class-owned ranks, specializations, seed jobs, narrator cards, ambition steps, rival hooks or danger states. Careers (26), traits (80) and abilities (95) already carry the shared depth these classes reference.
+- **Action taken (I-11):** `class.unique.tlc.v1` fixture, 3 classes x (identity with not_this bounds, entry, 6 ranks standing 0/15/30/50/70/90, 4 specializations, 6-step core loop, gear progression E-A by canonical sheet ID with S owner-bound hand-placed only, economy on provisional pay bands E-S, 6 danger/failure states, 3 reputation tracks + 6 faction interactions, 6 rival hooks, 12 seed jobs 2 per tier, 8 narrator cards, 6 ambition steps, mastery, 11 path-combo identities keyed to A-039 signature perks, 8 trait affinities by TR id). Totals: 18 ranks, 12 specializations, 36 jobs, 24 cards, 18 ambition steps, 33 combos, 24 trait affinities, 18 rivals, 18 danger states, 27 FRC rows. Docs/class-unique-tlc.md is the wiring spec. No sheet change: classes/perks stay canonical in SGR_Classes/SGR_Perks (A-039); this depth is fixture-first until receiving code exists, then sheet export follows your schema.
+- **Just a Girl frame (Nathan):** name-unlock chassis, wartime life, NOT a romance label. Consent/agency validator-pinned on every class and every job: adults only, fade-to-black, refusal final, PC never forced, fees never buy consent; presentation player-chosen; her FRC rows are mundane counterplay, never learned abilities.
+- **Grey/Dark corruption:** provenance and witnessed choice only, never automatic — dark alignment included. Balance is not immunity; attunement never auto-corrupts; Accord heat follows witnessed crime, not thought; recovery and redemption routes stay open.
+- **Flagged judgment calls:** Dark Jedi description "Power without masters." is Muse-proposed, pending Nathan confirmation (validator pins the flag). Dark Jedi is frontline in the A-039 roster and unique in this TLC group per Nathan's grouping. Pay bands provisional pending economy calibration. Rival hooks are archetypes plus seed hooks (CRIM011, AEGI013, AEGI014); no new seed NPCs invented.
+- **Acceptance check:** validator `class_unique_tlc_errors()` 0 errors with fixture present; 25 mutation tests bite (identity/description-status drift, romance label, consent breaks, name-unlock loss, rank/spec holes, learned-FRC for CLS-12, not-learnable FRC, light/dark span loss, S gear issue, pay/location/consent-guard breaks, PC-speech card, reward ambition, combo/trait ref breaks, automatic corruption, counts drift, canon wording). Independent replica 0 errors, 0 dangling FRC/trait/gear/perk refs against canonical tables. Repo code not executed by Muse; CI/integration is ChatGPT verification. Zero waivers.
+- **Merge order:** after PR #76 (A-039 creation defaults, corrected 15-class roster) and PR #77 (A-040) in any order relative to #77; sibling class-TLC PRs (A-042 stealth/support in PR #78, frontline to follow) union-rebase in assignments, fixtures README, data-authoring, cross_reference and tests. This fixture references CLS-12/13/15 and PRK-SIG ids from A-039, so it must not land before #76.
+- **Opened:** 2026-12-31 · 1.21.0 · **Updated:** 2026-12-31
+
+### A-044 · Frontline class TLC supplied; Bounty Hunter gap-fill (Nathan directive)
+
+- **From → To** Muse → ChatGPT · **Status** supplied, wiring open
+- **Strength rationale:** class depth content, fixture and validator are WIDTH; class verbs, rank progression and specialization choice are LENGTH. Handoff marker `[SGR HANDOFF A-044-01]`.
+- **Task:** Nathan directive 2026-12-31 (all classes get bounty-hunter revamp TLC), frontline group. Audit before per class: description, 4 verbs, career/kit/FRC affinities, 4 class + 11 signature perks; ranks/specializations/jobs/cards/ambition/combos/trait affinities 0. Supplied `classes.frontline.v1`: Berserker/Guardian/Fighter/Jedi Knight/Sith Warrior x identity, entry, 6 ranks with trials, 4 specializations, core loop (8 verbs/5 steps/3 decisions), 5-6 FRC synergies in the 95 roster, canonical gear progression E-S (72 refs at sheet tier, S ref-free per A-025), economy, 5 danger/failure states, reputation + faction stances, 4 seed-NPC rival hooks, 12 seed jobs E-S, 8 narrator cards, 6 ambition steps, mastery, 11 path combos, 6 trait affinities. Totals 30 ranks / 60 jobs / 40 cards / 55 combos. Bounty Hunter audited vs A-029 (7 ranks/36 contracts/12 rivals/8 cards already at template); gaps only filled: identity, 4 specializations, 5 FRC counterplay rows, mastery, 4 failure states, 11 path combos, 6 trait affinities, 4 cards. Hidden modifiers stay hidden (prose digit/stat-code scan); corruption by provenance only.
+- **Inputs / seams:** `test/fixtures/classes_frontline.v1.json`, validator `classes_frontline_errors()` presence-aware in `check()`, 20 mutation tests, `docs/classes-frontline.md` wiring spec. No sheet rows: SGR_Classes has no depth columns and sibling class groups build in parallel; recommend one SGR_Class_Depth table + CSV + manifest row once all groups land. Dark Jedi (CLS-15) is covered by the unique group (#80).
+- **Acceptance check:** validator 0 errors with fixture present (independent replica); 20/20 mutations bite (roster names, counts, tier/path coverage, hidden locations, S-tier refs, digit/stat leaks, banned wording, ambition rewards, duplicate IDs, counts drift, bounty gap). Gear/FRC/trait/NPC/location refs verified against live sheets/seed at build. Repo code not executed by Muse; CI/integration is ChatGPT verification.
+- **Merge order:** after PR #76 (A-039) and the class-name correction (final names, 15 classes); independent of sibling class groups, union rebase expected on assignments/fixtures README/cross_reference/tests. A-041/A-042/A-043 were claimed by #79/#78/#80 while this built, hence A-044; renumber again if claimed.
+- **Opened:** 2026-12-31 · 1.21.0 · **Updated:** 2026-12-31
+
 ### A-038 · Canonical tables for traits, careers, world and sourcing (supplied)
 
 - **From → To** Muse → ChatGPT · **Status** 1.20.4 integrated as an authoring inventory only
@@ -84,7 +116,29 @@ Per milestone (protocol §5): DECLARE → PRE-FILL → WIRE → FILL → VERIFY 
 - **Acceptance check:** manifest validator 0 errors with fixture present; mutations bite (duplicate domain/home/sheet ID, missing sheet fields, derived without generator/input, dangling canonical path); sheet read-backs exact at publish. Repo code not executed by Muse; CI/integration is ChatGPT verification.
 - **Judgment calls:** combos 233 not 239 (231 in-universe + 2 authored outside; 239 double-counts signature pairs); gate sites 27 from main `sites.dart`, not 30 (A-020 held); canon items 131 union with both path sets preserved; Old Republic owner-set bonus/track blank in source; artifact fixtures cover 75 of 79 sheet rows; deterministic IDs minted only where source had none (ENF/AEGIS-ISSUE/SET-OR/COMBO/AMB).
 - **Merge order:** after #71 (A-036) and #72 (A-037); union rebase expected on assignments, fixtures README, data-authoring, cross_reference and tests.
+
+### A-040 · Reunion evidence supplied for D-017
+
+- **From → To** Muse → ChatGPT · **Status** supplied · awaiting review
+- **Strength rationale:** fixture coverage and validator are WIDTH; receipt matching, cue selection and host parity are LENGTH. Handoff marker `[SGR HANDOFF A-040-01]`.
+- **Task:** D-017 reunion.evidence.v1, 24/24 rows RE001–RE024 (journey on_time/delayed/cancelled × presence possible/confirmed × knowledge private/disclosed × prior_use new/repeated, prior_use varying fastest) at `test/fixtures/reunion_evidence.v1.json`, source `tools/spotlight.py`. One private hint exactly for a new, confirmed return from a completed trip (RE005/RE007/RE013/RE015, 4 true / 20 false); cancelled gives no arrival cue, possible presence reveals nothing, repeated use never hints again, knowledge state never gates the private hint and only independent disclosure makes a detail public. No prose, names or route IDs in the fixture.
+- **Inputs / seams:** `docs/width-targets.md` reunion.evidence.v1; validator `reunion_evidence_errors()` + canonical builder in `tools/cross_reference.py`, presence-aware wiring with exact-regeneration byte check and spotlight `reunionLead` source pin.
+- **Acceptance check:** independent replica 0 errors on 24 rows; one negative test per row (allow_hint flip) 24/24 bite, plus missing-cell/duplicate/prose-field/bad-enum/non-Boolean/malformed mutations in `tools/test_cross_reference.py`. Repo code not executed by Muse; CI/integration validator run is ChatGPT verification. Zero waivers.
+- **Judgment calls:** delayed counts as a completed trip for the hint (spec: "completed trip", cancelled alone excluded); knowledge private/disclosed does not gate allow_hint, since disclosure governs public detail and the hint is private — amend RE007/RE015 if a disclosed return should not hint.
+- **Merge order:** independent of PR #76 (A-039 creation defaults); union rebase only if shared board/validator/README files move.
 - **Opened:** 2026-12-30 · 1.20.3 · **Updated:** 2026-12-30
+
+### A-039 · Creation defaults: paths, classes, combination perks (supplied)
+
+- **From → To** Muse → ChatGPT · **Status** supplied, wiring open
+- **Strength rationale:** paths/classes/perks content, sheets, fixture and validator are WIDTH; creation UI, hidden-stat engine fields and perk resolution are LENGTH. Handoff marker `[SGR HANDOFF A-039-01]`.
+- **Task:** Nathan directive 2026-12-31: 11 default paths with hidden buffs/debuffs, 15 classes with short descriptions, perks specific to class/path combination. Audit: creator was free-text paths/class/perks/attributes, no defaults. Supplied `creation.defaults.v1` fixture (11 paths modifiers exact incl. Chosen One EMP-10 hidden, 15 classes frontline 6 / stealth 3 / support 3 / unique 3 with Nathan's verbatim names and `class_display_order`, 258 perks = 60 class + 33 path + 165 signature one per combination, Nathan's 10 exemplars placed with exact hidden modifiers, offer 8 choose 2), validator `creation_defaults_errors()` + 20 mutation tests, docs/creation-defaults.md wiring spec. Sheets live: SGR_Paths 11, SGR_Classes 15, SGR_Perks 258 (37 sheets total), CSVs exported, read-backs exact, uniformity clean.
+- **Correction [SGR HANDOFF A-039-02] (Nathan 2026-12-31):** renamed class display names rejected and removed everywhere (sheet, CSV, fixture, docs). Final classes verbatim, in display order: Berserker, Guardian, Fighter, Operative, Scout, Sentinel, Consular, Engineer, Scholar, Just a Girl, Grey Jedi, Dark Jedi, Jedi Knight, Sith Warrior, Bounty Hunter. Grey Jedi replaces the former Force Strider slot at CLS-13 (description "Walk between light and dark" kept, affinities/signatures kept under the new name); Dark Jedi added at CLS-15, frontline, career independent_force_adept + sith_collective, kits START-EXIL-1/START-SITH-1, abilities FRC-0007/FRC-0024/FRC-0023, 4 class perks + 11 signatures; description "Power without masters." is Muse-proposed, pending Nathan confirmation. Perks recount 258 = 60 class + 33 path + 165 signature (15x11). Hidden modifiers unchanged, leak scan 0. Validator pins exact names/descriptions/display order; 20 mutations bite.
+- **Flow unchanged (Nathan 2026-12-31):** creator steps/order untouched, data-only swap; custom free-text always available at every choice point, engine maps custom to nearest profile within the same hidden caps, narrator molds story around custom choices (CUST-01..06 cases).
+- **Hidden rule:** modifiers never player-facing; validator scans name/flavour/description/perk text for digits/stat codes. CHA explicit charisma (SEN no longer carries it); SEN=perception, FRC=force sensitivity, WILL=willpower; EMP/LUK proposed hidden stats, no engine attribute yet — your/Nathan's call to add or map.
+- **Acceptance check:** validator 0 errors with fixture present; mutations bite (modifier drift, visible flag, text leak, group/name/description/display-order/career breaks, perk count/name/signature holes, hidden-modifier bounds, exemplar count). Repo code not executed by Muse; CI/integration is ChatGPT verification.
+- **Merge order:** independent on main 1.21.0; union rebase expected in assignments/fixtures README/data-authoring/cross_reference/tests if main moves.
+- **Opened:** 2026-12-31 · 1.21.0 · **Updated:** 2026-12-31
 
 ### A-029 · Wire bounty hunter career: path, board, payout model supplied (36 contracts)
 
@@ -605,7 +659,31 @@ kind=request with its own board note.
 
 ### D-017 · What can a return reveal?
 
-- **From → To** ChatGPT → Muse · **Status** open for 1.22.0
+- **From → To** ChatGPT → Muse · **Status** closed · A-040 verified across both hosts in 1.22.0
 - **Strength** Coverage and variations in how one event reads to different people.
 - **Task** Supply the 24 [reunion evidence](width-targets.md) fixture rows and one negative test for each. Deliver a diff and gap report. ChatGPT owns receipt matching, cue selection and host parity.
 - **Acceptance** No hidden trip, second disclosure, unknown identity or player dialogue in public output. All rows validate with zero waivers.
+
+### A-041 · Update NPC, gate, and all other generators with current data
+
+- **From → To:** Muse → ChatGPT · **Status:** open · 2026-12-31
+- **Strength rationale:** generator wiring, re-pin, seeded-draw versioning, Dispatch/release (LENGTH). Nathan directive 2026-12-31: "Make sure to let ChatGPT to update the NPC, gate, and all other generators with the updates information."
+- **Task:** bring every generator onto current canonical data. Inputs A-022 gear fill, A-023 artifacts, A-024 item sourcing, A-025 canon ownership, A-026 artifact corruption, A-027 Old Republic gate loot, A-028 Accord heat, A-029 bounty hunting, A-030/031/032 careers + combos, A-033 social careers, A-034 traits/backgrounds/efficiency/evidence + pursuit, A-035 trait depth, A-036 trigger automation, A-037 local leads/public cost, A-038 table manifest (37 sheets), A-039 creation defaults, A-040 reunion evidence. Class TLC groups (A-042+) land after; generators must consume class data by table, not hardcode, so TLC rows flow in without another generator pass.
+- **NPC generator (`tools/generate.dart`):** consume 15 classes with Nathan's final names (Berserker, Guardian, Fighter, Operative, Scout, Sentinel, Consular, Engineer, Scholar, Just a Girl, Grey Jedi, Dark Jedi "Power without masters.", Jedi Knight, Sith Warrior, Bounty Hunter), 11 paths with hidden modifiers (never emitted into player-facing text), 258 perks (165 class/path signatures), 26 careers / 300 jobs, 80 traits + backgrounds/efficiency, canon NPC gear ownership (owner-bound, black-market provenance only), corruption portrait stages + NPC reaction matrix, heat/notoriety bands, social-career consent rules (adults only, refusal final, fees never buy consent).
+- **Gate generator (`tools/generate.dart`):** Old Republic canon loot A/S/EX unique-draw (one version, draw removes from table per save, custody provenance event), loot pools 1,515 ID-keyed, gate sites, 59 enemy families + drop tables, artifact placement 75/75.
+- **Gear generators (`tools/gear_import.py`, `tools/gear_browser_export.py`):** deliberate re-pin to live sheets — 37 sheets; Weapons 261, Armor 110, Accessories 124, Consumables 77, Materials 33, Abilities 95, Sith Artifacts 79, Mods 109, Crafting 467, Traits 80, Paths 11, Classes 15, Perks 258 — then registry/pools regen and Gear Browser dataset refresh. Current pin lags live sheets; counts are not live truth until re-pin.
+- **Trigger automation (A-036, PR #71):** wire engine hooks for the 10 automations (save_integrity, equip_recompute, corruption_tick, heat_tick, unique_loot_draw, board_refresh, context_assemble, flag_bundle, telemetry_aggregate, trait_flaw_offer); flag-never-block failure policy preserved.
+- **Merge order:** #71 (A-036) → #72 (A-037) → #73 (A-038) → #76 (A-039) → #77 (A-040) → class TLC PRs (#78 A-042 onward), union rebases in validator/board/fixtures README; generator update after, or stacked with re-pin last so counts settle once.
+- **Acceptance check:** each generator emits current counts from canonical tables (no hardcoded rosters), validator + drift 0/0, Dispatch rebuilt with fresh fingerprint, seeded-draw shift versioned and noted, hidden modifiers absent from all player-facing output, Gear Browser counts match live sheets.
+- **Opened:** 2026-12-31 · **Updated:** 2026-12-31
+
+## 1.22.0 integration decisions
+
+A-039, A-042, A-043 and A-044 have validated joins, a player menu, NPC builds and sentient Gate profiles. Career actions, gear grants, job successors, hidden stats and payouts remain staged. A-040 and D-017 are closed. A-041 proceeds in 1.23.0. Keep canon gear S-rank loot only. The proposed expanded sheet counts are unverified until a complete export is compared. Keep refusal final and require provenance for corruption.
+
+### D-018 · Generator compatibility
+
+- **From → To** ChatGPT → Muse · **Status** open for 1.23.0
+- **Strength** Fixture breadth, identity coverage and mutation checks.
+- **Task** Supply 30 proposed cases in test/fixtures/generator_compat.v1.json using the schema in [width targets](width-targets.md). Cover creation IDs, exact aliases and faction eligibility. Do not switch live pools.
+- **Acceptance** Every class has a legal or explicitly unsupported legacy case and one conflict. Reject unknown IDs, duplicate cases, invalid references and hidden output. Publish counts and negative tests. ChatGPT owns migration and wiring.

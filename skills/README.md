@@ -70,3 +70,5 @@ See the [revision catalog](../docs/SKILLS.md) for preserved source and stamps. R
 See [public incident rotation](public-rotation.md) for the incident compiler and paired efficiency inputs.
 
 For independent travel use [the route contract](../docs/transit.md) and tools/transit_demo.py. The portable-host archive records the resolver, scenario source, rules and validation tests.
+
+For the 1.22 creation menu run `python3 skills/class_options_122.py` and then repeat with `--verify`. The class-options-1220 recipe pins four fixture inputs, the role and path preferences, and the generated Dart output. Use [the preview contract](../docs/creation-defaults.md) and [the returning contact rules](../docs/reunions.md).

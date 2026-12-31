@@ -37,9 +37,9 @@ def freeze(name, target, source, files, method, roles, uses=(), kind='interface'
         files = list(dict.fromkeys([*files, 'tools/pursuits.py', 'tools/transit.py', 'tools/trait_lab.py', 'test/fixtures/trait_bank.v1.json']))
     if 'tools/public_events.py' in files and target!='assets/public_events.json':
         files=list(dict.fromkeys([*files,'tools/trigger_automation.py','assets/public_events.json']))
-    spec = dict(name=name+'-1210', kind=kind, tool='Dart 3.14.4 and Python 3',
+    spec = dict(name=name+'-1220', kind=kind, tool='Dart 3.14.4 and Python 3',
                 method=method, roles=roles, uses=list(uses), provenance='source',
-                settings=dict(paths=files, source=source, target=target, release='1.21.0'))
+                settings=dict(paths=files, source=source, target=target, release='1.22.0'))
     return record(vault, spec, pair(root/target), pair(root/source), [pair(root/f) for f in files])
 
 
@@ -75,7 +75,7 @@ freeze('dispatch-fingerprint','tools/dispatch_fingerprint.json','tools/refresh_d
 
 web = freeze('npc-web','docs/SGR-NPC-Compiler.html','tools/preview/build_contacts.py',
              ['tools/preview/'+f for f in ['npc-original.html','web_contacts.dart','npc-web.js','factions.dart']]+core,
-             'Run python3 tools/preview/build_contacts.py to include additive faction choices and the existing network generator.',
+             'Run python3 tools/preview/build_contacts.py for the shared build selector, class and path locks, specialty choices and existing network generator.',
              {'mechanics':'Seed-compatible locked NPC generation.'},
              [parent('npc-web-1201@','mechanics','Preserve age-scaled networks and contextual inventories.')])
 screen = freeze('contact-screen','tools/preview/contacts.html','tools/contacts.dart',
@@ -142,10 +142,14 @@ freeze('trait-bank','test/fixtures/trait_bank.v1.json','skills/trait_bank_121.py
         'examples/trait_milestone.json','examples/trait_draft.json','examples/trait_quote.json'],
        'Run python3 -B skills/trait_bank_121.py then --verify. Run the trait lab tests and check every incident link.',
        {'data':'Validated background, milestone and efficiency cards with source, resolver and reproduction examples.'},kind='data')
+freeze('class-options','lib/core/class_options.dart','skills/class_options_122.py',
+       ['skills/class_roles_122.json']+['test/fixtures/'+n+'.v1.json' for n in ('creation_defaults','class_unique_tlc','classes_frontline','class_tlc_stealth_support')],
+       'Run python3 skills/class_options_122.py and repeat with --verify. Validate the public menu and faction locks.',
+       {'data':'Join the exact creation roster and publish only labels, identities and perk membership.'},kind='data')
 freeze('portable-host','tools/sgr-host-linux-x64','tools/build_host.py',
-       ['tools/test_transit.py','tools/transit_demo.py','docs/transit.md','docs/start-here.md','tools/test_trigger_automation.py','tools/test_rotation.py','test/fixtures/trigger_automation.v1.json',
+       ['lib/creator.dart','test/class_build_test.dart','tools/test_class_menu.py','tools/test_reunions.py','test/reunions_test.dart','test/fixtures/reunion_evidence.v1.json','docs/reunions.md','docs/creation-defaults.md','tools/test_transit.py','tools/transit_demo.py','docs/transit.md','docs/start-here.md','tools/test_trigger_automation.py','tools/test_rotation.py','test/fixtures/trigger_automation.v1.json',
         'test/fixtures/local_leads.v1.json','test/fixtures/intervention_time.v1.json',
-        'test/fixtures/table_manifest.v1.json','tools/host.dart','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.21.0.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
+        'test/fixtures/table_manifest.v1.json','tools/host.dart','tools/trait_lab.py','test/fixtures/trait_bank.v1.json','test/fixtures/canon_ownership.v1.json','tools/gear_browser_export.py','test/fixtures/sheet_export.json','test/fixtures/sheet_export.stamp.json','tools/impressions.py','tools/workshop_archive.py','tools/public_events.py','tools/encounters.py','assets/public_events.json','tools/package_release.py','tools/recovery.py','tools/update_game.py','tools/backfill.py','tools/continuity_trial.py','tools/narrator_flags.py','test/fixtures/narrator_flags.json','lib/narrator.dart','tools/appearance.py','tools/portrait_brief.py','tools/asset_bridge.py','tools/portrait_view.py','tools/release_check.py','tools/ambitions.py','tools/population_trial.py','tools/social_life.py','tools/world_sim.py','tools/journeys.py','tools/spotlight.py','tools/capabilities.py','docs/engine/1.22.0.json','lib/play.dart','tools/portable.py','tools/casebook.py','tools/preview/casebook.html','tools/decision.dart','tools/decision.py','tools/campaign_handoff.py','tools/campaign_save.py','tools/brief.dart','tools/local_host.py','tools/chat_entry.py','tools/story_forge.dart','tools/contacts.dart','tools/relay.dart','tools/contact_network.dart',
         'tools/contact_web.dart','tools/verify_update.dart','tools/generate.dart','tools/campaign_check.dart',
         'pubspec.yaml','pubspec.lock','tools/HOST-LICENSES.txt','lib/narrator.dart',*core],
        'On Linux x64 run flutter pub get with the locked packages and python3 tools/build_host.py using Dart 3.14.4. Retain original binary for byte identity.',

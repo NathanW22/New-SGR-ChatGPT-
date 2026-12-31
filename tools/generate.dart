@@ -1,3 +1,4 @@
+import '../lib/core/creation_preview.dart';
 import '../lib/core/gate_dossier.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -22,6 +23,10 @@ Future<void> main(List<String> args) async {
     }
     final input =
         jsonDecode(await stdin.transform(utf8.decoder).join()) as RecordMap;
+    if (args.contains('--creation')) {
+      stdout.writeln(jsonEncode(creationPreview(input)));
+      return;
+    }
     final request = input['request'] as RecordMap;
     final location = request['locationId'] as String;
     final residents = List<RecordMap>.from(input['residents'] ?? []);

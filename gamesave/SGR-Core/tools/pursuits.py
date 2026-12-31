@@ -131,6 +131,9 @@ def advance(r, old, action, occupied, transit=None):
             continue
         if who in current:
             stamp(row,'met',now,action,'confirmed scene entry')
+            receipt = reunion_receipt(r, who, row)
+            if receipt:
+                row['reunion'] = receipt
             continue
         arrived=None
         if who not in occupied and safe(before.get(who)) and not (travel and who in travel.personal):
@@ -184,10 +187,21 @@ def validate(r):
     w=r['world_sim']
     if not w.get('pursuits'):
         return
+    by_actor = {}
+    for event in w["events"]:
+        if event.get("kind") in ("scene_entry","arrival"):
+            by_actor.setdefault(event["npc"],[]).append(event)
     origins = {(e['npc'],e['action']): e['location'] for e in w['events']
                if e.get('kind')=='scene_entry'}
     for who,row in w['pursuits'].items():
         proof=row['proof']
+        if 'reunion' in row:
+            receipt=row['reunion']
+            require(row['state']=='met' and isinstance(receipt,dict)
+                    and origins.get((who,row['action']))==row['place']
+                    and receipt==reunion_receipt(r,who,row,by_actor.get(who,[]))
+                    and receipt['turn']<=r['clock_state']['turn'],
+                    'Invalid reunion receipt')
         require(who in w.get('encounters',{}) and row['motive'] in MOTIVES.values()
                 and origins.get((who,row['origin']))==row['place']
                 and proof['deed'] in ('brutality','intimidation')
@@ -211,19 +225,53 @@ def validate(r):
                 'Invalid pursuit ledger')
 
 
+def reunion_receipt(r, who, row, events=None):
+    """Freeze a private approach at entry. A trip must end at this meeting."""
+    w = r['world_sim']
+    if events is None:
+        events = w['events']
+    entry = next((e for e in reversed(events) if e['kind']=='scene_entry'
+                  and e['npc']==who and e['action']==row['action']), None)
+    if not entry or entry['location'] != row['place'] or row['action']==row['origin']:
+        return None
+    cue = dict(turn=entry['turn'], day=entry['day'],
+               approach=decision(row['motive'],row['proof']['basis'],True))
+    arrivals = [e for e in events if e['kind']=='arrival' and e['npc']==who
+                and row['since'] <= e['minute'] <= row['changed']]
+    matched = [e['leg'] for e in arrivals if e['leg']['purpose']==row['id']]
+    if matched:
+        last = matched[-1]
+        routes = w['transit']['routes']
+        if (arrivals[-1]['leg'] != last or routes[last['edge']]['to'] != row['place']
+                or any(leg['depart'] < row['since'] for leg in matched)):
+            return None
+        cue.update(arrival=last['pin'], journey='delayed' if any(
+            leg['delay'] for leg in matched) else 'on_time')
+    return cue
+
+
+def allows_reunion(journey, confirmed, used):
+    return confirmed and not used and journey in ('local','on_time','delayed')
+
+
 def hook(r, who):
-    """The host gets a cue only on a confirmed reunion or a local opportunity."""
-    row=r.get('world_sim',{}).get('pursuits',{}).get(who)
+    """The immutable entry turn is the use boundary. A preview cannot spend it."""
+    w = r.get('world_sim',{})
+    row = w.get('pursuits',{}).get(who)
     if not row:
         return
-    if row['state']=='met' and who in cast(r):
-        if r['world_sim']['encounters'][who]['entry']['action']==row['action']:
-            cue=dict(status='met', approach=decision(row['motive'],row['proof']['basis'],True))
-            if 'transit' in r['world_sim']:
-                legs=[e['leg'] for e in r['world_sim']['events'] if e['kind']=='arrival'
-                      and e['npc']==who and e['leg']['purpose']==row['id']]
-                if legs:
-                    cue['journey']='delayed en route' if any(x['delay'] for x in legs) else 'travelled to check the lead'
+    if row['state']=='met':
+        receipt = row.get('reunion')
+        if not receipt:
+            return
+        entry = w['encounters'][who]['entry']
+        confirmed = (who in cast(r) and entry['action']==row['action']
+                     and row['place']==r['context_pack']['loc'])
+        journey = receipt.get('journey','local')
+        if allows_reunion(journey,confirmed,receipt['turn']!=r['clock_state']['turn']):
+            cue = dict(status='met', approach=receipt['approach'])
+            if journey!='local':
+                cue['journey']='delayed en route' if journey=='delayed' else 'travelled to check the lead'
             return cue
     if row['state']=='window' and row['place']==r['context_pack']['loc']:
         from public_events import blocked

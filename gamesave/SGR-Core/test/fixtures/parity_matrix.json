@@ -135,6 +135,8 @@
   "intel_cases_bundled": false,
   "dispatch_closure_sources": [
    "lib/core/civic.dart",
+   "lib/core/class_build.dart",
+   "lib/core/class_options.dart",
    "lib/core/contact_web.dart",
    "lib/core/corellia.dart",
    "lib/core/factions.dart",

@@ -1,5 +1,6 @@
 /// Checkpoint-local choices shared by Play, the narrator and the portable host.
 import 'scene_brief.dart';
+import 'spotlight.dart' show reunionLeads;
 import 'contact_book.dart';
 import 'faction_ledger.dart';
 
@@ -539,6 +540,8 @@ Brief actionPlan(Brief snapshot, {bool host = false, String? writeIn}) {
     if (free != null) 'writeIn': {...free, 'label': writeIn},
     if (host)
       'hostOnly': {
+        if (reunionLeads(r) case final leads when leads.isNotEmpty)
+          'reunions': leads,
         'sources': refs,
         'rejected': rejected,
         'eventIds': [

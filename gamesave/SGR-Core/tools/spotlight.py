@@ -44,24 +44,28 @@ def notes(r,ids):
         brief=dict(intent=actor['goal'])
         encounter=recall(r,who)
         if encounter:
+            away=encounter.get('changesWhileAway')
+            if away and 'accolades' in away:
+                away['accolades']=away['accolades'][-2:]
             brief['encounter']=encounter
         from impressions import view as impression
+        from pursuits import hook
+        lead=hook(r,who)
+        returning=bool(lead and lead['status']=='met')
         belief=impression(s,who)
         if belief:
             brief['impression']=dict(belief)
-            if r.get('world_sim',{}).get('journeys',{}).get(who):
+            if returning and r.get('world_sim',{}).get('journeys',{}).get(who):
                 if trait_bank is None:
                     from trait_lab import read as read_traits
                     trait_bank=read_traits()
                 cue=trait_bank.spotlight(r,who,belief)
                 if cue:
                     brief['earnedApproach']=cue
-            previous=encounter.get('beforeEntry')
+            previous=encounter.get('beforeEntry') if encounter else None
             if previous:
                 brief['impression']['newSinceMeeting']=belief['evidence']['learned']>previous['turn']
-        from pursuits import hook
-        lead=hook(r,who)
-        if lead and lead['status']=='met':
+        if returning:
             brief['reunionLead']=lead
         if goal:
             brief['longTermAim']=goal
@@ -77,6 +81,7 @@ def notes(r,ids):
         journey=outlook(r,who)
         if journey:
             brief['pursuit']={k:journey[k] for k in ('project','completed_projects','accolades','plan')}
+            brief['pursuit']['accolades']=journey['accolades'][-2:]
         impacts=cues(s,who)
         if impacts:
             brief['reaction']=impacts[-1]

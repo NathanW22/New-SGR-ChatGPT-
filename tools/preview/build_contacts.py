@@ -15,8 +15,63 @@ swap(key, "if(!locks.faction&&eligible.some(k=>!extraFactions[k])){for(let j=eli
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)/'bridge.js'
     subprocess.run(['dart','compile','js','-O2','--no-source-maps',str(p/'web_contacts.dart'),'-o',str(path)],check=True)
-    swap('<script>const rows=',"""<!-- SGR 1.20.1 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
+    swap('<script>const rows=',"""<!-- SGR 1.22.0 • npc-web | Preserved original controls and rolls. Build source in tools/preview/build_contacts.py. -->
 <script>"""+(p/'npc-web.js').read_text()+"\n"+path.read_text().replace('</script','<\\/script')+"\n</script><script>const rows=")
+swap("fields[key]=e;return e", "e.setAttribute('aria-label',label);fields[key]=e;return e")
+swap("function generate(seed,locks={},scene={}){", """function buildRequest(op,params={}){
+ const reply=JSON.parse(resolveNetwork(JSON.stringify({op,...params})))
+ if(reply.error)throw Error(reply.error)
+ return reply
+}
+const buildMenu=buildRequest('menu')
+function generate(seed,locks={},scene={}){
+ locks=buildRequest('locks',{locks})
+ const jobs=k=>{
+  const all=catalog[k].classes,id=locks.classId
+  if(k==='PREC'&&(id||locks.pathId||locks.secondaryPathId))return []
+  if(!id)return all
+  if(!locks.class&&all.includes(buildMenu.classes[id]))return [buildMenu.classes[id]]
+  return all.filter(job=>buildMenu.roles[id].includes(job))
+ }
+""")
+swap("(!locks.class||catalog[k].classes.includes(locks.class))","(jobs(k).length&&(!locks.class||jobs(k).includes(locks.class)))")
+swap("const cls=get('class',r.classes)", "const cls=get('class',jobs(faction))")
+swap("Progression:{class:cls,level", "Progression:{class:cls,...(non?{}:buildRequest('build',{seed:String(seed),job:cls,sex,locks})),level")
+swap("'class','Class',","'class','Occupation',")
+swap("field('locks','stage','Membership stage',stages);","""field('locks','stage','Membership stage',stages)
+field('locks','classId','Class',Object.entries(buildMenu.classes))
+field('locks','pathId','First path',Object.entries(buildMenu.paths))
+field('locks','secondaryPathId','Second path',Object.entries(buildMenu.paths))
+field('locks','perkId','First specialty',[])
+field('locks','secondPerkId','Second specialty',[])
+function buildChoices(){
+ const cls=fields.classId, first=fields.pathId, second=fields.secondaryPathId
+ const f=fields.faction.value, job=fields.class.value
+ for(const option of cls.options){
+   const id=option.value
+   option.disabled=!!id&&(f==='PREC'||(id==='CLS-12'&&fields.sex.value==='Male')||
+       (job?!buildMenu.roles[id].includes(job):!!f&&!catalog[f].classes.some(v=>buildMenu.roles[id].includes(v))))
+ }
+ if(cls.selectedOptions[0]?.disabled)cls.value=''
+ for(const opt of second.options)opt.disabled=!!opt.value&&opt.value===first.value
+ if(first.value===second.value)second.value=''
+ const enabled=cls.value&&first.value
+ const rows=enabled?buildRequest('preview',{input:{classId:cls.value,pathId:first.value}}).perks:[]
+ for(const key of ['perkId','secondPerkId']){
+  const select=fields[key], saved=select.value
+  select.replaceChildren(new Option(enabled?'Automatic':'Choose class and first path',''))
+  for(const row of rows)select.add(new Option((row.signature?'★ ':'')+row.name,row.id))
+  if(rows.some(row=>row.id===saved))select.value=saved
+  select.disabled=!enabled
+ }
+ if(fields.perkId.value===fields.secondPerkId.value)fields.secondPerkId.value=''
+ for(const opt of fields.secondPerkId.options)opt.disabled=!!opt.value&&opt.value===fields.perkId.value
+}
+for(const key of ['sex','class','pathId','classId','perkId'])fields[key].onchange=buildChoices
+buildChoices();
+""")
+swap("fields.faction.onchange=updateClasses;", "fields.faction.onchange=()=>{updateClasses();buildChoices()};")
+swap("updateClasses();roll()", "updateClasses();buildChoices();roll()")
 swap("field('advanced','name','Name');","field('locks','knownContacts','Known contacts',null,'number');fields.knownContacts.min=0;fields.knownContacts.max=80;fields.knownContacts.placeholder='Automatic by age';field('advanced','name','Name');")
 swap("['age','CRP'].includes(k)","['age','CRP','knownContacts'].includes(k)")
 swap("current=generate(++serial,locks);","""current=generate(++serial,locks);

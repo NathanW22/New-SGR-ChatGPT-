@@ -1,6 +1,6 @@
 # Narrator contract — one statement (Batch 3)
 
-> Stamp: last reviewed against main 1.21.0+43 (4b9f5c1), 2026-12-31.
+> Stamp: last reviewed against main 1.22.0+44 (7db4089), 2026-12-31.
 
 This is the single narrator contract. It supersedes the three divergent
 statements that grew up separately: the sandbox `narrativePolicy`
@@ -122,3 +122,7 @@ Check the [private impression](impressions.md) before writing the return. An all
 ## Local pursuit and timing · 1.20.3
 
 Use [host-only openings](pursuits.md) to prepare optional encounters. Wait for confirmed presence before using a reunion cue. Never reveal a private lead, promise an attack or recalculate the engine’s quoted time.
+
+## Reunion cue
+
+Use the [entry-turn contract](reunions.md). A private approach expires with the entry turn. Keep old memories and independent disclosures separate from a new arrival.

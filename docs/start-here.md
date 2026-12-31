@@ -4,6 +4,10 @@ Upload this one complete ZIP in a new file-enabled chat and say **Load SGR and r
 
 Before development read `gamesave/SGR-Core/docs/length-width-protocol.md`, `gamesave/SGR-Core/skills/README.md` and `gamesave/SGR-Core/docs/assignments.md`. During play use only engine results. Omit absent numbers or request resolution. Never supply the player's speech. If a result seems wrong, honor it and use optional top-level `flags` on the confirmed scene proposal. Keep the local review log out of story and exports. See `gamesave/SGR-Core/docs/narrator-flags.md`.
 
+## 1.22.0 · Returning contacts
+
+Read [the reunion contract](gamesave/SGR-Core/docs/reunions.md) before narrating a returning contact. Check private spotlight once per scene entry. The engine supplies a verified approach on the first shared turn. Keep the underlying journey private unless separately revealed. The [creation preview](gamesave/SGR-Core/docs/creation-defaults.md) offers compatible perks. Lock the class, either path or either specialty when generating an NPC. Sentient Gate occupants use the same rules.
+
 ## 1.21.0 · A way back
 
 Use [independent journeys](gamesave/SGR-Core/docs/transit.md) to register established routes and personal commitments. NPCs with a motive and a lead can travel to the last place they met the player. Keep private travel and uncertainty intact. A possible meeting requires separate cast confirmation. Try `python3 -B SGR.py transit demo` in a portable game for four disposable histories.

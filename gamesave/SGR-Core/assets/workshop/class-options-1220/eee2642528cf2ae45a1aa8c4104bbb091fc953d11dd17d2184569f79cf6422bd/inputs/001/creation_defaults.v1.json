@@ -1,0 +1,4855 @@
+{
+ "schema": "creation.defaults.v1",
+ "source": "A-039 WIDTH pre-fill (Nathan directive 2026-12-31; class-name correction same day)",
+ "revision": "2026-12-31",
+ "status": "provisional_fixture_no_runtime_read",
+ "audit": {
+  "creator_today": "lib/creator.dart free-text two paths + class + custom perks + free-text attributes; no defaults, no perk pools",
+  "engine_attributes": [
+   "strength",
+   "agility",
+   "endurance",
+   "reflexes",
+   "intelligence",
+   "perception",
+   "willpower",
+   "charisma",
+   "engineering",
+   "force sensitivity",
+   "force control",
+   "combat aptitude"
+  ],
+  "stat_reconciliation": "CHA is explicit charisma (SEN no longer carries charisma); SEN maps perception; FRC maps force sensitivity (force control unchanged); EMP and LUK are proposed hidden stats with no engine attribute yet",
+  "careers": 26,
+  "traits": 80,
+  "backgrounds": 12,
+  "starting_kits": 48
+ },
+ "stat_codes": {
+  "STR": {
+   "engine": "strength",
+   "hidden": true
+  },
+  "AGI": {
+   "engine": "agility",
+   "hidden": true
+  },
+  "INT": {
+   "engine": "intelligence",
+   "hidden": true
+  },
+  "CHA": {
+   "engine": "charisma",
+   "hidden": true
+  },
+  "ENG": {
+   "engine": "engineering",
+   "hidden": true
+  },
+  "SEN": {
+   "engine": "perception",
+   "hidden": true
+  },
+  "FRC": {
+   "engine": "force sensitivity",
+   "hidden": true
+  },
+  "EMP": {
+   "engine": "empathy (proposed hidden stat; no engine attribute yet)",
+   "hidden": true
+  },
+  "WILL": {
+   "engine": "willpower",
+   "hidden": true
+  },
+  "LUK": {
+   "engine": "luck (proposed hidden stat; no engine attribute yet)",
+   "hidden": true
+  }
+ },
+ "hidden_modifier_policy": {
+  "rule": "path buffs/debuffs are engine-only: never shown in creation UI, character sheet, narration, or narrator brief numbers",
+  "player_facing_fields": [
+   "name",
+   "flavour",
+   "description",
+   "identity"
+  ],
+  "validator": "creation_defaults_errors scans every player-facing string for digits, stat codes and signed numbers",
+  "chosen_one_cost": "EMP-10 preserved exactly as Nathan specified; felt in play, never displayed"
+ },
+ "choice_rules": {
+  "flow": "creator flow unchanged (Nathan 2026-12-31): same steps, same order; only the data to choose from is tweaked",
+  "pick": "one default path + one class from the supplied data, or a custom free-text entry at every choice point",
+  "custom_always_available": true,
+  "perk_pool_offered": "1 signature (combination) + 4 class + 3 path = 8",
+  "choose": 2,
+  "exclusivity": "signature perks exist only for their exact class/path combination; class perks require the class; path perks require the path",
+  "traits_interaction": "perks grant approaches/effect tokens, not percent discounts; trait points and the approved 25 percent cap are untouched",
+  "respec": "perk re-pick follows trait respec routes (A-035); signature perk re-derives if class or path changes"
+ },
+ "correction": {
+  "rule": "Nathan 2026-12-31 rejected renamed class display names: class names are his verbatim list, no renaming; the former Force Strider slot (CLS-13) is Grey Jedi and Dark Jedi (CLS-15) is added",
+  "dark_jedi_description": "proposed by Muse, pending Nathan confirmation",
+  "ids_stable": "CLS-01..CLS-14 keep their IDs; Dark Jedi mints CLS-15"
+ },
+ "class_display_order": [
+  "CLS-01",
+  "CLS-02",
+  "CLS-03",
+  "CLS-06",
+  "CLS-07",
+  "CLS-08",
+  "CLS-09",
+  "CLS-10",
+  "CLS-11",
+  "CLS-12",
+  "CLS-13",
+  "CLS-15",
+  "CLS-04",
+  "CLS-05",
+  "CLS-14"
+ ],
+ "paths": [
+  {
+   "id": "PTH-01",
+   "name": "Violence",
+   "flavour": "Some doors open. Yours come off the hinges.",
+   "identity": "solves_rooms_by_ending_them",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "mandalorian_warrior",
+    "crime_enforcer",
+    "soldier_trooper"
+   ],
+   "trait_affinities": [
+    "BG0003"
+   ],
+   "perk_pool": [
+    "PRK-PTH-01-1",
+    "PRK-PTH-01-2",
+    "PRK-PTH-01-3"
+   ]
+  },
+  {
+   "id": "PTH-02",
+   "name": "Social",
+   "flavour": "Every room is a negotiation you have already started winning.",
+   "identity": "wins_before_weapons",
+   "hidden_modifiers": {
+    "CHA": 2
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "diplomat",
+    "entertainer",
+    "merchant_trader",
+    "companion"
+   ],
+   "trait_affinities": [
+    "BG0010",
+    "BG0008"
+   ],
+   "perk_pool": [
+    "PRK-PTH-02-1",
+    "PRK-PTH-02-2",
+    "PRK-PTH-02-3"
+   ]
+  },
+  {
+   "id": "PTH-03",
+   "name": "Mystery",
+   "flavour": "Every locked thing is a question with a price.",
+   "identity": "questions_with_prices",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "archaeologist",
+    "covert_operative",
+    "aegis_agent"
+   ],
+   "trait_affinities": [
+    "BG0001",
+    "BG0009"
+   ],
+   "perk_pool": [
+    "PRK-PTH-03-1",
+    "PRK-PTH-03-2",
+    "PRK-PTH-03-3"
+   ]
+  },
+  {
+   "id": "PTH-04",
+   "name": "Chaos",
+   "flavour": "Plans are what happens to other people.",
+   "identity": "improvisation_as_doctrine",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "smuggler",
+    "gambler",
+    "pilot"
+   ],
+   "trait_affinities": [
+    "BG0011"
+   ],
+   "perk_pool": [
+    "PRK-PTH-04-1",
+    "PRK-PTH-04-2",
+    "PRK-PTH-04-3"
+   ]
+  },
+  {
+   "id": "PTH-05",
+   "name": "Power",
+   "flavour": "Take hold: of the Force, the rank, the room.",
+   "identity": "leverage_taken_not_given",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "jedi_order",
+    "sith_collective",
+    "state_officer"
+   ],
+   "trait_affinities": [
+    "BG0010"
+   ],
+   "perk_pool": [
+    "PRK-PTH-05-1",
+    "PRK-PTH-05-2",
+    "PRK-PTH-05-3"
+   ]
+  },
+  {
+   "id": "PTH-06",
+   "name": "Roleplay",
+   "flavour": "Become whoever the moment needs. Feel it, too.",
+   "identity": "becoming_as_craft",
+   "hidden_modifiers": {
+    "EMP": 2
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "entertainer",
+    "companion",
+    "covert_operative",
+    "diplomat"
+   ],
+   "trait_affinities": [
+    "BG0008",
+    "BG0002"
+   ],
+   "perk_pool": [
+    "PRK-PTH-06-1",
+    "PRK-PTH-06-2",
+    "PRK-PTH-06-3"
+   ]
+  },
+  {
+   "id": "PTH-07",
+   "name": "Stealth",
+   "flavour": "Unseen is unshot.",
+   "identity": "absence_as_armor",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "covert_operative",
+    "scout_ranger",
+    "bounty_hunter"
+   ],
+   "trait_affinities": [
+    "BG0003",
+    "BG0009"
+   ],
+   "perk_pool": [
+    "PRK-PTH-07-1",
+    "PRK-PTH-07-2",
+    "PRK-PTH-07-3"
+   ]
+  },
+  {
+   "id": "PTH-08",
+   "name": "Codebreaker",
+   "flavour": "Systems confess, if you ask them correctly.",
+   "identity": "systems_confess",
+   "hidden_modifiers": {
+    "INT": 2,
+    "SEN": 5
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "slicer",
+    "droid_specialist",
+    "engineer_crafter"
+   ],
+   "trait_affinities": [
+    "BG0009",
+    "BG0004"
+   ],
+   "perk_pool": [
+    "PRK-PTH-08-1",
+    "PRK-PTH-08-2",
+    "PRK-PTH-08-3"
+   ]
+  },
+  {
+   "id": "PTH-09",
+   "name": "Balance",
+   "flavour": "Neither flood nor drought. The held breath.",
+   "identity": "the_held_breath",
+   "hidden_modifiers": {
+    "FRC": 2,
+    "SEN": 5
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "independent_force_adept",
+    "jedi_order",
+    "medic"
+   ],
+   "trait_affinities": [
+    "BG0008"
+   ],
+   "perk_pool": [
+    "PRK-PTH-09-1",
+    "PRK-PTH-09-2",
+    "PRK-PTH-09-3"
+   ]
+  },
+  {
+   "id": "PTH-10",
+   "name": "Scholar",
+   "flavour": "Knowledge first. Then the door it opens.",
+   "identity": "knowledge_before_doors",
+   "hidden_modifiers": {
+    "SEN": 2,
+    "INT": 5
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "archaeologist",
+    "diplomat",
+    "engineer_crafter"
+   ],
+   "trait_affinities": [
+    "BG0001",
+    "BG0007"
+   ],
+   "perk_pool": [
+    "PRK-PTH-10-1",
+    "PRK-PTH-10-2",
+    "PRK-PTH-10-3"
+   ]
+  },
+  {
+   "id": "PTH-11",
+   "name": "Chosen One",
+   "flavour": "The story bends around you. It rarely asks first.",
+   "identity": "destiny_with_a_cost",
+   "hidden_modifiers": {
+    "LUK": 5,
+    "AGI": 5,
+    "INT": 5,
+    "CHA": 5,
+    "EMP": -10,
+    "ENG": 5,
+    "FRC": 5
+   },
+   "modifiers_visible": false,
+   "career_affinities": [
+    "jedi_order",
+    "independent_force_adept",
+    "pilot"
+   ],
+   "trait_affinities": [
+    "BG0011"
+   ],
+   "perk_pool": [
+    "PRK-PTH-11-1",
+    "PRK-PTH-11-2",
+    "PRK-PTH-11-3"
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "id": "CLS-01",
+   "name": "Berserker",
+   "original_name": "Berserker",
+   "group": "frontline",
+   "description": "Raging storm. Demolish everything.",
+   "verbs": [
+    "charge",
+    "sunder",
+    "intimidate",
+    "endure"
+   ],
+   "career_mapping": [
+    "mandalorian_warrior",
+    "crime_enforcer",
+    "soldier_trooper"
+   ],
+   "kit_affinities": [
+    "START-MAND-1",
+    "START-CRIM-2"
+   ],
+   "ability_affinities": [],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-01-1",
+    "PRK-CLS-01-2",
+    "PRK-CLS-01-3",
+    "PRK-CLS-01-4"
+   ]
+  },
+  {
+   "id": "CLS-02",
+   "name": "Guardian",
+   "original_name": "Guardian",
+   "group": "frontline",
+   "description": "Living wall. Protect others.",
+   "verbs": [
+    "hold",
+    "shield",
+    "cover",
+    "evacuate"
+   ],
+   "career_mapping": [
+    "soldier_trooper",
+    "aegis_agent",
+    "jedi_order"
+   ],
+   "kit_affinities": [
+    "START-REPU-1",
+    "START-AEGI-1"
+   ],
+   "ability_affinities": [
+    "FRC-0021"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-02-1",
+    "PRK-CLS-02-2",
+    "PRK-CLS-02-3",
+    "PRK-CLS-02-4"
+   ]
+  },
+  {
+   "id": "CLS-03",
+   "name": "Fighter",
+   "original_name": "Fighter",
+   "group": "frontline",
+   "description": "Adaptable warrior.",
+   "verbs": [
+    "adapt",
+    "suppress",
+    "advance",
+    "improvise"
+   ],
+   "career_mapping": [
+    "soldier_trooper",
+    "state_officer",
+    "smuggler"
+   ],
+   "kit_affinities": [
+    "START-REPU-2",
+    "START-SEPA-1"
+   ],
+   "ability_affinities": [
+    "FRC-0095"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-03-1",
+    "PRK-CLS-03-2",
+    "PRK-CLS-03-3",
+    "PRK-CLS-03-4"
+   ]
+  },
+  {
+   "id": "CLS-04",
+   "name": "Jedi Knight",
+   "original_name": "Jedi Knight",
+   "group": "frontline",
+   "description": "Honor and blade.",
+   "verbs": [
+    "defend",
+    "disarm",
+    "mediate",
+    "sense"
+   ],
+   "career_mapping": [
+    "jedi_order"
+   ],
+   "kit_affinities": [
+    "START-JEDI-1",
+    "START-JEDI-2"
+   ],
+   "ability_affinities": [
+    "FRC-0001",
+    "FRC-0009",
+    "FRC-0012"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-04-1",
+    "PRK-CLS-04-2",
+    "PRK-CLS-04-3",
+    "PRK-CLS-04-4"
+   ]
+  },
+  {
+   "id": "CLS-05",
+   "name": "Sith Warrior",
+   "original_name": "Sith Warrior",
+   "group": "frontline",
+   "description": "Strength through power.",
+   "verbs": [
+    "dominate",
+    "break",
+    "punish",
+    "seize"
+   ],
+   "career_mapping": [
+    "sith_collective"
+   ],
+   "kit_affinities": [
+    "START-SITH-1",
+    "START-SITH-2"
+   ],
+   "ability_affinities": [
+    "FRC-0014",
+    "FRC-0023",
+    "FRC-0025"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-05-1",
+    "PRK-CLS-05-2",
+    "PRK-CLS-05-3",
+    "PRK-CLS-05-4"
+   ]
+  },
+  {
+   "id": "CLS-06",
+   "name": "Operative",
+   "original_name": "Operative",
+   "group": "stealth",
+   "description": "Silent death.",
+   "verbs": [
+    "infiltrate",
+    "extract",
+    "erase",
+    "vanish"
+   ],
+   "career_mapping": [
+    "covert_operative",
+    "aegis_agent",
+    "state_officer"
+   ],
+   "kit_affinities": [
+    "START-AEGI-2",
+    "START-NOCT-1"
+   ],
+   "ability_affinities": [],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-06-1",
+    "PRK-CLS-06-2",
+    "PRK-CLS-06-3",
+    "PRK-CLS-06-4"
+   ]
+  },
+  {
+   "id": "CLS-07",
+   "name": "Scout",
+   "original_name": "Scout",
+   "group": "stealth",
+   "description": "Always one step ahead.",
+   "verbs": [
+    "survey",
+    "track",
+    "warn",
+    "guide"
+   ],
+   "career_mapping": [
+    "scout_ranger",
+    "beast_handler",
+    "pilot"
+   ],
+   "kit_affinities": [
+    "START-WAYF-2",
+    "START-MAND-2"
+   ],
+   "ability_affinities": [
+    "FRC-0009"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-07-1",
+    "PRK-CLS-07-2",
+    "PRK-CLS-07-3",
+    "PRK-CLS-07-4"
+   ]
+  },
+  {
+   "id": "CLS-08",
+   "name": "Sentinel",
+   "original_name": "Sentinel",
+   "group": "stealth",
+   "description": "Nothing escapes notice.",
+   "verbs": [
+    "watch",
+    "detect",
+    "intercept",
+    "report"
+   ],
+   "career_mapping": [
+    "jedi_order",
+    "aegis_agent",
+    "covert_operative"
+   ],
+   "kit_affinities": [
+    "START-JEDI-2",
+    "START-AEGI-2"
+   ],
+   "ability_affinities": [
+    "FRC-0009",
+    "FRC-0011"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-08-1",
+    "PRK-CLS-08-2",
+    "PRK-CLS-08-3",
+    "PRK-CLS-08-4"
+   ]
+  },
+  {
+   "id": "CLS-09",
+   "name": "Consular",
+   "original_name": "Consular",
+   "group": "support",
+   "description": "Force is your ally.",
+   "verbs": [
+    "counsel",
+    "calm",
+    "persuade",
+    "reveal"
+   ],
+   "career_mapping": [
+    "jedi_order",
+    "diplomat",
+    "independent_force_adept"
+   ],
+   "kit_affinities": [
+    "START-JEDI-1",
+    "START-PREC-1"
+   ],
+   "ability_affinities": [
+    "FRC-0011",
+    "FRC-0012",
+    "FRC-0019"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-09-1",
+    "PRK-CLS-09-2",
+    "PRK-CLS-09-3",
+    "PRK-CLS-09-4"
+   ]
+  },
+  {
+   "id": "CLS-10",
+   "name": "Engineer",
+   "original_name": "Engineer",
+   "group": "support",
+   "description": "Tech serves you.",
+   "verbs": [
+    "repair",
+    "reroute",
+    "fortify",
+    "open"
+   ],
+   "career_mapping": [
+    "engineer_crafter",
+    "droid_specialist",
+    "slicer"
+   ],
+   "kit_affinities": [
+    "START-HUNT-2",
+    "START-SEPA-2"
+   ],
+   "ability_affinities": [],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-10-1",
+    "PRK-CLS-10-2",
+    "PRK-CLS-10-3",
+    "PRK-CLS-10-4"
+   ]
+  },
+  {
+   "id": "CLS-11",
+   "name": "Scholar",
+   "original_name": "Scholar",
+   "group": "support",
+   "description": "Ancient secrets.",
+   "verbs": [
+    "research",
+    "translate",
+    "identify",
+    "warn"
+   ],
+   "career_mapping": [
+    "archaeologist",
+    "diplomat",
+    "jedi_order"
+   ],
+   "kit_affinities": [
+    "START-ARCA-1",
+    "START-PREC-1"
+   ],
+   "ability_affinities": [
+    "FRC-0018"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-11-1",
+    "PRK-CLS-11-2",
+    "PRK-CLS-11-3",
+    "PRK-CLS-11-4"
+   ]
+  },
+  {
+   "id": "CLS-12",
+   "name": "Just a Girl",
+   "original_name": "Just a Girl",
+   "group": "unique",
+   "description": "Special (name unlock)",
+   "verbs": [
+    "endure",
+    "notice",
+    "protect",
+    "persist"
+   ],
+   "career_mapping": [
+    "scout_ranger",
+    "medic",
+    "smuggler"
+   ],
+   "kit_affinities": [
+    "START-RUNR-1",
+    "START-EXIL-1"
+   ],
+   "ability_affinities": [],
+   "unlock": "name_unlock",
+   "perk_pool": [
+    "PRK-CLS-12-1",
+    "PRK-CLS-12-2",
+    "PRK-CLS-12-3",
+    "PRK-CLS-12-4"
+   ]
+  },
+  {
+   "id": "CLS-13",
+   "name": "Grey Jedi",
+   "original_name": "Grey Jedi",
+   "group": "unique",
+   "description": "Walk between light and dark",
+   "verbs": [
+    "balance",
+    "refuse",
+    "cross",
+    "witness"
+   ],
+   "career_mapping": [
+    "independent_force_adept",
+    "nightsister_clan"
+   ],
+   "kit_affinities": [
+    "START-EXIL-1",
+    "START-VAGA-1"
+   ],
+   "ability_affinities": [
+    "FRC-0007",
+    "FRC-0013",
+    "FRC-0092"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-13-1",
+    "PRK-CLS-13-2",
+    "PRK-CLS-13-3",
+    "PRK-CLS-13-4"
+   ]
+  },
+  {
+   "id": "CLS-14",
+   "name": "Bounty Hunter",
+   "original_name": "Bounty Hunter",
+   "group": "unique",
+   "description": "Track and capture. Profit from chaos.",
+   "verbs": [
+    "track",
+    "capture",
+    "negotiate",
+    "collect"
+   ],
+   "career_mapping": [
+    "bounty_hunter",
+    "mandalorian_warrior"
+   ],
+   "kit_affinities": [
+    "START-HUNT-1",
+    "START-HUNT-2"
+   ],
+   "ability_affinities": [],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-14-1",
+    "PRK-CLS-14-2",
+    "PRK-CLS-14-3",
+    "PRK-CLS-14-4"
+   ]
+  },
+  {
+   "id": "CLS-15",
+   "name": "Dark Jedi",
+   "original_name": "Dark Jedi",
+   "group": "frontline",
+   "description": "Power without masters.",
+   "verbs": [
+    "refuse",
+    "claim",
+    "endure",
+    "unnerve"
+   ],
+   "career_mapping": [
+    "independent_force_adept",
+    "sith_collective"
+   ],
+   "kit_affinities": [
+    "START-EXIL-1",
+    "START-SITH-1"
+   ],
+   "ability_affinities": [
+    "FRC-0007",
+    "FRC-0024",
+    "FRC-0023"
+   ],
+   "unlock": "default",
+   "perk_pool": [
+    "PRK-CLS-15-1",
+    "PRK-CLS-15-2",
+    "PRK-CLS-15-3",
+    "PRK-CLS-15-4"
+   ]
+  }
+ ],
+ "perks": [
+  {
+   "id": "PRK-CLS-01-1",
+   "name": "Linebreaker",
+   "kind": "class",
+   "class_id": "CLS-01",
+   "path_id": "-",
+   "effect": "charge:break_formation|morale:shock",
+   "flavour": "The first rank is a door, and you are already through it.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-01-2",
+   "name": "Pain Is Weather",
+   "kind": "class",
+   "class_id": "CLS-01",
+   "path_id": "-",
+   "effect": "endure:wound_ignore|duel:press_on",
+   "flavour": "Hurt is just conditions. You dress for it.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-01-3",
+   "name": "Wrecking Grip",
+   "kind": "class",
+   "class_id": "CLS-01",
+   "path_id": "-",
+   "effect": "grapple:crush|disarm:brute",
+   "flavour": "Weapons, wrists, doorframes: all handles.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-01-4",
+   "name": "Berserker's Roar",
+   "kind": "class",
+   "class_id": "CLS-01",
+   "path_id": "-",
+   "effect": "intimidate:roar|morale:rout",
+   "flavour": "Some charges are announced. Yours are weather warnings.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-02-1",
+   "name": "Corridor Doctrine",
+   "kind": "class",
+   "class_id": "CLS-02",
+   "path_id": "-",
+   "effect": "hold:chokepoint|cover:allies",
+   "flavour": "One doorway, one guardian, no exceptions.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "WILL": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-02-2",
+   "name": "Shield for Others",
+   "kind": "class",
+   "class_id": "CLS-02",
+   "path_id": "-",
+   "effect": "shield:intercept|protect:escort",
+   "flavour": "The shot meant for them finds you instead. By design.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "WILL": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-02-3",
+   "name": "Ordered Retreat",
+   "kind": "class",
+   "class_id": "CLS-02",
+   "path_id": "-",
+   "effect": "evacuate:orderly|morale:steady",
+   "flavour": "Everyone out. Then, and only then, you.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "WILL": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-02-4",
+   "name": "Living Wall",
+   "kind": "class",
+   "class_id": "CLS-02",
+   "path_id": "-",
+   "effect": "hold:immovable|duel:counter",
+   "flavour": "Pushing you is a negotiation with architecture.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "WILL": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-03-1",
+   "name": "Whatever the Room Demands",
+   "kind": "class",
+   "class_id": "CLS-03",
+   "path_id": "-",
+   "effect": "adapt:weapon_swap|duel:improvise",
+   "flavour": "Blade, blaster, chair leg. The room decides; you agree.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-03-2",
+   "name": "Fire and Movement",
+   "kind": "class",
+   "class_id": "CLS-03",
+   "path_id": "-",
+   "effect": "suppress:covering|advance:bounding",
+   "flavour": "Shoot, move, shoot. The old rhythm still works.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-03-3",
+   "name": "Kit-Bashed Answers",
+   "kind": "class",
+   "class_id": "CLS-03",
+   "path_id": "-",
+   "effect": "improvise:field_fix|engineering:jury_rig",
+   "flavour": "Standard issue is a starting suggestion.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-03-4",
+   "name": "Seen Worse",
+   "kind": "class",
+   "class_id": "CLS-03",
+   "path_id": "-",
+   "effect": "morale:unshaken|endure:suppression",
+   "flavour": "This is not the worst corridor. You have a list.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-04-1",
+   "name": "Discipline of the Form",
+   "kind": "class",
+   "class_id": "CLS-04",
+   "path_id": "-",
+   "effect": "duel:form|defend:parry",
+   "flavour": "The blade moves like the Code reads: precisely.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-04-2",
+   "name": "Disarm, Don't Destroy",
+   "kind": "class",
+   "class_id": "CLS-04",
+   "path_id": "-",
+   "effect": "disarm:clean|social:mercy_seen",
+   "flavour": "A weapon on the floor ends more fights than a body does.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-04-3",
+   "name": "Calm in the Crossfire",
+   "kind": "class",
+   "class_id": "CLS-04",
+   "path_id": "-",
+   "effect": "sense:danger|defend:deflect",
+   "flavour": "Blaster fire is weather. You are dressed for it.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-04-4",
+   "name": "Guardian's Word",
+   "kind": "class",
+   "class_id": "CLS-04",
+   "path_id": "-",
+   "effect": "social:oath|reputation:jedi_trust",
+   "flavour": "When a Knight promises, rooms recalculate.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-05-1",
+   "name": "Victory Is the Argument",
+   "kind": "class",
+   "class_id": "CLS-05",
+   "path_id": "-",
+   "effect": "duel:dominate|intimidate:terms",
+   "flavour": "Terms are set by whoever is still standing.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-05-2",
+   "name": "Pain, Weaponised",
+   "kind": "class",
+   "class_id": "CLS-05",
+   "path_id": "-",
+   "effect": "force:rage_channel|duel:punish",
+   "flavour": "Every wound is fuel with a direction.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-05-3",
+   "name": "Break Their Will",
+   "kind": "class",
+   "class_id": "CLS-05",
+   "path_id": "-",
+   "effect": "force:dread|morale:collapse",
+   "flavour": "Armies surrender to a presence before a blade.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-05-4",
+   "name": "Take What Is Owed",
+   "kind": "class",
+   "class_id": "CLS-05",
+   "path_id": "-",
+   "effect": "seize:spoils|reputation:feared",
+   "flavour": "Spoils, secrets, surrenders. Collect all three.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-06-1",
+   "name": "No Alarm Raised",
+   "kind": "class",
+   "class_id": "CLS-06",
+   "path_id": "-",
+   "effect": "stealth:entry|stealth:exit",
+   "flavour": "The job ends; the building never learns it started.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-06-2",
+   "name": "Clean Hands, Clean Record",
+   "kind": "class",
+   "class_id": "CLS-06",
+   "path_id": "-",
+   "effect": "erase:evidence|heat:avoid",
+   "flavour": "Cameras remember nothing worth repeating.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-06-3",
+   "name": "Warrant in the Dark",
+   "kind": "class",
+   "class_id": "CLS-06",
+   "path_id": "-",
+   "effect": "extract:quiet|stealth:escort",
+   "flavour": "They were here. Now the cell is empty and polite.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-06-4",
+   "name": "Second Face",
+   "kind": "class",
+   "class_id": "CLS-06",
+   "path_id": "-",
+   "effect": "disguise:cover|social:blend",
+   "flavour": "Uniforms fit. Accents fit. Nobody looks twice.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-07-1",
+   "name": "Ground Already Read",
+   "kind": "class",
+   "class_id": "CLS-07",
+   "path_id": "-",
+   "effect": "survey:terrain|track:sign",
+   "flavour": "You knew the ambush site before the ambush did.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-07-2",
+   "name": "Range and Warning",
+   "kind": "class",
+   "class_id": "CLS-07",
+   "path_id": "-",
+   "effect": "warn:early|sense:approach",
+   "flavour": "Your party hears about trouble from you, not from it.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-07-3",
+   "name": "Water, Shade, Exits",
+   "kind": "class",
+   "class_id": "CLS-07",
+   "path_id": "-",
+   "effect": "survival:route|guide:safe_passage",
+   "flavour": "Every landscape confesses its kindnesses to patience.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-07-4",
+   "name": "Long Eye",
+   "kind": "class",
+   "class_id": "CLS-07",
+   "path_id": "-",
+   "effect": "perception:distance|track:quarry",
+   "flavour": "Tracks, smoke, birdsong: the Rim narrates itself.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-08-1",
+   "name": "Nothing Gets Past",
+   "kind": "class",
+   "class_id": "CLS-08",
+   "path_id": "-",
+   "effect": "detect:concealment|watch:perimeter",
+   "flavour": "Hidden things develop a nervous habit around you.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-08-2",
+   "name": "Sense the Wrongness",
+   "kind": "class",
+   "class_id": "CLS-08",
+   "path_id": "-",
+   "effect": "force:sense_disturbance|detect:intent",
+   "flavour": "The room is lying. You can hear which part.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-08-3",
+   "name": "Intercept Course",
+   "kind": "class",
+   "class_id": "CLS-08",
+   "path_id": "-",
+   "effect": "intercept:pursuit|duel:delay",
+   "flavour": "Runners discover the corridor already has an opinion.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-08-4",
+   "name": "Sentinel's Report",
+   "kind": "class",
+   "class_id": "CLS-08",
+   "path_id": "-",
+   "effect": "report:evidence|investigate:scene",
+   "flavour": "Your account ends arguments and starts arrests.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-09-1",
+   "name": "Counsel Before Conflict",
+   "kind": "class",
+   "class_id": "CLS-09",
+   "path_id": "-",
+   "effect": "social:counsel|mediate:dispute",
+   "flavour": "Wars have been postponed by one calm sentence.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "CHA": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-09-2",
+   "name": "Pressure Without a Blade",
+   "kind": "class",
+   "class_id": "CLS-09",
+   "path_id": "-",
+   "effect": "force:presence|social:compel_calm",
+   "flavour": "The Force leans on the room. Gently. Firmly.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "CHA": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-09-3",
+   "name": "Read the Council Chamber",
+   "kind": "class",
+   "class_id": "CLS-09",
+   "path_id": "-",
+   "effect": "social:read_room|investigate:motive",
+   "flavour": "Every faction at the table just told you its price.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "CHA": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-09-4",
+   "name": "Voice That Carries",
+   "kind": "class",
+   "class_id": "CLS-09",
+   "path_id": "-",
+   "effect": "social:address|morale:inspire",
+   "flavour": "Crowds quiet. Not from fear. From wanting to hear.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "CHA": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-10-1",
+   "name": "Wrench Before Prayer",
+   "kind": "class",
+   "class_id": "CLS-10",
+   "path_id": "-",
+   "effect": "engineering:repair|engineering:diagnose",
+   "flavour": "Machines confess faster than people do.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "ENG": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-10-2",
+   "name": "Grid Whisperer",
+   "kind": "class",
+   "class_id": "CLS-10",
+   "path_id": "-",
+   "effect": "engineering:reroute|stealth:power_cut",
+   "flavour": "Lights, locks, turrets: all one conversation.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "ENG": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-10-3",
+   "name": "Cagewright",
+   "kind": "class",
+   "class_id": "CLS-10",
+   "path_id": "-",
+   "effect": "engineering:containment|craft:restraints",
+   "flavour": "What you build to hold things, holds.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "ENG": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-10-4",
+   "name": "Gate Sense",
+   "kind": "class",
+   "class_id": "CLS-10",
+   "path_id": "-",
+   "effect": "engineering:gate|investigate:mechanism",
+   "flavour": "Old gates have moods. You speak fluent mood.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "ENG": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-11-1",
+   "name": "Names of Old Wounds",
+   "kind": "class",
+   "class_id": "CLS-11",
+   "path_id": "-",
+   "effect": "research:history|investigate:relic",
+   "flavour": "Every ruin is a scar with a story attached.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-11-2",
+   "name": "Holocron Manners",
+   "kind": "class",
+   "class_id": "CLS-11",
+   "path_id": "-",
+   "effect": "force:holocron|research:archive",
+   "flavour": "Gatekeepers open for the polite and the prepared.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-11-3",
+   "name": "Dead Languages, Live Warnings",
+   "kind": "class",
+   "class_id": "CLS-11",
+   "path_id": "-",
+   "effect": "translate:ancient|warn:inscription",
+   "flavour": "The carving says turn back. You can prove it.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-11-4",
+   "name": "Provenance Eye",
+   "kind": "class",
+   "class_id": "CLS-11",
+   "path_id": "-",
+   "effect": "investigate:provenance|economy:appraise",
+   "flavour": "Fake, stolen, cursed, priceless: you sort quickly.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-12-1",
+   "name": "Underestimated Once",
+   "kind": "class",
+   "class_id": "CLS-12",
+   "path_id": "-",
+   "effect": "social:underestimated|stealth:overlooked",
+   "flavour": "They look past you. That is the last free mistake.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "EMP": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-12-2",
+   "name": "Ordinary Under Fire",
+   "kind": "class",
+   "class_id": "CLS-12",
+   "path_id": "-",
+   "effect": "endure:hardship|survival:ration",
+   "flavour": "Siege, shortage, sirens: Tuesday, handled.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "EMP": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-12-3",
+   "name": "Notice Everything",
+   "kind": "class",
+   "class_id": "CLS-12",
+   "path_id": "-",
+   "effect": "perception:detail|investigate:change",
+   "flavour": "Small wrong things stand out to someone who survived big ones.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "EMP": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-12-4",
+   "name": "Found Family",
+   "kind": "class",
+   "class_id": "CLS-12",
+   "path_id": "-",
+   "effect": "social:loyalty|protect:chosen",
+   "flavour": "People you claim stay claimed. Ask anyone who tested it.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "EMP": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-13-1",
+   "name": "Neither Temple nor Tomb",
+   "kind": "class",
+   "class_id": "CLS-13",
+   "path_id": "-",
+   "effect": "force:balance|reputation:unclaimed",
+   "flavour": "Both orders want your allegiance. Neither gets it.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-13-2",
+   "name": "Grey Mercy",
+   "kind": "class",
+   "class_id": "CLS-13",
+   "path_id": "-",
+   "effect": "social:mercy|force:calm_dark",
+   "flavour": "You spare where the Code forbids and strike where it hesitates.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-13-3",
+   "name": "Walk the Line",
+   "kind": "class",
+   "class_id": "CLS-13",
+   "path_id": "-",
+   "effect": "force:resist_pull|endure:temptation",
+   "flavour": "The dark offers. The light lectures. You keep walking.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-13-4",
+   "name": "Witness, Not Judge",
+   "kind": "class",
+   "class_id": "CLS-13",
+   "path_id": "-",
+   "effect": "investigate:truth|social:neutral_ground",
+   "flavour": "Factions tell you things because you belong to none of them.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-14-1",
+   "name": "Alive Pays Better",
+   "kind": "class",
+   "class_id": "CLS-14",
+   "path_id": "-",
+   "effect": "capture:alive|economy:bounty_terms",
+   "flavour": "Dead is easy. Alive is professional.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-14-2",
+   "name": "Puck and Patience",
+   "kind": "class",
+   "class_id": "CLS-14",
+   "path_id": "-",
+   "effect": "track:quarry|investigate:leads",
+   "flavour": "The puck blinks. You wait. It always blinks closer.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-14-3",
+   "name": "Guild Manners",
+   "kind": "class",
+   "class_id": "CLS-14",
+   "path_id": "-",
+   "effect": "social:guild|reputation:hunter",
+   "flavour": "Contracts, codes, and credit: the three currencies.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-14-4",
+   "name": "Bag, Tag, Invoice",
+   "kind": "class",
+   "class_id": "CLS-14",
+   "path_id": "-",
+   "effect": "capture:restrain|economy:collect",
+   "flavour": "Paperwork is just the last restraint you apply.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-15-1",
+   "name": "No Master, No Leash",
+   "kind": "class",
+   "class_id": "CLS-15",
+   "path_id": "-",
+   "effect": "force:unbound|social:defy_authority",
+   "flavour": "Orders are suggestions. Yours are the ones that count.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-15-2",
+   "name": "Fallen, Not Broken",
+   "kind": "class",
+   "class_id": "CLS-15",
+   "path_id": "-",
+   "effect": "endure:exile|force:dark_resolve",
+   "flavour": "The Temple door closed. You walked away standing.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-15-3",
+   "name": "Anger, Aimed",
+   "kind": "class",
+   "class_id": "CLS-15",
+   "path_id": "-",
+   "effect": "force:rage_focus|duel:punish",
+   "flavour": "Rage is a weapon. You keep yours sighted.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-CLS-15-4",
+   "name": "Taken, Not Granted",
+   "kind": "class",
+   "class_id": "CLS-15",
+   "path_id": "-",
+   "effect": "seize:power|reputation:feared",
+   "flavour": "What you hold, you took. What you took, you keep.",
+   "exclusivity": "class_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-01-1",
+   "name": "First Through the Door",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-01",
+   "effect": "charge:first|morale:shock",
+   "flavour": "Hesitation is for the second rank.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-01-2",
+   "name": "Settle It Standing",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-01",
+   "effect": "duel:challenge|intimidate:presence",
+   "flavour": "Disputes end faster when you stand up.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-01-3",
+   "name": "Scar Tissue Diplomacy",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-01",
+   "effect": "intimidate:reputation|social:threat_implied",
+   "flavour": "Your history negotiates before you speak.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "STR": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-02-1",
+   "name": "Read the Room",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-02",
+   "effect": "social:read_room|investigate:motive",
+   "flavour": "Moods are weather; you dress the whole party.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "CHA": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-02-2",
+   "name": "Name to Remember",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-02",
+   "effect": "social:rapport|reputation:known",
+   "flavour": "Doors open for a face people are glad to see.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "CHA": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-02-3",
+   "name": "Talk Them Down",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-02",
+   "effect": "social:deescalate|mediate:standoff",
+   "flavour": "Weapons lower. Nobody is sure when they decided.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "CHA": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-03-1",
+   "name": "Loose Thread",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-03",
+   "effect": "investigate:clue|perception:detail",
+   "flavour": "One wrong detail, pulled, unravels the story.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-03-2",
+   "name": "Ask the Second Question",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-03",
+   "effect": "investigate:interrogate|social:pressure",
+   "flavour": "The first answer is rehearsed. The second is true.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-03-3",
+   "name": "Pattern in the Noise",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-03",
+   "effect": "investigate:pattern|sense:anomaly",
+   "flavour": "Coincidences line up and salute.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-04-1",
+   "name": "Beautiful Accident",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-04",
+   "effect": "luck:improvise|stealth:distraction",
+   "flavour": "That was not the plan. It worked better.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-04-2",
+   "name": "Plan B Is a Mood",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-04",
+   "effect": "adapt:improvise|escape:route",
+   "flavour": "Every exit is a door if you are moving fast enough.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-04-3",
+   "name": "Spark in the Powder",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-04",
+   "effect": "chaos:escalate|morale:confusion",
+   "flavour": "Rooms get interesting around you. Insurance hates it.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "AGI": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-05-1",
+   "name": "Weight of Presence",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-05",
+   "effect": "force:presence|intimidate:authority",
+   "flavour": "Rank, reputation, or raw Force: rooms feel it.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-05-2",
+   "name": "Leverage",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-05",
+   "effect": "social:leverage|economy:terms",
+   "flavour": "Everyone needs something. You keep the list.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-05-3",
+   "name": "Take the High Ground",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-05",
+   "effect": "duel:position|social:command",
+   "flavour": "Literal or otherwise, you arrive above the argument.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "FRC": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-06-1",
+   "name": "Becoming",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-06",
+   "effect": "disguise:persona|social:perform",
+   "flavour": "A new name, a new walk, a whole new history.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "EMP": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-06-2",
+   "name": "Feel It Fully",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-06",
+   "effect": "empathy:read|social:comfort",
+   "flavour": "Grief, joy, fear: you meet people where they live.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "EMP": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-06-3",
+   "name": "Method of the Moment",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-06",
+   "effect": "social:improvise|stealth:cover_story",
+   "flavour": "The cover story improves in the telling.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "EMP": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-07-1",
+   "name": "Soft Step",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-07",
+   "effect": "stealth:move|stealth:hide",
+   "flavour": "Floors forget you were ever on them.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-07-2",
+   "name": "Eyes Unmet",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-07",
+   "effect": "stealth:overlooked|social:blend",
+   "flavour": "Crowds are camouflage with better catering.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-07-3",
+   "name": "Leave No Story",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-07",
+   "effect": "erase:trail|heat:avoid",
+   "flavour": "Witnesses remember a shape, maybe. A direction, no.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-08-1",
+   "name": "Systems Confess",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-08",
+   "effect": "slicing:intrude|investigate:logs",
+   "flavour": "Logs, locks, and lies: all readable.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-08-2",
+   "name": "Ghost in the Grid",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-08",
+   "effect": "slicing:spoof|stealth:digital",
+   "flavour": "Cameras loop. Doors agree. Alarms nap.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-08-3",
+   "name": "Ask Correctly",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-08",
+   "effect": "slicing:exploit|engineering:bypass",
+   "flavour": "Every system has a polite way in. You find it.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-09-1",
+   "name": "Held Breath",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-09",
+   "effect": "force:center|endure:pressure",
+   "flavour": "Panic passes through you and finds no furniture.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-09-2",
+   "name": "Neither Flood nor Drought",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-09",
+   "effect": "force:balance|social:mediate",
+   "flavour": "Extremes break on your calm like weather on stone.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-09-3",
+   "name": "Listen Longer",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-09",
+   "effect": "sense:listen|investigate:patience",
+   "flavour": "Silence, kept, becomes information.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "SEN": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-10-1",
+   "name": "Margin Notes",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-10",
+   "effect": "research:recall|investigate:cross_reference",
+   "flavour": "You have read about this. Possibly twice.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-10-2",
+   "name": "Door It Opens",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-10",
+   "effect": "research:key|investigate:mechanism",
+   "flavour": "Knowledge is a keyring; you label every key.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-10-3",
+   "name": "Cite Your Sources",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-10",
+   "effect": "social:authority|research:proof",
+   "flavour": "Arguments end when the archive agrees with you.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "INT": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-11-1",
+   "name": "Story Bends",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-11",
+   "effect": "luck:coincidence|reputation:destined",
+   "flavour": "Timing loves you. Explanations do not.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "LUK": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-11-2",
+   "name": "Expectations",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-11",
+   "effect": "social:projection|morale:burden",
+   "flavour": "Strangers hand you their hopes like luggage.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "LUK": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-PTH-11-3",
+   "name": "Cold Distance",
+   "kind": "path",
+   "class_id": "-",
+   "path_id": "PTH-11",
+   "effect": "empathy:detached|endure:loss",
+   "flavour": "People feel far away, even standing close.",
+   "exclusivity": "path_only",
+   "hidden_modifiers": {
+    "LUK": 2
+   },
+   "hidden_risk": "-"
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-01",
+   "name": "Blood Lore",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-01",
+   "effect": "force:dying_echo|duel:power_spike",
+   "flavour": "Gain temporary power spikes by studying the dying Force of defeated foes.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "FRC": 3
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-02",
+   "name": "Barroom Truce Weight",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-02",
+   "effect": "social:intimidate_crowd|morale:held_breath",
+   "flavour": "People lower their voices when you set your weapon down gently.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-03",
+   "name": "Splintered Door Reading",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-03",
+   "effect": "investigation:forced_entry|tracking:damage_signs",
+   "flavour": "A shattered lock tells you who panicked and who planned it.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-04",
+   "name": "Wreckage Finds Rhythm",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-04",
+   "effect": "chaos:improvise_weapon|combat:momentum_shift",
+   "flavour": "Broken furniture becomes cover, leverage, and a second chance.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-05",
+   "name": "Fear Clears Ground",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-05",
+   "effect": "presence:commanding_pressure|morale:scatter_foes",
+   "flavour": "The room gives you space before your blade ever moves.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-06",
+   "name": "Scarred Mercenary Mask",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-06",
+   "effect": "social:assumed_reputation|deception:rough_charm",
+   "flavour": "You wear yesterday’s violence like a borrowed uniform.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-07",
+   "name": "Quiet Before Impact",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-07",
+   "effect": "stealth:ambush_position|combat:silent_rush",
+   "flavour": "Nobody hears the last step before the wall shakes.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-08",
+   "name": "Breach Code Instinct",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-08",
+   "effect": "slicing:breach_protocol|traversal:forced_route",
+   "flavour": "Security doors fear the order you choose to break them in.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-09",
+   "name": "Held Fury Leash",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-09",
+   "effect": "combat:measured_strikes|morale:steady_presence",
+   "flavour": "Your anger waits for permission, and that frightens everyone more.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-10",
+   "name": "Battlefield Lesson Keeper",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-10",
+   "effect": "lore:battle_history|investigation:weak_point",
+   "flavour": "Old sieges whisper where new armor will fail.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-01-PTH-11",
+   "name": "Storm They Follow",
+   "kind": "signature",
+   "class_id": "CLS-01",
+   "path_id": "PTH-11",
+   "effect": "destiny:uncanny_survival|morale:rally_under_fire",
+   "flavour": "Survivors look to you as if survival were your promise.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-01",
+   "name": "Shield Wall Answer",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-01",
+   "effect": "combat:guard_counter|defense:hold_corridor",
+   "flavour": "You step into the blow meant for someone slower.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-02",
+   "name": "Safe Passage Voice",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-02",
+   "effect": "social:deescalate_guard|reputation:trusted_escort",
+   "flavour": "Frightened strangers calm down when you name the exit.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-03",
+   "name": "Perimeter Gap Sense",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-03",
+   "effect": "investigation:breach_trace|perception:watch_rotation",
+   "flavour": "A missing patrol beat feels louder than an alarm.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-04",
+   "name": "Improvised Barricade Heart",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-04",
+   "effect": "defense:improvised_cover|chaos:redirect_charge",
+   "flavour": "Crates, doors, and courage become a wall in seconds.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-05",
+   "name": "Oathbound Force Wall",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-05",
+   "effect": "force:barrier_stance|defense:protect_ally",
+   "flavour": "Your resolve hardens the air between danger and your charge.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-06",
+   "name": "Ceremonial Guard Bearing",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-06",
+   "effect": "social:formal_authority|deception:honor_guard",
+   "flavour": "Posture and polish make checkpoints forget to ask questions.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-07",
+   "name": "Silent Door Watch",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-07",
+   "effect": "stealth:hidden_guard|perception:approach_warning",
+   "flavour": "You vanish beside the threshold you were sworn to hold.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-08",
+   "name": "Lockdown Guardian Access",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-08",
+   "effect": "slicing:lockdown_override|defense:sealed_route",
+   "flavour": "Emergency systems recognize the hand that keeps people alive.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-09",
+   "name": "Even Shield Breathing",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-09",
+   "effect": "defense:calm_guard|force:centered_stance",
+   "flavour": "Panic breaks against the rhythm of your breathing.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-10",
+   "name": "Fortress Doctrine Memory",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-10",
+   "effect": "lore:siege_doctrine|investigation:defensive_flaw",
+   "flavour": "Ancient fortifications teach you where modern lines will bend.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-02-PTH-11",
+   "name": "Last Door Standing",
+   "kind": "signature",
+   "class_id": "CLS-02",
+   "path_id": "PTH-11",
+   "effect": "destiny:protective_luck|defense:last_stand",
+   "flavour": "When every route closes, yours remains strangely open.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-01",
+   "name": "Adaptable Killing Ground",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-01",
+   "effect": "combat:weapon_switch|tactics:room_control",
+   "flavour": "Blade, blaster, or fist, the room decides and you obey faster.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-02",
+   "name": "Barracks Table Diplomacy",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-02",
+   "effect": "social:soldier_rapport|reputation:unit_trust",
+   "flavour": "Shared rations loosen tongues that orders never could.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-03",
+   "name": "After Action Ghosts",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-03",
+   "effect": "investigation:battle_reconstruction|tracking:unit_signs",
+   "flavour": "Spent casings and scuffed floors replay the fight for you.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-04",
+   "name": "Battlefield Scrap Luck",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-04",
+   "effect": "chaos:field_improvisation|survival:scavenge_cover",
+   "flavour": "War leaves tools everywhere for hands that refuse to quit.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-05",
+   "name": "Rank In The Blood",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-05",
+   "effect": "leadership:field_command|morale:hold_position",
+   "flavour": "Soldiers straighten before they realize why they trust you.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-06",
+   "name": "Every Unit’s Cousin",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-06",
+   "effect": "deception:service_story|social:unit_belonging",
+   "flavour": "You can sound like you served beside anyone, anywhere.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-07",
+   "name": "Trenchline Shadow Step",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-07",
+   "effect": "stealth:low_profile|traversal:cover_route",
+   "flavour": "Mud, smoke, and patience carry you past watchful guns.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-08",
+   "name": "Comms Discipline Ear",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-08",
+   "effect": "slicing:signal_intercept|investigation:code_phrase",
+   "flavour": "A clipped transmission tells you more than a confession.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-09",
+   "name": "War Without Hatred",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-09",
+   "effect": "morale:steady_under_fire|combat:disciplined_fire",
+   "flavour": "You remember the mission without letting vengeance aim for you.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-10",
+   "name": "Campaign Map Memory",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-10",
+   "effect": "lore:campaign_history|tactics:terrain_reading",
+   "flavour": "Old battles redraw themselves across unfamiliar ground.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-03-PTH-11",
+   "name": "Survivor’s Impossible Roster",
+   "kind": "signature",
+   "class_id": "CLS-03",
+   "path_id": "PTH-11",
+   "effect": "destiny:survive_collapse|reputation:living_legend",
+   "flavour": "Names fall from the roster, yet yours keeps remaining.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-01",
+   "name": "Form Before Fury",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-01",
+   "effect": "duel:precise_form|force:guided_strike",
+   "flavour": "Your blade arrives exactly where anger would have missed.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-02",
+   "name": "Counsel Without Command",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-02",
+   "effect": "social:calm_mediation|force:empathic_read",
+   "flavour": "You lower the temperature of a room by listening first.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-03",
+   "name": "Echo In The Temple",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-03",
+   "effect": "force:echo_reading|investigation:hidden_motive",
+   "flavour": "Old pain in a place points toward the living liar.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-04",
+   "name": "Serenity In Crossfire",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-04",
+   "effect": "force:deflect_chaos|combat:calm_deflection",
+   "flavour": "Blaster fire becomes weather you walk through thoughtfully.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-05",
+   "name": "Blade Of Responsibility",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-05",
+   "effect": "force:commanding_presence|duel:disarm_foe",
+   "flavour": "Authority rests lightly, and therefore nobody mistakes it.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-06",
+   "name": "Pilgrim Robe Anonymity",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-06",
+   "effect": "deception:humble_traveler|social:quiet_kindness",
+   "flavour": "A plain robe lets villages speak before they bow.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-07",
+   "name": "Unseen Temple Step",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-07",
+   "effect": "stealth:force_muffled|perception:guard_rhythm",
+   "flavour": "Your passing leaves only a feeling of missed warning.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-08",
+   "name": "Archive Key Meditation",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-08",
+   "effect": "slicing:temple_access|force:intuitive_pattern",
+   "flavour": "Patterns settle when you stop forcing them to confess.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-09",
+   "name": "Held Breath Doctrine",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-09",
+   "effect": "force:centered_mind|morale:peaceful_presence",
+   "flavour": "Neither flood nor drought moves the hand on your hilt.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-10",
+   "name": "Holocron Lesson Recall",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-10",
+   "effect": "lore:jedi_teaching|investigation:ancient_precedent",
+   "flavour": "A master long gone answers the question you finally ask correctly.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-04-PTH-11",
+   "name": "Burden Of Prophecy",
+   "kind": "signature",
+   "class_id": "CLS-04",
+   "path_id": "PTH-11",
+   "effect": "destiny:expectation_pressure|force:uncanny_timing",
+   "flavour": "Masters watch you for signs you never agreed to give.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-01",
+   "name": "Victory Sets Terms",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-01",
+   "effect": "duel:relentless_assault|morale:dominate_foe",
+   "flavour": "Mercy is a language you refuse to speak first.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 5
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-02",
+   "name": "Court Of Fear",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-02",
+   "effect": "social:fear_deference|reputation:dark_authority",
+   "flavour": "Smiles sharpen when everyone calculates your mood.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-03",
+   "name": "Devourer's Insight",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-03",
+   "effect": "sense:weak_point|duel:exploit",
+   "flavour": "Sense the exact weak point in any living being's Force signature.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 4,
+    "SEN": 3
+   },
+   "hidden_risk": "-",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-04",
+   "name": "Passion Breaks Chains",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-04",
+   "effect": "chaos:rage_surge|force:dark_momentum",
+   "flavour": "Disorder feeds the fire that order tried to cage.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-05",
+   "name": "Strength Through Victory",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-05",
+   "effect": "force:crushing_pressure|leadership:terrify_ranks",
+   "flavour": "Rank means little beside the hand that can take it.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-06",
+   "name": "Noble Mask Of Ash",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-06",
+   "effect": "deception:aristocratic_menace|social:hidden_threat",
+   "flavour": "Courtesy from you feels like a blade still sheathed.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-07",
+   "name": "Assassin’s Patient Shadow",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-07",
+   "effect": "stealth:dark_approach|duel:ambush_strike",
+   "flavour": "The dark side hides what pride would announce.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-08",
+   "name": "Tortured System Confession",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-08",
+   "effect": "slicing:forced_access|investigation:security_fear",
+   "flavour": "Machines open faster when their owners beg them to.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-09",
+   "name": "Cold Fire Discipline",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-09",
+   "effect": "force:controlled_rage|combat:patient_dominance",
+   "flavour": "Your hatred burns blue, steady, and entirely yours.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-10",
+   "name": "Tomb Lesson Hunger",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-10",
+   "effect": "lore:sith_history|force:ancient_technique",
+   "flavour": "Dead lords teach best when you refuse to kneel.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-05-PTH-11",
+   "name": "Heir They Dread",
+   "kind": "signature",
+   "class_id": "CLS-05",
+   "path_id": "PTH-11",
+   "effect": "destiny:dark_expectation|reputation:feared_prodigy",
+   "flavour": "Rivals plot around a future they already believe.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "STR": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-01",
+   "name": "Silent Execution",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-01",
+   "effect": "stealth:first_strike|duel:critical_trauma",
+   "flavour": "First strike from stealth deals massive critical trauma.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-02",
+   "name": "Cover Story Smile",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-02",
+   "effect": "social:cover_identity|deception:read_room",
+   "flavour": "Strangers hand you secrets while thanking you for listening.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-03",
+   "name": "Dead Drop Intuition",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-03",
+   "effect": "investigation:hidden_cache|tracking:handler_signs",
+   "flavour": "A scratched wall mark reads like a signed confession.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-04",
+   "name": "Plan B Specialist",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-04",
+   "effect": "chaos:escape_improvisation|deception:identity_switch",
+   "flavour": "When the plan dies, you are already wearing its replacement.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-05",
+   "name": "Blackmail Ledger Hand",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-05",
+   "effect": "leverage:blackmail_cache|social:quiet_coercion",
+   "flavour": "Names in your ledger open doors credits cannot.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-06",
+   "name": "Thousand Faces Habit",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-06",
+   "effect": "deception:full_persona|social:mirror_mannerisms",
+   "flavour": "You become the guest every host expected to invite.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-07",
+   "name": "Predator's Silence",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-07",
+   "effect": "stealth:silent|force:undisturbed",
+   "flavour": "Move without sound or Force disturbance even while using dark power.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 4,
+    "SEN": 3
+   },
+   "hidden_risk": "-",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-08",
+   "name": "Ghost In Systems",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-08",
+   "effect": "slicing:trace_erasure|investigation:digital_trail",
+   "flavour": "Your intrusion leaves administrators blaming their own updates.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-09",
+   "name": "Cold Professional Distance",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-09",
+   "effect": "morale:emotional_control|deception:steady_cover",
+   "flavour": "Attachment waits outside while the warrant gets finished.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-10",
+   "name": "Dossier Memory Palace",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-10",
+   "effect": "lore:target_history|investigation:pattern_link",
+   "flavour": "Faces, debts, and old scandals arrange themselves on command.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-06-PTH-11",
+   "name": "Name Nobody Knows",
+   "kind": "signature",
+   "class_id": "CLS-06",
+   "path_id": "PTH-11",
+   "effect": "destiny:unrecorded_luck|reputation:phantom_operative",
+   "flavour": "Legends grow around an operative nobody can describe twice.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "AGI": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-01",
+   "name": "Long Shot Warning",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-01",
+   "effect": "combat:long_range|tracking:ambush_ground",
+   "flavour": "Trouble learns your range before it learns your name.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-02",
+   "name": "Cantina Trail Gossip",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-02",
+   "effect": "social:rim_rapport|investigation:traveler_rumors",
+   "flavour": "Dusty boots earn honest directions in dishonest towns.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-03",
+   "name": "Tracks That Lie",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-03",
+   "effect": "tracking:false_trail|investigation:weather_signs",
+   "flavour": "You read where the quarry wanted you to look first.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-04",
+   "name": "Dust Storm Gambit",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-04",
+   "effect": "chaos:weather_cover|traversal:risky_shortcut",
+   "flavour": "Bad weather becomes a road only you would trust.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-05",
+   "name": "Territory Claimed Quietly",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-05",
+   "effect": "reputation:rim_authority|survival:ground_control",
+   "flavour": "Locals ask permission before crossing ground you surveyed.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-06",
+   "name": "Drifter Story Teller",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-06",
+   "effect": "social:campfire_tale|deception:harmless_wanderer",
+   "flavour": "A good story buys shelter, supper, and useful warnings.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-07",
+   "name": "Ridge Line Ghost",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-07",
+   "effect": "stealth:terrain_concealment|perception:distant_watch",
+   "flavour": "The horizon hides you better than any wall.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-08",
+   "name": "Beacon Signal Whisper",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-08",
+   "effect": "slicing:beacon_access|navigation:signal_triangulation",
+   "flavour": "Dead relay towers still gossip to patient ears.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-09",
+   "name": "Patient Horizon Watch",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-09",
+   "effect": "perception:long_watch|survival:measured_pace",
+   "flavour": "You wait without wasting water, warmth, or hope.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-10",
+   "name": "Star Chart Margin Notes",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-10",
+   "effect": "lore:rim_geography|navigation:forgotten_route",
+   "flavour": "Smuggler corrections matter more than official charts.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-07-PTH-11",
+   "name": "Road Bends Toward You",
+   "kind": "signature",
+   "class_id": "CLS-07",
+   "path_id": "PTH-11",
+   "effect": "destiny:fortuitous_arrival|navigation:uncanny_shortcut",
+   "flavour": "You arrive at the right canyon as if summoned.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-01",
+   "name": "Floor Sweep Judgment",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-01",
+   "effect": "combat:area_denial|perception:threat_spot",
+   "flavour": "Nothing crosses your floor without paying in momentum.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-02",
+   "name": "Checkpoint Calm Authority",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-02",
+   "effect": "social:checkpoint_control|reputation:watchful_trust",
+   "flavour": "A level stare settles arguments before weapons clear holsters.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-03",
+   "name": "Force Tremor Triage",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-03",
+   "effect": "force:sense_disturbance|investigation:anomaly_trace",
+   "flavour": "A ripple in the Force points to the wrong shadow.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-04",
+   "name": "Alarm Chain Mastery",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-04",
+   "effect": "chaos:alarm_coordination|defense:rapid_response",
+   "flavour": "Sirens become instruments when you conduct the response.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-05",
+   "name": "Sentinel’s Watchful Pressure",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-05",
+   "effect": "force:watchful_presence|morale:deter_intruder",
+   "flavour": "Wrongdoers feel watched even when your eyes are elsewhere.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-06",
+   "name": "Janitor Nobody Notices",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-06",
+   "effect": "deception:staff_disguise|perception:overheard_detail",
+   "flavour": "Mops and uniforms hear what guards never will.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-07",
+   "name": "Blind Spot Custodian",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-07",
+   "effect": "stealth:patrol_gap|perception:camera_angle",
+   "flavour": "You guard the angles cameras were built to miss.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-08",
+   "name": "Sensor Web Whisperer",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-08",
+   "effect": "slicing:sensor_control|investigation:alarm_log",
+   "flavour": "The building reports its secrets to the hand on its pulse.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-09",
+   "name": "Still Water Vigil",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-09",
+   "effect": "force:calm_awareness|perception:patient_watch",
+   "flavour": "Ripples stand out because your mind stays still.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-10",
+   "name": "Incident Archive Mind",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-10",
+   "effect": "lore:security_history|investigation:repeat_pattern",
+   "flavour": "Old breaches teach you how new thieves will knock.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-08-PTH-11",
+   "name": "Watch That Never Ends",
+   "kind": "signature",
+   "class_id": "CLS-08",
+   "path_id": "PTH-11",
+   "effect": "destiny:timely_warning|perception:prophetic_glimpse",
+   "flavour": "You look up a heartbeat before trouble chooses a door.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-01",
+   "name": "Word Before Blade",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-01",
+   "effect": "force:stunning_pressure|social:halt_violence",
+   "flavour": "Your voice lands like a hand on every weapon.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-02",
+   "name": "Council Chamber Gravity",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-02",
+   "effect": "social:persuasive_counsel|reputation:diplomatic_weight",
+   "flavour": "Rooms rearrange their arguments around your quiet certainty.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-03",
+   "name": "Motive Behind Motive",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-03",
+   "effect": "investigation:hidden_agenda|force:empathic_probe",
+   "flavour": "You hear the fear underneath the official reason.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-04",
+   "name": "Calm In Senate Storm",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-04",
+   "effect": "social:crisis_mediation|morale:steady_crowd",
+   "flavour": "Shouting factions remember their manners when you stand.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-05",
+   "name": "Decree Carried By Force",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-05",
+   "effect": "force:commanding_voice|leadership:council_mandate",
+   "flavour": "A sentence from you moves fleets and consciences alike.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-06",
+   "name": "Ambassador’s Borrowed Robes",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-06",
+   "effect": "deception:diplomatic_persona|social:protocol_fluency",
+   "flavour": "Protocol becomes costume, shield, and key at once.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-07",
+   "name": "Unrecorded Private Audience",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-07",
+   "effect": "stealth:private_meeting|social:off_record",
+   "flavour": "The most important meeting leaves no minutes behind.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-08",
+   "name": "Sealed Record Access",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-08",
+   "effect": "slicing:archive_clearance|investigation:sealed_testimony",
+   "flavour": "Locked testimony opens for a voice the system trusts.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-09",
+   "name": "Counsel Of Held Breath",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-09",
+   "effect": "force:balanced_counsel|social:neutral_ground",
+   "flavour": "Both sides leave believing you heard their better selves.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-10",
+   "name": "Precedent Older Than Empires",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-10",
+   "effect": "lore:council_precedent|social:legal_argument",
+   "flavour": "Ancient rulings settle modern greed with embarrassing ease.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-09-PTH-11",
+   "name": "Voice They Awaited",
+   "kind": "signature",
+   "class_id": "CLS-09",
+   "path_id": "PTH-11",
+   "effect": "destiny:prophetic_authority|social:expectation_burden",
+   "flavour": "Strangers fall silent as if history just cleared its throat.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "CHA": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-01",
+   "name": "Wrench And Breach",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-01",
+   "effect": "combat:tool_weapon|traversal:breach_gate",
+   "flavour": "Gates answer a wrench long before they answer prayers.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-02",
+   "name": "Dockyard Favor Economy",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-02",
+   "effect": "economy:repair_favor|social:crew_rapport",
+   "flavour": "Fixed engines buy loyalty no contract can match.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-03",
+   "name": "Machine Autopsy Sense",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-03",
+   "effect": "investigation:machine_failure|crafting:salvage_read",
+   "flavour": "Broken grids confess the order of their dying.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-04",
+   "name": "Jury Rigged Miracle",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-04",
+   "effect": "crafting:improvised_repair|chaos:system_overload",
+   "flavour": "Sparks, tape, and spite keep the ship flying.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-05",
+   "name": "Grid Keeper Authority",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-05",
+   "effect": "slicing:grid_control|leadership:engineering_command",
+   "flavour": "Whoever holds the power grid holds the negotiation.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-06",
+   "name": "Inspector With Clipboard",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-06",
+   "effect": "deception:inspector_disguise|social:technical_jargon",
+   "flavour": "A confident checklist walks you past armed security.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-07",
+   "name": "Maintenance Shaft Ghost",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-07",
+   "effect": "stealth:service_route|traversal:hidden_access",
+   "flavour": "Service tunnels remember your boots and forget your face.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-08",
+   "name": "Gate Logic Confession",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-08",
+   "effect": "slicing:gate_protocol|investigation:system_loop",
+   "flavour": "Systems confess when you ask in their own language.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-09",
+   "name": "Load Balanced Soul",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-09",
+   "effect": "crafting:stable_repair|morale:calm_engineering",
+   "flavour": "You distribute strain so nothing, including you, snaps.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-10",
+   "name": "Schematic Memory Deep",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-10",
+   "effect": "lore:engineering_archive|crafting:ancient_design",
+   "flavour": "Old schematics glow in memory beside modern failures.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-10-PTH-11",
+   "name": "Machine That Chose You",
+   "kind": "signature",
+   "class_id": "CLS-10",
+   "path_id": "PTH-11",
+   "effect": "destiny:machine_affinity|crafting:impossible_repair",
+   "flavour": "Dead engines turn over when your hand finds them.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "ENG": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-01",
+   "name": "Knowledge Of Weak Seams",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-01",
+   "effect": "combat:weak_seam|investigation:armor_history",
+   "flavour": "Archives taught you where legends and armor both crack.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-02",
+   "name": "Librarian’s Quiet Leverage",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-02",
+   "effect": "social:archive_access|leverage:recorded_debt",
+   "flavour": "A whispered citation can end a noble argument.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-03",
+   "name": "Shadow Codex",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-03",
+   "effect": "research:sith_text|force:holocron",
+   "flavour": "Instantly decode ancient Sith texts and holocrons under pressure.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 4,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-04",
+   "name": "Holocron Thief",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-04",
+   "effect": "loot:artifact_luck|stealth:relic_theft",
+   "flavour": "Dramatically increased chance of finding rare or unique Force artifacts.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "LUK": 4,
+    "INT": 3
+   },
+   "hidden_risk": "-",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-05",
+   "name": "Holocron Gatekeeper Voice",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-05",
+   "effect": "force:holocron_communion|leadership:archive_authority",
+   "flavour": "Ancient teachers answer because you learned how to ask.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-06",
+   "name": "Wandering Scribe Cover",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-06",
+   "effect": "deception:scribe_persona|social:scholarly_charm",
+   "flavour": "Ink-stained fingers make dangerous questions sound academic.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-07",
+   "name": "Dust Between Shelves",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-07",
+   "effect": "stealth:archive_concealment|perception:hidden_compartment",
+   "flavour": "You hide where dust itself goes unnoticed.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-08",
+   "name": "Cipher Of Dead Languages",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-08",
+   "effect": "slicing:ancient_cipher|lore:translation_key",
+   "flavour": "Dead languages unlock living security with embarrassing ease.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-09",
+   "name": "Keeper Of Both Sides",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-09",
+   "effect": "lore:balanced_archive|force:centered_study",
+   "flavour": "Light and dark testimonies share your shelf without war.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-10",
+   "name": "Forbidden Scholar",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-10",
+   "effect": "research:dark_technique|force:early_unlock",
+   "flavour": "Unlock advanced dark side techniques earlier than normal.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 5,
+    "FRC": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-11-PTH-11",
+   "name": "Holocron Opens Unasked",
+   "kind": "signature",
+   "class_id": "CLS-11",
+   "path_id": "PTH-11",
+   "effect": "destiny:holocron_affinity|force:ancient_recognition",
+   "flavour": "Gatekeepers wake for you as if expecting your face.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "INT": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-01",
+   "name": "Kitchen Knife Resolve",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-01",
+   "effect": "combat:improvised_defense|morale:protect_home",
+   "flavour": "Underestimated hands still know where danger stands closest.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-02",
+   "name": "Neighbors Hold Together",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-02",
+   "effect": "social:community_trust|reputation:reliable_daughter",
+   "flavour": "Streets survive because people answer when you knock.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-03",
+   "name": "Missing Ration Ledger",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-03",
+   "effect": "investigation:supply_trail|perception:household_detail",
+   "flavour": "Empty shelves tell you exactly who has been stealing.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-04",
+   "name": "Evacuation Route Instinct",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-04",
+   "effect": "chaos:evacuation_lead|traversal:known_shortcut",
+   "flavour": "When alarms scream, your feet remember every alley.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-05",
+   "name": "Voice That Rallies Streets",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-05",
+   "effect": "leadership:street_rally|morale:found_family",
+   "flavour": "Ordinary people stand taller when you refuse to run.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-06",
+   "name": "Harmless Errand Runner",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-06",
+   "effect": "deception:underestimated_presence|social:errand_cover",
+   "flavour": "Checkpoints wave through the runner carrying bread and secrets.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-07",
+   "name": "Laundry Line Passage",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-07",
+   "effect": "stealth:domestic_cover|traversal:rooftop_route",
+   "flavour": "Laundry, steam, and routine hide a courier under fire.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-08",
+   "name": "Ration Code Cracker",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-08",
+   "effect": "slicing:ration_system|economy:supply_redirect",
+   "flavour": "Bureaucracy starves people until you teach it mercy.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-09",
+   "name": "Grief Carried Lightly",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-09",
+   "effect": "morale:enduring_hope|social:comfort_others",
+   "flavour": "You make room for sorrow without letting it drive.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-10",
+   "name": "Letters From Front",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-10",
+   "effect": "lore:front_letters|investigation:family_history",
+   "flavour": "Old letters map loyalties no official history recorded.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-12-PTH-11",
+   "name": "War Could Not Take",
+   "kind": "signature",
+   "class_id": "CLS-12",
+   "path_id": "PTH-11",
+   "effect": "destiny:enduring_survival|reputation:symbol_of_home",
+   "flavour": "Survivors see home itself walking back through smoke.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "EMP": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-01",
+   "name": "Grey Blade Mercy",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-01",
+   "effect": "duel:grey_form|force:restrained_strike",
+   "flavour": "Your blade stops where dogma would have finished.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "STR": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-02",
+   "name": "Both Sides Table",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-02",
+   "effect": "social:neutral_mediator|reputation:grey_trust",
+   "flavour": "Enemies talk because neither side owns your ear.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-03",
+   "name": "Doctrine Crack Finder",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-03",
+   "effect": "investigation:doctrine_flaw|force:grey_echo",
+   "flavour": "You find truth in the crack between teachings.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-04",
+   "name": "Storm Walking Balance",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-04",
+   "effect": "chaos:force_surge|force:grey_control",
+   "flavour": "Light and dark pull, yet your stride stays yours.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-05",
+   "name": "Echo Eater",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-05",
+   "effect": "force:absorb_echo|corruption:feed",
+   "flavour": "Absorb residual dark side echoes for power, with consequences.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 5
+   },
+   "hidden_risk": "corruption_risk_high",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-06",
+   "name": "Exile Pilgrim Story",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-06",
+   "effect": "deception:exile_persona|social:outsider_rapport",
+   "flavour": "Every port believes the exile it expected to meet.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-07",
+   "name": "Between Orders Shadow",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-07",
+   "effect": "stealth:grey_concealment|force:dimmed_presence",
+   "flavour": "Jedi and Sith both look past the space between.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-08",
+   "name": "Temple And Tomb Keys",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-08",
+   "effect": "slicing:dual_access|lore:forbidden_pattern",
+   "flavour": "Seals from rival orders recognize the same steady hand.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-09",
+   "name": "Iron Will of the Void",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-09",
+   "effect": "endure:domination|endure:pain",
+   "flavour": "Resist mental domination and pain far beyond normal limits.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "WILL": 5,
+    "EMP": -2
+   },
+   "hidden_risk": "-",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-10",
+   "name": "Heresy With Footnotes",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-10",
+   "effect": "lore:grey_teaching|investigation:suppressed_text",
+   "flavour": "Suppressed texts survive because you copied them faithfully.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-13-PTH-11",
+   "name": "Prophecy Without Owner",
+   "kind": "signature",
+   "class_id": "CLS-13",
+   "path_id": "PTH-11",
+   "effect": "destiny:unclaimed_prophecy|force:grey_timing",
+   "flavour": "Both orders want your future, and neither gets it.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-01",
+   "name": "Bag Them Breathing",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-01",
+   "effect": "combat:nonlethal_capture|tracking:corner_quarry",
+   "flavour": "Dead pays less, so your violence keeps receipts.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "STR": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-02",
+   "name": "Cantina Contract Talk",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-02",
+   "effect": "social:guild_negotiation|economy:contract_terms",
+   "flavour": "A fair price and a firm stare close most deals.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-03",
+   "name": "Quarry Habit Map",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-03",
+   "effect": "tracking:habit_profile|investigation:debt_trail",
+   "flavour": "Debts, habits, and favorite ports draw the map.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-04",
+   "name": "Chaos Is Billable",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-04",
+   "effect": "chaos:unpredictable_pursuit|economy:hazard_bonus",
+   "flavour": "When the chase goes sideways, the invoice grows teeth.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-05",
+   "name": "Guild Reputation Shield",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-05",
+   "effect": "reputation:guild_authority|leverage:contract_pressure",
+   "flavour": "Your name on a contract makes hiding feel expensive.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "FRC": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-06",
+   "name": "Debt Collector Smile",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-06",
+   "effect": "deception:collector_persona|social:intimidating_politeness",
+   "flavour": "Politeness from you sounds like a deadline approaching.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-07",
+   "name": "Carbonite Quiet Approach",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-07",
+   "effect": "stealth:stalking_quarry|combat:capture_ambush",
+   "flavour": "The quarry hears the binders only when they close.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-08",
+   "name": "Bounty Board Cipher",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-08",
+   "effect": "slicing:bounty_board|tracking:digital_breadcrumb",
+   "flavour": "Posted bounties hide patterns only hunters bother reading.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-09",
+   "name": "Professional Cold Ledger",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-09",
+   "effect": "economy:measured_risk|morale:professional_detach",
+   "flavour": "No grudges, no glory, just the contract kept clean.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 5
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-10",
+   "name": "Guild Archive Hunter",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-10",
+   "effect": "lore:guild_history|tracking:legendary_quarry",
+   "flavour": "Old hunters left warnings disguised as bragging.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "SEN": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-14-PTH-11",
+   "name": "Starkiller's Mark",
+   "kind": "signature",
+   "class_id": "CLS-14",
+   "path_id": "PTH-11",
+   "effect": "reputation:rumor_warp|intimidate:fear",
+   "flavour": "Your presence warps local rumors and fear in your favor.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "LUK": 5,
+    "CHA": 3
+   },
+   "hidden_risk": "-",
+   "exemplar": true
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-01",
+   "name": "Blade Without Permission",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-01",
+   "effect": "duel:dark_form|force:violent_surge",
+   "flavour": "No master approved this strike. It lands anyway.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "STR": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-02",
+   "name": "Court of the Fallen",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-02",
+   "effect": "social:intimidate_charm|reputation:dark_presence",
+   "flavour": "Rooms make space for you, then wish they had not.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "CHA": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-03",
+   "name": "Secrets the Temple Buried",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-03",
+   "effect": "research:forbidden_text|force:dark_echo",
+   "flavour": "What they sealed away still whispers your name.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-04",
+   "name": "Storm Unleashed",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-04",
+   "effect": "chaos:force_surge|duel:unpredictable",
+   "flavour": "Plans break around you. So do formations.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "AGI": 2
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-05",
+   "name": "Throne of One",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-05",
+   "effect": "force:dominate|leadership:self_rule",
+   "flavour": "You kneel to no order, no council, no throne.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 5
+   },
+   "hidden_risk": "corruption_risk",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-06",
+   "name": "The Fallen Mask",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-06",
+   "effect": "deception:fallen_persona|social:read_fear",
+   "flavour": "Every face you wear has already survived a fall.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "EMP": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-07",
+   "name": "Shadow of the Exile",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-07",
+   "effect": "stealth:dark_concealment|force:muted_signature",
+   "flavour": "Hunters look for a Sith. You are something quieter.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-08",
+   "name": "Seals Broken Open",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-08",
+   "effect": "slicing:temple_seal|force:lock_break",
+   "flavour": "Old seals were written to keep you out. Past tense.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-09",
+   "name": "Dark, Held Steady",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-09",
+   "effect": "force:dark_control|endure:temptation",
+   "flavour": "The dark pulls. You decide how far.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "SEN": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-10",
+   "name": "Heresy, Self-Taught",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-10",
+   "effect": "lore:fallen_teaching|research:sealed_archive",
+   "flavour": "No master taught you. The sealed stacks did.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "INT": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  },
+  {
+   "id": "PRK-SIG-CLS-15-PTH-11",
+   "name": "Prophecy, Refused",
+   "kind": "signature",
+   "class_id": "CLS-15",
+   "path_id": "PTH-11",
+   "effect": "destiny:refused_prophecy|force:dark_timing",
+   "flavour": "Destiny offered a script. You burned your copy.",
+   "exclusivity": "combination_only",
+   "hidden_modifiers": {
+    "FRC": 3,
+    "LUK": 2
+   },
+   "hidden_risk": "-",
+   "exemplar": false
+  }
+ ],
+ "counts": {
+  "paths": 11,
+  "classes": 15,
+  "perks": 258,
+  "signature_perks": 165,
+  "class_perks": 60,
+  "path_perks": 33,
+  "combinations": 165
+ },
+ "custom_options": {
+  "rule": "every creator choice point (path, class, perk, attributes, backstory) always offers a custom free-text option; defaults are data, never a gate",
+  "mapping": "engine maps custom text to the nearest path/class/perk profile; hidden modifiers inferred from keywords, bounded by the same caps as defaults (path total within Chosen One envelope, perk modifiers within five per stat)",
+  "narrator": "narrator AI molds the story around custom choices: custom labels enter context assembly as identity tags with a narrator card (honor the custom concept, never display inferred numbers, never write PC speech)",
+  "guardrails": "custom never breaks validator or canon locks (Force vocabulary, no Vader label without proof, consent rules); custom perks bounded to the combination power budget; unmapped custom text falls back to nearest profile plus flavour, never an error",
+  "cases": [
+   {
+    "id": "CUST-01",
+    "kind": "custom_path",
+    "input": "Revenge",
+    "maps_to": "PTH-01",
+    "hidden_modifier_bound": "within path envelope",
+    "narrator_tag": "custom_path:revenge"
+   },
+   {
+    "id": "CUST-02",
+    "kind": "custom_path",
+    "input": "Redemption",
+    "maps_to": "PTH-09",
+    "hidden_modifier_bound": "within path envelope",
+    "narrator_tag": "custom_path:redemption"
+   },
+   {
+    "id": "CUST-03",
+    "kind": "custom_class",
+    "input": "Dathomiri Witch",
+    "maps_to": "CLS-13",
+    "hidden_modifier_bound": "class perk budget",
+    "narrator_tag": "custom_class:dathomiri_witch"
+   },
+   {
+    "id": "CUST-04",
+    "kind": "custom_class",
+    "input": "Clone Medic",
+    "maps_to": "CLS-02",
+    "hidden_modifier_bound": "class perk budget",
+    "narrator_tag": "custom_class:clone_medic"
+   },
+   {
+    "id": "CUST-05",
+    "kind": "custom_perk",
+    "input": "Never Miss Twice",
+    "maps_to": "combination_signature_budget",
+    "hidden_modifier_bound": "within five per stat",
+    "narrator_tag": "custom_perk:never_miss_twice"
+   },
+   {
+    "id": "CUST-06",
+    "kind": "full_custom",
+    "input": "path+class+perks all custom",
+    "maps_to": "nearest_profiles_each",
+    "hidden_modifier_bound": "all caps apply",
+    "narrator_tag": "custom_full"
+   }
+  ]
+ }
+}
