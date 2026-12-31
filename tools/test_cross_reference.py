@@ -2,7 +2,9 @@ import json
 import unittest
 from pathlib import Path
 
-from cross_reference import PLACE_KINDS, PLACE_LABELS, SPECIES_REVIEW, WAIVERS, check
+from cross_reference import (
+    NAMED_TIER_CLASSES, NAMED_TIER_REVIEW, PLACE_KINDS, PLACE_LABELS,
+    POOL_EXCLUSION_REVIEW, SPECIES_REVIEW, WAIVERS, check)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -40,6 +42,21 @@ class CrossReferenceTests(unittest.TestCase):
         for classification, reason in SPECIES_REVIEW.values():
             self.assertTrue(classification.strip())
             self.assertTrue(reason.strip())
+
+    def test_named_tier_review_records(self):
+        # 5 legendary-generic A rows + 11 unnamed S rare rows, each
+        # classified with a reason; no reviewed pool exclusions (the
+        # Echani fix pooled the last unreachable generic). The
+        # validator itself fails on stale/unrecorded rows.
+        classes = [cls for _name, cls, _reason
+                   in NAMED_TIER_REVIEW.values()]
+        self.assertEqual(classes.count('legendary-generic'), 5)
+        self.assertEqual(classes.count('unnamed-s-rare'), 11)
+        for name, cls, reason in NAMED_TIER_REVIEW.values():
+            self.assertTrue(name.strip())
+            self.assertIn(cls, NAMED_TIER_CLASSES)
+            self.assertTrue(reason.strip())
+        self.assertEqual(POOL_EXCLUSION_REVIEW, {})
 
 
 if __name__ == '__main__':

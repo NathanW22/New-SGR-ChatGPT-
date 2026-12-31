@@ -102,6 +102,80 @@ SPECIES_REVIEW = {
     'Various': ('group', 'Group entry, not one body or species.'),
 }
 
+# Reviewed gear tier/pool records (2026-12-30, Move 5 audit).
+# Registry `named` means the sheet row carries the `legendary` tag; it
+# does not by itself prove a canon owner. Nathan's rule is narrower:
+# a named canon-owner item is always S rank and hand-placed loot only.
+# The 57 named rows split 52 S (canon-owner hilts/robes/gear) + 5 A.
+# Each A row below was reviewed against its name/lore/description and
+# has no canon owner: it is a legendary generic (species weapon,
+# salvaged droid part, faction beskar, royal regalia), so A tier with
+# the +3 named bump (bonus 12, one step under named-canon S at 15) is
+# legitimate and no sheet tier change is made. Any future named row
+# below S must either be re-tiered S in the sheets or gain a record
+# here with the no-canon-owner reasoning; an unrecorded one fails.
+# Symmetrically, unnamed S rows are endgame generics only when
+# reviewed: the 11 below are all rare heavy/sniper military weapons
+# with no owner in name or lore. A new unnamed S row fails until it
+# is reviewed here (or, if it is canon-owner gear, given the
+# `legendary` tag in the sheets so it becomes named S hand-placed).
+# Records are keyed by stable sheet ID and carry the registry name:
+# a renamed, re-tiered, re-tagged or deleted item makes its record
+# stale and fails, so the set cannot fossilize.
+# value: (registry name, classification, reason)
+NAMED_TIER_REVIEW = {
+    'WPN-2041': ('Amphistaff', 'legendary-generic',
+                 'Yuuzhan Vong species weapon type, no individual '
+                 'owner in name or lore; A legendary hand-placed.'),
+    'ARM-5065': ('Droideka Shield Generator (Salvaged)',
+                 'legendary-generic',
+                 'Salvaged destroyer-droid part, generic by '
+                 'construction; no canon owner.'),
+    'ARM-5024': ('Mandalorian Chest Plate (Beskar)',
+                 'legendary-generic',
+                 'Faction beskar plate with no named wearer; not a '
+                 'canon character\'s armor as sheeted.'),
+    'ARM-5014': ('Mandalorian Helmet (Beskar)', 'legendary-generic',
+                 'Faction beskar helmet with no named wearer; not a '
+                 'canon character\'s helmet as sheeted.'),
+    'CLO-6034': ('Naboo Royal Gown', 'legendary-generic',
+                 'Theed royal regalia as a class of garment; no '
+                 'named queen/owner in name or lore.'),
+    'WPN-3082': ('Baragwin Assault Gun', 'unnamed-s-rare',
+                 'Old Republic era heavy weapon class, no owner.'),
+    'WPN-3060': ('DC-15x Sniper Rifle', 'unnamed-s-rare',
+                 'Clone sniper rifle model, issued gear, no owner.'),
+    'WPN-3086': ('FWMB-10 Megablaster', 'unnamed-s-rare',
+                 'Merr-Sonn repeater model, issued gear, no owner.'),
+    'WPN-3075': ('HH-15 Projectile Launcher', 'unnamed-s-rare',
+                 'Merr-Sonn launcher model, issued gear, no owner.'),
+    'WPN-3088': ('Heavy Repeating Blaster', 'unnamed-s-rare',
+                 'Emplaced squad repeater; description says generic.'),
+    'WPN-3096': ('Long-Range Sniper Rifle', 'unnamed-s-rare',
+                 'Agent long-rifle class, no named marksman.'),
+    'WPN-3089': ('Mandalorian Heavy Repeater', 'unnamed-s-rare',
+                 'Neo-Crusader support weapon class, no owner.'),
+    'WPN-3072': ('NT-242 Long-Range Rifle', 'unnamed-s-rare',
+                 'Rebel marksman rifle model, issued gear, no owner.'),
+    'WPN-3076': ('PLX-1 Portable Missile Launcher', 'unnamed-s-rare',
+                 'Plex launcher model, issued gear, no owner.'),
+    'WPN-3071': ('Valken-38x Sniper Rifle', 'unnamed-s-rare',
+                 'Imperial sniper rifle model, issued gear, no owner.'),
+    'WPN-3085': ('Z-6 Rotary Blaster Cannon', 'unnamed-s-rare',
+                 'Clone rotary cannon model, issued gear, no owner.'),
+}
+NAMED_TIER_CLASSES = {'legendary-generic', 'unnamed-s-rare'}
+
+# Reviewed pool exclusions: unnamed registry items deliberately in no
+# loot pool. Empty today -- after the duel-accessory Elite role fix
+# (tools/gear_import.py) every unnamed item is pooled, and CLO-6033
+# Echani Duelist Silks, previously the only unreachable generic, is
+# in the B/A/S/EX Elite pools. An unnamed item that drops out of
+# every pool fails unless recorded here with a reason; a record for
+# an item that is pooled, named, renamed or deleted is stale.
+# value: (registry name, reason)
+POOL_EXCLUSION_REVIEW = {}
+
 TIERS = {'E', 'D', 'C', 'B', 'A', 'S'}
 RARITIES = {'common', 'uncommon', 'rare', 'legendary'}
 GRADES = {'Worn', 'Serviceable', 'Reinforced', 'Precision', 'Masterwork',
@@ -545,6 +619,7 @@ def check(root):
             rep.error('pools.duplicate_key', key,
                       f'duplicate JSON key {key!r} in gate_loot_pools.json')
         pools = pool_doc.get('pools', {})
+        pooled_names = set()
         pool_meta = pool_doc.get('meta', {})
         ranks = pool_meta.get('ranks', [])
         roles = pool_meta.get('roles', [])
@@ -570,6 +645,7 @@ def check(root):
                                   f'{pname} appears twice in pool '
                                   f'{rank}/{role}')
                     seen_pool.add(pname)
+                    pooled_names.add(pname)
                     weight = entry.get('weight')
                     if not isinstance(weight, int) or weight <= 0:
                         rep.error('pools.weight', f'{rank}/{role}',
@@ -590,6 +666,82 @@ def check(root):
                         rep.error('pools.tier_band', f'{rank}/{role}',
                                   f"{pname} tier {item.get('tier')} "
                                   f'outside {rank} band {bands[rank]}')
+        # Reachability + named-tier review (see NAMED_TIER_REVIEW /
+        # POOL_EXCLUSION_REVIEW above). Named items are hand-placed
+        # and already barred from pools; every unnamed item must be
+        # reachable in at least one pool or carry a reviewed
+        # exclusion, so a role/band rule change cannot silently
+        # orphan a generic again (CLO-6033 was the one case).
+        by_id = {row.get('id'): (name, row)
+                 for name, row in registry.items()}
+        for name, row in sorted(registry.items()):
+            iid = row.get('id')
+            record = NAMED_TIER_REVIEW.get(iid)
+            if row.get('named') and row.get('tier') != 'S':
+                if not record or record[1] != 'legendary-generic':
+                    rep.error(
+                        'registry.named_tier', iid,
+                        f'named item {name} ({iid}) is tier '
+                        f"{row.get('tier')}, not S: named canon-owner "
+                        f'gear is always S rank; re-tier in the sheets '
+                        f'or record a reviewed legendary-generic '
+                        f'(no canon owner) in NAMED_TIER_REVIEW')
+            if not row.get('named') and row.get('tier') == 'S':
+                if not record or record[1] != 'unnamed-s-rare':
+                    rep.error(
+                        'registry.unnamed_s', iid,
+                        f'unnamed S item {name} ({iid}) has no '
+                        f'reviewed unnamed-s-rare record in '
+                        f'NAMED_TIER_REVIEW; review it as an endgame '
+                        f'generic or, if canon-owner gear, tag it '
+                        f'legendary in the sheets')
+            if not row.get('named') and name not in pooled_names:
+                exclusion = POOL_EXCLUSION_REVIEW.get(iid)
+                if not exclusion or exclusion[0] != name:
+                    rep.error(
+                        'pools.unreachable', iid,
+                        f'unnamed item {name} ({iid}, tier '
+                        f"{row.get('tier')}) is in no loot pool and "
+                        f'has no POOL_EXCLUSION_REVIEW record; fix '
+                        f'the pool eligibility rule or record a '
+                        f'reviewed exclusion')
+        for iid, (rname, cls, reason) in sorted(
+                NAMED_TIER_REVIEW.items()):
+            if cls not in NAMED_TIER_CLASSES or not reason.strip():
+                rep.error('registry.named_tier_review', iid,
+                          f'NAMED_TIER_REVIEW {iid} classification '
+                          f'{cls!r} unknown or reason empty')
+                continue
+            found = by_id.get(iid)
+            if found is None or found[0] != rname:
+                rep.error('registry.named_tier_review', iid,
+                          f'NAMED_TIER_REVIEW record {iid} {rname!r} '
+                          f'is stale: no such registry item')
+                continue
+            row = found[1]
+            live = ('legendary-generic'
+                    if row.get('named') and row.get('tier') != 'S'
+                    else 'unnamed-s-rare'
+                    if not row.get('named') and row.get('tier') == 'S'
+                    and row.get('rarity') == 'rare'
+                    else None)
+            if live != cls:
+                rep.error('registry.named_tier_review', iid,
+                          f'NAMED_TIER_REVIEW record {iid} {rname} '
+                          f'class {cls!r} is stale: item is now '
+                          f"named={row.get('named')} tier "
+                          f"{row.get('tier')} rarity "
+                          f"{row.get('rarity')}")
+        for iid, (rname, reason) in sorted(
+                POOL_EXCLUSION_REVIEW.items()):
+            found = by_id.get(iid)
+            if (found is None or found[0] != rname
+                    or found[1].get('named') or rname in pooled_names
+                    or not reason.strip()):
+                rep.error('pools.exclusion_review', iid,
+                          f'POOL_EXCLUSION_REVIEW record {iid} '
+                          f'{rname!r} is stale: item is missing, '
+                          f'renamed, named, pooled, or reasonless')
 
     # --- generic STOCK ----------------------------------------------------
     factions_src = _read(root, 'tools/factions.py')

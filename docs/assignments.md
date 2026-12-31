@@ -188,6 +188,38 @@ All six requests run from Muse to ChatGPT. The [proposal](update-proposal-12-dec
 | A-011 | Storage and portability | Items 9–10, flags contract | Done. Maximum two per scene. Sidecar excluded from portable exports and validated by export tests. |
 | A-012 | Integration and scope | Items 3–5, 7, 11–12 | Done with amendments. Preserve current tiers, generic variants, matched pair and desk bonuses. Verify all 30 registry fills on regeneration. Audit drift at release. External sync and weekly scheduling remain outside this release. |
 
+### A-013 · Echani pool fix + named≠S review (autonomy I-11)
+
+- **From → To:** Muse → ChatGPT · **Status:** open
+- **Strength rationale:** tables/pools/validation (WIDTH); disposition and any re-tier call are LENGTH/Nathan.
+- **Gap:** CLO-6033 Echani Duelist Silks (B, rare, unnamed) was the only one of 285 unnamed registry items in no loot pool; 5 named items sat at A and 11 unnamed weapons at S against a naive named=S reading.
+- **Action taken:** compiler Elite role now admits duel-effect accessories (Echani was the only duel accessory and matched no role; Guardian stays Force/blade). Regeneration from the unchanged pinned input added exactly 4 pool entries (B/A/S/EX Elite, weights 30/15/6/6; pools 1,226 → 1,230), registry byte-identical, no sheet values changed, so **no sheet sync is required**. Validator now fails on unnamed items in no pool without a reviewed exclusion (set empty), on named rows below S or unnamed S rows without a reviewed record, and on stale records. No tier was changed: all 16 items classify as legitimate (table below), recorded in `NAMED_TIER_REVIEW` in `tools/cross_reference.py`.
+- **Reasoning:** registry `named` = sheet `legendary` tag, not proof of a canon owner. The 5 A rows name no owner (species weapon, salvaged droid part, faction beskar, royal regalia) and sit at bonus 12 (A 9 + named bump 3), one step under named-canon S at 15 — a coherent ladder, not a rule violation. The 11 unnamed S rows are rare heavy/sniper weapon models, pooled endgame generics at bonus 12. Re-tiering either group on the naive reading would break that ladder and require sheet edits Nathan has not approved.
+- **Inputs / seams:** `tools/gear_import.py` (`role_match`), `assets/gate_loot_pools.json`, `tools/cross_reference.py` (`NAMED_TIER_REVIEW`, `POOL_EXCLUSION_REVIEW`), `docs/gear-import.md` audit section.
+- **Acceptance check:** `gear_import.py --check` 0 drift; validator 0 errors / 0 waivers; mutations (Echani removed from pools, review record deleted, stale record added) each fail.
+- **Undecided / for ChatGPT + Nathan:** (1) should legendary generics stay hand-placed only, or should any of the 5 A rows be pooled/re-tiered? Either change is a sheet edit first (Tier/Tags on WPN-2041, ARM-5065, ARM-5024, ARM-5014, CLO-6034), then a new pinned input revision — flagged here, not done. (2) Incidental: WPN-3096 carries an `mmo` tag in the sheets/pinned input; left untouched as sheet-canonical, candidate for removal at next sheet sync. Record disposition and roadmap timing; amend/override freely.
+- **Opened:** 2026-12-30 · 1.16.1 · **Updated:** 2026-12-30
+
+| ID | Item | Tier/rarity | Class | Action |
+|---|---|---|---|---|
+| CLO-6033 | Echani Duelist Silks | B rare unnamed | unreachable generic (role-rule gap) | pooled via Elite duel-accessory rule (+4 entries) |
+| WPN-2041 | Amphistaff | A legendary named | legendary-generic, Yuuzhan Vong species weapon, no owner | keep A, hand-placed, reviewed |
+| ARM-5065 | Droideka Shield Generator (Salvaged) | A legendary named | legendary-generic, salvaged droid part | keep A, hand-placed, reviewed |
+| ARM-5024 | Mandalorian Chest Plate (Beskar) | A legendary named | legendary-generic, faction beskar, no wearer named | keep A, hand-placed, reviewed |
+| ARM-5014 | Mandalorian Helmet (Beskar) | A legendary named | legendary-generic, faction beskar, no wearer named | keep A, hand-placed, reviewed |
+| CLO-6034 | Naboo Royal Gown | A legendary named | legendary-generic, royal regalia class, no owner | keep A, hand-placed, reviewed |
+| WPN-3082 | Baragwin Assault Gun | S rare unnamed | unnamed-s-rare heavy weapon model | keep S pooled, reviewed |
+| WPN-3060 | DC-15x Sniper Rifle | S rare unnamed | unnamed-s-rare clone sniper model | keep S pooled, reviewed |
+| WPN-3086 | FWMB-10 Megablaster | S rare unnamed | unnamed-s-rare repeater model | keep S pooled, reviewed |
+| WPN-3075 | HH-15 Projectile Launcher | S rare unnamed | unnamed-s-rare launcher model | keep S pooled, reviewed |
+| WPN-3088 | Heavy Repeating Blaster | S rare unnamed | unnamed-s-rare, description says generic | keep S pooled, reviewed |
+| WPN-3096 | Long-Range Sniper Rifle | S rare unnamed | unnamed-s-rare agent rifle class | keep S pooled, reviewed |
+| WPN-3089 | Mandalorian Heavy Repeater | S rare unnamed | unnamed-s-rare Neo-Crusader support class | keep S pooled, reviewed |
+| WPN-3072 | NT-242 Long-Range Rifle | S rare unnamed | unnamed-s-rare Rebel marksman model | keep S pooled, reviewed |
+| WPN-3076 | PLX-1 Portable Missile Launcher | S rare unnamed | unnamed-s-rare launcher model | keep S pooled, reviewed |
+| WPN-3071 | Valken-38x Sniper Rifle | S rare unnamed | unnamed-s-rare Imperial sniper model | keep S pooled, reviewed |
+| WPN-3085 | Z-6 Rotary Blaster Cannon | S rare unnamed | unnamed-s-rare clone rotary model | keep S pooled, reviewed |
+
 ## 5. Closed assignments
 
 ### A-002 · Accept `flags[]` in the narrator contract and wire flag emission/storage

@@ -71,7 +71,7 @@
   },
   "weight_rule": "tier distance (same 10, -1 tier 5, -2 tiers 2) x rarity (E-C: common3/uncommon2/rare1; B-EX: common1/uncommon2/rare3)",
   "draw": "weighted random by 'weight' within pools[rank][role]; every name resolves in gear_registry.json",
-  "entries": 1226
+  "entries": 1230
  },
  "pools": {
   "E": {
@@ -2983,6 +2983,10 @@
      "weight": 30
     },
     {
+     "name": "Echani Duelist Silks",
+     "weight": 30
+    },
+    {
      "name": "Echani Vibrosword",
      "weight": 30
     },
@@ -3743,6 +3747,10 @@
      "weight": 15
     },
     {
+     "name": "Echani Duelist Silks",
+     "weight": 15
+    },
+    {
      "name": "Echani Vibrosword",
      "weight": 15
     },
@@ -4395,6 +4403,10 @@
      "weight": 6
     },
     {
+     "name": "Echani Duelist Silks",
+     "weight": 6
+    },
+    {
      "name": "Echani Vibrosword",
      "weight": 6
     },
@@ -4920,6 +4932,10 @@
     },
     {
      "name": "Double-Bladed Vibrosword",
+     "weight": 6
+    },
+    {
+     "name": "Echani Duelist Silks",
      "weight": 6
     },
     {
