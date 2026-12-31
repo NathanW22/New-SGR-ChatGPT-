@@ -1,0 +1,2566 @@
+{
+ "meta": {
+  "status": "fixture",
+  "schema": "kits.v1",
+  "canonical_source": "csv_export_v8 (Weapons 233/Armor 98/Accessories 68/Consumables 67/Materials 33/Abilities 95/Artifacts 75/Mods 107/Crafting 469)",
+  "note": "Provisional width fixture: no engine reads this yet. IDs are canonical sheet IDs; names copied verbatim. Corruption is provenance-assigned at grant time, never a kit stat.",
+  "table": "enemy_family_drops.v1.json"
+ },
+ "families": [
+  {
+   "family": "urban shadows",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "corrupted Senate guards",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-3008",
+     "name": "DC-17 Hand Blaster",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5007",
+     "name": "Clone Trooper Helmet Phase II",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "droid swarms",
+   "body": "machine",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "undercity predators",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "corrupted Tusken warbands",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-3120",
+     "name": "Tusken War Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5052",
+     "name": "Tusken Chest Wraps",
+     "tier": "D",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "sand-warped scavengers",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-3103",
+     "name": "Scrap Blaster Rifle",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5070",
+     "name": "Scrap Pauldrons",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "dune predators",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "moisture-farm wraiths",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "sarlacc-touched beasts",
+   "body": "hybrid",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5011",
+     "name": "TIE Pilot Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "heat-haze stalkers",
+   "body": "anomaly",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0005",
+     "name": "Kyber Tier-Up Prism",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "lava golems",
+   "body": "altered",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "ancient Sith spirits",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6060",
+     "name": "Sith Acolyte Mantle",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Precursor fire entities",
+   "body": "anomaly",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0005",
+     "name": "Kyber Tier-Up Prism",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "kyber-twisted Jedi",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-3113",
+     "name": "Jedi Traveler Staff",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "two_handed",
+     "hands_required": 2,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "crystal wraiths",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6045",
+     "name": "Jedi Pathfinder Cloak",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "frozen void beasts",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Nightsister spirits",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-2007",
+     "name": "Ichor Resin",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6058",
+     "name": "Nightsister Bone Charm Belt",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "rancor void-beasts",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "magick-twisted sentries",
+   "body": "altered",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "beskar-clad death warriors",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-3044",
+     "name": "Grapple Launcher",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5075",
+     "name": "Mandalorian Field Plate",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "ancient Mandalorian ghosts",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6054",
+     "name": "Mandalorian Utility Sash",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "criminal void shades",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6053",
+     "name": "Hutt Cartel Coin Belt",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Hutt-spawned monsters",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "black-market experiments",
+   "body": "hybrid",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENM-0026",
+     "name": "Kajidic Ledger Mark",
+     "tier": "E",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "fungal horrors",
+   "body": "hybrid",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-2007",
+     "name": "Ichor Resin",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "WVM-0066",
+     "name": "Ichor Dagger Wrap",
+     "tier": "E",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5069",
+     "name": "Insulated Coveralls",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "hallucinogenic spore entities",
+   "body": "anomaly",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-2007",
+     "name": "Ichor Resin",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6058",
+     "name": "Nightsister Bone Charm Belt",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0008",
+     "name": "Ichor Vial",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "jungle predators",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-2007",
+     "name": "Ichor Resin",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "escaped void prisoners",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-2014",
+     "name": "Riot Baton",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5030",
+     "name": "Durasteel Chest Plate",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "corrupted Aegis guards",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-2014",
+     "name": "Riot Baton",
+     "tier": "C",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5030",
+     "name": "Durasteel Chest Plate",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Hutt-corrupted beasts",
+   "body": "altered",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6061",
+     "name": "Hutt Cartel Silk Robe",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "slug-like Force anomalies",
+   "body": "anomaly",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0005",
+     "name": "Kyber Tier-Up Prism",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "ancient Jedi specters",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6045",
+     "name": "Jedi Pathfinder Cloak",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "sea void creatures",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Rakata wraiths",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6060",
+     "name": "Sith Acolyte Mantle",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Infinite Empire remnants",
+   "body": "machine",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Celestial constructs",
+   "body": "machine",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "gravitational anomalies",
+   "body": "anomaly",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0005",
+     "name": "Kyber Tier-Up Prism",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "clone-void hybrids",
+   "body": "hybrid",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5011",
+     "name": "TIE Pilot Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "storm-wraith troopers",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Gungan void amphibians",
+   "body": "altered",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "corrupted royal spirits",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Geonosian swarm-voids",
+   "body": "hybrid",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5011",
+     "name": "TIE Pilot Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "droid-possessed horrors",
+   "body": "hybrid",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5068",
+     "name": "Work Greaves",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Massassi temple spirits",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6060",
+     "name": "Sith Acolyte Mantle",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "jungle void predators",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-2007",
+     "name": "Ichor Resin",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "ice wraiths",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "mutated tauntaun beasts",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Ewok shadow spirits",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "forest void predators",
+   "body": "beast",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-2007",
+     "name": "Ichor Resin",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "Wookiee rage-voids",
+   "body": "altered",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "tree-spirit horrors",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-2007",
+     "name": "Ichor Resin",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6058",
+     "name": "Nightsister Bone Charm Belt",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "crystal ghost nobles",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1002",
+     "name": "Titanium Ore",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6045",
+     "name": "Jedi Pathfinder Cloak",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "destroyed-world shades",
+   "body": "spirit",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "scavenger void ghouls",
+   "body": "altered",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CLO-6029",
+     "name": "Rebel Fatigues (Endor)",
+     "tier": "C",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-5003",
+     "name": "Nutrient Paste",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "wreckage-possessed machines",
+   "body": "machine",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-4001",
+     "name": "Scrap Metal",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "pure Force anomalies",
+   "body": "anomaly",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": false
+    },
+    {
+     "item_id": "CLO-6031",
+     "name": "Pilot Jumpsuit",
+     "tier": "D",
+     "sheet": "SGR_Accessories",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0005",
+     "name": "Kyber Tier-Up Prism",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "rift-born abominations",
+   "body": "hybrid",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "MAT-1003",
+     "name": "Plastoid Scrap",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ENC-0003",
+     "name": "Beskar Solvent",
+     "tier": "D",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5011",
+     "name": "TIE Pilot Helmet",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "war-torn void riflemen",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-3103",
+     "name": "Scrap Blaster Rifle",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5070",
+     "name": "Scrap Pauldrons",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  },
+  {
+   "family": "war-torn void scouts",
+   "body": "fighter",
+   "tier_band": "E-C family flavour; rank scaling stays with gate_loot_pools rank x role",
+   "drops": [
+    {
+     "item_id": "WPN-3103",
+     "name": "Scrap Blaster Rifle",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "weight": 40,
+     "recoverable": true
+    },
+    {
+     "item_id": "ARM-5070",
+     "name": "Scrap Pauldrons",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1,
+     "weight": 30,
+     "recoverable": true
+    },
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "weight": 20,
+     "recoverable": true
+    },
+    {
+     "item_id": "MAT-3002",
+     "name": "Energy Cell",
+     "tier": "E",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "weight": 10,
+     "recoverable": true
+    }
+   ]
+  }
+ ]
+}

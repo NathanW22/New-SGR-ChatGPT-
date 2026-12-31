@@ -22,7 +22,7 @@ Outputs:
   assets/gate_loot_pools.json  rank x role weighted pools, named items
                                excluded (hand-placed loot)
   test/fixtures/consumables.json        67 rows, effect-token normalized
-  test/fixtures/crafting.json           469 recipes (334 gear subset)
+  test/fixtures/crafting.json           467 recipes (334 gear subset)
   test/fixtures/materials_loc_join.json 33 materials vs sites/LOCs
   test/fixtures/relic_traits.json       27 site relics, flavour only
 
@@ -52,7 +52,7 @@ INPUT = ROOT / 'test/fixtures/sheet_export.json'
 STAMP = ROOT / 'test/fixtures/sheet_export.stamp.json'
 GENERATOR = 'tools/gear_import.py'
 GENERATOR_VERSION = 1
-GAME = 'Star Gate Runner 1.20.0'
+GAME = 'Star Gate Runner 1.20.1'
 
 TIERS = ['E', 'D', 'C', 'B', 'A', 'S']
 # Tier -> flat bonus, calibrated to in-game anchors: generic Lightsaber

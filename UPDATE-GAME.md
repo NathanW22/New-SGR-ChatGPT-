@@ -1,4 +1,4 @@
-# SGR 1.20.0 · Update game
+# SGR 1.20.1 · Update game
 
 After a process interruption check for an adjacent switch receipt. Follow [campaign recovery](docs/recovery.md) before retrying the update. Preview with `--recover-switch --check`, then use `--recover-switch` only after closing all writers. Never reconstruct a missing snapshot from loose files.
 
@@ -13,8 +13,8 @@ For compact ZIPs extract to a new writable folder and run `python3 -B SGR.py ver
 3. Use Python 3.11 or later. Existing SQLite Gates and Dispatch replays also use Dart on PATH. From the trusted matching release, run the check and then apply on success. Replace the two paths with the actual files.
 
 ```sh
-python3 tools/update_game.py --zip /path/SGR-1.20.0.zip --save /path/current-save --check
-python3 tools/update_game.py --zip /path/SGR-1.20.0.zip --save /path/current-save
+python3 tools/update_game.py --zip /path/SGR-1.20.1.zip --save /path/current-save --check
+python3 tools/update_game.py --zip /path/SGR-1.20.1.zip --save /path/current-save
 ```
 
 4. Confirm the success result and read `SGR-RESUME.json`. Use the complete new `SGR-Core/` inside the current save for game rules, generation and tools. Save state takes precedence over example and seed data. Retain the sibling backup. For an uploaded copy, return a new private ZIP of the updated campaign and keep the original upload intact. For a writable local campaign, report the saved path and backup.
@@ -39,9 +39,9 @@ Follow [the rebuild procedure](docs/rebuild.md). Verify the [progression ledger]
 
 For an explicitly requested rollback, close the app and run `python3 tools/update_game.py --save /path/current-save --rollback`. It checks the backup fingerprint and retains the later campaign separately.
 
-| Change | Next version from 1.20.0 |
+| Change | Next version from 1.20.1 |
 | --- | --- |
-| Small fix, data expansion or polish | 1.20.1 |
+| Small fix, data expansion or polish | 1.20.2 |
 | Substantial feature within one system | 1.21.0 |
 | Major change affecting the whole game | 2.0.0 |
 

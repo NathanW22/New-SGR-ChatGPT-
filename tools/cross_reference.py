@@ -140,9 +140,6 @@ NAMED_TIER_REVIEW = {
     'ARM-5014': ('Mandalorian Helmet (Beskar)', 'legendary-generic',
                  'Faction beskar helmet with no named wearer; not a '
                  'canon character\'s helmet as sheeted.'),
-    'CLO-6034': ('Naboo Royal Gown', 'legendary-generic',
-                 'Theed royal regalia as a class of garment; no '
-                 'named queen/owner in name or lore.'),
     'WPN-3082': ('Baragwin Assault Gun', 'unnamed-s-rare',
                  'Old Republic era heavy weapon class, no owner.'),
     'WPN-3060': ('DC-15x Sniper Rifle', 'unnamed-s-rare',
@@ -497,7 +494,8 @@ FORCE_VOCAB_ALIASES = {
     'FV110': ('class', 'sorcerer', 'sorcerer'),
     'FV111': ('path', 'Sorcerer', 'Sorcerer'),
 }
-def _fixture_envelope_errors(fixture, schema, source, check_name):
+def _fixture_envelope_errors(fixture, schema, source, check_name,
+                             rows_key='rows'):
     errors = []
     if not isinstance(fixture, dict):
         return [(check_name, 'fixture', 'fixture must be a JSON object')]
@@ -514,8 +512,9 @@ def _fixture_envelope_errors(fixture, schema, source, check_name):
             and re.fullmatch(r'[0-9a-f]{40}', revision)):
         errors.append((check_name, 'revision',
                        'revision must be the 40-hex source commit'))
-    if not isinstance(fixture.get('rows'), list):
-        errors.append((check_name, 'rows', 'rows must be a list'))
+    if not isinstance(fixture.get(rows_key), list):
+        errors.append((check_name, rows_key,
+                       f'{rows_key} must be a list'))
     return errors
 
 
@@ -1799,6 +1798,173 @@ FORCE_ABILITY_CANON_RE = (
     r'the old republic)\b')
 
 
+
+CANON_OWNERSHIP_FORBIDDEN = {
+    'vendor_stock', 'loot_pool', 'crafting', 'starting_kit',
+    'quest_reward', 'enemy_drop', 'faction_loadout', 'aegis_issue'}
+
+
+def canon_ownership_errors(fixture, seed_npc_ids=None, surface_texts=None):
+    """A-025 canon ownership checks. Pure: no I/O.
+
+    Nathan hard rules: prequel canon lightsabers/iconic gear are
+    automatically S; canon items belong to their owner and are never
+    vendor stock, loot-pool, crafting, kit, quest or drop content.
+    Purchase is owner sale (rare/story-gated) or black-market resale
+    downstream of a recorded death-loot/owner-sale/theft provenance
+    event. Every canon item carries exactly three owner enhancements
+    (temperament, mastery, signature); each seed canon NPC has a
+    complete owner set with an attunement bonus/track.
+    """
+    name = 'canon.ownership'
+    errors = []
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'canon.ownership.v1':
+        return [(name, 'schema', 'canon ownership schema drifted')]
+    npcs = fixture.get('canon_npcs') or []
+    items = fixture.get('items') or []
+    sets = fixture.get('owner_sets') or []
+    counts = fixture.get('counts') or {}
+    if (len(npcs), len(items), len(sets)) != (29, 101, 29) or \
+            counts.get('seed_owned_items') != 61 or \
+            counts.get('historical_offscreen_future_items') != 40:
+        errors.append((name, 'counts',
+                       'canon ownership counts must be 29 NPCs, '
+                       '61 seed-owned + 40 historical/offscreen/future '
+                       'items, 29 owner sets'))
+    npc_ids = [n.get('npc_id') for n in npcs if isinstance(n, dict)]
+    if len(npc_ids) != len(set(npc_ids)):
+        errors.append((name, 'npcs', 'duplicate canon NPC IDs'))
+    if seed_npc_ids is not None:
+        missing = [i for i in npc_ids if i not in seed_npc_ids]
+        if missing:
+            errors.append((name, 'seed',
+                           f'canon NPCs absent from seed: {missing}'))
+    by_owner = {}
+    item_ids = []
+    for item in items:
+        if not isinstance(item, dict):
+            errors.append((name, 'items', 'canon item row is not an object'))
+            continue
+        iid = item.get('item_id'); item_ids.append(iid)
+        if item.get('tier') != 'S':
+            errors.append((name, str(iid),
+                           'canon-owner item must be S tier'))
+        if item.get('prequel_era') and item.get('iconic') and \
+                item.get('tier') != 'S':
+            errors.append((name, str(iid),
+                           'prequel canon iconic gear is '
+                           'automatically S tier'))
+        enh = item.get('enhancements') or []
+        if [e.get('slot') for e in enh if isinstance(e, dict)] != \
+                ['temperament', 'mastery', 'signature'] or \
+                any(not re.fullmatch(r'[a-z][a-z0-9_]*(\+\d+)?',
+                                     str(e.get('token', '')))
+                    for e in enh if isinstance(e, dict)):
+            errors.append((name, str(iid),
+                           'canon item must carry exactly three '
+                           'owner enhancements: temperament, '
+                           'mastery, signature'))
+        if set(item.get('forbidden_paths') or []) != \
+                CANON_OWNERSHIP_FORBIDDEN:
+            errors.append((name, str(iid),
+                           'canon item forbidden paths drifted'))
+        if any((item.get('channels') or {}).values()):
+            errors.append((name, str(iid),
+                           'canon item channel must be closed: '
+                           'vendor/pool/craft/kit'))
+        if item.get('owner_kind') == 'seed_npc':
+            if item.get('owner_npc_id') not in npc_ids:
+                errors.append((name, str(iid),
+                               'seed-owned canon item owner does '
+                               'not resolve to canon roster'))
+            by_owner.setdefault(item.get('owner_npc_id'), []).append(iid)
+            if item.get('existence_status') == 'exists_now' and \
+                    item.get('acquisition') != 'owner_bound':
+                errors.append((name, str(iid),
+                               'current seed-owned item must be '
+                               'owner_bound'))
+        elif item.get('owner_npc_id') is not None:
+            errors.append((name, str(iid),
+                           'non-seed canon item must not invent '
+                           'an owner NPC ID'))
+        if item.get('existence_status') == 'not_yet_created' and \
+                item.get('acquisition') != 'locked_unavailable':
+            errors.append((name, str(iid),
+                           'future canon item must stay '
+                           'locked_unavailable'))
+        chain = str(item.get('custody_chain') or '')
+        if chain.count('>') < 2 or 'current_' not in chain:
+            errors.append((name, str(iid),
+                           'custody chain must end at a current '
+                           'owner/custodian/sealed state'))
+    if len(item_ids) != len(set(item_ids)):
+        errors.append((name, 'items', 'duplicate canon item IDs'))
+    for npc in npcs:
+        owned = by_owner.get(npc.get('npc_id'), [])
+        if len(owned) < 2 or set(npc.get('item_ids') or []) != set(owned):
+            errors.append((name, str(npc.get('npc_id')),
+                           'canon NPC must own at least two '
+                           'linked iconic items'))
+    set_owners = [x.get('owner_npc_id') for x in sets
+                  if isinstance(x, dict)]
+    if set(set_owners) != set(npc_ids):
+        errors.append((name, 'sets',
+                       'every canon NPC needs exactly one owner set'))
+    for owner_set in sets:
+        if not isinstance(owner_set, dict):
+            continue
+        current = [x['item_id'] for x in items
+                   if x.get('owner_npc_id') ==
+                   owner_set.get('owner_npc_id') and
+                   x.get('existence_status') == 'exists_now']
+        bonus = owner_set.get('set_bonus') or {}
+        track = owner_set.get('attunement_track') or {}
+        if owner_set.get('item_ids') != current or \
+                owner_set.get('required_count') != len(current):
+            errors.append((name, str(owner_set.get('set_id')),
+                           'owner set must list every current '
+                           'owner-bound item'))
+        if not str(bonus.get('attunement_token', '')).startswith(
+                'attunement_') or \
+                [t.get('at') for t in track.get('thresholds') or []] != \
+                [25, 50, 75, 100]:
+            errors.append((name, str(owner_set.get('set_id')),
+                           'owner set needs attunement bonus and '
+                           '25/50/75/100 track'))
+    paths = fixture.get('acquisition_paths') or {}
+    if set(paths) != {'owner_sale', 'owner_death_loot',
+                      'black_market_resale', 'theft',
+                      'gift_bequest', 'hand_placed_discovery'}:
+        errors.append((name, 'paths', 'acquisition path matrix drifted'))
+    bm = (paths.get('black_market_resale') or {})
+    if not any('provenance_event' in str(r)
+               for r in bm.get('requires') or []):
+        errors.append((name, 'black_market',
+                       'black-market resale requires a recorded '
+                       'provenance event'))
+    locked = {x['item_id'] for x in items
+              if x.get('acquisition') == 'locked_unavailable'}
+    for case in fixture.get('black_market_cases') or []:
+        valid = bool(case.get('provenance_event_id')) and \
+            case.get('provenance_kind') in {
+                'owner_death_loot', 'owner_sale', 'theft'} and \
+            case.get('item_id') in item_ids and case.get('item_id') not in locked and \
+            legacy_heat(case.get('heat', 0)) >= ACCORD_HEAT_FLOORS['black_market_sale'] and case.get('aegis_flag') is True
+        if valid != case.get('valid'):
+            errors.append((name, str(case.get('case_id')),
+                           'black-market case validity drifted; '
+                           'no provenance event means no listing'))
+    if surface_texts:
+        for surface, text in surface_texts.items():
+            hits = sorted(i for i in item_ids if i and i in text)
+            if hits:
+                errors.append((name, surface,
+                               f'canon items in forbidden surface '
+                               f'{surface}: {hits}'))
+    return errors
+
+
 def force_abilities_errors(fixture):
     """A-015 checks; returns [(check, key, message)]. Pure: no I/O."""
     name = 'force.abilities'
@@ -1972,7 +2138,7 @@ def force_abilities_errors(fixture):
                                f'{counts.get(key, 0)} below {minimum}'))
     return errors
 
-# artifact.provenance.v1 (A-023): the Sith Artifacts sheet schema v2
+# artifact.provenance.v2 (A-026): the Sith Artifacts sheet schema v3
 # full fill, Nathan approved 2026-12-30. 75 rows (E10/D14/C19/B16/
 # A9/S7) across 11 provenance types; the 5 sheet samples
 # ART-0001..0005 are extended in place with stable IDs and
@@ -1986,7 +2152,10 @@ def force_abilities_errors(fixture):
 # (nightsister ichor, imperial, hutt, unknown). Custody class is
 # the Aegis Accord scale (Cresh/Besh/Aurek/Aurek-Sealed). No engine
 # verb reads artifacts yet; wiring is LENGTH (ChatGPT), this
-# fixture + the canonical sheet are the record.
+# fixture + the canonical sheet are the record. A-026 renames the
+# old effect column to buffs (1-2 engine tokens, Nathan directive)
+# and adds corruption_rate, which is none on benign rows and a
+# tier-derived rate class only where the conditional rule can fire.
 ARTIFACT_COUNT = 75
 ARTIFACT_ID_ORDER = (
     'ART-0006', 'ART-0007', 'ART-0008', 'ART-0009', 'ART-0010', 'ART-0011',
@@ -2016,7 +2185,8 @@ ARTIFACT_SAMPLES = {
 }
 ARTIFACT_FIELDS = {
     'id', 'name', 'tier', 'form', 'provenance_type', 'origin_source',
-    'custody_chain', 'maker_intent', 'corruption_rule', 'effect',
+    'custody_chain', 'maker_intent', 'corruption_rule',
+    'corruption_rate', 'buffs',
     'drawback', 'attunement', 'learn_ref', 'counters', 'containment',
     'custody_class', 'weight', 'tags', 'description'}
 ARTIFACT_INTENT = {'protect', 'teach', 'dominate', 'heal', 'remember',
@@ -2033,16 +2203,26 @@ ARTIFACT_EFFECT_RE = (r'[a-z][a-z_]*'
 ARTIFACT_CANON_RE = (
     r'\b(magic|magick|vader|spell|wizard|sorcerer|aff_crp|crp|'
     r'knights of the old republic|force unleashed|fallen order|'
-    r'battlefront|the old republic)\b')
+    r'battlefront|the old republic|lord of the rings|one ring)\b')
+ARTIFACT_RATE_BY_TIER = {'D': 'faint', 'C': 'steady',
+    'B': 'hungry', 'A': 'ravenous', 'S': 'devouring'}
+ARTIFACT_TRIGGER_BASE = {'D': 2, 'C': 3, 'B': 4, 'A': 6, 'S': 8}
+ARTIFACT_WEEKLY_GAIN = {'D': 1, 'C': 2, 'B': 3, 'A': 5, 'S': 7}
+ARTIFACT_INTENT_GAIN_MOD = {'dominate': 1, 'weaponize': 1,
+    'bind': 1, 'protect': -1, 'heal': -1}
+ARTIFACT_FACTIONS = (
+    'JEDI', 'SITH', 'RUNR', 'HUNT', 'AEGI', 'ARCA', 'CRIM', 'PREC',
+    'REPU', 'SEPA', 'MAND', 'HUTT', 'BLAC', 'CORP', 'NIGH', 'VAGA',
+    'REDR', 'NOCT', 'FORB', 'MERG', 'EXIL', 'SHBR', 'WAYF', 'SHCO')
 
 
 def artifact_provenance_errors(fixture):
     """A-023 checks; returns [(check, key, message)]. Pure: no I/O."""
     name = 'artifact.provenance'
     errors = _fixture_envelope_errors(
-        fixture, 'artifact.provenance.v1',
-        'SGR_Sith_Artifacts sheet (schema v2, A-023; '
-        'Nathan approved 2026-12-30)', name)
+        fixture, 'artifact.provenance.v2',
+        'SGR_Sith_Artifacts sheet (schema v3, A-026; '
+        'Nathan directive 2026-12-30)', name)
     rows = fixture.get('rows') if isinstance(fixture, dict) else None
     if not isinstance(rows, list):
         return errors
@@ -2062,7 +2242,7 @@ def artifact_provenance_errors(fixture):
                        'row IDs/order drifted from the pinned '
                        'Tier-sorted (E->S) roster'))
     id_set = set(ids)
-    seen_names, seen_effects = set(), set()
+    seen_names, seen_buffs = set(), set()
     tier_counts, prov_counts = {}, {}
     none_count = conditional_count = 0
     sith_none = nonsith_conditional = 0
@@ -2139,20 +2319,33 @@ def artifact_provenance_errors(fixture):
                            f'corruption_rule {rule!r} must be none '
                            f'or drift_if_<condition>; flat CRP '
                            f'values are forbidden'))
+        expected_rate = (ARTIFACT_RATE_BY_TIER.get(tier, 'none')
+                         if rule != 'none' else 'none')
+        if row['corruption_rate'] != expected_rate:
+            errors.append((name, row_id,
+                           f"corruption_rate "
+                           f"{row['corruption_rate']!r} must be "
+                           f"{expected_rate!r}; rate exists only "
+                           'where the conditional rule can fire'))
         if 'aff_CRP' in row['tags'] or 'crp' in tag_set:
             errors.append((name, row_id,
                            'aff_CRP/crp is forbidden as a static tag'))
-        effect = row['effect']
+        buffs = row['buffs']
+        buff_tokens = buffs.split('|')
+        if not 1 <= len(buff_tokens) <= 2:
+            errors.append((name, row_id,
+                           'buffs must hold 1-2 engine tokens '
+                           '(Nathan artifact directive)'))
         if not all(re.fullmatch(ARTIFACT_EFFECT_RE, tok)
-                   for tok in effect.split('|')):
+                   for tok in buff_tokens):
             errors.append((name, row_id,
-                           'effect must be pipe-separated engine '
+                           'buffs must be pipe-separated engine '
                            'tokens (verb:value, lowercase)'))
-        if effect in seen_effects:
+        if buffs in seen_buffs:
             errors.append((name, row_id,
-                           'duplicate effect; every artifact keeps '
+                           'duplicate buffs; every artifact keeps '
                            'a distinct mechanical identity'))
-        seen_effects.add(effect)
+        seen_buffs.add(buffs)
         if row['drawback'] != '-' and not all(
                 re.fullmatch(ARTIFACT_TOKEN_RE, tok)
                 for tok in row['drawback'].split('|')):
@@ -2255,6 +2448,357 @@ def artifact_provenance_errors(fixture):
                        'at least 10 non-Sith rows must carry '
                        'conditional drift; provenance, not faction'))
     return errors
+
+
+def artifact_corruption_errors(fixture, artifact_fixture):
+    """A-026 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    The corruption track is provenance-gated: only the 32 rows whose
+    corruption_rule names a witnessed condition can gain, at a rate
+    derived from tier and maker intent. Benign rows (43, including
+    Sith-provenance rows) never gain. Thresholds drive portrait
+    stages, NPC reactions and, at 100, the whisper/cold/despair aura.
+    """
+    name = 'artifact.corruption'
+    errors = _fixture_envelope_errors(
+        fixture, 'artifact.corruption.v1',
+        'Nathan artifact directive 2026-12-30; '
+        'SGR_Sith_Artifacts schema v3 (A-026)', name,
+        rows_key='artifact_profiles')
+    if not isinstance(fixture, dict):
+        return errors
+    profiles = fixture.get('artifact_profiles')
+    if not isinstance(profiles, list):
+        return errors
+    artifact_rows = {}
+    if isinstance(artifact_fixture, dict):
+        for row in artifact_fixture.get('rows', []):
+            if isinstance(row, dict) and isinstance(row.get('id'), str):
+                artifact_rows[row['id']] = row
+    if len(profiles) != ARTIFACT_COUNT:
+        errors.append((name, 'artifact_profiles',
+                       f'profiles must hold {ARTIFACT_COUNT} rows, '
+                       f'got {len(profiles)}'))
+    profile_fields = {
+        'id', 'tier', 'provenance_type', 'maker_intent', 'buffs',
+        'buff_count', 'corruption_rule', 'corruption_rate',
+        'trigger_gain', 'sustained_gain_per_week',
+        'unsealed_proximity_gain_per_week',
+        'sealed_proximity_gain_per_week',
+        'requires_witnessed_condition',
+        'requires_attunement_for_sustained_gain',
+        'containment', 'custody_class'}
+    conditional = benign = 0
+    for profile in profiles:
+        if (not isinstance(profile, dict)
+                or set(profile) != profile_fields):
+            errors.append((name, 'artifact_profiles',
+                           'invalid artifact profile fields'))
+            continue
+        row_id = profile['id']
+        source = artifact_rows.get(row_id)
+        if source is None:
+            errors.append((name, str(row_id),
+                           'profile does not resolve to the '
+                           'artifact provenance roster'))
+            continue
+        for field in ('tier', 'provenance_type', 'maker_intent',
+                      'buffs', 'corruption_rule', 'corruption_rate',
+                      'containment', 'custody_class'):
+            if profile[field] != source[field]:
+                errors.append((name, row_id,
+                               f'profile {field} drifted from the '
+                               'canonical artifact row'))
+        buff_tokens = profile['buffs'].split('|') \
+            if isinstance(profile['buffs'], str) else []
+        if (profile['buff_count'] != len(buff_tokens)
+                or not 1 <= len(buff_tokens) <= 2):
+            errors.append((name, row_id,
+                           'buff_count must mirror 1-2 buff tokens'))
+        is_conditional = profile['corruption_rule'] != 'none'
+        if is_conditional:
+            conditional += 1
+            expected_trigger = max(
+                1, ARTIFACT_TRIGGER_BASE[profile['tier']]
+                + ARTIFACT_INTENT_GAIN_MOD.get(
+                    profile['maker_intent'], 0))
+            expected_weekly = ARTIFACT_WEEKLY_GAIN[profile['tier']]
+            expected_proximity = (
+                1 if profile['tier'] in ('A', 'S') else 0)
+        else:
+            benign += 1
+            expected_trigger = expected_weekly = 0
+            expected_proximity = 0
+            if profile['corruption_rate'] != 'none':
+                errors.append((name, row_id,
+                               'benign artifact carries a '
+                               'corruption rate'))
+        if profile['trigger_gain'] != expected_trigger:
+            errors.append((name, row_id,
+                           f"trigger_gain {profile['trigger_gain']} "
+                           f'must be {expected_trigger} '
+                           '(tier base + intent modifier)'))
+        if profile['sustained_gain_per_week'] != expected_weekly:
+            errors.append((name, row_id,
+                           'sustained weekly gain drifted from '
+                           'the tier rate'))
+        if (profile['unsealed_proximity_gain_per_week']
+                != expected_proximity
+                or profile['sealed_proximity_gain_per_week'] != 0):
+            errors.append((name, row_id,
+                           'proximity gain must be A/S-only '
+                           'unsealed and always 0 sealed'))
+        if (profile['requires_witnessed_condition']
+                is not is_conditional
+                or profile['requires_attunement_for_sustained_gain']
+                is not is_conditional):
+            errors.append((name, row_id,
+                           'conditional gain requires the '
+                           'witnessed condition and attunement; '
+                           'benign rows require neither'))
+    if conditional != 32 or benign != 43:
+        errors.append((name, 'corruption',
+                       f'profile split {benign} benign / '
+                       f'{conditional} conditional drifted from '
+                       '43/32; provenance, not faction'))
+
+    principles = fixture.get('principles')
+    for required in ('corruption_requires_source_custody_intent',
+                     'conditional_rule_must_be_witnessed',
+                     'sith_provenance_is_not_automatic_corruption',
+                     'benign_artifacts_never_gain_corruption',
+                     'engine_calculates_ai_narrates_results',
+                     'portrait_identity_is_preserved_at_every_stage',
+                     'corruption_never_writes_pc_speech_or_choices'):
+        if not isinstance(principles, list) or required not in principles:
+            errors.append((name, 'principles',
+                           f'missing principle {required}'))
+    track = fixture.get('track') or {}
+    if (track.get('min'), track.get('max')) != (0, 100):
+        errors.append((name, 'track',
+                       'corruption track must run 0-100'))
+    if track.get('sealed_containment_blocks_proximity_gain') is not True:
+        errors.append((name, 'track',
+                       'sealed containment must block proximity gain'))
+    if track.get('unattuned_possession_gain') != 0:
+        errors.append((name, 'track',
+                       'unattuned possession must gain 0'))
+
+    expected_stages = [
+        (0, 'untouched', 0, 0, 0, 0),
+        (1, 'touched', 1, 24, 1, 0),
+        (2, 'marked', 25, 49, 2, 1),
+        (3, 'shadowed', 50, 74, 3, 2),
+        (4, 'hollowed', 75, 99, 4, 3),
+        (5, 'consumed', 100, 100, 5, 5),
+    ]
+    thresholds = fixture.get('thresholds')
+    if not isinstance(thresholds, list) or len(thresholds) != 6:
+        errors.append((name, 'thresholds',
+                       'thresholds must hold 6 stages (0-5)'))
+        thresholds = []
+    for stage_row, expected in zip(thresholds, expected_stages):
+        stage, stage_id, low, high, visibility, heat = expected
+        if not isinstance(stage_row, dict):
+            errors.append((name, 'thresholds', 'stage must be object'))
+            continue
+        if (stage_row.get('stage'), stage_row.get('id'),
+                stage_row.get('min'), stage_row.get('max'),
+                stage_row.get('visibility'),
+                stage_row.get('aegis_heat')) != expected:
+            errors.append((name, f'stage-{stage}',
+                           'stage range/visibility/heat drifted '
+                           f'from {expected}'))
+        portrait = stage_row.get('portrait') or {}
+        if set(portrait) != {'eyes', 'skin', 'posture', 'shadow'}:
+            errors.append((name, f'stage-{stage}',
+                           'portrait stage must cover eyes, skin, '
+                           'posture and shadow'))
+        elif not all(isinstance(v, str) and len(v) >= 40
+                     for v in portrait.values()):
+            errors.append((name, f'stage-{stage}',
+                           'portrait descriptors must be concrete '
+                           '(>=40 chars per channel)'))
+        card = stage_row.get('narrator_card') or {}
+        if (not isinstance(card.get('voice'), str)
+                or not card.get('cues') or not card.get('never')):
+            errors.append((name, f'stage-{stage}',
+                           'narrator card needs voice, cues and '
+                           'never rules'))
+    if thresholds:
+        stage5_tokens = set(thresholds[-1].get('engine_tokens') or [])
+        for token in ('aura:sith_whispers', 'aura:physical_cold',
+                      'aura:sadness', 'aura:hopelessness'):
+            if token not in stage5_tokens:
+                errors.append((name, 'stage-5',
+                               f'100% stage must carry {token}'))
+    portrait_rules = fixture.get('portrait_rules') or {}
+    if portrait_rules.get('channels') != ['eyes', 'skin', 'posture',
+                                           'shadow']:
+        errors.append((name, 'portrait_rules',
+                       'portrait channels must be eyes/skin/'
+                       'posture/shadow'))
+    if len(portrait_rules.get('species_adaptation') or []) < 5:
+        errors.append((name, 'portrait_rules',
+                       'species adaptation rules incomplete'))
+    if portrait_rules.get('hidden_change_rule') != \
+            'portrait_updates_on_observation_not_on_hidden_tick':
+        errors.append((name, 'portrait_rules',
+                       'hidden corruption must update portraits '
+                       'on observation, not on the hidden tick'))
+
+    resistance = fixture.get('resistance') or []
+    resistance_by_id = {r.get('id'): r for r in resistance
+                        if isinstance(r, dict)}
+    for resist_id, percent in (
+            ('light_anchor', -25), ('dark_lean', 15),
+            ('dark_committed', 30), ('daily_meditation', -20),
+            ('warded_containment', -50), ('witnessed_refusal', -100)):
+        if resistance_by_id.get(resist_id, {}).get(
+                'gain_percent') != percent:
+            errors.append((name, 'resistance',
+                           f'{resist_id} must modify gain by '
+                           f'{percent}%'))
+    decay = fixture.get('decay_and_removal') or []
+    decay_ids = {r.get('id') for r in decay if isinstance(r, dict)}
+    for decay_id in ('separation', 'meditation_and_restitution',
+                     'guided_purification', 'severance',
+                     'accord_containment', 'artifact_destruction',
+                     'stage_five_recovery', 'scar_floor'):
+        if decay_id not in decay_ids:
+            errors.append((name, 'decay_and_removal',
+                           f'missing removal path {decay_id}'))
+
+    matrix = fixture.get('reaction_matrix') or {}
+    if tuple(matrix.get('factions') or ()) != ARTIFACT_FACTIONS:
+        errors.append((name, 'reaction_matrix',
+                       'reaction factions must be the 24 faction '
+                       'codes in canonical order'))
+    if matrix.get('stages') != [1, 2, 3, 4, 5]:
+        errors.append((name, 'reaction_matrix',
+                       'reaction stages must be 1-5'))
+    relationships = [r.get('id') for r in
+                     matrix.get('relationships') or []
+                     if isinstance(r, dict)]
+    if relationships != ['intimate', 'ally', 'neutral', 'hostile']:
+        errors.append((name, 'reaction_matrix',
+                       'relationships must be intimate/ally/'
+                       'neutral/hostile'))
+    sensitivity = [r.get('id') for r in
+                   matrix.get('force_sensitivity') or []
+                   if isinstance(r, dict)]
+    if sensitivity != ['none', 'untrained_sensitive', 'trained']:
+        errors.append((name, 'reaction_matrix',
+                       'Force sensitivity bands incomplete'))
+    cells = matrix.get('cells') or []
+    cell_keys = {(c.get('faction'), c.get('stage')) for c in cells
+                 if isinstance(c, dict)}
+    expected_cells = {(f, stage) for f in ARTIFACT_FACTIONS
+                      for stage in range(1, 6)}
+    if len(cells) != 120 or cell_keys != expected_cells:
+        errors.append((name, 'reaction_matrix',
+                       'reaction cells must cover 24 factions x '
+                       '5 stages exactly (120)'))
+    for cell in cells:
+        if not isinstance(cell, dict):
+            continue
+        for field in ('stance', 'notice', 'comment', 'offer',
+                      'action', 'report', 'temptation'):
+            if not isinstance(cell.get(field), str) \
+                    or not cell[field]:
+                errors.append((name, 'reaction_matrix',
+                               f"cell {cell.get('faction')}/"
+                               f"{cell.get('stage')} missing "
+                               f'{field}'))
+        if cell.get('stage', 0) >= 4 and \
+                cell.get('report') != 'aegis_accord':
+            errors.append((name, 'reaction_matrix',
+                           'stage 4-5 reactions must report to '
+                           'the Aegis Accord'))
+    if matrix.get('resolved_combination_count') != 24 * 5 * 4 * 3:
+        errors.append((name, 'reaction_matrix',
+                       'resolved combinations must be '
+                       '24x5x4x3=1440'))
+
+    aura = fixture.get('aura_100') or {}
+    if aura.get('trigger') != 'corruption_equals_100':
+        errors.append((name, 'aura_100',
+                       'aura triggers exactly at 100'))
+    bands = aura.get('radius_bands') or []
+    if [(b.get('id'), b.get('min_m'), b.get('max_m'))
+            for b in bands if isinstance(b, dict)] != [
+            ('intimate', 0, 3), ('near', 3, 12), ('room', 12, 30)]:
+        errors.append((name, 'aura_100',
+                       'aura radius bands must be intimate 0-3m, '
+                       'near 3-12m, room 12-30m'))
+    aura_tokens = {token for band in bands if isinstance(band, dict)
+                   for token in band.get('tokens') or []}
+    for stem in ('aura:sith_whispers', 'aura:physical_cold',
+                 'aura:sadness', 'aura:hopelessness'):
+        if not any(token.startswith(stem) for token in aura_tokens):
+            errors.append((name, 'aura_100',
+                           f'aura bands must carry {stem}'))
+    accord = aura.get('aegis_accord') or {}
+    if (legacy_heat(accord.get('heat_gain')) != 50
+            or accord.get('custody_floor') != 'Aurek'
+            or accord.get('doctrine')
+            != 'separate_bearer_and_artifact_alive_first'):
+        errors.append((name, 'aura_100',
+                       'Accord aura response must be heat 5, '
+                       'Aurek floor, alive-first separation'))
+
+    cards = fixture.get('narrator_cards') or []
+    card_ids = [c.get('id') for c in cards if isinstance(c, dict)]
+    if card_ids != ['artifact_attunement', 'corruption_trigger',
+                    'threshold_crossing', 'npc_notice', 'aura_100',
+                    'recovery']:
+        errors.append((name, 'narrator_cards',
+                       'narrator cards must cover attunement, '
+                       'trigger, threshold, notice, aura, recovery'))
+
+    def stage_for(value):
+        for stage, _sid, low, high, _vis, _heat in expected_stages:
+            if low <= value <= high:
+                return stage
+        return None
+
+    cases = fixture.get('golden_cases') or []
+    if len(cases) != 24:
+        errors.append((name, 'golden_cases',
+                       'golden cases must hold 24 rows'))
+    profile_by_id = {p['id']: p for p in profiles
+                     if isinstance(p, dict) and 'id' in p}
+    for case in cases:
+        if not isinstance(case, dict):
+            errors.append((name, 'golden_cases',
+                           'case must be object'))
+            continue
+        profile = profile_by_id.get(case.get('artifact'))
+        if profile is None:
+            errors.append((name, str(case.get('id')),
+                           'golden case artifact does not resolve'))
+            continue
+        expected_end = max(0, min(100, case.get('start', 0)
+                                  + case.get('expected_gain', 0)))
+        if case.get('expected_end') != expected_end:
+            errors.append((name, case.get('id'),
+                           'expected_end must clamp start+gain '
+                           'to 0-100'))
+        if case.get('expected_stage') != stage_for(expected_end):
+            errors.append((name, case.get('id'),
+                           'expected_stage drifted from the '
+                           'threshold table'))
+        if (profile['corruption_rule'] == 'none'
+                and case.get('expected_gain', 0) > 0):
+            errors.append((name, case.get('id'),
+                           'benign artifact gains corruption in '
+                           'a golden case'))
+    if re.search(ARTIFACT_CANON_RE, json.dumps(fixture), re.I):
+        errors.append((name, 'canon',
+                       'canon lint: the Force, never magic; no '
+                       'source titles in game data'))
+    return errors
+
 
 def force_vocabulary_errors(fixture, shipped_counts):
     """A-008 checks; returns [(check, key, message)]. Pure: no I/O.
@@ -2484,6 +3028,526 @@ def gate_site_errors(sites_src, civic_src, commerce_src, inhabitants_src,
                      f'{goods_seen[goods]}')
         goods_seen.setdefault(goods, lid)
     return errors
+
+
+# --- A-024 item-sourcing fixtures -------------------------------------
+# Nathan directive 2026-12-30: loot pools, starting kits and every other
+# item source pulled from the canonical tables, fully enhanced. Ten
+# provisional fixtures in test/fixtures/ (no engine read; wiring is
+# LENGTH, board A-024): ID-keyed enhanced gate loot pools (1,515 =
+# PR #53's 1,429 + 86, every rank x role cell >= 20), starting kits
+# (48), faction role loadouts (96), enemy family drops (59 x 4), Aegis
+# issue/contraband, quest reward bands (18), vendor stock (10 profiles,
+# 34 locations, 1,459 pool refs), artifact placement (75/75), mod
+# acquisition (107/107) and consumable/material sourcing (67 + 33).
+# Internal checks (counts, coverage floors, duplicates, kit legality,
+# tier caps from embedded rows) always run. Canonical resolution,
+# named/legendary exclusion, tier bands and weight recomputation run
+# when the pinned sheet export carries the post-#54 canonical counts
+# (SOURCING_CANON_COUNTS); on an older pin check() reports the
+# resolution half as skipped, per the presence-aware convention above,
+# rather than failing CI for an unmerged PR. Merge order: after #54.
+SOURCING_FIXTURES = (
+    'gate_loot_pools.idkeyed.v1', 'starting_kits.v1',
+    'faction_role_loadouts.v1', 'enemy_family_drops.v1',
+    'aegis_issue_contraband.v1', 'quest_reward_bands.v1',
+    'vendor_stock.v1', 'artifact_placement.v1',
+    'mod_acquisition.v1', 'sourcing.v1')
+SOURCING_CANON_COUNTS = {
+    'SGR_Weapons': 233, 'SGR_Armor': 98, 'SGR_Accessories': 68,
+    'SGR_Consumables': 67, 'SGR_Materials': 33, 'SGR_Mods': 107,
+    'SGR_Crafting': 467}
+# Canonical anomalies that pre-date these fixtures, recorded as checked
+# findings, never waived: when canonical data is present the validator
+# fails if a finding stops being accurate, so the record cannot
+# fossilize. Nathan/ChatGPT own each disposition (board A-024).
+SOURCING_FINDINGS = {
+    # A-025 retired both legendary crafting routes. Neither may return.
+    # Fixture treats both as loot-only; sheet untouched.
+    'legendary_mod_recipes': (),
+    # Recipes whose result is a dropped duplicate generic (Nathan's
+    # open duplicate call; registry is name-keyed without them).
+    'dropped_duplicate_recipes': ('RCP-0079', 'RCP-0158', 'RCP-0259'),
+    'dropped_duplicates': ('WPN-2001', 'WPN-3001', 'WPN-3002'),
+    # Pinned mod sockets absent from host AllowedAffixes (15).
+    'socket_mismatches': 15,
+    # Materials no recipe consumes: MAT-3004, MAT-1009, MAT-2008.
+    'unused_materials': ('MAT-1009', 'MAT-2008', 'MAT-3004'),
+    # Desk STOCK: 131 of 138 engine names have no canonical ID, by
+    # design (desk-exclusive, name-keyed); 7 resolve by name.
+    'desk_stock_idless': 131,
+    # Canonical gap, no pool clause can fix: unnamed S armor and
+    # accessories are 0 and the 11 unnamed S weapons are heavy/sniper
+    # only, so S/EX Anchor and Guardian pools hold 0 S-tier entries.
+    's_ex_anchor_guardian_s_tier': 0,
+}
+_SOURCING_TIER = {t: i for i, t in enumerate('EDCBAS')}
+
+
+def _sourcing_refs(fx):
+    """Yield (where, item dict) for every embedded kit-style reference."""
+    for kit in fx['starting_kits.v1'].get('kits', []):
+        for part in ('hands', 'worn', 'consumables'):
+            for item in kit.get(part, []):
+                yield kit.get('kit_id', 'starting_kit'), item
+    for row in fx['faction_role_loadouts.v1'].get('loadouts', []):
+        for part in ('hands', 'worn', 'consumables'):
+            for item in row.get(part, []):
+                yield row.get('loadout_id', 'loadout'), item
+    for fam in fx['enemy_family_drops.v1'].get('families', []):
+        for item in fam.get('drops', []):
+            yield 'family:' + str(fam.get('family')), item
+    aegis = fx['aegis_issue_contraband.v1']
+    for row in aegis.get('issue_kits', []):
+        for part in ('hands', 'worn', 'consumables'):
+            for item in row.get(part, []):
+                yield 'aegis:' + str(row.get('role')), item
+    for row in aegis.get('contraband_by_custody', []):
+        for item in row.get('items', []):
+            yield 'contraband:' + str(row.get('custody_class')), item
+    for row in aegis.get('gang_specialties', []):
+        for item in row.get('specialty_items', []):
+            yield 'gang:' + str(row.get('gang')), item
+    quest = fx['quest_reward_bands.v1']
+    for band in quest.get('bands', []):
+        for item in band.get('items', []):
+            yield 'reward:%s/%s' % (band.get('tier'),
+                                    band.get('theme')), item
+    for row in quest.get('desk_signature_canonical_suggestions', []):
+        yield 'desk:' + str(row.get('faction')), \
+            row.get('canonical_suggestion', {})
+
+
+def sourcing_errors(fx, canon=None, recipes=None, loc_ids=None):
+    """A-024 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    fx maps SOURCING_FIXTURES names to parsed fixture documents.
+    canon, when given, maps canonical ID -> {name, tier, sheet, tags}
+    (tags a list) from the pinned sheet export; recipes maps
+    RecipeID -> result ItemID. Without canon only the internal
+    checks run (see the A-024 header comment).
+    """
+    name = 'item.sourcing'
+    errors = []
+
+    def err(key, message):
+        errors.append((name, str(key), message))
+
+    def resolve(where, item_id, item_name=None, item_tier=None):
+        if canon is None:
+            return None
+        row = canon.get(item_id)
+        if row is None:
+            err(item_id, '%s: orphan ID %s resolves in no canonical '
+                'table' % (where, item_id))
+            return None
+        if item_name is not None and row['name'] != item_name:
+            err(item_id, '%s: %s name %r != canonical %r'
+                % (where, item_id, item_name, row['name']))
+        if item_tier is not None and row['tier'] != item_tier:
+            err(item_id, '%s: %s tier %s != canonical %s'
+                % (where, item_id, item_tier, row['tier']))
+        return row
+
+    for fixture_name in SOURCING_FIXTURES:
+        if not isinstance(fx.get(fixture_name), dict):
+            err(fixture_name, 'fixture %s.json missing or not an object'
+                % fixture_name)
+    if errors:
+        return errors
+
+    # --- gate loot pools, ID-keyed and enhanced -----------------------
+    loot = fx['gate_loot_pools.idkeyed.v1']
+    pools = loot.get('pools', {})
+    bands = loot.get('meta', {}).get('tier_bands', {})
+    ranks = ['E', 'D', 'C', 'B', 'A', 'S', 'EX']
+    roles = ['Anchor', 'Hunter', 'Control', 'Elite', 'Guardian']
+    if sorted(pools) != sorted(ranks) or any(
+            sorted(pools.get(r, {})) != sorted(roles) for r in ranks):
+        err('loot.cells', 'loot pools must be the 7 ranks x 5 roles')
+    total, pooled = 0, set()
+    for rank in ranks:
+        for role in roles:
+            entries = pools.get(rank, {}).get(role, [])
+            total += len(entries)
+            if len(entries) < 20:
+                err('loot.floor', 'pool %s/%s has %d entries (< 20 floor)'
+                    % (rank, role, len(entries)))
+            ids = [e.get('id') for e in entries]
+            if len(set(ids)) != len(ids) or None in ids:
+                err('loot.dup', 'pool %s/%s has duplicate or ID-less '
+                    'entries' % (rank, role))
+            for entry in entries:
+                pooled.add(entry.get('id'))
+                if not entry.get('name') or not isinstance(
+                        entry.get('weight'), int) \
+                        or entry['weight'] <= 0:
+                    err(entry.get('id'), 'pool %s/%s entry %r lacks '
+                        'name/positive weight' % (rank, role, entry))
+                    continue
+                row = resolve('pool %s/%s' % (rank, role),
+                              entry['id'], entry['name'])
+                if row is None:
+                    continue
+                if 'legendary' in row['tags']:
+                    err(entry['id'], 'named/legendary %s pooled in %s/%s'
+                        % (entry['id'], rank, role))
+                if row['tier'] not in bands.get(rank, []):
+                    err(entry['id'], '%s tier %s outside %s band %s'
+                        % (entry['id'], row['tier'], rank,
+                           bands.get(rank)))
+                rarity = row.get('rarity') or next(
+                    (t for t in row['tags'] if t in
+                     ('common', 'uncommon', 'rare')), None)
+                if rank == 'EX' and rarity != 'rare':
+                    err(entry['id'], 'EX pool %s entry %s rarity %r '
+                        '!= rare' % (role, entry['id'], rarity))
+                if rarity in ('common', 'uncommon', 'rare'):
+                    dist = _SOURCING_TIER['S' if rank == 'EX' else rank] \
+                        - _SOURCING_TIER[row['tier']]
+                    rarity_w = ({'common': 3, 'uncommon': 2, 'rare': 1}
+                                if rank in ('E', 'D', 'C') else
+                                {'common': 1, 'uncommon': 2,
+                                 'rare': 3})[rarity]
+                    want = {0: 10, 1: 5, 2: 2}.get(dist, 0) * rarity_w
+                    if entry['weight'] != want:
+                        err(entry['id'], 'pool %s/%s %s weight %d != '
+                            'recomputed %d' % (rank, role, entry['id'],
+                                               entry['weight'], want))
+    if total != 1515:
+        err('loot.total', 'enhanced pools hold %d entries != 1515 '
+            '(1429 + 86)' % total)
+    if canon is not None:
+        dropped = set(SOURCING_FINDINGS['dropped_duplicates'])
+        for item_id, row in canon.items():
+            if row['sheet'] in ('SGR_Weapons', 'SGR_Armor',
+                                'SGR_Accessories') \
+                    and 'legendary' not in row['tags'] \
+                    and item_id not in dropped \
+                    and item_id not in pooled:
+                err(item_id, 'unnamed %s pooled nowhere (unreachable)'
+                    % item_id)
+        for rank in ('S', 'EX'):
+            for role in ('Anchor', 'Guardian'):
+                s_tier = sum(
+                    1 for e in pools[rank][role]
+                    if canon.get(e['id'], {}).get('tier') == 'S')
+                if s_tier != SOURCING_FINDINGS[
+                        's_ex_anchor_guardian_s_tier']:
+                    err('loot.s_gap', '%s/%s now holds %d S-tier '
+                        'entries; SOURCING_FINDINGS canonical-gap '
+                        'record is stale, re-review A-024'
+                        % (rank, role, s_tier))
+
+    # --- kits, loadouts, drops, Aegis, quest bands --------------------
+    def check_hands(hands, where, cap):
+        if len(hands) > 2:
+            err(where, '%s holds %d hand items (> 2)' % (where,
+                                                         len(hands)))
+        ids = [h.get('item_id') for h in hands]
+        if len(set(ids)) != len(ids):
+            err(where, '%s repeats a hand item; dual wield needs two '
+                'distinct either-hand weapons' % where)
+        for hand in hands:
+            if hand.get('sheet') != 'SGR_Weapons':
+                err(hand.get('item_id'), '%s hand item %s is not a '
+                    'weapon' % (where, hand.get('item_id')))
+            if hand.get('equip_slot') == 'two_handed' \
+                    and len(hands) != 1:
+                err(hand.get('item_id'), 'two-handed %s in %s must '
+                    'occupy both hands alone'
+                    % (hand.get('item_id'), where))
+            if hand.get('equip_slot') == 'either_hand' \
+                    and hand.get('hand') != 'either':
+                err(hand.get('item_id'), 'either-hand %s in %s lacks '
+                    'hand=either' % (hand.get('item_id'), where))
+            if _SOURCING_TIER.get(hand.get('tier'), 9) \
+                    > _SOURCING_TIER[cap]:
+                err(hand.get('item_id'), '%s tier %s over cap %s in %s'
+                    % (hand.get('item_id'), hand.get('tier'), cap,
+                       where))
+
+    kits = fx['starting_kits.v1'].get('kits', [])
+    if len(kits) != 48 or len({(k.get('faction'), k.get('variant'))
+                               for k in kits}) != 48 \
+            or len({k.get('faction') for k in kits}) != 24:
+        err('starting_kits', 'starting kits must cover 24 factions x '
+            '2 variants (48)')
+    for kit in kits:
+        check_hands(kit.get('hands', []), kit.get('kit_id'), 'D')
+        if not kit.get('consumables'):
+            err(kit.get('kit_id'), 'starting kit %s grants no '
+                'consumables' % kit.get('kit_id'))
+        for item in kit.get('worn', []) + kit.get('consumables', []):
+            if _SOURCING_TIER.get(item.get('tier'), 9) \
+                    > _SOURCING_TIER['D']:
+                err(item.get('item_id'), 'starting kit %s item %s '
+                    'tier %s over D cap' % (kit.get('kit_id'),
+                                            item.get('item_id'),
+                                            item.get('tier')))
+        for item in kit.get('consumables', []):
+            if item.get('sheet') != 'SGR_Consumables':
+                err(item.get('item_id'), 'starting kit %s consumable '
+                    '%s is not from SGR_Consumables'
+                    % (kit.get('kit_id'), item.get('item_id')))
+    loadouts = fx['faction_role_loadouts.v1'].get('loadouts', [])
+    if len(loadouts) != 96 or len({(r.get('faction'), r.get('stage'))
+                                   for r in loadouts}) != 96:
+        err('loadouts', 'faction role loadouts must cover 24 factions '
+            'x 4 stages (96)')
+    for row in loadouts:
+        check_hands(row.get('hands', []), row.get('loadout_id'),
+                    row.get('max_tier', 'E'))
+        if row.get('stage') in ('veteran', 'leadership') \
+                and len(row.get('hands', [])) != 2:
+            err(row.get('loadout_id'), '%s %s loadout must carry a '
+                'dual-wield pair' % (row.get('loadout_id'),
+                                     row.get('stage')))
+    families = fx['enemy_family_drops.v1'].get('families', [])
+    if len(families) != 59 or len({f.get('family')
+                                   for f in families}) != 59:
+        err('family_drops', 'enemy family drops must cover 59 families')
+    for fam in families:
+        drops = fam.get('drops', [])
+        if len(drops) != 4 or sum(d.get('weight', 0)
+                                  for d in drops) != 100:
+            err(fam.get('family'), 'family %s must hold 4 drops with '
+                'weights summing to 100' % fam.get('family'))
+        for item in drops:
+            if _SOURCING_TIER.get(item.get('tier'), 9) \
+                    > _SOURCING_TIER['C']:
+                err(item.get('item_id'), 'family drop %s tier %s over '
+                    'C flavour cap' % (item.get('item_id'),
+                                       item.get('tier')))
+    aegis = fx['aegis_issue_contraband.v1']
+    if len(aegis.get('issue_kits', [])) != 8 \
+            or [c.get('custody_class') for c in
+                aegis.get('contraband_by_custody', [])] != \
+            ['Cresh', 'Besh', 'Aurek', 'Aurek-Sealed'] \
+            or len(aegis.get('gang_specialties', [])) != 7:
+        err('aegis', 'Aegis fixture must hold 8 issue roles, 4 custody '
+            'classes in order and 7 gang specialties')
+    for row in aegis.get('issue_kits', []):
+        check_hands(row.get('hands', []), 'aegis:' + str(row.get('role')),
+                    row.get('max_tier', 'E'))
+    quest = fx['quest_reward_bands.v1']
+    bands_q = quest.get('bands', [])
+    if len(bands_q) != 18 or len({(b.get('tier'), b.get('theme'))
+                                  for b in bands_q}) != 18:
+        err('quest_bands', 'quest reward bands must cover 6 tiers x 3 '
+            'themes (18)')
+    for band in bands_q:
+        for item in band.get('items', []):
+            if item.get('tier') != band.get('tier'):
+                err(item.get('item_id'), 'reward band %s/%s item %s '
+                    'tier %s != band tier' % (band.get('tier'),
+                                              band.get('theme'),
+                                              item.get('item_id'),
+                                              item.get('tier')))
+            row = resolve('reward band', item.get('item_id'),
+                          item.get('name'), item.get('tier'))
+            if row is not None and ('legendary' in row['tags']
+                                    or 'loot_only' in row['tags']):
+                err(item.get('item_id'), 'named/loot-only %s in quest '
+                    'reward band' % item.get('item_id'))
+    if len(quest.get('desk_signature_canonical_suggestions', [])) != 24:
+        err('desk_suggestions', 'desk signature suggestions must cover '
+            '24 factions')
+    for where, item in _sourcing_refs(fx):
+        resolve(where, item.get('item_id'), item.get('name'),
+                item.get('tier'))
+
+    # --- vendor stock ---------------------------------------------------
+    vendor = fx['vendor_stock.v1']
+    profiles = vendor.get('profiles', [])
+    profile_ids = {p.get('id') for p in profiles}
+    if len(profiles) != 10:
+        err('vendor.profiles', 'vendor stock must hold 10 profiles')
+    pool_refs = 0
+    for profile in profiles:
+        cap = profile.get('tier_cap', 'E')
+        for kind, ids in profile.get('pool', {}).items():
+            pool_refs += len(ids)
+            if len(set(ids)) != len(ids):
+                err(profile.get('id'), 'vendor profile %s/%s repeats '
+                    'pool IDs' % (profile.get('id'), kind))
+            for item_id in ids:
+                row = resolve('vendor %s/%s' % (profile.get('id'), kind),
+                              item_id)
+                if row is None:
+                    continue
+                if 'legendary' in row['tags'] or row['tier'] == 'S':
+                    err(item_id, 'named/S-tier %s in vendor pool %s'
+                        % (item_id, profile.get('id')))
+                if _SOURCING_TIER[row['tier']] > _SOURCING_TIER[cap]:
+                    err(item_id, '%s tier %s over %s cap %s'
+                        % (item_id, row['tier'], profile.get('id'), cap))
+                if profile.get('id') != 'black_market' and (
+                        'illicit' in row['tags']
+                        or 'illegal' in row['tags']):
+                    err(item_id, 'illicit/illegal %s in open vendor '
+                        'pool %s' % (item_id, profile.get('id')))
+                if kind == 'mods' and not item_id.startswith('WVM-'):
+                    err(item_id, 'non-WVM mod %s in vendor pool %s'
+                        % (item_id, profile.get('id')))
+    if pool_refs != 1459:
+        err('vendor.refs', 'vendor pools hold %d refs != 1459'
+            % pool_refs)
+    rows = vendor.get('rows', [])
+    if len(rows) != 34 or len({r.get('loc_id') for r in rows}) != 34:
+        err('vendor.rows', 'vendor stock must bind all 34 locations '
+            'exactly once')
+    for row in rows:
+        if loc_ids is not None and row.get('loc_id') not in loc_ids:
+            err(row.get('loc_id'), 'vendor row LOC %s is not a seed '
+                'location' % row.get('loc_id'))
+        if row.get('profile') not in profile_ids or any(
+                extra not in profile_ids
+                for extra in row.get('extra_profiles', [])):
+            err(row.get('loc_id'), 'vendor row %s names an unknown '
+                'profile' % row.get('loc_id'))
+        if str(row.get('vendor_class', '')).startswith('no_vendor') \
+                and row.get('profile') != 'no_vendor':
+            err(row.get('loc_id'), 'no_vendor location %s carries a '
+                'stock profile' % row.get('loc_id'))
+
+    # --- artifact placement ---------------------------------------------
+    artifacts = fx['artifact_placement.v1'].get('rows', [])
+    if len(artifacts) != 75 or len({r.get('id')
+                                    for r in artifacts}) != 75:
+        err('artifacts', 'artifact placement must cover 75 artifacts '
+            'exactly once')
+    for row in artifacts:
+        if row.get('vendor_allowed') is not False \
+                or row.get('craftable') is not False:
+            err(row.get('id'), 'artifact %s must be neither vendor '
+                'stock nor craftable' % row.get('id'))
+        rule = row.get('corruption_rule', '')
+        if rule != 'none' and not str(rule).startswith('drift_if_'):
+            err(row.get('id'), 'artifact %s corruption rule %r is not '
+                'provenance-based (none / drift_if_*)'
+                % (row.get('id'), rule))
+        if 'aff_CRP' in str(row.get('tags', '')):
+            err(row.get('id'), 'artifact %s carries aff_CRP template '
+                'tag' % row.get('id'))
+        if not row.get('placement_class') \
+                or not row.get('custody_class'):
+            err(row.get('id'), 'artifact %s lacks placement/custody '
+                'class' % row.get('id'))
+        if loc_ids is not None and row.get('loc_id') not in loc_ids:
+            err(row.get('id'), 'artifact %s placement LOC %s is not a '
+                'seed location' % (row.get('id'), row.get('loc_id')))
+        resolve('artifact placement', row.get('id'), row.get('name'),
+                row.get('tier')) if canon is not None and any(
+                    r['sheet'] == 'SGR_Sith_Artifacts'
+                    for r in canon.values()) else None
+
+    # --- mod acquisition --------------------------------------------------
+    mods = fx['mod_acquisition.v1'].get('rows', [])
+    if len(mods) != 107 or len({r.get('id') for r in mods}) != 107:
+        err('mods', 'mod acquisition must cover 107 mods exactly once')
+    mismatches = 0
+    for row in mods:
+        if not row.get('sources'):
+            err(row.get('id'), 'mod %s has no acquisition source'
+                % row.get('id'))
+        protected = row.get('legendary')
+        if canon is not None:
+            protected = 'legendary' in canon.get(row.get('id'), {}).get('tags', [])
+            if protected is not row.get('legendary'):
+                err(row.get('id'), 'mod legendary flag disagrees with canonical tags')
+        if protected and (row.get('recipe_id') is not None or
+                row.get('sources') != ['loot_only_hand_placed']
+                or row.get('vendor_allowed') or row.get('craftable')):
+            err(row.get('id'), 'legendary mod %s is not loot-only in '
+                'the fixture' % row.get('id'))
+        if str(row.get('id', '')).startswith('ENC-') and (
+                row.get('vendor_allowed') or row.get('craftable')):
+            err(row.get('id'), 'enhancement currency %s must be '
+                'neither vendor stock nor craftable' % row.get('id'))
+        if row.get('socket_in_host_affixes') is False:
+            mismatches += 1
+        resolve('mod acquisition', row.get('id'), row.get('name'),
+                row.get('tier'))
+        if row.get('host_id'):
+            resolve('mod host', row['host_id'])
+        if recipes is not None and row.get('recipe_id') \
+                and recipes.get(row['recipe_id']) != row.get('id'):
+            err(row.get('id'), 'mod %s recipe %s has the wrong output'
+                % (row.get('id'), row['recipe_id']))
+    if mismatches != SOURCING_FINDINGS['socket_mismatches']:
+        err('mods.sockets', '%d pinned mod sockets miss host affixes '
+            '!= recorded finding %d; re-review A-024'
+            % (mismatches, SOURCING_FINDINGS['socket_mismatches']))
+
+    # --- consumable / material sourcing -----------------------------------
+    sourcing = fx['sourcing.v1']
+    consumables = sourcing.get('consumables', [])
+    materials = sourcing.get('materials', [])
+    if len(consumables) != 67 or len(materials) != 33:
+        err('sourcing.counts', 'sourcing must cover 67 consumables '
+            'and 33 materials')
+    for row in consumables + materials:
+        resolve('sourcing', row.get('id'), row.get('name'),
+                row.get('tier'))
+        if recipes is not None and row.get('recipe_id') \
+                and recipes.get(row['recipe_id']) != row.get('id'):
+            err(row.get('id'), 'sourcing row %s recipe %s is not '
+                'canonical' % (row.get('id'), row['recipe_id']))
+        if loc_ids is not None:
+            for loc in row.get('loc_ids', []):
+                if loc not in loc_ids:
+                    err(row.get('id'), 'sourcing row %s LOC %s is not '
+                        'a seed location' % (row.get('id'), loc))
+    unused = tuple(sorted(r.get('id') for r in materials
+                          if r.get('used_in_recipes') == 0))
+    if unused != SOURCING_FINDINGS['unused_materials']:
+        err('sourcing.unused', 'materials unused by any recipe %s != '
+            'recorded finding %s; re-review A-024'
+            % (unused, SOURCING_FINDINGS['unused_materials']))
+
+    # --- completeness + findings against canonical data -------------------
+    if canon is not None:
+        by_sheet = {}
+        for item_id, row in canon.items():
+            by_sheet.setdefault(row['sheet'], set()).add(item_id)
+        for sheet, fixture_ids in (
+                ('SGR_Mods', {r.get('id') for r in mods}),
+                ('SGR_Consumables', {r.get('id') for r in consumables}),
+                ('SGR_Materials', {r.get('id') for r in materials})):
+            if fixture_ids != by_sheet.get(sheet, set()):
+                err(sheet, 'fixture IDs do not match canonical %s '
+                    'exactly (missing %s, extra %s)'
+                    % (sheet,
+                       sorted(by_sheet.get(sheet, set()) - fixture_ids),
+                       sorted(fixture_ids - by_sheet.get(sheet, set()))))
+        if by_sheet.get('SGR_Sith_Artifacts') and {
+                r.get('id') for r in artifacts} \
+                != by_sheet['SGR_Sith_Artifacts']:
+            err('SGR_Sith_Artifacts', 'artifact placement IDs do not '
+                'match the canonical artifact sheet exactly')
+    if canon is not None and recipes is not None:
+        legendary_recipes = tuple(sorted(
+            rid for rid, item_id in recipes.items()
+            if 'legendary' in canon.get(item_id, {}).get('tags', [])))
+        if legendary_recipes != SOURCING_FINDINGS[
+                'legendary_mod_recipes']:
+            err('crafting.legendary', 'legendary-result recipes %s != '
+                'recorded finding %s; named loot-only re-review (A-024)'
+                % (legendary_recipes,
+                   SOURCING_FINDINGS['legendary_mod_recipes']))
+        dropped_recipes = tuple(sorted(
+            rid for rid, item_id in recipes.items()
+            if item_id in SOURCING_FINDINGS['dropped_duplicates']))
+        if dropped_recipes != SOURCING_FINDINGS[
+                'dropped_duplicate_recipes']:
+            err('crafting.dropped', 'recipes pointing at dropped '
+                'duplicate IDs %s != recorded finding %s; re-review '
+                'A-024' % (dropped_recipes,
+                           SOURCING_FINDINGS[
+                               'dropped_duplicate_recipes']))
+    return errors
+
 
 
 def check(root):
@@ -6055,19 +7119,84 @@ def check(root):
         for check_name, key, message in force_abilities_errors(
                 json.loads(force_src)):
             rep.error(check_name, key, message)
-    # --- artifact provenance fixture (A-023) --------------------------
-    # test/fixtures/artifact_provenance.v1.json is the
-    # artifact.provenance.v1 roster (Sith Artifacts schema v2 full
-    # fill, Nathan approved 2026-12-30) ahead of any artifact verb
-    # (LENGTH wiring, A-023). Presence-aware: absent skips, present
-    # must validate clean.
-    artifact_src = _read(root, 'test/fixtures/artifact_provenance.v1.json')
-    if not artifact_src:
-        rep.skipped.append('artifact provenance fixture (absent)')
+
+    # --- canon ownership fixture (A-025) -----------------------------
+    # Nathan hard rules: prequel canon iconic gear is automatically
+    # S; canon items are owner-bound and never vendor/pool/craft/kit
+    # content. Presence-aware. Banned sourcing fixtures are scanned
+    # when present; the pinned crafting fixture joins at the next
+    # sheet-export regeneration (live sheet already drops the named
+    # crystal recipe).
+    surfaces = {}
+    canon_src = _read(root, 'test/fixtures/canon_ownership.v1.json')
+    if not canon_src:
+        rep.error('canon.ownership', 'roster', 'Restore the canon ownership fixture')
     else:
-        for check_name, key, message in artifact_provenance_errors(
-                json.loads(artifact_src)):
+        seed_ids = set()
+        seed_src = _read(root, 'assets/seed.json')
+        if seed_src:
+            seed_ids = {n.get('npc_id') for n in
+                        json.loads(seed_src).get('npcs', [])}
+        surfaces = {}
+        for rel in ('assets/gate_loot_pools.json',
+                    'test/fixtures/crafting.json',
+                    'test/fixtures/gate_loot_pools.idkeyed.v1.json',
+                    'test/fixtures/vendor_stock.v1.json',
+                    'test/fixtures/starting_kits.v1.json',
+                    'test/fixtures/faction_role_loadouts.v1.json',
+                    'test/fixtures/quest_reward_bands.v1.json',
+                    'test/fixtures/enemy_family_drops.v1.json',
+                    'test/fixtures/aegis_issue_contraband.v1.json'):
+            text = _read(root, rel)
+            if text:
+                parsed = json.loads(text)
+                # Commentary names past mistakes. Only actual entries can grant items.
+                parsed.pop('meta', None)
+                surfaces[rel] = json.dumps(parsed)
+        for check_name, key, message in canon_ownership_errors(
+                json.loads(canon_src), seed_ids, surfaces):
             rep.error(check_name, key, message)
+
+    # --- artifact provenance + corruption fixtures (A-026) ------------
+    # test/fixtures/artifact_provenance.v2.json is the
+    # artifact.provenance.v2 roster (Sith Artifacts schema v3: 1-2
+    # buffs + corruption rate, Nathan directive 2026-12-30) and
+    # artifact_corruption.v1.json is the 0-100 corruption track with
+    # portrait stages, NPC reactions and the 100% aura. Wiring is
+    # LENGTH (ChatGPT). Presence-aware: absent skips, present must
+    # validate clean.
+    artifact_src = _read(root, 'test/fixtures/artifact_provenance.v2.json')
+    artifact_fixture = None
+    if not artifact_src:
+        rep.error('artifact.provenance', 'fixture', 'Restore the reviewed artifact fixture')
+    else:
+        artifact_fixture = json.loads(artifact_src)
+        for check_name, key, message in artifact_provenance_errors(
+                artifact_fixture):
+            rep.error(check_name, key, message)
+    corruption_src = _read(
+        root, 'test/fixtures/artifact_corruption.v1.json')
+    if not corruption_src:
+        rep.error('artifact.corruption', 'fixture', 'Restore the reviewed artifact fixture')
+    else:
+        for check_name, key, message in artifact_corruption_errors(
+                json.loads(corruption_src), artifact_fixture):
+            rep.error(check_name, key, message)
+    # --- Old Republic gate loot fixture (A-027) ----------------------
+    # test/fixtures/old_republic_gate_loot.v1.json is the
+    # old_republic.gate_loot.v1 roster (44 S priceless OR canon items,
+    # Nathan 2026-12-30) ahead of unique-draw gate wiring (LENGTH,
+    # A-027). Sole exception to the A-025 canon loot-pool ban, scoped
+    # to era=old_republic. Presence-aware: absent skips, present must
+    # validate clean.
+    or_src = _read(root, 'test/fixtures/old_republic_gate_loot.v1.json')
+    if not or_src:
+        rep.error('old_republic.gate_loot', 'roster', 'Restore the A-027 fixture')
+    else:
+        for check_name, key, message in \
+                old_republic_gate_loot_errors(json.loads(or_src), surfaces):
+            rep.error(check_name, key, message)
+
     # --- Force vocabulary fixture (A-008) ------------------------------
     # test/fixtures/force_vocabulary.json pins the drafted Force/ichor
     # replacements and the exact magick/sorcerer counts still shipped,
@@ -6312,6 +7441,81 @@ def check(root):
                       'fixture breaks canon locks (the Force, never '
                       'magic; no local paths in prose)')
 
+    # --- item-sourcing fixtures (A-024) -------------------------------
+    # Ten provisional fixtures (loot pools ID-keyed/enhanced, kits,
+    # loadouts, family drops, Aegis issue/contraband, quest bands,
+    # vendor stock, artifact placement, mod acquisition, sourcing).
+    # The release requires every fixture and the complete pin.
+    # Canonical resolution activates when the pinned sheet export
+    # carries the post-#54 counts; until then internal checks run and
+    # a smaller pin fails validation.
+    sourcing_texts = {n: _read(root, 'test/fixtures/%s.json' % n)
+                      for n in SOURCING_FIXTURES}
+    if not any(sourcing_texts.values()):
+        rep.error('item.sourcing', 'fixtures', 'Restore all ten sourcing fixtures')
+    elif not all(sourcing_texts.values()):
+        rep.error('item.sourcing', 'test/fixtures',
+                  'A-024 sourcing fixtures must ship together; missing '
+                  + ', '.join(n for n, t in sourcing_texts.items()
+                              if not t))
+    else:
+        sourcing_fx = {}
+        for fixture_name, text in sourcing_texts.items():
+            doc, dupes = _json_no_dupes(text)
+            sourcing_fx[fixture_name] = doc
+            if dupes:
+                rep.error('item.sourcing', fixture_name,
+                          'fixture has duplicate keys %s' % dupes)
+            if re.search(r'(?i)\bmagic\b', text):
+                rep.error('item.sourcing', fixture_name,
+                          'fixture breaks canon locks (the Force, '
+                          'never magic)')
+        canon = recipes = None
+        export_path = root / 'test/fixtures/sheet_export.json'
+        if export_path.exists():
+            export = json.loads(export_path.read_text(encoding='utf-8'))
+            sheet_rows = {n: [dict(zip(hdr, row)) for row in rows]
+                          for n, _tab, hdr, rows in export['sheets']}
+            if all(len(sheet_rows.get(n, [])) >= count
+                   for n, count in SOURCING_CANON_COUNTS.items()):
+                canon = {}
+                for sheet, rows in sheet_rows.items():
+                    if sheet == 'SGR_Crafting':
+                        recipes = {r['RecipeID']: r['ItemID']
+                                   for r in rows}
+                        continue
+                    for r in rows:
+                        if 'ID' in r and 'Name' in r:
+                            canon[r['ID']] = {
+                                'name': r['Name'],
+                                'tier': r.get('Tier'),
+                                'sheet': sheet,
+                                'tags': [t for t in
+                                         r.get('Tags', '').split('|')
+                                         if t]}
+                registry_text = _read(root, 'assets/gear_registry.json')
+                if registry_text:
+                    for entry in json.loads(registry_text).get(
+                            'gear', {}).values():
+                        if entry.get('id') in canon:
+                            canon[entry['id']]['rarity'] = \
+                                entry.get('rarity')
+        if canon is not None:
+            # Resolve the proposed placements against the full A-023 roster.
+            # The older five sample rows are archival browser input only.
+            for key in list(canon):
+                if canon[key]['sheet'] == 'SGR_Sith_Artifacts':
+                    del canon[key]
+            roster = json.loads((root / 'test/fixtures/artifact_provenance.v2.json').read_text(encoding='utf-8'))
+            for artifact in roster['rows']:
+                canon[artifact['id']] = dict(name=artifact['name'], tier=artifact['tier'],
+                                              sheet='SGR_Sith_Artifacts', tags=[])
+        if canon is None:
+            rep.error('item.sourcing', 'pin', 'Restore the full gear pin for canonical checks')
+        for check_name, key, message in sourcing_errors(
+                sourcing_fx, canon, recipes, set(loc_ids)):
+            rep.error(check_name, key, message)
+
     # --- placeholders in shipped data ------------------------------------
     for rel, src in (('assets/seed.json', _read(root, 'assets/seed.json')),
                      ('lib/core/sites.dart', sites_src),
@@ -6359,7 +7563,629 @@ def check(root):
     if not (root/staged).is_file() or patch_hash.sha256((root/staged).read_bytes()).hexdigest() != '9a1b7580145b4a518956df3fc1e40dc33e118a12dad958deddb49f0e0bef1a20':
         rep.error('gate.staged', staged, 'Review the staged access and replay proposal')
 
+    # --- gear browser fixture (A-024, presence-aware) -------------------
+    # Baked in beside the NPC/Gate generator: dataset + loot pools
+    # regenerated from the pinned export by
+    # tools/gear_browser_export.py. Missing data, missing
+    # pin or drift from regeneration bytes fails.
+    gear_browser_src = _read(root, 'test/fixtures/gear_browser.v1.json')
+    if not gear_browser_src:
+        rep.error('gear.browser', 'dataset', 'Regenerate the required browser fixture')
+    else:
+        gear_browser, gear_browser_dupes = _json_no_dupes(
+            gear_browser_src)
+        for key in gear_browser_dupes:
+            rep.error('gear.browser', key,
+                      f'fixture has duplicate JSON key {key!r} in '
+                      'gear_browser.v1.json')
+        gb_stamp_text = _read(
+            root, 'test/fixtures/sheet_export.stamp.json')
+        gb_export_path = root / 'test/fixtures/sheet_export.json'
+        if not gb_stamp_text or not gb_export_path.exists():
+            rep.error('gear.browser', 'pin',
+                      'gear_browser.v1.json must ship with its '
+                      'pinned sheet export and stamp')
+        else:
+            gb_stamp = json.loads(gb_stamp_text)
+            gb_digest = hashlib.sha256(
+                gb_export_path.read_bytes()).hexdigest()
+            if gb_digest != gb_stamp.get('sha256'):
+                rep.error('gear.browser', 'sheet_export.json',
+                          'sheet export does not hash to its stamp; '
+                          'create a new input revision and update '
+                          'the pin')
+            gb_export = json.loads(
+                gb_export_path.read_text(encoding='utf-8'))
+            gb_sheet_rows = {
+                name: [dict(zip(hdr, row)) for row in rows]
+                for name, _tab, hdr, rows in gb_export['sheets']}
+            for check_name, key, message in gear_browser_errors(
+                    gear_browser, gb_stamp, gb_sheet_rows):
+                rep.error(check_name, key, message)
+            gb_canonical = json.dumps(
+                gear_browser_expected(gb_stamp, gb_sheet_rows),
+                indent=1, ensure_ascii=False) + '\n'
+            if gb_canonical != gear_browser_src:
+                rep.error('gear.browser', 'gear_browser.v1.json',
+                          'fixture bytes differ from canonical '
+                          'regeneration of gear.browser.v1 for its '
+                          'pin; run tools/gear_browser_export.py')
+            gb_tool_src = _read(root, 'tools/gear_browser_export.py')
+            if 'def roll' not in gb_tool_src \
+                    or 'def build_pools' not in gb_tool_src:
+                rep.error('gear.browser', 'gear_browser_export.py',
+                          'source tools/gear_browser_export.py no '
+                          'longer declares roll()/build_pools(); '
+                          're-review the A-024 generator')
+
+    # --- accord heat fixture (A-028) ----------------------------------
+    # test/fixtures/accord_heat.v1.json is the accord.heat.v1 model:
+    # 7 bands tiling 0-100, 24 offenses, 7 witness types, 6
+    # jurisdictions, 12 golden cases recomputed from the declared
+    # formula. Presence-aware; wiring is ChatGPT LENGTH.
+    heat_src = _read(root, 'test/fixtures/accord_heat.v1.json')
+    if not heat_src:
+        rep.error('accord.heat', 'bands', 'Restore the A-028 fixture')
+    else:
+        heat_fixture, heat_dupes = _json_no_dupes(heat_src)
+        if heat_dupes:
+            rep.error('accord.heat', 'accord_heat',
+                      f'fixture has duplicate keys {heat_dupes}')
+        for check_name, key, message in accord_heat_errors(heat_fixture):
+            rep.error(check_name, key, message)
+
     return rep
+
+
+# --- gear browser fixture (A-024) -------------------------------------
+# test/fixtures/gear_browser.v1.json is the gear.browser.v1 dataset
+# baked in beside the NPC/Gate generator (tools/generate.dart) and the
+# sheet compiler (tools/gear_import.py): verbatim rows for every sheet
+# in the pinned export plus deterministic loot_roll pools for the
+# seeded roll in tools/gear_browser_export.py. The checks below
+# replicate that generator from reading (no imports of game code, as
+# elsewhere in this validator) and are pin-agnostic: counts, revision
+# and sha256 come from the stamp, never from constants here, so a
+# re-pin plus regeneration stays valid. Loot policy matches the gate
+# loot pools: named/legendary rows (the legendary tag, the registry
+# convention) are excluded from every pool, crafting recipes are
+# browsable dataset rows and never loot, as are abilities and artifact samples.
+# Only item sheets can enter preview pools. Presence-aware: absent skips, present must
+# validate clean, and a fixture without its pin is an error.
+GEAR_BROWSER_TIERS = ['E', 'D', 'C', 'B', 'A', 'S']
+GEAR_BROWSER_POLICY = (
+    'Named/legendary items excluded from every roll pool '
+    '(unique loot, hand-placed), as in the gate loot pools; '
+    'named means the sheet row carries the legendary tag. '
+    'Recipes, abilities and artifact samples are reference only.')
+
+
+def _gear_browser_row_id(sheet, row):
+    for key in ('ID', 'RecipeID'):
+        if isinstance(row, dict) and row.get(key):
+            return row[key]
+    if isinstance(row, dict):
+        for key, value in row.items():
+            if key.endswith('ID') and value:
+                return value
+    return None
+
+
+def _gear_browser_named(row):
+    tags = [t.strip() for t in (row.get('Tags') or '').split('|')]
+    if 'legendary' in tags:
+        return True
+    if str(row.get('Named') or '').strip().lower() in ('true', 'yes'):
+        return True
+    return str(row.get('Rarity') or '').strip().lower() == 'legendary'
+
+
+def gear_browser_expected(stamp, sheet_rows):
+    """Canonical gear.browser.v1 document for a pin. Pure: no I/O."""
+    counts = {name: len(rows) for name, rows in sheet_rows.items()}
+    default, by_tier, by_sheet = [], {t: [] for t in
+                                      GEAR_BROWSER_TIERS}, {}
+    named_excluded = 0
+    for sheet, rows in sheet_rows.items():
+        if sheet not in ('SGR_Weapons', 'SGR_Armor', 'SGR_Accessories',
+            'SGR_Consumables', 'SGR_Materials', 'SGR_Mods'):
+            continue
+        by_sheet[sheet] = []
+        for row in rows:
+            if _gear_browser_named(row):
+                named_excluded += 1
+                continue
+            entry = {'sheet': sheet,
+                     'id': _gear_browser_row_id(sheet, row)}
+            default.append(entry)
+            by_sheet[sheet].append(entry)
+            tier = row.get('Tier') or row.get('BaseTier') or ''
+            if tier in by_tier:
+                by_tier[tier].append(entry)
+    pools = {'default': default, 'by_tier': by_tier,
+             'by_sheet': by_sheet}
+    return {
+        'schema': 'gear.browser.v1',
+        'meta': {
+            'table': 'SGR Gear Browser',
+            'game': 'Star Gate Runner',
+            'generator': 'tools/gear_browser_export.py',
+            'generator_version': 1,
+            'status': 'fixture',
+            'input': {
+                'path': 'test/fixtures/sheet_export.json',
+                'revision': stamp.get('revision'),
+                'sha256': stamp.get('sha256'),
+                'sheets': counts,
+            },
+            'shape': 'sheets -> verbatim row dicts in export order '
+                     '(crafting included); loot_roll.pools -> '
+                     'default/by_tier/by_sheet [{sheet, id}] entries '
+                     'resolving into sheets',
+            'policy': GEAR_BROWSER_POLICY,
+        },
+        'counts': {
+            'sheets': counts,
+            'total_rows': sum(counts.values()),
+            'loot_eligible': len(default),
+            'named_excluded': named_excluded,
+            'pools': {
+                'default': len(default),
+                'by_tier': {t: len(by_tier[t])
+                            for t in GEAR_BROWSER_TIERS},
+                'by_sheet': {s: len(entries) for s, entries
+                             in by_sheet.items()},
+            },
+        },
+        'sheets': sheet_rows,
+        'loot_roll': {
+            'policy': GEAR_BROWSER_POLICY,
+            'tiers': GEAR_BROWSER_TIERS,
+            'pools': pools,
+        },
+    }
+
+
+def gear_browser_errors(fixture, stamp, sheet_rows):
+    """A-024 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    fixture is the parsed gear_browser.v1.json, stamp the parsed
+    sheet_export.stamp.json and sheet_rows the pinned export as
+    {sheet: [row dicts]}. Byte identity with canonical regeneration
+    is checked by the caller against gear_browser_expected().
+    """
+    name = 'gear.browser'
+    errors = []
+    if not isinstance(fixture, dict):
+        return [(name, 'fixture', 'fixture must be a JSON object')]
+    if not isinstance(stamp, dict) or not isinstance(sheet_rows, dict):
+        return [(name, 'pin',
+                 'gear browser fixture needs its pinned export and '
+                 'stamp to validate against')]
+    if fixture.get('schema') != 'gear.browser.v1':
+        errors.append((name, 'schema',
+                       f"schema must be 'gear.browser.v1', got "
+                       f"{fixture.get('schema')!r}"))
+    meta = fixture.get('meta') if isinstance(
+        fixture.get('meta'), dict) else {}
+    if meta.get('generator') != 'tools/gear_browser_export.py' \
+            or meta.get('generator_version') != 1 \
+            or meta.get('status') != 'fixture':
+        errors.append((name, 'meta',
+                       'meta must record generator '
+                       'tools/gear_browser_export.py version 1 and '
+                       'status fixture'))
+    meta_input = meta.get('input') if isinstance(
+        meta.get('input'), dict) else {}
+    if meta_input.get('path') != 'test/fixtures/sheet_export.json' \
+            or meta_input.get('revision') != stamp.get('revision') \
+            or meta_input.get('sha256') != stamp.get('sha256'):
+        errors.append((name, 'meta.input',
+                       'meta.input path/revision/sha256 must match '
+                       'the pinned sheet export stamp'))
+    if meta.get('policy') != GEAR_BROWSER_POLICY:
+        errors.append((name, 'meta.policy',
+                       'meta.policy must state the named-excluded '
+                       'loot policy verbatim'))
+    sheets = fixture.get('sheets') if isinstance(
+        fixture.get('sheets'), dict) else {}
+    if set(sheets) != set(stamp.get('sheets') or {}):
+        errors.append((name, 'sheets',
+                       'dataset sheets must be exactly the sheets '
+                       'in the stamp'))
+    for sheet, rows in sheets.items():
+        if not isinstance(rows, list):
+            errors.append((name, sheet, 'sheet rows must be a list'))
+            continue
+        if len(rows) != (stamp.get('sheets') or {}).get(sheet):
+            errors.append((name, sheet,
+                           f'{sheet} holds {len(rows)} rows, stamp '
+                           f"counts {(stamp.get('sheets') or {}).get(sheet)}"))
+        ids = [_gear_browser_row_id(sheet, row) for row in rows
+               if isinstance(row, dict)]
+        if len(ids) != len(rows) or None in ids:
+            errors.append((name, sheet,
+                           f'{sheet} rows must all carry an ID'))
+        if len(set(ids)) != len(ids):
+            errors.append((name, sheet,
+                           f'{sheet} IDs must be unique per sheet'))
+    if sheets != sheet_rows:
+        errors.append((name, 'sheets.verbatim',
+                       'dataset rows must be verbatim from the '
+                       'pinned export, in export order'))
+    expected = gear_browser_expected(stamp, sheet_rows)
+    if fixture.get('counts') != expected['counts']:
+        errors.append((name, 'counts',
+                       'counts manifest must match the stamp counts '
+                       'and the pool sizes'))
+    loot = fixture.get('loot_roll') if isinstance(
+        fixture.get('loot_roll'), dict) else {}
+    if loot.get('policy') != GEAR_BROWSER_POLICY \
+            or loot.get('tiers') != GEAR_BROWSER_TIERS:
+        errors.append((name, 'loot_roll',
+                       'loot_roll must state the policy and the '
+                       'E-S tiers'))
+    pools = loot.get('pools') if isinstance(
+        loot.get('pools'), dict) else {}
+    dataset = {(sheet, _gear_browser_row_id(sheet, row)): row
+               for sheet, rows in sheets.items()
+               if isinstance(rows, list)
+               for row in rows if isinstance(row, dict)}
+    named = {key for key, row in dataset.items()
+             if _gear_browser_named(row)}
+
+    def pool_keys(entries):
+        if not isinstance(entries, list):
+            return None
+        keys = []
+        for entry in entries:
+            if not isinstance(entry, dict) \
+                    or set(entry) != {'sheet', 'id'}:
+                return None
+            keys.append((entry['sheet'], entry['id']))
+        return keys
+
+    default_keys = pool_keys(pools.get('default'))
+    if default_keys is None:
+        errors.append((name, 'pools.default',
+                       'default pool must be [{sheet, id}] entries'))
+    else:
+        for key in default_keys:
+            if key not in dataset:
+                errors.append((name, str(key),
+                               'default pool entry does not resolve '
+                               'to a dataset row'))
+            elif key in named:
+                errors.append((name, str(key),
+                               'named/legendary row must stay out '
+                               'of the default pool (hand-placed)'))
+            elif 'crafting' in key[0].lower():
+                errors.append((name, str(key),
+                               'crafting recipes are browsable, '
+                               'never loot'))
+        if len(set(default_keys)) != len(default_keys):
+            errors.append((name, 'pools.default',
+                           'default pool entries must be unique'))
+    by_tier = pools.get('by_tier') if isinstance(
+        pools.get('by_tier'), dict) else {}
+    if set(by_tier) != set(GEAR_BROWSER_TIERS):
+        errors.append((name, 'pools.by_tier',
+                       'tier pools must be exactly E, D, C, B, A, S'))
+    for tier in GEAR_BROWSER_TIERS:
+        keys = pool_keys(by_tier.get(tier))
+        if keys is None:
+            errors.append((name, f'pools.by_tier.{tier}',
+                           'tier pool must be [{sheet, id}] entries'))
+            continue
+        for key in keys:
+            row = dataset.get(key)
+            if row is None:
+                errors.append((name, str(key),
+                               f'tier {tier} pool entry does not '
+                               'resolve to a dataset row'))
+            elif (row.get('Tier') or row.get('BaseTier')) != tier:
+                errors.append((name, str(key),
+                               f'tier {tier} pool holds a '
+                               f"{row.get('Tier') or row.get('BaseTier')} "
+                               'row; tier pools are exact'))
+            elif key in named:
+                errors.append((name, str(key),
+                               'named/legendary row must stay out '
+                               'of every tier pool'))
+    by_sheet = pools.get('by_sheet') if isinstance(
+        pools.get('by_sheet'), dict) else {}
+    for sheet, entries in by_sheet.items():
+        keys = pool_keys(entries)
+        if keys is None or any(key[0] != sheet for key in keys):
+            errors.append((name, f'pools.by_sheet.{sheet}',
+                           'sheet pool entries must all belong to '
+                           'that sheet'))
+            continue
+        for key in keys:
+            if key not in dataset:
+                errors.append((name, str(key),
+                               'sheet pool entry does not resolve '
+                               'to a dataset row'))
+            elif key in named:
+                errors.append((name, str(key),
+                               'named/legendary row must stay out '
+                               'of every sheet pool'))
+    if pools != expected['loot_roll']['pools']:
+        errors.append((name, 'pools.canonical',
+                       'pools must equal canonical regeneration '
+                       'from the pinned export (export order, '
+                       'named excluded, crafting never loot)'))
+    if fixture != expected:
+        errors.append((name, 'canonical',
+                       'fixture must equal canonical regeneration '
+                       'from the pinned export and stamp'))
+    return errors
+
+
+OR_GATE_FORBIDDEN = {
+    'vendor_stock', 'generic_loot_pool', 'crafting', 'starting_kit',
+    'quest_reward', 'enemy_drop', 'faction_loadout', 'aegis_issue',
+    'gate_loot_below_a'}
+OR_GATE_COUNTS = {'items': 44, 'existing': 14, 'additions': 30,
+                  'owners': 23}
+
+
+def old_republic_gate_loot_errors(fixture, surface_texts=None):
+    """A-027 checks; returns [(check, key, message)]. Pure: no I/O.
+
+    Nathan hard rule (2026-12-30): Old Republic era canon gear is
+    powerful, priceless loot in gates ranked A and S only (EX, above
+    S, included). This is the sole exception to the A-025 canon
+    loot-pool ban, scoped to era=old_republic owners long dead:
+    every other canon item stays owner-bound. OR items never enter
+    generic pools, vendor stock, crafting, kits, quest rewards,
+    enemy drops, faction loadouts, Aegis issue, or gates below A.
+    One version exists; a draw removes it from the table.
+    """
+    name = 'old_republic.gate_loot'
+    if not isinstance(fixture, dict) or \
+            fixture.get('schema') != 'old_republic.gate_loot.v1':
+        return [(name, 'schema', 'old republic gate loot schema drifted')]
+    items = fixture.get('items') or []
+    counts = fixture.get('counts') or {}
+    for key, want in OR_GATE_COUNTS.items():
+        if counts.get(key) != want:
+            errors_key = (name, 'counts',
+                          f'counts.{key} must be {want}')
+            return [errors_key]
+    errors = []
+    if len(items) != OR_GATE_COUNTS['items']:
+        errors.append((name, 'items', 'must hold 44 OR canon items'))
+    ids = [i.get('item_id') for i in items if isinstance(i, dict)]
+    if len(ids) != len(set(ids)):
+        errors.append((name, 'items', 'duplicate OR item IDs'))
+    if len({i.get('owner_label') for i in items
+            if isinstance(i, dict)}) != OR_GATE_COUNTS['owners']:
+        errors.append((name, 'owners', 'must span 23 OR owners'))
+    for item in items:
+        if not isinstance(item, dict):
+            errors.append((name, 'items', 'OR item row is not an object'))
+            continue
+        iid = item.get('item_id')
+        if item.get('era') != 'old_republic' or item.get('tier') != 'S':
+            errors.append((name, str(iid),
+                           'OR canon gear is era=old_republic, S tier'))
+        if item.get('price_band') != 'priceless' or \
+                item.get('vendor_price') is not None:
+            errors.append((name, str(iid),
+                           'OR canon gear is priceless: no vendor price'))
+        if item.get('unique_quantity') != 1:
+            errors.append((name, str(iid),
+                           'one version exists: unique_quantity 1'))
+        enh = item.get('enhancements') or []
+        if item.get('sheet') == 'SGR_Sith_Artifacts':
+            if not 1 <= len(enh) <= 2:
+                errors.append((name, str(iid),
+                               'artifact carries 1-2 buffs (A-026)'))
+        elif len(enh) != 3 or any(
+                tok.endswith('+2') or tok.endswith('+1') for tok in enh):
+            errors.append((name, str(iid),
+                           'top of S band: 3 owner enhancements, '
+                           'no +1/+2 tokens'))
+        gate = item.get('gate_loot') or {}
+        if gate.get('ranks') != ['A', 'S', 'EX']:
+            errors.append((name, str(iid),
+                           'gate loot ranks are A/S/EX only, '
+                           'never below A'))
+        weights = gate.get('base_weight') or {}
+        if not (0 < weights.get('A', 0) < weights.get('S', 0)
+                < weights.get('EX', 0)):
+            errors.append((name, str(iid),
+                           'hand weights rise A < S < EX'))
+        if gate.get('unique_draw') is not True or \
+                gate.get('draw_removes_from_table') is not True:
+            errors.append((name, str(iid),
+                           'unique draw removes item from table'))
+        if gate.get('site_affinity') not in \
+                {'temple', 'tomb', 'forge', 'ruin'}:
+            errors.append((name, str(iid),
+                           'site affinity is temple/tomb/forge/ruin'))
+        market = item.get('black_market') or {}
+        if (market.get('aegis_flag') is not True or market.get('requires_provenance_event') is not True
+                or market.get('price_band') != 'priceless' or legacy_heat(market.get('heat')) != 50):
+            errors.append((name, str(iid), 'priceless resale requires provenance, heat 50 and an Accord flag'))
+        if set(item.get('forbidden_paths') or []) != OR_GATE_FORBIDDEN:
+            errors.append((name, str(iid),
+                           'forbidden paths drifted: vendor/generic '
+                           'pool/crafting/kit/quest/drop/loadout/'
+                           'aegis/below-A stay closed'))
+        if 'gate_loot_a_s' not in (item.get('allowed_paths') or []):
+            errors.append((name, str(iid),
+                           'gate_loot_a_s must be an allowed path'))
+        bm = item.get('black_market') or {}
+        if bm.get('requires_provenance_event') is not True or \
+                bm.get('heat', 0) < 5 or bm.get('aegis_flag') is not True:
+            errors.append((name, str(iid),
+                           'black market: provenance event, heat 5, '
+                           'Aegis flag'))
+        if 'prior_owner' not in \
+                (item.get('provenance_on_acquisition') or []):
+            errors.append((name, str(iid),
+                           'acquisition records prior-owner provenance'))
+    sem = fixture.get('unique_draw_semantics') or {}
+    if sem.get('quantity') != 1 or \
+            'remove_from_table' not in str(sem.get('on_draw', '')):
+        errors.append((name, 'unique_draw',
+                       'unique-draw semantics drifted'))
+    if surface_texts:
+        for surface, text in surface_texts.items():
+            hits = sorted(i for i in ids if i and i in text)
+            if hits:
+                errors.append((name, surface,
+                               f'OR canon items in forbidden surface '
+                               f'{surface}: {hits}'))
+    return errors
+
+
+
+
+
+ACCORD_HEAT_BANDS = (
+    ('clear', 0, 0), ('noted', 1, 9), ('inquiry', 10, 24),
+    ('wanted', 25, 44), ('hunted', 45, 69), ('sealed_hunt', 70, 89),
+    ('aurek_manhunt', 90, 100),
+)
+ACCORD_HEAT_CUSTODY = ('none', 'cresh', 'besh', 'aurek', 'aurek_sealed')
+ACCORD_HEAT_FLOORS = {'black_market_sale': 40,
+                      'corruption_aura_exposure': 70}
+ACCORD_HEAT_BANNED = ('rdr2', 'gta', 'red dead', 'grand theft auto',
+                      'rockstar')
+
+
+def legacy_heat(value):
+    """Validate A-025 through A-027 on the A-028 scale without rewriting historical input."""
+    if type(value) is not int or not 0 <= value <= 5:
+        return -1
+    return value * 10
+
+
+def accord_heat_errors(fixture):
+    """A-028: Aegis Accord heat model (accord.heat.v1).
+
+    Bands tile 0-100 exactly; decay never accelerates as heat rises;
+    offenses carry bounty + custody floor on the Aegis scale; witness
+    and jurisdiction matrices are complete; golden cases recompute
+    from the declared formula; pre-existing heat values reconcile by
+    the x10 rescale; no source-game titles in data.
+    """
+    errors = []
+    check = 'accord.heat'
+    if not isinstance(fixture, dict) or fixture.get('schema') != 'accord.heat.v1':
+        return [(check, 'accord_heat', 'schema must be accord.heat.v1')]
+    text = json.dumps(fixture).lower()
+    for banned in ACCORD_HEAT_BANNED:
+        if banned in text:
+            errors.append((check, banned,
+                           f'source-game title {banned!r} in heat data'))
+    bands = fixture.get('bands') or []
+    got = [(b.get('id'), b.get('low'), b.get('high')) for b in bands]
+    if got != list(ACCORD_HEAT_BANDS):
+        errors.append((check, 'bands',
+                       f'bands must tile 0-100 as {ACCORD_HEAT_BANDS}, '
+                       f'got {got}'))
+    decays = [b.get('decay_per_hour_los_broken') for b in bands[1:]]
+    if any(d is None for d in decays) or decays != sorted(decays, reverse=True):
+        errors.append((check, 'decay',
+                       'decay must be monotonic non-increasing as band rises'))
+    radii = [b.get('search_radius_m') for b in bands]
+    if any(r is None for r in radii) or radii != sorted(radii):
+        errors.append((check, 'search_radius',
+                       'search radius must grow with band'))
+    cards = {c.get('band') for c in fixture.get('narrator_cards') or []}
+    if cards != {b[0] for b in ACCORD_HEAT_BANDS}:
+        errors.append((check, 'narrator_cards',
+                       'every band needs exactly one narrator card'))
+    offenses = fixture.get('offenses') or []
+    if len(offenses) < 20:
+        errors.append((check, 'offenses',
+                       f'severity table needs >=20 offenses, got {len(offenses)}'))
+    off_by_id = {}
+    for off in offenses:
+        oid = off.get('id')
+        if oid in off_by_id:
+            errors.append((check, str(oid), 'duplicate offense id'))
+        off_by_id[oid] = off
+        if off.get('custody_floor') not in ACCORD_HEAT_CUSTODY:
+            errors.append((check, str(oid),
+                           'custody_floor off the Aegis scale'))
+        if not isinstance(off.get('base_heat'), (int, float)) \
+                or not 0 < off['base_heat'] <= 100:
+            errors.append((check, str(oid), 'base_heat must be 1-100'))
+        if not isinstance(off.get('bounty_credits'), (int, float)) \
+                or off['bounty_credits'] < 0:
+            errors.append((check, str(oid), 'bounty_credits must be >= 0'))
+    witnesses = {w.get('id'): w for w in fixture.get('witness_types') or []}
+    for required in ('civilian', 'faction_member', 'law_officer', 'droid',
+                     'sensor_camera', 'force_sensitive', 'corruption_aura'):
+        if required not in witnesses:
+            errors.append((check, required, 'witness type missing'))
+    for wid, wit in witnesses.items():
+        if not 0 < (wit.get('reliability') or 0) <= 1:
+            errors.append((check, str(wid), 'reliability must be (0,1]'))
+    jurisdictions = {j.get('id'): j
+                     for j in fixture.get('jurisdictions') or []}
+    for required in ('republic_core', 'republic_frontier',
+                     'imperial_remnant', 'hutt_space', 'mandalorian',
+                     'unclaimed_frontier'):
+        if required not in jurisdictions:
+            errors.append((check, required, 'jurisdiction missing'))
+    floors = (fixture.get('formula') or {}).get('floors') or {}
+    if floors != ACCORD_HEAT_FLOORS:
+        errors.append((check, 'floors',
+                       f'heat floors must reconcile as {ACCORD_HEAT_FLOORS}'))
+    recon = fixture.get('reconciliation') or []
+    if len(recon) < 3:
+        errors.append((check, 'reconciliation',
+                       'old heat values must reconcile (black market, '
+                       'aura, vendor gate)'))
+    if len(fixture.get('bribe_channels') or []) != 6:
+        errors.append((check, 'bribe_channels',
+                       'bribery runs through the six named corruption hooks'))
+    if not (fixture.get('bounty_hunters') or {}).get('alive_contract'):
+        errors.append((check, 'bounty_hunters',
+                       'alive is the contract, hunters included'))
+
+    def band_of(heat):
+        for bid, low, high in ACCORD_HEAT_BANDS:
+            if low <= heat <= high:
+                return bid
+        return None
+
+    for case in fixture.get('golden_cases') or []:
+        cid = case.get('id')
+        off = off_by_id.get(case.get('offense'))
+        jur = jurisdictions.get(case.get('jurisdiction'))
+        wit = witnesses.get(case.get('witness')) if case.get('witness') else None
+        if off is None or jur is None or (case.get('witness') and wit is None):
+            errors.append((check, str(cid), 'golden case references unknown row'))
+            continue
+        if wit is None:
+            heat = 0
+        else:
+            heat = off['base_heat'] * wit['reliability'] \
+                * jur['heat_multiplier'] * (1.0 - case.get('disguise', 0.0))
+            if case.get('evidence_left'):
+                heat *= 1.25
+            heat += min(case.get('repeat_offender', 0) * 5, 20)
+            heat = max(0, min(100, round(heat)))
+            heat = max(heat, ACCORD_HEAT_FLOORS.get(off['id'], 0))
+        if heat != case.get('expected_heat') \
+                or band_of(heat) != case.get('expected_band'):
+            errors.append((check, str(cid),
+                           f'golden heat recomputes to {heat}/'
+                           f'{band_of(heat)}, fixture says '
+                           f"{case.get('expected_heat')}/"
+                           f"{case.get('expected_band')}"))
+    if len(fixture.get('golden_cases') or []) < 12:
+        errors.append((check, 'golden_cases', 'need >=12 golden cases'))
+    return errors
+
+
 
 
 def main(argv=None):

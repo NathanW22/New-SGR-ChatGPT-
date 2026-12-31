@@ -1,0 +1,3672 @@
+{
+ "schema": "old_republic.gate_loot.v1",
+ "status": "provisional_fixture",
+ "board": "A-027",
+ "directive": "Nathan 2026-12-30: Old Republic era canon gear is powerful, priceless loot in gates ranked A and S only",
+ "era_boundary": {
+  "included": "owners dead millennia before the prequel era; gear survives as relic",
+  "excluded": [
+   "Darth Bane (ART-0073, CLO-6022): post-Ruusan transition ~1000 BBY, hand-placed only, not gate loot"
+  ],
+  "judgment_call": "Bane excluded; Nathan/ChatGPT may move the boundary"
+ },
+ "rules": {
+  "power": "all S tier, top of band: 3 owner enhancements (+3/+3/signature), 3 enhance slots",
+  "priceless": "no vendor price; black market only downstream of recorded provenance, heat 5, Aegis flag",
+  "placement": "A/S/EX gate loot as rare hand-weighted unique entries; never generic pools, never below A",
+  "unique": "one version exists; a draw removes the item from the table permanently for that save",
+  "exception_scope": "amends A-025 loot_pool ban for era=old_republic only; all other canon items stay owner-bound"
+ },
+ "counts": {
+  "items": 44,
+  "existing": 14,
+  "additions": 30,
+  "owners": 23,
+  "by_sheet": {
+   "SGR_Armor": 6,
+   "SGR_Sith_Artifacts": 6,
+   "SGR_Accessories": 16,
+   "SGR_Weapons": 16
+  },
+  "by_alignment": {
+   "dual": 4,
+   "dark": 28,
+   "neutral": 2,
+   "light": 10
+  },
+  "by_site_affinity": {
+   "temple": 10,
+   "tomb": 17,
+   "ruin": 10,
+   "forge": 7
+  },
+  "gate_entries": {
+   "A": 44,
+   "S": 44,
+   "EX": 44
+  }
+ },
+ "owners": [
+  "Ajunta Pall",
+  "Bastila Shan",
+  "Brianna",
+  "Canderous Ordo",
+  "Darth Bandon",
+  "Darth Malak",
+  "Darth Malgus",
+  "Darth Marr",
+  "Darth Nihilus",
+  "Darth Sion",
+  "Exar Kun",
+  "Freedon Nadd",
+  "Kreia",
+  "Lord Kallig",
+  "Marka Ragnos",
+  "Meetra Surik",
+  "Naga Sadow",
+  "Revan",
+  "Satele Shan",
+  "Shae Vizla",
+  "Tulak Hord",
+  "Ulic Qel-Droma",
+  "Visas Marr"
+ ],
+ "unique_draw_semantics": {
+  "quantity": 1,
+  "on_draw": "remove_from_table_and_record_custody_event",
+  "on_owner_death": "item re-enters only via black_market_resale or hand_placed_discovery, never re-rolls in gates",
+  "save_scope": "per_save"
+ },
+ "wiring_request_length": [
+  "unique-draw removal in gate loot resolution (engine owns the draw)",
+  "site-theme weighting from gate site table (temple/tomb/forge/ruin)",
+  "provenance custody event written on acquisition",
+  "A-025 canon fixture/validator amendment: era field on all 131 canon items, OR exception to loot_pool ban, counts 101->131",
+  "pinned sheet_export/registry regen absorbing Weapons 261/Armor 110/Accessories 98/Artifacts 79; OR items registered hand-placed class, excluded from generic pools"
+ ],
+ "items": [
+  {
+   "item_id": "ARM-5105",
+   "name": "Revan War Armor",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Revan",
+   "alignment": "dual",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "duality+3",
+    "strategy+3",
+    "prodigal_knight_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Anchor",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ARM-5106",
+   "name": "Darth Sion War Armor",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Sion",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "pain+3",
+    "tough+3",
+    "lord_of_pain_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Anchor",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ARM-5107",
+   "name": "Canderous Ordo Mandalorian Armor",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Canderous Ordo",
+   "alignment": "neutral",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "honor+3",
+    "warfare+3",
+    "mandalore_preserver_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Anchor",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ARM-5108",
+   "name": "Darth Malgus War Armor",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Malgus",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "fury+3",
+    "warfare+3",
+    "malgus_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Anchor",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "forge",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ARM-5109",
+   "name": "Shae Vizla Mandalorian Armor",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Shae Vizla",
+   "alignment": "neutral",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "hunt+3",
+    "precision+3",
+    "vizla_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Anchor",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ARM-5110",
+   "name": "Darth Bandon Armor",
+   "sheet": "SGR_Armor",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Bandon",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "cruelty+3",
+    "hunt+3",
+    "bandon_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Anchor",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "forge",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ART-0071",
+   "name": "Mask of Revan",
+   "sheet": "SGR_Sith_Artifacts",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Revan",
+   "alignment": "dual",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "conceal:identity:3",
+    "rally:followers:3"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ART-0072",
+   "name": "Amulet of Marka Ragnos",
+   "sheet": "SGR_Sith_Artifacts",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Marka Ragnos",
+   "alignment": "dark",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "drain:force:3",
+    "channel:dark:3"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ART-0076",
+   "name": "Amulet of Naga Sadow",
+   "sheet": "SGR_Sith_Artifacts",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Naga Sadow",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "channel:dark:3",
+    "illusion:army:3"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ART-0077",
+   "name": "Amulet of Exar Kun",
+   "sheet": "SGR_Sith_Artifacts",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Exar Kun",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "channel:dark:3",
+    "drain:force:3"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ART-0078",
+   "name": "Holocron of Tulak Hord",
+   "sheet": "SGR_Sith_Artifacts",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Tulak Hord",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "teach:duel:3",
+    "learn:sith_dueling:3"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "ART-0079",
+   "name": "Amulet of Freedon Nadd",
+   "sheet": "SGR_Sith_Artifacts",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Freedon Nadd",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "channel:dark:3",
+    "authority:fear:3"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6010",
+   "name": "Satele Shan Battle Robe",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Satele Shan",
+   "alignment": "light",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "discipline+3",
+    "focus+3",
+    "grand_master_lineage"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6011",
+   "name": "Bastila Shan Robe",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Bastila Shan",
+   "alignment": "light",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "resolve+3",
+    "battle_meditation+3",
+    "jedi_bastion_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6012",
+   "name": "Revan Jedi Robe",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Revan",
+   "alignment": "light",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "duality+3",
+    "strategy+3",
+    "prodigal_knight_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6017",
+   "name": "Revan Sith Robe",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Revan",
+   "alignment": "dark",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "duality+3",
+    "strategy+3",
+    "prodigal_knight_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6018",
+   "name": "Darth Malak Robe",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Malak",
+   "alignment": "dark",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "cruelty+3",
+    "intimidate+3",
+    "star_forge_dread"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "forge",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6019",
+   "name": "Darth Nihilus Shroud",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Nihilus",
+   "alignment": "dark",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "hunger+3",
+    "drain+3",
+    "wound_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6020",
+   "name": "Darth Sion Wrap",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Sion",
+   "alignment": "dark",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "pain+3",
+    "tough+3",
+    "lord_of_pain_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6021",
+   "name": "Kreia Robe",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Kreia",
+   "alignment": "dark",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "contempt+3",
+    "manipulation+3",
+    "traya_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6091",
+   "name": "Meetra Surik Robe",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Meetra Surik",
+   "alignment": "light",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "bonds+3",
+    "resolve+3",
+    "exile_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6092",
+   "name": "Mask of Darth Nihilus",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Nihilus",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "hunger+3",
+    "drain+3",
+    "wound_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6093",
+   "name": "Mask of Tulak Hord",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Tulak Hord",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "duel+3",
+    "precision+3",
+    "hord_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6094",
+   "name": "Visas Marr Veil",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Visas Marr",
+   "alignment": "light",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "sight+3",
+    "devotion+3",
+    "marr_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6095",
+   "name": "Brianna Handmaiden Robe",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Brianna",
+   "alignment": "light",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "discipline+3",
+    "duel+3",
+    "handmaiden_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6096",
+   "name": "Mask of Lord Kallig",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Lord Kallig",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "lineage+3",
+    "sorcery+3",
+    "kallig_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6097",
+   "name": "Mask of Darth Marr",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Marr",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "guardian+3",
+    "resolve+3",
+    "marr_guardian_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "forge",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "CLO-6098",
+   "name": "Exar Kun War Cloak",
+   "sheet": "SGR_Accessories",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Exar Kun",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "ambition+3",
+    "duel+3",
+    "dark_lord_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Control",
+     "secondary": "Elite",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1022",
+   "name": "Revan Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Revan",
+   "alignment": "dual",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "duality+3",
+    "strategy+3",
+    "prodigal_knight_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1023",
+   "name": "Darth Malak Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Malak",
+   "alignment": "dark",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "cruelty+3",
+    "intimidate+3",
+    "star_forge_dread"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "forge",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1024",
+   "name": "Bastila Shan Double-Bladed Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Bastila Shan",
+   "alignment": "light",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "resolve+3",
+    "battle_meditation+3",
+    "jedi_bastion_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1025",
+   "name": "Satele Shan Double-Bladed Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Satele Shan",
+   "alignment": "light",
+   "addition_a027": false,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "discipline+3",
+    "focus+3",
+    "grand_master_lineage"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1039",
+   "name": "Meetra Surik Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Meetra Surik",
+   "alignment": "light",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "bonds+3",
+    "resolve+3",
+    "exile_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1040",
+   "name": "Kreia Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Kreia",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "contempt+3",
+    "manipulation+3",
+    "traya_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1041",
+   "name": "Darth Nihilus Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Nihilus",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "hunger+3",
+    "drain+3",
+    "wound_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1042",
+   "name": "Exar Kun Double-Bladed Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Exar Kun",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "ambition+3",
+    "duel+3",
+    "dark_lord_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "temple",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1043",
+   "name": "Ulic Qel-Droma Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Ulic Qel-Droma",
+   "alignment": "dual",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "valor+3",
+    "redemption+3",
+    "qel_droma_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1044",
+   "name": "Naga Sadow Sith Sword",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Naga Sadow",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "sorcery+3",
+    "dominate+3",
+    "sadow_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1045",
+   "name": "Tulak Hord Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Tulak Hord",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "duel+3",
+    "precision+3",
+    "hord_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1046",
+   "name": "Ajunta Pall Sith Sword",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Ajunta Pall",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "regret+3",
+    "authority+3",
+    "pall_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1047",
+   "name": "Darth Malgus Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Malgus",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "fury+3",
+    "warfare+3",
+    "malgus_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "forge",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1048",
+   "name": "Visas Marr Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Visas Marr",
+   "alignment": "light",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "sight+3",
+    "devotion+3",
+    "marr_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "ruin",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1049",
+   "name": "Darth Bandon Double-Bladed Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Darth Bandon",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "cruelty+3",
+    "hunt+3",
+    "bandon_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "forge",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  },
+  {
+   "item_id": "WPN-1050",
+   "name": "Freedon Nadd Short Hilt",
+   "sheet": "SGR_Weapons",
+   "tier": "S",
+   "era": "old_republic",
+   "owner_label": "Freedon Nadd",
+   "alignment": "dark",
+   "addition_a027": true,
+   "unique_quantity": 1,
+   "price_band": "priceless",
+   "vendor_price": null,
+   "enhancements": [
+    "ambition+3",
+    "sorcery+3",
+    "nadd_echo"
+   ],
+   "gate_loot": {
+    "ranks": [
+     "A",
+     "S",
+     "EX"
+    ],
+    "base_weight": {
+     "A": 1,
+     "S": 2,
+     "EX": 3
+    },
+    "role_affinity": {
+     "primary": "Elite",
+     "secondary": "Guardian",
+     "multiplier": {
+      "primary": 3,
+      "secondary": 2,
+      "other": 1
+     }
+    },
+    "site_affinity": "tomb",
+    "site_multiplier": {
+     "matching_theme": 4,
+     "ruin": 2,
+     "other": 1
+    },
+    "unique_draw": true,
+    "draw_removes_from_table": true
+   },
+   "allowed_paths": [
+    "gate_loot_a_s",
+    "hand_placed_discovery",
+    "black_market_resale",
+    "theft",
+    "gift_bequest"
+   ],
+   "forbidden_paths": [
+    "vendor_stock",
+    "generic_loot_pool",
+    "crafting",
+    "starting_kit",
+    "quest_reward",
+    "enemy_drop",
+    "faction_loadout",
+    "aegis_issue",
+    "gate_loot_below_a"
+   ],
+   "black_market": {
+    "requires_provenance_event": true,
+    "heat": 5,
+    "aegis_flag": true,
+    "price_band": "priceless"
+   },
+   "provenance_on_acquisition": [
+    "gate_id",
+    "gate_rank",
+    "gate_role",
+    "site_theme",
+    "prior_owner",
+    "custody_event_id"
+   ],
+   "attunement_ref": "canon.ownership.v1 owner set / A-025",
+   "corruption": "provenance_at_acquisition_never_template"
+  }
+ ],
+ "site_theme_examples": {
+  "temple": [
+   "LOC017 Yavin 4",
+   "LOC003 Mustafar Sith temple",
+   "LOC011 Ahch-To",
+   "LOC004 Ilum"
+  ],
+  "tomb": [
+   "LOC003 Mustafar Sith temple",
+   "LOC012 Lehon ruin",
+   "LOC027 Precursor Vault (hidden, narrator-only)",
+   "LOC028 Bleeding Cathedral (hidden)"
+  ],
+  "forge": [
+   "LOC006 Mandalore broken armory",
+   "LOC016 Geonosis foundry",
+   "LOC034 Corellia shipyard"
+  ],
+  "ruin": [
+   "LOC012 Lehon",
+   "LOC006 Mandalore",
+   "LOC022 Jakku",
+   "LOC005 Dathomir"
+  ]
+ }
+}

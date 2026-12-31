@@ -57,7 +57,7 @@ class GearImportTests(unittest.TestCase):
         for doc in (consumables, crafting, materials, relics):
             self.assertEqual(doc['meta']['status'], 'fixture')
         self.assertEqual(len(consumables['consumables']), 67)
-        self.assertEqual(len(crafting['recipes']), 469)
+        self.assertEqual(len(crafting['recipes']), 467)
         self.assertEqual(crafting['counts']['gear_subset'], 334)
         self.assertEqual(len(materials['materials']), 33)
         self.assertEqual(len(materials['site_materials']), 27)

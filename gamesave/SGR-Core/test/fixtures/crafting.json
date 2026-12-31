@@ -2,13 +2,13 @@
  "meta": {
   "table": "SGR Crafting conversion fixture",
   "status": "fixture",
-  "game": "Star Gate Runner 1.20.0",
+  "game": "Star Gate Runner 1.20.1",
   "generator": "tools/gear_import.py",
   "generator_version": 1,
   "input": {
    "path": "test/fixtures/sheet_export.json",
-   "revision": "clean10-gearfill-2026-12-30",
-   "sha256": "872922c7d37709f3d37ab87d6ef322ff9d0ce44f8f720ac28ad6fd325a6edfe4",
+   "revision": "clean10-a025-2026-12-30",
+   "sha256": "44bea9892b0e7a3dac8e135407771250b6c408d4cad316ab911b1e92785a9bd2",
    "sheets": {
     "SGR_Weapons": 233,
     "SGR_Armor": 98,
@@ -18,13 +18,13 @@
     "SGR_Abilities": 95,
     "SGR_Sith_Artifacts": 5,
     "SGR_Mods": 107,
-    "SGR_Crafting": 469
+    "SGR_Crafting": 467
    }
   },
   "note": "Provisional: no craft op or station system exists. Gear subset = Weapon/Armor/Accessory recipes; Consumable and Mod recipes are carried for completeness, but mod conversion itself is excluded (instance identity). Every recipe starts at BaseTier E; result tier is the lowest material tier consumed."
  },
  "counts": {
-  "recipes": 469,
+  "recipes": 467,
   "gear_subset": 334,
   "by_kind": {
    "Accessory": 44,
@@ -32,7 +32,7 @@
    "Consumable": 67,
    "Lightsaber": 3,
    "Melee Weapon": 85,
-   "Mod": 68,
+   "Mod": 66,
    "Ranged Weapon": 115
   }
  },
@@ -8062,28 +8062,6 @@
    "notes": ""
   },
   {
-   "recipe_id": "RCP-0355",
-   "item_id": "WVM-0014",
-   "item_name": "Krayt Dragon Pearl",
-   "item_kind": "Mod",
-   "gear_subset": false,
-   "base_tier": "E",
-   "materials": [
-    {
-     "id": "MAT-1001",
-     "qty": 1
-    },
-    {
-     "id": "MAT-4001",
-     "qty": 1
-    }
-   ],
-   "sheet_materials": "MAT-1001:1|MAT-4001:1",
-   "station": "Workshop",
-   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
-   "notes": ""
-  },
-  {
    "recipe_id": "RCP-0356",
    "item_id": "CSM-1006",
    "item_name": "Kolto Injector",
@@ -8554,28 +8532,6 @@
    ],
    "sheet_materials": "MAT-4001:3|MAT-4002:1|MAT-1001:1",
    "station": "Weapons Bench",
-   "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
-   "notes": ""
-  },
-  {
-   "recipe_id": "RCP-0375",
-   "item_id": "WVM-0011",
-   "item_name": "Mace Windu Purple Crystal",
-   "item_kind": "Mod",
-   "gear_subset": false,
-   "base_tier": "E",
-   "materials": [
-    {
-     "id": "MAT-1001",
-     "qty": 1
-    },
-    {
-     "id": "MAT-4001",
-     "qty": 1
-    }
-   ],
-   "sheet_materials": "MAT-1001:1|MAT-4001:1",
-   "station": "Workshop",
    "tier_rule": "result_tier = lowest Tier among materials consumed (weakest link); listed materials are the standard E-rank craft; substitute higher-Tier materials to raise the result",
    "notes": ""
   },

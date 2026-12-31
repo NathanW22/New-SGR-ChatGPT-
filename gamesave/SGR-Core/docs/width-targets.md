@@ -1,6 +1,6 @@
 # Content contracts through 2.0.0
 
-> Stamp: last reviewed against main 1.20.0+38 (3614f47), 2026-12-30.
+> Stamp: last reviewed against main 1.20.1+39 (25b30e7), 2026-12-30.
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 

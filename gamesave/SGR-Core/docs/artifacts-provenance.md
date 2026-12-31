@@ -1,13 +1,21 @@
-# Artifacts: provenance schema v2 (A-023)
+# Artifacts: provenance schema v3 (A-023, A-026)
 
-> Stamp: last reviewed against main 1.19.0+37 (3614f47), 2026-12-30.
+> Stamp: last reviewed against main 1.20.0+38, 2026-12-30.
 
 Nathan approved the Sith Artifacts layout and full fill on
 2026-12-30. The canonical sheet `SGR_Sith_Artifacts` now holds
-**75 rows** (E10/D14/C19/B16/A9/S7) in schema v2, mirrored by
-`test/fixtures/artifact_provenance.v1.json`
-(`artifact.provenance.v1`) and checked by
+**75 rows** (E10/D14/C19/B16/A9/S7) in schema v3, mirrored by
+`test/fixtures/artifact_provenance.v2.json`
+(`artifact.provenance.v2`) and checked by
 `artifact_provenance_errors()` in `tools/cross_reference.py`.
+Schema v3 (A-026, Nathan directive 2026-12-30) renames `effect`
+to `buffs` — 1–2 engine tokens per artifact, 75/75 rows carrying
+exactly two — and adds `corruption_rate`, which is `none` on
+benign rows and a tier-derived rate class only where the
+conditional rule can fire. The 0–100 corruption track, portrait
+stages, NPC reaction matrix and 100% aura live in
+[artifact-corruption.md](artifact-corruption.md) and
+`test/fixtures/artifact_corruption.v1.json`.
 The sheet carries a `Schema` tab with the same conventions.
 No engine verb reads artifacts yet; wiring is LENGTH (ChatGPT).
 
@@ -28,6 +36,11 @@ corruption effect exists. The schema encodes that as data:
   Conditional rows carry `drift_dark|witnessed` (Nightsister rows
   `drift_ichor|witnessed`): drift fires on the named condition,
   witnessed, and the engine computes any magnitude.
+- `corruption_rate` — `none|faint|steady|hungry|ravenous|devouring`,
+  derived from tier (D/C/B/A/S) and present only on conditional
+  rows. Benign rows never gain corruption.
+- `buffs` — 1–2 pipe-separated engine tokens, distinct per row;
+  the supplied roster carries exactly two on all 75 rows.
 
 Measured proof in the roster: **43/75 rows are `none`**, including
 Sith-provenance ART-0011 (practice tablet) and ART-0043 (burial
@@ -51,7 +64,7 @@ not automatic corruption, and old is not automatic corruption.
   (ART-0071), Amulet of Marka Ragnos (ART-0072), Holocron of Darth
   Bane (ART-0073). Every row is `hand_placed`; nothing here enters
   gate loot pools or crafting.
-- Every row has a distinct engine-token `effect`, a `drawback`
+- Every row has distinct engine-token `buffs` (1–2), a `drawback`
   (or `-`), an `attunement`
   (`touch|meditation|ichor_rite|trial|oath|study`), `learn_ref` /
   `counters` resolving to FRC-0001..0095 or ART IDs, and a
@@ -65,12 +78,16 @@ not automatic corruption, and old is not automatic corruption.
   link, benign endurance), ART-0062 (warden gauntlet,
   Aurek-Sealed).
 
-## Wiring request (A-023)
+## Wiring request (A-023, extended by A-026)
 
 ChatGPT: (1) artifact acquisition/attunement verb consuming this
-fixture or the sheet export; (2) engine evaluation of
-`corruption_rule` conditions against witnessed player choice, with
-magnitude computed engine-side; (3) Aegis Accord custody checks on
-transfer of classed artifacts; (4) narrator artifact cards from
-`description` + custody chain. Amend or override freely; Nathan
-retains canon, tuning and scope.
+fixture or the sheet export, applying at most two buffs; (2) engine
+evaluation of `corruption_rule` conditions against witnessed player
+choice, with magnitude computed engine-side; (3) persisted 0–100
+corruption track, portrait stages, NPC reactions and the 100%
+whisper/cold/despair aura per
+[artifact-corruption.md](artifact-corruption.md); (4) Aegis Accord
+custody checks on transfer of classed artifacts and aura
+escalation; (5) narrator artifact cards from `description` +
+custody chain. Amend or override freely; Nathan retains canon,
+tuning and scope.

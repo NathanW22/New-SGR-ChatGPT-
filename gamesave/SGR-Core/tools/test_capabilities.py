@@ -6,7 +6,8 @@ from capabilities import read,check,inventory,verify,describe,delta
 class EngineReviewTests(unittest.TestCase):
     def test_current_review(self):
         review=verify()
-        self.assertEqual(describe('impressions')['decision'],'extend')
+        self.assertEqual(describe('impressions')['decision'],'reuse')
+        self.assertEqual(describe('gear-preview')['decision'],'add')
         self.assertIn('story',review['systems'])
         self.assertNotIn('sources',describe())
         with self.assertRaises(ValueError):
@@ -29,7 +30,7 @@ class EngineReviewTests(unittest.TestCase):
                             ('decision','assume'),('roadmap','SGR-MISSING')]:
             with self.subTest(field=field):
                 data=copy.deepcopy(original)
-                data['systems']['impressions'][field]=value
+                data['systems']['gear-preview'][field]=value
                 with self.assertRaises(ValueError):
                     check(data,original['sources'])
 

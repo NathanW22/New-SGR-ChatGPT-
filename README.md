@@ -1,8 +1,16 @@
-# Star Gate Runner · 1.20.0
+# Star Gate Runner · 1.20.1
 
 **[Development roadmap](ROADMAP.md)** · Check current work and dependencies before editing. Run `python3 -B tools/roadmap.py --files tools/flight.py` to see which milestones depend on that file.
 
 **Update game** — When the player says “update game” and attaches the SGR release ZIP, pause gameplay. Follow [UPDATE-GAME.md](UPDATE-GAME.md) to validate, back up, install, rebuild and reconcile the current save. Never treat this command as a story action.
+
+## New in 1.20.1
+
+The Gear Browser indexes 1,173 rows in nine sheets and hides locked future identities from search. Try `python3 -B SGR.py gear --search dagger --count 3` or `python3 -B SGR.py gear --roll cargo --pool weapons --tier C --count 3`. Run `python3 -B SGR.py gear` for filters. Each preview returns at most 50 rows and grants nothing. Only 537 items qualify. Named items stay hand-placed. Abilities, recipes and five historical artifact samples remain searchable for reference.
+
+The approved revision retires RCP-0355 and RCP-0375 and promotes the Naboo Royal Gown to S. [Ownership](docs/canon-ownership.md) and [artifact effects](docs/artifact-corruption.md) are validated proposals. They do not change saved equipment, portraits or character state.
+
+Additional proposals cover [unique Gate discoveries](docs/old-republic-gate-loot.md) and [Accord response](docs/accord-heat.md). These remain test data until a transaction can track custody and witnesses.
 
 ## New in 1.20.0
 
@@ -164,6 +172,7 @@ Read the [AI generator guide](docs/SGR-AI-Generator-Guide.md) before narrating o
 
 * **Offline Dispatch** works immediately in the included HTML. Land on Dathomir, cycle Enemy type to Force-altered entity, approach the Gate, enter and select Inspect the enemy formation. Use a counter or exploit the formation. After the guardian falls, recover the material once before choosing the expedition outcome. Reports list salvage. The browser and Flutter Dispatch replay their own local command histories. Keep the same build for reproducible replay.
 * **Flutter AI Play** uses the same Dart NPC and Gate compilers, with SQLite persistence and on-demand narrator requests. Open a Gate panel to enter and choose duel, engineering or Force. Failures reveal patterns, adding 8 to the next attempt in that phase. Force costs 10 per attempt. The next narrative turn receives the committed result. The room checks are an abstract resolution model. Individual turns, unrestricted travel, full economies and synchronization between modes remain outside this release.
+* **Gear Browser generator** sits beside the NPC and Gate compilers: `tools/gear_browser_export.py` regenerates the gear dataset and loot-roll pools (`test/fixtures/gear_browser.v1.json`) from the same pinned sheet export as the gear registry, with `--options`, a seeded `--roll SEED [--tier T] [--pool all|SHEET]` preview and `--check` drift detection. Named/legendary items stay hand-placed and out of every pool, crafting is browsable and never loot, and a roll never touches a save or grants an item.
 * **Character creation** preserves custom attributes, paths, backstory and perks. Descriptive gaps can use the NPC compiler for ages 21–120. It awards no inventory, credits or powers. Canon roster records remain authored. Unpromoted local Dispatch contacts retain the separate civic simulation.
 * **Compatibility** combines the 0.5.4 character and action work with a native Dart port of the 0.5.3 expanded NPC compiler. The engine supports 27 authored Gate sites, 7 entity types, 10 classifications and E through EX. EX is an explicit generator option. Dispatch keeps its original E through S rank cycle. Chronos tracks attempts, Nexus records links and Nemesis records a target. Other classification effects appear in encounter data and tactics. The 35-section dossier is available from the local tool.
 * **Saves** use SQLite schema 3. On launch the game creates the generated tables if absent and retains existing generated NPC rows. Back up any older production save before an upgrade. The bundled preview and examples contain no campaign database or API keys.
@@ -200,7 +209,7 @@ Read [implementation notes](docs/dispatch.md) for the coverage, assumptions, tes
 ## Historical notes for 0.5.1
 See [milestone notes](docs/narrative-integration.md). Flutter AI play now receives recent committed scene history and rejects unresolved location changes. The offline browser preview was rebuilt for 1.5.1.
 
-## SGR 1.20.0 release verification
+## SGR 1.20.1 release verification
 
 Run `flutter test` and `python3 -m unittest discover -s tools -p 'test_*.py'` with Dart on PATH. The update suite tests schema migration, Gate repair, Dispatch replay, repeat installation, rejected conflicts and rollback. To release a build, follow [the version and packaging instructions](UPDATE-GAME.md).
 

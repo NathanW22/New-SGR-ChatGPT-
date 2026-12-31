@@ -1,0 +1,763 @@
+{
+ "meta": {
+  "status": "fixture",
+  "schema": "kits.v1",
+  "canonical_source": "csv_export_v8 (Weapons 233/Armor 98/Accessories 68/Consumables 67/Materials 33/Abilities 95/Artifacts 75/Mods 107/Crafting 469)",
+  "note": "Provisional width fixture: no engine reads this yet. IDs are canonical sheet IDs; names copied verbatim. Corruption is provenance-assigned at grant time, never a kit stat.",
+  "table": "aegis_issue_contraband.v1.json"
+ },
+ "issue_kits": [
+  {
+   "role": "cadet",
+   "max_tier": "E",
+   "hands": [
+    {
+     "item_id": "WPN-2013",
+     "name": "Stun Baton",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5071",
+     "name": "Riot Buckler",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6036",
+     "name": "Spacer Jacket",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-1001",
+     "name": "Bacta Patch",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "role": "pod_guard",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2047",
+     "name": "Stun Club",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5066",
+     "name": "Padded Work Vest",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6037",
+     "name": "Work Tunic",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-2001",
+     "name": "Weak Stim",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "role": "containment",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-3023",
+     "name": "Stun Pistol",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5067",
+     "name": "Scrap Helmet",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6038",
+     "name": "Cargo Pants",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-3001",
+     "name": "Basic Antitoxin",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "role": "hunter",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-3023",
+     "name": "Stun Pistol",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5032",
+     "name": "Durasteel Gauntlets",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6039",
+     "name": "Dust Goggles",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-4001",
+     "name": "Ration Bar",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "role": "strike",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2012",
+     "name": "Electro-Prod",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5033",
+     "name": "Durasteel Leg Plates",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6040",
+     "name": "Utility Belt",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-5001",
+     "name": "Targeting Drop",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "role": "medic",
+   "max_tier": "D",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5070",
+     "name": "Scrap Pauldrons",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6041",
+     "name": "Fingerless Gloves",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-6001",
+     "name": "Droid Patch Kit",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "role": "classification",
+   "max_tier": "C",
+   "hands": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5015",
+     "name": "Mandalorian Helmet (Durasteel)",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6042",
+     "name": "Hooded Poncho",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-7001",
+     "name": "Frag Grenade",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "role": "high_judge_staff",
+   "max_tier": "B",
+   "hands": [
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "hand": "either",
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ],
+   "worn": [
+    {
+     "item_id": "ARM-5025",
+     "name": "Mandalorian Chest Plate (Durasteel)",
+     "tier": "C",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CLO-6043",
+     "name": "Thermal Scarf",
+     "tier": "E",
+     "sheet": "SGR_Accessories",
+     "qty": 1
+    }
+   ],
+   "consumables": [
+    {
+     "item_id": "CSM-8001",
+     "name": "Standard Power Cell",
+     "tier": "E",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  }
+ ],
+ "contraband_by_custody": [
+  {
+   "custody_class": "Cresh",
+   "loc_id": "LOC026",
+   "moon_loc_id": "LOC009",
+   "items": [
+    {
+     "item_id": "CSM-9002",
+     "name": "Death Stick",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "CSM-2002",
+     "name": "Stim Shot",
+     "tier": "D",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "CSM-4002",
+     "name": "Field Meal",
+     "tier": "D",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "WPN-2027",
+     "name": "Vibro-Shiv",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "MAT-5002",
+     "name": "Chemical Reagents",
+     "tier": "D",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "CSM-9102",
+     "name": "Imperial Officer Caf",
+     "tier": "D",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    }
+   ]
+  },
+  {
+   "custody_class": "Besh",
+   "loc_id": "LOC026",
+   "moon_loc_id": "LOC009",
+   "items": [
+    {
+     "item_id": "CSM-9001",
+     "name": "Glitterstim",
+     "tier": "B",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "CSM-9003",
+     "name": "Focusing Incense",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "WPN-3017",
+     "name": "Q2 Holdout Blaster",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "MAT-4005",
+     "name": "Kajidic Spice Resin",
+     "tier": "B",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "CSM-5003",
+     "name": "Battle Adrenal",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    }
+   ]
+  },
+  {
+   "custody_class": "Aurek",
+   "loc_id": "LOC026",
+   "moon_loc_id": "LOC009",
+   "items": [
+    {
+     "item_id": "CSM-9106",
+     "name": "Sith Alchemy Draught",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "WPN-3046",
+     "name": "Holdout (Sleeve)",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "MAT-3001",
+     "name": "Kyber Crystal",
+     "tier": "A",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "CSM-7003",
+     "name": "Thermal Grenade",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "ENM-0009",
+     "name": "Sith Bleed",
+     "tier": "B",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "WPN-3114",
+     "name": "Sith Acolyte Shank",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    }
+   ]
+  },
+  {
+   "custody_class": "Aurek-Sealed",
+   "loc_id": "LOC026",
+   "moon_loc_id": "LOC009",
+   "items": [
+    {
+     "item_id": "ART-0011",
+     "name": "Acolyte's Practice Tablet",
+     "tier": "E",
+     "sheet": "SGR_Sith_Artifacts",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "MAT-3001",
+     "name": "Kyber Crystal",
+     "tier": "A",
+     "sheet": "SGR_Materials",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "CSM-9001",
+     "name": "Glitterstim",
+     "tier": "B",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "WPN-3121",
+     "name": "Nightsister Ritual Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "ENM-0008",
+     "name": "Force Conduit",
+     "tier": "B",
+     "sheet": "SGR_Mods",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    },
+    {
+     "item_id": "CSM-9103",
+     "name": "Tusken Water Skin",
+     "tier": "D",
+     "sheet": "SGR_Consumables",
+     "qty": 1,
+     "channel": "gang/staff corruption hook (fixture only; no mechanics implied)"
+    }
+   ]
+  }
+ ],
+ "gang_specialties": [
+  {
+   "gang": "Sun Remnant",
+   "specialty_items": [
+    {
+     "item_id": "CSM-9001",
+     "name": "Glitterstim",
+     "tier": "B",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    },
+    {
+     "item_id": "WPN-3017",
+     "name": "Q2 Holdout Blaster",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "MAT-4005",
+     "name": "Kajidic Spice Resin",
+     "tier": "B",
+     "sheet": "SGR_Materials",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "gang": "Kajidic Table",
+   "specialty_items": [
+    {
+     "item_id": "CSM-9113",
+     "name": "Hutt Cartel Spice Cake",
+     "tier": "B",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    },
+    {
+     "item_id": "MAT-4005",
+     "name": "Kajidic Spice Resin",
+     "tier": "B",
+     "sheet": "SGR_Materials",
+     "qty": 1
+    },
+    {
+     "item_id": "CSM-9002",
+     "name": "Death Stick",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "gang": "Ashen Covenant",
+   "specialty_items": [
+    {
+     "item_id": "CSM-9003",
+     "name": "Focusing Incense",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    },
+    {
+     "item_id": "MAT-2007",
+     "name": "Ichor Resin",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1
+    },
+    {
+     "item_id": "CSM-9106",
+     "name": "Sith Alchemy Draught",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "gang": "Green Circle",
+   "specialty_items": [
+    {
+     "item_id": "CSM-1003",
+     "name": "Medkit",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    },
+    {
+     "item_id": "CSM-3003",
+     "name": "Broad Antitoxin",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    },
+    {
+     "item_id": "MAT-5001",
+     "name": "Bacta Culture",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "gang": "Penitents",
+   "specialty_items": [
+    {
+     "item_id": "CSM-9105",
+     "name": "Jedi Temple Meditation Tea",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    },
+    {
+     "item_id": "CSM-4003",
+     "name": "Nutrient Pack",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    },
+    {
+     "item_id": "MAT-2002",
+     "name": "Shadow Cloth",
+     "tier": "C",
+     "sheet": "SGR_Materials",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "gang": "Iron Vow",
+   "specialty_items": [
+    {
+     "item_id": "WPN-2026",
+     "name": "Vibro-Dagger",
+     "tier": "E",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    },
+    {
+     "item_id": "ARM-5071",
+     "name": "Riot Buckler",
+     "tier": "E",
+     "sheet": "SGR_Armor",
+     "qty": 1
+    },
+    {
+     "item_id": "CSM-5002",
+     "name": "Combat Adrenal",
+     "tier": "D",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "gang": "Twice-Counted",
+   "specialty_items": [
+    {
+     "item_id": "CSM-2003",
+     "name": "Combat Stim",
+     "tier": "C",
+     "sheet": "SGR_Consumables",
+     "qty": 1
+    },
+    {
+     "item_id": "MAT-1001",
+     "name": "Precision Components",
+     "tier": "D",
+     "sheet": "SGR_Materials",
+     "qty": 1
+    },
+    {
+     "item_id": "WPN-3046",
+     "name": "Holdout (Sleeve)",
+     "tier": "D",
+     "sheet": "SGR_Weapons",
+     "qty": 1,
+     "equip_slot": "either_hand",
+     "hands_required": 1
+    }
+   ]
+  }
+ ]
+}
