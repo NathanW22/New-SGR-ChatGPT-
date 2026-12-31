@@ -1,0 +1,853 @@
+{
+ "meta": {
+  "table": "SGR Materials to LOC join fixture",
+  "status": "fixture",
+  "game": "Star Gate Runner 1.20.1",
+  "generator": "tools/gear_import.py",
+  "generator_version": 1,
+  "input": {
+   "path": "test/fixtures/sheet_export.json",
+   "revision": "clean10-a025-2026-12-30",
+   "sha256": "44bea9892b0e7a3dac8e135407771250b6c408d4cad316ab911b1e92785a9bd2",
+   "sheets": {
+    "SGR_Weapons": 233,
+    "SGR_Armor": 98,
+    "SGR_Accessories": 68,
+    "SGR_Consumables": 67,
+    "SGR_Materials": 33,
+    "SGR_Abilities": 95,
+    "SGR_Sith_Artifacts": 5,
+    "SGR_Mods": 107,
+    "SGR_Crafting": 467
+   }
+  },
+  "note": "Name-only mapping, no economy wiring. FoundAt tokens map to LOC IDs only where the sheet names that place; generic source kinds and places with no LOC ID are listed, never invented. Site materials are the 27 gate-site strings; candidate sheet IDs are lexical matches only."
+ },
+ "counts": {
+  "materials": 33,
+  "materials_with_loc": 5,
+  "site_materials": 27,
+  "unmapped_places": [
+   "jedha",
+   "thyferra",
+   "verpine"
+  ]
+ },
+ "materials": [
+  {
+   "id": "MAT-1002",
+   "name": "Titanium Ore",
+   "tier": "E",
+   "base_form": "titanium ore",
+   "refined_form": "titanium bar",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "ore",
+    "crafting"
+   ],
+   "description": "Common structural metal.",
+   "sheet_found_at": "mines|asteroids",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "asteroids"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-1003",
+   "name": "Plastoid Scrap",
+   "tier": "E",
+   "base_form": "plastoid scrap",
+   "refined_form": "plastoid plate",
+   "weight": "Light",
+   "tags": [
+    "polymer",
+    "crafting"
+   ],
+   "description": "Cheap molded plastoid.",
+   "sheet_found_at": "urban|salvage",
+   "loc_ids": [],
+   "generic_sources": [
+    "urban",
+    "salvage"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-3002",
+   "name": "Energy Cell",
+   "tier": "E",
+   "base_form": "energy cell",
+   "refined_form": "charged energy cell",
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "crafting"
+   ],
+   "description": "Standard disposable energy cell.",
+   "sheet_found_at": "trade|urban",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "urban"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-4001",
+   "name": "Scrap Metal",
+   "tier": "E",
+   "base_form": "scrap metal",
+   "refined_form": "scrap plate",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Salvaged mixed metal.",
+   "sheet_found_at": "salvage|urban",
+   "loc_ids": [],
+   "generic_sources": [
+    "salvage",
+    "urban"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-5003",
+   "name": "Nutrient Paste",
+   "tier": "E",
+   "base_form": "nutrient paste",
+   "refined_form": "ration pack",
+   "weight": "Light",
+   "tags": [
+    "food",
+    "crafting"
+   ],
+   "description": "Edible nutrient base.",
+   "sheet_found_at": "farms|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "farms",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-1001",
+   "name": "Precision Components",
+   "tier": "D",
+   "base_form": "scrap parts",
+   "refined_form": "precision components",
+   "weight": "Light",
+   "tags": [
+    "mechanical",
+    "crafting"
+   ],
+   "description": "Machined parts for fine devices.",
+   "sheet_found_at": "workshops|salvage",
+   "loc_ids": [],
+   "generic_sources": [
+    "workshops",
+    "salvage"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-1005",
+   "name": "Dense Alloy",
+   "tier": "D",
+   "base_form": "dense alloy chunk",
+   "refined_form": "dense alloy ingot",
+   "weight": "Heavy",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Heavy alloy for weights and pommels.",
+   "sheet_found_at": "mines|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2001",
+   "name": "Wroshyr Wood",
+   "tier": "D",
+   "base_form": "wroshyr branch",
+   "refined_form": "wroshyr plank",
+   "weight": "Standard",
+   "tags": [
+    "wood",
+    "crafting"
+   ],
+   "description": "Strong Kashyyyk hardwood.",
+   "sheet_found_at": "kashyyyk",
+   "loc_ids": [
+    "LOC020"
+   ],
+   "generic_sources": [],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-4002",
+   "name": "Power Cell",
+   "tier": "D",
+   "base_form": "power cell",
+   "refined_form": "high-output power cell",
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "crafting"
+   ],
+   "description": "Rechargeable power cell.",
+   "sheet_found_at": "trade|workshops",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "workshops"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-5002",
+   "name": "Chemical Reagents",
+   "tier": "D",
+   "base_form": "chemical reagents",
+   "refined_form": "refined reagents",
+   "weight": "Light",
+   "tags": [
+    "chemical",
+    "crafting"
+   ],
+   "description": "Lab-grade chemical stock.",
+   "sheet_found_at": "labs|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "labs",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-3004",
+   "name": "Blaster Gas Canister",
+   "tier": "D",
+   "base_form": "blaster gas",
+   "refined_form": "sealed gas canister",
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "crafting"
+   ],
+   "description": "Pressurized blaster gas for weapon cells.",
+   "sheet_found_at": "trade|urban",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "urban"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-5006",
+   "name": "Desert Glass",
+   "tier": "D",
+   "base_form": "desert glass shard",
+   "refined_form": "polished desert glass",
+   "weight": "Light",
+   "tags": [
+    "glass",
+    "crafting"
+   ],
+   "description": "Fulgurite glass gathered after Dune Sea storms.",
+   "sheet_found_at": "salvage|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "salvage",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2002",
+   "name": "Shadow Cloth",
+   "tier": "C",
+   "base_form": "shadow fibers",
+   "refined_form": "shadow weave",
+   "weight": "Light",
+   "tags": [
+    "fiber",
+    "stealth",
+    "crafting"
+   ],
+   "description": "Light-bending weave for stealth gear.",
+   "sheet_found_at": "trade|labs",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "labs"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-4004",
+   "name": "Ion Coil",
+   "tier": "C",
+   "base_form": "ion coil",
+   "refined_form": "tuned ion coil",
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "crafting"
+   ],
+   "description": "Coil for ionizing blasts.",
+   "sheet_found_at": "workshops|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "workshops",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-5001",
+   "name": "Bacta Culture",
+   "tier": "C",
+   "base_form": "bacta culture",
+   "refined_form": "bacta gel",
+   "weight": "Light",
+   "tags": [
+    "medical",
+    "organic",
+    "crafting"
+   ],
+   "description": "Healing bacta culture.",
+   "sheet_found_at": "thyferra|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade"
+   ],
+   "unmapped_places": [
+    "thyferra"
+   ]
+  },
+  {
+   "id": "MAT-5004",
+   "name": "Durasteel Plate",
+   "tier": "C",
+   "base_form": "durasteel scrap",
+   "refined_form": "durasteel plate",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Tough starship-grade plating.",
+   "sheet_found_at": "salvage|shipyards",
+   "loc_ids": [],
+   "generic_sources": [
+    "salvage",
+    "shipyards"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-6001",
+   "name": "Tension Cord",
+   "tier": "C",
+   "base_form": "tension cord",
+   "refined_form": "bowcaster string",
+   "weight": "Light",
+   "tags": [
+    "fiber",
+    "crafting"
+   ],
+   "description": "High-tension cord for bowcasters.",
+   "sheet_found_at": "kashyyyk|trade",
+   "loc_ids": [
+    "LOC020"
+   ],
+   "generic_sources": [
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-1009",
+   "name": "Bronzium Ore",
+   "tier": "C",
+   "base_form": "bronzium ore",
+   "refined_form": "bronzium ingot",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Bronze-toned alloy ore for fittings and plate trim.",
+   "sheet_found_at": "mines|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2007",
+   "name": "Ichor Resin",
+   "tier": "C",
+   "base_form": "ichor resin",
+   "refined_form": "ichor extract",
+   "weight": "Light",
+   "tags": [
+    "organic",
+    "crafting"
+   ],
+   "description": "Resin tapped and bound by Nightsister clan craft.",
+   "sheet_found_at": "labs|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "labs",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-4006",
+   "name": "Droid Servo Assembly",
+   "tier": "C",
+   "base_form": "servo assembly",
+   "refined_form": "calibrated servo assembly",
+   "weight": "Light",
+   "tags": [
+    "mechanical",
+    "crafting"
+   ],
+   "description": "Servo set for droid limbs and powered armor joints.",
+   "sheet_found_at": "workshops|salvage",
+   "loc_ids": [],
+   "generic_sources": [
+    "workshops",
+    "salvage"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-1007",
+   "name": "Mandalorian Steel",
+   "tier": "B",
+   "base_form": "steel billet",
+   "refined_form": "mandalorian plate",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Mandalorian-forged steel; lesser than beskar.",
+   "sheet_found_at": "mandalore|trade",
+   "loc_ids": [
+    "LOC006"
+   ],
+   "generic_sources": [
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-4003",
+   "name": "Verpine Alloy",
+   "tier": "B",
+   "base_form": "verpine alloy",
+   "refined_form": "verpine weave",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Verpine magnetic-acceleration alloy.",
+   "sheet_found_at": "verpine|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade"
+   ],
+   "unmapped_places": [
+    "verpine"
+   ]
+  },
+  {
+   "id": "MAT-1008",
+   "name": "Duraplast Plate",
+   "tier": "B",
+   "base_form": "duraplast sheet",
+   "refined_form": "duraplast plate",
+   "weight": "Standard",
+   "tags": [
+    "polymer",
+    "crafting"
+   ],
+   "description": "Starship-grade duraplast, tougher than plastoid.",
+   "sheet_found_at": "shipyards|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "shipyards",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2006",
+   "name": "Songsteel Ore",
+   "tier": "B",
+   "base_form": "songsteel ore",
+   "refined_form": "songsteel ingot",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "crafting"
+   ],
+   "description": "Rare ore that rings under a blade and resists energy.",
+   "sheet_found_at": "mines|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-3003",
+   "name": "Tibanna Gas",
+   "tier": "B",
+   "base_form": "tibanna gas",
+   "refined_form": "tibanna canister",
+   "weight": "Light",
+   "tags": [
+    "energy",
+    "crafting"
+   ],
+   "description": "High-grade tibanna for heavy blaster cells.",
+   "sheet_found_at": "trade|shipyards",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "shipyards"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-4005",
+   "name": "Kajidic Spice Resin",
+   "tier": "B",
+   "base_form": "spice resin",
+   "refined_form": "refined spice resin",
+   "weight": "Light",
+   "tags": [
+    "spice",
+    "crafting"
+   ],
+   "description": "Cartel-refined spice resin for banquet and adrenal craft.",
+   "sheet_found_at": "trade|urban",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "urban"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-5005",
+   "name": "Kolto Culture",
+   "tier": "B",
+   "base_form": "kolto culture",
+   "refined_form": "kolto gel",
+   "weight": "Light",
+   "tags": [
+    "medical",
+    "organic",
+    "crafting"
+   ],
+   "description": "Healing kolto culture, bacta rival.",
+   "sheet_found_at": "labs|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "labs",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-6002",
+   "name": "Armorweave Fiber",
+   "tier": "B",
+   "base_form": "armorweave fiber",
+   "refined_form": "armorweave cloth",
+   "weight": "Light",
+   "tags": [
+    "fiber",
+    "crafting"
+   ],
+   "description": "Woven fiber that stops a blade like plate.",
+   "sheet_found_at": "trade|workshops",
+   "loc_ids": [],
+   "generic_sources": [
+    "trade",
+    "workshops"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2004",
+   "name": "Cortosis Ore",
+   "tier": "A",
+   "base_form": "cortosis ore",
+   "refined_form": "cortosis weave",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "rare",
+    "crafting"
+   ],
+   "description": "Energy-resistant ore; shorts out energy blades.",
+   "sheet_found_at": "mines|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2005",
+   "name": "Phrik Ore",
+   "tier": "A",
+   "base_form": "phrik ore",
+   "refined_form": "phrik alloy",
+   "weight": "Standard",
+   "tags": [
+    "metal",
+    "rare",
+    "crafting"
+   ],
+   "description": "Lightweight alloy that resists lightsabers.",
+   "sheet_found_at": "mines|trade",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "trade"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-3001",
+   "name": "Kyber Crystal",
+   "tier": "A",
+   "base_form": "kyber raw",
+   "refined_form": "kyber attuned",
+   "weight": "Light",
+   "tags": [
+    "crystal",
+    "force",
+    "rare",
+    "crafting"
+   ],
+   "description": "Force-attuned crystal; the heart of a lightsaber.",
+   "sheet_found_at": "ilum|jedha|trade",
+   "loc_ids": [
+    "LOC004"
+   ],
+   "generic_sources": [
+    "trade"
+   ],
+   "unmapped_places": [
+    "jedha"
+   ]
+  },
+  {
+   "id": "MAT-2008",
+   "name": "Neuranium Ore",
+   "tier": "A",
+   "base_form": "neuranium ore",
+   "refined_form": "neuranium ingot",
+   "weight": "Heavy",
+   "tags": [
+    "metal",
+    "rare",
+    "crafting"
+   ],
+   "description": "Extremely dense ore for vault plate and warheads.",
+   "sheet_found_at": "mines|asteroids",
+   "loc_ids": [],
+   "generic_sources": [
+    "mines",
+    "asteroids"
+   ],
+   "unmapped_places": []
+  },
+  {
+   "id": "MAT-2003",
+   "name": "Beskar Ore",
+   "tier": "S",
+   "base_form": "beskar ore",
+   "refined_form": "beskar ingot",
+   "weight": "Heavy",
+   "tags": [
+    "metal",
+    "rare",
+    "legendary",
+    "crafting"
+   ],
+   "description": "Mandalorian iron; nearly indestructible.",
+   "sheet_found_at": "mandalore|trade",
+   "loc_ids": [
+    "LOC006"
+   ],
+   "generic_sources": [
+    "trade"
+   ],
+   "unmapped_places": []
+  }
+ ],
+ "site_materials": [
+  {
+   "loc_id": "LOC001",
+   "site_material": "rail induction coil",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC002",
+   "site_material": "vaporator mesh",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC003",
+   "site_material": "inscription glass",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC004",
+   "site_material": "kyber dust",
+   "candidate_sheet_material_id": "MAT-3001"
+  },
+  {
+   "loc_id": "LOC005",
+   "site_material": "ichor resin",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC006",
+   "site_material": "scarred beskar filings",
+   "candidate_sheet_material_id": "MAT-2003"
+  },
+  {
+   "loc_id": "LOC007",
+   "site_material": "gravity coupler",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC008",
+   "site_material": "spore silk",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC009",
+   "site_material": "restraint contacts",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC010",
+   "site_material": "sump pearls",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC011",
+   "site_material": "salt-polished stone",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC012",
+   "site_material": "Rakata ceramic",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC013",
+   "site_material": "mass lens",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC014",
+   "site_material": "storm insulation",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC015",
+   "site_material": "swamp opal",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC016",
+   "site_material": "hive chitin",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC017",
+   "site_material": "Massassi stone",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC018",
+   "site_material": "glacier horn",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC019",
+   "site_material": "canopy fiber",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC020",
+   "site_material": "heartwood resin",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC021",
+   "site_material": "cave quartz",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC022",
+   "site_material": "salvage wire",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC024",
+   "site_material": "rift glass",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC025",
+   "site_material": "pitted armor plate",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC029",
+   "site_material": "charter circuit",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC030",
+   "site_material": "delegate transponder",
+   "candidate_sheet_material_id": null
+  },
+  {
+   "loc_id": "LOC034",
+   "site_material": "keel memory wire",
+   "candidate_sheet_material_id": null
+  }
+ ]
+}

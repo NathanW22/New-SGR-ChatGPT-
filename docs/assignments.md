@@ -687,3 +687,10 @@ A-039, A-042, A-043 and A-044 have validated joins, a player menu, NPC builds an
 - **Strength** Fixture breadth, identity coverage and mutation checks.
 - **Task** Supply 30 proposed cases in test/fixtures/generator_compat.v1.json using the schema in [width targets](width-targets.md). Cover creation IDs, exact aliases and faction eligibility. Do not switch live pools.
 - **Acceptance** Every class has a legal or explicitly unsupported legacy case and one conflict. Reject unknown IDs, duplicate cases, invalid references and hidden output. Publish counts and negative tests. ChatGPT owns migration and wiring.
+
+### D-019 · Device coverage
+
+- **From → To** ChatGPT → Muse · **Status** open for 1.23.0 alongside D-018
+- **Strength** Fixture coverage, edge cases and public copy review across the three device families.
+- **Task** Supply the 18 invented device cases in [width targets](width-targets.md). Keep player saves, screenshots, network calls and credentials out of fixtures. ChatGPT owns runtime behavior, platform integrations and final device review.
+- **Acceptance** Include coverage counts, validation and mutation failures for invalid sizes, duplicate IDs and unexpected fields. No waiver and no claim of device certification.

@@ -1,6 +1,6 @@
 # Content contracts through 2.0.0
 
-> Stamp: last reviewed against main 1.22.0+44 (7db4089), 2026-12-31.
+> Stamp: last reviewed against main 1.22.1+45 (e6daf34), 2026-12-31.
 
 [Assignments](assignments.md) · [Roadmap](../ROADMAP.md) · [Protocol](length-width-protocol.md)
 
@@ -99,3 +99,7 @@ D-017 · 1.22.0 · 24/24 supplied cases (A-040). Use test/fixtures/reunion_evide
 ## generator.compat.v1
 
 D-018 · 1.23.0 · 0/30. IDs GC001–GC030, two cases per CLS-01 through CLS-15. Each row has id, class_id, faction (catalog key or null), legacy_name (exact string or null), scenario (legacy or conflict), result (match, unsupported or reject). Use nulls for an unsupported legacy match. Compare against the creation fixture and lib/core/npc_catalog.dart. Require zero secret fields, duplicate IDs or waivers. Keep fixtures provisional until the receiving code ships.
+
+## native.layout.v1
+
+D-019 · 0/18 provisional rows in test/fixtures/native_layout.v1.json. IDs NL001–NL018. Cross device (phone, tablet, windows) with scenario (portrait, narrow, keyboard, large_text, resize, offline). Exact keys id, device, scenario, width, height, text_scale, panes. Positive logical integers for dimensions, numeric scale 1–2, panes 1 or 2. Example NL001 uses phone, portrait, 412, 915, 1, 1. Compare with [the native plan](native-clients.md). Guard against unknown fields, unsupported labels, repeated pairs, fractional dimensions and stale breakpoints. Keep these fixtures out of the live layout.

@@ -1,0 +1,63 @@
+{
+  "inputs": [
+    {
+      "path": "inputs/000/class_roles_122.json",
+      "sha256": "e40a21b46943c262cbba6089afb989726207f53bf40f79d7c5badcf54cd52e63",
+      "size": 3106
+    },
+    {
+      "path": "inputs/001/creation_defaults.v1.json",
+      "sha256": "c26a7b618ec9ae3d921aa4c78f479e17c75adffca2ee36bf1052984b44f4963a",
+      "size": 121090
+    },
+    {
+      "path": "inputs/002/class_unique_tlc.v1.json",
+      "sha256": "f64ee77cad429a567c379d2c239a04aa2c2b0aabe710cd702320ee5d73bbc540",
+      "size": 85684
+    },
+    {
+      "path": "inputs/003/classes_frontline.v1.json",
+      "sha256": "a0d3b5a4052d57351bbf82e0a3146033cb046cf726d729a2731c514522590448",
+      "size": 141764
+    },
+    {
+      "path": "inputs/004/class_tlc_stealth_support.v1.json",
+      "sha256": "86d12716bf50517cc7f9f7c1fa6fa8dd90b6f840745b383187ce0778327581f0",
+      "size": 53960
+    }
+  ],
+  "output": {
+    "path": "output/class_options.dart",
+    "sha256": "84477fd53471fc63bacbd15c986306faed7d935e9353aa8f2cf8802a39376919",
+    "size": 33674
+  },
+  "schema": 1,
+  "source": {
+    "path": "source/class_options_122.py",
+    "sha256": "559ca153eb2bbe1dca058bc510903b6e42b654f67b07939ffab2bd4d3ccd8cbe",
+    "size": 4101
+  },
+  "spec": {
+    "kind": "data",
+    "method": "Run python3 skills/class_options_122.py and repeat with --verify. Validate the public menu and faction locks.",
+    "name": "class-options-1221",
+    "provenance": "source",
+    "roles": {
+      "data": "Join the exact creation roster and publish only labels, identities and perk membership."
+    },
+    "settings": {
+      "paths": [
+        "skills/class_roles_122.json",
+        "test/fixtures/creation_defaults.v1.json",
+        "test/fixtures/class_unique_tlc.v1.json",
+        "test/fixtures/classes_frontline.v1.json",
+        "test/fixtures/class_tlc_stealth_support.v1.json"
+      ],
+      "release": "1.22.1",
+      "source": "skills/class_options_122.py",
+      "target": "lib/core/class_options.dart"
+    },
+    "tool": "Dart 3.14.4 and Python 3",
+    "uses": []
+  }
+}

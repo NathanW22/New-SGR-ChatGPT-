@@ -112,7 +112,7 @@ bool _linked(Map e, String id) =>
 
 /// Read only a previously observed, checksummed PNG. A corrupt cache never
 /// causes an unobserved portrait or a private identity to replace it.
-String? _portrait(FolderCampaign? save, String fingerprint) {
+String? verifiedPortrait(FolderCampaign? save, String fingerprint) {
   if (save == null || !RegExp(r'^[a-f0-9]{64}$').hasMatch(fingerprint))
     return null;
   try {
@@ -434,7 +434,7 @@ JsonMap contactBook(JsonMap snapshot,
       }
     }
     final portraitOK = images && observedOK;
-    final portrait = portraitOK ? _portrait(save, fp) : null;
+    final portrait = portraitOK ? verifiedPortrait(save, fp) : null;
     final art =
         portraitOK && legacy != null && legacy.$4 == fp && portrait == null
             ? legacy.$3

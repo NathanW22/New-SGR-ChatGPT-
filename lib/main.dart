@@ -1,3 +1,5 @@
+import 'ai_center.dart';
+export 'ai_center.dart' show AiCenter;
 import 'core/release.dart';
 import 'core/gear_tables.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -85,98 +87,38 @@ class _Home extends State<Home> {
                       if (n != null && mounted) setState(() => narrator = n);
                     },
                     child: const Text('AI Linking & Configuration')),
+                if (narrator != null) ...[
+                  Text(
+                      'Selected for this session · ${narrator!.provider} · ${narrator!.model}'),
+                  TextButton(
+                      onPressed: () => setState(() => narrator = null),
+                      child: const Text('Disconnect narrator')),
+                ],
                 FilledButton(
-                    onPressed: narrator == null
-                        ? null
-                        : () async {
-                            final db = await store;
-                            if (mounted)
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (_) => Play(
-                                          store: db, narrator: narrator!)));
-                          },
-                    child: const Text('Play / Continue')),
+                    onPressed: () async {
+                      try {
+                        final db = await store;
+                        if (mounted)
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) =>
+                                      Play(store: db, narrator: narrator)));
+                      } catch (_) {
+                        if (mounted)
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                  content:
+                                      Text('Could not open local storage.')));
+                      }
+                    },
+                    child: Text(narrator == null
+                        ? 'Review linked save offline'
+                        : 'Play / Continue')),
                 const Padding(
                     padding: EdgeInsets.only(top: 24),
                     child: Text(
                         'Development build • Experimental narration; mechanics incomplete.'))
-              ]))));
-}
-
-class AiCenter extends StatefulWidget {
-  const AiCenter({super.key});
-  @override
-  State<AiCenter> createState() => _AiCenter();
-}
-
-class _AiCenter extends State<AiCenter> {
-  String provider = 'OpenAI';
-  final endpoint = TextEditingController();
-  final model = TextEditingController();
-  final key = TextEditingController();
-  @override
-  void dispose() {
-    endpoint.dispose();
-    model.dispose();
-    key.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const Text('AI Linking Center')),
-      body: Center(
-          child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 680),
-              child: ListView(padding: const EdgeInsets.all(24), children: [
-                DropdownButtonFormField<String>(
-                    value: provider,
-                    decoration: const InputDecoration(labelText: 'Provider'),
-                    items: [
-                      'OpenAI',
-                      'Anthropic',
-                      'xAI',
-                      'Ollama',
-                      'LM Studio',
-                      'Custom endpoint'
-                    ]
-                        .map((x) => DropdownMenuItem(value: x, child: Text(x)))
-                        .toList(),
-                    onChanged: (x) => setState(() => provider = x!)),
-                TextField(
-                    controller: endpoint,
-                    decoration:
-                        const InputDecoration(labelText: 'Server endpoint')),
-                TextField(
-                    controller: model,
-                    decoration:
-                        const InputDecoration(labelText: 'Model identifier')),
-                const SizedBox(height: 24),
-                TextField(
-                    controller: key,
-                    obscureText: true,
-                    decoration: const InputDecoration(
-                        labelText: 'API key (session only)')),
-                const Text(
-                    'Enter the full messages or chat completions endpoint. Gameplay context is sent to this server. Local HTTP requires platform network configuration.'),
-                FilledButton(
-                    onPressed: () {
-                      try {
-                        Navigator.pop(
-                            context,
-                            Narrator(
-                                endpoint: Uri.parse(endpoint.text.trim()),
-                                model: model.text.trim(),
-                                key: key.text,
-                                provider: provider));
-                      } catch (e) {
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(SnackBar(content: Text("$e")));
-                      }
-                    },
-                    child: const Text('Use narrator'))
               ]))));
 }
 

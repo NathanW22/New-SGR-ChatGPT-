@@ -1,6 +1,6 @@
 # SGR vocabulary and secrecy surfaces
 
-> Stamp: last reviewed against main 1.22.0+44 (7db4089), 2026-12-31.
+> Stamp: last reviewed against main 1.22.1+45 (e6daf34), 2026-12-31.
 
 Single source for the vocabularies that used to be documented in
 three places or none. `tools/cross_reference.py` checks the shipped

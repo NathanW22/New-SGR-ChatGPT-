@@ -277,7 +277,7 @@ void main() {
     await open();
     expect(find.textContaining('Turn 0'), findsOneWidget);
     final first = find.textContaining('1. Ask who sealed');
-    await tester.scrollUntilVisible(first, 180);
+    await tester.ensureVisible(first);
     await tester.pumpAndSettle();
     await tester.tap(first);
     await tester.pumpAndSettle();

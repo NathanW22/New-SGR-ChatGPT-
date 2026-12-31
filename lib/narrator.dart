@@ -16,8 +16,20 @@ class Narrator {
         endpoint.hasFragment) throw ArgumentError('Invalid endpoint');
     if (endpoint.scheme != 'https' && key.isNotEmpty)
       throw ArgumentError('Credentials require HTTPS');
+    if (endpoint.scheme == 'http' &&
+        !['localhost', '127.0.0.1', '::1'].contains(endpoint.host)) {
+      throw ArgumentError('Remote endpoints require HTTPS');
+    }
     if (model.trim().isEmpty) throw ArgumentError('Model required');
   }
+  Future<void> probe() async {
+    final reply = await generate(
+            'Reply with just SGR_READY.', const {'operation': 'test'})
+        .timeout(const Duration(seconds: 25));
+    if (reply.trim() != 'SGR_READY')
+      throw const FormatException('Unexpected test response');
+  }
+
   Future<String> generate(String system, Map<String, dynamic> context) async {
     final client = HttpClient()
       ..connectionTimeout = const Duration(seconds: 15);
